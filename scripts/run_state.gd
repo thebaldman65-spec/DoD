@@ -335,8 +335,9 @@ const ZONE_DEFS := {
 	"drowned_barrow": {"name": "The Drowned Barrow", "boss": "bone_shepherd", "roster": 6},
 }
 const ZONE_ORDER := ["forest", "scarlands", "frozen_plains", "drowned_barrow"]
-# BATCH KL — THE TWO ZONES THAT WEAR THE FOREST's ART (JS §1, JW §1) WEAR IT IN THEIR OWN COLOUR, on the map, the event screen
-# and in battle, so neither is taken for the Forest of Old; a zone that gains its own art leaves this list.
+# BATCH KL — THE TWO ZONES THAT WEAR THE FOREST's ART (JS §1, JW §1) WEAR IT IN THEIR OWN COLOUR, so neither is taken for the
+# Forest of Old — since KM on the map and the event screen alone, each fighting on its own battle art (the designer's images);
+# a zone that gains its own node art leaves this list.
 const PLACEHOLDER_TINT := {"The Frozen Plains": Color(0.70, 0.84, 1.0), "The Drowned Barrow": Color(0.72, 0.86, 0.74)}
 var active_relics: Array = []  # up to 3 relic ids chosen at the draft
 # BATCH KD — WHO HOLDS A RELIC (CX's ruling; JY's ruling 12, answered at JZ): {relic id: party index}, for a HELD relic

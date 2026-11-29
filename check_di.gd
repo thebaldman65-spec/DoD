@@ -163,7 +163,7 @@ const SRC_FLOOR := 107
 # **BATCH KJ MOVED IT 225 -> 229, AND SAYS WHY. Net +4, four arrivals.** A guard's `guarding` and a brace's `hunkered`, each laid
 # by the body on itself in `_resolve_special`, and Frost Fury's `fury`, laid by the body on itself at the damage door, pass that
 # body as the source, DI's rule, so `with_src` moves with them. Alpha's `dazed`, laid on the rest of the warband when its last
-# brute falls (`_kj_alpha_falls`), passes none: its source is ambiguous — the brute that fell or the hero who felled it — and
+# tier 3 enemy falls (its last brute until KM; `_kj_alpha_falls`), passes none: its source is ambiguous — the body that fell or the hero who felled it — and
 # DI's rule is to report that, never to pick (`docs/reports/KJ.md`, FOUND AT KJ). `SRC_FLOOR` is a ratchet and did not move.
 const CALL_SITES := 229
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-11-28 (Batch KL &mdash; a passive shows itself, Blood Tribute a passive, and a ready move first)</b></p>
+<p align="right"><b>Last updated: 2026-11-28 (Batch KM &mdash; Focus Fire's ranged units, a tier and a range on the hover, and two zones' own art)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -427,8 +427,8 @@ the Frozen Plains' and the Drowned Thane the Drowned Barrow's, whose healer is t
 Scarlands meets no Orc. A zone's fights are set when its map is made, so a run saved inside a zone keeps that zone's fights. Every run draws
 three different zones of the four at random, one a stage, so a run
 takes one of 24 shapes; a simulator draws as the player's run does, and a simulator can hold the first three
-(DOD_ZONE_ROTATION=0: the Forest, the Scarlands, the Frozen Plains); every zone keeps the same 16-slot generated shape. The Frozen Plains and the Drowned Barrow show the Forest's art
-on their maps, their events and their battles, each tinted a colour of its own &mdash; the Frozen Plains blue, the Drowned Barrow green &mdash; so neither is taken for the Forest: neither has any art of its own. Enemies past the first stage are tinted redder, and the
+(DOD_ZONE_ROTATION=0: the Forest, the Scarlands, the Frozen Plains); every zone keeps the same 16-slot generated shape. The Frozen Plains and the Drowned Barrow fight on battle art
+of their own; their maps and their events still show the Forest's art, each tinted a colour of its own &mdash; the Frozen Plains blue, the Drowned Barrow green &mdash; so neither is taken for the Forest. Enemies past the first stage are tinted redder, and the
 stage sets the stat multiplier (§4.3). The third stage ends in a zone boss like the other two, and
 the <b>END BOSS</b> stands in a seventeenth slot after it: the run ends on the END BOSS's
 death.</li>
@@ -1102,7 +1102,7 @@ per win.</p>
 hero is Broken they exploit it
 with their hardest affordable hit that is not cooling. <b>Otherwise a move comes before the basic attack</b>: an enemy uses a move that has a cooldown, other than its basic attack, whenever one is ready &mdash; off its cooldown and paid for &mdash; at random among them, and otherwise picks at random between its basic attack and any move with no cooldown. Mocked enemies must attack the taunting Warrior — a taunt
 also overrides support casts. Below a taunt, a hero <b>Singled Out</b> by War Cry draws every blow the warband readies, and two combos aim
-too: Focus Fire's archers at the hero carrying the most Poison, and Blood in the Water's whole warband at the hero with the weakest health, the lowest share of its own &mdash; regardless of taunts, so no taunt pulls a body of it, though a hero Singled Out still draws them, the aim taken again as the blow lands, so a blow declared at a hero who has fallen goes at the next weakest (&sect;9). <b>Support behaviors run before attacks:</b> a healer heals
+too: Focus Fire's ranged units at the hero carrying the most Poison, and Blood in the Water's whole warband at the hero with the weakest health, the lowest share of its own &mdash; regardless of taunts, so no taunt pulls a body of it, though a hero Singled Out still draws them, the aim taken again as the blow lands, so a blow declared at a hero who has fallen goes at the next weakest (&sect;9). <b>Support behaviors run before attacks:</b> a healer heals
 whenever its warband's pool, Malice, can pay and one of its warband is missing at least half of what the heal would
 restore &mdash; the Orc Totemist's, the Orc Shaman's, the Sleetveil Matron's, the Peat Witch's and the Grove Tender's Healing Wave the most wounded (friendly tanks and supports first, and a hurt elite before them
 under Field Medic), and the
@@ -1128,10 +1128,11 @@ choice is what is displayed, and it is what resolves when the enemy's turn arriv
 (on its next turn's slot only), and an <b>icon plus a line on the enemy's nameplate</b>, so a
 player watching the battlefield never has to read the bar. <b>Hovering either one details the
 declared action</b>: its name, its damage band, its cooldown when it has one, the status it applies (for how many turns, and its
-chance), its Break damage and how many heroes it hits &mdash; <b>never which hero it is aimed at</b>.
+chance), its Break damage, how many heroes it hits and whether its body strikes <b>at range or in melee</b> (a melee blow at one hero can
+be parried, a ranged one only by a hero with Deflection, an area blow never) &mdash; <b>never which hero it is aimed at</b>.
 Knowing what an attack does is what decides whether to pre-empt it; knowing whom it will hit would
 turn every defensive decision into arithmetic. <b>A body that has declared a Malice spend beside its move shows both on its
-nameplate, the spend first</b> (&#9650; Rally &middot; &rarr; Smash), and its hover begins <i>First, free</i>; beside a long move's name the line
+nameplate, the spend first</b> (&#9650; Rally &middot; &rarr; Smash), and its hover begins <i>First, free</i>; beside most moves' names the line
 trims the move's last letters, and the hover names both whole. The seven categories:</p>
 <table>
 <tr><th>Intent</th><th>Icon</th><th>Meaning</th></tr>
@@ -3294,7 +3295,7 @@ spend a given budget simply do not appear on that roll.</p>
 <p><b>Every recipe carries a combo</b>, a rule its whole warband fights by: its name stands on a row beside MALICE
 (&sect;10), its rule on hover, so a fight says which question it asks, and the table below names each. A combo that raises or cuts
 damage does it to strikes alone, as Shielded does, and a recipe filled with an odd mix can miss its combo's condition &mdash;
-Combined Arms with fewer kinds standing, Bodyguards once the tanks fall or are Broken &mdash; and the combo then does nothing. A combo's <i>archers</i> are the bodies the roster table's Role column names snipers, its <i>healers</i> its menders &mdash; the Ritual Chanter and the Grave Totem among them, which carry a Raise and no heal &mdash; and its <i>brutes</i>, <i>tanks</i> and <i>skirmishers</i> the bodies it names so.
+Combined Arms with fewer kinds standing, Bodyguards once the tanks fall or are Broken &mdash; and the combo then does nothing. A combo's <i>archers</i> are the bodies the roster table's Role column names snipers, its <i>ranged units</i> every body that strikes from range (the snipers, the healers and the Stillwrought), its <i>healers</i> its menders &mdash; the Ritual Chanter and the Grave Totem among them, which carry a Raise and no heal &mdash; and its <i>brutes</i>, <i>tanks</i> and <i>skirmishers</i> the bodies it names so.
 <b>The Rite</b> counts down from 4 on each healer's turn, and a healer that loses its turn &mdash; Stunned, Frozen or
 Broken &mdash; adds one; at zero every standing body of the warband heals to full, free of Malice, and the count starts again, so the
 healers fall first or lose their turns. <b>Static Charge</b> counts each heal the warband casts, and at 3 its next
@@ -3303,11 +3304,11 @@ single blow strikes every hero, and the charges clear. <b>A combo shows itself, 
 <tr><th>Theme</th><th>Gameplay focus</th><th>Role recipe</th><th>Nodes</th><th>Combo (named beside MALICE)</th></tr>
 <tr><td>Warband</td><td>Balanced mix</td><td>skirmishers + snipers + bulwark + mender (≥3 kinds)</td><td>fight</td><td><b>Combined Arms</b>: While 3 or more kinds of the warband stand, its blows deal 15% more.</td></tr>
 <tr><td>Swarm</td><td>Many weak attackers</td><td>≥3 tier-1 units</td><td>fight</td><td><b>Pack Tactics</b>: Each skirmisher and archer of the warband deals 8% more for every other body of it standing.</td></tr>
-<tr><td>Monster Den</td><td>Big muscle, small escort</td><td>≥1 brute + skirmishers/hexer/mender</td><td>fight</td><td><b>Alpha</b>: While a brute stands, the rest of the warband deal 20% more. When the last brute falls, the rest are Dazed.</td></tr>
+<tr><td>Monster Den</td><td>Big muscle, small escort</td><td>≥1 brute + skirmishers/hexer/mender</td><td>fight</td><td><b>Alpha</b>: While a tier 3 enemy stands, the rest of the warband deal 20% more. When the last tier 3 enemy falls, the rest are Dazed.</td></tr>
 <tr><td>Cursed Company</td><td>Debuff pressure</td><td>≥2 hexers + guards</td><td>fight</td><td><b>Compounding Curse</b>: A hero carrying 2 or more of the warband's debuffs takes 25% more from it.</td></tr>
 <tr><td>Honor Guard</td><td>Keep the elite alive</td><td>elite + ≥2 bulwarks</td><td>elite</td><td><b>Bodyguards</b>: While a tank of the warband stands unbroken, its elite takes 40% less from blows.</td></tr>
 <tr><td>Ritual</td><td>Protect the menders</td><td>≥2 menders + bulwark (+hexers)</td><td>fight</td><td><b>The Rite</b>: Counts down on each healer's turn. At zero every body of the warband heals to full and the count restarts. A healer Stunned, Frozen or Broken on its turn adds one.</td></tr>
-<tr><td>Poison Volley</td><td>Ranged harassment</td><td>≥3 snipers (majority)</td><td>fight</td><td><b>Focus Fire</b>: Every archer aims at the hero with the most Poison, and that hero takes 15% more from archers.</td></tr>
+<tr><td>Poison Volley</td><td>Ranged harassment</td><td>≥3 snipers (majority)</td><td>fight</td><td><b>Focus Fire</b>: Every ranged unit aims at the hero with the most Poison, and that hero takes 15% more from ranged units.</td></tr>
 <tr><td>Lightning Storm</td><td>Magic, every ally</td><td>≥2 menders + hexers</td><td>fight</td><td><b>Static Charge</b>: Each heal the warband casts adds a charge. At 3 its next single blow strikes every hero, and the charges clear.</td></tr>
 <tr><td>Rage Company</td><td>Heavy offence</td><td>elite + brutes + ≥2 skirmishers</td><td>elite</td><td><b>Blood in the Water</b>: All enemies attack the target with the weakest health, regardless of taunts. A Singled Out hero still draws them.</td></tr>
 <tr><td>Guardian Circle</td><td>Guards and braces</td><td>≥3 bulwarks</td><td>fight</td><td><b>Interlocked Shields</b>: The warband takes 8% less from blows for each tank of it standing.</td></tr>
@@ -3324,7 +3325,7 @@ Deeper-zone enemies keep their scorched tint.</p>
 <ul>
 <li><b>Layout:</b> the camera shows the whole battle scene at 1:1 (legacy sprites scaled up
 to compensate — Soldier heroes ×3.2, Chief ×3.9, zone bosses ×4.4, the end boss ×4.6, Berserker ×1.25; the
-Pyromancer's template-size art runs at true 1:1). The battlefield art (Forest / Scarlands)
+Pyromancer's template-size art runs at true 1:1). The battlefield art (each zone's own)
 is zoomed out as far as the screen allows — the smallest scale that still fills the
 1280×720 view (+ shake margin); any smaller would show void at the edges, so making scenery
 read smaller from here means new background art at the template density. Burger menu (☰)
@@ -3368,8 +3369,9 @@ quarter's health while the Rage bar holds any), and <b>Vow of Silence</b> on a C
 silences &mdash; it names each: his own ground's reflect (for anybody standing on it), the Ruin his blows would
 drink off a Ruined enemy, Suffering's heal &mdash; with the vow's heal figure; it is in effect while his ground is
 laid or a Ruined enemy stands. A rune that always pays is read in the hero's numbers and on his Runes panel, not in the row. <b>Hovering a plate (or a body while targeting) shows the unit's resist card</b> — what
-it resists and what it is vulnerable to — so counterplay is never hidden information. <b>Hovering an
-enemy's intent line shows what it is about to do</b> (§4.9).
+it resists and what it is vulnerable to — so counterplay is never hidden information; an enemy's card opens with its name and <b>its tier in parentheses</b>
+&mdash; <i>Orc Raider (Tier 1)</i>, <i>(Elite)</i> or <i>(Boss)</i>. <b>Hovering an
+enemy's intent line shows what it is about to do</b> (§4.9); the line is set larger than the plate's figures, and bold.
 <b>The battle UI is deliberately compact</b> (172px plates, 240px log,
 compact action bar and initiative portraits) so the field dominates the screen.
 <b>The acting unit's plate glows with a gold border — that IS the turn

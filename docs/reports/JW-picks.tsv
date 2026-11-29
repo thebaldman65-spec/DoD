@@ -8,6 +8,10 @@ scripts/battle.gd	2352	_stamp_fk_enemy_runes	for e in enemies:	S	Spawn-time rune
 scripts/battle.gd	2377	_apply_battle_modifier	for u in heroes + enemies:	S	Battle-modifier stamping at battle start.
 scripts/battle.gd	2588	_stack_enemy_plates	for e in enemies:	S	Enemy plate layout (height sum).
 scripts/battle.gd	2594	_stack_enemy_plates	for e2 in enemies:	S	Enemy plate layout (placement).
+scripts/battle.gd	2675	_stack_enemy_plates	if y + total > ENEMY_PLATE_FLOOR and enemies.size() > 1:	S	Enemy plate layout: a stack still too tall closes its gaps (KM); counts the bodies, picks none.
+scripts/battle.gd	2676	_stack_enemy_plates	var km_heights := total - ENEMY_PLATE_GAP * (enemies.size() - 1)	S	Enemy plate layout: a stack still too tall closes its gaps (KM); counts the bodies, picks none.
+scripts/battle.gd	2677	_stack_enemy_plates	gap = maxf(1.0, (ENEMY_PLATE_FLOOR - y - km_heights) / float(enemies.size() - 1))	S	Enemy plate layout: a stack still too tall closes its gaps (KM); counts the bodies, picks none.
+scripts/battle.gd	2678	_stack_enemy_plates	total = km_heights + gap * (enemies.size() - 1)	S	Enemy plate layout: a stack still too tall closes its gaps (KM); counts the bodies, picks none.
 scripts/battle.gd	2838	_on_debug_menu	for u2 in heroes + companions + enemies:	S	Debug menu: clears every unit's cooldowns.
 scripts/battle.gd	2916	_debug_kill_enemies	for e in enemies:	S	Debug kill-all; not a game path.
 scripts/battle.gd	3220	_rebuild_turn_bar	var alive := (heroes + enemies).filter(	S	Turn bar: who stands on the timeline (a submerged body still takes turns).

@@ -1,0 +1,420 @@
+# BATCH KM — FOCUS FIRE's RANGED UNITS, AN ATTACK's RANGE SAID, A BIGGER AND BOLDER ATTACK LINE, A TIER ON THE HOVER, ALPHA's
+# TIER 3 ENEMY, AND THE TWO ZONES' OWN ART (the designer's message in conversation, 28 November; KM's work folder,
+# `RECORD_KM.md`).
+#
+# What this gate asserts, section by section (`docs/reports/KM.md` has the working):
+#
+#   §1  FOCUS FIRE IS EVERY RANGED UNIT's: its words name ranged units and no archer; in a Poison Volley fight every ranged
+#       body aims at the most-poisoned hero and wears the chip, a melee body neither; a ranged mender's blow on that hero
+#       lands `FOCUS_FIRE_PCT` harder and is said, a melee body's does not.
+#   §2  AN ENEMY ATTACK's HOVER SAYS RANGED OR MELEE: every kind's every move aimed at the heroes says the one its body's
+#       `is_ranged` reads, and a move aimed at its own side says neither.
+#   §3  THE ATTACK LINE, BIGGER AND BOLDER: its font is larger than KL's 9 and thickened, its row holds the font's line, no
+#       kind's move declared alone is trimmed by its label, and a line a spend rides that is trimmed has a hover naming both
+#       (JL §1: the line trims rather than overrun); the trimmed spend lines are counted; and the tallest warband's stack (six
+#       plates, one with a Rage bar) ends above the DEBUG menu.
+#   §4  THE TIER ON THE HOVER: every kind's plate hover and target hover open with its name and its tier in parentheses —
+#       the kind's power for tiers 1 to 3, *Elite* and *Boss* otherwise — and a hero's with its name alone.
+#   §5  ALPHA IS A TIER 3 ENEMY's: its words name a tier 3 enemy and no brute; its chip, its blow and its Daze read the tier,
+#       each shown by a fight with two kinds' powers changed (the Orc Hexer at 3, the Orc Brute at 2): the brute's blow lands
+#       harder and the hexer's does not, and the hexer's fall Dazes the rest.
+#   §6  THE TWO ZONES' OWN ART: a Frozen Plains and a Drowned Barrow fight draw their own art, untinted; the Forest's fight its
+#       own; the tint dictionary the map and the event screen read still holds both zones (the screens are not drawn here).
+#       It holds `check_kl` §7's battle half since KM (HH §2: the note at both ends).
+#   §7  The player's files are as this gate found them.
+#
+# What it cannot assert, said so it is not mistaken for coverage: whether a player reads the bigger line as easier, and
+# whether the new art sits well behind the plates — the designer's eye, not a gate's.
+extends SceneTree
+
+const Gate = preload("res://gate_fixture.gd")
+
+const SEATS := ["warrior", "mage", "cleric", "hunter"]
+const SCRATCH_PROFILE := "user://km_profile.json"
+const SCRATCH_RELICS := "user://km_relics.json"
+const KL_INTENT_FONT := 9                     # the attack line's size before KM
+const ART := {"The Frozen Plains": "res://assets/backgrounds/battle_background_frozen_plains.png",
+	"The Drowned Barrow": "res://assets/backgrounds/battle_background_drowned_barrow.png",
+	"Forest of Old": "res://assets/backgrounds/battle_background_1.png"}
+
+var _g := Gate.new()
+var _run: Node = null
+var _player := {}
+
+
+func ok(cond: bool, what: String) -> void:
+	_g.ok(cond, what)
+
+
+func _initialize() -> void:
+	await process_frame
+	var t0 := Time.get_ticks_msec()
+	print("BATCH KM — FOCUS FIRE's RANGED UNITS, AN ATTACK's RANGE SAID, A BIGGER ATTACK LINE, A TIER ON THE HOVER, ALPHA, THE ART")
+	Engine.max_fps = 0
+	_run = root.get_node("/root/Run")
+	for p in [String(_run.SAVE_PATH), String(Profile.save_path), String(Relics.SAVE_PATH)]:
+		var had := FileAccess.file_exists(p)
+		_player[p] = [had, FileAccess.get_file_as_bytes(p) if had else PackedByteArray()]
+	ok(String(_run.save_path) != String(_run.SAVE_PATH),
+		"§0: this process would write the PLAYER's run save — stopping before anything is written")
+	if String(_run.save_path) == String(_run.SAVE_PATH):
+		_g.report(self)
+		return
+	_fresh_meta()
+	await _s1_focus_fire()
+	await _s2_to_s4_every_kind()
+	await _s5_alpha()
+	await _s6_art()
+	Engine.time_scale = 1.0
+	_s7_the_players_files()
+	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	_g.report(self)
+
+
+func _remove(path: String) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func _fresh_meta() -> void:
+	Profile.save_path = SCRATCH_PROFILE
+	_remove(SCRATCH_PROFILE)
+	Profile.loaded = false
+	Profile.set_flag("run_framing_seen")
+	Profile.set_flag("skill_check_taught")
+	Profile.set_flag("defensive_check_taught")
+	Relics.save_path = SCRATCH_RELICS
+	var f := FileAccess.open(SCRATCH_RELICS, FileAccess.WRITE)
+	f.store_string("[]")
+	f.close()
+	Relics.loaded = false
+	Relics.unlocked = []
+	Relics.load_data()
+
+
+func _new_run(difficulty := "standard") -> void:
+	_run.sim_run = false
+	_run.new_run(SEATS, [], difficulty)
+	_run.specs_chosen = true
+	_run.active = true
+	_run.rune_bag = []
+	_run.pending_rune_drops = []
+	_run.party_runes = []
+	_run.pending_item_offers = []
+	_run.items = {}
+
+
+func _battle(theme: String, kinds: Array, zone := "", difficulty := "standard") -> Node:
+	_new_run(difficulty)
+	if zone != "":
+		_run.zone_name = zone
+	OS.set_environment("DOD_AUTOPLAY", "")
+	OS.set_environment("DOD_ENEMIES_OFF", "1")
+	Gate.enter_battle(self, {"type": "fight", "theme": theme, "enemies": kinds.duplicate()})
+	await Gate.frames(self, 8)
+	Engine.time_scale = 1.0
+	var s: Node = current_scene
+	for u in s.get("heroes") + s.get("enemies"):
+		u.no_cover = 1
+		u.parry_chance = 0.0
+		u.block_chance = -10.0
+		u.crit_bonus = -1.0
+	return s
+
+
+func _end(s: Node) -> void:
+	s.queue_free()
+	await Gate.frames(self, 2)
+
+
+func _body(s: Node, kind: String, nth := 0) -> BattleUnit:
+	var seen := 0
+	for e in s.get("enemies"):
+		if (e as BattleUnit).enemy_kind == kind:
+			if seen == nth:
+				return e
+			seen += 1
+	return null
+
+
+func _logtext(s: Node) -> String:
+	return (s.get("history") as RichTextLabel).get_parsed_text()
+
+
+func _chip(u: BattleUnit, id: String) -> String:
+	var c: Dictionary = u.display_chip(id)
+	return String(c.get("short", "")) if not c.is_empty() else ""
+
+
+func _combo_words(s: Node, theme: String) -> String:
+	return String(((s.get("KJ_COMBOS") as Dictionary)[theme] as Array)[1]).replace("\n", " ")
+
+
+# The declared line and its hover, as the plate draws them, for a move (and a spend beside it, when one is given).
+func _declare(s: Node, u: BattleUnit, ab: Ability, sp: Ability = null) -> Label:
+	var heroes: Array = s.get("heroes")
+	u.intent = {"ability": ab, "target": heroes[0], "turns": 1, "support": false, "message": "", "logs": [],
+		"category": String(s.call("_intent_category", u, ab))}
+	if sp != null:
+		u.intent["spend"] = {"ability": sp}
+	s.call("_refresh_intent_plate", u)
+	return u.get("_intent_label") as Label
+
+
+# ── §1 — FOCUS FIRE ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+func _s1_focus_fire() -> void:
+	print("\n§1 — Focus Fire is every ranged unit's: its words, its aim, its chip, its blow")
+	var s := await _battle("Poison Volley", ["archer", "totemist", "raider"])
+	ok(String(s.get("_kj_combo")) == "Poison Volley", "§1: the fight's combo is '%s', not Poison Volley" % String(s.get("_kj_combo")))
+	var words := _combo_words(s, "Poison Volley")
+	ok(words.contains("Every ranged unit aims at the hero with the most Poison") and words.contains("more from ranged units."),
+		"§1: Focus Fire's words do not name ranged units: '%s'" % words)
+	ok(not words.to_lower().contains("archer"), "§1: Focus Fire's words still name an archer: '%s'" % words)
+	var heroes: Array = s.get("heroes")
+	var marked: BattleUnit = heroes[2]
+	s.call("_apply_status", marked, "poison", 3, 0, 0, _body(s, "archer"))
+	var wrong: Array = []
+	var ranged_n := 0
+	for e in s.get("enemies"):
+		var u: BattleUnit = e
+		var aim: Array = s.call("_kj_aim", u, s.call("_hero_side"))
+		var chipped := u.has_display_chip("kl_combo")
+		if u.is_ranged:
+			ranged_n += 1
+			if aim != [marked] or not chipped:
+				wrong.append("%s (ranged): aim %s, chip %s" % [u.enemy_kind, aim.map(func(h): return h.unit_name), chipped])
+		elif not aim.is_empty() or chipped:
+			wrong.append("%s (melee): aim %s, chip %s" % [u.enemy_kind, aim.map(func(h): return h.unit_name), chipped])
+	print("    ranged bodies %d of %d" % [ranged_n, (s.get("enemies") as Array).size()])
+	ok(ranged_n == 2 and wrong.is_empty(), "§1: Focus Fire's aim or chip is not every ranged body's and no melee body's: %s" % [wrong])
+	var tm := _body(s, "totemist")
+	var rd := _body(s, "raider")
+	var pct: float = s.get("FOCUS_FIRE_PCT")
+	var m_tm: float = s.call("_kj_out_mult", tm, marked, tm.abilities[0])
+	var m_rd: float = s.call("_kj_out_mult", rd, marked, rd.abilities[0])
+	print("    the Totemist's blow on the most poisoned x%.3f, the Raider's x%.3f" % [m_tm, m_rd])
+	ok(is_equal_approx(m_tm, 1.0 + pct), "§1: a ranged mender's blow on the most-poisoned hero is x%.3f, not x%.3f" % [m_tm, 1.0 + pct])
+	ok(is_equal_approx(m_rd, 1.0), "§1: a melee body's blow on the most-poisoned hero is x%.3f, not x1.000" % m_rd)
+	ok(_logtext(s).contains("Focus Fire: %s takes %d%% more from the ranged units, the most poisoned" % [marked.unit_name,
+		int(round(pct * 100))]), "§1: a Focus Fire blow is not said as the ranged units'")
+	await _end(s)
+
+
+# ── §2 to §4 — EVERY KIND: ITS ATTACKS' RANGE, ITS ATTACK LINE, ITS TIER ────────────────────────────────────────────────────
+
+func _s2_to_s4_every_kind() -> void:
+	print("\n§2 — every enemy attack's hover says Ranged or Melee; §3 — the attack line; §4 — the tier on the hover")
+	var kinds: Array = Enemies.kinds()
+	kinds.sort()
+	var range_bad: Array = []
+	var range_n := 0
+	var own_side_n := 0
+	var trims: Array = []
+	var spend_trims := 0
+	var spend_bad: Array = []
+	var lines_n := 0
+	var tier_bad: Array = []
+	var tier_n := 0
+	var font_seen: Array = []
+	var i := 0
+	while i < kinds.size():
+		var group: Array = kinds.slice(i, i + 4)
+		# at Ruin, the highest rung, so the end boss's whole kit is read (`Enemies.config` drops a move above the rung)
+		var s := await _battle("Warband", group, "", "ruin")
+		for e in s.get("enemies"):
+			var u: BattleUnit = e
+			# §4 — the hover's first line, as the plate and the target zone carry it
+			var roles: Array = Enemies.roles(u.enemy_kind)
+			var tag := " (Boss)" if roles.has("boss") else (" (Elite)" if roles.has("elite")
+				else " (Tier %d)" % Enemies.power(u.enemy_kind))
+			var want := u.unit_name + tag
+			var plate_tip := String((u.get("_plate_panel") as Control).tooltip_text).split("\n")[0]
+			var zone_tip := String((u.get("_target_btn") as Control).tooltip_text).split("\n")[0]
+			tier_n += 1
+			if plate_tip != want or zone_tip != want:
+				tier_bad.append("%s: '%s' / '%s', want '%s'" % [u.enemy_kind, plate_tip, zone_tip, want])
+			for ab in u.abilities:
+				var lbl := _declare(s, u, ab)
+				var hover := String(lbl.tooltip_text)
+				var sid := String(ab.applies_status.get("id", ""))
+				var at_heroes: bool = ab.target != Ability.Target.ALLY and (ab.damage > 0 or ab.pressure > 0 or sid != "")
+				var says_r := hover.contains("Ranged attack")
+				var says_m := hover.contains("Melee attack")
+				if at_heroes:
+					range_n += 1
+					if says_r != u.is_ranged or says_m == u.is_ranged:
+						range_bad.append("%s's %s (ranged %s): ranged %s, melee %s" % [u.enemy_kind, ab.display_name, u.is_ranged,
+							says_r, says_m])
+				else:
+					own_side_n += 1
+					if says_r or says_m:
+						range_bad.append("%s's %s aims at its own side and says a range" % [u.enemy_kind, ab.display_name])
+				lines_n += 1
+				if _trimmed(lbl):
+					trims.append("%s's %s" % [u.enemy_kind, ab.display_name])
+				if font_seen.is_empty():
+					# the line's foot, as drawn, against the top of the chip row the plate lays under it (a label grows to its
+					# font's line whatever row it is given, so the row is read where it ends, never off the label's own height)
+					var chips_v: Variant = u.get("_chips_root")
+					font_seen = [lbl.get_theme_font("font"), lbl.get_theme_font_size("font_size"), lbl.position.y + lbl.size.y,
+						(chips_v as Node2D).position.y if chips_v is Node2D else -1.0]
+			for sp in u.abilities:
+				if not String(sp.special).begins_with("malice_"):
+					continue
+				for ab2 in u.abilities:
+					if ab2 == sp:
+						continue
+					var lbl2 := _declare(s, u, ab2, sp)
+					lines_n += 1
+					if _trimmed(lbl2):
+						spend_trims += 1
+						var tip2 := String(lbl2.tooltip_text)
+						if not (tip2.contains("First, free: %s" % sp.display_name) and tip2.contains("Then: %s" % ab2.display_name)):
+							spend_bad.append("%s's %s beside %s" % [u.enemy_kind, ab2.display_name, sp.display_name])
+		await _end(s)
+		i += 4
+	print("    CHECKED %d attacks at the heroes and %d moves at their own side; %d declared lines; %d hover titles of %d kinds" % [
+		range_n, own_side_n, lines_n, tier_n, kinds.size()])
+	ok(range_n > 0 and own_side_n > 0, "§2: the walk read %d attacks and %d own-side moves" % [range_n, own_side_n])
+	ok(range_bad.is_empty(), "§2: an attack's hover does not say its range as its body reads it: %s" % [range_bad.slice(0, 6)])
+	# §3 — the line's font, size and row; no trim
+	var fsize: int = int(font_seen[1]) if font_seen.size() == 4 else 0
+	var font: Variant = font_seen[0] if font_seen.size() == 4 else null
+	var line_foot: float = float(font_seen[2]) if font_seen.size() == 4 else 0.0
+	var chips_top: float = float(font_seen[3]) if font_seen.size() == 4 else -1.0
+	print("    the attack line: size %d, font %s, its foot at %.1f, the chip row at %.1f" % [fsize, str(font), line_foot, chips_top])
+	ok(fsize > KL_INTENT_FONT, "§3: the attack line's size is %d, not larger than KL's %d" % [fsize, KL_INTENT_FONT])
+	ok(font is FontVariation and (font as FontVariation).variation_embolden > 0.0,
+		"§3: the attack line's font is not thickened: %s" % str(font))
+	ok(font is Font and chips_top >= 0.0 and line_foot <= chips_top,
+		"§3: the attack line's row does not hold its font's line: its foot at %.1f, the chip row at %.1f" % [line_foot, chips_top])
+	print("    lines a spend rides, trimmed: %d (each hover names both)" % spend_trims)
+	ok(lines_n > kinds.size() and trims.is_empty(), "§3: %d moves declared alone are trimmed: %s" % [trims.size(), trims.slice(0, 6)])
+	ok(spend_bad.is_empty(), "§3: a trimmed line a spend rides has a hover that does not name both: %s" % [spend_bad.slice(0, 6)])
+	# §4
+	ok(tier_n == kinds.size() and tier_bad.is_empty(), "§4: a hover does not name its kind's tier: %s" % [tier_bad.slice(0, 6)])
+	# §3 — the tallest warbands the recipes field (six bodies, one and two with a Rage bar) stand under the MALICE row and above
+	# the DEBUG menu, each plate under the last
+	for six in [["chief", "raider", "raider", "raider", "raider", "raider"], ["chief", "rimeclad_warlord", "raider", "raider", "raider", "raider"]]:
+		var s6 := await _battle("Warband", six)
+		var span: Vector2 = s6.get("_enemy_stack_span")
+		var head_foot: float = float(s6.get("MALICE_HEAD_Y")) + float(s6.get("MALICE_HEAD_H"))
+		var overlaps := 0
+		var prev_foot := -1.0
+		for e6 in s6.get("enemies"):
+			var pr: Rect2 = (e6.get("_plate_panel") as Control).get_global_rect()
+			if pr.position.y < prev_foot:
+				overlaps += 1
+			prev_foot = pr.end.y
+		print("    six plates, %d with Rage: the stack from %.1f to %.1f, the MALICE row's foot %.0f, %d plates over the last" % [
+			six.count("chief") + six.count("rimeclad_warlord"), span.x, span.y, head_foot, overlaps])
+		ok((s6.get("enemies") as Array).size() == 6 and span.y <= 678.0 - 4.0 + 0.01 and span.x >= head_foot and overlaps == 0,
+			"§3: six plates stand from %.1f to %.1f, not between the MALICE row's foot (%.0f) and the DEBUG menu's top less the gap (674), or overlap (%d)" % [
+			span.x, span.y, head_foot, overlaps])
+		await _end(s6)
+	var s2 := await _battle("Warband", ["raider"])
+	var hero: BattleUnit = (s2.get("heroes") as Array)[0]
+	var hero_tip := String((hero.get("_plate_panel") as Control).tooltip_text).split("\n")[0]
+	ok(hero_tip == hero.unit_name, "§4: a hero's hover opens '%s', not its name alone" % hero_tip)
+	await _end(s2)
+
+
+func _trimmed(lbl: Label) -> bool:
+	var f: Font = lbl.get_theme_font("font")
+	return f.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, lbl.get_theme_font_size("font_size")).x > lbl.size.x
+
+
+# ── §5 — ALPHA ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+func _s5_alpha() -> void:
+	print("\n§5 — Alpha is a tier 3 enemy's: its words, its chip, its blow, its Daze, and the tier read, not the role")
+	var s := await _battle("Monster Den", ["brute", "raider", "hexer"])
+	var words := _combo_words(s, "Monster Den")
+	ok(words.contains("While a tier 3 enemy stands") and words.contains("When the last tier 3 enemy falls"),
+		"§5: Alpha's words do not name a tier 3 enemy: '%s'" % words)
+	ok(not words.to_lower().contains("brute"), "§5: Alpha's words still name a brute: '%s'" % words)
+	var br := _body(s, "brute")
+	var rd := _body(s, "raider")
+	var h: BattleUnit = (s.get("heroes") as Array)[1]
+	var pct: float = s.get("ALPHA_PCT")
+	ok(_chip(rd, "kl_combo") == "+%d%%" % int(round(pct * 100)) and not br.has_display_chip("kl_combo"),
+		"§5: Alpha's chip reads '%s' on the raider and stands %s on the brute" % [_chip(rd, "kl_combo"), br.has_display_chip("kl_combo")])
+	var m: float = s.call("_kj_out_mult", rd, h, rd.abilities[0])
+	ok(is_equal_approx(m, 1.0 + pct), "§5: a raider's blow beside a tier 3 enemy is x%.3f, not x%.3f" % [m, 1.0 + pct])
+	ok(_logtext(s).contains("Alpha: Orc Raider strikes %d%% harder while a tier 3 enemy stands" % int(round(pct * 100))),
+		"§5: an Alpha blow is not said as a tier 3 enemy's")
+	br._die()
+	await Gate.frames(self, 2)
+	ok(rd.has_status("dazed") and _body(s, "hexer").has_status("dazed"), "§5: the last tier 3 enemy fell and the rest are not Dazed")
+	ok(_logtext(s).contains("Alpha: the last tier 3 enemy falls"), "§5: the last tier 3 enemy's fall is not said")
+	await _end(s)
+	# THE TIER, NOT THE ROLE — constructed (every tier-3 kind is a brute today): the Orc Hexer at power 3 for one fight counts,
+	# and the Orc Brute at power 2 does not.
+	var data: Dictionary = Enemies._load()
+	var hexer_p: Variant = (data["hexer"] as Dictionary)["power"]
+	var brute_p: Variant = (data["brute"] as Dictionary)["power"]
+	(data["hexer"] as Dictionary)["power"] = 3
+	(data["brute"] as Dictionary)["power"] = 2
+	var s3 := await _battle("Monster Den", ["brute", "raider", "hexer"])
+	var rd3 := _body(s3, "raider")
+	var hx3 := _body(s3, "hexer")
+	var br3 := _body(s3, "brute")
+	var hexer_counts := _chip(rd3, "kl_combo") == "+%d%%" % int(round(pct * 100)) and not hx3.has_display_chip("kl_combo")
+	var brute_out := br3.has_display_chip("kl_combo")
+	var h3: BattleUnit = (s3.get("heroes") as Array)[1]
+	var m_br3: float = s3.call("_kj_out_mult", br3, h3, br3.abilities[0])
+	var m_hx3: float = s3.call("_kj_out_mult", hx3, h3, hx3.abilities[0])
+	hx3._die()
+	await Gate.frames(self, 2)
+	var dazed3 := rd3.has_status("dazed") and br3.has_status("dazed")
+	(data["hexer"] as Dictionary)["power"] = hexer_p
+	(data["brute"] as Dictionary)["power"] = brute_p
+	ok(hexer_counts, "§5: a tier-3 kind that is no brute does not count for Alpha (the raider's chip '%s', the hexer's %s)" % [
+		_chip(rd3, "kl_combo"), hx3.has_display_chip("kl_combo")])
+	ok(brute_out, "§5: a brute at tier 2 still counts for Alpha (it wears no chip of the rest)")
+	print("    powers changed: the brute's blow x%.3f, the hexer's x%.3f" % [m_br3, m_hx3])
+	ok(is_equal_approx(m_br3, 1.0 + pct), "§5: a brute at tier 2 beside a tier-3 hexer strikes x%.3f, not x%.3f" % [m_br3, 1.0 + pct])
+	ok(is_equal_approx(m_hx3, 1.0), "§5: a tier-3 hexer strikes x%.3f beside a tier-2 brute, not x1.000" % m_hx3)
+	ok(dazed3, "§5: the last tier-3 body (a hexer) fell and the rest are not Dazed")
+	await _end(s3)
+	ok(int(Enemies.power("hexer")) == 2 and int(Enemies.power("brute")) == 3, "§5: the changed powers were not put back")
+
+
+# ── §6 — THE TWO ZONES' OWN ART ──────────────────────────────────────────────────────────────────────────────────────────
+
+func _s6_art() -> void:
+	print("\n§6 — the Frozen Plains and the Drowned Barrow fight on their own art, untinted")
+	for zone in ART:
+		var s := await _battle("Warband", ["raider"], zone)
+		var path := ""
+		var tint := Color(0, 0, 0, 0)
+		var size := Vector2.ZERO
+		for c in s.get_children():
+			if c is Sprite2D and (c as Sprite2D).texture != null \
+					and String((c as Sprite2D).texture.resource_path).contains("backgrounds/"):
+				path = (c as Sprite2D).texture.resource_path
+				tint = (c as Sprite2D).modulate
+				size = (c as Sprite2D).texture.get_size()
+		print("    %s: %s, %s, %s" % [zone, path, str(size), str(tint)])
+		ok(path == String(ART[zone]), "§6: a fight in %s draws '%s', not %s" % [zone, path, ART[zone]])
+		ok(tint == Color.WHITE, "§6: a fight in %s has its art tinted %s" % [zone, str(tint)])
+		ok(size == Vector2(1672, 941), "§6: a fight in %s has art of %s, not 1672x941" % [zone, str(size)])
+		await _end(s)
+	var tints_v: Variant = _run.get("PLACEHOLDER_TINT")
+	var tints: Dictionary = tints_v if tints_v is Dictionary else {}
+	ok(tints.has("The Frozen Plains") and tints.has("The Drowned Barrow"),
+		"§6: the map's and the event screen's tint no longer holds both zones: %s" % [tints.keys()])
+
+
+func _s7_the_players_files() -> void:
+	print("\n§7 — the player's files are as this gate found them")
+	for p in _player:
+		var had: bool = _player[p][0]
+		var bytes: PackedByteArray = _player[p][1]
+		if had:
+			ok(FileAccess.file_exists(p) and FileAccess.get_file_as_bytes(p) == bytes, "§7: %s was rewritten" % p)
+		else:
+			ok(not FileAccess.file_exists(p), "§7: %s was created" % p)
+	_remove(SCRATCH_PROFILE)
+	_remove(SCRATCH_RELICS)

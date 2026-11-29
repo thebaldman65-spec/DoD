@@ -4,6 +4,18 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Focus Fire's ranged units, a tier and a range on the hover, and two zones' own art (Batch KM) — 2026-11-28
+
+**Why Focus Fire reads the range, not the `sniper` role.** The designer asked that it say *ranged unit*. The combo read the `sniper` role, which no healer holds though every healer attacks from range; worded *ranged unit* over that role, its words would have been false. So it reads the flag a parry and Tripwire already read, and the healers and the Stillwrought of a Poison Volley warband join it. The 15% is unchanged.
+
+**Why the range is on the attack's hover.** Whether an enemy's blow can be parried or sets off Tripwire turns on it, and nothing on the screen said so.
+
+**Why Alpha counts the tier, not the brute.** The designer asked that it read *tier 3 enemy*. Every tier-3 kind is a brute and every brute is tier 3, so nothing in a fight moved; counting the tier keeps the words true if the two ever part.
+
+**Why elites and bosses say Elite and Boss, not a number.** The tier rule numbers the ordinary kinds 1 to 3, and the documents name the rest as elites and bosses.
+
+**Why the tint stays on the map.** The designer's pictures are battle backgrounds; the map and event screens draw a tall picture neither zone has, so there the Forest's still stands in, tinted.
+
 ## A passive shows itself, Blood Tribute a passive, and a ready move first (Batch KL) — 2026-11-28
 
 **Why every combo shows itself, not Blood Tribute alone.** The designer played a fight in which Blood Tribute never seemed to fire and Pack Tactics never seemed to work, and asked that *"when something similar to this happens"* the log, a chip and a float say so. A combo is a passive the warband carries: Pack Tactics was working, and nothing on the screen said it. One door serves both kinds, so a passive written later shows itself by going through it.

@@ -17,6 +17,63 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KM — 2026-11-28, FROM `docs/state.md` AS KL LEFT IT (`001e33e`)
+
+*Three closed blocks whose records no gate reads: THE THREE SPINES (answered at JZ; its one record, the ledgers to watch, is `CLAUDE.md`'s rule), TWO SYNC DESELECTIONS (its audit record ruled by JY's ruling 15, the other a wording note that asks nothing) and THE RUNE CHARTER (its mechanical half done and held by `check_em`, its questions settled and archived at JY). KM archived them because the state stood 0.72 KiB under its ceiling (`docs/reports/KM.md`).*
+
+### THE THREE SPINES ARE BUILT AND ALL THREE RATES ARE SET (FU, FV); WHAT IS STILL FLAGGED — **ANSWERED AT JZ (JY's RULINGS 1 AND 7, ACCEPTED AS RECOMMENDED; THE COUNT BUILT AT JZ §4): 5 ARCHIVED, ONE RECORD LEFT**
+
+**GK MADE THEM REACHABLE, AS RUNES.** Each spine is an engine rune — the Rune of the Vanguard, the Invoker and the
+Hierophant, names confirmed at IW §0.1 — and `BattleUnit._sync_engine_switches` is the three switches' one writer, so a hero
+holding one has its switch on and no class carries a spine.
+
+**None of it blocks the next batch.** The machinery is drivable and every number is a named
+constant, so each ruling is a one-line change. Full working and the measurements:
+`docs/reports/FT.md`, for Channel's rate `docs/reports/FU.md` §2, and for Momentum's and Sanctity's
+`docs/reports/FV.md`.
+
+- **AND THE THING TO WATCH RATHER THAN RULE:** all three are LEDGERS — they accumulate, pay while
+  held, and are never consumed, which is `faith_peak`'s shape and the repair BI §1 prescribes.
+  **The day a card or rune SPENDS one of the three, BI §1's antagonism arrives with it**, silently,
+  because a spender reads exactly like a payer until somebody asks what the held half is worth.
+  The rule is in `CLAUDE.md`.
+  *Archived at KM, as it stood.*
+
+### TWO SYNC DESELECTIONS ARE DISPUTED BETWEEN THE REPO AND A BRIEF — **RULED AT JZ (JY's RULING 15: THE REPORTS STAY OUT OF THE SYNC): 1 ARCHIVED, TWO RECORDS LEFT**
+
+**The picker's selection state is not in the repo and no instrument can read it**, so this is the
+one class of question where the tree cannot settle a disagreement. **The reports' entry is ruled at JZ** (JY's ruling 15,
+archived) and recorded on `CLAUDE.md`'s own deselection lines, because a rule contradicted by a ruling
+that lives in a report is a rule a future batch follows.
+
+- **`docs/talent-audit.html` — 165.03 KiB of the 207.63 the two audit documents carry.** FS's brief
+  lists it and `docs/text-audit.html` as *"both ruled and applied"*; this file records that the
+  talent audit **cannot** leave while DN §8 is open, and §8.1.1's own heading reads *"THE CHARTER
+  CONTRADICTS ITSELF ABOUT THOSE 75, AND SOMEBODY HAS TO RULE."* The text audit is genuinely ruled
+  and applied and is not in question. *(answered at JZ — both audits leave the sync, JY's ruling 15)*
+- **AND THE DESELECTION PATTERN ITSELF NEEDS ONE WORD CHANGING.** *"Every `test_batch_*.gd` and
+  `check_*.gd` at the repo ROOT"* leaves **five** suite files selected — `test_runes.gd`,
+  `test_rune_battle.gd`, `test_run_harness.gd`, `gate_fixture.gd` and `suite_fixture.gd`.
+  ***All root `.gd` files*** is the same set with no exception list to remember. This half is a
+  wording fix rather than a ruling.
+  *Archived at KM, as it stood.*
+
+### THE RUNE CHARTER — MECHANICS TAKEN AT EM; ITS DESIGN QUESTIONS SETTLED BY LATER WORK (ARCHIVED AT JY)
+
+**Full evidence: `docs/rune-audit.html` (EJ's audit of all 65 runes and all 135 clauses, generated
+from the data), `docs/reports/EJ.md` (the sizing) and `docs/reports/EM.md` (what was done).**
+**The charter is the designer's:** *runes are disconnected from talents; they are run-specific items
+only, and their purpose is to modify stats and resources, and the mechanics and values of core
+abilities, draft abilities and passives.*
+
+**THE MECHANICAL HALF IS DONE AND `check_em` HOLDS IT.** 56 of the 59 clauses were re-keyed onto
+rune-owned fields; the property *no rune writes a live talent node's counter* is asserted every
+battery, derived from `Talents.tree()` and `runes.json` rather than from a list. **`master.html`,
+`design-notes.md` and `CLAUDE.md` all say so now.** What was not done is archived at JY, settled by later work.
+  *Archived at KM, as it stood.*
+
+---
+
 ## ARCHIVED AT KL — 2026-11-28, FROM `docs/state.md` AS KK LEFT IT (`6c116af`)
 
 *KJ's three questions, answered after KJ and built at KK (KK's RULINGS OWED), two items of FOUND AT JN that KL's Blood Tribute closed, and FOUND AT JS's freeze edges, which KL's Entomb overtook (`docs/reports/KL.md`). Every other line KL touched stays in `docs/state.md`, re-worded in place.*

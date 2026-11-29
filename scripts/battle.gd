@@ -1176,13 +1176,14 @@ const KJ_HEAL_SPECIALS := ["healing_wave", "wild_growth", "totem_pulse"]  # the 
 const COMBINED_ARMS_KINDS := 3                # Warband: the kinds that must stand
 const COMBINED_ARMS_PCT := 0.15               # ... and how much harder the warband's blows land
 const PACK_TACTICS_PCT := 0.08                # Swarm: a skirmisher's or an archer's, for each other body standing
-const ALPHA_PCT := 0.2                        # Monster Den: the rest of the warband while a brute stands
-const ALPHA_DAZE_TURNS := 2                   # ... Dazed when the last brute falls: its holder's next turn (it ticks at its start)
+const ALPHA_TIER := 3                         # Monster Den: the tier whose bodies Alpha counts (the brutes' until KM)
+const ALPHA_PCT := 0.2                        # ... the rest of the warband's, while one of that tier stands
+const ALPHA_DAZE_TURNS := 2                   # ... Dazed when the last of that tier falls: its holder's next turn (it ticks at its start)
 const CURSE_DEBUFFS := 2                      # Cursed Company: the debuffs a hero must carry
 const CURSE_PCT := 0.25                       # ... and how much more it takes from the warband
 const HONOR_GUARD_CUT := 0.4                  # Honor Guard: less the elite takes while a tank stands
 const RITE_TURNS := 4                         # Ritual: the count, in healers' turns
-const FOCUS_FIRE_PCT := 0.15                  # Poison Volley: more the most-poisoned hero takes from archers
+const FOCUS_FIRE_PCT := 0.15                  # Poison Volley: more the most-poisoned hero takes from ranged units
 const STATIC_CHARGES := 3                     # Lightning Storm: the heals that charge the next blow to strike every hero
 const BLOOD_TRIBUTE_PCT := 0.25               # the Orc Bloodcaller's passive: damage and Break on its attacks, each fallen ally (KL)
 const INTERLOCK_CUT := 0.08                   # Guardian Circle: less the warband takes for each tank standing
@@ -1436,18 +1437,16 @@ func _build_arena() -> void:
 	var bg_by_zone := {
 		"Forest of Old": "res://assets/backgrounds/battle_background_1.png",
 		"The Scarlands": "res://assets/backgrounds/battle_background_scarlands.png",
-		# BATCH JS §1 — A PLACEHOLDER, NAMED: the Frozen Plains has no art yet and wears the Forest's.
-		"The Frozen Plains": "res://assets/backgrounds/battle_background_1.png",
-		# BATCH JW §1 — A PLACEHOLDER, NAMED: the Drowned Barrow has no art yet and wears the Forest's.
-		"The Drowned Barrow": "res://assets/backgrounds/battle_background_1.png",
+		# BATCH KM — THEIR OWN ART (the designer's images, 28 November), where JS §1 and JW §1 named the Forest's a placeholder.
+		"The Frozen Plains": "res://assets/backgrounds/battle_background_frozen_plains.png",
+		"The Drowned Barrow": "res://assets/backgrounds/battle_background_drowned_barrow.png",
 	}
 	var zone: String = Run.zone_name if Run.active else "Forest of Old"
 	var tex: Texture2D = load(bg_by_zone.get(zone, bg_by_zone["Forest of Old"]))
 	var art := Sprite2D.new()
 	art.texture = tex
-	# BATCH KL — AND TINTED, so it is not taken for the Forest of Old (the designer read Frozen Plains kinds as the Forest's):
-	# the two zones that wear the Forest's art wear it in their own colour until their art exists (`Run.PLACEHOLDER_TINT`).
-	art.modulate = Run.PLACEHOLDER_TINT.get(zone, Color.WHITE)
+	# BATCH KL tinted the two zones that wore the Forest's art here; since KM each fights on its own (`Run.PLACEHOLDER_TINT`
+	# tints the map's and the event screen's art alone).
 	# Zoomed out as far as the screen allows: the smallest scale that still
 	# fills the 1280x720 view (plus the ±8px screen-shake margin). Any
 	# smaller would show void at the edges. The real fix for oversized
@@ -1482,11 +1481,12 @@ const ENEMY_LAYOUTS := {
 # BATCH IH §6 — PITCHED TO THE PLATES THEY HOLD, so no plate runs into the next (the designer's rule):
 # a hero's plate is 86 px with two resource bars (73 with one), so the heroes' stack steps 90 from
 # 170 — six plates (four heroes and The Pack's two beasts) end at 706, under the turn strip (it ends
-# at 88) and the crest strip above plate 0. An enemy's is 74 — 87 for the two that carry Rage (the
-# Orc Chief, the Ash-Wrought Tyrant) — and a warband never grows mid-fight, so its stack is laid by
+# at 88) and the crest strip above plate 0. An enemy's is 77 since KM's attack line (74 until KM) — 90 for the five that carry Rage (the
+# four elites and the Ash-Wrought Tyrant; two until KH's) — and a warband never grows mid-fight, so its stack is laid by
 # each plate's own height (`_stack_enemy_plates`) from 200, clear of the combat log above (to ~168),
-# with `ENEMY_PLATE_GAP` between: six at 74 end at 664, above the DEBUG button (678) they ran into at
-# 82 from 210. The width is the plate's own (`BattleUnit.PLATE_W`). BATCH KI §1 — the warband's stack stands a column's
+# with `ENEMY_PLATE_GAP` between: six at 74 ended at 664, above the DEBUG button (678) they ran into at
+# 82 from 210; since KM six at 77 would end at 682, so a stack whose foot would pass the button lifts until it clears it
+# (`ENEMY_PLATE_FLOOR`), never above the MALICE row, closing its gaps if it must. The width is the plate's own (`BattleUnit.PLATE_W`). BATCH KI §1 — the warband's stack stands a column's
 # width in from the edge: the Malice column (`MALICE_BAR_W`, `MALICE_BAR_GAP`) runs down its right side.
 const HERO_PLATE_X := 8.0
 const MALICE_BAR_W := 22.0       # the Malice column, its frame included
@@ -1498,6 +1498,8 @@ const ENEMY_PLATE_TOP := 200.0
 const ENEMY_PLATE_GAP := 4.0
 const ENEMY_PLATE_STEP := 80.0  # the provisional pitch a plate is built at, before the stack is laid
 const PLATE_FLOOR := 712.0      # no plate's foot passes this
+const ENEMY_PLATE_FLOOR := 674.0  # BATCH KM — no warband plate's foot passes this: the DEBUG menu's top (678) less the gap
+const ENEMY_PLATE_TOP_MIN := MALICE_HEAD_Y + MALICE_HEAD_H + 2.0  # BATCH KM — nor its top above the MALICE row's foot (176 until KM)
 
 # Specs with their own battle art (everyone else shares the Soldier sheet +
 # slot tint). Values are config overrides; own-art heroes render untinted.
@@ -2657,21 +2659,28 @@ func _make_unit(config: Dictionary, pos: Vector2, tint: Color,
 
 
 # BATCH IH §6 — the warband's plates, laid one under the next by their own heights, so a taller plate
-# (a Rage bar) never runs into the next. From `ENEMY_PLATE_TOP`, lifted only as far as a stack too tall
-# for the screen needs (never above the combat log's foot).
+# (a Rage bar) never runs into the next. From `ENEMY_PLATE_TOP`, lifted only as far as its foot must to clear the DEBUG
+# menu (`ENEMY_PLATE_FLOOR`, since KM; the screen's foot until KM), never above the MALICE row (`ENEMY_PLATE_TOP_MIN`); a
+# stack still too tall closes its gaps (six with two Rage bars stand 1.2 px apart).
 func _stack_enemy_plates() -> void:
 	var total := 0.0
 	for e in enemies:
 		total += (e as BattleUnit).plate_height() + ENEMY_PLATE_GAP
 	total -= ENEMY_PLATE_GAP
 	var y := ENEMY_PLATE_TOP
-	if y + total > PLATE_FLOOR:
-		y = maxf(176.0, PLATE_FLOOR - total)
+	var gap := ENEMY_PLATE_GAP
+	if y + total > ENEMY_PLATE_FLOOR:
+		y = maxf(ENEMY_PLATE_TOP_MIN, ENEMY_PLATE_FLOOR - total)
+		# BATCH KM — a stack still too tall closes its gaps, never under a pixel, before its foot passes the DEBUG menu.
+		if y + total > ENEMY_PLATE_FLOOR and enemies.size() > 1:
+			var km_heights := total - ENEMY_PLATE_GAP * (enemies.size() - 1)
+			gap = maxf(1.0, (ENEMY_PLATE_FLOOR - y - km_heights) / float(enemies.size() - 1))
+			total = km_heights + gap * (enemies.size() - 1)
 	# BATCH KI §1 — where the stack stands, top and foot, for the Malice column beside it.
 	_enemy_stack_span = Vector2(y, y + maxf(total, 0.0))
 	for e2 in enemies:
 		(e2 as BattleUnit).place_plate(Vector2(ENEMY_PLATE_X, y))
-		y += (e2 as BattleUnit).plate_height() + ENEMY_PLATE_GAP
+		y += (e2 as BattleUnit).plate_height() + gap
 
 
 func _hero_plate_pos(slot: int) -> Vector2:
@@ -8434,6 +8443,9 @@ func _intent_hover_text(u: BattleUnit) -> String:
 			lines.append("Hits two allies")
 		else:
 			lines.append("Hits one ally")
+		# BATCH KM — RANGED OR MELEE, SAID ON THE ATTACK (the designer's, 28 November): the body's own `is_ranged`, the flag a
+		# hero's parry and Tripwire read — a melee blow at one hero can be parried, a ranged one only with Deflection.
+		lines.append("Ranged attack" if u.is_ranged else "Melee attack")
 	return "\n".join(lines)
 
 
@@ -10025,11 +10037,11 @@ var _enemy_stack_span := Vector2(ENEMY_PLATE_TOP, ENEMY_PLATE_TOP)  # the warban
 const KJ_COMBOS := {
 	"Warband": ["COMBINED ARMS", "While %d or more kinds of the warband\nstand, its blows deal %d%% more." % [COMBINED_ARMS_KINDS, int(round(COMBINED_ARMS_PCT * 100))]],
 	"Swarm": ["PACK TACTICS", "Each skirmisher and archer of the\nwarband deals %d%% more for every\nother body of it standing." % [int(round(PACK_TACTICS_PCT * 100))]],
-	"Monster Den": ["ALPHA", "While a brute stands, the rest of the\nwarband deal %d%% more. When the last\nbrute falls, the rest are Dazed." % [int(round(ALPHA_PCT * 100))]],
+	"Monster Den": ["ALPHA", "While a tier %d enemy stands, the rest of\nthe warband deal %d%% more. When the last\ntier %d enemy falls, the rest are Dazed." % [ALPHA_TIER, int(round(ALPHA_PCT * 100)), ALPHA_TIER]],
 	"Cursed Company": ["COMPOUNDING CURSE", "A hero carrying %d or more of the\nwarband's debuffs takes %d%% more\nfrom it." % [CURSE_DEBUFFS, int(round(CURSE_PCT * 100))]],
 	"Honor Guard": ["BODYGUARDS", "While a tank of the warband stands\nunbroken, its elite takes %d%% less\nfrom blows." % [int(round(HONOR_GUARD_CUT * 100))]],
 	"Ritual": ["THE RITE", "Counts down on each healer's turn. At\nzero every body of the warband heals to\nfull and the count restarts. A healer\nStunned, Frozen or Broken on its turn\nadds one."],
-	"Poison Volley": ["FOCUS FIRE", "Every archer aims at the hero with the\nmost Poison, and that hero takes %d%%\nmore from archers." % [int(round(FOCUS_FIRE_PCT * 100))]],
+	"Poison Volley": ["FOCUS FIRE", "Every ranged unit aims at the hero with\nthe most Poison, and that hero takes %d%%\nmore from ranged units." % [int(round(FOCUS_FIRE_PCT * 100))]],
 	"Lightning Storm": ["STATIC CHARGE", "Each heal the warband casts adds a\ncharge. At %d its next single blow\nstrikes every hero, and the charges\nclear." % [STATIC_CHARGES]],
 	"Rage Company": ["BLOOD IN THE WATER", "All enemies attack the target with the\nweakest health, regardless of taunts.\nA Singled Out hero still draws them."],
 	"Guardian Circle": ["INTERLOCKED SHIELDS", "The warband takes %d%% less from blows\nfor each tank of it standing." % [int(round(INTERLOCK_CUT * 100))]],
@@ -10183,19 +10195,32 @@ func _kj_has_role(u: BattleUnit, role: String) -> bool:
 	return u != null and not u.is_hero and Enemies.roles(u.enemy_kind).has(role)
 
 
+# BATCH KM — FOCUS FIRE's BODIES ARE THE RANGED ONES (the designer's, 28 November: *"instead us using archer, change it to
+# ranged unit"*): a body of the warband that strikes from range — the flag a hero's parry and Tripwire read of it.
+func _km_ranged(u: BattleUnit) -> bool:
+	return u != null and not u.is_hero and u.is_ranged
+
+
+# BATCH KM — ALPHA's BODY IS A TIER 3 ENEMY (the designer's: *"Make Alpha read tier 3 enemy instead of brute"*): its kind's
+# power, KJ's tier rule, at `ALPHA_TIER`, which its words read too. Every tier-3 kind is a brute and every brute is tier 3, so
+# no fight moved; the words stay true.
+func _km_tier3(u: BattleUnit) -> bool:
+	return u != null and not u.is_hero and u.enemy_kind != "" and Enemies.power(u.enemy_kind) == ALPHA_TIER
+
+
 # A Silenced hero's card other than its basic attack (the hex moves Choking Hex and Stillness).
 func _kj_silenced_from(u: BattleUnit, ab: Ability) -> bool:
 	return u != null and u.is_hero and u.has_status("silenced") and not u.abilities.is_empty() and ab != u.abilities[0]
 
 
-# Who the warband aims at, below a hero's taunt: a Singled Out hero (War Cry), then the recipe's draws — Focus Fire's archers at
-# the most-poisoned hero, and since KL Blood in the Water's whole warband at the weakest hero (the lowest share of its health),
+# Who the warband aims at, below a hero's taunt: a Singled Out hero (War Cry), then the recipe's draws — Focus Fire's ranged
+# units (the archers until KM) at the most-poisoned hero, and since KL Blood in the Water's whole warband at the weakest hero (the lowest share of its health),
 # which no taunt pulls from it (`_choose_enemy_action`; the designer's words and answer 3). Empty: the ordinary pick.
 func _kj_aim(u: BattleUnit, living: Array) -> Array:
 	var singled: Array = living.filter(func(h): return h.has_status("singled_out"))
 	if not singled.is_empty():
 		return singled
-	if _kj_combo == "Poison Volley" and _kj_has_role(u, "sniper"):
+	if _kj_combo == "Poison Volley" and _km_ranged(u):
 		var ff := _kj_focus_fire(living)
 		if ff != null:
 			return [ff]
@@ -10274,18 +10299,18 @@ func _kj_out_mult(body: BattleUnit, hero: BattleUnit, ab: Ability) -> float:
 					_kl_fired(body, "Pack Tactics", "%s strikes %d%% harder, %d of its warband beside it" % [body.unit_name,
 						int(round(PACK_TACTICS_PCT * 100 * (standing.size() - 1))), standing.size() - 1])
 		"Monster Den":
-			if not _kj_has_role(body, "brute") and standing.any(func(e): return _kj_has_role(e, "brute")):
+			if not _km_tier3(body) and standing.any(func(e): return _km_tier3(e)):
 				m *= 1.0 + ALPHA_PCT
-				_kl_fired(body, "Alpha", "%s strikes %d%% harder while a brute stands" % [body.unit_name, int(round(ALPHA_PCT * 100))])
+				_kl_fired(body, "Alpha", "%s strikes %d%% harder while a tier %d enemy stands" % [body.unit_name, int(round(ALPHA_PCT * 100)), ALPHA_TIER])
 		"Cursed Company":
 			if _kj_debuff_count(hero) >= CURSE_DEBUFFS:
 				m *= 1.0 + CURSE_PCT
 				_kl_fired(body, "Compounding Curse", "%s takes %d%% more, carrying %d of the warband's debuffs" % [hero.unit_name,
 					int(round(CURSE_PCT * 100)), _kj_debuff_count(hero)])
 		"Poison Volley":
-			if _kj_has_role(body, "sniper") and _kj_focus_fire(heroes) == hero:
+			if _km_ranged(body) and _kj_focus_fire(heroes) == hero:
 				m *= 1.0 + FOCUS_FIRE_PCT
-				_kl_fired(body, "Focus Fire", "%s takes %d%% more from the archers, the most poisoned" % [hero.unit_name,
+				_kl_fired(body, "Focus Fire", "%s takes %d%% more from the ranged units, the most poisoned" % [hero.unit_name,
 					int(round(FOCUS_FIRE_PCT * 100))])
 	return m
 
@@ -10380,17 +10405,17 @@ func _kj_rite_turn(u: BattleUnit) -> void:
 	_kj_refresh_combo_row()
 
 
-# Alpha: when the last brute of the warband falls, the rest are Dazed.
+# Alpha: when the last tier 3 enemy of the warband falls, the rest are Dazed.
 func _kj_alpha_falls(u: BattleUnit) -> void:
-	if _kj_combo != "Monster Den" or not _kj_has_role(u, "brute"):
+	if _kj_combo != "Monster Den" or not _km_tier3(u):
 		return
 	var rest := _kj_standing().filter(func(e): return e != u)
-	if rest.any(func(e): return _kj_has_role(e, "brute")):
+	if rest.any(func(e): return _km_tier3(e)):
 		return
 	for e in rest:
 		_apply_status(e, "dazed", ALPHA_DAZE_TURNS)
 		_kl_float(e, "Alpha")
-	_log("   → Alpha: the last brute falls, and its warband reels (Dazed)", "#e0a060")
+	_log("   → Alpha: the last tier %d enemy falls, and its warband reels (Dazed)" % ALPHA_TIER, "#e0a060")
 
 
 # The combo's row, left of the MALICE row: its name, and The Rite's count or Static Charge's charges; hover for its words.
@@ -10511,9 +10536,9 @@ func _kl_combo_chip(b: BattleUnit, standing: Array) -> Array:
 				return []
 			now = "+%d%%" % int(round(PACK_TACTICS_PCT * 100 * maxi(standing.size() - 1, 0)))
 		"Monster Den":
-			if _kj_has_role(b, "brute"):
+			if _km_tier3(b):
 				return []
-			now = "+%d%%" % int(round(ALPHA_PCT * 100)) if standing.any(func(e): return _kj_has_role(e, "brute")) else "off"
+			now = "+%d%%" % int(round(ALPHA_PCT * 100)) if standing.any(func(e): return _km_tier3(e)) else "off"
 		"Cursed Company":
 			now = "+%d%%" % int(round(CURSE_PCT * 100))
 		"Honor Guard":
@@ -10526,7 +10551,7 @@ func _kl_combo_chip(b: BattleUnit, standing: Array) -> Array:
 				return []
 			now = "%d" % _kj_rite_left
 		"Poison Volley":
-			if not _kj_has_role(b, "sniper"):
+			if not _km_ranged(b):
 				return []
 			now = "+%d%%" % int(round(FOCUS_FIRE_PCT * 100))
 		"Lightning Storm":
@@ -18238,7 +18263,7 @@ func _on_unit_died(u: BattleUnit) -> void:
 		_surface_if_alone()
 		# BATCH KE §1 — AND A BODY OF THE WARBAND FALLS: the last one standing beside a Rootbound body takes its chip off.
 		_sync_rootbound()
-		# BATCH KJ — ALPHA (Monster Den): when the last brute falls, the rest of the warband is Dazed.
+		# BATCH KJ — ALPHA (Monster Den): when the last tier 3 enemy falls (a brute until KM), the rest of the warband is Dazed.
 		_kj_alpha_falls(u)
 		# BATCH KL — BLOOD TRIBUTE: each Bloodcaller standing takes the fall, said; then every passive's chip reads the field again.
 		for kl_e in enemies:

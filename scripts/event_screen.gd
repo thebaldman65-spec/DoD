@@ -28,9 +28,9 @@ func _draw_screen() -> void:
 	var zone_backgrounds := {
 		"Forest of Old": "res://assets/backgrounds/node_background_forest.png",
 		"The Scarlands": "res://assets/backgrounds/node_background_scarlands.png",
-		# BATCH JS §1 — A PLACEHOLDER, NAMED: the Frozen Plains has no art yet and wears the Forest's.
+		# BATCH JS §1 — A PLACEHOLDER, NAMED: the Frozen Plains has no node art yet and wears the Forest's (its battle art its own since KM).
 		"The Frozen Plains": "res://assets/backgrounds/node_background_forest.png",
-		# BATCH JW §1 — A PLACEHOLDER, NAMED: the Drowned Barrow has no art yet and wears the Forest's.
+		# BATCH JW §1 — A PLACEHOLDER, NAMED: the Drowned Barrow has no node art yet and wears the Forest's (its battle art its own since KM).
 		"The Drowned Barrow": "res://assets/backgrounds/node_background_forest.png",
 	}
 	var art := TextureRect.new()

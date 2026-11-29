@@ -19,7 +19,10 @@
 #   §5  A READY MOVE BEFORE THE BASIC: a body with a move that cools ready uses it, and its basic once that move cools; a move
 #       with no cooldown is mixed with the basic (answer 6).
 #   §6  CINDER CLEAVE AND ENTOMB, DRIVEN: the Cleave strikes two heroes and burns each for 3 turns; Entomb lays one Chilled stack.
-#   §7  THE ZONES ON THE FOREST's ART are tinted in battle.
+#   §7  THE ZONES ON THE FOREST's ART are tinted in battle — since KM a zone on its own battle art wears no tint, every zone
+#       of the order read; the tint still holds both zones for the map's and the event screen's art. Since KM no zone of
+#       the order borrows the Forest's battle art, so the tinted half reads none (printed); `check_km` §6 holds the two zones'
+#       own art (HH §2: the note at both ends).
 #   §8  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player sees the chips and floats in the heat of a
@@ -420,18 +423,34 @@ func _s6_cleave_entomb() -> void:
 # ── §7 — THE ZONES ON THE FOREST's ART ───────────────────────────────────────────────────────────────────────────────────
 
 func _s7_tint() -> void:
-	print("\n§7 — the zones that wear the Forest's art wear their own colour")
+	print("\n§7 — a zone that wears the Forest's battle art wears its own colour there, and a zone on its own art none")
 	var tints_v: Variant = _run.get("PLACEHOLDER_TINT")
 	var tints: Dictionary = tints_v if tints_v is Dictionary else {}
 	ok(tints.has("The Frozen Plains") and tints.has("The Drowned Barrow") and not tints.has("Forest of Old"),
 		"§7: the placeholder tints are %s" % [tints.keys()])
-	var s := await _battle("Warband", ["hailcaster"], "The Frozen Plains")
-	var art_tint := Color.WHITE
-	for c in s.get_children():
-		if c is Sprite2D and (c as Sprite2D).texture != null and (c as Sprite2D).texture.resource_path.contains("battle_background"):
-			art_tint = (c as Sprite2D).modulate
-	ok(art_tint == tints.get("The Frozen Plains", Color.WHITE) and art_tint != Color.WHITE, "§7: a Frozen Plains fight's art is tinted %s" % art_tint)
-	await _end(s)
+	# BATCH KM — the Frozen Plains and the Drowned Barrow fight on their own art (the designer's images, `check_km` §6): the
+	# tint is asked where the Forest's battle art is borrowed, in every zone of the order.
+	var zones: Dictionary = _run.get("ZONE_DEFS")
+	var wrong: Array = []
+	var borrowed_n := 0
+	for z in zones.values():
+		var zone := String((z as Dictionary)["name"])
+		var s := await _battle("Warband", ["raider"], zone)
+		var path := ""
+		var art_tint := Color(0, 0, 0, 0)
+		for c in s.get_children():
+			if c is Sprite2D and (c as Sprite2D).texture != null and (c as Sprite2D).texture.resource_path.contains("battle_background"):
+				path = (c as Sprite2D).texture.resource_path
+				art_tint = (c as Sprite2D).modulate
+		var borrowed := zone != "Forest of Old" and path.ends_with("/battle_background_1.png")
+		if borrowed:
+			borrowed_n += 1
+		var want: Color = tints.get(zone, Color.WHITE) if borrowed else Color.WHITE
+		if path == "" or art_tint != want or (borrowed and want == Color.WHITE):
+			wrong.append("%s: %s at %s" % [zone, path.get_file(), art_tint])
+		await _end(s)
+	print("    %d zones read, %d on the Forest's battle art" % [zones.size(), borrowed_n])
+	ok(zones.size() >= 4 and wrong.is_empty(), "§7: a zone's battle art is tinted against where it comes from: %s" % [wrong])
 
 
 func _s8_the_players_files() -> void:

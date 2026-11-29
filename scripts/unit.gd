@@ -2808,8 +2808,12 @@ const PLATE_NAME_H := 16.0   # Pirata One 11's line
 const PLATE_FACE := Vector2(34, 34)
 const PLATE_FACE_POS := Vector2(4, 18)
 const PLATE_VALUE_FONT := 8
-const PLATE_INTENT_FONT := 9
-const PLATE_INTENT_H := 13.0
+# BATCH KM — THE ATTACK LINE, BIGGER AND BOLDER (the designer's, 28 November: *"make the text on the enemy attack on their
+# nameplate a bit bolder. and bigger"*): 9 and 13 px until KM, its row font 11's measured line (16 px, `CLAUDE.md`'s THE
+# PLATE, MEASURED), and the default font thickened (`_intent_font`).
+const PLATE_INTENT_FONT := 11
+const PLATE_INTENT_H := 16.0
+const PLATE_INTENT_EMBOLDEN := 0.6
 const PLATE_CHIP_H := 12.0
 const PLATE_PAD := 5.0       # the chip row's inset either side
 
@@ -2923,6 +2927,7 @@ func build_plate(root: Node2D) -> void:
 	# starts where the bars do, right of the portrait's column, and takes their width.
 	if not is_hero:
 		_intent_label = Label.new()
+		_intent_label.add_theme_font_override("font", _intent_font())
 		_intent_label.add_theme_font_size_override("font_size", PLATE_INTENT_FONT)
 		_intent_label.add_theme_constant_override("outline_size", 2)
 		_intent_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
@@ -3046,13 +3051,38 @@ func resist_summary() -> String:
 		elif v < -0.005:
 			soft.append("%s +%d%%" % [String(dtype).capitalize(), int(round(-v * 100.0))])
 	if hard.is_empty() and soft.is_empty():
-		return "%s\nNo resistances." % unit_name
-	var text := unit_name
+		return "%s\nNo resistances." % (unit_name + tier_tag())
+	var text := unit_name + tier_tag()
 	if not hard.is_empty():
 		text += "\nResists: %s" % ", ".join(hard)
 	if not soft.is_empty():
 		text += "\nVulnerable: %s damage taken" % ", ".join(soft)
 	return text
+
+
+# BATCH KM — AN ENEMY's TIER, IN PARENTHESES AFTER ITS NAME on its hover card (the designer's, 28 November): tiers 1 to 3 are
+# the kind's power (KJ's tier rule); an elite and a boss say so, the documents' own words. A hero, and a companion, has none.
+func tier_tag() -> String:
+	if is_hero or enemy_kind == "":
+		return ""
+	var km_roles: Array = Enemies.roles(enemy_kind)
+	if km_roles.has("boss"):
+		return " (Boss)"
+	if km_roles.has("elite"):
+		return " (Elite)"
+	return " (Tier %d)" % Enemies.power(enemy_kind)
+
+
+# BATCH KM — the attack line's font: the default one, thickened by `PLATE_INTENT_EMBOLDEN`, made once for every plate.
+static var _intent_font_cache: FontVariation = null
+
+
+static func _intent_font() -> FontVariation:
+	if _intent_font_cache == null:
+		_intent_font_cache = FontVariation.new()
+		_intent_font_cache.base_font = ThemeDB.fallback_font
+		_intent_font_cache.variation_embolden = PLATE_INTENT_EMBOLDEN
+	return _intent_font_cache
 
 
 func _build_target_zone() -> void:
