@@ -2767,8 +2767,8 @@
   "check_km": {
    "kind": "gate",
    "checks": [
-    67,
-    67
+    78,
+    78
    ],
    "checks_obs": 1,
    "fails": [
@@ -2776,7 +2776,7 @@
     0
    ],
    "fails_obs": 1,
-   "note": "**BATCH KN: 45 → 67 (+22), THE DESIGNER's CLEANUP (29 November).** §3's spend lines repaired to the fit: each takes one size down (11 to 10, the plate's floor) or its short form, none trims at the size it is set, every hover names both; §8 new — Pack Tactics' words and chip (skirmishers and snipers, no archer), a Brand's and a Silence's chip through its bearer's turn and on a Fleeting hero, the hover's Fleeting cut, a Blood in the Water body's taunt and the glossary's, Goading Roar's words.  |  **BATCH KM: NEW.** The designer's message of 28 November: §1 Focus Fire every ranged unit's — its words, its aim and chip on every ranged body and no melee one, a ranged mender's blow on the most-poisoned hero 15% harder and said; §2 every kind's every attack at the heroes says Ranged or Melee as its body reads it, a move at its own side neither; §3 the attack line larger than 9 and thickened, its row holding it, no move alone trimmed, a trimmed spend line's hover naming both; §4 every kind's plate and target hover opening with its name and its tier (Tier 1-3, Elite, Boss), a hero's with its name alone; §5 Alpha a tier 3 enemy's — its words, chip, blow and Daze, and the tier read, not the role, by a kind's power changed for one fight; §6 the Frozen Plains and the Drowned Barrow on their own art, untinted, the Forest's on its own, the map's tint holding both; §7 the player's files."
+   "note": "**BATCH KO: 67 → 78 (+11), THE FLEETING WORDS FIX (the designer's pick, 30 November).** §9 new — on a Fleeting fight every kind's every move's hover, alone and beside each spend, counts the bargain's cut on its status line and carries the bargain's words, wrapped, exactly where that line moved or the card's words state two or more turns, a Brand's and a Silence's saying what it binds here; off it neither; Rot Brand's, Choking Hex's and Carrion Mark's by name; on a fight laid Fleeting, every move's status laid and every own-side move whose words state turns cast at the hover's count.  |  **BATCH KN: 45 → 67 (+22), THE DESIGNER's CLEANUP (29 November).** §3's spend lines repaired to the fit: each takes one size down (11 to 10, the plate's floor) or its short form, none trims at the size it is set, every hover names both; §8 new — Pack Tactics' words and chip (skirmishers and snipers, no archer), a Brand's and a Silence's chip through its bearer's turn and on a Fleeting hero, the hover's Fleeting cut, a Blood in the Water body's taunt and the glossary's, Goading Roar's words.  |  **BATCH KM: NEW.** The designer's message of 28 November: §1 Focus Fire every ranged unit's — its words, its aim and chip on every ranged body and no melee one, a ranged mender's blow on the most-poisoned hero 15% harder and said; §2 every kind's every attack at the heroes says Ranged or Melee as its body reads it, a move at its own side neither; §3 the attack line larger than 9 and thickened, its row holding it, no move alone trimmed, a trimmed spend line's hover naming both; §4 every kind's plate and target hover opening with its name and its tier (Tier 1-3, Elite, Boss), a hero's with its name alone; §5 Alpha a tier 3 enemy's — its words, chip, blow and Daze, and the tier read, not the role, by a kind's power changed for one fight; §6 the Frozen Plains and the Drowned Barrow on their own art, untinted, the Forest's on its own, the map's tint holding both; §7 the player's files."
   }
  }
 }

@@ -4,6 +4,12 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## A Fleeting fight's turns, counted in the enemy's intent hover (Batch KO) — 2026-11-30
+
+**Why the move keeps its words and the bargain speaks after them.** A move's words say what it lays in any fight; Fleeting is one fight's bargain. Rewriting each move's number for the fight would be a second copy of every figure, and where the hover has a status line it already counts the exact turns. So the line counts, the words stay, and the bargain's line, read off the modifier, says what this fight takes off — shown only where a line or the words state turns it cuts, so a move it does not touch carries nothing extra.
+
+**Why a Brand and a Silence get a clause of their own.** Their words count the turns they hold a hero, one fewer than the clock the bargain cuts, so the bargain's sum read against their words comes out a turn long; beside them the line says what they hold here instead of leaving the sum to the player.
+
 ## The words match the game: Pack Tactics, a Brand's turns, a taunt, the attack line (Batch KN) — 2026-11-29
 
 **Why Pack Tactics' words changed and its enemies did not.** The designer was asked who should get it and picked the words only: Swarm fights play as before. *Sniper* is the game's own name for the role its code reads, and the chip shows the player which bodies carry it.

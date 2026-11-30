@@ -31,6 +31,11 @@
 #       of a Blood in the Water warband says nothing pulls it, and no glossary line beside it says it must; a Swarm body's
 #       taunt says what it always said; the glossary's taunt says Blood in the Water ignores it; and Goading Roar's words say
 #       its cut pays while his taunt lasts and he stands.
+#   §9  A FLEETING FIGHT's CUT, IN THE HOVER (since KO): on a Fleeting fight every status line of every kind's every move
+#       counts the bargain's cut — a Brand and a Silence the turns they bind, every other status the turns the fight lays it —
+#       and the bargain's own words follow the card's wherever the line moved or the card's words state two or more turns, a
+#       Brand's and a Silence's saying what it binds here; off a Fleeting fight neither moves; and on a fight laid Fleeting from
+#       its start, what the hover counts is what the door lays.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the bigger line as easier, and
 # whether the new art sits well behind the plates — the designer's eye, not a gate's.
@@ -75,6 +80,7 @@ func _initialize() -> void:
 	await _s5_alpha()
 	await _s6_art()
 	await _s8_the_words()
+	await _s9_fleeting_cut()
 	Engine.time_scale = 1.0
 	_s7_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -543,6 +549,226 @@ func _s8_the_words() -> void:
 	var runes := FileAccess.get_file_as_string("res://data/runes.json")
 	ok(runes.contains("less damage while his taunt lasts on them and he stands.") and not runes.contains("while they must attack him"),
 		"§8: Goading Roar's words do not say its cut pays while his taunt lasts and he stands")
+
+
+# ── §9 — A FLEETING FIGHT's CUT, IN THE HOVER (since KO) ─────────────────────────────────────────────────────────────────
+
+# Every kind's every move at Ruin, alone and beside each spend its body can buy, declared off a Fleeting fight and on one: the
+# status line names the data's turns off it and the cut turns on it (a Brand and a Silence the turns they bind), and the
+# bargain's words follow the card's on it exactly where the line moved or the card's words state two or more turns, a Brand's
+# and a Silence's saying what they bind here; off it neither. Then a fight laid Fleeting from its start: what the hover counts
+# is what the door lays — every move's status on a hero, and every own-side move whose words state turns, cast.
+func _s9_fleeting_cut() -> void:
+	print("\n§9 — on a Fleeting fight every status line counts the cut, and the bargain's words follow the card's")
+	var cut := int(_run.FLEETING_TURNS)
+	var fl_cfg: Dictionary = (_run.MODIFIERS as Dictionary)["fleeting"]
+	var note := "%s: %s" % [String(fl_cfg["name"]), String(fl_cfg["desc"])]
+	var core := note.trim_suffix(".")
+	var kinds: Array = Enemies.kinds()
+	kinds.sort()
+	var walked := 0
+	var kinds_seen := {}
+	var lined := 0
+	var moved_n := 0
+	var words_n := 0
+	var noted_n := 0
+	var bound_n := 0
+	var line_bad: Array = []
+	var note_bad: Array = []
+	var width_bad: Array = []
+	var named := {}
+	var i := 0
+	while i < kinds.size():
+		var s := await _battle("Warband", kinds.slice(i, i + 4), "", "ruin")
+		for e in s.get("enemies"):
+			var u: BattleUnit = e
+			kinds_seen[u.enemy_kind] = true
+			var pairs: Array = []
+			for ab in u.abilities:
+				pairs.append([ab, null])
+			for sp in u.abilities:
+				if String(sp.special).begins_with("malice_"):
+					for ab2 in u.abilities:
+						if ab2 != sp:
+							pairs.append([ab2, sp])
+			for pr in pairs:
+				var ab: Ability = pr[0]
+				var sp: Ability = pr[1]
+				_run.pending_modifier = ""
+				var plain := String(_declare(s, u, ab, sp).tooltip_text)
+				_run.pending_modifier = "fleeting"
+				var fleet_raw := String(_declare(s, u, ab, sp).tooltip_text)
+				_run.pending_modifier = ""
+				# the bargain's words wrap at 44, as the Malice row's do: read flattened, every line of them inside the width
+				var flat := plain.replace("\n", " ")
+				var fleet := fleet_raw.replace("\n", " ")
+				walked += 1
+				var who := "%s's %s%s" % [u.enemy_kind, ab.display_name, (" beside %s" % sp.display_name) if sp != null else ""]
+				var sid := String(ab.applies_status.get("id", ""))
+				var turns := int(ab.applies_status.get("turns", 0))
+				var laid := maxi(turns - cut, 1) if turns > 0 else turns
+				var moved := sid != "" and turns > 0 and laid != turns
+				var bearer: bool = sid != "" and BattleUnit.BEARER_TURN_STATUSES.has(sid) and turns > 1
+				if sid != "" and turns > 0:
+					lined += 1
+					var pl_line := _line_of(plain, "Applies")
+					var fl_line := _line_of(fleet_raw, "Applies")
+					var pl_ok := false
+					var fl_ok := false
+					if bearer:
+						pl_ok = pl_line.contains("on that hero's next turn" if turns - 1 == 1 else "on that hero's next %d turns" % (turns - 1))
+						fl_ok = fl_line.contains("which fades before that hero's next turn") if laid - 1 <= 0 else \
+							fl_line.contains("on that hero's next turn" if laid - 1 == 1 else "on that hero's next %d turns" % (laid - 1))
+					else:
+						pl_ok = pl_line.contains(" for %d turn%s" % [turns, "" if turns == 1 else "s"])
+						fl_ok = fl_line.contains(" for %d turn%s" % [laid, "" if laid == 1 else "s"])
+					if not pl_ok or not fl_ok or (moved and pl_line == fl_line):
+						line_bad.append("%s (data %d, %d on Fleeting): '%s' / '%s'" % [who, turns, laid, pl_line, fl_line])
+				var words := ab.description + ("\n" + sp.description if sp != null else "")
+				var states := _names_turns(words)
+				if moved:
+					moved_n += 1
+				if states:
+					words_n += 1
+				if flat.contains(core):
+					note_bad.append("%s: the bargain's words off a Fleeting fight" % who)
+				if fleet.contains(core) != (moved or states):
+					note_bad.append("%s: the bargain's words %s (line moved %s, words state turns %s)" % [who,
+						"present" if fleet.contains(core) else "absent", moved, states])
+				if fleet.contains(core):
+					noted_n += 1
+					# a Brand's or a Silence's: the words say what it binds here, as its line does
+					var want := note
+					if bearer and moved:
+						bound_n += 1
+						var b := laid - 1
+						want = core + (", so here it binds no turn." if b <= 0 else (", so here it binds that hero's next turn." if b == 1
+							else ", so here it binds that hero's next %d turns." % b))
+					if not fleet.contains(want):
+						note_bad.append("%s: the bargain's words are not '%s'" % [who, want])
+					var at := fleet.find(core)
+					var hits := fleet.find(" Hits ")
+					if (ab.description != "" and fleet.find(ab.description.replace("\n", " ")) > at) or (hits != -1 and hits < at):
+						note_bad.append("%s: the bargain's words do not stand after the card's and before the reach" % who)
+					for ln in fleet_raw.split("\n"):
+						if ln != "" and want.contains(ln) and ln.length() > 44:
+							width_bad.append("%s: '%s' (%d)" % [who, ln, ln.length()])
+				if sp == null and ab.display_name in ["Rot Brand", "Choking Hex", "Carrion Mark"]:
+					named[ab.display_name] = fleet_raw
+		await _end(s)
+		i += 4
+	print("    CHECKED %d hovers of %d kinds (%d walked): %d status lines, %d moved on a Fleeting fight, %d whose words state turns, %d noted, %d of them a Brand's or a Silence's" % [
+		walked, kinds.size(), kinds_seen.size(), lined, moved_n, words_n, noted_n, bound_n])
+	for nm in named:
+		print("    %s on a Fleeting fight: %s" % [nm, String(named[nm]).replace("\n", " / ")])
+	ok(walked > 0 and kinds_seen.size() == kinds.size() and lined > 0 and moved_n > 0 and words_n > 0 and noted_n > 0 and bound_n > 0,
+		"§9: the walk read %d hovers of %d of %d kinds, %d status lines, %d moved, %d whose words state turns, %d noted, %d bound" % [
+		walked, kinds_seen.size(), kinds.size(), lined, moved_n, words_n, noted_n, bound_n])
+	ok(line_bad.is_empty(), "§9: %d status lines do not count a Fleeting fight's cut: %s" % [line_bad.size(), line_bad.slice(0, 4)])
+	ok(note_bad.is_empty(), "§9: %d hovers do not carry the bargain's words as they should: %s" % [note_bad.size(),
+		note_bad.slice(0, 4)])
+	ok(width_bad.is_empty(), "§9: %d lines of the bargain's words run past 44 characters: %s" % [width_bad.size(), width_bad.slice(0, 4)])
+	# FOUND AT KN's two, by name: Rot Brand's card says 3 turns, Choking Hex's its next turn, Carrion Mark's line its Doom
+	ok(named.size() == 3, "§9: the premise — Rot Brand, Choking Hex and Carrion Mark were walked: %s" % [named.keys()])
+	var rb := String(named.get("Rot Brand", "")).replace("\n", " ")
+	ok(rb.contains("Applies Branded, which fades before that hero's next turn") and rb.contains("for 3 turns")
+		and rb.find(core + ", so here it binds no turn.") > rb.find("for 3 turns"),
+		"§9: Rot Brand's hover on a Fleeting fight does not say, after its card's words, that it binds no turn here: '%s'" % rb)
+	ok(String(named.get("Choking Hex", "")).replace("\n", " ").contains(core + ", so here it binds no turn."),
+		"§9: Choking Hex's hover on a Fleeting fight does not say it binds no turn here: '%s'" % String(named.get("Choking Hex", "")).replace("\n", " / "))
+	ok(String(named.get("Carrion Mark", "")).contains("Applies Doomed for 1 turn\n") and String(named.get("Carrion Mark", "")).replace("\n", " ").contains(note),
+		"§9: Carrion Mark's hover on a Fleeting fight does not say a Doom laid for one and the bargain's words: '%s'" % String(named.get("Carrion Mark", "")).replace("\n", " / "))
+	await _s9_what_the_door_lays(cut)
+
+
+# A fight laid Fleeting from its start: every body stamped, every move's status laid on a hero at the count the hover says, and
+# every own-side move whose words state turns cast, each status it lays at its words' count cut.
+func _s9_what_the_door_lays(cut: int) -> void:
+	var kinds: Array = Enemies.kinds()
+	kinds.sort()
+	var laid_n := 0
+	var cast_n := 0
+	var unstamped: Array = []
+	var lay_bad: Array = []
+	var cast_bad: Array = []
+	var i := 0
+	while i < kinds.size():
+		_new_run("ruin")
+		_run.pending_modifier = "fleeting"
+		OS.set_environment("DOD_AUTOPLAY", "")
+		OS.set_environment("DOD_ENEMIES_OFF", "1")
+		Gate.enter_battle(self, {"type": "fight", "theme": "Warband", "enemies": kinds.slice(i, i + 4)})
+		await Gate.frames(self, 8)
+		Engine.time_scale = 1.0
+		var s = current_scene
+		var heroes: Array = s.get("heroes")
+		for x in heroes + s.get("enemies"):
+			if (x as BattleUnit).mod_status_turns != -cut:
+				unstamped.append((x as BattleUnit).unit_name)
+		for e in s.get("enemies"):
+			var u: BattleUnit = e
+			for ab in u.abilities:
+				var sid := String(ab.applies_status.get("id", ""))
+				var turns := int(ab.applies_status.get("turns", 0))
+				if sid != "" and turns > 0:
+					var got := -99
+					for h0 in heroes:
+						var h: BattleUnit = h0
+						if h.has_status(sid):
+							h.remove_status(sid)
+						s.call("_apply_status", h, sid, turns, 0, 0, u)
+						if h.has_status(sid):
+							got = int(h.get_status(sid).get("turns", -99))
+							h.remove_status(sid)
+							break
+					laid_n += 1
+					if got != maxi(turns - cut, 1):
+						lay_bad.append("%s's %s: %s laid for %d, the hover's count %d" % [u.enemy_kind, ab.display_name, sid, got, maxi(turns - cut, 1)])
+				elif ab.target == Ability.Target.ALLY and _names_turns(ab.description) and String(ab.special) != "":
+					var n := _turn_count(ab.description)
+					for x in s.get("enemies"):
+						for st in ((x as BattleUnit).statuses as Array).duplicate():
+							if int((st as Dictionary).get("turns", 0)) > 0:
+								(x as BattleUnit).remove_status(String((st as Dictionary).get("id", "")))
+					# the caster stands at 1 health, the lowest any move's own condition asks (Submerge's: under half)
+					var hp0 := u.hp
+					u.hp = 1
+					await s._resolve_special(u, ab, u, "good", 1.0)
+					u.hp = hp0
+					var seen := 0
+					for x in s.get("enemies"):
+						for st in ((x as BattleUnit).statuses as Array):
+							var t := int((st as Dictionary).get("turns", 0))
+							if t > 0:
+								seen += 1
+								if t != maxi(n - cut, 1):
+									cast_bad.append("%s's %s: %s on %s for %d, its words' %d cut to %d" % [u.enemy_kind, ab.display_name,
+										String((st as Dictionary).get("id", "")), (x as BattleUnit).unit_name, t, n, maxi(n - cut, 1)])
+					cast_n += 1
+					if seen == 0:
+						cast_bad.append("%s's %s laid nothing" % [u.enemy_kind, ab.display_name])
+		await _end(s)
+		i += 4
+	_run.pending_modifier = ""
+	print("    a fight laid Fleeting: %d statuses laid on a hero, %d own-side moves cast" % [laid_n, cast_n])
+	ok(laid_n > 0 and cast_n > 0 and unstamped.is_empty(), "§9: the fight laid Fleeting read %d laid and %d cast, unstamped %s" % [
+		laid_n, cast_n, unstamped.slice(0, 4)])
+	ok(lay_bad.is_empty(), "§9: %d statuses a move lays on a Fleeting fight are not the hover's count: %s" % [lay_bad.size(), lay_bad.slice(0, 4)])
+	ok(cast_bad.is_empty(), "§9: %d own-side moves on a Fleeting fight do not lay their words' turns cut: %s" % [cast_bad.size(), cast_bad.slice(0, 4)])
+
+
+# Do words state a count of two or more turns, and the first such count.
+func _names_turns(t: String) -> bool:
+	return _turn_count(t) >= 2
+
+
+func _turn_count(t: String) -> int:
+	var re := RegEx.new()
+	re.compile("(\\d+)\\s+turns?\\b")
+	for m in re.search_all(t):
+		if int(m.get_string(1)) >= 2:
+			return int(m.get_string(1))
+	return 0
 
 
 func _line_of(t: String, head: String) -> String:

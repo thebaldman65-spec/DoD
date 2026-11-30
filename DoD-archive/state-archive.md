@@ -17,6 +17,20 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KO — 2026-11-30, FROM `docs/state.md` AS KN LEFT IT (`a3f25bd`)
+
+*One FOUND block KO's work closed whole: FOUND AT KN (Rot Brand's card on a Fleeting fight, its words kept by KO's reading 2 and the hover saying after them, since KO, that it binds no turn there; every other status's hover saying the data's turns there, each counting the cut since KO). KO archived it because its items are done and the state stood 0.34 KiB under its ceiling (`docs/reports/KO.md`).*
+
+### FOUND AT KN AND NOT FIXED
+
+- **ROT BRAND's CARD SAYS 3 TURNS ON A FLEETING FIGHT, WHERE IT BINDS NONE**: the hover's line says it fades (since KN), and the
+  data's description below it still reads *for 3 turns*; Choking Hex's and Stillness's *on that hero's next turn* likewise.
+- **EVERY OTHER STATUS's HOVER SAYS THE DATA's TURNS ON A FLEETING FIGHT**: *Applies Doomed for 2 turns*, laid for one; KN
+  counts the cut for a Brand and a Silence alone.
+  *Archived at KO, both items closed by KO's work.*
+
+---
+
 ## ARCHIVED AT KN — 2026-11-29, FROM `docs/state.md` AS KM LEFT IT (`72c17d1`)
 
 *Two FOUND blocks KN's work closed whole: FOUND AT KM (Pack Tactics' archer, its words sniper since KN; the spend line's trim, the line fitted since KN) and FOUND AT KK (a Brand's and a Silence's chip counting the clock, and the hover's count on a Fleeting fight, each saying the turns bound since KN, the Silence's own words naming no turn). KN archived them because their items are done and the state stood 2.25 KiB under its ceiling (`docs/reports/KN.md`).*

@@ -8412,31 +8412,53 @@ func _intent_hover_text(u: BattleUnit) -> String:
 	if cd_n > 0:
 		lines.append("Cooldown: %d turn%s" % [cd_n, "" if cd_n == 1 else "s"])
 	var sid := String(ab.applies_status.get("id", ""))
+	# BATCH KO — A FLEETING FIGHT's CUT, COUNTED FOR EVERY STATUS THE HOVER NAMES (KN counted it for a Brand and a Silence
+	# alone): the turns the bargain takes off every status laid (`BattleUnit.add_status`, never under one; a battle-long one
+	# untouched), read off the fight's bargain as KN read it — never off the target, which the hover never names (HZ §1a).
+	var ko_cut: int = Run.FLEETING_TURNS if _active_modifier() == "fleeting" else 0
+	var ko_moved := false
+	var ko_bound := -1
 	if sid != "":
 		var st_line := "Applies %s" % (String(STATUS_INFO[sid][0]) if STATUS_INFO.has(sid)
 			else sid.capitalize())
 		var st_turns := int(ab.applies_status.get("turns", 0))
+		var ko_laid := maxi(st_turns - ko_cut, 1) if st_turns > 0 else st_turns
+		ko_moved = ko_laid != st_turns
 		# BATCH KJ, KK — a Silence and a Brand bind their bearer's own turns, one fewer than they are laid for (a clock ticks
 		# before its bearer acts), and the line says the turns bound, as the card does — never the laid count beside it.
 		# BATCH KN — counted as a hero's clock lays it: Fleeting's cut (`BattleUnit.add_status`, never under one), read off the
 		# fight's bargain (`_active_modifier`), which stamps every body alike — never off the target, which the hover never names
 		# (HZ §1a) — so a Brand a Fleeting fight lays for one says it binds no turn.
 		if BEARER_TURN_STATUSES.has(sid) and st_turns > 1:
-			var kn_laid := st_turns
-			if _active_modifier() == "fleeting":
-				kn_laid = maxi(st_turns - Run.FLEETING_TURNS, 1)
-			var bound := kn_laid - 1
+			var bound := ko_laid - 1
+			if ko_moved:
+				ko_bound = bound
 			if bound <= 0:
 				st_line += ", which fades before that hero's next turn"
 			else:
 				st_line += " on that hero's next turn" if bound == 1 else " on that hero's next %d turns" % bound
-		elif st_turns > 0:
-			st_line += " for %d turn%s" % [st_turns, "" if st_turns == 1 else "s"]
+		elif ko_laid > 0:
+			st_line += " for %d turn%s" % [ko_laid, "" if ko_laid == 1 else "s"]
 		if ab.status_chance < 1.0:
 			st_line += " (%d%% chance)" % int(round(ab.status_chance * 100.0))
 		lines.append(st_line)
 	if ab.description != "":
 		lines.append(ab.description)
+	# BATCH KO — AND THE BARGAIN's OWN WORDS FOLLOW THE CARD's, where the line above moved or a card's words (the move's, or
+	# a spend's riding it) state turns the bargain cuts: the card says what it lays, the bargain says what this fight takes off —
+	# wrapped at 44 as the Malice row's lines are, since a tooltip does not wrap (FOUND AT JH's chip line). A Brand's and a
+	# Silence's words count the turns they bind, one fewer than the clock the bargain cuts, so beside one the words say what it
+	# binds here, as its line does.
+	if ko_cut > 0 and (ko_moved or _ko_names_turns(ab.description)
+			or (sp_v is Ability and _ko_names_turns((sp_v as Ability).description))):
+		var ko_cfg: Dictionary = Run.MODIFIERS["fleeting"]
+		var ko_note := "%s: %s" % [String(ko_cfg["name"]), String(ko_cfg["desc"])]
+		if ko_bound == 0:
+			ko_note = ko_note.trim_suffix(".") + ", so here it binds no turn."
+		elif ko_bound > 0:
+			ko_note = ko_note.trim_suffix(".") + (", so here it binds that hero's next turn." if ko_bound == 1
+				else ", so here it binds that hero's next %d turns." % ko_bound)
+		lines.append_array(_wrap_words(ko_note))
 	# HOW MANY, never which: the reach of an attack on the heroes. A support aimed at its own
 	# side says its reach in its own description, which is printed above.
 	if ab.target != Ability.Target.ALLY and (ab.damage > 0 or ab.pressure > 0 or sid != ""):
@@ -8457,6 +8479,18 @@ func _intent_hover_text(u: BattleUnit) -> String:
 		# hero's parry and Tripwire read — a melee blow at one hero can be parried, a ranged one only with Deflection.
 		lines.append("Ranged attack" if u.is_ranged else "Melee attack")
 	return "\n".join(lines)
+
+
+# BATCH KO — DO A CARD's WORDS STATE TURNS A FLEETING FIGHT CUTS: a count of two or more before *turn* or *turns* (one is
+# the bargain's floor, so it cuts nothing). *Next turn* and *each turn* carry no count, and the cooldown is a line of its own,
+# never the card's words; a count spelled out (*two turns*) is not read, and no move's words carry one.
+func _ko_names_turns(t: String) -> bool:
+	var re := RegEx.new()
+	re.compile("(\\d+)\\s+turns?\\b")
+	for m in re.search_all(t):
+		if int(m.get_string(1)) >= 2:
+			return true
+	return false
 
 
 # BATCH JQ §3 — THE COOLDOWN OF THE MOVE A BODY HAS DECLARED: what its plate's hover states and what Read the Tell reads,
