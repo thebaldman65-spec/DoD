@@ -2079,6 +2079,7 @@ var _plate_panel: Panel
 var _plate_style: StyleBoxFlat
 var _intent_label: Label   # BATCH BL §1: the declared action, on the plate
 var _plate_active := false # gold border: it's this unit's turn
+var _turn_ticked := false  # BATCH KN: its clock has ticked inside the turn the border marks (`bearer_turn_words`)
 var _plate_hover := false  # light border: hovered / targeted
 var _hp_fill: ColorRect
 var _hp_text: Label
@@ -2814,6 +2815,11 @@ const PLATE_VALUE_FONT := 8
 const PLATE_INTENT_FONT := 11
 const PLATE_INTENT_H := 16.0
 const PLATE_INTENT_EMBOLDEN := 0.6
+# BATCH KN — A LINE TOO LONG FOR ITS ROW AT 11 TAKES ONE SIZE DOWN, 10, AND NO FURTHER, rather than trim (27 of KM's 44 lines a
+# spend rides trimmed at 11): the plate's own rule (II §0.5, the designer's — the next size down is the floor, never a font
+# nobody can read). One still too long takes its short form, the spend's mark alone, as a value drops its parenthetical, and
+# the hover names both.
+const PLATE_INTENT_FONT_MIN := 10
 const PLATE_CHIP_H := 12.0
 const PLATE_PAD := 5.0       # the chip row's inset either side
 
@@ -2955,10 +2961,15 @@ func build_plate(root: Node2D) -> void:
 # never its target. The line takes the mouse only while it has something to say,
 # and it PASSES a click on to the plate, so a click on it during targeting is a
 # click on the plate (`_on_plate_input`).
-func set_intent_plate(text: String, color: Color, detail := "") -> void:
+func set_intent_plate(text: String, color: Color, detail := "", short := "") -> void:
 	if _intent_label == null or not is_instance_valid(_intent_label):
 		return
 	_intent_label.text = text
+	var kn_size := _intent_fit(text)
+	if kn_size < 0 and short != "" and _intent_fit(short) >= 0:
+		_intent_label.text = short
+		kn_size = _intent_fit(short)
+	_intent_label.add_theme_font_size_override("font_size", kn_size if kn_size >= 0 else PLATE_INTENT_FONT_MIN)
 	_intent_label.add_theme_color_override("font_color", color)
 	_intent_label.visible = text != ""
 	_intent_label.tooltip_text = detail if text != "" else ""
@@ -2999,6 +3010,11 @@ func _on_plate_input(ev: InputEvent) -> void:
 func set_plate_active(on: bool) -> void:
 	_plate_active = on
 	_update_plate_border()
+	# BATCH KN — a turn that opens or closes moves which turns a Brand or a Silence still binds, so their chips say it again
+	var kn_was := _turn_ticked
+	_turn_ticked = false
+	if kn_was and statuses.any(func(s): return BEARER_TURN_STATUSES.has(String(s.get("id", "")))):
+		_refresh_chips()
 
 
 func _set_plate_hover(on: bool) -> void:
@@ -3075,6 +3091,16 @@ func tier_tag() -> String:
 
 # BATCH KM — the attack line's font: the default one, thickened by `PLATE_INTENT_EMBOLDEN`, made once for every plate.
 static var _intent_font_cache: FontVariation = null
+
+
+# BATCH KN — the largest size from PLATE_INTENT_FONT down to PLATE_INTENT_FONT_MIN at which the line holds its row, read as the
+# label's own font draws it; -1 where none does.
+func _intent_fit(t: String) -> int:
+	var f := _intent_font()
+	for sz in range(PLATE_INTENT_FONT, PLATE_INTENT_FONT_MIN - 1, -1):
+		if f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x <= _intent_label.size.x:
+			return sz
+	return -1
 
 
 static func _intent_font() -> FontVariation:
@@ -4101,6 +4127,7 @@ func tick_statuses() -> void:
 	# rather than waiting on the clock, so nothing had to be taught the
 	# difference.
 	var burn_held := has_status("slow_burn") or burn_clock_held
+	_turn_ticked = _plate_active
 	# BATCH HS §2 — EVERY INGREDIENT OF A COMPOSITION COUNTS DOWN ITS OWN CLOCK, a
 	# held Burn held there too, and the composition's clock is re-derived as the
 	# shorter of them (`_refresh_chips`). `bases_of` is the entry itself for a status
@@ -4401,6 +4428,8 @@ func _refresh_chips() -> void:
 		var tip := "%s (%s turn%s left)\n%s" % [s.label, s.turns, "" if s.turns == 1 else "s", s.desc]
 		if s.id == "broken" or s.turns < 0:
 			tip = "%s\n%s" % [s.label, s.desc]
+		elif BEARER_TURN_STATUSES.has(String(s.id)):
+			tip = "%s (%s)\n%s" % [s.label, bearer_turn_words(int(s.turns)), s.desc]
 		var cut := status_cut(s) if is_hero and i >= first_cut else ""
 		if cut != "":
 			tip = "%s: %s" % [PLATE_CUT_WORDS[cut], tip]
@@ -4408,7 +4437,8 @@ func _refresh_chips() -> void:
 		# chip's own text doesn't already say the same thing — the highest-
 		# value contextual door into the glossary.
 		var gl_short := Glossary.status_short(String(s.id))
-		if gl_short != "" and gl_short != String(s.desc):
+		# BATCH KN — a Mocked body that nothing pulls says so in its own words, which the glossary's *must attack* would deny
+		if gl_short != "" and gl_short != String(s.desc) and String(s.desc) != MOCKED_UNPULLED_DESC:
 			tip += "\n— %s (see Glossary)" % gl_short
 		x += _draw_chip(String(s.short), s.color, tip, x, float(widths[i]), cut) + 2.0
 	if shown < count:
@@ -4460,6 +4490,26 @@ static func status_cut(s: Dictionary) -> String:
 # BATCH IH §6 — a chip's width is its tag's at the chip's font, with a margin; never under 12.
 const CHIP_FONT_SHORT := 8   # a tag of two letters or fewer
 const CHIP_FONT_LONG := 7
+
+
+# BATCH KN — A BRAND's AND A SILENCE's CHIP SAYS THE TURNS IT BINDS (KK's finding: it read the clock — four on a Brand that
+# binds three — from the moment it landed until the bearer's turn began). A clock ticks at its bearer's turn start, before it
+# acts (`tick_statuses`), so outside its own turn it binds one turn fewer than its clock reads, and inside that turn, its
+# clock ticked, the turn it is in and the rest. The intent hover says the same of the move that lays it (`battle.gd`).
+const BEARER_TURN_STATUSES := ["silenced", "branded"]
+# BATCH KN — a taunt on a body of a Blood in the Water warband, which nothing pulls (`battle._kn_status_desc`)
+const MOCKED_UNPULLED_DESC := "Taunted, but its warband ignores taunts\n(Blood in the Water)."
+
+
+func bearer_turn_words(turns: int) -> String:
+	if _turn_ticked:
+		if turns <= 1:
+			return "this turn"
+		return "this turn and its next" if turns == 2 else "this turn and its next %d" % (turns - 1)
+	var bound := turns - 1
+	if bound <= 0:
+		return "fades before its next turn"
+	return "on its next turn" if bound == 1 else "on its next %d turns" % bound
 
 
 func _chip_width(tag: String) -> float:

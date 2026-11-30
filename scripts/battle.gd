@@ -253,7 +253,7 @@ const STATUS_INFO := {
 	"submerged": ["Submerged", "Su", Color(0.30, 0.50, 0.56), "Beneath the water: no blow, card or\nspell can pick it. It still acts."],
 	"shielded": ["Shielded", "Sh", Color(0.95, 0.65, 0.25), "Takes 25% less strike damage\n(the Hollow Crown's Regalia)."],
 	# BATCH KJ — THE REWORK's STATUSES: four afflictions the warband lays on a hero, three a body of it wears.
-	"silenced": ["Silenced", "Sd", Color(0.70, 0.75, 0.95), "On this hero's next turn, only its\nbasic attack (a Silence)."],
+	"silenced": ["Silenced", "Sd", Color(0.70, 0.75, 0.95), "Only its basic attack, on each turn\nit binds (a Silence)."],
 	"branded": ["Branded", "Bm", Color(0.85, 0.45, 0.35), "Each ability this hero uses costs it\n%d%% of its maximum health (a Brand)." % [int(round(BRAND_PCT * 100))]],
 	"doomed": ["Doomed", "Dm", Color(0.75, 0.35, 0.45), "Every blow of the warband on this\nhero deals %d%% more (Carrion Mark)." % [int(round(MARK_PCT * 100))]],
 	"singled_out": ["Singled Out", "S!", Color(0.95, 0.40, 0.30), "The warband aims every blow it\nreadies at this hero (War Cry); a\ntaunt still draws them."],
@@ -1164,8 +1164,9 @@ const FLANK_MOVES := ["Harrying Bite", "Cinder Flank", "Gang Gore", "Pack Rend"]
 const MARK_PCT := 0.25                        # Doomed (Carrion Mark): more from every blow of the warband on the hero
 const BRAND_PCT := 0.06                       # Branded (Rot Brand): of the hero's maximum health, for each ability it uses
 # The afflictions that bind their bearer's own turns: a status's clock ticks at its bearer's turn start, before it acts, so each
-# binds one turn fewer than it is laid for, and the intent hover says the turns it binds, as the card does (KJ, KK).
-const BEARER_TURN_STATUSES := ["silenced", "branded"]
+# binds one turn fewer than it is laid for, and the intent hover says the turns it binds, as the card does (KJ, KK) — and since
+# KN the chip too (`BattleUnit.bearer_turn_words`), off the one list, the unit's.
+const BEARER_TURN_STATUSES := BattleUnit.BEARER_TURN_STATUSES
 const BODYGUARD_TURNS := 2                    # Shield Guard, Rootguard, Bog Guard: the turns it guards
 const BRACE_TAKEN := 0.5                      # Frozen Stance, Moss Shell: the share of a blow a Hunkered body takes
 const BRACE_STRIKE_FRAC := 0.5                # ... and the share of its basic attack it strikes back with
@@ -1175,7 +1176,7 @@ const KJ_HEAL_SPECIALS := ["healing_wave", "wild_growth", "totem_pulse"]  # the 
 # THE TWELVE RECIPE COMBOS (`Run.THEMES`' names), each the designer's pick and figure.
 const COMBINED_ARMS_KINDS := 3                # Warband: the kinds that must stand
 const COMBINED_ARMS_PCT := 0.15               # ... and how much harder the warband's blows land
-const PACK_TACTICS_PCT := 0.08                # Swarm: a skirmisher's or an archer's, for each other body standing
+const PACK_TACTICS_PCT := 0.08                # Swarm: a skirmisher's or a sniper's, for each other body standing
 const ALPHA_TIER := 3                         # Monster Den: the tier whose bodies Alpha counts (the brutes' until KM)
 const ALPHA_PCT := 0.2                        # ... the rest of the warband's, while one of that tier stands
 const ALPHA_DAZE_TURNS := 2                   # ... Dazed when the last of that tier falls: its holder's next turn (it ticks at its start)
@@ -8417,9 +8418,18 @@ func _intent_hover_text(u: BattleUnit) -> String:
 		var st_turns := int(ab.applies_status.get("turns", 0))
 		# BATCH KJ, KK — a Silence and a Brand bind their bearer's own turns, one fewer than they are laid for (a clock ticks
 		# before its bearer acts), and the line says the turns bound, as the card does — never the laid count beside it.
+		# BATCH KN — counted as a hero's clock lays it: Fleeting's cut (`BattleUnit.add_status`, never under one), read off the
+		# fight's bargain (`_active_modifier`), which stamps every body alike — never off the target, which the hover never names
+		# (HZ §1a) — so a Brand a Fleeting fight lays for one says it binds no turn.
 		if BEARER_TURN_STATUSES.has(sid) and st_turns > 1:
-			var bound := st_turns - 1
-			st_line += " on that hero's next turn" if bound == 1 else " on that hero's next %d turns" % bound
+			var kn_laid := st_turns
+			if _active_modifier() == "fleeting":
+				kn_laid = maxi(st_turns - Run.FLEETING_TURNS, 1)
+			var bound := kn_laid - 1
+			if bound <= 0:
+				st_line += ", which fades before that hero's next turn"
+			else:
+				st_line += " on that hero's next turn" if bound == 1 else " on that hero's next %d turns" % bound
 		elif st_turns > 0:
 			st_line += " for %d turn%s" % [st_turns, "" if st_turns == 1 else "s"]
 		if ab.status_chance < 1.0:
@@ -9156,11 +9166,15 @@ func _refresh_intent_plate(u: BattleUnit) -> void:
 	var detail := _intent_detail(u, u.intent["ability"], cat)
 	var line := "%s %s" % [info[0], detail]
 	# BATCH JL §1 — THE SPEND ON THE SAME LINE, FIRST, as it is bought first: `▲ Rally · → Slash`. The line trims rather than
-	# overrun, and the hover names both.
+	# overrun (since KN only where neither it nor its short form fits one size down), and the hover names both.
 	var sp_ab: Variant = (u.intent.get("spend", {}) as Dictionary).get("ability")
+	# BATCH KN — and the plate takes the line one size down to fit rather than trim it (`set_intent_plate`); where it would
+	# trim even there, it takes the short form, the spend's mark alone before the move, and the hover names both.
+	var kn_short := ""
 	if sp_ab is Ability:
+		kn_short = "%s · %s" % [INTENT_ICONS["bolster"][0], line]
 		line = "%s %s · %s" % [INTENT_ICONS["bolster"][0], (sp_ab as Ability).display_name, line]
-	u.set_intent_plate(line, info[1], _intent_hover_text(u))
+	u.set_intent_plate(line, info[1], _intent_hover_text(u), kn_short)
 
 
 func _enemy_turn(u: BattleUnit) -> void:
@@ -10036,7 +10050,7 @@ var _enemy_stack_span := Vector2(ENEMY_PLATE_TOP, ENEMY_PLATE_TOP)  # the warban
 # BATCH KJ — THE RECIPE's COMBO, by the theme's name: its label on the row beside MALICE and the words on its hover.
 const KJ_COMBOS := {
 	"Warband": ["COMBINED ARMS", "While %d or more kinds of the warband\nstand, its blows deal %d%% more." % [COMBINED_ARMS_KINDS, int(round(COMBINED_ARMS_PCT * 100))]],
-	"Swarm": ["PACK TACTICS", "Each skirmisher and archer of the\nwarband deals %d%% more for every\nother body of it standing." % [int(round(PACK_TACTICS_PCT * 100))]],
+	"Swarm": ["PACK TACTICS", "Each skirmisher and sniper of the\nwarband deals %d%% more for every\nother body of it standing (a chip\nmarks each)." % [int(round(PACK_TACTICS_PCT * 100))]],
 	"Monster Den": ["ALPHA", "While a tier %d enemy stands, the rest of\nthe warband deal %d%% more. When the last\ntier %d enemy falls, the rest are Dazed." % [ALPHA_TIER, int(round(ALPHA_PCT * 100)), ALPHA_TIER]],
 	"Cursed Company": ["COMPOUNDING CURSE", "A hero carrying %d or more of the\nwarband's debuffs takes %d%% more\nfrom it." % [CURSE_DEBUFFS, int(round(CURSE_PCT * 100))]],
 	"Honor Guard": ["BODYGUARDS", "While a tank of the warband stands\nunbroken, its elite takes %d%% less\nfrom blows." % [int(round(HONOR_GUARD_CUT * 100))]],
@@ -12878,8 +12892,9 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 					raw *= 1.0 - 0.05 * sc_r
 			if attacker.has_status("cripple"):
 				raw *= 0.75
-			# BATCH HF — GOADING ROAR: an enemy his taunt binds deals 25% less
-			# damage while it must attack him. The taunt is `mocked`, and its power
+			# BATCH HF — GOADING ROAR: an enemy his taunt holds deals 25% less
+			# damage while the taunt lasts and he stands (since KN a Blood in the Water body's too, which the
+			# taunt does not pull: the cut has always read the taunt, never the pull). The taunt is `mocked`, and its power
 			# is the hero it binds to (100 and up is a companion's roar, never his),
 			# so the bind is read the way the enemy's own target pick reads it; a
 			# taunt on a fallen Warrior binds nobody and cuts nothing. It sits at
@@ -16622,6 +16637,18 @@ func _hold_sync() -> void:
 				_hold_tooltip(u.is_boss))
 
 
+# BATCH KN — A TAUNT's WORDS WHERE BLOOD IN THE WATER REFUSES THE PULL (KL's finding: Mocked's hover promised a pull the combo
+# refuses, `_choose_enemy_action`): a body of a Blood in the Water warband still takes the taunt — Goading Roar's cut still pays
+# on it — but nothing pulls it, so its chip says so. Every other body's Mocked says what it always said.
+const KN_MOCKED_UNPULLED := BattleUnit.MOCKED_UNPULLED_DESC
+
+
+func _kn_status_desc(id: String, target: BattleUnit, desc: String) -> String:
+	if id == "mocked" and _kj_combo == "Rage Company" and target != null and not target.is_hero:
+		return KN_MOCKED_UNPULLED
+	return desc
+
+
 # `force` is the ONE way past the boss immunity, and ONE caller passes it:
 # Pommel Strike's Perfect, on its own target. Batch CR §1 took Snare Trap's
 # perfect off it, and Batch HU §3b stopped Downwind's copy carrying it to a
@@ -16804,6 +16831,11 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 	var hw_thin := id == "poison" and _thin_blood_price(src)
 	if hw_thin:
 		tick = 0
+	# BATCH KN — a taunt Blood in the Water does not pull says so (`_kn_status_desc`); every other status its own words
+	var kn_desc := _kn_status_desc(id, target, String(info[3]))
+	if kn_desc != String(info[3]):
+		info = info.duplicate()
+		info[3] = kn_desc
 	target.add_status(id, info[0], info[1], info[2], eff_turns, info[3], power, tick)
 	if hw_thin:
 		var hw_ps: Dictionary = target.get_status("poison")

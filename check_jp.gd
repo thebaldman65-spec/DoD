@@ -47,6 +47,8 @@ const RUNES_MOVED_SINCE := {
 	"engine_opening_strike": {"name": "Rune of the Skirmisher (core)", "engine": "opening_strike", "desc": "A Hunter engine.", "payload": {}},
 	"eleventh_hour": {"desc": "Ministration heals twice as much on an ally below 25% health."},
 	"triage_ward": {"desc": "Her instant heals can critically strike and mend 3% harder, and 5% of her overhealing is stored for the next Heal."},
+	# BATCH KN — Goading Roar's words, its cut's condition named (the designer's cleanup, 29 November), put back as they stood.
+	"goading_roar": {"desc": "Taunted enemies deal 25% less damage while they must attack him."},
 }
 # BATCH JR — THREE APPEARANCE TAGS MOVED AFTER THIS GATE LANDED (JR §1): the Grave Totem and the Rot Behemoth each took a
 # roster, the Orc Hexer a second role. Each is named here and put back before the digest, so it goes on asking whether

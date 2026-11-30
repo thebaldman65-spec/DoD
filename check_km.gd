@@ -9,10 +9,11 @@
 #       lands `FOCUS_FIRE_PCT` harder and is said, a melee body's does not.
 #   §2  AN ENEMY ATTACK's HOVER SAYS RANGED OR MELEE: every kind's every move aimed at the heroes says the one its body's
 #       `is_ranged` reads, and a move aimed at its own side says neither.
-#   §3  THE ATTACK LINE, BIGGER AND BOLDER: its font is larger than KL's 9 and thickened, its row holds the font's line, no
-#       kind's move declared alone is trimmed by its label, and a line a spend rides that is trimmed has a hover naming both
-#       (JL §1: the line trims rather than overrun); the trimmed spend lines are counted; and the tallest warband's stack (six
-#       plates, one with a Rage bar) ends above the DEBUG menu.
+#   §3  THE ATTACK LINE, BIGGER AND BOLDER: a move's line is set larger than KL's 9 and thickened, its row holds the font's
+#       line, no kind's move declared alone is trimmed by its label; a line a spend rides takes one size down to fit, 10 and
+#       no further (the plate's floor, II §0.5), or its short form, the spend's mark alone (since KN: it trimmed until then,
+#       27 of 44 at 11), so none trims at the size it is set, and every one's hover names both (JL §1); and the tallest
+#       warband's stack (six plates, one with a Rage bar) ends above the DEBUG menu.
 #   §4  THE TIER ON THE HOVER: every kind's plate hover and target hover open with its name and its tier in parentheses —
 #       the kind's power for tiers 1 to 3, *Elite* and *Boss* otherwise — and a hero's with its name alone.
 #   §5  ALPHA IS A TIER 3 ENEMY's: its words name a tier 3 enemy and no brute; its chip, its blow and its Daze read the tier,
@@ -22,6 +23,14 @@
 #       own; the tint dictionary the map and the event screen read still holds both zones (the screens are not drawn here).
 #       It holds `check_kl` §7's battle half since KM (HH §2: the note at both ends).
 #   §7  The player's files are as this gate found them.
+#   §8  THE WORDS MATCH THE GAME (since KN, the designer's cleanup, 29 November): Pack Tactics' words name its skirmishers
+#       and snipers and no archer, and its chip marks exactly those bodies; a Brand's and a Silence's chip says the turns it
+#       binds — before its bearer's turn, inside it once its clock has ticked, after it, and on a Fleeting hero — and its own
+#       words name no turn, while another (an Exposed) says its clock; the intent hover of the move that lays one counts a
+#       Fleeting fight's cut; a taunted body
+#       of a Blood in the Water warband says nothing pulls it, and no glossary line beside it says it must; a Swarm body's
+#       taunt says what it always said; the glossary's taunt says Blood in the Water ignores it; and Goading Roar's words say
+#       its cut pays while his taunt lasts and he stands.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the bigger line as easier, and
 # whether the new art sits well behind the plates — the designer's eye, not a gate's.
@@ -65,6 +74,7 @@ func _initialize() -> void:
 	await _s2_to_s4_every_kind()
 	await _s5_alpha()
 	await _s6_art()
+	await _s8_the_words()
 	Engine.time_scale = 1.0
 	_s7_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -213,6 +223,9 @@ func _s2_to_s4_every_kind() -> void:
 	var trims: Array = []
 	var spend_trims := 0
 	var spend_bad: Array = []
+	var spend_n := 0
+	var spend_sizes := {}
+	var spend_shorts: Array = []
 	var lines_n := 0
 	var tier_bad: Array = []
 	var tier_n := 0
@@ -267,11 +280,16 @@ func _s2_to_s4_every_kind() -> void:
 						continue
 					var lbl2 := _declare(s, u, ab2, sp)
 					lines_n += 1
+					spend_n += 1
+					var sz2: int = lbl2.get_theme_font_size("font_size")
+					spend_sizes[sz2] = int(spend_sizes.get(sz2, 0)) + 1
+					if not lbl2.text.contains(sp.display_name):
+						spend_shorts.append("%s: '%s'" % [u.enemy_kind, lbl2.text])
 					if _trimmed(lbl2):
 						spend_trims += 1
-						var tip2 := String(lbl2.tooltip_text)
-						if not (tip2.contains("First, free: %s" % sp.display_name) and tip2.contains("Then: %s" % ab2.display_name)):
-							spend_bad.append("%s's %s beside %s" % [u.enemy_kind, ab2.display_name, sp.display_name])
+					var tip2 := String(lbl2.tooltip_text)
+					if not (tip2.contains("First, free: %s" % sp.display_name) and tip2.contains("Then: %s" % ab2.display_name)):
+						spend_bad.append("%s's %s beside %s" % [u.enemy_kind, ab2.display_name, sp.display_name])
 		await _end(s)
 		i += 4
 	print("    CHECKED %d attacks at the heroes and %d moves at their own side; %d declared lines; %d hover titles of %d kinds" % [
@@ -289,9 +307,14 @@ func _s2_to_s4_every_kind() -> void:
 		"§3: the attack line's font is not thickened: %s" % str(font))
 	ok(font is Font and chips_top >= 0.0 and line_foot <= chips_top,
 		"§3: the attack line's row does not hold its font's line: its foot at %.1f, the chip row at %.1f" % [line_foot, chips_top])
-	print("    lines a spend rides, trimmed: %d (each hover names both)" % spend_trims)
+	print("    lines a spend rides: %d, set at sizes %s; %d in the short form %s; %d trimmed at the size set" % [spend_n,
+		spend_sizes, spend_shorts.size(), spend_shorts.slice(0, 6), spend_trims])
 	ok(lines_n > kinds.size() and trims.is_empty(), "§3: %d moves declared alone are trimmed: %s" % [trims.size(), trims.slice(0, 6)])
-	ok(spend_bad.is_empty(), "§3: a trimmed line a spend rides has a hover that does not name both: %s" % [spend_bad.slice(0, 6)])
+	ok(spend_n > 0 and spend_trims == 0, "§3: %d of %d lines a spend rides trim at the size they are set" % [spend_trims, spend_n])
+	# the line's sizes: 11, the attack line's, and one size down, 10 (`BattleUnit.PLATE_INTENT_FONT_MIN`, the plate's floor)
+	var size_bad: Array = spend_sizes.keys().filter(func(z): return int(z) < 10 or int(z) > 11)
+	ok(size_bad.is_empty(), "§3: a line a spend rides is set at %s, outside 10 to 11" % [size_bad])
+	ok(spend_bad.is_empty(), "§3: a line a spend rides has a hover that does not name both: %s" % [spend_bad.slice(0, 6)])
 	# §4
 	ok(tier_n == kinds.size() and tier_bad.is_empty(), "§4: a hover does not name its kind's tier: %s" % [tier_bad.slice(0, 6)])
 	# §3 — the tallest warbands the recipes field (six bodies, one and two with a Rage bar) stand under the MALICE row and above
@@ -405,6 +428,128 @@ func _s6_art() -> void:
 	var tints: Dictionary = tints_v if tints_v is Dictionary else {}
 	ok(tints.has("The Frozen Plains") and tints.has("The Drowned Barrow"),
 		"§6: the map's and the event screen's tint no longer holds both zones: %s" % [tints.keys()])
+
+
+
+# ── §8 — THE WORDS MATCH THE GAME ────────────────────────────────────────────────────────────────────────────────────────
+
+# The tooltip of the newest chip on a body's plate whose words hold `word` ("" where none does).
+func _tip(u: BattleUnit, word: String) -> String:
+	var out := ""
+	var root_v: Variant = u.get("_chips_root")
+	if root_v is Node:
+		for c in (root_v as Node).get_children():
+			if c is Control and not (c as Node).is_queued_for_deletion() and String((c as Control).tooltip_text).contains(word):
+				out = String((c as Control).tooltip_text)
+	return out
+
+
+func _s8_the_words() -> void:
+	print("\n§8 — Pack Tactics' words, a Brand's and a Silence's turns, a taunt Blood in the Water refuses")
+	var s := await _battle("Swarm", ["raider", "hexer", "shaman"])
+	ok(String(s.get("_kj_combo")) == "Swarm", "§8: the fight's combo is '%s', not Swarm" % String(s.get("_kj_combo")))
+	var words := _combo_words(s, "Swarm")
+	ok(words.contains("Each skirmisher and sniper of the warband"), "§8: Pack Tactics' words do not name its skirmishers and snipers: '%s'" % words)
+	ok(not words.to_lower().contains("archer"), "§8: Pack Tactics' words still name an archer: '%s'" % words)
+	var chip_bad: Array = []
+	var chipped := 0
+	for e in s.get("enemies"):
+		var u: BattleUnit = e
+		var roles: Array = Enemies.roles(u.enemy_kind)
+		var named: bool = roles.has("skirmisher") or roles.has("sniper")
+		if u.has_display_chip("kl_combo"):
+			chipped += 1
+		if u.has_display_chip("kl_combo") != named:
+			chip_bad.append("%s %s: chip %s" % [u.enemy_kind, roles, u.has_display_chip("kl_combo")])
+	print("    Pack Tactics: '%s'; %d of 3 bodies chipped" % [words, chipped])
+	ok(chipped == 2 and chip_bad.is_empty(), "§8: Pack Tactics' chip does not mark exactly its skirmishers and snipers: %s" % [chip_bad])
+	# a Brand's and a Silence's chip through a turn; an Exposed beside them says its clock
+	var heroes: Array = s.get("heroes")
+	var h: BattleUnit = heroes[0]
+	var hx := _body(s, "hexer")
+	s.call("_apply_status", h, "branded", 4, 0, 0, hx)
+	s.call("_apply_status", h, "silenced", 2, 0, 0, hx)
+	s.call("_apply_status", h, "exposed", 4, 0, 0, hx)
+	await Gate.frames(self, 2)
+	var laid := [_tip(h, "Branded"), _tip(h, "Silenced"), _tip(h, "Exposed")]
+	h.set_plate_active(true)
+	h.tick_statuses()
+	await Gate.frames(self, 2)
+	var inside := [_tip(h, "Branded"), _tip(h, "Silenced")]
+	h.set_plate_active(false)
+	await Gate.frames(self, 2)
+	var after := [_tip(h, "Branded"), _tip(h, "Silenced")]
+	for row in [["laid", laid], ["inside its turn", inside], ["after it", after]]:
+		print("    %s: %s" % [row[0], " | ".join((row[1] as Array).map(func(t): return String(t).get_slice("\n", 0)))])
+	ok(laid[0].contains("Branded (on its next 3 turns)"), "§8: a Brand laid for 4 does not say the 3 turns it binds: '%s'" % laid[0].get_slice("\n", 0))
+	ok(laid[1].contains("Silenced (on its next turn)"), "§8: a Silence laid for 2 does not say the turn it binds: '%s'" % laid[1].get_slice("\n", 0))
+	ok(laid[2].contains("Exposed (4 turns left)"), "§8: an Exposed no longer says its clock: '%s'" % laid[2].get_slice("\n", 0))
+	ok(inside[0].contains("Branded (this turn and its next 2)") and inside[1].contains("Silenced (this turn)"),
+		"§8: inside its bearer's turn a Brand and a Silence do not say the turns they bind: '%s' / '%s'" % [inside[0].get_slice("\n", 0),
+		inside[1].get_slice("\n", 0)])
+	ok(not (laid[1] + inside[1] + after[1]).contains("next turn,") and not (laid[1] + inside[1] + after[1]).contains("On its next turn"),
+		"§8: a Silence's chip still names its next turn below its head: '%s'" % laid[1].replace("\n", " / "))
+	ok(after[0].contains("Branded (on its next 2 turns)") and after[1].contains("Silenced (fades before its next turn)"),
+		"§8: after its bearer's turn a Brand and a Silence do not say the turns they bind: '%s' / '%s'" % [after[0].get_slice("\n", 0),
+		after[1].get_slice("\n", 0)])
+	var fl: BattleUnit = heroes[2]
+	fl.mod_status_turns = -int(_run.FLEETING_TURNS)
+	s.call("_apply_status", fl, "branded", 4, 0, 0, hx)
+	await Gate.frames(self, 2)
+	var fl_tip := _tip(fl, "Branded")
+	ok(fl_tip.contains("Branded (fades before its next turn)"), "§8: a Brand a Fleeting hero takes for 1 does not say it binds no turn: '%s'" % fl_tip.get_slice("\n", 0))
+	fl.mod_status_turns = 0
+	# a taunt on a Swarm body: what it always said
+	s.call("_apply_status", _body(s, "raider"), "mocked", 2, 0, 0, h)
+	await Gate.frames(self, 2)
+	var sw_tip := _tip(_body(s, "raider"), "Mocked")
+	ok(sw_tip.contains("Must attack the taunter.") and not sw_tip.contains("ignores taunts"),
+		"§8: a Swarm body's taunt does not say it must attack the taunter: '%s'" % sw_tip.replace("\n", " / "))
+	await _end(s)
+	# the intent hover of the move that lays a Brand, on a hero and on a Fleeting one
+	var s2 := await _battle("Warband", ["blightcap"])
+	var bc := _body(s2, "blightcap")
+	var rot: Ability = null
+	for ab in bc.abilities:
+		if String(ab.applies_status.get("id", "")) == "branded":
+			rot = ab
+	ok(rot != null, "§8: the premise — the Blightcap carries a move that lays a Brand")
+	if rot != null:
+		var plain := String(_declare(s2, bc, rot).tooltip_text)
+		_run.pending_modifier = "fleeting"
+		var fleet := String(_declare(s2, bc, rot).tooltip_text)
+		_run.pending_modifier = ""
+		print("    %s's hover: '%s'; on a Fleeting hero: '%s'" % [rot.display_name, _line_of(plain, "Applies"), _line_of(fleet, "Applies")])
+		ok(plain.contains("Applies Branded on that hero's next 3 turns"), "§8: a Brand's hover does not say the 3 turns it binds: '%s'" % _line_of(plain, "Applies"))
+		ok(fleet.contains("Applies Branded, which fades before that hero's next turn"),
+			"§8: a Brand's hover on a Fleeting hero does not say it binds no turn: '%s'" % _line_of(fleet, "Applies"))
+	await _end(s2)
+	# a taunt on a body of a Blood in the Water warband
+	var s3 := await _battle("Rage Company", ["chief", "raider", "raider"])
+	ok(String(s3.get("_kj_combo")) == "Rage Company", "§8: the fight's combo is '%s', not Rage Company" % String(s3.get("_kj_combo")))
+	var rc := _body(s3, "raider")
+	s3.call("_apply_status", rc, "mocked", 2, 0, 0, (s3.get("heroes") as Array)[0])
+	await Gate.frames(self, 2)
+	var rc_tip := _tip(rc, "Mocked")
+	print("    a Blood in the Water body's taunt: '%s'" % rc_tip.replace("\n", " / "))
+	ok(rc_tip.contains("ignores taunts") and rc_tip.contains("Blood in the Water"),
+		"§8: a Blood in the Water body's taunt does not say nothing pulls it: '%s'" % rc_tip.replace("\n", " / "))
+	ok(rc_tip != "" and not rc_tip.contains("Must attack the taunter"),
+		"§8: a Blood in the Water body's taunt says it must attack the taunter: '%s'" % rc_tip.replace("\n", " / "))
+	await _end(s3)
+	# the glossary's taunt, and Goading Roar's words
+	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	ok(gloss.contains("A warband with Blood in the Water ignores taunts."), "§8: the glossary's taunt does not say Blood in the Water ignores it")
+	var runes := FileAccess.get_file_as_string("res://data/runes.json")
+	ok(runes.contains("less damage while his taunt lasts on them and he stands.") and not runes.contains("while they must attack him"),
+		"§8: Goading Roar's words do not say its cut pays while his taunt lasts and he stands")
+
+
+func _line_of(t: String, head: String) -> String:
+	for ln in t.split("\n"):
+		if ln.begins_with(head):
+			return ln
+	return ""
 
 
 func _s7_the_players_files() -> void:

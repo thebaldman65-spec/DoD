@@ -930,7 +930,7 @@
 	"goading_roar": {
 		"name": "Goading Roar", "scope": "class:warrior",
 		"price": 150,
-		"desc": "Taunted enemies deal {=@payload.stat.rune_goading_roar*100}% less damage while they must attack him.",
+		"desc": "Enemies he taunts deal {=@payload.stat.rune_goading_roar*100}% less damage while his taunt lasts on them and he stands.",
 		"payload": {"stat": {"rune_goading_roar": 0.25}}
 	},
 	"rending_blows": {

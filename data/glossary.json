@@ -336,7 +336,7 @@
   "term": "Mocked",
   "category": "statuses",
   "short": "Must attack the taunter.",
-  "long": "A mocked enemy can only aim its attacks at whoever taunted it - the Warrior's Mocking Blow and the bear's Guardian's Roar both force the fight onto the sturdiest ally on the field.",
+  "long": "A mocked enemy can only aim its attacks at whoever taunted it - the Warrior's Mocking Blow and the bear's Guardian's Roar both force the fight onto the sturdiest ally on the field. A warband with Blood in the Water ignores taunts.",
   "see_also": []
  },
  {
@@ -621,7 +621,7 @@
   "id": "status_silenced",
   "term": "Silenced",
   "category": "statuses",
-  "short": "On its next turn, only its basic attack.",
+  "short": "Only its basic attack, on each turn it binds.",
   "long": "An affliction the Orc Hexer's Choking Hex and the Stillwrought's Stillness lay on the hero they strike, riding the blow: on that hero's next turn every ability but the basic attack is dark, and the basic attack is the one move left. It is an affliction, so a cleanse lifts it.",
   "see_also": [
    "status_branded",

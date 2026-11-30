@@ -4,6 +4,16 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The words match the game: Pack Tactics, a Brand's turns, a taunt, the attack line (Batch KN) — 2026-11-29
+
+**Why Pack Tactics' words changed and its enemies did not.** The designer was asked who should get it and picked the words only: Swarm fights play as before. *Sniper* is the game's own name for the role its code reads, and the chip shows the player which bodies carry it.
+
+**Why the icon counts the turns bound, not the clock.** A clock ticks at its bearer's turn start, before it acts, so outside that turn it binds one turn fewer than it reads. The player asks how many of the hero's turns it costs, and the attack's hover already answered that; the icon now answers the same, and turns over as the hero's turn opens and closes.
+
+**Why the taunt cards kept their words.** Blood in the Water's own words already say *regardless of taunts*; the exception is told where the player meets it — on the taunted enemy's icon, in the glossary and on the combo — rather than on every card that taunts. Goading Roar's words changed because they named the wrong condition for a cut that still pays.
+
+**Why one size down and then the short form.** The designer's rule for the plate (II §0.5) lets a figure take the next size down and no further, dropping its extra words rather than shrinking past readable; the attack line follows it, so KM's bigger line stays big — 10 at the smallest — and a spend's name is the extra. A second row would make a plate taller and move the warband's stack, which KM fitted between the Malice row and the DEBUG menu.
+
 ## Focus Fire's ranged units, a tier and a range on the hover, and two zones' own art (Batch KM) — 2026-11-28
 
 **Why Focus Fire reads the range, not the `sniper` role.** The designer asked that it say *ranged unit*. The combo read the `sniper` role, which no healer holds though every healer attacks from range; worded *ranged unit* over that role, its words would have been false. So it reads the flag a parry and Tripwire already read, and the healers and the Stillwrought of a Poison Volley warband join it. The 15% is unchanged.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-11-28 (Batch KM &mdash; Focus Fire's ranged units, a tier and a range on the hover, and two zones' own art)</b></p>
+<p align="right"><b>Last updated: 2026-11-29 (Batch KN &mdash; the words match the game: Pack Tactics, a Brand's turns, a taunt, the attack line)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -863,7 +863,7 @@ it strikes). Its chip is <b>Fu</b>.</td></tr>
 <tr><td>Submerged</td><td>Beneath the water: no blow, card, spell or area attack can pick it, and it still acts (for 3 turns; the Fen
 Lurker, once a fight). When the last of its warband that can be picked falls, it surfaces. Its chip is <b>Su</b>.</td></tr>
 <tr><td>Silenced</td><td>On its next turn its basic attack is the one move it has: the Orc Hexer's Choking Hex and the
-Stillwrought's Stillness lay it with their blow (&sect;9). A cleanse lifts it. Its chip is <b>Sd</b>.</td></tr>
+Stillwrought's Stillness lay it with their blow (&sect;9). A cleanse lifts it. Its chip is <b>Sd</b>, and says the turns it still binds, as Branded's does.</td></tr>
 <tr><td>Branded</td><td>Each ability it uses, the basic attack aside, costs it 6% of its maximum health, a price that never fells
 it (laid for 4 turns, its clock ticking at its turn's start, so it pays on its next three; the Blightcap's Rot Brand, &sect;9). A cleanse lifts it. Its chip is <b>Bm</b>.</td></tr>
 <tr><td>Doomed</td><td>Every blow of the warband on it deals 25% more (for 2 turns; the Blight-Speaker's Carrion Mark,
@@ -988,7 +988,7 @@ with a live counter, and released by it (nothing in the game applies it at prese
 survive at 1 HP and the Cleric loses 1 Mercy. She must be holding one when it lands
 (Holy ability, 2 turns).</td></tr>
 <tr><td>Surge</td><td>+20% attack.</td></tr>
-<tr><td>Mocked</td><td>Must attack the Warrior who mocked them.</td></tr>
+<tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip.</td></tr>
 <tr><td>Quick Draw</td><td>All abilities act 50% faster.</td></tr>
 <tr><td>Stunned</td><td>Loses their next turn.</td></tr>
 <tr><td>Shieldwall</td><td>+25% Block chance while the stance holds.</td></tr>
@@ -1132,8 +1132,7 @@ chance), its Break damage, how many heroes it hits and whether its body strikes 
 be parried, a ranged one only by a hero with Deflection, an area blow never) &mdash; <b>never which hero it is aimed at</b>.
 Knowing what an attack does is what decides whether to pre-empt it; knowing whom it will hit would
 turn every defensive decision into arithmetic. <b>A body that has declared a Malice spend beside its move shows both on its
-nameplate, the spend first</b> (&#9650; Rally &middot; &rarr; Smash), and its hover begins <i>First, free</i>; beside most moves' names the line
-trims the move's last letters, and the hover names both whole. The seven categories:</p>
+nameplate, the spend first</b> (&#9650; Rally &middot; &rarr; Smash), and its hover begins <i>First, free</i>; a line too long for its row at 11 takes one size down, 10, and no further (the plate's own rule: a figure takes the next size down and drops what does not fit, never a font nobody can read); one still too long shows the spend's mark alone before the move (&#9650; &middot; &rarr; Smash), and the hover names both whole. The seven categories:</p>
 <table>
 <tr><th>Intent</th><th>Icon</th><th>Meaning</th></tr>
 <tr><td>Strike</td><td>→</td><td>Single-target damage. Shows the ability's name.</td></tr>
@@ -2886,7 +2885,7 @@ own three; <b>Detonating Ward</b> (Nexus Ward) &mdash; when the ward breaks or i
 every enemy the damage it absorbed; <b>Clarity</b> (passive) &mdash; a spell cast with the Mana bar full deals
 50% more strike damage; <b>Profligate</b> (passive, a tradeoff) &mdash; his spells deal 40% more strike damage and cost
 twice the Mana, so a Killing Frost, which strikes by its own rule, costs double and is paid nothing. A spell is an ability with a Mana price, so the free basic attack is not one. <b>Warrior:</b>
-<b>Goading Roar</b> (Mocking Blow) &mdash; an enemy his taunt binds deals 25% less damage;
+<b>Goading Roar</b> (Mocking Blow) &mdash; an enemy he taunts deals 25% less damage while the taunt lasts and he stands, a body of a Blood in the Water warband too, which the taunt does not pull;
 <b>Rending Blows</b> (Crushing Blow) &mdash; Crushing Blow on an enemy already Sundered deepens the Sunder,
 up to three deep: each depth takes 35% of the enemy's armor, so three leave it none; <b>Grudge</b>
 (passive, a tradeoff) &mdash; 40% more damage to the last enemy whose blow reached him and 20% less to every
@@ -3180,7 +3179,7 @@ picked and it guards none already. <b>A brace</b> &mdash; the Icebound Bulwark's
 of its basic attack, its damage and its Break damage alike; a body braces while it is hurt and not braced already. Strike something
 else while it stands braced, strike it from range, or strike it with a spell. <b>The hexers' moves ride their basic blow</b>, its damage and its Break damage
 alike: the Orc Hexer's Choking Hex and the Stillwrought's Stillness leave the hero they strike <b>Silenced</b>, its basic attack the
-one move it has on its next turn; the Blightcap's Rot Brand leaves it <b>Branded</b> for its next 3 turns (laid for 4: its clock ticks before it acts), each ability it uses, the basic
+one move it has on its next turn; the Blightcap's Rot Brand leaves it <b>Branded</b> for its next 3 turns (laid for 4: its clock ticks before it acts; the chip, like the hover, says the turns it still binds &mdash; <i>on its next 3 turns</i>, and inside the hero's own turn <i>this turn and its next 2</i> &mdash; and on a Fleeting fight, which lays it for one, that it fades before the hero's turn), each ability it uses, the basic
 attack aside, costing it 6% of its maximum health, a price that never fells it; and the Blight-Speaker's Carrion Mark leaves it
 <b>Doomed</b> for 2 turns, every blow of the warband on it dealing 25% more. Each is an affliction, so a cleanse lifts it.
 <b>Skullsplitter</b>, the Orc Brute's, is raised one turn and lands the next on the hero it was raised at, while that hero can still
@@ -3303,7 +3302,7 @@ single blow strikes every hero, and the charges clear. <b>A combo shows itself, 
 <table border="1" cellpadding="4">
 <tr><th>Theme</th><th>Gameplay focus</th><th>Role recipe</th><th>Nodes</th><th>Combo (named beside MALICE)</th></tr>
 <tr><td>Warband</td><td>Balanced mix</td><td>skirmishers + snipers + bulwark + mender (≥3 kinds)</td><td>fight</td><td><b>Combined Arms</b>: While 3 or more kinds of the warband stand, its blows deal 15% more.</td></tr>
-<tr><td>Swarm</td><td>Many weak attackers</td><td>≥3 tier-1 units</td><td>fight</td><td><b>Pack Tactics</b>: Each skirmisher and archer of the warband deals 8% more for every other body of it standing.</td></tr>
+<tr><td>Swarm</td><td>Many weak attackers</td><td>≥3 tier-1 units</td><td>fight</td><td><b>Pack Tactics</b>: Each skirmisher and sniper of the warband deals 8% more for every other body of it standing (a chip marks each).</td></tr>
 <tr><td>Monster Den</td><td>Big muscle, small escort</td><td>≥1 brute + skirmishers/hexer/mender</td><td>fight</td><td><b>Alpha</b>: While a tier 3 enemy stands, the rest of the warband deal 20% more. When the last tier 3 enemy falls, the rest are Dazed.</td></tr>
 <tr><td>Cursed Company</td><td>Debuff pressure</td><td>≥2 hexers + guards</td><td>fight</td><td><b>Compounding Curse</b>: A hero carrying 2 or more of the warband's debuffs takes 25% more from it.</td></tr>
 <tr><td>Honor Guard</td><td>Keep the elite alive</td><td>elite + ≥2 bulwarks</td><td>elite</td><td><b>Bodyguards</b>: While a tank of the warband stands unbroken, its elite takes 40% less from blows.</td></tr>
@@ -3371,7 +3370,7 @@ drink off a Ruined enemy, Suffering's heal &mdash; with the vow's heal figure; i
 laid or a Ruined enemy stands. A rune that always pays is read in the hero's numbers and on his Runes panel, not in the row. <b>Hovering a plate (or a body while targeting) shows the unit's resist card</b> — what
 it resists and what it is vulnerable to — so counterplay is never hidden information; an enemy's card opens with its name and <b>its tier in parentheses</b>
 &mdash; <i>Orc Raider (Tier 1)</i>, <i>(Elite)</i> or <i>(Boss)</i>. <b>Hovering an
-enemy's intent line shows what it is about to do</b> (§4.9); the line is set larger than the plate's figures, and bold.
+enemy's intent line shows what it is about to do</b> (§4.9); the line is set larger than the plate's figures, and bold (11; a long one 10).
 <b>The battle UI is deliberately compact</b> (172px plates, 240px log,
 compact action bar and initiative portraits) so the field dominates the screen.
 <b>The acting unit's plate glows with a gold border — that IS the turn

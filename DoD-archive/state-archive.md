@@ -17,6 +17,30 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KN — 2026-11-29, FROM `docs/state.md` AS KM LEFT IT (`72c17d1`)
+
+*Two FOUND blocks KN's work closed whole: FOUND AT KM (Pack Tactics' archer, its words sniper since KN; the spend line's trim, the line fitted since KN) and FOUND AT KK (a Brand's and a Silence's chip counting the clock, and the hover's count on a Fleeting fight, each saying the turns bound since KN, the Silence's own words naming no turn). KN archived them because their items are done and the state stood 2.25 KiB under its ceiling (`docs/reports/KN.md`).*
+
+### FOUND AT KM AND NOT FIXED
+
+- **PACK TACTICS SAYS *ARCHER* OVER THE `sniper` ROLE**, as Focus Fire did: its words name each skirmisher and archer, and its
+  bodies are the two roles, so an Orc Hexer, a Blightcap or an Ash Hurler gets it. The designer named Focus Fire alone.
+- **A SPEND LINE TRIMS MORE AT 11**: 27 of 44 lines a spend rides trim (7 at 9; every kit at Ruin); no move alone does.
+  *Archived at KN, both items closed by KN's work.*
+
+### FOUND AT KK AND NOT FIXED
+
+- **A BRAND's AND A SILENCE's CHIP COUNT THE CLOCK, NOT THE TURNS BOUND** (KK's new text's reader): from the moment Rot Brand or
+  Choking Hex lands until the hero's turn begins, the chip's tooltip reads the laid turns left — four on a Brand that binds three,
+  two on a Silence that binds one — and the turns bound from that turn on (`unit.gd`, the chip's *"turns left"*). The card and the
+  intent hover say the turns bound since KK (the Silence's since KJ); the chip's words are the designer's.
+- **FLEETING TAKES A BRAND's TURNS AND THE HOVER DOES NOT KNOW** (the same reader): Fleeting, stamped on heroes as on the warband,
+  cuts every timed status by its figure, never under one (`unit.add_status`, `mod_status_turns`), so on a Fleeting fight a Brand
+  lands for one and binds none, and a Silence likewise, while the intent hover reads the data's laid count less one.
+  *Archived at KN, both items closed by KN's work.*
+
+---
+
 ## ARCHIVED AT KM — 2026-11-28, FROM `docs/state.md` AS KL LEFT IT (`001e33e`)
 
 *Three closed blocks whose records no gate reads: THE THREE SPINES (answered at JZ; its one record, the ledgers to watch, is `CLAUDE.md`'s rule), TWO SYNC DESELECTIONS (its audit record ruled by JY's ruling 15, the other a wording note that asks nothing) and THE RUNE CHARTER (its mechanical half done and held by `check_em`, its questions settled and archived at JY). KM archived them because the state stood 0.72 KiB under its ceiling (`docs/reports/KM.md`).*

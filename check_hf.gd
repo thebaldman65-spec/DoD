@@ -78,7 +78,7 @@ const HF_RUNES := {
 	"profligate": ["mage", "Profligate", ["PASSIVE", "TRADEOFF"],
 		"His spells deal 40% more strike damage and cost twice the Mana: a Killing Frost costs double and is paid nothing."],
 	"goading_roar": ["warrior", "Goading Roar", ["ABILITY"],
-		"Taunted enemies deal 25% less damage while they must attack him."],
+		"Enemies he taunts deal 25% less damage while his taunt lasts on them and he stands."],
 	"rending_blows": ["warrior", "Rending Blows", ["ABILITY"],
 		"Sunder stacks — each Crushing Blow on an already-Sundered enemy deepens it, up to three times."],
 	"grudge": ["warrior", "Grudge", ["PASSIVE", "TRADEOFF"],
