@@ -347,7 +347,7 @@ var mod_cost_mult := 1.0       # Warded     — read in battle._eff_cost()
 # stay integer arithmetic end to end — see the hold_bd cut it sits beside for
 # why that matters there.
 var mod_bd_mult := 100         # Muffled    — read in take_hit()'s Break block
-var mod_status_turns := 0      # Fleeting   — read in add_status()
+var mod_status_turns := 0      # Fleeting   — read in laid_turns()
 var mod_no_break := false      # Deadened   — read in take_hit()'s Break block
 var mod_no_regen := false      # Thin Air   — read in battle._player_turn()
 var mod_bleed_add := 0         # Bloodletting — read at battle's on-hit bleed
@@ -3684,18 +3684,35 @@ func _dissolve(comp: Dictionary, gone_ids: Array, why: String) -> Dictionary:
 	return survivor
 
 
+# BATCH KP — THE TURNS THIS BODY IS LAID FOR A STATUS ASKED FOR `turns`: Fleeting's cut, never under one, and a
+# battle-long status (a negative count is a permanence flag) untouched. `add_status` lays by it, and the battle log counts
+# by it — a lengthening a source adds at the door reaches only the line the door writes (a Sanctity's turns the door's own,
+# Emberkeep's double the Burn line).
+func laid_turns(turns: int) -> int:
+	if turns > 0:
+		turns = maxi(turns + mod_status_turns, 1)
+	return turns
+
+
+# And those turns as the log words them: *1 turn*, *3 turns*, or *the battle* for a battle-long status.
+static func turns_words(turns: int) -> String:
+	if turns < 0:
+		return "the battle"
+	return "%d turn%s" % [turns, "" if turns == 1 else "s"]
+
+
 # Adds (or refreshes) a status. `short` is the 1-2 char tag shown on the chip.
 # `tick` = damage per turn for DoTs, snapshotted from the applier's Attack.
 func add_status(id: String, label: String, short: String, color: Color, turns: int,
 		desc := "", power := 0, tick := 0) -> void:
-	# Fleeting (Batch AQ): every status applied lasts one turn less, floored at
-	# one. THE ONE read site for mod_status_turns, and it sits here rather than
+	# Fleeting (Batch AQ): every status applied lasts `Run.FLEETING_TURNS` turns less,
+	# floored at one. `laid_turns` above is THE ONE read site for mod_status_turns (KP:
+	# the log counts by it too), and it is called here rather than
 	# in battle._apply_status because plenty of statuses (spec chips, Bracing,
 	# Elusive, the beast's own marks) are added directly. BATTLE-LONG STATUSES
 	# ARE EXEMPT: a negative turn count is a permanence flag, not a duration,
 	# and shortening it would turn a permanent status into a 1-turn one.
-	if turns > 0:
-		turns = maxi(turns + mod_status_turns, 1)
+	turns = laid_turns(turns)
 	# BATCH HS §2 — THE STATUS MAY STAND INSIDE A COMPOSITION, and `_find_status`
 	# finds it there too: its own rule below runs on its own entry (HS §2g), and
 	# `_refresh_chips` re-derives the composition's clock from it.
@@ -5191,8 +5208,8 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 			"Unrelenting Assault: +%d Constitution for\n3 turns (gained by dropping below 25%%\nhealth; at most once every 5 turns)." % con_gain,
 			con_gain)
 		float_text("+%d Constitution" % con_gain, Color(0.7, 0.8, 0.95))
-		_proc_log("Talent: Unrelenting Assault — %s gains +%d Constitution (3 turns)" % [
-			unit_name, con_gain])
+		_proc_log("Talent: Unrelenting Assault — %s gains +%d Constitution (%s)" % [
+			unit_name, con_gain, turns_words(laid_turns(3))])
 	# Second Wind (talent): the first dive below 25% each battle becomes
 	# a turn, not just a scare.
 	if second_wind > 0 and not second_wind_used and was_above_quarter \

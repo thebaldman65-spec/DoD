@@ -4,6 +4,12 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## A Fleeting fight's turns, counted in the battle log (Batch KP) — 2026-11-30
+
+**Why the log counts by the door's cut rather than typing its own.** Every line that said a status's turns printed the figure it asked the door for, which is the figure laid only when nothing shortens or lengthens it. Fleeting shortens every timed status longer than a turn, so the log was wrong on most such lines of a Fleeting fight. The fix is one count — the one the status door lays by — read by the door and by the log, so a rule placed in that count reaches the log too. A lengthening a source adds at the door reaches only the line that door writes: a Sanctity's turns the door's own, Emberkeep's double the Burn line.
+
+**Why a line says what this cast laid, not the clock it finds.** A cast that lands on a longer standing status logs what it laid; the chip shows the clock. A line reports its own cast. Burn's total, Chilled's reset and the Open Line read the clock, as their words say.
+
 ## A Fleeting fight's turns, counted in the enemy's intent hover (Batch KO) — 2026-11-30
 
 **Why the move keeps its words and the bargain speaks after them.** A move's words say what it lays in any fight; Fleeting is one fight's bargain. Rewriting each move's number for the fight would be a second copy of every figure, and where the hover has a status line it already counts the exact turns. So the line counts, the words stay, and the bargain's line, read off the modifier, says what this fight takes off — shown only where a line or the words state turns it cuts, so a move it does not touch carries nothing extra.

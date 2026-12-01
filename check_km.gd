@@ -36,6 +36,14 @@
 #       and the bargain's own words follow the card's wherever the line moved or the card's words state two or more turns, a
 #       Brand's and a Silence's saying what it binds here; off a Fleeting fight neither moves; and on a fight laid Fleeting from
 #       its start, what the hover counts is what the door lays.
+#   §10 A FLEETING FIGHT's TURNS, IN THE LOG (since KP): every log line of the game's scripts that states a count of turns
+#       in figures or number words either counts by the door's own cut (`laid_turns`, which `add_status` lays by, in its
+#       words) or reads a clock, or is named here as a count of something else —
+#       turns consumed or taken off a body, turns held or past, a cooldown's, a clock set without the door; the door's count
+#       is what `add_status` lays, written out on a Fleeting body and off one; and on a fight laid Fleeting, every card with
+#       a special the twelve specs hold is cast at a Good grade, every enemy move's status laid through the door and every
+#       own-side move cast, and each turn count the lines a cast writes ("for N turns", "(N turns)") is a clock that cast
+#       laid. A Perfect's, a talent's and a rune's lines are held by the census alone; *a turn* and *next turn* it cannot read.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the bigger line as easier, and
 # whether the new art sits well behind the plates — the designer's eye, not a gate's.
@@ -81,6 +89,7 @@ func _initialize() -> void:
 	await _s6_art()
 	await _s8_the_words()
 	await _s9_fleeting_cut()
+	await _s10_the_log()
 	Engine.time_scale = 1.0
 	_s7_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -776,6 +785,374 @@ func _line_of(t: String, head: String) -> String:
 		if ln.begins_with(head):
 			return ln
 	return ""
+
+
+# ── §10 — A FLEETING FIGHT's TURNS, IN THE LOG (since KP) ──────────────────────────────────────────────────────────────
+# The log lines that state a count of turns that is not the turns a status is laid for, each by words its line holds, and
+# what it counts.
+const KP_OTHER_COUNTS := {
+	"Detonation consumes": "Burn consumed",
+	"Flamewave stokes": "a stoke's turns, the clock set without the door",
+	"Stoke: %s's Burn goes": "a stoke's clock, set without the door",
+	"Frostbound Hours": "a cooldown",
+	"-turn clock reset": "Chilled's clock, read",
+	"Creeping Death: the wound": "a clock set without the door",
+	"Pounce — %d turns unstruck": "turns unstruck, a rune's count",
+	"Overburn: %d turn%s of Burn consumed": "Burn consumed",
+	"Crusade — the blessing hastens": "a cooldown",
+	"Cinderfall — %d damage": "Burn skimmed",
+	"Winter's Toll — %s has been held": "turns held",
+	"Blink — %d cooldown": "a cooldown",
+	"Funeral Pyre — %d turn%s of Burn": "Burn consumed, or left standing",
+	"Firedraw — %d turn%s of Burn pulled": "Burn taken from other bodies",
+	"Pyre Wake — %d turn%s consumed": "Burn consumed",
+	"Wildfire — %d turn%s of Burn torn": "Burn torn",
+	"Backdraft — +%d turns of Burn": "a stoke's turns, the clock set without the door",
+	"inside %s's %s: its turns %d": "a clock update_status sets, read",
+	"Broken one turn longer": "the Break meter held, no status",
+	"the damage of the last two turns": "turns past",
+	"no healing in the last two turns": "turns past",
+	"she healed in the last two turns": "turns past",
+}
+const KP_FIXTURES := [["warden", "pyromancer", "holy", "beastmaster"], ["berserker", "cryomancer", "inquisitor", "sharpshooter"],
+	["swordmaster", "arcanist", "occultist", "mystic"]]
+
+
+func _s10_the_log() -> void:
+	print("\n§10 — on a Fleeting fight the log says the turns the door laid")
+	var cut := int(_run.FLEETING_TURNS)
+	_s10_census()
+	_s10_the_door(cut)
+	await _s10_heroes(cut)
+	await _s10_enemies(cut)
+
+
+# Every `_log(` call of the game's scripts, joined across its lines: does it state a count of turns, and by what.
+func _s10_census() -> void:
+	var states := RegEx.new()
+	states.compile("(%d|\\d)[ -]?(-|\\s)?turns?\\b|turns?\\)|turn clock|%d turn|\\b(one|two|three|four|five|six|seven|eight) (more )?turns?\\b")
+	var figure := RegEx.new()
+	figure.compile("%d[ -]turns?\\b|%d turn%s|\\b\\d+ turns?\\b|\\b(one|two|three|four|five|six|seven|eight) turns?\\b")
+	var calls := 0
+	var stated := 0
+	var read_n := 0
+	var unsettled: Array = []
+	var hits := {}
+	for k in KP_OTHER_COUNTS:
+		hits[k] = 0
+	for fn in DirAccess.get_files_at("res://scripts"):
+		if not String(fn).ends_with(".gd"):
+			continue
+		var lines := FileAccess.get_file_as_string("res://scripts/" + fn).split("\n")
+		var i := 0
+		while i < lines.size():
+			var ln := String(lines[i])
+			var at := ln.find("_log(")
+			if at < 0 or ln.strip_edges().begins_with("#") or ln.contains("func _log(") or ln.contains("func _proc_log("):
+				i += 1
+				continue
+			var flat := ""
+			var depth := 0
+			var q := ""
+			var j := i
+			var pos := at + 4
+			var done := false
+			while not done and j < lines.size() and j < i + 12:
+				var t := String(lines[j])
+				while pos < t.length():
+					var c := t[pos]
+					flat += c
+					if q != "":
+						if c == "\\":
+							pos += 1
+							if pos < t.length():
+								flat += t[pos]
+						elif c == q:
+							q = ""
+					elif c == "\"" or c == "'":
+						q = c
+					elif c == "(":
+						depth += 1
+					elif c == ")":
+						depth -= 1
+						if depth == 0:
+							done = true
+							break
+					pos += 1
+				flat += " "
+				j += 1
+				pos = 0
+			calls += 1
+			# a call that reads the door's count holds no other turn figure (a second branch, a typed count)
+			if flat.contains("_laid_words(") or flat.contains("turns_words(") or flat.contains("laid_turns("):
+				read_n += 1
+				if figure.search(flat) != null:
+					unsettled.append("%s: %s" % [fn, flat.strip_edges().substr(0, 90)])
+			elif states.search(flat) != null:
+				stated += 1
+				var named := ""
+				for k in KP_OTHER_COUNTS:
+					if flat.contains(k):
+						named = k
+				if named != "":
+					hits[named] = int(hits[named]) + 1
+				else:
+					unsettled.append("%s: %s" % [fn, flat.strip_edges().substr(0, 90)])
+			i = maxi(j, i + 1)
+	var stale: Array = []
+	for k in hits:
+		if int(hits[k]) != 1:
+			stale.append("%s x%d" % [k, int(hits[k])])
+	print("    CHECKED %d log calls: %d read the door's count, %d state another count of turns, named" % [calls, read_n, stated])
+	ok(calls >= 700 and read_n >= 90 and stated >= 18, "§10: the census read %d log calls, %d reading the door's count, %d another count — it has stopped reading" % [calls, read_n, stated])
+	ok(unsettled.is_empty(), "§10: %d log lines state turns and neither read the door's count nor are a named count of something else: %s" % [
+		unsettled.size(), unsettled.slice(0, 3)])
+	ok(stale.is_empty(), "§10: a named count of something else does not match exactly one log line: %s" % [stale])
+
+
+# The door's count is what `add_status` lays, on a Fleeting body and off one, and its words.
+func _s10_the_door(cut: int) -> void:
+	var s := await _battle("Warband", ["raider"])
+	var h: BattleUnit = (s.get("heroes") as Array)[0]
+	var has := h.has_method("laid_turns") and h.has_method("turns_words")
+	var bad: Array = []
+	var words_bad: Array = []
+	# the cut written out for a body three short and one untouched, never the formula: asked -> laid
+	var want := {0: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, -1: -1}, -3: {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 3, -1: -1}}
+	if has:
+		for m in want:
+			h.mod_status_turns = int(m)
+			for t in want[m]:
+				if h.has_status("weakened"):
+					h.remove_status("weakened")
+				h.add_status("weakened", "Weakened", "Wk", Color.WHITE, int(t))
+				var got := int(h.get_status("weakened").get("turns", -99))
+				if got != int(want[m][t]) or got != int(h.call("laid_turns", int(t))):
+					bad.append("mod %d, %d asked: laid %d, the count %d, want %d" % [int(m), int(t), got, int(h.call("laid_turns", int(t))), int(want[m][t])])
+				h.remove_status("weakened")
+		h.mod_status_turns = 0
+		for pr in [[1, "1 turn"], [3, "3 turns"], [-1, "the battle"]]:
+			if String(h.call("turns_words", pr[0])) != String(pr[1]):
+				words_bad.append("%d: %s" % [pr[0], String(h.call("turns_words", pr[0]))])
+	ok(has and bad.is_empty(), "§10: the door's count is not what add_status lays (the count %s): %s" % [
+		"present" if has else "absent", bad.slice(0, 3)])
+	ok(has and words_bad.is_empty(), "§10: the door's count in words is not 1 turn / N turns / the battle: %s" % [words_bad])
+	await _end(s)
+
+
+# The turn counts a cast's lines state, and the clocks on the bodies once it has resolved.
+func _s10_counts(text: String) -> Array:
+	var re := RegEx.new()
+	re.compile("(?:\\bfor |\\bover |\\bafter |\\bburns |\\bnext |half, |/turn, |\\()(\\d+) turns?\\b")
+	var out: Array = []
+	for m in re.search_all(text):
+		out.append([int(m.get_string(1)), text.substr(maxi(m.get_start() - 48, 0), 64).replace("\n", " / ")])
+	return out
+
+
+func _s10_clocks(bodies: Array) -> Dictionary:
+	var out := {}
+	for b in bodies:
+		for st in ((b as BattleUnit).statuses as Array):
+			out[int((st as Dictionary).get("turns", 0))] = String((st as Dictionary).get("id", ""))
+	return out
+
+
+func _s10_clear(bodies: Array) -> void:
+	for b in bodies:
+		for st in ((b as BattleUnit).statuses as Array).duplicate():
+			if int((st as Dictionary).get("turns", 0)) > 0:
+				(b as BattleUnit).remove_status(String((st as Dictionary).get("id", "")))
+
+
+func _s10_log_text(s: Node) -> String:
+	var h = s.get("history")
+	return String((h as RichTextLabel).get_parsed_text()) if h != null else ""
+
+
+# A fight laid Fleeting, three parties holding the twelve specs; every card with a special a spec holds, cast by its hero.
+func _s10_heroes(cut: int) -> void:
+	var specials := {}
+	for ab in Classes.ability_corpus():
+		if String(ab.special) != "":
+			specials[String(ab.special)] = true
+	# THE ONE WALK (`Classes.ability_corpus()`, DA §3): each card with a special, cast once, by the first spec of the three
+	# parties that holds it — on its shelf, in its pool or lineage, among its cards — else by its class's hero (the class's
+	# kit or its draft).
+	var specs: Array = []
+	for fx0 in KP_FIXTURES:
+		specs.append_array(fx0)
+	var owner := {}
+	var cards := {}
+	# (asked here, in a function that returns nothing: a membership read inside the one walk, never a walk of its own)
+	for ab0 in Classes.ability_corpus():
+		var sp0 := String(ab0.special)
+		if sp0 == "" or owner.has(sp0):
+			continue
+		var nm0 := String(ab0.display_name)
+		for spec0 in specs:
+			var held: bool = (Classes.spec_draft_pool(String(spec0)) as Array).has(nm0) \
+				or (Classes.spec_pool(String(spec0)) as Array).has(nm0) or (Gate.lineage_cards(String(spec0)) as Array).has(nm0)
+			for a0 in Classes.spec_abilities(String(spec0)):
+				if a0 != null and a0.display_name == nm0:
+					held = true
+			if held:
+				owner[sp0] = String(spec0)
+				break
+		if not owner.has(sp0):
+			for spec0 in specs:
+				var cls0 := Classes.class_of_spec(String(spec0))
+				var held2: bool = (Classes.draft_pool(cls0) as Array).has(nm0)
+				for a1 in Classes.kit(cls0) + Classes.class_kit(cls0):
+					if a1 != null and a1.display_name == nm0:
+						held2 = true
+				if held2:
+					owner[sp0] = String(spec0)
+					break
+		cards[sp0] = ab0
+	var cast := {}
+	var read_n := 0
+	var bad: Array = []
+	for fx in KP_FIXTURES:
+		var s: Node = await Gate.spawn(self, fx)
+		# the spawn's new run clears the bargain: set it again, so a companion that arrives mid-fight inherits it as the fight's own
+		_run.pending_modifier = "fleeting"
+		var bodies: Array = (s.get("heroes") as Array) + (s.get("enemies") as Array) + (s.get("companions") as Array)
+		for b in bodies:
+			(b as BattleUnit).mod_status_turns = -cut
+		Engine.time_scale = 40.0
+		for spec in fx:
+			var h: BattleUnit = null
+			for x in s.get("heroes"):
+				if not (x as BattleUnit).is_companion and String((x as BattleUnit).hero_key) == Classes.class_of_spec(String(spec)):
+					h = x
+			if h == null:
+				continue
+			for sp1 in owner:
+				if String(owner[sp1]) != String(spec) or cast.has(String(sp1)):
+					continue
+				var ab: Ability = cards[sp1]
+				if not is_instance_valid(s) or not s.is_inside_tree():
+					break
+				cast[String(ab.special)] = true
+				bodies = (s.get("heroes") as Array) + (s.get("enemies") as Array) + (s.get("companions") as Array)
+				_s10_clear(bodies)
+				for b in bodies:
+					var u: BattleUnit = b
+					u.mod_status_turns = -cut
+					if u.is_hero:
+						u.hp = u.max_hp
+						u.resource = u.max_resource
+					else:
+						u.max_hp = 100000000
+						u.hp = u.max_hp
+				var target: BattleUnit = h
+				if ab.target == Ability.Target.ENEMY:
+					for e in s.get("enemies"):
+						if not (e as BattleUnit).dead:
+							target = e
+							break
+				var t0 := _s10_log_text(s).length()
+				await s._resolve_special(h, ab, target, "good", 1.0)
+				if not is_instance_valid(s):
+					break
+				var text := _s10_log_text(s).substr(t0)
+				var clocks := _s10_clocks((s.get("heroes") as Array) + (s.get("enemies") as Array) + (s.get("companions") as Array))
+				for nc in _s10_counts(text):
+					read_n += 1
+					if not clocks.has(int(nc[0])):
+						bad.append("%s (%s): '%s' — no status laid for %d (%s)" % [ab.display_name, spec, nc[1], int(nc[0]), clocks.keys()])
+		Engine.time_scale = 1.0
+		_run.pending_modifier = ""
+		if is_instance_valid(s):
+			s.queue_free()
+		await Gate.frames(self, 2)
+	var uncast: Array = []
+	for sp in specials:
+		if not cast.has(sp):
+			uncast.append(sp)
+	uncast.sort()
+	print("    a fight laid Fleeting: %d cards with a special cast across the twelve specs (of %d specials), %d turn counts read" % [
+		cast.size(), specials.size(), read_n])
+	print("    not cast: %s" % (", ".join(PackedStringArray(uncast)) if not uncast.is_empty() else "none"))
+	ok(cast.size() >= 150 and read_n >= 150, "§10: the heroes' sweep cast %d cards and read %d turn counts — it has stopped reading" % [cast.size(), read_n])
+	ok(bad.is_empty(), "§10: %d turn counts a hero's card logs on a Fleeting fight are not a clock it laid: %s" % [bad.size(), bad.slice(0, 4)])
+
+
+# A fight laid Fleeting from its start, every kind in fours: every move's status laid on a hero through the door, Poison's
+# among them, and every own-side move cast — each line's turn count a clock laid.
+func _s10_enemies(cut: int) -> void:
+	var kinds: Array = Enemies.kinds()
+	kinds.sort()
+	var laid_n := 0
+	var cast_n := 0
+	var read_n := 0
+	var bad: Array = []
+	var seen := {}
+	var i := 0
+	while i < kinds.size():
+		_new_run("ruin")
+		_run.pending_modifier = "fleeting"
+		OS.set_environment("DOD_AUTOPLAY", "")
+		OS.set_environment("DOD_ENEMIES_OFF", "1")
+		Gate.enter_battle(self, {"type": "fight", "theme": "Warband", "enemies": kinds.slice(i, i + 4)})
+		await Gate.frames(self, 8)
+		Engine.time_scale = 40.0
+		var s = current_scene
+		var heroes: Array = s.get("heroes")
+		var hero: BattleUnit = heroes[0]
+		var lays: Array = []
+		for e in s.get("enemies"):
+			for ab in (e as BattleUnit).abilities:
+				lays.append([e, ab])
+		lays.append([(s.get("enemies") as Array)[0], null])
+		for pr in lays:
+			var u: BattleUnit = pr[0]
+			var ab: Ability = pr[1]
+			var sid := "poison" if ab == null else String(ab.applies_status.get("id", ""))
+			var turns := 3 if ab == null else int(ab.applies_status.get("turns", 0))
+			if sid != "" and turns > 0:
+				_s10_clear(heroes)
+				var t0 := _s10_log_text(s).length()
+				s.call("_apply_status", hero, sid, turns, 0, 3 if sid == "poison" else 0, u)
+				var text := _s10_log_text(s).substr(t0)
+				var clocks := _s10_clocks(heroes)
+				laid_n += 1
+				for nc in _s10_counts(text):
+					read_n += 1
+					seen["poison" if sid == "poison" else "the door"] = true
+					if not clocks.has(int(nc[0])):
+						bad.append("%s's %s on a hero: '%s', laid %s" % [u.enemy_kind, sid, nc[1], clocks.keys()])
+			if ab != null and ab.target == Ability.Target.ALLY and String(ab.special) != "":
+				_s10_clear(s.get("enemies"))
+				var hp0 := u.hp
+				u.hp = 1
+				var t1 := _s10_log_text(s).length()
+				await s._resolve_special(u, ab, u, "good", 1.0)
+				u.hp = hp0
+				var text2 := _s10_log_text(s).substr(t1)
+				var clocks2 := _s10_clocks(s.get("enemies"))
+				cast_n += 1
+				for nc in _s10_counts(text2):
+					read_n += 1
+					for v in clocks2.values():
+						seen[String(v)] = true
+					if not clocks2.has(int(nc[0])):
+						bad.append("%s's %s: '%s', laid %s" % [u.enemy_kind, ab.display_name, nc[1], clocks2.keys()])
+		Engine.time_scale = 1.0
+		await _end(s)
+		i += 4
+	_run.pending_modifier = ""
+	var want := ["the door", "poison", "submerged", "warband_rally", "warband_entrench"]
+	var missing: Array = []
+	for w in want:
+		if not seen.has(w):
+			missing.append(w)
+	print("    a fight laid Fleeting: %d statuses laid through the door, %d own-side moves cast, %d turn counts read" % [laid_n, cast_n, read_n])
+	ok(laid_n > 0 and cast_n > 0 and missing.is_empty(), "§10: the enemies' sweep laid %d and cast %d, and read no count for %s" % [
+		laid_n, cast_n, missing])
+	ok(bad.is_empty(), "§10: %d turn counts the log writes for an enemy's move on a Fleeting fight are not a clock it laid: %s" % [
+		bad.size(), bad.slice(0, 4)])
 
 
 func _s7_the_players_files() -> void:

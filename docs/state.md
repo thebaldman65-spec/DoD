@@ -94,9 +94,9 @@ of this pilot is read by a reader that already carries the project's practices, 
 has no instance, and more batches of the same reader will not make one.
 
 **THE CORE — READ WHOLE:**
-- **CORE** `` ## WHERE THE PROJECT IS `` `#46fc6f`
+- **CORE** `` ## WHERE THE PROJECT IS `` `#206aeb`
 - **CORE** `` ## THE OPEN QUEUE `` `#17e1f1`
-- **CORE** `` ### KO's RULINGS OWED `` `#88cdae`
+- **CORE** `` ### KP's RULINGS OWED `` `#fd67d0`
 - **CORE** `` ### THE CLERIC's MANA RATE `` `#4eea1d`
 - **CORE** `` ### SANCTITY's STEP `` `#0eda52`
 - **CORE** `` ### BOIL OVER'S RATE `` `#6f0308`
@@ -104,7 +104,7 @@ has no instance, and more batches of the same reader will not make one.
 - **CORE** `` ### FOUND AT IA AND NOT FIXED `` `#0b3b3f`
 - **CORE** `` ### RULED AND NOT BUILT `` `#6ece6b`
 - **CORE** `` ### FOUND AT HX AND NOT FIXED `` `#c91933`
-- **CORE** `` ### THE PLAYTEST'S OTHER FINDINGS `` `#8bdf9a`
+- **CORE** `` ### THE PLAYTEST'S OTHER FINDINGS `` `#f43758`
 - **CORE** `` ### THE FOUR OTHER CONJUNCTIONS `` `#dc1281`
 - **CORE** `` ### THE SKIRMISHER AND THE TRACKER `` `#9237e5`
 - **CORE** `` ### THE SHAPE RECON ON `CLAUDE.md` `` `#77b69a`
@@ -130,6 +130,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 + **POPULATION** **the sim's recorded figures** `#16e4a5` — Every figure taken through the sim or its bot, and which a bot or instrument repair moved (SUPERSEDED-PENDING); every one taken before KJ met the warband KJ replaced. *lives in:* `` ### FOUND AT JG AND NOT FIXED ``; `` ### FOUND AT JF AND NOT FIXED ``; `` ### THE BARGAIN DECK's GRADES `` · `` ### THE SHARE CENSUS `` · `` ### THE WARBAND's COOLDOWNS `` · `` ### THE WARBAND's MALICE `` · `` ### THE WARBAND's SPENDS `` · `` ### THE WARBAND's HEXES `` · `` ### THE ARC, READ WHOLE `` · `` ### WHAT THE RAISE DID, AND THE GAME WITH TALENTS `` · `` ### THE SIM's FIGURES, RE-TAKEN AT IW `` · `` ### THE FIRST CLEAN PLAYTHROUGH `` · `` ### Carried, with measurements attached `` · `` ### Small, and still owed `` · `` ### FOUND AT IE AND NOT FIXED `` · `` ### FOUND AT IF AND NOT FIXED `` · `` ### FOUND AT GJ AND NOT FIXED `` · `` ### Carried from the code, reported and deliberately not fixed `` · `` ### FOUND AT JE AND NOT FIXED `` · `` ### FOUND AT JC AND NOT FIXED `` · `` ### FOUND AT HP AND NOT FIXED ``; the core, read whole, holds others (SANCTITY's STEP, THE CLERIC's MANA RATE, BOIL OVER'S RATE, the WHERE block). *records:* docs/reports/IV-drive.tsv (IV's paired drive: every default-sim figure, HEAD against IV, and its mark); docs/reports/IW-retake.tsv (IW's re-takes); docs/reports/IW-ladder.tsv and IW-screen.tsv (IW's ladder and screen); check_iw §1 and §3; docs/reports/IX-scale.tsv, IX-onesided.tsv and IX-swing.tsv (IX's baseline, scale, one-sided arms and swing); check_ix §1–§4; docs/reports/IY-seeding.tsv, IY-reach.tsv, IY-handles.tsv and IY-grades.tsv (IY's seeding, reach arms, nine handles and every grade's readings); check_iy §1–§4; docs/reports/IZ-reread.tsv, IZ-scale.tsv, IZ-rekey.tsv, IZ-fire.tsv, IZ-populations.tsv, IZ-band.tsv and IZ-grades.tsv (IZ's re-reads and re-derived scale, Leaden's (Frenzied's) re-key, the fire derivation, the two populations, Warden's arms and every grade); check_iz §1–§6; docs/reports/JI-cooldowns.tsv (JI's before figure, HEAD against JI); docs/reports/JJ-malice.tsv (JJ's reading, JI against JJ); check_jj §6; docs/reports/JK-drain.tsv (JK's reading, JJ against JK); check_jk §3; docs/reports/JL-drive.tsv (JL's reading, JK against JL); check_jl §3; docs/reports/JM-arc.tsv, JM-played.tsv and JM-grades.tsv (JM's readings: the tree before the arc against the tree that lands, the game as played, the five cards); check_jm §1–§3; docs/reports/JN-arc.tsv, JN-played.tsv and JN-thinair.tsv (JN's readings: what §1 did, the game with talents, Thin Air after the cut); check_jn §0, §2; check_ji §3; docs/reports/IU.md §4; docs/reports/IP.md §2; docs/reports/IO.md §2 and §3; check_iv §1c. *triggers:* recorded sim figures, sim figures, _kj_out_mult, _kj_aim, measurements affected, which figures move, re-take, SUPERSEDED-PENDING, instrument fidelity, figures a fix could move, one seed block, shared seeds, correlated tie, magnitude times uptime, worth rule, conditional effect worth, DOD_ZONE_ROTATION, roster change, what a zone fields, the sim's recorded figures, an enemy kit, the warband changed
 
 **THE ROWS — ONE A BLOCK, IN FILE ORDER:**
+- `` ### KO's RULINGS OWED `` `#88cdae` — KO's two readings: every status line of the hover counts the cut; the moves keep their words. *triggers:* ko_laid, _ko_names_turns, Fleeting hover cut, bargain's words, so here it binds no turn
 - `` ### KN's RULINGS OWED `` `#2ee816` — KN's one answer and five readings: Pack Tactics' words; the turns bound; the hover's Fleeting cut; the taunt cards kept; one size down; the bots taunt. *triggers:* Pack Tactics sniper, bearer_turn_words, _turn_ticked, _kn_status_desc, PLATE_INTENT_FONT_MIN, short form spend line
 - `` ### KM's RULINGS OWED `` `#e577e2` — KM's six readings, taken: Focus Fire reads the range; the range is the body's; the line at 11; the tier by power; Alpha the tier; the images battle art. *triggers:* _km_ranged, Ranged attack, PLATE_INTENT_FONT, tier_tag, ALPHA_TIER, bg_by_zone, PLACEHOLDER_TINT
 - `` ### KL's RULINGS OWED `` `#92e0a3` — KL's six readings, taken: every combo shows itself; a fall feeds once; the Cleave as Swipe; no taunt in Blood in the Water; the basic first; a saved Slinger, the tint. *triggers:* combo shows itself, _kl_fired, Blood Tribute fall, Cinder Cleave two, Blood in the Water taunt, basic kit first, saved Slinger, PLACEHOLDER_TINT
@@ -154,7 +155,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### THE STAGES `` `#741907` — JX's ruling: a zone at any stage, its figures the stage's; the draw; one roster a zone. *triggers:* stage, stages, any stage, ZONE_ORDER, draw_zones, zone draw, SLOT_POOLS, roster fold, zone_base_mult, ZONE_BASE_MULTS, rosters_before_jx, zone_slot, debug_force_zone, Old Spring, Echo of the Warden
 - `` ### THE FROZEN PLAINS `` `#24a57a` — JS's zone: its roster, the six kinds, the Titan's chill, Sap's second carrier. *triggers:* Frozen Plains, ZONE_DEFS, draw_zones, DOD_ZONE_ROTATION, player's zone draw, roster 4, roster 5, universal core, Icewrought Titan, Entomb, frozen on a hero, Sap carrier, Sleetveil Matron, reference board, Events.failed_reason, travelling core, Rimeclad Warlord
 - `` ### THE DROWNED BARROW `` `#4ea699` — JW's zone: roster 6, the Rotfiend, the Fen Lurker, the Bone Shepherd, three statuses, the pick door. *triggers:* Drowned Barrow, drowned_barrow, roster 6, Bone Shepherd, Rotfiend, Fen Lurker, Black Rot, Noxious Fumes, Submerged, _pickable, Soul Leech, Bone Smash, Corpse Explosion, travelling core, A ZONE FIELDS ITS OWN KINDS, Drowned Thane, Peat Witch
-- `` ### FOUND AT KO AND NOT FIXED `` `#2085c6` — KO's findings: the log says the data's turns on a Fleeting fight; a hero's card does too. *triggers:* Fleeting log, Rally log turns, Submerge log, hero card Fleeting, card turns cut
+- `` ### FOUND AT KP AND NOT FIXED `` `#464e12` — KP's findings: a one-turn status on Fleeting, a hero's card, a chip's words, a cast's line, update_status clocks, Ember Debt. *triggers:* Fleeting one turn fades, hero card Fleeting, chip words turns asked, Sanctity log line, update_status burn, Ember Debt refund
 - `` ### FOUND AT KL AND NOT FIXED `` `#b198a6` — KL's findings: four Chilled stacks freeze a hero; the line prices no second target; a taunt in Blood in the Water. *triggers:* Chilled pile freeze, Entomb stack, second target priced, choose_two line, bots taunt, evasion
 - `` ### FOUND AT KJ AND NOT FIXED `` `#5a5ff4` — KJ's findings: the routing taken after the work; Chilled's thaw; Alpha's source; the Barrow's circle; the least budgets. *triggers:* routing taken late, Chilled thaw, Cleansing Rite carrier, Alpha Daze source, ambiguous source, Barrow Guardian Circle, least budget, Totemist tier 2, Rotfiend tier 2
 - `` ### FOUND AT KH AND NOT FIXED `` `#384ef9` — KH's findings: JX's replay table; two NOT YET rows; old saves; the Forest's cheap fights; the board; the names; the glossary; the sim's zone; the dials; the roads. *triggers:* JX replay row, Slinger Wolfrider replay, pre-KH save Orcs, Forest low budget, Heartwood near-miss, glossary carriers, sim default zone, seeded road KH
@@ -267,7 +268,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### THE LADDER `` `#eaa7a2` — Ladder: what rung 2 should ask (ruled C or C+D, unbuilt). *triggers:* rung 2 Warden question, rung-tagged enemy abilities, enemies.json rung tag, wider warband encounter shape, budget ramp BK 5, compose floor, difficulty ladder options, enemies.json
 - `` ### THE RUN REPORT'S WIPE TABLE IS BANDED FOR A TWELVE-SLOT ZONE `` `#19a80e` — Run report wipe table banded for a 12-slot zone. *triggers:* run_sim.gd wipe table, tier >= 11 boss band, per-tier table range(1, 12), slots 12-16 dropped, end boss column, per-run progress line, wipe distribution, run completion rate
 - `` ### THE ARCHETYPE TAGS `` `#5502c3` — Archetype tags: their questions answered at JZ (the set kept, tags hidden); the records left. *triggers:* card tags, TAG_ORDER, tag-reading rune, threshold, breadth, check_ek 3, check_es 4, MARK DEFENSE collisions, archetype word, tag on hero sheet
-- `` ### THE DRAFT AUDIT `` `#4c4d08` — Draft audit (DQ): its records and the boss channel's questions, answered. *triggers:* draft-audit.html, PER_SPEC_DEPTH, Sweeping Strikes, Ashes of Al'ar, apply_kit_overrides corpus, Shadowrend perfect_text width, PER_CLASS_DEPTH, ability corpus
+- `` ### THE DRAFT AUDIT `` `#af843a` — Draft audit (DQ): its records and the boss channel's questions, answered. *triggers:* draft-audit.html, PER_SPEC_DEPTH, Sweeping Strikes, Ashes of Al'ar, PER_CLASS_DEPTH, ability corpus
 - `` ### THE BOSS-PICK POOLS `` `#dad421` — Boss-pick pools (SPEC_POOLS) audit: thin pools, bot guards; its questions answered. *triggers:* SPEC_POOLS, Devout boss pool 2, Ashes of Al'ar, bot guards mark_hunt intercession, Deadfall Network, icy_resolve_ranks, class-wide draft pool, SLOT_COUNT
 - `` ### THE THREE PRICING QUESTIONS `` `#2781e8` — Three pricing questions: the layer-wide ruling (EB §1) kept; the rest answered. *triggers:* protected core baseline EB 1, check_eb 1 crossover, check_ea 4, PURE_BUFFS, new draft card price, kit card baseline
 - `` ### THE TALENT CHARTER `` `#b95279` — Talent charter (DO/DP) residue: Torment, owns_ability, no-Perfect. *triggers:* talent charter, Ruined Mind, Lingering Torment oc_torment, owns_ability condition, CHECK_WITHOUT_PERFECT, Rampage, Pyroblast, test_batch_bo 5, talent-audit.html 8
@@ -289,20 +290,28 @@ population row carries a stamp over its member blocks, in their order, and reds 
 
 ## WHERE THE PROJECT IS
 
-- **Last batch: KO — A FLEETING FIGHT's TURNS, COUNTED IN THE ENEMY's INTENT HOVER.** **Lane B's floor, by KN's reading**: the hover's words, no figure, aim or roll moved, `check_km` grown — the designer's pick, 30 November (`docs/reports/KO.md`).
-- **§1 — ON A FLEETING FIGHT EVERY STATUS LINE OF AN ENEMY's HOVER SAYS THE TURNS THE FIGHT LEAVES IT**, and the bargain's words follow the move's where that line or its words state turns it cuts, a Brand's and a Silence's saying what it binds there. `check_km` §9 holds it.
-- **THE SIM's RECORDED FIGURES ARE THE WARBAND's BEFORE KJ**: every figure the population *the sim's recorded figures* holds was taken on the kits, costs and healths KJ replaced, before any recipe carried a combo, and none was re-taken — KJ ran the sim to test its code (`docs/reports/KJ.md` §4), never to set a figure (KA, the designer's); KL, KM, KN and KO re-took none either, KM's Focus Fire moving which bodies of a Poison Volley warband aim and deal its 15%, KN and KO no figure, aim or roll.
+- **Last batch: KP — A FLEETING FIGHT's TURNS, COUNTED IN THE BATTLE LOG.** **Lane B's floor, by KO's reading**: the log's words, no figure, aim or roll moved, `check_km` grown — the designer's pick, 30 November (`docs/reports/KP.md`).
+- **§1 — EVERY LOG LINE THAT SAYS THE TURNS A STATUS IS LAID FOR COUNTS FLEETING's CUT** (`BattleUnit.laid_turns`, which `add_status` lays by): on a Fleeting fight the turns the fight leaves it, where FOUND AT KO named five lines. `check_km` §10 holds it.
+- **THE SIM's RECORDED FIGURES ARE THE WARBAND's BEFORE KJ**: every figure the population *the sim's recorded figures* holds was taken on the kits, costs and healths KJ replaced, before any recipe carried a combo, and none was re-taken — KJ ran the sim to test its code (`docs/reports/KJ.md` §4), never to set a figure (KA, the designer's); KL to KP re-took none either, KM's Focus Fire moving which bodies of a Poison Volley warband aim and deal its 15%, KN, KO and KP no figure, aim or roll.
 - **WHAT STANDS, UNTOUCHED, AND FOUR GATES READ IT HERE** (`check_jg` §3c, `check_jk` §5, `check_jl` §5 and `check_jo` §1 read JS §5's words, carried over; `check_js` §5 holds it, beside `check_jr` §1 and §5, `check_jq` §5 and `check_jp` §3): no drain rides a blow and no field joined `Ability`, so **the reserve bug JP found stands as found** (FOUND AT JP); **the Break price**, a point at a hero turn's damage over the Break meter (35.15 over 101.25, 0.3471), and the thirteen bands held at the data's figure (ten until KG, eleven until KH; and three hand-tunes, two since KG and one since KH) — since KJ four of the thirteen and none of the three stand in the game, and eighteen cooldowns are the designer's by hand (`check_ji`'s `KJ_RULED`); **the hexes, as they stand**: Gall cuts the healing every hero receives by 50%; Sap cuts what a hero's resource bar gains by 50%; Mire makes a hero act 25% slower; Fester deals 3% of its applier's Attack a stack at each of the hero's turn starts and gains a stack each turn, until it is cleansed. *Since KJ only Fester rides a blow (THE WARBAND's HEXES).* **Malice's three terms and its cap** stand, and **the spends' prices stand: a Raise the health it stands a body up with, a Rally 40 and an Entrench 30, flat.** **Communion stands as JH left it** — *While every hero who stands wears 2 or more core runes, every hero deals 37% more strike damage*. Forsake, Read the Tell and the aiming cleanse stand as JQ built them. The Titan keeps the figures JS gave him, Entomb laying a Chilled stack since KL, not a freeze (the designer's answer 2); the Frozen Plains' six kept theirs until KJ re-cut each kit to its tier and the Icebound Bulwark to 160 (KJ §1), the Matron renamed at `2cb36bd`; since JX the zone stands at any stage with one roster, 4, the finale's three folded into it (THE STAGES). No dial pulled; from JS until KJ no kind's figures moved but the Bone Shepherd's — Bone Smash his basic at the old basic's figures, Soul Leech 30 → 46 and cooling 2, his Rally gone (JX §3); since KJ every ordinary kind's kit moved but the Rot Behemoth's and the Ash Hurler's, and two powers, seven healths and the elites' Maul (KJ §1) — and 24 kinds' roster tags moved with the fold (JX §1); JU's four moved roster at JW §1, into the Drowned Barrow; the deck is closed at twenty-five.
-- **THE VERIFICATION** — `docs/reports/KO.md` §5.
-- **`CLAUDE.md`, READ AT KO's OPEN AND ITS CLOSE**: 530,945 B at the open and 530,945 B = 518.50 KiB at the close, against its 580 KiB ceiling — **61.50 KiB UNDER** (+0 B: KO wrote no rule there): 11.8 batches at JG's +5,329 B.
-- **`docs/state.md`, READ AT KO's OPEN AND ITS CLOSE**: 532,136 B at the open and 532,348 B = 519.87 KiB at the close, against its 520 KiB ceiling, **not raised** — **0.13 KiB UNDER** (+212 B net at KO, this line included; 458 B archived, 670 B written): 0.0 batches at JG's 14,605 B written.
-- **KN's PROJECTED FOR KO, CHECKED**: KN read that at JG's writing KO would close with 56.29 KiB of room in `CLAUDE.md`, and in this file -13.93 KiB under its 520; **KO closes with 61.50 KiB and 0.13 KiB**, archiving what is closed.
-- **PROJECTED FOR KP**: the room at KO's close, less what KP expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 61.50 KiB of room, 11.8 batches at JG's +5,329 B; `docs/state.md` 0.13 KiB, 0.0 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what its own rulings close**. At JG's writing KP would close with 56.29 KiB of room in `CLAUDE.md`, and in this file -14.13 KiB under its 520.
-- **The game files that moved**: `scripts/battle.gd` (the enemy's intent hover).
+- **THE VERIFICATION** — `docs/reports/KP.md` §5.
+- **`CLAUDE.md`, READ AT KP's OPEN AND ITS CLOSE**: 530,945 B at the open and 530,945 B = 518.50 KiB at the close, against its 580 KiB ceiling — **61.50 KiB UNDER** (+0 B: KP wrote no rule there): 11.8 batches at JG's +5,329 B.
+- **`docs/state.md`, READ AT KP's OPEN AND ITS CLOSE**: 532,348 B at the open and 531,947 B = 519.48 KiB at the close, against its 520 KiB ceiling, **not raised** — **0.52 KiB UNDER** (−401 B net at KP, this line included; 2,839 B archived, 2,438 B written): 0.0 batches at JG's 14,605 B written.
+- **KO's PROJECTED FOR KP, CHECKED**: KO read that at JG's writing KP would close with 56.29 KiB of room in `CLAUDE.md`, and in this file -14.13 KiB under its 520; **KP closes with 61.50 KiB and 0.52 KiB**, archiving what is closed.
+- **PROJECTED FOR KQ**: the room at KP's close, less what KQ expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 61.50 KiB of room, 11.8 batches at JG's +5,329 B; `docs/state.md` 0.52 KiB, 0.0 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what is closed**. At JG's writing KQ would close with 56.29 KiB of room in `CLAUDE.md`, and in this file -13.74 KiB under its 520.
+- **The game files that moved**: `scripts/battle.gd` (the battle log's turn counts) and `scripts/unit.gd` (the door's count, `laid_turns`).
 - **Phase.** The merge's running order stays complete; the branch is not merged. **Do not open a `class-merge` save in a build older than HL**: HL's ceiling refuses a newer save from HL's build on — HR's v15, KB's v16 and KD's v17 are the bumps it has guarded — and HJ's and HK's builds, and `main`, carry no ceiling. **Tag `b722cc4` before merging** if the pre-merge game should stay one checkout away; nothing tags it today (HA's advice, its block archived at JH §3).
-- **Next.** **The designer played KN's build on 29 November and picked the Fleeting words fix KO built**, driven headless. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to KO (their RULINGS OWED); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF); **a fresh balance read** (the sim's figures predate KJ) was put again, as the recommendation.
+- **Next.** **The designer picked the Fleeting log fix KP built**, driven headless. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to KP (their RULINGS OWED); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF); **a fresh balance read** (the sim's figures predate KJ) was put again, as the recommendation.
 
 ## THE OPEN QUEUE — OWED, AND AWAITING A DECISION
+### KP's RULINGS OWED — **THE DESIGNER's PICK BUILT (THE FLEETING LOG FIX, ONE OF TWO PUT); TWO OF KP's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
+The designer's pick (30 November, *"Fleeting log fix"*), built at KP (`docs/reports/KP.md`).
+
+1. **EVERY LOG LINE THAT SAYS A STATUS's TURNS COUNTS FLEETING's CUT** (`laid_turns`, which `add_status` lays by), where FOUND
+   AT KO named five. **The alternative**: the five. **Reversing it**: `_laid_words`.
+2. **A CAST's LINE SAYS WHAT IT LAID, NOT THE CLOCK STANDING** (Burn's total, Chilled's reset and the Open Line read the clock).
+   **The alternative**: the body's clock. **Reversing it**: `_laid_words` reading the status.
+
 ### KO's RULINGS OWED — **THE DESIGNER's PICK BUILT (THE FLEETING WORDS FIX, ONE OF TWO PUT); TWO OF KO's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
 The designer's pick (30 November, *"fleeting words fix"*), built at KO (`docs/reports/KO.md`).
 
@@ -894,12 +903,21 @@ IS ACCEPTED AS TAKEN (JY's ruling 1, at JZ)**: a normal fight booked 18.33 event
 finding, archived at JZ.
 
 **READ OUT AT JN §0.3 (the designer's question; nothing changed, `check_jn` §0 holds the three constants).** **What it is**: the Hierophant's engine — the one thing the **Rune of the Hierophant** (core) carries, its payload empty — dealt at the class selection to a Cleric. **What it steps**: one ledger for the whole fight, every status landing on a body or actively taken off one, from any source, once a turn for each body and status (a status running out does not count); every 13 such changes is a step, up to 5. **What it pays**: each step adds a turn to every status that Cleric applies — duration only, read at `battle._apply_status` off the applier, and mirrored in the recast gate's `_status_write_improves`. **What reads it**: those two, the playtest readout (events and steps a fight), the engine's words, and since JZ §4 its chip's count (`BattleUnit.refresh_meter_chips`). **And what waits on it**: the potency half FT §3 staged and never built (`CLAUDE.md`'s rule: its rate is set against half a payout, and the batch that builds the other half re-measured it until JO §0's floor — it now builds the half and names the rate as set against the duration payout alone); IP §0.1's re-rule from play — a normal fight booked 1.17 steps where the sim read 2.56 (the step accepted as taken at JZ, JY's ruling 1); IL §1's source partition and IM's parked split, which read its figures through its door; the merge recon's measure — its status-potency layer is the single largest unbuilt system the recon found, the one a merged tree needs (THE CLASS MERGE); and the spines' rule texts, GK's, accepted as taken at JZ (JY's ruling 1; GK's RULINGS OWED archived), whose words count every change where the ledger counts one a body and status a turn. **So it is not retired** (JN's ruling 6, accepted at JO §0): retiring it would orphan the Hierophant's rune, the readout's field and fourteen gates. **Every figure above was taken before JI's cooldowns and before JN's cut**, and the Hierophant is a Cleric who pays Mana for every status he lays.
-### FOUND AT KO AND NOT FIXED
+### FOUND AT KP AND NOT FIXED
 
-- **THE LOG SAYS THE DATA's TURNS, NOT THE FIGHT's, ON A FLEETING FIGHT**: the line any status lays, Poison's, a Rally's, an
-  Entrench's and a Submerge's print the figure before the cut (Chilled's and Burn's read the clock).
-- **A HERO's CARD STATES THE DATA's TURNS ON A FLEETING FIGHT, NOTHING AFTER IT**: KO's ask was the enemy's hover; a card
-  whose words state turns stands where a guard's did.
+- **ON A FLEETING FIGHT A ONE-TURN STATUS FADES BEFORE A BODY THAT HAS NOT ACTED ACTS** (a clock ticks first): Warcry's *for 1
+  turn* pays nothing on its bearers' own turns (a blow struck off its bearer's turn, a counter's, can still carry it), Bewitch's never turns its
+  body; the log and the chip say the clock. Lines that promise a buff's *next turn* or *a turn* (Arcane Surge, Pivot, Seeding
+  Embers) promise what a two-turn clock pays, and pay nothing here; `check_km` §10's census cannot read *a turn* or *next
+  turn*. Fleeting's floor is the designer's.
+- **A HERO's CARD STATES THE DATA's TURNS ON A FLEETING FIGHT, NOTHING AFTER IT** (FOUND AT KO, carried).
+- **A CHIP's WORDS A CAST WRITES STATE THE TURNS ASKED**: Reckless Abandon's, Berserk's, Battle Shout's, Shieldwall's, Split
+  Shield's and Formless's among them; KP's ask was the log.
+- **A CAST's OWN LINE COUNTS FLEETING's CUT ALONE**: a Sanctity's turns reach the door's own line only, and Emberkeep's double
+  the Burn line, which reads the clock.
+- **A CLOCK SET WITHOUT THE DOOR IS NOT CUT**: Flamewave, Backdraft, Explosive Force, Stoke and Seeding Embers through
+  `update_status`, and Creeping Death's reopened wound, written straight to its clock.
+- **EMBER DEBT's REFUND PAYS THE TURNS ASKED** on a Fleeting fight: the body burns 9, Overburn refunds 12. A figure's rule.
 
 ### FOUND AT KL AND NOT FIXED
 
@@ -1728,6 +1746,8 @@ Full working: `docs/reports/HW.md`, NEEDS A RULING.
 - **THE LOOK-LIST — WHAT A GATE CANNOT READ: WHETHER A SCREEN READS WELL (IS's brief §0.1, the designer's).** A gate reads a rect;
   it cannot read whether what is drawn reads right. **Every batch that moves something on screen adds a row here**, so the rows are
   cleared in one sitting rather than one message at a time. Nothing waits on a row. **THE DESIGNER PLAYED JI THROUGH JQ ON 9 NOVEMBER AGAINST A TWELVE-ITEM LIST AND EVERY ITEM PASSED** (JR's brief; JR's ruling 5, accepted at JS §0, reads the eight rows from JI to JQ as the surfaces it cleared): six went to the archive, the two `check_jj` §6 reads by name say so in place, and the rows before JI stand. **THE DESIGNER PLAYED KE's BUILD ON 24 NOVEMBER AGAINST THE FIFTEEN ROWS THEN OPEN** (the look-list page's notes, pasted in KF's record): **thirteen LOOK RIGHT and went to the archive at KF**, and two, every look ticked, were left NOT YET — the turn bar and the Drowned Barrow, which stand below with the verdict.
+  · **A FLEETING FIGHT's TURNS IN THE LOG** (KP): the log's status lines. Driven headless. *One look*: a Fleeting
+    fight's log.
   · **A FLEETING FIGHT's TURNS** (KO): an enemy hover's status lines and the bargain's words. Driven headless. *One
     look*: a Fleeting fight's hovers.
   · **THE WORDS MATCH THE GAME** (KN): a Brand's and a Silence's chip turns through a hero's turn; a taunted Blood in the
@@ -2749,30 +2769,6 @@ the figures are `docs/reports/DY.md` §5.
   keeps permanently refreshed. **20 of a 100 bar at 3.0 delay is ordinary on both axes, which is
   LUNGE's profile and not Pyroblast's** — so DU §1's ruling does not obviously cover it. **Reported
   at DU §5 and ruled on nowhere.** *(GU §2's retune accepted as taken at JZ, JY's ruling 1.)*
-- **THE CENSUS BLIND SPOT DT FOUND IS CLOSED AT DU §4 AND THE CORPUS IS 227** (228 since GN's Magic Burst, 233 since JQ's two cards; GS §1
-  deleted `apply_kit_overrides` and the four basics are reached on their lineages' shelves). DU's record:
-  `apply_kit_overrides` built FOUR SPECS' `abilities[0]` at spawn (**THREE Mage and ONE CLERIC — DV §5 corrected DU's "four Mage specs"; Shadowrend is the OCCULTIST's and overrides Smite out of `kit("cleric")`, so TWO class kits were misread, not one**) — **Shadowrend,
-  Fireball, Frostbolt and Arcane Explosion** — and none sits in any pool, so the walk read
-  `kit("mage")` and carried the **unoverridden Magic Bolt, which is nobody's live basic attack.**
-  It applies the overrides now, using `protected_names`'s own idiom one function up. **RE-RUN
-  THROUGH ALL FIFTEEN GATES THAT READ IT, ALMOST NOTHING MOVED** — CN's population goes 223 → 227
-  with its no-bar count unchanged at 121 (all four attack, so all four correctly run a bar), and
-  CO's, CY's and nine others do not move at all. **`check_cz` §0's agreement is a derived SET
-  IDENTITY now rather than an equality** (133 → 134), so a fifth override is covered by doing
-  nothing, and an ability outside every kit and pool would be in NEITHER walk and cannot hide inside
-  the difference. **`check_du` §5 asserts every spec's LIVE basic is reachable, derived and never
-  listed.**
-  - **TWO OF THE FIVE CRITERIA DU's BRIEF NAMED ARE NOT DERIVED THROUGH THE CORPUS AT ALL.**
-    `check_dp`'s rune-field sweep walks `runes.json` against the comment-stripped source of five
-    scripts, and **`check_dr` §5's cooldown-zero census walks the DRAFT POOLS directly.** Neither
-    moved and neither could have.
-  - **THE ONE THING THE FIX SURFACED IS A TEXT-STANDARD OVERRUN NO WIDTH SWEEP COULD EVER REACH:
-    Shadowrend's `perfect_text` renders at 45 against a 44-character ceiling**, one over. All twelve
-    new description lines are inside it. **Pre-existing, it joins a standing population of authored
-    overruns `check_cl_width` already reports, and it is reported rather than fixed.** That gate
-    reports **neither a check count nor a failure count**, so its movement is invisible to the
-    differ and `docs/reports/DU.md` §4 is the only record of it: description 4300 → 4348 rendered
-    lines with 8 over either way, `perfect_text` 380 → 392 with 52 → 56 over.
 ### THE BOSS-PICK POOLS — AUDITED AT DU §5, ITS QUESTIONS ANSWERED AT JZ (JY's RULINGS 1 AND 17): 4 ARCHIVED; BOSSPICK-q2 KEPT HERE, ANSWERED — ITS WORDS SHARE A LINE
 
 **Full tables and working in `docs/reports/DU.md` §5.** DQ dumped them and did not audit them; this

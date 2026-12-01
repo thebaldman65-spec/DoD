@@ -88,7 +88,7 @@ drives a kill or an overkill both ways.
 | what lays Hallowed: an Empowered Divine Plea | `scripts/battle.gd` | `_resolve_special` | `_apply_status(target, "sanctified", 3, 0, 0, attacker)` |
 | the four hexes are debuffs | `scripts/unit.gd` | `—` | `"gall", "sap", "mire", "fester",` |
 | a rebound that would turn a debuff back, its field written by nothing | `scripts/battle.gd` | `_resolve` | `var mirror_r := _max_hero_rank("mirror_ranks")` |
-| the one duration term on the body that receives | `scripts/unit.gd` | `add_status` | `turns = maxi(turns + mod_status_turns, 1)` |
+| the one duration term on the body that receives | `scripts/unit.gd` | `laid_turns` | `turns = maxi(turns + mod_status_turns, 1)` |
 | the cleanse's one filter (Unburden, the Empowered heals) | `scripts/unit.gd` | `purge_debuffs_taken` | `if s.id == "broken" or _is_sticky(s) or not DEBUFF_IDS.has(s.id):` |
 | a Dispel on a hero, and the talent's turn-start wash | `scripts/unit.gd` | `dispel_one_debuff` | `if s.id != "broken" and DEBUFF_IDS.has(s.id):` |
 | Field Dressing sheds one, on its caster | `scripts/battle.gd` | `_resolve_special` | `var fd_shed := attacker.dispel_one_debuff()` |

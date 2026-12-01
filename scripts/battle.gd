@@ -3291,6 +3291,14 @@ func _log(text: String, color := "#d8d2c4") -> void:
 		print("[LOG] %s" % text)
 
 
+# BATCH KP — THE TURNS A CAST's LOG LINE SAYS A STATUS IS LAID FOR: Fleeting's cut of the figure the cast asked, by the count
+# `add_status` lays by (`BattleUnit.laid_turns`), in words. A lengthening the door adds from the source reaches only the lines
+# the door writes (a Sanctity's turns its own, Emberkeep's double Burn's). Fleeting stamps every body alike, so a line naming
+# several bodies reads the caster's.
+func _laid_words(u: BattleUnit, turns: int) -> String:
+	return BattleUnit.turns_words(u.laid_turns(turns) if u != null else turns)
+
+
 func _toggle_log() -> void:
 	history_panel.visible = not history_panel.visible
 	_log_toggle.text = "–" if history_panel.visible else "Log"
@@ -4182,8 +4190,8 @@ func _run_battle() -> void:
 			u.formless_pending = 0
 			_apply_status(u, "formless_recoil", FORMLESS_RECOIL_TURNS)
 			u.float_text("FORMLESS FADES", Color(0.55, 0.65, 0.80))
-			_log("%s's Formless fades — he suffers BOTH guards' downsides for %d turns (+%d%% damage taken, -%d%% dealt)" % [
-				u.unit_name, FORMLESS_RECOIL_TURNS,
+			_log("%s's Formless fades — he suffers BOTH guards' downsides for %s (+%d%% damage taken, -%d%% dealt)" % [
+				u.unit_name, _laid_words(u, FORMLESS_RECOIL_TURNS),
 				int(round((FORMLESS_RECOIL_TAKEN - 1.0) * 100.0)),
 				int(round((1.0 - FORMLESS_RECOIL_DEALT) * 100.0))], "#8fa0c0")
 		# Vigor (Spirit Bond perfect) fading: the borrowed health leaves.
@@ -4629,8 +4637,8 @@ func _update_talent_chips() -> void:
 				continue
 			var ew_t: BattleUnit = ew_pool[ew_i]
 			_apply_status(ew_t, "burn", ew_share, 0, ew_tick)
-			_log("   → Talent: Chain Ignition — %d turn%s of %s's flame passes to %s" % [
-				ew_share, "" if ew_share == 1 else "s", foe.unit_name,
+			_log("   → Talent: Chain Ignition — %s of %s's flame passes to %s" % [
+				_laid_words(ew_t, ew_share), foe.unit_name,
 				ew_t.unit_name], "#b0a8e0")
 	# Scent of Blood: the ramp chip counts the battle's bleedouts.
 	for h in heroes:
@@ -7368,8 +7376,7 @@ func _status_write_improves(t: BattleUnit, w: Dictionary, caster: BattleUnit = n
 	if want_turns > 0 and bool(w.get("door", false)) and caster != null \
 			and caster.sanctity_active:
 		want_turns += caster.sanctity_turn_bonus()
-	if want_turns > 0:
-		want_turns = maxi(want_turns + t.mod_status_turns, 1)
+	want_turns = t.laid_turns(want_turns)
 	var have_turns := int(held.get("turns", 0))
 	if have_turns >= 0 and (want_turns < 0 or want_turns > have_turns):
 		return true
@@ -9912,7 +9919,7 @@ func _submerge(u: BattleUnit, ab: Ability) -> void:
 	_apply_status(u, "submerged", SUBMERGE_TURNS, 0, 0, u)
 	_sfx("heal", -9.0, 0.6)
 	_message("%s sinks beneath the water!" % u.unit_name)
-	_log("%s: %s — no blow, card or spell can pick it for %d turns" % [u.unit_name, ab.display_name, SUBMERGE_TURNS], "#7cc8c8")
+	_log("%s: %s — no blow, card or spell can pick it for %s" % [u.unit_name, ab.display_name, _laid_words(u, SUBMERGE_TURNS)], "#7cc8c8")
 
 
 # THE ROTFIEND's CORPSE EXPLOSION: an area blow on the heroes' side as the data writes it (its damage, Break and Black Rot,
@@ -12101,7 +12108,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 							for h in _hero_side():
 								h.add_status("rally_heal", rinfo[0], rinfo[1],
 									rinfo[2], 3, rinfo[3])
-							_log("   → Talent: Rally — every ally is Rallied (+30% healing, 3 turns)",
+							_log("   → Talent: Rally — every ally is Rallied (+30%% healing, %s)" % _laid_words(attacker, 3),
 								"#b0a8e0")
 					await _wait(0.4)
 					# Vengeful Guardian (capstone): the FIRST block each turn
@@ -15040,8 +15047,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 					and not strike_target.dead:
 				_apply_status(strike_target, "burn", attacker.aftershock, 0,
 					_dot_tick("burn", attacker), attacker)
-				_log("   → Talent: Aftershock — the fire relights (%d turns)" % \
-					attacker.aftershock, "#b0a8e0")
+				_log("   → Talent: Aftershock — the fire relights (%s)" % \
+					_laid_words(strike_target, attacker.aftershock), "#b0a8e0")
 			if ab.display_name == "Flamewave" and not strike_target.dead:
 				# Batch N ignite clause: the wave STARTS fires now — 2 turns
 				# (3 perfect), and those already Burning gain the same as an
@@ -15419,8 +15426,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			var ae_st := target.get_status("arcane_echo")
 			if not ae_st.is_empty():
 				ae_st["src_name"] = attacker.unit_name
-			_log("   → Arcane Echo marks %s: every HIT repeats at %d%% here for %d turns%s" % [
-				target.unit_name, int(ARCANE_ECHO_SHARE * 100), ae_turns,
+			_log("   → Arcane Echo marks %s: every HIT repeats at %d%% here for %s%s" % [
+				target.unit_name, int(ARCANE_ECHO_SHARE * 100), _laid_words(target, ae_turns),
 				" [PERFECT]" if is_perfect else ""], "#b085e0")
 		# BATCH CB — UNMAKING'S HEAL LOCK, laid AFTER the blow rather than before
 		# it. The order is the ability: the strike is what unmakes the thing, and
@@ -15439,8 +15446,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			var um_turns := UNMAKING_LOCK_PERFECT_TURNS if is_perfect else UNMAKING_LOCK_TURNS
 			_apply_status(target, "unmade", um_turns, 0, 0, attacker)
 			_note_debuff_applied(attacker, "unmade")
-			_log("   → Unmaking: %s cannot be healed for %d turns%s" % [
-				target.unit_name, um_turns,
+			_log("   → Unmaking: %s cannot be healed for %s%s" % [
+				target.unit_name, _laid_words(target, um_turns),
 				" [PERFECT]" if is_perfect else ""], "#b085e0")
 		# War Stomp: the tremor rallies the line — allies regain 10% resource
 		# (20% on a perfect cast; the damage is a 75-Attack tank's, the
@@ -15663,8 +15670,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			var cf_info: Array = STATUS_INFO["crossfire"]
 			attacker.add_status("crossfire", cf_info[0], cf_info[1], cf_info[2],
 				cf_turns, cf_info[3])
-			_log("   → Crossfire: for %d turns every CRIT also rakes 2 other enemies for %d%% of it%s" % [
-				cf_turns, int(round(CROSSFIRE_SHARE * 100.0)),
+			_log("   → Crossfire: for %s every CRIT also rakes 2 other enemies for %d%% of it%s" % [
+				_laid_words(attacker, cf_turns), int(round(CROSSFIRE_SHARE * 100.0)),
 				" [PERFECT]" if is_perfect else ""], "#e08840")
 		# BATCH DS — HEADS DOWN (Sharpshooter draft), riding the same site as
 		# Crossfire directly above and for the same reason: it is an ORDINARY
@@ -15691,8 +15698,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 				and not target.dead:
 			var hd_turns := HEADS_DOWN_PERFECT_TURNS if is_perfect else HEADS_DOWN_TURNS
 			_apply_status(target, "heads_down", hd_turns, 0, 0, attacker)
-			_log("   → Heads Down: for %d turns %s can bring nothing but its basic attack to bear%s" % [
-				hd_turns, target.unit_name,
+			_log("   → Heads Down: for %s %s can bring nothing but its basic attack to bear%s" % [
+				_laid_words(target, hd_turns), target.unit_name,
 				" [PERFECT]" if is_perfect else ""], "#b09070")
 		# QUARTERMASTER (Batch BA §2, replacing Plague Bearer): his ALLIES' basic
 		# attacks also carry his poison — he oils their blades before the fight.
@@ -16394,7 +16401,7 @@ func _hold_freeze(target: BattleUnit, src: BattleUnit, force := false) -> void:
 		# slot in the turn bar is this line made visible.
 		target.next_time = INF
 	_log("   → %s is HELD in the ice — %s" % [target.unit_name,
-		("a boss shrugs it off after %d turn%s" % [frozen_turns, "" if frozen_turns == 1 else "s"])
+		("a boss shrugs it off after %s" % _laid_words(target, frozen_turns))
 		if timed else "it holds until the Cryomancer releases it or falls"], "#7cc8f0")
 	target.float_text("HELD", Color(0.65, 0.88, 1.0))
 	# §4's other half: the nameplate says HELD, not "Fz", and the tooltip
@@ -16828,7 +16835,7 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 	#
 	# **OFF THE APPLIER, NEVER OFF THE VICTIM — AND THAT IS THE DIFFERENCE FROM
 	# FLEETING.** `mod_status_turns` is the game's one general duration term and
-	# it is read in `add_status` off the body RECEIVING the status. Sanctity is
+	# it is read in `laid_turns`, off the body RECEIVING the status. Sanctity is
 	# the other direction, and a function that receives no source cannot ask it.
 	#
 	# **THE `turns > 0` GUARD IS EMBERKEEP'S GUARD FOR EMBERKEEP'S REASON**: a
@@ -17077,8 +17084,8 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 	if id == "burn":
 		# Reapplication extends duration — log the running total.
 		var bstat := target.get_status("burn")
-		_log("   → Burn on %s (%d turns total)" % [target.unit_name,
-			int(bstat.get("turns", turns))], "#e08850")
+		_log("   → Burn on %s (%s total)" % [target.unit_name,
+			BattleUnit.turns_words(int(bstat.get("turns", turns)))], "#e08850")
 		return
 	if id == "poison":
 		var pstat := target.get_status("poison")
@@ -17089,11 +17096,15 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 		# A permanent poison has no turn count to print. Every other status has
 		# said "battle" since long before this; the poison line said "-1 turns",
 		# which only Epidemic could reach and Perfected Toxin now reaches often.
-		var p_span := "battle-long" if turns < 0 else "%d turns" % turns
+		var kp_p := target.laid_turns(eff_turns)
+		var p_span := "battle-long" if kp_p < 0 else BattleUnit.turns_words(kp_p)
 		_log("   → Poison on %s (x%d — %d nature dmg/turn, %s)" % [target.unit_name,
 			stacks, per * stacks, p_span], "#8cc843")
 		return
-	var span := "battle" if turns < 0 else "%d turns" % turns
+	# BATCH KP — the turns the door laid this body (its Fleeting cut, and what lengthened the figure above: a Sanctity's
+	# turns or a permanence; Emberkeep's double is Burn's, whose line above reads the clock), never the figure asked
+	var kp_laid := target.laid_turns(eff_turns)
+	var span := "battle" if kp_laid < 0 else BattleUnit.turns_words(kp_laid)
 	_log("   → %s on %s (%s)" % [info[0], target.unit_name, span], "#b0a8e0")
 
 
@@ -18633,8 +18644,8 @@ func _overburn_refund(u: BattleUnit, turns_consumed: int) -> void:
 					el_to = el_e
 			if el_to != null:
 				_apply_status(el_to, "burn", el_half, 0, _dot_tick("burn", u), u)
-				_log("   → Rune: the Ember Leap — %d turn%s of the consumed fire jumps to %s" % [
-					el_half, "" if el_half == 1 else "s", el_to.unit_name], "#e08850")
+				_log("   → Rune: the Ember Leap — %s of the consumed fire jumps to %s" % [
+					_laid_words(el_to, el_half), el_to.unit_name], "#e08850")
 	var rate := 2 if u.crucible > 0 else 1
 	# BATCH FK — THE RUNE OF THE PYRE DEBT doubles the refund and bills him a
 	# tenth of it back as fire. It is MULTIPLICATIVE with Crucible rather than
@@ -20399,8 +20410,8 @@ func _on_status_expired(u: BattleUnit, id: String) -> void:
 		return
 	var torment_turns := occ.torment_ranks
 	_apply_status(u, "decay", torment_turns, 0, 0, occ)
-	_log("   → Talent: Lingering Torment — the madness curdles into Decay on %s (%d turns)" % [
-		u.unit_name, torment_turns], "#b0a8e0")
+	_log("   → Talent: Lingering Torment — the madness curdles into Decay on %s (%s)" % [
+		u.unit_name, _laid_words(u, torment_turns)], "#b0a8e0")
 
 
 # Unique debuff ids across the living enemy team (Pleasure from Pain,
@@ -22135,8 +22146,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			for h in heroes.filter(func(he): return not he.dead):
 				_apply_status(h, "unity", res_turns, 0, 0, attacker)
 			_message("%s binds the heroes as one!" % attacker.unit_name)
-			_log("%s: Sacred Resolve — the heroes' souls are bound (%d turns)" % [
-				attacker.unit_name, res_turns], "#70d878")
+			_log("%s: Sacred Resolve — the heroes' souls are bound (%s)" % [
+				attacker.unit_name, _laid_words(attacker, res_turns)], "#70d878")
 		"cons_ground":
 			_sfx("heal", -5.0, 0.6)
 			# BATCH DM §1 — HERO ON ALL THREE CLAUSES, AND THE FAITH ONE IS TWO
@@ -22156,8 +22167,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			for h in heroes.filter(func(he): return not he.dead and not he.is_companion):
 				_apply_status(h, "cons_ground", 3, 0, 0, attacker)
 			_message("%s consecrates the ground!" % attacker.unit_name)
-			_log("%s: Consecrated Ground — every hero takes 15%% less damage and reflects 10%% (%d turns)" % [
-				attacker.unit_name, 3], "#c8b880")
+			_log("%s: Consecrated Ground — every hero takes 15%% less damage and reflects 10%% (%s)" % [
+				attacker.unit_name, _laid_words(attacker, 3)], "#c8b880")
 		"zeal":
 			_sfx("heal", -6.0, 1.2)
 			_apply_status(target, "zeal", 4, 0, 0, attacker)
@@ -22167,8 +22178,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# the count that moved, which is exactly what `zeal_ticked` asked.
 			var zeal_ticked := _tick_cooldowns(target, zeal_ticks) > 0
 			_message("%s kindles %s!" % [attacker.unit_name, target.unit_name])
-			_log("%s: Blessing of Zeal on %s — +15%% damage, Faith gain doubled (%d turns)%s" % [
-				attacker.unit_name, target.unit_name, 4,
+			_log("%s: Blessing of Zeal on %s — +15%% damage, Faith gain doubled (%s)%s" % [
+				attacker.unit_name, target.unit_name, _laid_words(target, 4),
 				("; cooldowns tick %d" % zeal_ticks) if zeal_ticked else ""], "#e8b860")
 			if zeal_ticked and attacker.crusade_ranks > 0:
 				_log("   → Talent: Crusade — the blessing hastens %d turns of cooldown" % \
@@ -22226,14 +22237,14 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				h.float_text("+%d" % bw_got, Color(0.4, 0.9, 0.45))
 				_stat_heal(attacker, bw_got, h)
 			_message("%s raises the BULWARK OF FORTITUDE!" % attacker.unit_name)
-			_log("%s: Bulwark of Fortitude — no Break damage, armor +50%%, 10%% healing per turn (%d turns)" % [
-				attacker.unit_name, bw_turns], "#8c9cc8")
+			_log("%s: Bulwark of Fortitude — no Break damage, armor +50%%, 10%% healing per turn (%s)" % [
+				attacker.unit_name, _laid_words(attacker, bw_turns)], "#8c9cc8")
 		"bewitch":
 			_sfx("break", -8.0, 1.4)
 			_apply_status(target, "bewitch", 3, 0, 0, attacker)
 			_gain_ruin(target, _old_gods_mark())
 			_message("%s bewitches %s!" % [attacker.unit_name, target.unit_name])
-			_log(("%s: Bewitch — %s will turn on its allies (3 turns)" if target.has_status("bewitch")
+			_log(("%s: Bewitch — %s will turn on its allies (" + _laid_words(target, 3) + ")" if target.has_status("bewitch")
 				else "%s: Bewitch — %s resists the charm") % [
 				attacker.unit_name, target.unit_name], "#c070e0")
 			# BATCH CR §2 — THE INSTANT STRIKE IS REMOVED. It was the PERFECT's
@@ -22520,8 +22531,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("bomb", -9.0, 0.8)
 				_message("%s writes a debt in fire on %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Ember Debt — %s burns %d turns, and Overburn pays the debt up front" % [
-					attacker.unit_name, target.unit_name, ed_turns], "#e08850")
+				_log("%s: Ember Debt — %s burns %s, and Overburn pays the debt up front" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, ed_turns)], "#e08850")
 				_overburn_refund(attacker, ed_turns)
 		"winters_toll":
 			# AXIS: cashing in without releasing. It reads `hold_turns`, the
@@ -22627,8 +22638,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("heal", -9.0, 0.6)
 				_message("%s promises %s the road back" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Rite of Return — the next blow that would fell %s returns them at 50%% instead (%d turns)" % [
-					attacker.unit_name, target.unit_name, RITE_OF_RETURN_TURNS], "#e0d070")
+				_log("%s: Rite of Return — the next blow that would fell %s returns them at 50%% instead (%s)" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, RITE_OF_RETURN_TURNS)], "#e0d070")
 		"vow_suffering":
 			# AXIS: mitigation by relocation. Divine Shield absorbs a CAPPED
 			# amount; this has no cap at all — what bounds it is the Devout's
@@ -22641,8 +22652,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("parry", -8.0, 0.8)
 				_message("%s takes %s's wounds as his own" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Vow of Suffering — half of %s's wounds come to him for %d turns" % [
-					attacker.unit_name, target.unit_name, VOW_OF_SUFFERING_TURNS], "#e0c060")
+				_log("%s: Vow of Suffering — half of %s's wounds come to him for %s" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, VOW_OF_SUFFERING_TURNS)], "#e0c060")
 		"aegis_reversal":
 			# AXIS: unspent protection becomes offence. His shields expire
 			# unspent constantly; this makes over-shielding a resource, and it
@@ -22677,8 +22688,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("bomb", -9.0, 0.7)
 				_message("%s poisons the well beneath %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Blight the Well — healing on %s will damage it for %d turns" % [
-					attacker.unit_name, target.unit_name, BLIGHT_THE_WELL_TURNS], "#a050b0")
+				_log("%s: Blight the Well — healing on %s will damage it for %s" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, BLIGHT_THE_WELL_TURNS)], "#a050b0")
 		"covenant_ash":
 			# AXIS: corruption that compounds onto a chosen target. ONE
 			# COVENANT AT A TIME — cleared off every other enemy first, so the
@@ -22839,10 +22850,10 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					cs_lit += 1
 			_sfx("bomb", -9.0, 0.7)
 			_message("%s fouls the air" % attacker.unit_name)
-			_log("%s: Choking Smoke — %d %s Blinded for %d turns, and %d set Burning %d" % [
+			_log("%s: Choking Smoke — %d %s Blinded for %s, and %d set Burning for %s" % [
 				attacker.unit_name, cs_hit,
-				"enemy" if cs_hit == 1 else "enemies", cs_turns,
-				cs_lit, cs_burn], "#8fa070")
+				"enemy" if cs_hit == 1 else "enemies", _laid_words(attacker, cs_turns),
+				cs_lit, _laid_words(attacker, cs_burn)], "#8fa070")
 		"snare_line":
 			# AXIS: the traps stop waiting. It fills NO trap slot and spends no
 			# placed trap — it is its own line, and that is stated on the card
@@ -22860,8 +22871,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				sl_hit += 1
 			_sfx("click", -8.0, 0.6)
 			_message("%s runs a line across the field" % attacker.unit_name)
-			_log("%s: Snare Line — %d %s will spring a trap on acting, and the line holds two turns" % [
-				attacker.unit_name, sl_hit, "enemy" if sl_hit == 1 else "enemies"], "#c8a860")
+			_log("%s: Snare Line — %d %s will spring a trap on acting, and the line holds %s" % [
+				attacker.unit_name, sl_hit, "enemy" if sl_hit == 1 else "enemies", _laid_words(attacker, sl_turns)], "#c8a860")
 		# ================= BATCH BP — THE WARRIOR DRAFT =================
 		"blood_offering":
 			# AXIS: buying the frenzy band on purpose. Blood Frenzy pays for
@@ -23004,9 +23015,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# "5 Rage spent for +0% damage over 3 turns" announces a buff that
 			# was never applied.
 			if ra_pct > 0:
-				_log("%s: Reckless Abandon — %d %s spent for +%d%% damage over %d turns%s" % [
+				_log("%s: Reckless Abandon — %d %s spent for +%d%% damage over %s%s" % [
 					attacker.unit_name, ra_spent, attacker.resource_name, ra_pct,
-					ra_turns, " [PERFECT]" if is_perfect else ""], "#e05050")
+					_laid_words(attacker, ra_turns), " [PERFECT]" if is_perfect else ""], "#e05050")
 			else:
 				_log("%s: Reckless Abandon — %d %s spent, which is not a full %d and buys NOTHING" % [
 					attacker.unit_name, ra_spent, attacker.resource_name,
@@ -23033,8 +23044,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -5.0, 0.7)
 			attacker.float_text("BERSERK", Color(0.90, 0.25, 0.25), true)
 			_message("%s lets it take him!" % attacker.unit_name)
-			_log("%s: Berserk — his next %d STRIKES land twice (they wait until spent), and he takes %d%% more damage for %d turns" % [
-				attacker.unit_name, attacker.berserk_strikes, BERSERK_RISK_PCT, BERSERK_RISK_TURNS], "#e05050")
+			_log("%s: Berserk — his next %d STRIKES land twice (they wait until spent), and he takes %d%% more damage for %s" % [
+				attacker.unit_name, attacker.berserk_strikes, BERSERK_RISK_PCT, _laid_words(attacker, BERSERK_RISK_TURNS)], "#e05050")
 		"precision_strike":
 			# AXIS: the same blade, two intentions — and THE BRANCH BUYS WHAT THE
 			# STANCE HE IS ARRIVING IN WANTS. Cast from Aggressive he lands in
@@ -23067,10 +23078,10 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_log("%s: Precision Strike from the %s guard — %s%s" % [
 					attacker.unit_name,
 					"Aggressive" if ps_aggressive else "Defensive",
-					("two cuts at %d%% and +%d%% parry for %d turns" % [
-						ps_pct, PRECISION_PARRY_PCT, ps_turns]) if ps_aggressive \
-					else ("one cut at %d%% and his attacks ignore ALL armor for %d turns" % [
-						ps_pct, ps_turns]),
+					("two cuts at %d%% and +%d%% parry for %s" % [
+						ps_pct, PRECISION_PARRY_PCT, _laid_words(attacker, ps_turns)]) if ps_aggressive \
+					else ("one cut at %d%% and his attacks ignore ALL armor for %s" % [
+						ps_pct, _laid_words(attacker, ps_turns)]),
 					" [PERFECT]" if is_perfect else ""], "#7cc8f0")
 				for ps_i in ps_hits:
 					if target.dead:
@@ -23180,8 +23191,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 0.9)
 			attacker.float_text("BATTLE POISE", Color(0.45, 0.88, 1.0))
 			_message("%s settles into the guard" % attacker.unit_name)
-			_log("%s: Battle Poise — for %d turns every attack he PARRIES takes a turn off all his other cooldowns, and once a turn buys a free Guard Change" % [
-				attacker.unit_name, bp_turns], "#7cc8f0")
+			_log("%s: Battle Poise — for %s every attack he PARRIES takes a turn off all his other cooldowns, and once a turn buys a free Guard Change" % [
+				attacker.unit_name, _laid_words(attacker, bp_turns)], "#7cc8f0")
 		"feigned_guard":
 			# AXIS: the only card in the game that lets a build have BOTH HALVES
 			# of its own toggle.
@@ -23205,8 +23216,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 1.1)
 			attacker.float_text("FEIGNED GUARD", Color(0.60, 0.80, 1.0))
 			_message("%s shows them the wrong guard" % attacker.unit_name)
-			_log("%s: Feigned Guard — for %d turns his abilities resolve as %s (and satisfy its requirement) while he still stands %s" % [
-				attacker.unit_name, fg_turns, fg_shown, fg_real], "#7cc8f0")
+			_log("%s: Feigned Guard — for %s his abilities resolve as %s (and satisfy its requirement) while he still stands %s" % [
+				attacker.unit_name, _laid_words(attacker, fg_turns), fg_shown, fg_real], "#7cc8f0")
 		"covering_guard":
 			# AXIS: his stat protecting someone else. THIS IS NOT REDIRECTION —
 			# nothing moves to him, the attack simply STOPS, which is what Block
@@ -23224,10 +23235,10 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				target.float_text("COVERED", Color(0.70, 0.78, 0.95))
 				_message("%s stands over %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Covering Guard — his Block (%d%% right now) answers attacks on %s for %d turns" % [
+				_log("%s: Covering Guard — his Block (%d%% right now) answers attacks on %s for %s" % [
 					attacker.unit_name,
 					int(round(_live_block_chance(attacker) * 100.0)),
-					target.unit_name, cg_turns], "#8c9cc8")
+					target.unit_name, _laid_words(target, cg_turns)], "#8c9cc8")
 		"eye_of_storm":
 			# AXIS: being outnumbered becomes the point. A party-wide defensive
 			# cooldown that costs him everything, and it is self-balancing — a
@@ -23271,9 +23282,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("break", -7.0, 0.7)
 			attacker.float_text("EYE OF THE STORM", Color(0.85, 0.80, 0.95), true)
 			_message("%s takes the whole field!" % attacker.unit_name)
-			_log("%s: Eye of the Storm — %d %s taunted for %d turns, and he takes %d%% less damage" % [
+			_log("%s: Eye of the Storm — %d %s taunted for %s, and he takes %d%% less damage" % [
 				attacker.unit_name, es_n, "enemy" if es_n == 1 else "enemies",
-				es_turns, es_n * EYE_STORM_CUT_PCT], "#c8a0e0")
+				_laid_words(attacker, es_turns), es_n * EYE_STORM_CUT_PCT], "#c8a0e0")
 		"shield_slam":
 			# AXIS: his bulk as a weapon. BP left him with two DEFENSIVE cards
 			# and no offense at all; this is offense made out of the stat his
@@ -23375,8 +23386,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 0.6)
 			attacker.float_text("AEGIS WALL", Color(0.70, 0.85, 0.95), true)
 			_message("%s raises the wall for the heroes" % attacker.unit_name)
-			_log("%s: Aegis Wall — for %d turns every attack he BLOCKS heals every hero %d%% of his maximum health (%d right now)" % [
-				attacker.unit_name, aw_turns,
+			_log("%s: Aegis Wall — for %s every attack he BLOCKS heals every hero %d%% of his maximum health (%d right now)" % [
+				attacker.unit_name, _laid_words(attacker, aw_turns),
 				int(round(AEGIS_WALL_PCT * 100.0)),
 				maxi(int(round(attacker.max_hp * AEGIS_WALL_PCT)), 1)], "#8c9cc8")
 		# ====== BATCH CI: TRANCHE 3, THE WARRIOR NINE — EIGHT RESOLVE HERE ======
@@ -23405,8 +23416,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -6.0, 0.7)
 			attacker.float_text("UNSLAKED", Color(0.90, 0.30, 0.35), true)
 			_message("%s will not be slaked" % attacker.unit_name)
-			_log("%s: Unslaked — for %d turns Blood Frenzy's floor captures the FULL bonus he reaches rather than half (it stands at +%d%%)" % [
-				attacker.unit_name, un_turns,
+			_log("%s: Unslaked — for %s Blood Frenzy's floor captures the FULL bonus he reaches rather than half (it stands at +%d%%)" % [
+				attacker.unit_name, _laid_words(attacker, un_turns),
 				int(round(attacker.frenzy_floor * 100.0))], "#e05050")
 		"spite":
 			# AXIS: surviving the band he is paid for standing in. **MITIGATION,
@@ -23428,8 +23439,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 0.6)
 			attacker.float_text("SPITE", Color(0.85, 0.40, 0.40), true)
 			_message("%s keeps his feet out of spite" % attacker.unit_name)
-			_log("%s: Spite — for %d turns he takes %d%% less damage per 5%% of maximum health missing, up to %d%% (it is %d%% right now)" % [
-				attacker.unit_name, sp_turns, SPITE_PER_5_MISSING, sp_cap, sp_now], "#e05050")
+			_log("%s: Spite — for %s he takes %d%% less damage per 5%% of maximum health missing, up to %d%% (it is %d%% right now)" % [
+				attacker.unit_name, _laid_words(attacker, sp_turns), SPITE_PER_5_MISSING, sp_cap, sp_now], "#e05050")
 		"anvil":
 			# AXIS: the sawtooth becomes a staircase. Heavy Plating's climb exists
 			# as bad-luck protection and a BLOCK throws the whole of it away, so
@@ -23447,8 +23458,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -6.0, 0.7)
 			attacker.float_text("ANVIL", Color(0.75, 0.80, 0.90), true)
 			_message("%s sets his feet" % attacker.unit_name)
-			_log("%s: Anvil — for %d turns Blocking no longer resets the Heavy Plating climb (it stands at +%d%%)" % [
-				attacker.unit_name, an_turns,
+			_log("%s: Anvil — for %s Blocking no longer resets the Heavy Plating climb (it stands at +%d%%)" % [
+				attacker.unit_name, _laid_words(attacker, an_turns),
 				int(round(attacker.plating_bonus * 100.0))], "#8c9cc8")
 		"recompense":
 			# AXIS: getting PAID for the cruelty instead of preventing it. The
@@ -23467,8 +23478,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -8.0, 0.6)
 			attacker.float_text("RECOMPENSE", Color(0.85, 0.80, 0.65), true)
 			_message("%s will be paid for it" % attacker.unit_name)
-			_log("%s: Recompense — for %d turns a Heavy Plating reset pays him %s equal to the percentage points lost" % [
-				attacker.unit_name, rp_turns, attacker.resource_name], "#e0c060")
+			_log("%s: Recompense — for %s a Heavy Plating reset pays him %s equal to the percentage points lost" % [
+				attacker.unit_name, _laid_words(attacker, rp_turns), attacker.resource_name], "#e0c060")
 		"turn_the_blade":
 			# AXIS: the block pointed outward. A Block negates an attack entirely
 			# and pays him nothing beyond that; Aegis Wall made it worth something
@@ -23485,8 +23496,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("break", -8.0, 0.7)
 			attacker.float_text("TURN THE BLADE", Color(0.80, 0.55, 0.95), true)
 			_message("%s turns the blade back" % attacker.unit_name)
-			_log("%s: Turn the Blade — for %d turns every attack he BLOCKS deals Break damage back, worth %d%% of what the block refused" % [
-				attacker.unit_name, tt_turns,
+			_log("%s: Turn the Blade — for %s every attack he BLOCKS deals Break damage back, worth %d%% of what the block refused" % [
+				attacker.unit_name, _laid_words(attacker, tt_turns),
 				int(round(TURN_THE_BLADE_SHARE * 100.0))], "#c890f0")
 		"discipline":
 			# AXIS: paying him for REFUSING to switch. His whole spec is built on
@@ -23506,8 +23517,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 0.7)
 			attacker.float_text("DISCIPLINE", Color(0.50, 0.85, 1.0), true)
 			_message("%s will not be moved" % attacker.unit_name)
-			_log("%s: Discipline — for %d turns each consecutive turn held in the same guard strengthens that stance by %d%%, to a ceiling of %d%%. A Guard Change resets it" % [
-				attacker.unit_name, di_turns, di_step, DISCIPLINE_CAP], "#7cc8f0")
+			_log("%s: Discipline — for %s each consecutive turn held in the same guard strengthens that stance by %d%%, to a ceiling of %d%%. A Guard Change resets it" % [
+				attacker.unit_name, _laid_words(attacker, di_turns), di_step, DISCIPLINE_CAP], "#7cc8f0")
 		"answering_steel":
 			# AXIS: the parry stat finally buying something. He is the only
 			# parry-STAT character in the game and every point of it has only ever
@@ -23528,8 +23539,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -6.0, 0.8)
 			attacker.float_text("ANSWERING STEEL", Color(0.55, 0.90, 1.0), true)
 			_message("%s lets the blade answer" % attacker.unit_name)
-			_log("%s: Answering Steel — for %d turns parry chance +%d%%, and every parry grants %d %s and takes a turn off every other cooldown" % [
-				attacker.unit_name, an2_turns, an2_pct, ANSWERING_RAGE,
+			_log("%s: Answering Steel — for %s parry chance +%d%%, and every parry grants %d %s and takes a turn off every other cooldown" % [
+				attacker.unit_name, _laid_words(attacker, an2_turns), an2_pct, ANSWERING_RAGE,
 				attacker.resource_name], "#7cc8f0")
 		"formless":
 			# AXIS: being neither, and both. The stance is the spec's one binary
@@ -23559,8 +23570,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -8.0, 0.8)
 			attacker.float_text("FORMLESS", Color(0.65, 0.95, 1.0), true)
 			_message("%s holds no guard at all" % attacker.unit_name)
-			_log("%s: Formless — for %d turns he deals +%d%% AND takes %d%% less, counts as BOTH stances, and cannot Guard Change" % [
-				attacker.unit_name, fm_turns,
+			_log("%s: Formless — for %s he deals +%d%% AND takes %d%% less, counts as BOTH stances, and cannot Guard Change" % [
+				attacker.unit_name, _laid_words(attacker, fm_turns),
 				int(round((FORMLESS_DEALT - 1.0) * 100.0)),
 				int(round((1.0 - FORMLESS_TAKEN) * 100.0))], "#7cc8f0")
 		# ============ BATCH DR §4: THE TWO NEW SWORDMASTER CARDS ============
@@ -23598,13 +23609,13 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -6.0, 0.85)
 			attacker.float_text("WHEELING CUT", Color(0.65, 0.88, 1.0))
 			_message("%s brings the blade all the way round" % attacker.unit_name)
-			_log("%s: Wheeling Cut from the %s guard — %s for %d turns" % [
+			_log("%s: Wheeling Cut from the %s guard — %s for %s" % [
 				attacker.unit_name,
 				"Aggressive" if wc_aggressive else "Defensive",
 				("he comes up covered, taking %d%% less damage" % WHEELING_GUARD_PCT) \
 				if wc_aggressive \
 				else ("he comes up on the front foot, dealing +%d%% damage" % WHEELING_EDGE_PCT),
-				WHEELING_GRANT_TURNS], "#7cc8f0")
+				_laid_words(attacker, WHEELING_GRANT_TURNS)], "#7cc8f0")
 			if is_perfect:
 				_log("   → PERFECT: the wheel came round clean — he takes BOTH guards' gifts",
 					"#70d878")
@@ -23678,9 +23689,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -8.0, 0.9)
 			attacker.float_text("BARRIER %d" % mb_power, Color(0.40, 0.85, 0.95))
 			_message("%s raises a ward of raw magic" % attacker.unit_name)
-			_log("%s: %s — absorbs %d (%d%% of maximum health) for %d turns" % [
+			_log("%s: %s — absorbs %d (%d%% of maximum health) for %s" % [
 				attacker.unit_name, ab.display_name, mb_power,
-				int(round(mb_pct * 100)), NEXUS_WARD_TURNS], "#70d878")
+				int(round(mb_pct * 100)), _laid_words(attacker, NEXUS_WARD_TURNS)], "#70d878")
 		"mirror_image":
 			# AXIS: evasion rather than absorption. THE CHARGES LIVE IN THE
 			# STATUS'S POWER (the Interpose precedent) and the status is
@@ -23713,8 +23724,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("heal", -9.0, 1.1)
 			attacker.float_text("MANA WELL", Color(0.45, 0.65, 0.95))
 			_message("%s opens the well" % attacker.unit_name)
-			_log("%s: Mana Well — regeneration doubled to %d a turn for %d turns" % [
-				attacker.unit_name, _mana_regen(attacker), mw_turns], "#70d878")
+			_log("%s: Mana Well — regeneration doubled to %d a turn for %s" % [
+				attacker.unit_name, _mana_regen(attacker), _laid_words(attacker, mw_turns)], "#70d878")
 		"dispel":
 			# AXIS: utility nobody has. TWO HALVES, AIMED AT WHICHEVER SIDE IS
 			# WEARING SOMETHING IT SHOULD NOT BE — the only ability in the game
@@ -23851,9 +23862,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				cn_n += 1
 			_sfx("heal", -8.0, 0.7)
 			_message("%s consecrates the ground" % attacker.unit_name)
-			_log("%s: Consecration — %d %s 5%% of maximum health each turn for %d turns" % [
+			_log("%s: Consecration — %d %s 5%% of maximum health each turn for %s" % [
 				attacker.unit_name, cn_n,
-				"hero regains" if cn_n == 1 else "heroes regain", cn_turns], "#70d878")
+				"hero regains" if cn_n == 1 else "heroes regain", _laid_words(attacker, cn_turns)], "#70d878")
 		"unburden":
 			# AXIS: cleanse with a tail. THE TAIL IS THE POINT — a pure cleanse
 			# is a dead card against a warband that applies nothing, and the
@@ -23876,9 +23887,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				target.float_text("UNBURDENED", Color(0.85, 0.92, 0.70))
 				_message("%s lifts the weight from %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Unburden — %d harmful effect%s lifted from %s, and they take %d%% less damage for %d turns" % [
+				_log("%s: Unburden — %d harmful effect%s lifted from %s, and they take %d%% less damage for %s" % [
 					attacker.unit_name, ub_removed,
-					"" if ub_removed == 1 else "s", target.unit_name, int(round(UNBURDEN_CUT * 100)), ub_turns], "#70d878")
+					"" if ub_removed == 1 else "s", target.unit_name, int(round(UNBURDEN_CUT * 100)), _laid_words(target, ub_turns)], "#70d878")
 		"exhortation":
 			# AXIS: the only offensive party buff a Cleric has. BANKED, NOT
 			# TIMED, and the STATUS IS BATTLE-LONG (-1) precisely so that is
@@ -23920,8 +23931,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				target.float_text("VIGIL", Color(0.95, 0.90, 0.70))
 				_message("%s keeps vigil over %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Undying Vigil — every heal on %s also mends a second hero on lower health for half, %d turns" % [
-					attacker.unit_name, target.unit_name, uv_turns], "#70d878")
+				_log("%s: Undying Vigil — every heal on %s also mends a second hero on lower health for half, %s" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, uv_turns)], "#70d878")
 		"forsake":
 			# BATCH JQ §1 — FORSAKE: the party's say in what a kill feeds the warband. The mark is the whole payload; what it
 			# denies is read where Malice fills — the kill's term in `_on_unit_died`, the overkill in `_malice_on_damage` — and
@@ -23933,8 +23944,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("crit", -8.0, 0.8)
 				target.float_text("FORSAKEN", Color(0.62, 0.58, 0.72))
 				_message("%s forsakes %s!" % [attacker.unit_name, target.unit_name])
-				_log("%s: %s — %s is Forsaken: its death feeds the warband no Malice (%d turns)" % [
-					attacker.unit_name, ab.display_name, target.unit_name, fk_turns], "#a89cc8")
+				_log("%s: %s — %s is Forsaken: its death feeds the warband no Malice (%s)" % [
+					attacker.unit_name, ab.display_name, target.unit_name, _laid_words(target, fk_turns)], "#a89cc8")
 		# ====== BATCH BR: THE HUNTER AND WARRIOR CLASS-WIDE TWELVE ======
 		# EIGHT OF THE TWELVE RESOLVE HERE. Aimed Volley, Charge and Cleave are
 		# ordinary attacks and need no case at all — which is again the shape of
@@ -23971,8 +23982,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -9.0, 0.8)
 			attacker.float_text("CAMOUFLAGE", Color(0.55, 0.72, 0.50))
 			_message("%s goes to ground" % attacker.unit_name)
-			_log("%s: Camouflage — enemies are %d%% less likely to aim at him for %d turns" % [
-				attacker.unit_name, CAMOUFLAGE_PCT, cm_turns], "#70d878")
+			_log("%s: Camouflage — enemies are %d%% less likely to aim at him for %s" % [
+				attacker.unit_name, CAMOUFLAGE_PCT, _laid_words(attacker, cm_turns)], "#70d878")
 		"bola":
 			# AXIS: two afflictions on one card and NOTHING ELSE — no damage, no
 			# Break, no third status. Both ride the EXISTING appliers, so
@@ -23985,8 +23996,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("hit", -6.0, 0.8)
 				target.float_text("BOLA", Color(0.75, 0.65, 0.30))
 				_message("%s tangles %s!" % [attacker.unit_name, target.unit_name])
-				_log("%s: Bola — %s is Slowed AND Crippled (%d turns)" % [
-					attacker.unit_name, target.unit_name, bl_turns], "#d8b880")
+				_log("%s: Bola — %s is Slowed AND Crippled (%s)" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, bl_turns)], "#d8b880")
 		"hunters_mark":
 			# AXIS: focus fire made explicit — the only party-wide amplifier the
 			# class has. ONE MARK AT A TIME, cleared off the field first, so the
@@ -24007,9 +24018,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("crit", -8.0, 1.15)
 				target.float_text("MARKED", Color(0.85, 0.60, 0.30))
 				_message("%s calls %s out!" % [attacker.unit_name, target.unit_name])
-				_log("%s: Hunter's Mark — every ally deals %d%% more damage to %s (%d turns)" % [
+				_log("%s: Hunter's Mark — every ally deals %d%% more damage to %s (%s)" % [
 					attacker.unit_name, PARTY_MARK_PCT, target.unit_name,
-					hm_turns], "#e0a050")
+					_laid_words(target, hm_turns)], "#e0a050")
 		"arcane_arrows":
 			# AXIS: a charge BANK, which the class has never had. BATTLE-LONG
 			# (-1 turns) is what makes "banked, not timed" TRUE — the Mirror
@@ -24040,8 +24051,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("heal", -9.0, 0.7)
 			attacker.float_text("BATTLE TRANCE", Color(0.90, 0.55, 0.40))
 			_message("%s goes somewhere the pain cannot follow" % attacker.unit_name)
-			_log("%s: Battle Trance — %d turns of 3%% of maximum health plus HALF the damage taken since his last turn" % [
-				attacker.unit_name, bt_turns], "#70d878")
+			_log("%s: Battle Trance — %s of 3%% of maximum health plus HALF the damage taken since his last turn" % [
+				attacker.unit_name, _laid_words(attacker, bt_turns)], "#70d878")
 		"rally_ally":
 			# AXIS: giving away tempo — the ONLY ability in the game that hands
 			# an ally a turn, and the only tempo tool a class with none can have.
@@ -24089,9 +24100,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -7.0, 0.8)
 			attacker.float_text("WARCRY", Color(0.95, 0.60, 0.35), true)
 			_message("%s puts the line on the front foot!" % attacker.unit_name)
-			_log("%s: Warcry — %d %s deal %d%% more damage for %d turns" % [
+			_log("%s: Warcry — %d %s deal %d%% more damage for %s" % [
 				attacker.unit_name, wc_n, "hero" if wc_n == 1 else "heroes",
-				WARCRY_PCT, wc_turns], "#e8c860")
+				WARCRY_PCT, _laid_words(attacker, wc_turns)], "#e8c860")
 		# BATCH CK §2 — WAS `iron_will`, WHICH WAS ALSO THE WARDEN TALENT'S
 		# STATUS ID. This match key and the self-target list above are the only
 		# two places the ability's `special` is read.
@@ -24108,8 +24119,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 0.7)
 			attacker.float_text("IRONCLAD", Color(0.80, 0.80, 0.88))
 			_message("%s sets his teeth" % attacker.unit_name)
-			_log("%s: Ironclad — %d turns of no Stun, Freeze, Daze or Break, and %d%% less damage" % [
-				attacker.unit_name, ic_turns, IRONCLAD_CUT_PCT], "#70d878")
+			_log("%s: Ironclad — %s of no Stun, Freeze, Daze or Break, and %d%% less damage" % [
+				attacker.unit_name, _laid_words(attacker, ic_turns), IRONCLAD_CUT_PCT], "#70d878")
 		# ============ BATCH BT: THE MAGE NINE ============
 		# SIX OF THE NINE RESOLVE HERE. Stoke, Arcane Bolt and Arcane Echo are
 		# ORDINARY ATTACKS and deliberately carry no `special` at all: a special
@@ -24136,9 +24147,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("bomb", -10.0, 0.7)
 			attacker.float_text("SLOW BURN", Color(1.0, 0.72, 0.35))
 			_message("%s banks the fire" % attacker.unit_name)
-			_log("%s: Slow Burn — Burn stops counting down on %d %s for %d turns (it still burns)" % [
+			_log("%s: Slow Burn — Burn stops counting down on %d %s for %s (it still burns)" % [
 				attacker.unit_name, sb_n, "enemy" if sb_n == 1 else "enemies",
-				sb_turns], "#e08850")
+				_laid_words(attacker, sb_turns)], "#e08850")
 		"funeral_pyre":
 			# AXIS: fire converted into survival. IT USES THE EXISTING BARRIER
 			# DOOR — the one Magic Barrier and Divine Shield share — rather than
@@ -24273,9 +24284,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 1.3)
 			attacker.float_text("HOARFROST", Color(0.62, 0.85, 1.0))
 			_message("%s sheathes himself in ice" % attacker.unit_name)
-			_log("%s: Hoarfrost Armor — -%d%% damage taken, and strikers gain %d Chilled (%d turns)" % [
+			_log("%s: Hoarfrost Armor — -%d%% damage taken, and strikers gain %d Chilled (%s)" % [
 				attacker.unit_name, int(HOARFROST_CUT * 100), HOARFROST_STACKS,
-				hf_turns], "#70d878")
+				_laid_words(attacker, hf_turns)], "#70d878")
 		"inner_arcane":
 			# AXIS: the ramp's opening move and its panic button in one card.
 			# IT COUNTS THE LIVING, so it is widest on turn one and shrinks as
@@ -24475,8 +24486,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("heal", -9.0, 0.8)
 			attacker.float_text("EMBERKEEP", Color(1.0, 0.68, 0.30))
 			_message("%s banks the heat" % attacker.unit_name)
-			_log("%s: Emberkeep — for %d turns every Burn ANY HERO applies lands at DOUBLE duration (fire already burning is untouched)" % [
-				attacker.unit_name, ek_turns], "#e08850")
+			_log("%s: Emberkeep — for %s every Burn ANY HERO applies lands at DOUBLE duration (fire already burning is untouched)" % [
+				attacker.unit_name, _laid_words(attacker, ek_turns)], "#e08850")
 		"deep_winter":
 			# AXIS: the hold as a TEMPLATE, applied wide. Rimebinding copies the
 			# prison to one enemy; this copies it to all of them.
@@ -24569,9 +24580,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				fb_first.float_text("BOUND", Color(0.55, 0.80, 1.0))
 				fb_second.float_text("BOUND", Color(0.55, 0.80, 1.0))
 				_message("%s chains two enemies together" % attacker.unit_name)
-				_log("%s: Frostbind — %s and %s are bound for %d turns: Chilled lands on both, and %d%% of any blow is dealt to the other" % [
+				_log("%s: Frostbind — %s and %s are bound for %s: Chilled lands on both, and %d%% of any blow is dealt to the other" % [
 					attacker.unit_name, fb_first.unit_name, fb_second.unit_name,
-					fb_turns, int(FROSTBIND_SHARE * 100)], "#7cc8f0")
+					_laid_words(attacker, fb_turns), int(FROSTBIND_SHARE * 100)], "#7cc8f0")
 		"resonant_field":
 			# AXIS: THE CURVE ARMS THE PARTY — the cross-spec card his pool does
 			# not have. At 12 stacks he is at +117%, so allies get +58%.
@@ -24609,9 +24620,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_log("%s: Resonant Field — he holds no Resonance, so there is nothing to share" % \
 					attacker.unit_name, "#909090")
 			else:
-				_log("%s: Resonant Field — %d %s +%d%% for %d turns (half his own +%d%% at %d stacks, read LIVE)" % [
+				_log("%s: Resonant Field — %d %s +%d%% for %s (half his own +%d%% at %d stacks, read LIVE)" % [
 					attacker.unit_name, rf_n, "hero deals" if rf_n == 1 else "heroes deal", rf_share,
-					rf_turns, int(round(attacker.resonance_dmg_bonus() * 100.0)),
+					_laid_words(attacker, rf_turns), int(round(attacker.resonance_dmg_bonus() * 100.0)),
 					attacker.second_resource], "#b085e0")
 		"threshold":
 			# AXIS: the late game bought early, at the cost of the ramp.
@@ -24647,9 +24658,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_message("%s crosses the threshold" % attacker.unit_name)
 				var th_verb := "climbs" if THRESHOLD_STACKS > th_before \
 					else ("FALLS" if THRESHOLD_STACKS < th_before else "holds")
-				_log("%s: Threshold — Resonance %s from %d to %d, and he can gain none for %d turns" % [
+				_log("%s: Threshold — Resonance %s from %d to %d, and he can gain none for %s" % [
 					attacker.unit_name, th_verb, th_before, THRESHOLD_STACKS,
-					th_lock], "#b085e0")
+					_laid_words(attacker, th_lock)], "#b085e0")
 		# ========== BATCH CE: TRANCHE 3, THE CLERIC NINE ==========
 		"divine_presence":
 			# The watch is REFUSED rather than laid when there is no Mercy to
@@ -24672,8 +24683,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_apply_status(attacker, "divine_presence", mt_turns, 0, 0, attacker)
 				_sfx("heal", -9.0, 0.8)
 				_message("%s keeps the watch" % attacker.unit_name)
-				_log("%s: Divine Presence — for %d turns she gains %d Mercy at the start of every %s turn of hers on which nobody fell" % [
-					attacker.unit_name, mt_turns, DIVINE_PRESENCE_MERCY,
+				_log("%s: Divine Presence — for %s she gains %d Mercy at the start of every %s turn of hers on which nobody fell" % [
+					attacker.unit_name, _laid_words(attacker, mt_turns), DIVINE_PRESENCE_MERCY,
 					"second" if DIVINE_PRESENCE_EVERY == 2 else str(DIVINE_PRESENCE_EVERY) + "th"], "#e8c860")
 		"alms":
 			if attacker.second_resource_name != "Mercy":
@@ -24689,8 +24700,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_apply_status(attacker, "alms", al_turns, ALMS_WARD_PCT, 0, attacker)
 				_sfx("heal", -9.0, 0.6)
 				_message("%s gives away what will not fit" % attacker.unit_name)
-				_log("%s: Alms — for %d turns Mercy earned at the cap wards the ally who earned it (%d%% of her maximum)" % [
-					attacker.unit_name, al_turns, ALMS_WARD_PCT], "#e8c860")
+				_log("%s: Alms — for %s Mercy earned at the cap wards the ally who earned it (%d%% of her maximum)" % [
+					attacker.unit_name, _laid_words(attacker, al_turns), ALMS_WARD_PCT], "#e8c860")
 		"vespers":
 			# BATCH CG §1 — THE ABSORB IS SIZED AND STAMPED AT CAST, off HER
 			# maximum, and carried on the status power (the Alms pattern). Two
@@ -24713,8 +24724,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("heal", -9.0, 0.9)
 				_message("%s says the evening office over %s" % [
 					attacker.unit_name, target.unit_name])
-				_log("%s: Vespers — for %d turns, or until it fires, the next blow that would take %s below the window is absorbed for %d (%d%% of %s's maximum)" % [
-					attacker.unit_name, vs_turns, target.unit_name, vs_power,
+				_log("%s: Vespers — for %s, or until it fires, the next blow that would take %s below the window is absorbed for %d (%d%% of %s's maximum)" % [
+					attacker.unit_name, _laid_words(target, vs_turns), target.unit_name, vs_power,
 					int(round(VESPERS_PCT * 100)), attacker.unit_name], "#e8c860")
 		"elevation":
 			# BATCH CG §2 — IT GRANTS REAL FAITH NOW. CE's version wrote
@@ -24866,9 +24877,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("break", -8.0, 0.7)
 				_message("%s breaks the dark over %s" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Breaking Darkness — %s takes +%d BD now, and every source of Break lands %d%% harder on it for %d turns%s" % [
+				_log("%s: Breaking Darkness — %s takes +%d BD now, and every source of Break lands %d%% harder on it for %s%s" % [
 					attacker.unit_name, target.unit_name, an_hit.get("bd", 0),
-					BREAKING_DARKNESS_BD_PCT, an_turns,
+					BREAKING_DARKNESS_BD_PCT, _laid_words(target, an_turns),
 					" [PERFECT]" if is_perfect else ""], "#a050b0")
 				if an_hit.broke:
 					_sfx("break", -4.0)
@@ -24957,8 +24968,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("break", -9.0, 0.6)
 				_message("%s sets %s to penance" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Penance — for %d turns %s takes shadow damage equal to %d%% of the damage it deals, whoever it hits" % [
-					attacker.unit_name, pn_turns, target.unit_name,
+				_log("%s: Penance — for %s %s takes shadow damage equal to %d%% of the damage it deals, whoever it hits" % [
+					attacker.unit_name, _laid_words(target, pn_turns), target.unit_name,
 					int(round(PENANCE_MIRROR * 100.0))], "#a050b0")
 		# ========== BATCH CH: THE HUNTER NINE ==========
 		#
@@ -24981,8 +24992,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "succession", sc_turns, SUCCESSION_SHARE)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s prepares the handover" % attacker.unit_name)
-			_log("%s: Succession — for %d turns a swapped-in companion arrives holding %d%% of the outgoing bond" % [
-				attacker.unit_name, sc_turns, SUCCESSION_SHARE], "#e0a050")
+			_log("%s: Succession — for %s a swapped-in companion arrives holding %d%% of the outgoing bond" % [
+				attacker.unit_name, _laid_words(attacker, sc_turns), SUCCESSION_SHARE], "#e0a050")
 		# UNLEASH — ONE companion, and `_deepest_bond` is the ONE implementation
 		# of which one (BX §3: an ORDERED action goes to a single companion; the
 		# passive strike-alongside goes to all of them). Under The Pack that is
@@ -25061,8 +25072,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "fault_line", fl_turns, FAULT_LINE_BD)
 			_sfx("break", -9.0, 0.6)
 			_message("%s reads the fault" % attacker.unit_name)
-			_log("%s: Fault Line — for %d turns every attack he lands above %d Focus also deals %d Break damage" % [
-				attacker.unit_name, fl_turns, attacker.focus_convert(),
+			_log("%s: Fault Line — for %s every attack he lands above %d Focus also deals %d Break damage" % [
+				attacker.unit_name, _laid_words(attacker, fl_turns), attacker.focus_convert(),
 				FAULT_LINE_BD], "#e0a050")
 		# STALKING HORSE — the CYCLE INDEX IS NOT RESET HERE. A re-cast inside a
 		# standing window would otherwise restart at Poison and hand the same
@@ -25073,15 +25084,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "stalking_horse", sh_turns, STALKING_PULL)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s plays the stalking horse" % attacker.unit_name)
-			_log("%s: Stalking Horse — for %d turns enemies are drawn to him, and each attacker takes a DIFFERENT affliction" % [
-				attacker.unit_name, sh_turns], "#70d878")
+			_log("%s: Stalking Horse — for %s enemies are drawn to him, and each attacker takes a DIFFERENT affliction" % [
+				attacker.unit_name, _laid_words(attacker, sh_turns)], "#70d878")
 		"downwind":
 			var dw_turns := DOWNWIND_TURNS
 			_apply_status(attacker, "downwind", dw_turns)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s puts the field downwind" % attacker.unit_name)
-			_log("%s: Downwind — for %d turns every harmful effect any hero lands is copied onto a second enemy (never a snare, nor Vendetta's lock)" % [
-				attacker.unit_name, dw_turns], "#70d878")
+			_log("%s: Downwind — for %s every harmful effect any hero lands is copied onto a second enemy (never a snare, nor Vendetta's lock)" % [
+				attacker.unit_name, _laid_words(attacker, dw_turns)], "#70d878")
 		# CULL — HARVEST'S YIELD, THE FIELD'S DAMAGE. It shares `_harvest_yield`
 		# with Harvest so the two can never disagree about what a sticky poison
 		# is worth, and it MEASURES the purge rather than predicting it (BA §7's
@@ -25212,9 +25223,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("crit", -7.0, 0.8)
 				attacker.float_text("BRING IT DOWN", Color(0.85, 0.72, 0.35), true)
 				_message("%s calls the kill!" % attacker.unit_name)
-				_log("%s: Bring It Down — %d Loyalty on %s, so %d %s deal +%d%% for %d turns" % [
+				_log("%s: Bring It Down — %d Loyalty on %s, so %d %s deal +%d%% for %s" % [
 					attacker.unit_name, bid_stacks, bid_beast.unit_name, bid_n,
-					"hero" if bid_n == 1 else "heroes", bid_pct, bid_turns],
+					"hero" if bid_n == 1 else "heroes", bid_pct, _laid_words(attacker, bid_turns)],
 					"#e0c060")
 		"dug_in":
 			# THE CAP RIDES THE STATUS, THE DIVISOR IS THE CONSTANT. The cut
@@ -25226,8 +25237,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "dug_in", di_turns, di_cap)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s sets his feet" % attacker.unit_name)
-			_log("%s: Dug In — for %d turns he takes a quarter of his standing Focus less damage, up to %d%%" % [
-				attacker.unit_name, di_turns, di_cap], "#8ab0d8")
+			_log("%s: Dug In — for %s he takes a quarter of his standing Focus less damage, up to %d%%" % [
+				attacker.unit_name, _laid_words(attacker, di_turns), di_cap], "#8ab0d8")
 		"thick_hide":
 			# THE PER-AFFLICTION RATE RIDES THE STATUS AND THE CAP IS THE
 			# CONSTANT — the mirror of Dug In above, and deliberately so: there
@@ -25238,8 +25249,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "thick_hide", th2_turns, th2_per)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s toughens against the work" % attacker.unit_name)
-			_log("%s: Thick Hide — for %d turns he takes %d%% less damage per DIFFERENT affliction on his attacker, up to %d%%" % [
-				attacker.unit_name, th2_turns, th2_per, THICK_HIDE_CAP],
+			_log("%s: Thick Hide — for %s he takes %d%% less damage per DIFFERENT affliction on his attacker, up to %d%%" % [
+				attacker.unit_name, _laid_words(attacker, th2_turns), th2_per, THICK_HIDE_CAP],
 				"#90b878")
 		"salve":
 			# THE HEAL IS A TURN-START TICK, NOT A DoT HOOK, and that is the
@@ -25251,15 +25262,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "salve", sv_turns, SALVE_PER)
 			_sfx("heal", -8.0, 0.8)
 			_message("%s distils a salve" % attacker.unit_name)
-			_log("%s: Salve — for %d turns he heals %d%% of maximum health at the start of his turn per DIFFERENT affliction on the enemies, up to %d%%%s" % [
-				attacker.unit_name, sv_turns, SALVE_PER, SALVE_CAP,
+			_log("%s: Salve — for %s he heals %d%% of maximum health at the start of his turn per DIFFERENT affliction on the enemies, up to %d%%%s" % [
+				attacker.unit_name, _laid_words(attacker, sv_turns), SALVE_PER, SALVE_CAP,
 				" [PERFECT]" if is_perfect else ""], "#60d890")
 		"venom_coat":
 			_apply_status(attacker, "venom_coat", 4)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s coats their arrows" % attacker.unit_name)
-			_log("%s: Venom Coating — for 4 turns every attack Poisons" % \
-				attacker.unit_name, "#70d878")
+			_log("%s: Venom Coating — for %s every attack Poisons" % [
+				attacker.unit_name, _laid_words(attacker, 4)], "#70d878")
 		"harvest":
 			if target != null and not target.dead:
 				# BATCH BA §7 — HARVEST PAYS FOR WHAT IT ACTUALLY REMOVED. It used
@@ -25453,11 +25464,11 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 						_log("%s: Bestial Wrath — doubled health, +50%% armor, %d enemies taunted" % [
 							bw_comp.unit_name, bw_taunted], "#e0a050")
 					"canis":
-						_log("%s: Bestial Wrath — +50%% damage and +10 Bleed for 3 turns" % \
-							bw_comp.unit_name, "#e0a050")
+						_log("%s: Bestial Wrath — +50%% damage and +10 Bleed for %s" % [
+							bw_comp.unit_name, _laid_words(bw_comp, bw_turns)], "#e0a050")
 					"aguila":
-						_log("%s: Bestial Wrath — +25%% damage and Blinding strikes for 3 turns" % \
-							bw_comp.unit_name, "#e0a050")
+						_log("%s: Bestial Wrath — +25%% damage and Blinding strikes for %s" % [
+							bw_comp.unit_name, _laid_words(bw_comp, bw_turns)], "#e0a050")
 		"spirit_bond":
 			# The Pack: the bond flows through every beast (the hunter's own
 			# share — heal, Mana, regen — lands once).
@@ -25495,7 +25506,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 						sb_u.hp += sb_u.vigor_hp_bonus
 						_apply_status(sb_u, "vigor", 5)
 						sb_u.refresh_bars()
-					_log("   → Perfect: all gain +10%% max health for 5 turns",
+					_log("   → Perfect: all gain +10%% max health for %s" % _laid_words(attacker, 5),
 						"#70d878")
 				attacker.refresh_bars()
 		"primal_surge":
@@ -25557,8 +25568,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_sfx("crit", -8.0, 1.1)
 				_message("%s marks %s for the hunt!" % [attacker.unit_name,
 					target.unit_name])
-				_log("%s: Mark of the Hunt — %s is marked (%d turns)" % [
-					attacker.unit_name, target.unit_name, mk_turns], "#e0a050")
+				_log("%s: Mark of the Hunt — %s is marked (%s)" % [
+					attacker.unit_name, target.unit_name, _laid_words(target, mk_turns)], "#e0a050")
 		"blood_price":
 			# Blood for fury: pays 7.5% of CURRENT health (the card runs no skill
 			# check, so no grade moves it), clamped so the price can never kill him. Cost scales with what
@@ -25650,8 +25661,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_message("%s pays the Blood Price!" % attacker.unit_name)
 			var bp_paid := ("%s pays the debt" % bp_payer.unit_name) if bp_debt \
 				else ("bleeds %d HP" % bp_cost)
-			_log("%s: Blood Price — %s for 30 Rage and +25%% damage (2 turns)" % [
-				attacker.unit_name, bp_paid], "#e05050")
+			_log("%s: Blood Price — %s for 30 Rage and +25%% damage (%s)" % [
+				attacker.unit_name, bp_paid, _laid_words(attacker, 2)], "#e05050")
 		"battle_shout":
 			# Batch AG: a real warcry — a flat base for the WHOLE party, with
 			# the enemy party's bloodloss on top. Companions don't hear it.
@@ -25716,8 +25727,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			attacker.float_text("+5 Rage", Color(1.0, 0.5, 0.4))
 			attacker.refresh_bars()
 			_message("%s roars with bloodlust!" % attacker.unit_name)
-			_log("%s: Battle Shout — +%d%% damage for %d turns to %d %s" % [
-				attacker.unit_name, shout_pct, shout_turns, shout_n,
+			_log("%s: Battle Shout — +%d%% damage for %s to %d %s" % [
+				attacker.unit_name, shout_pct, _laid_words(attacker, shout_turns), shout_n,
 				"hero" if shout_n == 1 else "heroes"], "#70d878")
 		"guard_change":
 			# The swap itself (Rage and cooldown already handled generically).
@@ -25752,8 +25763,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			if attacker.rune_open_line > 0:
 				_apply_status(attacker, "formless", 2)
 				attacker.float_text("OPEN LINE", Color(0.65, 0.95, 1.0))
-				_log("%s: Rune: the Open Line — no guard changes; he holds BOTH guards for %d turns" % [
-					attacker.unit_name, int(attacker.get_status("formless").get("turns", 0))], "#7cc8f0")
+				_log("%s: Rune: the Open Line — no guard changes; he holds BOTH guards for %s" % [
+					attacker.unit_name, BattleUnit.turns_words(int(attacker.get_status("formless").get("turns", 0)))], "#7cc8f0")
 			else:
 				_swordmaster_switch(attacker)
 			# The pivot presses the opening he already made: 15 BD to the
@@ -25808,8 +25819,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				+ attacker.rune_swordsmanship_parry) * 100.0))
 			if is_perfect:
 				if attacker.swordsmanship_parry + attacker.rune_swordsmanship_parry > 0.0:
-					_log("   → Talent: Swordsmanship — the perfect pivot buys +%d%% parry for 2 turns" % \
-						gc_parry, "#b0a8e0")
+					_log("   → Talent: Swordsmanship — the perfect pivot buys +%d%% parry for %s" % [
+						gc_parry, _laid_words(attacker, 2)], "#b0a8e0")
 				_apply_status(attacker, "parry_up", 2, gc_parry)
 				attacker.update_status("parry_up", "+%d%%" % gc_parry,
 					"+%d%% parry chance." % gc_parry, gc_parry)
@@ -25820,7 +25831,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_message("%s shifts his guard — %s!" % [attacker.unit_name, gc_label])
 			_log("%s: Guard Change — %s stance%s%s" % [attacker.unit_name,
 				gc_label, gc_bd_txt,
-				(" [PERFECT: +%d%% parry, 2 turns]" % gc_parry) if is_perfect \
+				(" [PERFECT: +%d%% parry, %s]" % [gc_parry, _laid_words(attacker, 2)]) if is_perfect \
 				else ""], "#70d878")
 		"shield_block":
 			# Batch AB — Shieldwall is a STANCE, not a charge grant: it raises
@@ -25854,8 +25865,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					wall_now, wall_turns], wall_now)
 			attacker.refresh_bars()
 			_message("%s sets the wall!" % attacker.unit_name)
-			_log("%s: Shieldwall — +%d%% Block chance for %d turns" % [
-				attacker.unit_name, wall_pct, wall_turns], "#8c9cc8")
+			_log("%s: Shieldwall — +%d%% Block chance for %s" % [
+				attacker.unit_name, wall_pct, _laid_words(attacker, wall_turns)], "#8c9cc8")
 			# GM §3 — THE OTHER HALF, on the hero he set it in front of. The
 			# picker only offers another living hero (`_split_shield_allies`), and
 			# with nobody to offer it the target is himself and nothing is split
@@ -25874,8 +25885,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					target.update_status(sw_id, "+%d%% Block" % sw_now,
 						"Split Shield: +%d%% Block chance for %d more turn(s)\n(half of the Warden's Shieldwall)." % [
 							sw_now, sw_turns], sw_now)
-					_log("   → Split Shield — the other half covers %s (+%d%% Block for %d turns)" % [
-						target.unit_name, sw_pct, sw_turns], "#8c9cc8")
+					_log("   → Split Shield — the other half covers %s (+%d%% Block for %s)" % [
+						target.unit_name, sw_pct, _laid_words(target, sw_turns)], "#8c9cc8")
 				target.float_text("COVERED", Color(0.75, 0.8, 0.95))
 				target.refresh_bars()
 			# Bulwark Line (Batch AL): the stance covers the LINE as well.
@@ -25993,9 +26004,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			attacker.float_text("+5 Rage", Color(1.0, 0.5, 0.4))
 			attacker.refresh_bars()
 			_message("%s HOLDS THE LINE!" % attacker.unit_name)
-			_log("%s: Hold the Line — every ally takes %d%% less BD and cannot die%s" % [
-				attacker.unit_name, hl_cut,
-				" for two turns [UPGRADED]" if hl_up else ""], "#70d878")
+			_log("%s: Hold the Line — every ally takes %d%% less BD for %s and cannot die for %s%s" % [
+				attacker.unit_name, hl_cut, _laid_words(attacker, 2), _laid_words(attacker, hl_undying),
+				" [UPGRADED]" if hl_up else ""], "#70d878")
 		"resurrection":
 			if target != null and target.dead:
 				var rez_frac := 0.25
@@ -26083,9 +26094,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				_message("%s wards itself!" % attacker.unit_name)
 			else:
 				_message("%s shields %s!" % [attacker.unit_name, target.unit_name])
-			_log("%s: %s — %s takes 25%% less damage (3 turns)" % [
+			_log("%s: %s — %s takes 25%% less damage (%s)" % [
 				attacker.unit_name, ab.display_name,
-				"it" if target == attacker else target.unit_name], "#e0a0a0")
+				"it" if target == attacker else target.unit_name, _laid_words(target, 3)], "#e0a0a0")
 		"wild_growth":
 			_sfx("heal", -6.0, 0.8)
 			# BATCH JJ §3 — a warband heal: its figure, no more than the pool can pay, paid point for point.
@@ -26244,8 +26255,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_malice_pay(MALICE_RALLY_PRICE)
 			_sfx("break", -9.0, 0.8)
 			_message("%s: %s!" % [attacker.unit_name, ab.display_name])
-			_log("%s: %s — its warband deals %d%% more damage with its blows (%d turns) — %d Malice" % [
-				attacker.unit_name, ab.display_name, int(round(MALICE_RALLY_PCT * 100)), MALICE_RALLY_TURNS, MALICE_RALLY_PRICE], "#c04868")
+			_log("%s: %s — its warband deals %d%% more damage with its blows (%s) — %d Malice" % [
+				attacker.unit_name, ab.display_name, int(round(MALICE_RALLY_PCT * 100)), _laid_words(attacker, MALICE_RALLY_TURNS), MALICE_RALLY_PRICE], "#c04868")
 		"malice_entrench":
 			# BATCH JK §1 — ENTRENCH: every standing body of the warband wears its armor `BattleUnit.MALICE_ENTRENCH_MULT` times over for
 			# `MALICE_ENTRENCH_TURNS` turns, read at `effective_armor()`, the one door; the pool pays `MALICE_ENTRENCH_PRICE`.
@@ -26255,8 +26266,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_malice_pay(MALICE_ENTRENCH_PRICE)
 			_sfx("parry", -8.0, 0.7)
 			_message("%s: %s!" % [attacker.unit_name, ab.display_name])
-			_log("%s: %s — its warband's armor is multiplied by %d (%d turns) — %d Malice" % [
-				attacker.unit_name, ab.display_name, BattleUnit.MALICE_ENTRENCH_MULT, MALICE_ENTRENCH_TURNS, MALICE_ENTRENCH_PRICE], "#c04868")
+			_log("%s: %s — its warband's armor is multiplied by %d (%s) — %d Malice" % [
+				attacker.unit_name, ab.display_name, BattleUnit.MALICE_ENTRENCH_MULT, _laid_words(attacker, MALICE_ENTRENCH_TURNS), MALICE_ENTRENCH_PRICE], "#c04868")
 		"wildfire":
 			# Batch AG: the wide payoff, and Batch AR's WIDE RELEASE VALVE —
 			# Detonation empties one bank, this one skims them all. Every
@@ -26348,9 +26359,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("parry", -7.0, 1.1)
 			_apply_status(attacker, "immolate", 4)
 			_message("%s wraps himself in fire!" % attacker.unit_name)
-			_log("%s: Immolate — -%d%% damage taken and attackers ignite (%d turns)" % [
+			_log("%s: Immolate — -%d%% damage taken and attackers ignite (%s)" % [
 				attacker.unit_name, int(IMMOLATE_CUT * 100),
-				4],
+				_laid_words(attacker, 4)],
 				"#e08850")
 		"backdraft":
 			# Lights nothing new: it only deepens what is already alight, which
@@ -26380,8 +26391,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(target, "rime", rime_turns)
 			_apply_status(target, "frostbite", 2, 0, 0, attacker)
 			_message("%s rimes %s!" % [attacker.unit_name, target.unit_name])
-			_log("%s: Rime on %s — its chills will spread (%d turns)" % [
-				attacker.unit_name, target.unit_name, rime_turns], "#7cc8f0")
+			_log("%s: Rime on %s — its chills will spread (%s)" % [
+				attacker.unit_name, target.unit_name, _laid_words(target, rime_turns)], "#7cc8f0")
 		"glacial_prison":
 			# Deep Freeze row 4: the hold WITHOUT the build. It skips the four
 			# stacks entirely, which is what makes the lane's opening move a
@@ -26491,9 +26502,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			attacker.float_text("+%d" % st_heal, Color(0.4, 0.9, 0.45))
 			attacker.refresh_bars()
 			_message("%s stabilizes!" % attacker.unit_name)
-			_log("%s: Stabilize — %d stacks vented (%d remain): +%d Mana, -%d%% damage taken (2 turns)" % [
+			_log("%s: Stabilize — %d stacks vented (%d remain): +%d Mana, -%d%% damage taken (%s)" % [
 				attacker.unit_name, st_stacks, attacker.second_resource,
-				st_mana, st_dr], "#b085e0")
+				st_mana, st_dr, _laid_words(attacker, 2)], "#b085e0")
 		"overcharge":
 			# RE-SPECCED (Batch AT): raising a cap to 8 is meaningless once
 			# there is no cap, so it COMPOUNDS THE RAMP instead — gain Resonance
@@ -26574,8 +26585,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			for ic_h in heroes.filter(func(he): return not he.dead and not he.is_companion):
 				_apply_status(ic_h, "intercession", ic_turns, 0, 0, attacker)
 			_message("%s intercedes!" % attacker.unit_name)
-			_log("%s: Intercession — for %d turns the next lethal blow on any hero is refused (1 Mercy, on trigger)%s" % [
-				attacker.unit_name, ic_turns,
+			_log("%s: Intercession — for %s the next lethal blow on any hero is refused (1 Mercy, on trigger)%s" % [
+				attacker.unit_name, _laid_words(attacker, ic_turns),
 				" [PERFECT]" if is_perfect else ""], "#70d878")
 		"divine_plea":
 			# Spend 2 Mercy: a full heal; Empowered also cleanses and wards.
@@ -26681,8 +26692,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					_radiant_cascade(attacker, burst_got, target)
 				_vestments_ward(attacker, target, burst_got)
 			_message("%s blesses %s with Renewal" % [attacker.unit_name, target.unit_name])
-			_log("%s: Renewal on %s — %d HP/turn for 5 turns%s" % [attacker.unit_name,
-				target.unit_name, ren_tick,
+			_log("%s: Renewal on %s — %d HP/turn for %s%s" % [attacker.unit_name,
+				target.unit_name, ren_tick, _laid_words(target, 5),
 				" (Empowered: the Cleric too)" if empowered else ""], "#70d878")
 		# ========== BATCH BU: TRANCHE 2, THE CLERIC NINE ==========
 		"recant":
@@ -26978,8 +26989,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				if target.broken:
 					su_rate += SUFFERING_BROKEN_BONUS
 				_apply_status(target, "suffering", SUFFERING_TURNS, su_rate, 0, attacker)
-				_log("   → Suffering: %s gains %d Ruin at the start of each of its next 4 turns%s" % [
-					target.unit_name, su_rate,
+				_log("   → Suffering: %s gains %d Ruin at the start of its turns (%s)%s" % [
+					target.unit_name, su_rate, _laid_words(target, SUFFERING_TURNS),
 					" (the body is BROKEN — the wound runs deeper)" \
 						if target.broken else ""], "#a050b0")
 		"transference":
@@ -27042,8 +27053,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				an_n += 1
 			_sfx("break", -9.0, 1.2)
 			_message("%s anoints the heroes' blades" % attacker.unit_name)
-			_log("%s: Anointing — %d heroes' attacks apply 1 Ruin per HIT for %d turns" % [
-				attacker.unit_name, an_n, an_turns], "#a050b0")
+			_log("%s: Anointing — %d heroes' attacks apply 1 Ruin per HIT for %s" % [
+				attacker.unit_name, an_n, _laid_words(attacker, an_turns)], "#a050b0")
 		# ========== BATCH BV: THE HUNTER FOUR THAT ARE PURE EFFECT ==========
 		# The other five carry no `special` at all and ride the ordinary attack
 		# pipeline — see the header in `Classes.draft_ability` for why.
@@ -27155,10 +27166,10 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("crit", -9.0, 0.7)
 			_message("%s calls the whole pack — living and lost" % \
 				attacker.unit_name)
-			_log("%s: Ghostpack — %d companion%s summoned this battle %s alongside him at %d%% for %d turns" % [
+			_log("%s: Ghostpack — %d companion%s summoned this battle %s alongside him at %d%% for %s" % [
 				attacker.unit_name, gp_n, "" if gp_n == 1 else "s",
 				"now strikes" if gp_n == 1 else "now strike",
-				int(round(GHOSTPACK_SHARE * 100.0)), gp_turns], "#8898c8")
+				int(round(GHOSTPACK_SHARE * 100.0)), _laid_words(attacker, gp_turns)], "#8898c8")
 			if gp_n == 0:
 				_log("   → Ghostpack: he has summoned nothing yet, so nothing answers",
 					"#909090")
@@ -33414,8 +33425,8 @@ func _backblast_check(u: BattleUnit) -> void:
 		bb_lit += 1
 	_sfx("bomb", -8.0, 0.9)
 	_message("%s's furnace vents!" % u.unit_name)
-	_log("   → Talent: Backblast — %s sets %d enem%s alight (%d turns) and takes back %d" % [
-		u.unit_name, bb_lit, "y" if bb_lit == 1 else "ies", BACKBLAST_BURN,
+	_log("   → Talent: Backblast — %s sets %d enem%s alight (%s) and takes back %d" % [
+		u.unit_name, bb_lit, "y" if bb_lit == 1 else "ies", _laid_words(u, BACKBLAST_BURN),
 		bb_heal], "#b0a8e0")
 
 

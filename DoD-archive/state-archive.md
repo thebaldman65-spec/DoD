@@ -17,6 +17,48 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KP — 2026-11-30, FROM `docs/state.md` AS KO LEFT IT (`e85f3a2`)
+
+*Two pieces of closed matter, archived because the state stood 0.13 KiB under its ceiling (`docs/reports/KP.md`): FOUND AT KO whole — its first item (the log's turns on a Fleeting fight) closed by KP's work, its second (a hero's card) carried into FOUND AT KP — and THE DRAFT AUDIT's census item, closed at DU §4 and its live count kept in LIVE COUNTS (the block itself stands, nothing in it open).*
+
+### FOUND AT KO AND NOT FIXED
+
+- **THE LOG SAYS THE DATA's TURNS, NOT THE FIGHT's, ON A FLEETING FIGHT**: the line any status lays, Poison's, a Rally's, an
+  Entrench's and a Submerge's print the figure before the cut (Chilled's and Burn's read the clock).
+- **A HERO's CARD STATES THE DATA's TURNS ON A FLEETING FIGHT, NOTHING AFTER IT**: KO's ask was the enemy's hover; a card
+  whose words state turns stands where a guard's did.
+  *Archived at KP: the first item closed by KP's work, the second carried into FOUND AT KP.*
+
+### THE DRAFT AUDIT — ITS CENSUS ITEM (the block stands in `docs/state.md`)
+
+- **THE CENSUS BLIND SPOT DT FOUND IS CLOSED AT DU §4 AND THE CORPUS IS 227** (228 since GN's Magic Burst, 233 since JQ's two cards; GS §1
+  deleted `apply_kit_overrides` and the four basics are reached on their lineages' shelves). DU's record:
+  `apply_kit_overrides` built FOUR SPECS' `abilities[0]` at spawn (**THREE Mage and ONE CLERIC — DV §5 corrected DU's "four Mage specs"; Shadowrend is the OCCULTIST's and overrides Smite out of `kit("cleric")`, so TWO class kits were misread, not one**) — **Shadowrend,
+  Fireball, Frostbolt and Arcane Explosion** — and none sits in any pool, so the walk read
+  `kit("mage")` and carried the **unoverridden Magic Bolt, which is nobody's live basic attack.**
+  It applies the overrides now, using `protected_names`'s own idiom one function up. **RE-RUN
+  THROUGH ALL FIFTEEN GATES THAT READ IT, ALMOST NOTHING MOVED** — CN's population goes 223 → 227
+  with its no-bar count unchanged at 121 (all four attack, so all four correctly run a bar), and
+  CO's, CY's and nine others do not move at all. **`check_cz` §0's agreement is a derived SET
+  IDENTITY now rather than an equality** (133 → 134), so a fifth override is covered by doing
+  nothing, and an ability outside every kit and pool would be in NEITHER walk and cannot hide inside
+  the difference. **`check_du` §5 asserts every spec's LIVE basic is reachable, derived and never
+  listed.**
+  - **TWO OF THE FIVE CRITERIA DU's BRIEF NAMED ARE NOT DERIVED THROUGH THE CORPUS AT ALL.**
+    `check_dp`'s rune-field sweep walks `runes.json` against the comment-stripped source of five
+    scripts, and **`check_dr` §5's cooldown-zero census walks the DRAFT POOLS directly.** Neither
+    moved and neither could have.
+  - **THE ONE THING THE FIX SURFACED IS A TEXT-STANDARD OVERRUN NO WIDTH SWEEP COULD EVER REACH:
+    Shadowrend's `perfect_text` renders at 45 against a 44-character ceiling**, one over. All twelve
+    new description lines are inside it. **Pre-existing, it joins a standing population of authored
+    overruns `check_cl_width` already reports, and it is reported rather than fixed.** That gate
+    reports **neither a check count nor a failure count**, so its movement is invisible to the
+    differ and `docs/reports/DU.md` §4 is the only record of it: description 4300 → 4348 rendered
+    lines with 8 over either way, `perfect_text` 380 → 392 with 52 → 56 over.
+  *Archived at KP: closed at DU §4; the corpus's live count stands in LIVE COUNTS.*
+
+---
+
 ## ARCHIVED AT KO — 2026-11-30, FROM `docs/state.md` AS KN LEFT IT (`a3f25bd`)
 
 *One FOUND block KO's work closed whole: FOUND AT KN (Rot Brand's card on a Fleeting fight, its words kept by KO's reading 2 and the hover saying after them, since KO, that it binds no turn there; every other status's hover saying the data's turns there, each counting the cut since KO). KO archived it because its items are done and the state stood 0.34 KiB under its ceiling (`docs/reports/KO.md`).*
