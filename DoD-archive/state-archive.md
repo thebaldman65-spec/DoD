@@ -17,6 +17,32 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KQ — 2026-11-30, FROM `docs/state.md` AS KP LEFT IT (`044223d`)
+
+*One closed block, archived because the state stood 0.52 KiB under its ceiling (`docs/reports/KQ.md`): THE TALENT CHARTER — its charter question closed at DO and its status half ruled at DP; its three notes are a record (Ruined Mind and Lingering Torment no longer collide), a condition kept and tested (`owns_ability`), and two named exemptions `test_batch_bo` §5 holds (Rampage and Pyroblast).*
+
+### THE TALENT CHARTER — SETTLED AT DO, ITS STATUS HALF RULED AT DP
+
+**The charter question is closed and so is its status half.** Full evidence:
+`docs/talent-audit.html` §8, `docs/reports/DO.md` and `docs/reports/DP.md`.
+**THE STANDING RULE, IN `CLAUDE.md`:** *a talent may not read a status the spec has no guaranteed
+way to apply. The ability rule and the status rule are the same rule.*
+
+- **RUINED MIND AND LINGERING TORMENT ARE NO LONGER IN TENSION, AND THAT WAS NEVER WRITTEN DOWN.**
+  `oc_torment` fires on an EXPIRING madness effect; the old Permanent Delusion made his madness
+  never expire, so the row-7 and row-8 cells cancelled each other. **That is gone now** — worth
+  knowing, because nobody had recorded that they collided.
+- **THE `owns_ability` PAYLOAD CONDITION HAS NO USER LEFT.** Kept and still tested; deleting a
+  condition kind is a design change and it is the natural mechanism for a rune.
+- **TWO ABILITIES RUN A SKILL CHECK AND ADVERTISE NO PERFECT, INSIDE A DRAFT POOL FOR THE FIRST
+  TIME.** `Rampage` and `Pyroblast` are two of the `test_batch_cp.CHECK_WITHOUT_PERFECT` names
+  — a population that predates CN — and DO brought them into `test_batch_bo` §5's reach without
+  creating them. **Both are NAMED exemptions there rather than suppressed**, and authoring a
+  Perfect bonus for either is a design decision. **A THIRD name reaching that loop still trips.**
+  *Archived at KQ: settled at DO and DP; nothing in it open.*
+
+---
+
 ## ARCHIVED AT KP — 2026-11-30, FROM `docs/state.md` AS KO LEFT IT (`e85f3a2`)
 
 *Two pieces of closed matter, archived because the state stood 0.13 KiB under its ceiling (`docs/reports/KP.md`): FOUND AT KO whole — its first item (the log's turns on a Fleeting fight) closed by KP's work, its second (a hero's card) carried into FOUND AT KP — and THE DRAFT AUDIT's census item, closed at DU §4 and its live count kept in LIVE COUNTS (the block itself stands, nothing in it open).*
