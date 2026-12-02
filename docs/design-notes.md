@@ -4,6 +4,19 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Icewrought Titan: thaw the Entombed (Batch KS) — 2026-12-01
+
+**Why a thaw check, beside the other three.** The Bone Shepherd asks whether the heroes can burst him down, the Withered Warden
+who dies first, and the Ash-Wrought Tyrant when the heroes spend their Break; the Titan asks who the heroes thaw, and when. Every
+party can answer it — every Cleric starts with Unburden, a Mage may draft Dispel, the shop sells the Cleansing Draught and
+loot can drop one — and the chill chips on the heroes show where the Titan's blows will fall.
+
+**Why the most Chilled hero.** The option named it: the Titan presses one hero at a time, so the pile on that hero is the clock
+the heroes read. A taunt still pulls him, and a Broken hero among the most Chilled is still struck first.
+
+**Why heroes only.** A companion takes no turn of its own, so a frozen one would lose nothing; the option said *a hero*, and the
+game's words keep *hero* for the four. A hero any other body freezes thaws after one turn, so only the Titan's ice asks the question.
+
 ## The Ash-Wrought Tyrant: break the Verdict (Batch KR) — 2026-12-01
 
 **Why a Break check, beside the other two.** The Bone Shepherd asks whether the heroes can burst him down and the Withered Warden

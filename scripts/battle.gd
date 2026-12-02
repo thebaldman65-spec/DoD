@@ -4162,7 +4162,9 @@ func _run_battle() -> void:
 			# what §4's missing slot in the turn bar is showing. What DOES
 			# reach here is the boss carve-out (one turn of ice, then it acts
 			# again — _hold_sync closes the hold on the next pass) and any
-			# freeze reached with no Cryomancer standing.
+			# freeze reached with no Cryomancer standing. BATCH KS — and an Entombed hero
+			# (`_freeze_turns` reads -1): it loses each turn here and never thaws here; a
+			# cleanse lifts it, or the fall of the body that Entombed it.
 			_discard_intent(u, "frozen")
 			_declare_intent(u, 2)
 			u.tick_statuses()
@@ -5333,6 +5335,11 @@ func _autoplay_pick(u: BattleUnit) -> Array:
 	var rd_pick := _bot_redoubt_pick(u)
 	if not rd_pick.is_empty():
 		return rd_pick
+	# BATCH KS §2 — THE BOT THAWS THE ENTOMBED FIRST (a POLICY, DV40): a hero holding a castable Unburden or Dispel casts it on
+	# an Entombed hero before anything else its policy would pick.
+	var ks_thaw := _bot_thaw_pick(u)
+	if not ks_thaw.is_empty():
+		return ks_thaw
 	var pick := _autoplay_pick_kit(u)
 	# **BATCH IV §3 — THE ROTATION's PICK ASKS THE PLAYER's DOOR (DV05).** `_resolve` asks none, so a
 	# pick that reaches it is paid and resolved: a gate added to `_ability_usable` reached the drafted
@@ -9406,7 +9413,8 @@ func _enemy_turn(u: BattleUnit) -> void:
 # and this function is where that promise is kept — a diff that touches the
 # rules inside it is a diff that broke the promise. **KL MOVED THE POLICY, BY THE
 # DESIGNER's ANSWERS**: a ready move before the basic, and Blood in the Water's
-# untaunted aim.
+# untaunted aim. **KS MOVED THE AIM, BY THE DESIGNER's PICK**: a body carrying `cold_aim`
+# strikes among the most Chilled heroes (`_cold_aim_pool`).
 # BATCH JI §1 — AND IT ASKS THE COOLDOWN, AS IT ASKS THE PRICE SINCE IN §3. A cooldown
 # is a rule of the door (`_intent_ability_usable` refuses a cooling move), not a
 # policy: the choice reads which moves will be ready when it resolves
@@ -9449,6 +9457,13 @@ func _choose_enemy_action(u: BattleUnit, ticks_ahead := 1) -> Dictionary:
 		var kj_aim := _kj_aim(u, living)
 		if not kj_aim.is_empty():
 			living = kj_aim
+	# BATCH KS §1 — THE COLD's AIM (the designer's *Thaw the Entombed*): a body whose data carries `cold_aim` aims its blows at the
+	# most Chilled hero of the bodies it may aim at — below a taunt and Singled Out, above the Broken branch, so a Broken hero
+	# among them is still exploited and one outside them is passed over. Stalking Horse and evasion read the whole pool
+	# (`ks_aim_all`), as they read it before.
+	var ks_aim_all: Array = living
+	if not is_mocked and u.cold_aim:
+		living = _cold_aim_pool(living)
 	# Support behaviors (Wild Growth, the heals, the guards) — a taunt forces attacking instead.
 	if not is_mocked:
 		var support := _enemy_support_action(u, ticks_ahead)
@@ -9521,7 +9536,7 @@ func _choose_enemy_action(u: BattleUnit, ticks_ahead := 1) -> Dictionary:
 		# Survivalist holding a draw AND an evasion can still be lost track of
 		# — the two are allowed to disagree, and the later roll winning is the
 		# honest order of events (he baited them, then slipped anyway).
-		for sh_h in ([] if kl_untaunted else living):
+		for sh_h in ([] if kl_untaunted else ks_aim_all):
 			if sh_h.has_status("stalking_horse") and target != sh_h:
 				if randf() < 0.01 * maxi(sh_h.status_power("stalking_horse"), 0):
 					logs.append(["   → Stalking Horse: %s draws %s away from %s" % [
@@ -9540,7 +9555,7 @@ func _choose_enemy_action(u: BattleUnit, ticks_ahead := 1) -> Dictionary:
 		# the second undo the first's choice.
 		var ev_chance := _evade_chance(target)
 		if target != null and ev_chance > 0.0 and randf() < ev_chance:
-			var gh_others: Array = living.filter(func(t): return t != target)
+			var gh_others: Array = ks_aim_all.filter(func(t): return t != target)
 			if not gh_others.is_empty():
 				var gh_was: BattleUnit = target
 				target = gh_others.pick_random()
@@ -10432,11 +10447,12 @@ func _kj_strike_back(body: BattleUnit, hero: BattleUnit) -> void:
 	await _resolve(body, sb, hero, "good", true)
 
 
-# Static Charge's area copy of a blow: the same blow, striking every hero.
+# Static Charge's area copy of a blow: the same blow, striking every hero — and laying the stacks it lays (KS §1).
 func _kj_area_copy(ab: Ability) -> Ability:
 	return Ability.make({"display_name": ab.display_name, "damage": ab.damage, "pressure": ab.pressure,
 		"dmg_type": ab.dmg_type, "anim": ab.anim, "delay": ab.delay, "aoe": true,
-		"applies_status": ab.applies_status.duplicate(), "status_chance": ab.status_chance})
+		"applies_status": ab.applies_status.duplicate(), "status_chance": ab.status_chance,
+		"status_stacks": ab.status_stacks})
 
 
 func _kj_add_charge(body: BattleUnit, ab: Ability) -> void:
@@ -14523,9 +14539,17 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 					# Pommel Strike's perfect (Batch AH) is the Stun landing on an
 					# unbroken boss — reliability where it was a parry buff.
 					var rb_depth := strike_target.sunder_depth()
+					var ks_was_frozen := strike_target.has_status("frozen")
 					_apply_status(strike_target, ab.applies_status["id"], turns, status_meta,
 						_dot_tick(ab.applies_status["id"], attacker), attacker,
 						is_perfect and ab.display_name == "Pommel Strike")
+					# BATCH KS §1 — AND A MOVE THAT LAYS MORE THAN ONE STACK lays each through the same door (`Ability.status_stacks`,
+					# Entomb's two), until one freezes the body: that freeze took the pile, and the landing ends.
+					for _ks_i in maxi(ab.status_stacks - 1, 0):
+						if strike_target.dead or (not ks_was_frozen and strike_target.has_status("frozen")):
+							break
+						_apply_status(strike_target, ab.applies_status["id"], turns, status_meta,
+							_dot_tick(ab.applies_status["id"], attacker), attacker)
 					_note_debuff_applied(attacker, ab.applies_status["id"])
 					# BATCH HF — RENDING BLOWS: a Crushing Blow on an enemy that was
 					# ALREADY Sundered deepens it, up to the rune's three. Read before
@@ -16330,13 +16354,63 @@ func _freeze_holds(target: BattleUnit) -> bool:
 # TWO CALLERS AND THAT IS THE WHOLE REASON IT EXISTS: `_hold_freeze` performs
 # the write, and `_recast_writes` PROPOSES it for Glacial Prison's refusal
 # (Batch DA §2). Two copies of one duration is CR §3's defect exactly.
-func _freeze_turns(target: BattleUnit) -> int:
+# BATCH KS §1 — AND UNTIL CLEANSED for a hero frozen by the chill of a living body whose data carries `entombs` (`src`, the
+# body whose stack froze it; Glacial Prison's proposal names none).
+func _freeze_turns(target: BattleUnit, src: BattleUnit = null) -> int:
+	if _entombs(target, src):
+		return -1
 	return ORDINARY_FREEZE_TURNS if (target.is_boss or not _freeze_holds(target)) else -1
+
+
+# BATCH KS §1 — WHETHER THIS FREEZE ENTOMBS: one of the four heroes (a companion takes no turn to lose), frozen by the chill of
+# a living enemy whose data carries `entombs`.
+func _entombs(target: BattleUnit, src: BattleUnit) -> bool:
+	return target != null and target.is_hero and not target.is_companion and src != null and not src.dead \
+		and not src.is_hero and src.entombs
+
+
+# BATCH KS §1 — WHETHER A HERO IS ENTOMBED: its freeze carries the mark `_hold_freeze` laid.
+func _is_entombed(b: BattleUnit) -> bool:
+	return b != null and not b.dead and b.get_status("frozen").has("entombed_by")
+
+
+# BATCH KS §1 — THE FALL THAWS THEM: every hero `by` Entombed loses its freeze.
+func _thaw_entombed(by: BattleUnit) -> void:
+	for b in heroes:
+		if _is_entombed(b) and int(b.get_status("frozen")["entombed_by"]) == by.get_instance_id():
+			b.remove_status("frozen")
+			b.float_text("THAWED", Color(0.65, 0.88, 1.0))
+			_log("   → %s falls, and the ice on %s breaks" % [by.unit_name, b.unit_name], "#7cc8f0")
+
+
+# BATCH KS §1 — THE COLD's AIM: the heroes of `pool` with the most Chilled stacks, or `pool` whole when no hero in it carries one.
+func _cold_aim_pool(pool: Array) -> Array:
+	var most := 0
+	for b in pool:
+		if not b.is_companion:
+			most = maxi(most, b.status_stacks("chilled"))
+	if most <= 0:
+		return pool
+	return pool.filter(func(b): return not b.is_companion and b.status_stacks("chilled") == most)
+
+
+# BATCH KS §2 — THE BOT's THAW (DV40): Unburden (the Cleric's kit) or Dispel (drafted), castable, on the lowest-health Entombed
+# hero; [] when there is none or no card.
+func _bot_thaw_pick(u: BattleUnit) -> Array:
+	var tombs: Array = heroes.filter(func(b): return _is_entombed(b))
+	if tombs.is_empty():
+		return []
+	for card in ["Unburden", "Dispel"]:
+		var ab := _find_ability(u, card)
+		if ab != null and _ability_usable(u, ab):
+			return [ab, _lowest_hp(tombs)]
+	return []
 
 
 # BATCH HU §3a — THE ORDINARY FREEZE'S LENGTH, AND ITS ONE AUTHORED COPY. Two readers: the
 # freeze above, when it is not a hold, and Downwind's copy of a freeze, which is always one
-# of these and never a hold (the Downwind block in `_apply_status` says why).
+# of these and never a hold (the Downwind block in `_apply_status` says why). BATCH KS — and a third: Returned Burden's
+# carry of a lifted freeze (`_return_burden`), one of these at most.
 const ORDINARY_FREEZE_TURNS := 1
 
 
@@ -16382,11 +16456,22 @@ func _hold_freeze(target: BattleUnit, src: BattleUnit, force := false) -> void:
 	# and `timed`, which now derive from them rather than restating them.
 	var holding := _freeze_holds(target)
 	# The boss carve-out: one turn of ice, then it acts again on its own.
-	var frozen_turns := _freeze_turns(target)
+	var frozen_turns := _freeze_turns(target, src)
 	var timed := frozen_turns > 0
 	_apply_status(target, "frozen", frozen_turns, 0, 0, src, force)
 	if not target.has_status("frozen"):
 		return                      # boss immunity bounced it; the stacks sit
+	# BATCH KS §1 — ENTOMBED: the freeze is marked with the body that laid it, its hover says so, and the chill drops to one
+	# stack as every hero's freeze does; it keeps its place in the turn order and loses each turn in the frozen branch.
+	if _entombs(target, src):
+		target.get_status("frozen")["entombed_by"] = src.get_instance_id()
+		target.update_status("frozen", String(target.get_status("frozen").get("short", "Fz")),
+			"Entombed by the %s:\nfrozen solid until cleansed, or until\nthe %s falls." % [src.unit_name, src.unit_name])
+		target.set_chilled_stacks(1)
+		target.float_text("ENTOMBED", Color(0.65, 0.88, 1.0))
+		_log("   → %s is ENTOMBED (%d stacks of Chilled) — frozen until cleansed, or until %s falls" % [
+			target.unit_name, BattleUnit.CHILLED_FREEZE_STACKS, src.unit_name], "#7cc8f0")
+		return
 	# (`was_frozen` was stamped here until Batch BJ §1 — the old "shattering"
 	# passive's counter, unread since AS replaced that passive. Deleted.)
 	# BJ §3a: a freeze that LANDED while his grip stands is the Cryomancer's
@@ -18346,6 +18431,9 @@ func _on_unit_died(u: BattleUnit) -> void:
 	if _readout != null and u.is_hero:
 		_readout.hero_fell(u)
 	if not u.is_hero:
+		# BATCH KS §1 — AND A BODY THAT ENTOMBS FALLS: every hero it Entombed thaws.
+		if u.entombs:
+			_thaw_entombed(u)
 		# BATCH JW §3 — THE STALL RULE's SECOND HALF: when no pickable body of the warband stands, every submerged one surfaces,
 		# so while any enemy lives one can be picked.
 		_surface_if_alone()
@@ -21541,7 +21629,8 @@ func _burning_ground_tick(u: BattleUnit) -> void:
 # **EACH GOES AS IT STOOD** — its turns left, its power, its tick, every stack —
 # through `_apply_status` with the Cleric as its source, so a boss still refuses
 # a stun until Broken (CR §1), Hallowed still refuses, and a tick of it is now
-# his (under Vow of Silence, a tick that deals nothing).
+# his (under Vow of Silence, a tick that deals nothing). BATCH KS — BUT A FREEZE GOES BACK
+# FOR ONE TURN AT MOST (`ORDINARY_FREEZE_TURNS`): an Entombed hero's freeze reads -1.
 func _return_burden(cleric: BattleUnit, from: BattleUnit, taken: Array) -> void:
 	var rb_sent: Array = []
 	# BATCH HS §2 — A COMPOSITION GOES BACK AS ITS INGREDIENTS, each to whoever laid
@@ -21567,6 +21656,10 @@ func _return_burden(cleric: BattleUnit, from: BattleUnit, taken: Array) -> void:
 		var rb_turns := int(rb.get("turns", 1))
 		if rb_turns == 0:
 			rb_turns = 1
+		# BATCH KS §1 — A FREEZE GOES BACK AS AN ORDINARY ONE: an Entombed hero's freeze reads until cleansed, and sent back
+		# whole it would freeze a Broken boss for the rest of the fight (Downwind's copy is always `ORDINARY_FREEZE_TURNS` too).
+		if rb_id == "frozen" and rb_turns < 0:
+			rb_turns = ORDINARY_FREEZE_TURNS
 		for _rb_s in maxi(int(rb.get("stacks", 1)), 1):
 			_apply_status(rb_to, rb_id, rb_turns, int(rb.get("power", 0)),
 				int(rb.get("tick", 0)), cleric)

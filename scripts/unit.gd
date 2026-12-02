@@ -222,6 +222,11 @@ var is_boss := false        # bosses cannot be Stunned unless Broken
 # reaches this body it does not take while any other body of its warband stands (`rootbound_cb` answers that, asked at the two
 # doors by `_rootbound_cut`). 0 on every body whose data does not carry it. Break damage is never cut.
 var rootbound := 0.0
+# BATCH KS — THE ICEWROUGHT TITAN's QUESTION (the designer's *Thaw the Entombed*), two fields of its data, false on every other
+# body: `cold_aim`, its damaging blows aim at the hero with the most Chilled stacks (`battle._cold_aim_pool`); and `entombs`, a
+# hero its own chill freezes stays Frozen until cleansed or until this body falls (`battle._freeze_turns`, `_thaw_entombed`).
+var cold_aim := false
+var entombs := false
 var enemy_role := ""        # "tank"/"support"/"damage" — heal-AI priorities
 # BATCH BL §2 — the enemy's KIND ("shieldmaster"), set from the roster config so
 # the recap can aggregate three Shieldmasters into one row. `unit_name` happens

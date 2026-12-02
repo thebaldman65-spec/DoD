@@ -1764,6 +1764,8 @@
   "stability": 100,
   "constitution": 155,
   "is_boss": true,
+  "cold_aim": true,
+  "entombs": true,
   "tint": [
    0.62,
    0.82,
@@ -1781,7 +1783,12 @@
     "pressure": 24,
     "delay": 3.0,
     "anim": "attack01",
-    "dmg_type": "frost"
+    "dmg_type": "frost",
+    "applies_status": {
+     "id": "chilled",
+     "turns": 3
+    },
+    "description": "Lays a stack of Chilled on the most\nChilled hero."
    },
    {
     "display_name": "Entomb",
@@ -1795,7 +1802,8 @@
      "id": "chilled",
      "turns": 3
     },
-    "description": "Lays a stack of Chilled on one hero."
+    "status_stacks": 2,
+    "description": "Lays {=@status_stacks} stacks of Chilled on the most\nChilled hero. A hero Frozen by the Titan\nstays Frozen until cleansed, or until\nthe Titan falls."
    },
    {
     "display_name": "Entrench",

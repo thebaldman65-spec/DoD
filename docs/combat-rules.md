@@ -103,6 +103,10 @@ inside it breaks that promise.
   no cooldown mixed with it (answers 4 and 6), and under Blood in the Water every body at the weakest hero, no taunt pulling it,
   the aim taken again as the blow goes (answer 3; `battle._kl_blood_water_aim`). Where this block says the policy does not
   move, or is untouched, it speaks of the selection before KL.
+· **KS MOVED WHOM ONE KIND STRIKES, BY THE DESIGNER's PICK** (KS's report, *Thaw the Entombed*): a body whose data carries
+  `cold_aim` — the Icewrought Titan alone — strikes among the heroes holding the deepest pile of Chilled (every body it could
+  strike while no hero holds one), beneath a taunt and Singled Out and ahead of the Broken branch (`battle._cold_aim_pool`);
+  Savage Presence, Stalking Horse and evasion still turn a blow from it. Where this block says at whom the policy aims does not move, it speaks of the selection before KS.
 · **THE PROMISE BINDS THE POLICY, AND THE SELECTION ASKS THE DOOR's COOLDOWN AS IT ASKS ITS PRICE (JI §1).** Which move it
   prefers and at whom is the policy and does not move — the hexes, which joined its random pick at JL §2 and went only at a hero
   who did not carry one, ride blows the attack half reaches since JO §2, so the promise stands with no exception beside it (JL's

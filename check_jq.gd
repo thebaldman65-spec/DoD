@@ -14,7 +14,7 @@
 #   §4   THE COUNT's FIGHTS: one fight a warband kind with the warband's attacks on, on autoplay, through the fixture's door, the
 #        three answers' cards seated, every fight's log printed and its counts beside how many fights it was taken over; and the
 #        kept count taken over the fights where the warband attacks, every row saying how many (C18).
-#   §5   WHAT IS DELIBERATELY NOT DONE: no drain in the strike loop and no field on `Ability` (C16); no dial pulled (C17), on the
+#   §5   WHAT IS DELIBERATELY NOT DONE: no drain in the strike loop and no Malice field on `Ability` (C16); no dial pulled (C17), on the
 #        warband as KJ found it (its kept copy: KJ's rework is the designer's picks); the deck closed at twenty-five (C19).
 #   §6   the player's files, as this gate found them.
 #   Every needle is the rule's own words, never the batch code beside them — but for the three blocks' headings §0 reads, which are
@@ -845,6 +845,10 @@ func _s5_not_done() -> void:
 	# BATCH KR — `overheat` (the Tyrant's Overheated) is read at the Break door off a body's declaration and rides no blow into
 	# the strike loop, so it is set aside here, as KE set `rootbound` aside in the warband's digests.
 	vars.erase("overheat")
+	# BATCH KS — and `status_stacks` (Entomb's two stacks of Chilled). It does ride a blow into the strike loop: it lays a
+	# status's stacks through the status door, and moves no Malice — C16's purpose, no Malice drain riding a blow, is what the
+	# `_malice_pay(` counts above still hold.
+	vars.erase("status_stacks")
 	vars.sort()
 	var vmd5 := "|".join(vars).md5_text()
 	print("    Ability's fields: %d (%s)" % [vars.size(), vmd5])

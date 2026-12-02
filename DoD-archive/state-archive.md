@@ -17,6 +17,72 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KS — 2026-12-01, FROM `docs/state.md` AS KR LEFT IT (`ebcf888`)
+
+*Two closed blocks, five closed items and two copies of FOUND AT KF's open one, archived because the state stood 3.42 KiB under its ceiling (`docs/reports/KS.md`): KE's and KC's RULINGS OWED — KE's strategy ruled by the designer and built, KC's ceiling ruled by the designer, every reading of each taken — and the items the close-read found closed. Each one's way back stands in it.*
+
+### ~~KE's RULINGS OWED~~ — **ALL SETTLED: THE STRATEGY RULED BY THE DESIGNER (*Kill the grove first*) AND BUILT AT KE; KE's SIX READINGS TAKEN; ARCHIVED AT KS FOR ROOM** — *its heading as it stood:* **SIX OF KE's OWN READINGS, TAKEN, NONE A FIGURE; THE STRATEGY AND ITS FIGURE ARE THE DESIGNER's, RULED (*Kill the grove first*); KE OPENS NO BALANCE QUESTION**
+
+Full working: `docs/reports/KE.md`, NEEDS A RULING.
+
+1. **EVERY DAMAGE SOURCE IS CUT (KE §1).** The ruling says *takes 50% less damage*, and damage reaches a body through the strike and through 48 other door calls that can reach an enemy — a tick, a splash, an echo, a reflect, a detonation. A cut on blows alone would leave damage over time the way around the question (JN's Cleric cut reaches every rise of his bar for the same reason). KE cuts the strike in its computation, every other door call before it prints and books, and whatever reaches the unit's two damage doors whole. **The alternative**: blows only, Shielded's shape. **Reversing it**: the strike's cut stands; the two doors' `_rootbound_cut` calls, `_landed`'s cut and the `_rootbound_precut` lines go, so every other source lands whole and prints what it computed.
+2. **BREAK DAMAGE IS NOT CUT (KE §1).** Break damage is its own word (the deal gate's precedent, HF), and a Broken Warden is still the reward for the hits that broke it. **The alternative**: the meter fills at the same share less. **Reversing it**: the cut on `pressure_add` at the strike and the two doors.
+3. ***ITS WARBAND* IS EVERY OTHER BODY THAT STANDS (KE §1).** Every enemy that is not the Warden and not dead — a submerged body included, which no Forest fight fields (the Fen Lurker stands in roster 6 alone). **The alternative**: only bodies a hero can pick (`_pickable`, `_submerge_holds`'s predicate). **Reversing it**: `_rootbound_holds`'s one predicate.
+4. **THE CUT ROUNDS TO THE NEAREST, AND A BLOW THAT CARRIED DAMAGE LANDS AT LEAST 1 (KE §1).** The strike's universal floor, so a cut never silences a blow — silence stays the vow's word. **The alternative**: rounded down, a 1 landing 0. **Reversing it**: `rootbound_landed`'s one line (a strike keeps its own floor of 1, which its cut figure rides).
+5. **THE CHIP IS A DISPLAY CHIP (KE §1).** A status can be dispelled, cleansed or purged, and a dispel would be a second answer to a question the designer gave one. **The alternative**: a status a Dispel takes. **Reversing it**: `_sync_rootbound` lays a status, and the cut reads it.
+6. **THE BOT MARKS PAST THE WARDEN WHILE ANOTHER BODY STANDS (KE §2; a POLICY, DV38).** A sim whose bot struck the Warden first would measure a party that never reads the chip. Its mark only — a card's own aim reads as it stands. **The alternative**: the bot unchanged, measuring the fight a player loses. **Reversing it**: `_bot_mark_pool` hands back its pool.
+
+### ~~KC's RULINGS OWED~~ — **ALL SETTLED: THE CEILING RULED BY THE DESIGNER; KC's FOUR READINGS TAKEN; ARCHIVED AT KS FOR ROOM** — *its heading as it stood:* **FOUR OF KC's OWN READINGS, TAKEN, ONE OF THEM A STANDING-LIST ROW LEFT UNBUILT; THE CEILING ITSELF IS THE DESIGNER's, RULED; KC OPENS NO BALANCE QUESTION**
+
+Full working: `docs/reports/KC.md`, NEEDS A RULING.
+
+1. **HY's SENTENCE, KEPT BESIDE THE RULING THAT REVERSED IT (KC §1; the record, taken).** HY wrote that when the room ran out *the re-measure decides the shape, not a sixth run of this arithmetic*; the re-measure ran and closed at IV §0.1 (no index, nothing struck), and the designer took the sixth run (*Yes, raise to 580*). KC kept HY's sentence where it stands, its supersession written beside it, as HY kept HN's ruling beside its own. **The alternative**: strike the sentence to the state archive under ARCHIVED AT KC. **Reversing it**: the sentence and its note to the archive, S1-070 re-pointed, and the last clause of JJ's note above it re-worded.
+2. **THE CENSUS ROWS, RE-KEYED (KC §2; the record, taken).** The sixteen rows of `IU-rules-census.tsv` on the ceiling block take the new heading and KC's tree; S1-065's and S1-069's anchors re-quote the moved words, S1-065's rule and reason the new bar; S1-070's rule says HY's next move was superseded at KC; **S1-078, whose anchor has stood in no line of `CLAUDE.md` since JZ replaced the sentence it quoted** with its ruling that the two rule files take no ceiling, re-points to that ruling. **The alternative**: leave S1-078 as found, one of the 44 misses the floor of 700 anchors allows (792 of 836 found at HEAD), and name it. **Reversing it**: S1-078's four cells (anchor, rule, why, line) back to HEAD's.
+3. **THE ROOM'S RATES (KC §1; the record, taken).** The ceiling block quotes four: JG's +5,329 B (about 14 batches, the rate `docs/state.md` projects with), the batch commits HZ–KB at a 1,344 B mean (about 56), the ten batches JS–KB at 711 B (about 106, written while the file stood 3.81 to 10.92 KiB under the old bar) and the record (9.1). **The figure put to the designer before the answer, *about 48 at the average since the last raise*, averaged only the batches that wrote to the file**; over every batch commit since HY it is 56. The 580 does not depend on it: the method takes no rate. **The alternative**: one rate, HY's form. **Reversing it**: the one sentence.
+4. **S1-065, ON THE STANDING LIST, LEFT UNBUILT (KC §2; the gate's shape, the designer's to reverse).** The rules census lists it PARTLY, a gate could cheaply hold it: *make the over-ceiling arm a failure* — and the same cell says why that is not KC's to build: *a ruling: the warning band is deliberate* (FG §2: over the bar `check_fg` §2 WARNS, past the bar and one record it FAILS). KC changed the bar, not the arms. **The alternative**: make the warning a failure, so the bar itself reds. **Reversing it**: one arm of `check_fg` §2, its census row re-read as HELD.
+
+### ITEMS CLOSED AND ARCHIVED AT KS — *each word for word as it stood, with what closed it*
+
+*From FOUND AT KL AND NOT FIXED — closed by the designer's *Thaw the Entombed* (its KEPT line: *4 stacks of Chilled freeze a hero*); Entomb lays two since KS:*
+- **FOUR CHILLED STACKS STILL FREEZE A HERO**: Entomb's stack piles with any other chill on him, and the fourth freezes him through
+  `_hold_freeze`, an ordinary freeze, as every pile does; the card says *a stack*, which is the blow's.
+
+*From FOUND AT KH AND NOT FIXED — a copy: FOUND AT KF holds the two rows, and the WHERE points there:*
+- **THE TWO LOOK-LIST ROWS LEFT NOT YET ON 24 NOVEMBER ARE STILL OWED THE DESIGNER's WORD** (FOUND AT KF, carried at KG): the turn
+  bar under Ambushed and Outpaced, and the Drowned Barrow — every look ticked, what read wrong not recorded. KH's record did not
+  answer them.
+
+*From FOUND AT KH AND NOT FIXED — answered by the designer, *Play it as built*:*
+- **THE WITHERED WARDEN's ESCORT RAISES THROUGH ONE KIND** (the new text's reader's M4): the Warden's *kill the grove first*
+  rests on its escort's menders standing a fallen body back up; roster 1's menders were the Orc Totemist, the Orc Shaman, the Orc
+  Ritual Chanter and the Grave Totem — three of them raising — and since KH are the Grove Tender (the Shaman's kit, no Raise) and the
+  Grave Totem. KH's recommended options built it so, which the designer
+  took (the Grove Tender is the Shaman's copy; the Totemist and the Chanter left with the Orcs; question 2's text said *one new enemy
+  for each kind of fighter the Forest loses*); the designer answered *Play it as built*, the Warden's fight as it stands
+  (KH's RULINGS OWED, item 5b, archived at KI).
+
+*From FOUND AT KH AND NOT FIXED — answered at KJ:*
+- **THE GLOSSARY's GALL AND SAP NAME ONE CARRIER EACH** (the reader's L3): *Gall* names the Orc Archer's Gall and *Sap* the Orc Hexer's
+  Bone Rattle; since KH the Spore Lobber and the Blightcap carry them too, and the Stillwrought has carried Sap since JS. Each entry
+  stays true of what it names; the next batch that opens the glossary names every carrier or none. *Answered at KJ: no move lays Gall, Sap or Mire, and the three entries are retired and kept by the glossary's own rule (KJ, WHAT ELSE MOVED).*
+
+*From FOUND AT KH AND NOT FIXED — moot since KJ:*
+- **THE DIALS' EXACT REVERSAL MISSES THE COPIES' RAISED MOVES** (the reader's L5): JN's raise named its ten kinds' second moves, and
+  the copies carry three of them at the raised figure — Choking Spores 29, Wilting Curse 69, Trampling Rush 55 — as the Carrion Pack's
+  Worrying Bites has since JU. A reversal of JN's raise reverses the copies only if it names them. *Moot since KJ: none of the four copies' moves is in a kit.*
+
+*From FOUND AT KH AND NOT FIXED — KH mended each:*
+- **THE ROUTING MISSED FOUR BLOCKS THAT BORE ON THE WORK** (the close-read): the population row *the sim's recorded figures*
+  triggers on *roster change* and *what a zone fields*, and KH's subjects worded the move as *the rosters*, *roster 1* and *roster 2*,
+  so THE BARGAIN DECK's GRADES and THE SHARE CENSUS were not opened; FOUND AT JL's and FOUND AT KE's rows held no trigger KH's words
+  meet. The close-read read all four and KH mended each; the two rows now carry the words a copy's spends and a Shielded stack meet.
+
+*From FOUND AT KG AND NOT FIXED — a copy: FOUND AT KF holds the two rows, and the WHERE points there:*
+- **THE TWO LOOK-LIST ROWS LEFT NOT YET ON 24 NOVEMBER ARE STILL OWED THE DESIGNER's WORD** (FOUND AT KF): the turn bar under
+  Ambushed and Outpaced, and the Drowned Barrow — every look ticked, what read wrong not recorded. KG's record did not answer them.
+
+---
+
 ## ARCHIVED AT KR — 2026-12-01, FROM `docs/state.md` AS KQ LEFT IT (`39f2dce`)
 
 *Three closed blocks, archived because the state stood 0.40 KiB under its ceiling (`docs/reports/KR.md`): KD's, KF's and KG's RULINGS OWED — KD's six readings taken and its structure and figures ruled by the designer; KF's and KG's item 0 answered by the designer and built (KF's at KG, KG's content question at KH), every reading taken. Each reading's way back stands in it.*

@@ -18,7 +18,8 @@
 #       designer's words.
 #   §5  A READY MOVE BEFORE THE BASIC: a body with a move that cools ready uses it, and its basic once that move cools; a move
 #       with no cooldown is mixed with the basic (answer 6).
-#   §6  CINDER CLEAVE AND ENTOMB, DRIVEN: the Cleave strikes two heroes and burns each for 3 turns; Entomb lays one Chilled stack.
+#   §6  CINDER CLEAVE AND ENTOMB, DRIVEN: the Cleave strikes two heroes and burns each for 3 turns; Entomb lays two Chilled stacks
+#       since KS (one from KL; the designer's *Thaw the Entombed*).
 #   §7  THE ZONES ON THE FOREST's ART are tinted in battle — since KM a zone on its own battle art wears no tint, every zone
 #       of the order read; the tint still holds both zones for the map's and the event screen's art. Since KM no zone of
 #       the order borrows the Forest's battle art, so the tinted half reads none (printed); `check_km` §6 holds the two zones'
@@ -400,7 +401,7 @@ func _s5_ready_first() -> void:
 # ── §6 — CINDER CLEAVE AND ENTOMB, DRIVEN ────────────────────────────────────────────────────────────────────────────────
 
 func _s6_cleave_entomb() -> void:
-	print("\n§6 — Cinder Cleave strikes two and burns each for 3 turns; Entomb lays one Chilled stack")
+	print("\n§6 — Cinder Cleave strikes two and burns each for 3 turns; Entomb lays two Chilled stacks")
 	var s := await _battle("Warband", ["ash_tyrant"])
 	var t := _body(s, "ash_tyrant")
 	var hs: Array = s.get("heroes")
@@ -415,8 +416,8 @@ func _s6_cleave_entomb() -> void:
 	t = _body(s, "icewrought_titan")
 	var h: BattleUnit = (s.get("heroes") as Array)[1]
 	await s._resolve(t, s.call("_find_ability", t, "Entomb"), h, "good")
-	ok(h.has_status("chilled") and h.status_stacks("chilled") == 1 and not h.has_status("frozen"),
-		"§6: Entomb left chilled x%d, frozen %s, not one Chilled stack" % [h.status_stacks("chilled"), h.has_status("frozen")])
+	ok(h.has_status("chilled") and h.status_stacks("chilled") == 2 and not h.has_status("frozen"),
+		"§6: Entomb left chilled x%d, frozen %s, not two Chilled stacks" % [h.status_stacks("chilled"), h.has_status("frozen")])
 	await _end(s)
 
 

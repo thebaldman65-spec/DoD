@@ -21,7 +21,7 @@
 #        authorship — the kind each stands for, the second moves, what they lay, the spends, Sap's carriers, the Matron's Raise, the
 #        board, the kept table and the state's record — is asked of the six as KJ found them (`Gate.warband_before_kj()`); their
 #        shape and master's rows are read live.
-#   §3   THE ICEWROUGHT TITAN: the Frozen Plains' boss lays one Chilled stack for 3 turns on one hero with a blow (C10; a freeze
+#   §3   THE ICEWROUGHT TITAN: the Frozen Plains' boss lays Chilled stacks for 3 turns on one hero with a blow (C10; a freeze
 #        for one turn from JS to KL, the designer's answer 2 at KL); DRIVEN on a real board — the chill lands on a hit, a Block or
 #        a miss lays nothing, Hallowed refuses it and Ironclad does not, a cleanse lifts it, and it costs no turn (C11); no ability
 #        of its tagged with a rung, its kit the same at every rung (C12).
@@ -111,7 +111,7 @@ const RECORD_HEAD := "### THE FROZEN PLAINS"
 const RECORD_SAYS := "each the least whole damage that clears the line"
 # ── §3's TITAN ────────────────────────────────────────────────────────────────
 const FREEZE := "Entomb"
-# WHAT ENTOMB LAYS SINCE KL (the designer's answer 2, *"One Chilled stack"*): one stack of Chilled for 3 turns, the clock an
+# WHAT ENTOMB LAYS SINCE KL (the designer's answer 2, *"One Chilled stack"*): Chilled for 3 turns, two stacks since KS, the clock an
 # enemy's chill keeps; from JS to KL it froze for one turn (JS's ruling 4). The move keeps its name (`FREEZE`).
 const ENTOMB_LAYS := "chilled"
 const FREEZE_TURNS := 3

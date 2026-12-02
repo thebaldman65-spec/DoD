@@ -165,7 +165,10 @@ const SRC_FLOOR := 107
 # body as the source, DI's rule, so `with_src` moves with them. Alpha's `dazed`, laid on the rest of the warband when its last
 # tier 3 enemy falls (its last brute until KM; `_kj_alpha_falls`), passes none: its source is ambiguous — the body that fell or the hero who felled it — and
 # DI's rule is to report that, never to pick (`docs/reports/KJ.md`, FOUND AT KJ). `SRC_FLOOR` is a ratchet and did not move.
-const CALL_SITES := 229
+# **BATCH KS MOVED IT 229 -> 230, AND SAYS WHY. Net +1, one arrival.** A move that lays more than one stack (`Ability.status_stacks`,
+# Entomb's two, the designer's *Thaw the Entombed*) lays each after the first by a second call at `_resolve`'s status site,
+# passing the attacker as the source, DI's rule, so `with_src` moves with it. `SRC_FLOOR` did not move.
+const CALL_SITES := 230
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

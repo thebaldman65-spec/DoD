@@ -47,8 +47,9 @@ const ZONE := "drowned_barrow"
 const ZONE_NAME := "The Drowned Barrow"
 const BOSS := "bone_shepherd"
 # BATCH KE — §0's BUILT BOSSES, a list since the Withered Warden was built to the value (the designer's ruling at KE); the
-# Ash-Wrought Tyrant joined it at KR (the designer's ruling, *Break the Verdict*).
-const BUILT_BOSSES := ["bone_shepherd", "withered_warden", "ash_tyrant"]
+# Ash-Wrought Tyrant joined it at KR (the designer's ruling, *Break the Verdict*), and the Icewrought Titan at KS (*Thaw the
+# Entombed*).
+const BUILT_BOSSES := ["bone_shepherd", "withered_warden", "ash_tyrant", "icewrought_titan"]
 const SLOT := 2
 const OLD := "scarlands"
 const FOUR := ["mossback", "blight_speaker", "grave_husk", "carrion_pack"]

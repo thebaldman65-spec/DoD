@@ -210,7 +210,7 @@
   "term": "Frozen",
   "category": "statuses",
   "short": "Frozen solid: skips turns until the ice thaws.",
-  "long": "A frozen unit loses its turns until the freeze expires (it thaws one step during each skipped turn). Freezing comes from stacking Chilled to 4, or outright from the Cryomancer's Glacial Prison. Bosses are immune unless Broken. A freeze the CRYOMANCER causes is different: it never expires at all, except on a boss, which shrugs it off after {=Battle.ORDINARY_FREEZE_TURNS} turn - see Glacial Hold.",
+  "long": "A frozen unit loses its turns until the freeze expires (it thaws one step during each skipped turn). Freezing comes from stacking Chilled to 4, or outright from the Cryomancer's Glacial Prison. Bosses are immune unless Broken. A freeze the CRYOMANCER causes is different: it never expires at all, except on a boss, which shrugs it off after {=Battle.ORDINARY_FREEZE_TURNS} turn - see Glacial Hold. A hero frozen by the Icewrought Titan's own chill is ENTOMBED: frozen until a cleanse thaws the ice, or until the Titan falls.",
   "see_also": [
    "status_chilled",
    "glacial_hold",

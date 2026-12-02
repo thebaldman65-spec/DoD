@@ -4938,9 +4938,14 @@ same breath as the removal.
   so the Tyrant cannot declare it again on the turn it lost. **The chip is a display chip**, so no dispel answers the question;
   a Break does, or the one stun that lands on an unbroken boss, which throws it away unspent. The bot marks the Overheated
   body first (DV39); `check_kr` holds it.
-- **THE ICEWROUGHT TITAN IS TO BE REVISITED THE SAME WAY — RULED, NOT BUILT.**
-  It is given a strategy of its own by a later batch, and nothing here says it has one. **THE HOLLOW CROWN, THE END
-  BOSS, IS A BOSS FIGHT TOO, AND IS OWED ONE LIKE IT — RULED, NOT BUILT** (JW's reading, which the designer places). A
+- **THE ICEWROUGHT TITAN, THE FROZEN PLAINS' BOSS, IS THE FOURTH BUILT TO IT (KS; the designer's ruling, *Thaw the Entombed*) —
+  A THAW CHECK: keep the heroes out of the ice.** Glacier Fist lays a stack of Chilled and Entomb two (`status_stacks`), and both
+  aim at the most Chilled hero (the kind's data, `cold_aim`; a taunt still wins). A hero the Titan's own chill freezes is
+  Entombed: frozen until a cleanse thaws it — every cleanse that lifts a freeze, Unburden, Dispel and a Cleansing Draught among
+  them — or until the Titan falls (`entombs`; the length in `_freeze_turns`, its one copy). A companion is never Entombed, and
+  a hero another body freezes thaws after one turn. The bot thaws an Entombed hero first (DV40); `check_ks` holds it.
+- **THE HOLLOW CROWN, THE END BOSS, IS A BOSS FIGHT TOO, AND IS TO BE REVISITED THE SAME WAY — RULED, NOT BUILT** (JW's reading,
+  which the designer places): it is given a strategy of its own by a later batch, and nothing here says it has one. A
   mini-boss is a composed elite fight, no boss kind, and not one.
 - **A BOSS AUTHORED FROM NOW ON IS AUTHORED TO IT**: its record names the strategy its fight asks for, and its kit is read
   against that strategy rather than against the other bosses' figures. `check_jw` §0 reads every zone boss `Run.ZONE_DEFS` names
