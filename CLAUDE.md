@@ -2515,8 +2515,8 @@ the block left out, spend what they were paid.
 ## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD (Batch HS §2, the designer's)
 > **A CONJUNCTION: two statuses that `battle.CONJUNCTIONS` pairs, meeting on one body, become ONE status — one chip — that
 > carries both. A status built from one ability is TIER 1, from two TIER 2, from three TIER 3, and each tier is stronger
-> than the last. The table is the whole vocabulary: a pair not in it does nothing.** Rupture (Burn + Chilled) is the one
-> that ships.
+> than the last. The table is the whole vocabulary: a pair not in it does nothing.**
+> Rupture (Burn + Chilled) and Seize (Chilled + Cripple) are the two that ship.
 
 - **ON SCREEN A TIER IS A DEGREE (HT §1.6, ruled by the designer): *Rupture is a second-degree affliction.*** Every surface a
   player reads says *degree* — the chip, the log, the glossary, `docs/master.html` (`BattleUnit.tier_ordinal`) — and
@@ -2537,9 +2537,9 @@ the block left out, spend what they were paid.
   `DEBUFF_IDS` against `has_status`**: with components present that counts the composition AND its ingredients. A new
   breadth reader owes the base view (`docs/reports/HS.md` §2c holds the census).
 - **NOTHING RUNS TWICE.** A composition is about what a reader SEES. The Burn inside a Rupture ticks ONCE, as the
-  Rupture's (`battle._dot_pass`); the chill slows once; and what the composition adds is its own half, dealt at the start
+  Rupture's (`battle._dot_pass`); the chill slows once; and what a Rupture adds is its own half, dealt at the start
   of its maker's turn (`TICK_BREAK`, `_dot_tick_rider`, `_conj_maker_tick` — JZ §1, JY's ruling 2, the designer's), or with
-  the Burn's tick when no standing hero made it.
+  the Burn's tick when no standing hero made it; what a Seize adds, it adds once, as it forms (`FORM_LAYS`, KU).
 - **ITS CLOCK IS THE SHORTER INGREDIENT'S AT EVERY MOMENT, AND THE LONGER STANDS ALONE AFTER IT.** Each ingredient keeps
   its own clock and the composition's is derived (`composition_turns`, a permanent one counting as endless), so the
   window to climb closes with the shorter. When that one runs out, or a consumer eats an ingredient, the composition
@@ -2570,23 +2570,35 @@ the block left out, spend what they were paid.
   HU §2):** the door's own add is the only write of either — `set_chilled_stacks` rewrites a pile that stands and writes
   nothing on a body without one — and every carrier (Downwind, Frostbind's mate, Rime's echo, Returned Burden) and rider
   (Hoarfrost Armor's, Immolate's) lays through it. **A new route that lays either around the door is this rule broken**, and
-  `check_hu` §2 casts every card in the game on a burning and on a chilled board to say so. **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
+  `check_hu` §2 casts every card in the game on a burning and on a chilled board to say so. **A Cripple too, since Seize
+  (KU)**: no script writes one around the door by name (`check_ku` §2). **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
   bargain's chill is ruptured too — **CONFIRMED (HT §1.5): one rule, one body.** It is nearly unreachable today (a Scarlands
   elite under Hoarfrost with an Ashblade; HR §4g saw none in 300 runs), so it costs the player almost nothing now, and the day an
-  enemy is given a chill it is already built.
+  enemy is given a chill it is already built. *(Dated: an enemy has chilled heroes since KL — the Icewrought Titan's Entomb — and a
+  Seize reaches a hero wherever an enemy's Cripple meets a Chill, the Grave Totem's under Hoarfrost among them, KU.)*
 - **THE COMBAT LOG IS ITS INSTRUMENT (HS §5)** — the sim cannot price one, so the designer reads it in play: it forms, it
   ticks (the Burn and its own half apart), an ingredient is re-applied or written, and it ends and why (the clock, a
   consumer, a cleanse, the body). **Every name comes off the data** — the composed row in `STATUS_INFO`, each
   ingredient's own label — never a literal.
 - **UNPRICED CONTENT SHIPS IN THE SMALLEST UNIT THAT CAN BE FELT (HS §4, the designer's).** The sim cannot price a
-  conjunction — the bot casts the Mage's fire before his ice (HR §4f) — so the designer's play is the only instrument,
+  conjunction — the bot casts the Mage's fire before his ice (HR §4f), and makes a Seize only where its rotation lays both by
+  chance (it never casts Shadowrend, DV17) — so the designer's play is the only instrument,
   and five at once would be five unmeasured figures with no way to tell which one is wrong. **One ships, is played, is
-  tuned, and the next arrive against a figure that has been felt.** Seize, Marrowfire, Contagion and Reckoning are
+  tuned, and the next arrive against a figure that has been felt.** **KU READS ITS ORDER AS SUPERSEDED (the designer's
+  *Yes, Seize next*, 2 December, beside the deferral of every tuning until the core systems are in, 1 December — the
+  designer's to confirm)**: Seize arrived with Rupture untuned, and one still ships at a time. Seize is the second, built at KU; Marrowfire, Contagion and Reckoning are
   designed — **RULED, NOT BUILT** (`docs/state.md`; *Marrowfire* and *Contagion* replaced *Breach* and *Blight* in the
   record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
   hero lays on an enemy, by class, with its readers, its re-application rule, its duration and its `DEBUFF_IDS` row — and
   **the next conjunction, its halves and its class pair are the designer's, decided on it**. The draft label naming a
-  card's conjunction ships with the second and third — RULED, NOT BUILT.
+  card's conjunction ships with the second and third — RULED, NOT BUILT (owed with Seize by its own reason; not built at
+  KU, and put to the designer — `docs/state.md`, KU's RULINGS OWED, item 7).
+- **WHAT A CONJUNCTION DOES TO ITS BODY AS IT FORMS GOES THROUGH THE STATUS DOOR (KU, Seize's lost turn).** Its own half,
+  where it is a status, is laid at `_apply_status` the moment it forms (`battle.FORM_LAYS`, `_conj_form_rider`), so every
+  rule that door keeps — a boss's immunity until Broken, Ironclad — holds for it with no second copy; it is the landing of the
+  hero who completed it, so Downwind carries it and every hook a hero's status reaches, it reaches; it is laid once per
+  forming, never again for an ingredient cast inside it; and the chip says what it did on that body. **An ingredient joins one
+  conjunction**: a partner must stand alone, and where one landing could make two, `CONJUNCTIONS`' order decides.
 - **A METER STATE IS NOT A CONJUNCTION HALF (HU, ruled by the designer).** Broken and Bleed are meters, their chips written
   around the status door with no clock and no applier, and HT §2e priced a meter half at eight costs; **item 5 decides it** — a
   cleanse would lift the chip while `broken`, `broken_pending` and the pressure stand, and Returned Burden would cast a

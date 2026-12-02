@@ -4,6 +4,7 @@ chilled	Chilled	Ch	debuff	in DEBUFF_IDS — the game's registry of debuffs, whic
 frozen	Frozen	Fz	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 burn	Burn	F	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 rupture	Rupture	Ru	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
+seize	Seize	Sz	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 sunder	Sunder	D	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 ward	Ward	W	buff	helps its bearer; its words name no harm to it
 fortify	Fortify	+D	buff	helps its bearer; its words name no harm to it

@@ -93,7 +93,8 @@ NOT BE WRITTEN**; an ability obeys this rule by not passing `force`.
   Bewitch, Mass Hysteria, Glacial Prison and Cryoclasm (both through `_hold_freeze` with no
   force) and Ricochet's
   stagger all already gate on Broken. **Flash Freeze and Snare Trap were the only two that did
-  not.**
+  not.** *A Seize's lost turn (KU) is a Stun this door lays as the Seize forms, with no `force`, so an unbroken boss
+  resists it here.*
 
 ## STANDING REFERENCE — ENEMY INTENT: ONE DECLARED-ACTION STORE, THREE RE-VALIDATION BRANCHES (Batch BL §1)
 **DECLARE ON SCHEDULE, RESOLVE ON TURN.** `_choose_enemy_action` is the SELECTION half lifted out

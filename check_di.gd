@@ -168,7 +168,11 @@ const SRC_FLOOR := 107
 # **BATCH KS MOVED IT 229 -> 230, AND SAYS WHY. Net +1, one arrival.** A move that lays more than one stack (`Ability.status_stacks`,
 # Entomb's two, the designer's *Thaw the Entombed*) lays each after the first by a second call at `_resolve`'s status site,
 # passing the attacker as the source, DI's rule, so `with_src` moves with it. `SRC_FLOOR` did not move.
-const CALL_SITES := 230
+# **BATCH KU MOVED IT 230 -> 231, AND SAYS WHY. Net +1, one arrival.** Seize's lost turn (`_conj_form_rider`) lays its Stun through
+# the door as the Seize forms, passing the source whose write completed it (a hero's, in every drive), DI's rule, so `with_src`
+# moves with it.
+# `SRC_FLOOR` did not move.
+const CALL_SITES := 231
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

@@ -176,10 +176,11 @@
   "term": "Stunned",
   "category": "statuses",
   "short": "Loses their next turn.",
-  "long": "A stunned unit skips its next turn entirely (statuses and cooldowns still tick during the skipped turn). Bosses are immune unless Broken - except to a Perfect Pommel Strike. Sources include Pommel Strike and sprung traps.",
+  "long": "A stunned unit skips its next turn entirely (statuses and cooldowns still tick during the skipped turn). Bosses are immune unless Broken - except to a Perfect Pommel Strike. Sources include Pommel Strike, sprung traps and a Seize as it forms.",
   "see_also": [
    "status_broken",
-   "status_frozen"
+   "status_frozen",
+   "status_seize"
   ]
  },
  {
@@ -202,7 +203,8 @@
   "see_also": [
    "status_frozen",
    "glacial_hold",
-   "dmg_frost"
+   "dmg_frost",
+   "status_seize"
   ]
  },
  {
@@ -275,6 +277,19 @@
    "status_burn",
    "status_chilled",
    "pressure_break"
+  ]
+ },
+ {
+  "id": "status_seize",
+  "term": "Seize",
+  "category": "statuses",
+  "short": "Chilled and Cripple, joined: the body loses its next turn as it forms.",
+  "long": "Chilled and Cripple JOINED into one status - a second-degree Conjunction. It forms the moment either lands on a body already carrying the other, in either order, and it shows as one chip where two stood. As it forms, the body LOSES ITS NEXT TURN: it is Stunned, so the move it had declared is thrown away and a wind-up is cancelled - and a boss shrugs that off until it is Broken. It still slows and still weakens: every card that asks whether the body is Chilled or Crippled still finds both, and the chill's stacks still count. Casting either again inside it follows that one's own rule and costs no second turn; a turn is lost again only when a new Seize forms; a companion takes no turn of its own, so a Seize on one costs none. It lasts only as long as the SHORTER of the two would have; when that one runs out, the other stands alone again with what it had left. A cleanse lifts the whole Seize as one status. A Chill already joined into a Rupture does not join a Seize as well.",
+  "see_also": [
+   "conjunctions",
+   "status_chilled",
+   "status_cripple",
+   "status_stunned"
   ]
  },
  {
@@ -357,7 +372,8 @@
   "long": "A crippled unit deals 25% less damage with every strike until it fades; the damage over time it lays is not reduced.",
   "see_also": [
    "status_exposed",
-   "status_hexed"
+   "status_hexed",
+   "status_seize"
   ]
  },
  {
@@ -1329,11 +1345,13 @@
   "term": "Conjunctions",
   "category": "combat",
   "short": "Two afflictions meeting on one body can join into a stronger one.",
-  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status. Casting an ingredient again follows that ingredient's own rule. ONE IS KNOWN SO FAR: Rupture, Burn and Chilled.",
+  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status. Casting an ingredient again follows that ingredient's own rule. TWO ARE KNOWN SO FAR: Rupture, Burn and Chilled; and Seize, Chilled and Cripple. Where one landing could make either, the one listed first forms.",
   "see_also": [
    "status_rupture",
+   "status_seize",
    "status_burn",
-   "status_chilled"
+   "status_chilled",
+   "status_cripple"
   ]
  }
 ]

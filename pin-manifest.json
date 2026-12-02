@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2484,
+  "total": 2503,
   "source": 1494,
-  "other": 370,
-  "document": 620
+  "other": 372,
+  "document": 637
  },
  "floor": {
-  "pins": 2484
+  "pins": 2503
  },
  "falls": [],
  "source_residency": {
@@ -14262,6 +14262,215 @@
    "k": "literal",
    "how": "read",
    "g": "check_kt.gd#304"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#410"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#409"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/state.md",
+   "n": "### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#413"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/state.md",
+   "n": "- **Seize** — Chilled + Cripple: the target loses its turn.",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#413"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "</tr>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#403"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "<b>Sz</b>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#404"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "<h3>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#406"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "<p><b>CONJUNCTIONS",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#405"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "<tr><td>Seize</td>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#402"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "Broken",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#404"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "Chilled and Cripple, joined",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#404"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "Marrowfire, Contagion and Reckoning are",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "One is in the game",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#407"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "Rupture (Burn + Chilled) and Seize (Chilled + Cripple) are the two that ship",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "Seize, Marrowfire, Contagion and Reckoning are",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "Seize</b> (Chilled + Cripple",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#407"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "Two are in the game",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#407"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "next turn",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#404"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/master.html",
+   "n": "second-degree",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#404"
   },
   {
    "s": "test_batch_ah.gd",

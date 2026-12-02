@@ -135,7 +135,9 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# never strips the party's work off the enemy wearing it; and a BREADTH reader
 	# must not count it, which is why every one reads `base_statuses()` — the
 	# Burn and the Chilled inside it are what count, two, and the composition none.
-	"rupture"]
+	"rupture",
+	# BATCH KU — `seize` (Chilled + Cripple), the second conjunction, listed for Rupture's three reasons.
+	"seize"]
 
 # BATCH JQ §2 — THE FOUR HEXES, AS A LIST. The data does not mark the family: each hex is a row of `DEBUFF_IDS` (JL §2)
 # beside every other affliction, the status rows of three say *(a hex the warband laid)* in their prose and Fester's says

@@ -4,6 +4,21 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Seize: the second conjunction (Batch KU) — 2026-12-02
+
+**Why a lost turn is laid as the game's one Stun.** The design says the target loses its turn; the Stun already costs exactly
+that, and its branch already throws the declared move away, cancels a wind-up and lets the statuses tick. Laying it through the
+status door means the one check that keeps hard control off an unbroken boss decides it too, with no second rule to drift.
+
+**Why once, as it forms (KU's reading).** *Its turn* is one turn. A Seize that took a turn for every turn it stood would turn two
+cards into a lock as long as the shorter ingredient's clock; a new Seize can still be built once one ends, which is a choice the
+player makes rather than a lock that holds itself. Losing a turn each turn is the alternative, the designer's to choose (KU's
+RULINGS OWED).
+
+**Why Downwind carries the lost turn.** The Stun is the landing of the hero who completed the Seize, and Downwind's card copies
+every harmful effect any hero lands, a Stun included (HU §3b): holding this one back would make the card's words false for one
+Stun, and take a third exception the card's words owe the designer.
+
 ## The Hollow Crown: heed the Edict (Batch KT) — 2026-12-01
 
 **Why a tempo check, beside the other four.** The Bone Shepherd asks whether the heroes can burst him down, the Withered Warden

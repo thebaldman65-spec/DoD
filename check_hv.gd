@@ -192,7 +192,8 @@ func _s2a_every_affliction() -> void:
 	for id in BattleUnit.DEBUFF_IDS:
 		if id == "broken":
 			left_out[id] = "the carry excludes it by name"
-		elif id == "rupture":
+		elif (s.CONJUNCTIONS as Dictionary).has(id):
+			# BATCH KU — every conjunction, read off the table (Rupture's exclusion named it alone until Seize joined).
 			left_out[id] = "formed at the door, never laid"
 		elif not info.has(id):
 			left_out[id] = "no status row: a meter or a field, never laid through the door"

@@ -17,6 +17,52 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KU — 2026-12-02, FROM `docs/state.md` AS KT LEFT IT (`193ef79`)
+
+*Nine closed items — THE FOUR OTHER CONJUNCTIONS' Seize bullet, built, first; then, in the file's order, six of FOUND AT KA, JW, JT, JJ, JI and GY that KT's close-read listed safe, FOUND AT JJ's dice record (KU's close-read) and THE DRAFT AUDIT's boss-channel item, answered at JZ — archived because the state stood 6.26 KiB under its ceiling, which does not move (`docs/reports/KU.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KU — *each word for word as it stood, with what closed it*
+
+*From THE FOUR OTHER CONJUNCTIONS — built at KU (the designer's *Yes, Seize next*):*
+- **Seize** — Chilled + Cripple: the target loses its turn. The Mage's chill beside a card that cripples. Two statuses the door
+  can see; unchanged.
+
+*From FOUND AT KA AND NOT FIXED — a process record, answered at KB:*
+- **KA's BRIEF BROKE ES** (the outside reader on KA's balance text): KA asked its cores reader to draft Volley's and the Ambusher's rules, each with alternatives — rune content listed as options, which `CLAUDE.md`'s RUNE CONTENT IS WRITTEN WITH THE DESIGNER forbids a batch. The drafts stay in KA's work folder (`recon/cores.md`) and are not put to the designer; KA's ruling 1 carried the measurement instead (answered at KB, archived).
+
+*From FOUND AT JW AND NOT FIXED — names the designer gave (KT's close-read):*
+- **THE BARROW's NAMES NEAR-MISS LIVE ONES** (the record's Q3; `logs/namesweep.txt` in JW's work folder): one exact hit, renamed — *Claw*, the Bog Troll's basic, is *Sodden Claw*; flagged: *Swipe* inside the Grave Husk's *Rattling Swipe*, both now in roster 6; *Sodden Claw* beside *Claw* and *Numb Claws*; *Black Rot* beside the Rot Behemoth, *Rotting Fist* and the Rot bargain; *Rotfiend* holding *Rot*; *Bone Shepherd* beside *Bone Rattle* (gone since KJ); *Soul Leech* the name of a deleted talent whose dormant field stands (`soul_leech_step`) and beside the *Rune of the Leech*; *Call the Drowned* beside *Call the Wilds*; *Corpse Explosion* beside *Arcane Explosion*. Labels in the warband's namespace, which nothing resolves across kinds (Submerge is found by its name on its own kind).
+
+*From FOUND AT JT AND NOT FIXED — its check half stands in `docs/instrument-rules.md` (*A CHECK HERE IS A STEP OF THE FLOOR, NOT A GATE's ARM*):*
+- **TWO WORDS NOW NAME TWO THINGS EACH** (the close-read): *lane* is a batch's kind (A, B, C) and a scratch copy Godot runs in (`lane.sh`) — Lane A's floor uses both in one line; and the retirement rule's *check* is read as a step of the floor, JT §2's population, never a gate's arm: an arm that cannot fail is the vacuous-arm rules' (FOUND AT FY's *about 108 checks pass by default*), and on the arm reading every gate that passes would be a candidate. `docs/instrument-rules.md` says so as JT's reading.
+
+*From FOUND AT JJ AND NOT FIXED — the timing behind JJ's ruling 4, accepted at JK §0:*
+- **A HEAL IN A FIGHT's FIRST HALF IS THE ONE THE POOL CANNOT PAY** (JJ §4): the timing behind JJ's ruling 4, accepted at JK §0, read off the drive's cast order (the work folder's *jj_timing.py*, outside the repository, folded into the kept table).
+
+*From FOUND AT JJ AND NOT FIXED — a dice record that asks nothing (KU's close-read; KT's precedent for re-roll records):*
+- **WILD GROWTH's COIN IS GONE, SO THE WITHERED WARDEN's FIGHTS SPEND ONE DIE FEWER A CHOICE** (the new text's reader); seeded fights against it read differently from that choice on.
+
+*From FOUND AT JI AND NOT FIXED — true since JI §1:*
+- **THE COMMENT OVER THE SELECTION's FILTER SAID *OFF-COOLDOWN* AND THE FILTER DID NOT ASK** (the blocks' reader): false at HEAD, true since JI §1.
+
+*From FOUND AT GY AND NOT FIXED — answered at JZ:*
+- ~~**GR's RULING 1 IS STILL OWED AND WAS NOT TAKEN WITH RULING 2.**~~ **Answered at JZ: no ceiling for either reference
+  file (JY's ruling 14, the designer's; GR's RULINGS OWED archived).** EE's method on its own record would have given
+  `docs/combat-rules.md` 70 KiB (GR §5c).
+
+*From THE DRAFT AUDIT — both halves answered: Sweeping Strikes' retune and Ashes of Al'ar's cooldown accepted at JZ (JY's ruling 1):*
+- **AND THE SAME QUESTION WAS OPEN IN THE BOSS-PICK CHANNEL, AS TWO QUESTIONS — SWEEPING STRIKES' HALF IS CLOSED AT
+  GU §2**: it takes Crushing Blow's cooldown of 2, a genuine mispricing retuned to the kit card it sat under. Ashes of
+  Al'ar's half stands as DU left it. DU's record:
+  **ASHES OF AL'AR RATE-LIMITS ITSELF** — `ashes_used` makes it once a battle by construction and
+  its card text says so, so cooldown 0 costs nothing there. *(answered at JZ — accepted as taken, JY's ruling 1)* **SWEEPING STRIKES DOES NOT**: 20 Rage a
+  cast at cooldown 0 while BUILDING 10, two swings, 12 Break, and a 3-turn Daze a repeatable card
+  keeps permanently refreshed. **20 of a 100 bar at 3.0 delay is ordinary on both axes, which is
+  LUNGE's profile and not Pyroblast's** — so DU §1's ruling does not obviously cover it. **Reported
+  at DU §5 and ruled on nowhere.** *(GU §2's retune accepted as taken at JZ, JY's ruling 1.)*
+
+---
+
 ## ARCHIVED AT KT — 2026-12-01, FROM `docs/state.md` AS KS LEFT IT (`50ff7e0`)
 
 *Thirteen closed items — RULED AND NOT BUILT's end-boss bullet, built, and twelve of FOUND AT KJ, KH and KG — archived because the state stood 4.04 KiB under its ceiling, which does not move (`docs/reports/KT.md`): process records repaired or named, records that ask nothing, superseded re-roll figures and names the designer gave. Each one's way back stands in it.*

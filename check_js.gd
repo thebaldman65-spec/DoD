@@ -100,7 +100,8 @@ const STATUS_IDS_MD5 := "73daa5a35fc15fe44b74bf493d079976"
 # BATCH JW §3 — THE STATUSES AUTHORED SINCE, set aside from the digest: Black Rot, Noxious Fumes and Submerged.
 # BATCH KJ — and the enemy rework's seven: four hexes the warband lays on a hero, three a body of it wears.
 const STATUSES_SINCE := ["black_rot", "noxious_fumes", "submerged",
-	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury"]
+	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury",
+	"seize"]  # BATCH KU — Seize, the second conjunction, built after JS (the designer's *Yes, Seize next*)
 # BATCH KJ — WHAT KJ's REWORK MOVED IN A KIND (the designer's picks: each kit cut to its tier, two kinds a tier up, seven healths
 # into their band): §1's replay of JS's world reads these as KJ found them, and the live ones come back after it.
 const KJ_FIELDS := ["abilities", "power", "max_hp"]

@@ -298,9 +298,10 @@ func _s2_the_mechanism() -> void:
 	var conj: Dictionary = scene.CONJUNCTIONS
 	var info: Array = (scene.STATUS_INFO as Dictionary).get("rupture", [])
 	print("    the table: %s; the chip: %s" % [conj, info.slice(0, 2)])
-	ok(conj.size() == 1 and conj.has("rupture") and (conj["rupture"] as Array).size() == 2
+	# BATCH KU — the table holds Seize beside it since KU (the designer's *Yes, Seize next*); Rupture's row is asked as before.
+	ok(conj.has("rupture") and (conj["rupture"] as Array).size() == 2
 			and (conj["rupture"] as Array).has("burn") and (conj["rupture"] as Array).has("chilled"),
-		"§2a: the table is not the one ruled row, Rupture of Burn and Chilled: %s" % [conj])
+		"§2a: the table holds no ruled row Rupture, of Burn and Chilled: %s" % [conj])
 	var shorts := 0
 	for sid in scene.STATUS_INFO:
 		if String(scene.STATUS_INFO[sid][1]) == String(info[1]):

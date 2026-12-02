@@ -189,6 +189,10 @@ const STATUS_INFO := {
 	# (`BattleUnit._resync_composition`), so this description is the fallback only.
 	# `Ru`, NOT `BD`: Break damage's shorthand in every log line (CG §3's precedent).
 	"rupture": ["Rupture", "Ru", Color(0.86, 0.48, 0.80), "Burn and Chilled, joined: Break damage\non each turn of the hero who made it\n(or this body's, if none stands), and\nthe chill still slows. It ends when the\nshorter of the two would."],
+	# BATCH KU — THE SECOND CONJUNCTION (Chilled + Cripple). Its row is its words, as Rupture's is,
+	# and its chip's tooltip is re-built off its ingredients as they stand. `Sz`, NOT `Se`: Seeding
+	# Embers holds that tag, and case does not tell two tags apart (HV §1).
+	"seize": ["Seize", "Sz", Color(0.62, 0.70, 0.92), "Chilled and Cripple, joined: the body\nloses its next turn as it forms (a boss\nonly once Broken); the chill still slows\nand the cripple still weakens. It ends\nwhen the shorter of the two would."],
 	# ("bleed" had a registry row here until Batch BJ §1 — never applied by any
 	# path and never displayed: the bleed chip is synthesized from bleed_buildup
 	# in unit.gd with its own label and colour. Deleted, not left unreachable.)
@@ -638,11 +642,18 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # smallest unit that can be FELT.** The sim cannot price a conjunction — the bot
 # casts the Mage's fire before his ice (HR §4f) — so the designer's play is the
 # instrument, and five at once would be five unmeasured figures with no way to
-# tell which one is wrong. Seize, Marrowfire, Contagion and Reckoning are designed
-# and NOT built (`docs/state.md`; the two middle names replaced Breach and Blight at
-# HT §3); the applier census they waited on is taken (`docs/reports/HT.md` §2), and a
-# row for one is the designer's.
-const CONJUNCTIONS := {"rupture": ["burn", "chilled"]}
+# tell which one is wrong. **SEIZE IS THE SECOND, BUILT AT KU** (the designer's *Yes, Seize
+# next*, on HS §4's design: Chilled + Cripple, the target loses its turn); Marrowfire,
+# Contagion and Reckoning are designed and NOT built (`docs/state.md`; the two names replaced
+# Breach and Blight at HT §3); the applier census they waited on is taken (`docs/reports/HT.md`
+# §2), and a row for one is the designer's.
+#
+# **THE TABLE IS WALKED IN ITS ORDER, AND THE FIRST PAIR FOUND FORMS (KU's reading 4)**: a
+# status joins only a partner standing ALONE, so an ingredient already inside one composition
+# never joins a second (a Chill inside a Rupture joins no Seize), and a Chill landing on a body
+# that carries a Burn and a Cripple, both alone, makes a Rupture — the first row. **The order is
+# load-bearing**: a row added later is added knowing which rows it yields to.
+const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
 # PROPOSED AT HS §3, FLAGGED AND NOT TUNED — THE DESIGNER TUNES IT FROM PLAY.** It
@@ -671,6 +682,25 @@ const RUPTURE_BREAK_PER_TICK := 10
 # this is the composition's own half, dealt by `_dot_tick_rider` on its maker's turn (JZ §1), or
 # on the bearer's own pass when no hero who made it stands.
 const TICK_BREAK := {"rupture": RUPTURE_BREAK_PER_TICK}
+
+# **BATCH KU — SEIZE's OWN HALF: THE BODY IT FORMS ON LOSES ITS NEXT TURN** (HS §4's design, *the
+# target loses its turn*). It is the game's one Stun, laid through the status door as the Seize
+# forms (`_conj_form_rider`), so the ONE check that keeps hard control off an unbroken boss decides
+# it (CR §1: a second check must not be written), Ironclad refuses it as it refuses every Stun, and
+# the turn it costs is the Stun's own branch at the turn start — the declared move thrown away and a
+# new one declared, a wind-up cancelled. It is the completing hero's landing, so every rule a hero's
+# Stun reaches, it reaches: Downwind carries it (the card's words, HU §3b), and the door's hooks fire.
+# **THIS IS NOT A TUNING HANDLE**: the Stun's branch takes the Stun whole at its bearer's next turn,
+# whatever its count (`COUNTER_TIME_TURNS`' note), so raising this moves no lost turn; it names the
+# design's *its turn* as written, pinned in ONE place (`check_ku` §1). **ONCE, AS IT FORMS (KU's
+# reading 2)**: an ingredient re-applied inside a standing Seize runs its own rule and costs no second
+# turn; a turn is lost again only when a new Seize forms.
+const SEIZE_STUN_TURNS := 1
+# What a composed status lays on its own body the moment it forms, by composed id: the status and its
+# turns. Every row lays a Stun — the chip's line and the log say a turn lost (`check_ku` §1). A
+# status laid here meets the door like any landing, so it could complete another conjunction whose
+# half it is (the HU re-cut names Stunned among a Warrior's halves): `_conjoin` runs for it too.
+const FORM_LAYS := {"seize": ["stunned", SEIZE_STUN_TURNS]}
 
 var heroes: Array = []
 var enemies: Array = []
@@ -17297,6 +17327,10 @@ func _conjoin(target: BattleUnit, id: String, src: BattleUnit) -> void:
 		_log("   → %s forms on %s: %s%s lands on its %s — %s degree, %s (%s)" % [
 			String(cinfo[0]), target.unit_name, who, a_name,
 			m_name, BattleUnit.tier_ordinal(BattleUnit.tier_of(made)), span, from], "#d090e0")
+		var said := _conj_form_rider(target, comp_id, src)
+		if said != "":
+			made["rider"] = said
+			target._refresh_chips()
 		return
 
 
@@ -17304,10 +17338,64 @@ func _conjoin(target: BattleUnit, id: String, src: BattleUnit) -> void:
 # built from the constant at render time (CL §1: a figure is computed, never
 # authored). Empty for a composition that adds nothing of its own.
 func _conjunction_rider(comp_id: String) -> String:
+	# BATCH KU — Seize's: the Stun it lays as it forms (`FORM_LAYS`; every row lays one).
+	if FORM_LAYS.has(comp_id):
+		return "Forming, it costs its body the next\nturn (a boss only once Broken)."
 	var bd: int = int(TICK_BREAK.get(comp_id, 0))
 	if bd <= 0:
 		return ""
 	return "Deals %d Break damage at the start of\neach turn of the hero who made it, or\nof this body's, if no such hero stands." % bd
+
+
+# BATCH KU — WHAT A COMPOSITION LAYS ON ITS BODY AS IT FORMS (`FORM_LAYS`): Seize's lost turn, a
+# Stun through the status door, so a boss that is not Broken resists it THERE (CR §1's one check,
+# logged as every refusal is) and Ironclad refuses it. Its source is the body whose write completed the
+# composition (a hero's; an enemy's, for a Seize formed on a hero; or none), as the composition's
+# `src_name` is; laid by a hero it is that hero's landing: Downwind carries it as it carries every Stun a
+# hero lands (HU §3b; the blocks' reader's H2 at KU), each by a pick of its own, and every hook the door
+# fires for a hero's Stun fires for it. Returns the composition's own line for THIS body — what the Stun
+# did as it formed — which the caller puts on the chip, so a body that lost no turn is not promised one
+# then (the line is written as it forms: a Stun a cleanse lifts later leaves it standing).
+func _conj_form_rider(target: BattleUnit, comp_id: String, src: BattleUnit) -> String:
+	var lays: Array = FORM_LAYS.get(comp_id, [])
+	if lays.is_empty() or target.dead:
+		return ""
+	var cname := String(STATUS_INFO[comp_id][0])
+	# A COMPANION TAKES NO TURN, SO NONE IS LOST (the fresh reader's M9 at KU; KS's `_entombs` is the precedent): a beast
+	# acts with its master and never reaches the turn loop's stunned branch, so no Stun is laid and the chip says so.
+	if target.is_companion:
+		_log("   → %s's %s: a companion takes no turn of its own, so none is lost" % [target.unit_name, cname], "#d090e0")
+		if _readout != null:
+			_readout.conj_form_laid(target, comp_id, "none")
+		return "As it formed, it took no turn: a\ncompanion takes none of its own."
+	var sid := String(lays[0])
+	var had := target.has_status(sid)
+	_apply_status(target, sid, int(lays[1]), 0, 0, src)
+	var sname := String(STATUS_INFO[sid][0])
+	var outcome := ""
+	var line := ""
+	if had:
+		outcome = "already"
+		line = "As it formed, its body was %s\nalready: no second turn is lost." % sname
+		_log("   → %s's %s: it was already %s, so no second turn is lost" % [target.unit_name,
+			cname, sname], "#d090e0")
+	elif target.has_status(sid):
+		outcome = "lost"
+		line = "As it formed, it Stunned its body: a\nturn lost to the Stun."
+		_log("   → %s's %s: %s loses its next turn" % [target.unit_name, cname,
+			target.unit_name], "#d090e0")
+	elif target.is_boss and not target.broken:
+		outcome = "resisted"
+		line = "As it formed, the boss resisted its\nStun: a boss loses no turn until Broken."
+	elif target.has_status("ironclad"):
+		outcome = "refused"
+		line = "As it formed, Ironclad refused its\nStun: no turn is lost."
+	else:
+		outcome = "refused"
+		line = "As it formed, its Stun was refused:\nno turn is lost."
+	if _readout != null:
+		_readout.conj_form_laid(target, comp_id, outcome)
+	return line
 
 
 # JZ §1 — the Break line's tail on its maker's turn: whose turn paid it.
