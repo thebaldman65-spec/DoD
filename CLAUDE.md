@@ -334,6 +334,11 @@ new block written here):
     a ruled derivation reads off a measurement (IX §3's grades) is that ruling applied, and the batch reports the move. And a rune's
     rule and text stay RUNE CONTENT IS WRITTEN WITH THE DESIGNER's, never offered as options, while its figures go before the
     designer with options once the designer has written it — ruled so at KB, KA's ruling 4 (a), the designer's.*
+    **AND BALANCING WAITS UNTIL THE CORE SYSTEMS ARE IN (the designer's word, 1 December, after KQ):** *"dont worry about
+    balancing ,we need to get all the core systems in before we do any balancing"*. So a batch proposes no balance read and lays
+    no balance question before the designer until the designer says the core systems are in, and the balance questions already
+    put stand parked, not owed (`docs/state.md`). *KR's reading, not the word's letter: a figure a new system cannot be built
+    without is put with the system's own options, as KR's share was, and left for tuning; the sim still tests the code.*
 - **A FOLD, A RENAME OR A REFACTOR THAT CHANGES A MAGNITUDE IS A DESIGN CHANGE. IT GOES TO THE
   DESIGNER AS A REPORT AND IS NEVER APPLIED ON THE BATCH'S OWN JUDGMENT (STANDING, SET AT BATCH
   CQ §6).** The rule exists because of CN §3: removing the timing bar from 113 abilities orphaned
@@ -4925,9 +4930,17 @@ same breath as the removal.
   escort's menders Raise a fallen body — since KH §1 the Grave Totem alone of the Forest's, the Grove Tender holding the Orc
   Shaman's kit — which keeps it rooted, so the menders fall first. **The chip is a display chip**,
   so no dispel answers the question; only the kill order does. The bot marks past it while another body stands (DV38).
-- **THE ASH-WROUGHT TYRANT AND THE ICEWROUGHT TITAN ARE TO BE REVISITED THE SAME WAY — RULED, NOT BUILT.**
-  Each is given a strategy of its own by a later batch, and nothing here says either has one. **THE HOLLOW CROWN, THE END
-  BOSS, IS A BOSS FIGHT TOO, AND IS OWED ONE LIKE THE TWO — RULED, NOT BUILT** (JW's reading, which the designer places). A
+- **THE ASH-WROUGHT TYRANT, THE SCARLANDS' BOSS, IS THE THIRD BUILT TO IT (KR; the designer's ruling, *Break the Verdict*) —
+  A BREAK CHECK: break it while its Verdict is declared.** Tyrant's Verdict lands on every ally, and while it is declared — a
+  turn before it lands, as every move is — the Tyrant is Overheated and takes a share more of the Break damage that reaches it
+  (the designer's, held in the move's data, `overheat`; raised at the Break door after Constitution, above every reducer). A
+  Break throws the Verdict away and, by KR's reading of the option's *the Verdict never lands*, spends it: its cooldown starts,
+  so the Tyrant cannot declare it again on the turn it lost. **The chip is a display chip**, so no dispel answers the question;
+  a Break does, or the one stun that lands on an unbroken boss, which throws it away unspent. The bot marks the Overheated
+  body first (DV39); `check_kr` holds it.
+- **THE ICEWROUGHT TITAN IS TO BE REVISITED THE SAME WAY — RULED, NOT BUILT.**
+  It is given a strategy of its own by a later batch, and nothing here says it has one. **THE HOLLOW CROWN, THE END
+  BOSS, IS A BOSS FIGHT TOO, AND IS OWED ONE LIKE IT — RULED, NOT BUILT** (JW's reading, which the designer places). A
   mini-boss is a composed elite fight, no boss kind, and not one.
 - **A BOSS AUTHORED FROM NOW ON IS AUTHORED TO IT**: its record names the strategy its fight asks for, and its kit is read
   against that strategy rather than against the other bosses' figures. `check_jw` §0 reads every zone boss `Run.ZONE_DEFS` names

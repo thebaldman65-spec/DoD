@@ -9068,6 +9068,14 @@ func _intent_hijacked(u: BattleUnit) -> void:
 func _discard_intent(u: BattleUnit, cause: String) -> void:
 	if u == null or not is_instance_valid(u) or u.intent.is_empty():
 		return
+	# BATCH KR — A BREAK SPENDS A MOVE THAT OVERHEATS ITS BODY (KR's reading of the designer's pick, *Break the Verdict*,
+	# whose words say a Break means the Verdict never lands): thrown away by the Broken turn, it is spent as if cast — its
+	# cooldown starts, here after the turn's own tick as a cast's does, and its cost is not paid — so the body cannot
+	# declare it again on the turn it lost.
+	var dc_ab: Variant = u.intent.get("ability")
+	if cause == "broken" and dc_ab is Ability and (dc_ab as Ability).overheat > 0.0 and not debug_cooldowns_off:
+		u.start_cooldown(dc_ab)
+		_log("%s is thrown away (Broken) — it waits until it is ready again" % (dc_ab as Ability).display_name, "#f08040")
 	u.intent = {}
 	_istat("intent_discarded")
 	_istat("intent_discard_" + cause)
@@ -9197,6 +9205,9 @@ func _intent_ability_usable(u: BattleUnit, ab: Ability) -> bool:
 
 
 func _refresh_intent_plate(u: BattleUnit) -> void:
+	# BATCH KR — every write of a declaration passes here, so Overheated is read here first: above the sim's return and the
+	# empty declaration's, so a sim and a cleared declaration reach it.
+	_sync_overheat(u)
 	if sim or u == null or not is_instance_valid(u):
 		return
 	if u.intent.is_empty():
@@ -17613,8 +17624,8 @@ const JUBILEE_MIN_FAITH := 3
 const MANTLE_PCT := 0.25
 const MANTLE_HOPS := 3
 # BREAKING DARKNESS (was ANATHEMA): the percentage POINTS of extra Break damage
-# the mark buys, read at `unit.take_hit`'s pressure block — THE ONE PLACE BREAK
-# IS EVER AMPLIFIED.
+# the mark buys, read at `unit.take_hit`'s pressure block — ONE OF THE TWO PLACES
+# THE BREAK A BODY TAKES IS AMPLIFIED (Overheated, a body's own, is the other: KR).
 #
 # BATCH CG §3 — TWENTY-FIVE, HALF OF WHAT CE SHIPPED. CE recorded 50 as the
 # number the designer trusted least in that batch and shipped it to be watched;
@@ -33092,7 +33103,34 @@ func _sync_rootbound() -> void:
 # dive), read `_lowest_hp` as they stand.
 func _bot_mark_pool(foes: Array) -> Array:
 	var open := foes.filter(func(e): return not (e.rootbound > 0.0 and _rootbound_holds(e)))
-	return open if not open.is_empty() else foes
+	var pool := open if not open.is_empty() else foes
+	# BATCH KR §2 — AND THE TYRANT's QUESTION, A POLICY (DV39): an Overheated body first, where one is pickable, as a player
+	# reading the chip would — Break it before its move comes. Read off the body (`overheat_share`), never off the chip.
+	var hot := pool.filter(func(e): return e.overheat_share() > 0.0)
+	return hot if not hot.is_empty() else pool
+
+
+# ══ BATCH KR §1 — OVERHEATED: THE ASH-WROUGHT TYRANT's QUESTION (the designer's ruling, *Break the Verdict*) ═════════════
+# The chip, read off the declaration at the one funnel every write of one passes (`_refresh_intent_plate`, at its top): a
+# DISPLAY chip (IG §1), never a status, so nothing dispels, cleanses, purges, ticks or counts it. Laid the moment a move
+# carrying `overheat` is declared, lifted the moment the declaration is re-read on its body's turn, thrown away or replaced;
+# its words read the move and the figure off the declaration (HO §0). A change is logged once.
+func _sync_overheat(u: BattleUnit) -> void:
+	if u == null or not is_instance_valid(u) or u.is_hero:
+		return
+	var share := 0.0 if u.dead else u.overheat_share()
+	var shown: bool = u.has_display_chip("overheated")
+	if share > 0.0:
+		var pct := int(round(share * 100.0))
+		var oh_ab: Ability = u.intent.get("ability")
+		u.set_display_chip("overheated", "Overheated", "+%d%%" % pct, Color(1.0, 0.45, 0.2),
+			"While %s is declared,\nit takes %d%% more Break damage.\nBreak it to throw the blow away." % [oh_ab.display_name, pct])
+		if not shown:
+			_log("%s is Overheated: while %s is declared, it takes %d%% more Break damage" % [
+				u.unit_name, oh_ab.display_name, pct], "#f08040")
+	elif shown:
+		u.remove_display_chip("overheated")
+		_log("%s is no longer Overheated" % u.unit_name, "#f08040")
 
 
 # The vow's name, for a line that says it refused a blow.

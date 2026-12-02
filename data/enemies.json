@@ -1140,11 +1140,14 @@
     "pressure": 40,
     "delay": 4.0,
     "anim": "attack02",
+    "aoe": true,
     "applies_status": {
      "id": "sunder",
      "turns": 2
     },
-    "status_chance": 0.7
+    "status_chance": 0.7,
+    "overheat": 0.5,
+    "description": "While it is declared, the Tyrant is\nOverheated and takes {=@overheat*100}% more Break\ndamage. Breaking the Tyrant throws the\nVerdict away until it is ready again."
    },
    {
     "display_name": "Rally",

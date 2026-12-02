@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2471,
-  "source": 1487,
+  "total": 2475,
+  "source": 1489,
   "other": 370,
-  "document": 614
+  "document": 616
  },
  "floor": {
-  "pins": 2471
+  "pins": 2475
  },
  "falls": [],
  "source_residency": {
   "narrow": 49,
-  "code": 920,
+  "code": 922,
   "absent": 336,
   "runtime": 115,
   "unresolved": 6,
@@ -14114,6 +14114,51 @@
    "k": "literal",
    "how": "read",
    "g": "check_km.gd#409"
+  },
+  {
+   "s": "check_kr.gd",
+   "fn": "_s4_spent",
+   "h": "scripts/battle.gd",
+   "n": "_discard_intent(u, \"broken\")",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "slice",
+   "g": "check_kr.gd#253"
+  },
+  {
+   "s": "check_kr.gd",
+   "fn": "_s4_spent",
+   "h": "scripts/battle.gd",
+   "n": "if u.broken_pending:\n\t\t\tu.broken_pending = false",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kr.gd#252"
+  },
+  {
+   "s": "check_kr.gd",
+   "fn": "_s7_record",
+   "h": "CLAUDE.md",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kr.gd#318",
+   "expr": "BLOCK_HEAD"
+  },
+  {
+   "s": "check_kr.gd",
+   "fn": "_s7_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kr.gd#319"
   },
   {
    "s": "test_batch_ah.gd",

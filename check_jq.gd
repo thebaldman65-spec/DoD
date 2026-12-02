@@ -842,6 +842,9 @@ func _s5_not_done() -> void:
 	var vars: Array = []
 	for p in (load("res://scripts/ability.gd") as Script).get_script_property_list():
 		vars.append(String((p as Dictionary).get("name", "")))
+	# BATCH KR — `overheat` (the Tyrant's Overheated) is read at the Break door off a body's declaration and rides no blow into
+	# the strike loop, so it is set aside here, as KE set `rootbound` aside in the warband's digests.
+	vars.erase("overheat")
 	vars.sort()
 	var vmd5 := "|".join(vars).md5_text()
 	print("    Ability's fields: %d (%s)" % [vars.size(), vmd5])

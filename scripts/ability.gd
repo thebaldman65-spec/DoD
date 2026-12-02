@@ -38,6 +38,10 @@ var bleed_build := 0     # Bleed buildup added on hit (bleedout at 100)
 var bleed_chance := 1.0  # probability each hit adds its bleed_build
 var applies_status := {} # status applied on hit, e.g. {"id": "slow", "turns": 2}
 var status_chance := 1.0 # probability the status lands (1.0 = always)
+# BATCH KR — OVERHEATED (the designer's *Break the Verdict*): the share MORE Break damage this move's body takes while the
+# move is declared — from the moment it is chosen until its turn comes. Read at the Break door (`BattleUnit.take_hit`,
+# through `overheat_share`); 0 on every move but the Ash-Wrought Tyrant's Verdict.
+var overheat := 0.0
 var perfect_id := ""     # unique bonus effect on a Perfect skill check
 var perfect_text := ""   # tooltip text for the perfect bonus
 var special := ""        # non-attack effect: rally, barrier, focus, surge, purge, renewal

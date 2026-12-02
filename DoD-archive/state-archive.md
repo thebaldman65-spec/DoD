@@ -17,6 +17,90 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KR — 2026-12-01, FROM `docs/state.md` AS KQ LEFT IT (`39f2dce`)
+
+*Three closed blocks, archived because the state stood 0.40 KiB under its ceiling (`docs/reports/KR.md`): KD's, KF's and KG's RULINGS OWED — KD's six readings taken and its structure and figures ruled by the designer; KF's and KG's item 0 answered by the designer and built (KF's at KG, KG's content question at KH), every reading taken. Each reading's way back stands in it.*
+
+### ~~KG's RULINGS OWED~~ — **ALL SETTLED: ITEM 0 ANSWERED BY THE DESIGNER AND BUILT AT KG, ITS CONTENT QUESTION AT KH; KG's FIVE READINGS TAKEN; ARCHIVED AT KR FOR ROOM** — *its heading as it stood:* **KF's BALANCE QUESTION, ANSWERED AND BUILT: EACH NEW ZONE's OWN ELITE AND THE BARROW's MENDER, THE DESIGNER's (a) AND FIVE FIGURES; FIVE OF KG's OWN READINGS, TAKEN, NONE A FIGURE; THE CONTENT QUESTION ANSWERED AT KH**
+
+Full working: `docs/reports/KG.md`, NEEDS A RULING.
+
+0. **KF's QUESTION, ANSWERED (the designer's, 24 November, `RECORD_KG.md` in KG's work folder):** *"Each zone's own (a)"*, and
+   the four figures put after it, each answered with its recommendation — the Maul's copy *"None, as the Chief"*, the mender
+   *"One attack, as the Shaman"*, the damage type *"The zone's"*, the resists *"The zone's"* — and a fifth, put after KG's fresh
+   reader found it answered by none of the four, the Witch's Entrench *"2, as the Shaman"*. **Built at KG §1**: the
+   **Rimeclad Warlord** (roster 4) and the **Drowned Thane** (roster 6) on the Orc Chief's figures, their three blows frost and
+   shadow, the Maul's copy uncooled; the **Peat Witch** (roster 6) on the Orc Shaman's, one attack (nature, the Shaman's own);
+   the Warlord resisting frost and soft to fire, the Thane resisting shadow and soft to holy, the Witch the Shaman's. ~~**The
+   content question KF put beside it**~~ — **ANSWERED BY THE DESIGNER, 25 NOVEMBER (*"lets move the orcs to
+   scarlands"*), AND BUILT AT KH §1** (KH's RULINGS OWED, item 0, archived at KI); the question as it stood is in
+   `DoD-archive/state-archive.md`, KH's cut.
+1. **THE ORC CHIEF LEAVES THE TWO NEW ZONES (KG §1).** *Each zone's own* read as the zone's own elite in his place: his zones
+   `[1, 2]` (`[2]` since KH §1, the designer's), the Hollow Crown the one kind in every roster. **The alternative**: the Chief beside each zone's own elite.
+   **Reversing it**: the Chief's `zones`, and `check_kg` §2's and `check_kf` §2's arms.
+2. **A COPY's FIGURES ARE ITS ORIGINAL's (KG §1).** Option (a) writes each kind *on the Orc Chief's figures* / *on the Orc
+   Shaman's*, read as every figure no question named — a body, a move's damage, Break damage, delay and cost — the original's; the
+   two the line would price otherwise were each put to the designer (the Maul's copies, answer 1; the Witch's Entrench, answer 5).
+   **The alternative**: each copy re-priced by the line, its figures new. **Reversing it**: the three kinds' keys.
+3. **WHERE THE DESIGNER's FIGURES FOR THE COPIES ARE KEPT (KG §1).** The Maul's copies uncooled (answer 1), the line giving each
+   2, in `check_ji`'s `TUNED`, the combat rules' place for a designer's hand-tune of one move (`docs/combat-rules.md`); the Witch's
+   Entrench at 2 (answer 5), the line giving it 0, in `HELD` beside the Shaman's, since `check_jk` §2 reads a spend's band there
+   alone (with its `docs/reports/JO-held.tsv` row, `check_jo` §1). **The alternative**: the two Mauls in `HELD`, as the Chief's own
+   is. **Reversing it**: the two Maul keys moved into `HELD`, with two kept-table rows (`check_jo` §1). *Since KJ the Maul copies and the Witch's Entrench are in no kit (War Cry in each Maul's place), so item 3 binds nothing live and item 4's two Mauls are gone; `TUNED` and `HELD` keep them as KG's record.*
+4. **THE NAMES AND TINTS ARE KG's (KG §1).** The Rimeclad Warlord (deep ice), the Drowned Thane (drowned green), the Peat Witch
+   (peat mauve); the blows Frostbrand Cut, Glacial Hew and Avalanche Maul, Drowned Blade, Sunken Cleave and Barrow Maul, and
+   Marshlight Chain — each name swept against every name the game holds: no exact match, eight sharing a word (FOUND AT KG).
+   **The alternative**: the designer's names. **Reversing it**: the data's names and the documents' rows.
+5. **THREE MOVES KEEP THEIR NAMES (KG §1).** Healing Wave, because `_enemy_support_action` finds a heal by that name, so a
+   renamed one would never be cast; Rally and Entrench, the names every kind's spends share. **The alternative**: renamed, the
+   support code taught to find a heal by its `special`. **Reversing it**: a code change, not a data one.
+
+### ~~KF's RULINGS OWED~~ — **ALL SETTLED: ITEM 0 ANSWERED BY THE DESIGNER AND BUILT AT KG; KF's SEVEN READINGS TAKEN; ARCHIVED AT KR FOR ROOM** — *its heading as it stood:* **THE DESIGNER's QUESTION, ANSWERED AT KG (*"Each zone's own (a)"*) AND BUILT THERE; AND SEVEN OF KF's OWN READINGS, TAKEN, NONE A FIGURE**
+
+Full working: `docs/reports/KF.md`, NEEDS A RULING.
+
+0. ~~**WHAT THE TWO NEW ZONES FIELD BESIDE THEIR OWN SIX KINDS**~~ — **ANSWERED BY THE DESIGNER, 24 NOVEMBER (*"Each zone's own (a)"*), AND BUILT AT KG §1** (KG's RULINGS OWED, item 0); the question as put is in `DoD-archive/state-archive.md`, KG's cut. **The content question beside it was answered by the designer on 25 November and built at KH §1** (KH's RULINGS OWED, item 0, archived at KI).
+1. **THE FRAME READS THE GAME's OWN DEBUFF LIST (KF §1).** `BattleUnit.DEBUFF_IDS` is the game's registry of debuffs — what *Iron
+   Will* counts and most cleanses lift — so the word on the plate is the word the rest of the game means. **Three in it no cleanse
+   lifts** (Broken, the Bleed meter's chip, a sticky Poison) draw *Debuff* too: the word is the registry, not a promise of a cleanse. **The alternative**: a list of
+   harmful statuses written for the plate. **Reversing it**: `status_cut`'s one line.
+2. **A HARM A HERO's OWN CARD LAYS, THAT NO CLEANSE LIFTS, IS A COST, FRAMED AS HARM AND NAMED APART (KF §1).** Five:
+   Berserk's risk, Formless's recoil, Threshold's lock, a spent Overcharge and Boil Over's floor (no writer today) —
+   `PLATE_COST_IDS`, each classed in the census of record (`docs/reports/KF-cuts.tsv`). Each harms its hero and is outside the
+   registry (no cleanse may lift it, *Iron Will* does not count it), so the plate frames it as harm and names it apart. **The alternative**: each drawn as a buff (the registry alone), or as a debuff. **Reversing it**: the
+   list emptied, or its word.
+3. **BROKEN AND THE BLEED CHIP DRAW AS DEBUFFS (KF §1).** Both are in the registry and both are bad for their bearer; HU §4 keeps
+   Broken out of *Iron Will*'s count, which the frame does not change, and no cleanse lifts either. **The alternative**: unframed, as meter states, or a cost's word. **Reversing it**:
+   `status_cut` answers nothing for the two.
+4. **THE HERO SIDE ONLY, THE DISPLAY CHIPS FRAMED AS BUFFS, THE ENGINE CHIP UNFRAMED (KF §1).** Heroes and companions; an enemy's
+   plate is drawn as it was, because on that side a status outside the registry is the enemy's own boon or the party's mark
+   (`battle.gd`'s `DISPEL_NEVER`), which `unit.gd` cannot read. Every display chip on the hero side shows a figure that helps him
+   (none harms), and most of a hero's buffs are drawn so. **The alternative**: enemies framed too, the marks' list moved where the
+   unit can read it; display chips unframed. **Reversing it**: the cut's condition in `_refresh_chips`.
+5. **A FRAME, NOT A REGROUPING (KF §1).** A chip keeps the place it landed in, and the frame's width differs as well as its colour
+   (2 px red, 1 px green), so harm and help read apart without colour. **The alternative**: buffs and debuffs grouped apart on the
+   row. **Reversing it**: the row's order, and `check_ii` §0.5a's hidden tail with it.
+6. **THE TEN LEAVE BOTH NEW ZONES; THE FOREST AND THE SCARLANDS KEEP THEIRS (KF §2).** The record named no zone; the two whose own
+   six kinds the travelling core joined are the plain case (the designer's readouts, both debug-touched, show nodes with no kind of the zone's own in both), and both old rosters were
+   the Orcs' before either new zone was written. The Ash Hurler stays in the Forest (JX's fold of roster 3). **The alternative**:
+   the Orcs in one old zone alone, the Ash Hurler the Scarlands' alone. **Reversing it**: the ten kinds' `zones`. *Superseded at KH
+   §1: the designer took the alternative's shape — the Orcs and the Ash Hurler in the Scarlands alone (KH's RULINGS OWED, item 0, archived at KI).*
+7. **THE HOLLOW CROWN KEEPS ITS TAGS (KF §2).** No node composes the end boss, so its tags read nothing. **The alternative**: its
+   tags cut to one roster, a digest's change for no play. **Reversing it**: nothing to reverse.
+
+### ~~KD's RULINGS OWED~~ — **ALL SETTLED: KD's SIX READINGS TAKEN, THE STRUCTURE AND FIGURES RULED BY THE DESIGNER (JY's RULING 12, *Double them*); ARCHIVED AT KR FOR ROOM** — *its heading as it stood:* **SIX OF KD's OWN READINGS, TAKEN, NONE A FIGURE; THE STRUCTURE AND THE FIGURES ARE THE DESIGNER's, RULED (JY's RULING 12; *Double them*); KD OPENS NO BALANCE QUESTION**
+
+Full working: `docs/reports/KD.md`, NEEDS A RULING.
+
+1. **A RELIC THAT PAYS EVERY HERO IS HANDED TO NOBODY (KD §2; the record, read).** JY's ruling 12 says *hand each relic to a hero*; its four hooks stay every hero's, as do the six that set up the run, so a holder of one of the thirteen would change nothing — a hand-out with one answer, the click FX took out of the talent tree. KD hands the twelve on a holder hook. **The alternative**: hand all of them, the holder recorded and paying nothing different. **Reversing it**: `Run.relics_owed`'s predicate and `hand_relic`'s refusal of an every-hero relic; the hand-out then shows a screen for every relic carried, not only the held ones — up to three a run.
+2. **ONE HERO MAY HOLD SEVERAL (KD §2).** CX's *which hero gambles*: two or three relics on the hero the player trusts is the bet. **The alternative**: one relic a hero. **Reversing it**: one refusal in `hand_relic` and the hand-out's button for a hero already holding one.
+3. **A HOLDER IS KEPT FOR THE RUN (KD §2).** **The alternative**: re-handed from the map. **Reversing it**: a button on the map card and a second door through `hand_relic`'s write.
+4. **THE HAND-OUT GOES FIRST IN THE ARRIVAL WALK, AND HAS NO LATER (KD §2).** The relics were carried before any pick was earned, so they are handed before any hero's screen opens; and a held relic handed to nobody pays nobody, so the question has no answer that waits. **The alternative**: the hand-out after the heroes' picks, or a Later with the relic marked on the map until it is handed. **Reversing it**: the walk's order in `_arrival_next`; or a button, a mark under the glyph rules (`check_id` §3a) and the walk's dismissal.
+5. **A HELD RELIC NOT YET HANDED PAYS NOBODY, WHEREVER THE RUN RESUMES (KD §3).** A load reaches the map only when nothing is pending: `Run.resume_scene` sends a save with a fight, an event, an offer or a shop pending to that scene, so a v16 save resumed mid-fight fights that fight with its held relics paying nobody, and hands them at the next map arrival. (An event's grant never leads straight into a fight: the event screen leaves through `Run.next_after_scene`, to the map or a pending shop.) **The alternative**: the hand-out opened on a resumed scene too, or an owed relic paying every hero until it is handed. **Reversing it**: a hand-out on the battle's open, or a party-wide read of an owed relic at the spawn.
+6. **THE BOT SPREADS ITS RELICS (KD §4; a POLICY, DV37).** `RunSim.hand_owed_relics` hands each to the hero holding fewest, the lowest index first, through the player's door. **The alternative**: stack them on one hero (the damage dealer). **Reversing it**: one comparison in the policy, and DV37's reason.
+
+---
+
 ## ARCHIVED AT KQ — 2026-11-30, FROM `docs/state.md` AS KP LEFT IT (`044223d`)
 
 *One closed block, archived because the state stood 0.52 KiB under its ceiling (`docs/reports/KQ.md`): THE TALENT CHARTER — its charter question closed at DO and its status half ruled at DP; its three notes are a record (Ruined Mind and Lingering Torment no longer collide), a condition kept and tested (`owns_ability`), and two named exemptions `test_batch_bo` §5 holds (Rampage and Pyroblast).*

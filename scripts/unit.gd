@@ -5264,10 +5264,11 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 	pressure_add = int(round(pressure_add * 100.0 / maxf(eff_con, 1.0)))
 	# BATCH CE — BREAKING DARKNESS (Occultist draft, tranche 3; it was ANATHEMA
 	# until Batch CG §3, and the amplifier came down 50% -> 25% with the name):
-	# THE ONE PLACE BREAK DAMAGE IS EVER AMPLIFIED. Every other line in this
-	# block REDUCES it, and that asymmetry is exactly why the card exists — the
-	# Madness lane is gated on Broken and nothing in the game had ever made a
-	# Break meter fill faster.
+	# ONE OF THE TWO PLACES THE BREAK A BODY TAKES IS AMPLIFIED — Overheated,
+	# below, is the other, a body's own (KR); You Break Harder raises what a hero
+	# deals, before this door. Every other line in this block REDUCES it, and
+	# that asymmetry is exactly why the card exists — the Madness lane is gated
+	# on Broken and nothing in the game had made a Break meter fill faster.
 	#
 	# IT SITS ABOVE THE REDUCERS DELIBERATELY. Bulwark still refuses the whole of
 	# it, Devoutness still cuts its share and Ironclad still caps the meter at
@@ -5280,6 +5281,14 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 	if pressure_add > 0 and has_status("breaking_darkness"):
 		pressure_add += int(round(pressure_add
 			* maxi(status_power("breaking_darkness"), 1) / 100.0))
+	# BATCH KR — OVERHEATED (the Ash-Wrought Tyrant's question, the designer's *Break the Verdict*): while this body's
+	# declared move carries `overheat`, the Break damage that reaches it lands that share harder — after Constitution and
+	# after Breaking Darkness (the two compound, each rounded where it is applied), above every reducer, so Muffled and
+	# Deadened still answer it (Overpressure, a field nothing writes, would read the raised figure). It is not booked through
+	# `_credit_bd` (an increase, as Breaking Darkness's).
+	var oh_share := overheat_share()
+	if pressure_add > 0 and oh_share > 0.0:
+		pressure_add += int(round(pressure_add * oh_share))
 	if bracing_ranks > 0 and stance == "defensive":
 		# What the same hit would have cost at his UNBRACED Constitution: the
 		# node's whole effect is the gap between the two divisors.
@@ -5499,6 +5508,16 @@ func rootbound_landed(amount: int) -> int:
 	if amount <= 0 or rootbound <= 0.0 or not rootbound_cb.is_valid() or not bool(rootbound_cb.call(self)):
 		return amount
 	return maxi(int(round(amount * (1.0 - rootbound))), 1)
+
+
+# BATCH KR — OVERHEATED: the share more Break damage this body takes now — its declared move's `overheat`, read off the
+# one declaration store (`intent`), so it holds from the moment the move is chosen until its turn re-reads the declaration;
+# 0 for a hero and for any body whose declaration carries none.
+func overheat_share() -> float:
+	if is_hero:
+		return 0.0
+	var oh_ab: Variant = intent.get("ability")
+	return maxf((oh_ab as Ability).overheat, 0.0) if oh_ab is Ability else 0.0
 
 
 func take_tick_damage(amount: int, label: String, color: Color) -> bool:

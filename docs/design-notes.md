@@ -4,6 +4,20 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Ash-Wrought Tyrant: break the Verdict (Batch KR) — 2026-12-01
+
+**Why a Break check, beside the other two.** The Bone Shepherd asks whether the heroes can burst him down and the Withered Warden
+who dies first; the Tyrant asks when the heroes spend their Break. Every hero deals Break damage, so every lineup can answer it,
+and the intent already shows the move a turn ahead, so the question is one the screen poses rather than one the player must guess.
+
+**Why an ordinary declaration and not the older wind-up.** The designer's option said the Verdict shows in the intent like every
+move, a turn before it lands, and called that turn the wind-up. The Brute's and the Hurler's wind-up would have added a turn the
+Tyrant spends doing nothing and doubled the move's time, figures nobody chose.
+
+**Why a Break spends the Verdict.** A Break throws a declared move away — the game did that already — and the Tyrant would simply
+declare it again on the turn it lost; the option promised that a Break means the Verdict never lands, so KR read it as spending
+the Verdict: the thrown-away Verdict starts its cooldown as if cast. That part is new, and it is KR's reading of the option.
+
 ## A Fleeting fight's turns, counted in the battle log (Batch KP) — 2026-11-30
 
 **Why the log counts by the door's cut rather than typing its own.** Every line that said a status's turns printed the figure it asked the door for, which is the figure laid only when nothing shortens or lengthens it. Fleeting shortens every timed status longer than a turn, so the log was wrong on most such lines of a Fleeting fight. The fix is one count — the one the status door lays by — read by the door and by the log, so a rule placed in that count reaches the log too. A lengthening a source adds at the door reaches only the line that door writes: a Sanctity's turns the door's own, Emberkeep's double the Burn line.

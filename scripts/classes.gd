@@ -5587,8 +5587,9 @@ static func draft_ability(display_name: String) -> Ability:
 		# AN AMPLIFIER RATHER THAN A HIT, BECAUSE THE PARTY IS WHERE THE BREAK
 		# IS. A Warden's Threat lane deals 320 Break a battle and the Occultist
 		# deals a fraction of that; the lever with leverage is the multiplier,
-		# not another cast of his own. NOTHING IN THE GAME HAS EVER AMPLIFIED
-		# BREAK DAMAGE — Hunter's Mark amplifies damage, Ironclad and Bulwark
+		# not another cast of his own. CE's READING WAS THAT NOTHING IN THE GAME
+		# AMPLIFIED BREAK DAMAGE (the Tyrant's Overheated came at KR) — Hunter's
+		# Mark amplifies damage, Ironclad and Bulwark
 		# REFUSE Break, Devoutness and Hold the Line CUT it, and the reducers all
 		# read a number this one has already raised.
 		# SYNERGY: the WARDEN's whole Threat lane, above all — Sundering,
