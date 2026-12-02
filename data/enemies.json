@@ -1429,6 +1429,15 @@
     "description": "The Crown wards itself: 25% less strike damage taken for 3 turns."
    },
    {
+    "display_name": "Royal Edict",
+    "cooldown": 3,
+    "special": "royal_edict",
+    "delay": 3.0,
+    "anim": "attack03",
+    "target": "ally",
+    "description": "The Crown issues an Edict: until its next\nturn, each ability a hero uses, but the\nbasic attack, costs that hero\n{=Battle.EDICT_PCT*100}% of its maximum health."
+   },
+   {
     "display_name": "Sundering Decree",
     "rung": 2,
     "damage": 34,

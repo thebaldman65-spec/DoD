@@ -4,6 +4,21 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Hollow Crown: heed the Edict (Batch KT) — 2026-12-01
+
+**Why a tempo check, beside the other four.** The Bone Shepherd asks whether the heroes can burst him down, the Withered Warden
+who dies first, the Ash-Wrought Tyrant when the heroes spend their Break, and the Icewrought Titan who they thaw; the Crown asks
+when they spend their cards. Every lineup can answer it: every basic attack is free, an item costs no turn, and the intent shows
+the Edict a turn before it stands.
+
+**Why a price and not a lock.** Silenced already locks one hero to its basic attack for a turn. The Edict forbids nothing, so a
+card worth more than the health it costs is still the right play — a heal on a hero about to fall, a Break on a boss about to
+break — and the question is the player's to answer rather than the game's.
+
+**Why it never fells a hero (KT's reading).** It is a price the hero pays, not a wound anyone deals, as Branded's and Blood
+Offering's are; a cast that killed its own caster would end a hero by a rule the player cannot read on the button. A toll that can
+fell is the alternative, the designer's to choose (KT's RULINGS OWED).
+
 ## The Icewrought Titan: thaw the Entombed (Batch KS) — 2026-12-01
 
 **Why a thaw check, beside the other three.** The Bone Shepherd asks whether the heroes can burst him down, the Withered Warden

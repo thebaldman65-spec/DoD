@@ -584,12 +584,14 @@ func _end_boss_and_ladder() -> void:
 			ranked += 1
 	_check(ranked == 2, "the end boss gains two abilities across the ladder")
 	# BATCH JK §1 — the end boss holds a Malice spend at every rung, as every kind does; the rungs count the kit beside it.
-	_check(Enemies.config(Run_end_boss_kind(), 1)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 3,
-		"rung 1 meets three of its abilities")
-	_check(Enemies.config(Run_end_boss_kind(), 2)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 4,
-		"rung 2 meets four")
-	_check(Enemies.config(Run_end_boss_kind(), 3)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 5,
-		"rung 3 meets five")
+	# BATCH KT — and Royal Edict at every rung (KT's reading of the designer's *Heed the Edict*, which named no rung), so each rung
+	# meets one more: four, five, six.
+	_check(Enemies.config(Run_end_boss_kind(), 1)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 4,
+		"rung 1 meets four of its abilities")
+	_check(Enemies.config(Run_end_boss_kind(), 2)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 5,
+		"rung 2 meets five")
+	_check(Enemies.config(Run_end_boss_kind(), 3)["abilities"].filter(func(x): return not String(x.special).begins_with("malice_")).size() == 6,
+		"rung 3 meets six")
 	# Every other kind reads identically at every rung — the filter is inert
 	# where nothing is tagged.
 	for kind in Enemies.kinds():

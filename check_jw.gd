@@ -47,9 +47,9 @@ const ZONE := "drowned_barrow"
 const ZONE_NAME := "The Drowned Barrow"
 const BOSS := "bone_shepherd"
 # BATCH KE — §0's BUILT BOSSES, a list since the Withered Warden was built to the value (the designer's ruling at KE); the
-# Ash-Wrought Tyrant joined it at KR (the designer's ruling, *Break the Verdict*), and the Icewrought Titan at KS (*Thaw the
-# Entombed*).
-const BUILT_BOSSES := ["bone_shepherd", "withered_warden", "ash_tyrant", "icewrought_titan"]
+# Ash-Wrought Tyrant joined it at KR (the designer's ruling, *Break the Verdict*), the Icewrought Titan at KS (*Thaw the
+# Entombed*), and the Hollow Crown, the end boss, at KT (*Heed the Edict*) — so every boss is built.
+const BUILT_BOSSES := ["bone_shepherd", "withered_warden", "ash_tyrant", "icewrought_titan", "hollow_crown"]
 const SLOT := 2
 const OLD := "scarlands"
 const FOUR := ["mossback", "blight_speaker", "grave_husk", "carrion_pack"]
@@ -69,8 +69,10 @@ const PICK_FILES := ["scripts/battle.gd", "scripts/run_sim.gd"]
 const PICK_CLASSES := ["P", "C", "S", "R", "SELF"]
 # §0's needles, each read in its file with its line breaks flattened.
 const VALUE_HEAD := "## STANDING DESIGN RULE — EVERY BOSS FIGHT HAS A STRATEGY SPECIFIC TO IT"
+# BATCH KT — the third needle was the owed marker, held on the last boss owed; KT built the Hollow Crown, so no bullet carries
+# the marker, and the needle holds the rule that places a boss authored later — the half of the value a new zone meets.
 const VALUE_NEEDLES := ["EACH BOSS FIGHT ASKS THE PARTY ONE QUESTION OF ITS OWN", "A PURE DAMAGE CHECK",
-	"TO BE REVISITED THE SAME WAY — RULED, NOT BUILT"]
+	"A BOSS AUTHORED FROM NOW ON IS AUTHORED TO IT"]
 const OWED_LIVE := "\n### JV's RULINGS OWED"
 const OWED_STRUCK := "\n### ~~JV's RULINGS OWED~~"
 const SEATS := ["berserker", "cryomancer", "inquisitor", "beastmaster"]

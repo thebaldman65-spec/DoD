@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-01 (Batch KS &mdash; the Icewrought Titan: Thaw the Entombed)</b></p>
+<p align="right"><b>Last updated: 2026-12-01 (Batch KT &mdash; the Hollow Crown: Heed the Edict)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -169,7 +169,7 @@ ability pick, and banks <b>one meta talent point per class</b>.</td></tr>
 <tr><td>17</td><td><b>THE END BOSS</b> &mdash; the final zone only. A single <b>FIXED</b>
 encounter (The Hollow Crown), so it can be learned: not drawn from a pool and not composed
 from the budget system. It <b>gains stats AND mechanics with difficulty</b> — one extra
-ability at rung 2 and another at rung 3, and <b>no rung softens it</b>: at rung 1 it has rung 2's
+ability at rung 2 and another at rung 3, its <b>Royal Edict</b> at every rung, and <b>no rung softens it</b>: at rung 1 it has rung 2's
 health and Attack, and rung 3 raises both. It unlocks a relic while one is left to draw, awards <b>no talent
 points</b>, and beating it is what <b>opens the talent tree's tiers</b>. On the map it is the
 final board's seventeenth column, labelled <b>END BOSS</b>, one step past the zone boss.</td></tr>
@@ -989,7 +989,7 @@ with a live counter, and released by it (nothing in the game applies it at prese
 survive at 1 HP and the Cleric loses 1 Mercy. She must be holding one when it lands
 (Holy ability, 2 turns).</td></tr>
 <tr><td>Surge</td><td>+20% attack.</td></tr>
-<tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip.</td></tr>
+<tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip; and a taunted Hollow Crown still issues its Royal Edict.</td></tr>
 <tr><td>Quick Draw</td><td>All abilities act 50% faster.</td></tr>
 <tr><td>Stunned</td><td>Loses their next turn.</td></tr>
 <tr><td>Shieldwall</td><td>+25% Block chance while the stance holds.</td></tr>
@@ -1102,7 +1102,7 @@ per win.</p>
 <p>Enemies hunt the most wounded hero 40% of the time and pick randomly otherwise; if any
 hero is Broken they exploit it
 with their hardest affordable hit that is not cooling. <b>Otherwise a move comes before the basic attack</b>: an enemy uses a move that has a cooldown, other than its basic attack, whenever one is ready &mdash; off its cooldown and paid for &mdash; at random among them, and otherwise picks at random between its basic attack and any move with no cooldown. Mocked enemies must attack the taunting Warrior — a taunt
-also overrides support casts. Below a taunt, a hero <b>Singled Out</b> by War Cry draws every blow the warband readies, and two combos aim
+also overrides support casts, though a taunted Hollow Crown still issues its Royal Edict. Below a taunt, a hero <b>Singled Out</b> by War Cry draws every blow the warband readies, and two combos aim
 too: Focus Fire's ranged units at the hero carrying the most Poison, and Blood in the Water's whole warband at the hero with the weakest health, the lowest share of its own &mdash; regardless of taunts, so no taunt pulls a body of it, though a hero Singled Out still draws them, the aim taken again as the blow lands, so a blow declared at a hero who has fallen goes at the next weakest (&sect;9). <b>Support behaviors run before attacks:</b> a healer heals
 whenever its warband's pool, Malice, can pay and one of its warband is missing at least half of what the heal would
 restore &mdash; the Orc Totemist's, the Orc Shaman's, the Sleetveil Matron's, the Peat Witch's and the Grove Tender's Healing Wave the most wounded (friendly tanks and supports first, and a hurt elite before them
@@ -3147,7 +3147,7 @@ whatever it is worth: the Flank moves &mdash; the Wolfrider's Harrying Bite, the
 Gore and the Carrion Pack's Pack Rend; the hexes &mdash; the Orc Hexer's Choking Hex, the Stillwrought's Stillness, the
 Blightcap's Rot Brand and the Blight-Speaker's Carrion Mark; the Orc Brute's Skullsplitter; the braces &mdash; the Icebound
 Bulwark's Frozen Stance and the Mossback's Moss Shell; the guards &mdash; the Orc Shieldmaster's Shield Guard, the Heartwood
-Sentinel's Rootguard and the Bog Troll's Bog Guard; and War Cry, which the Orc Chief, the Antlered Huntmaster, the Rimeclad
+Sentinel's Rootguard and the Bog Troll's Bog Guard; the Hollow Crown's Royal Edict; and War Cry, which the Orc Chief, the Antlered Huntmaster, the Rimeclad
 Warlord and the Drowned Thane each carry. A basic attack never cools, so every enemy always has a move. An enemy
 never declares a move that will still be cooling when its turn comes, and while one cools its plate carries a <b>CD</b>
 chip: the fewest of its own turns until a move is back, its hover naming each. Encumbered binds these too.</p>
@@ -3207,6 +3207,12 @@ Chilled and Entomb two, each aimed at the most Chilled hero, and four stacks fre
 <b>Entombed</b> &mdash; frozen until a cleanse thaws the ice (Unburden, Dispel, a Cleansing Draught, or any other cleanse that lifts
 a freeze), or until the Titan falls. An Entombed hero keeps a stack of Chilled, so the Titan's blows can keep finding it. A hero
 any other body freezes thaws after one turn, and a companion is never Entombed.</p>
+<p><b>The end: Heed the Edict.</b> The end boss, the <b>Hollow Crown</b>, met alone, is a tempo check: its <b>Royal Edict</b>, shown
+in its intent a turn before it lands as every move is, stands from the Crown's turn that issues it until its next turn &mdash; the
+heroes' turns between &mdash; and while it stands each ability a hero uses, the basic attack aside, costs that hero 15% of its
+maximum health, a price that never fells it. A chip on its nameplate shows it; no dispel lifts it. Every basic attack is free and
+an item costs no turn, so the basics carry the heroes through an Edict and the cards wait for the turns between. It comes again
+once its cooldown has passed, and a taunt draws the Crown's blows but never holds back its Edict.</p>
 <p><b>The Drowned Barrow: the dead get back up.</b> Its boss, the <b>Bone Shepherd</b>, is a damage check: his Soul Leech heals him
 half of what it deals and his Call the Drowned stands a fallen body back up, both paid from the warband's Malice, which the heroes'
 own damage and the warband's deaths fill &mdash; so the longer the fight, the more of both he can buy; his Noxious Fumes strikes every ally and makes their
@@ -3827,8 +3833,8 @@ the value that would land on the stated target was never sampled. The shipped &t
 nearest sampled value, not a tuned one; the finer sweep (&times;0.58 to &times;0.52) is cheap
 and has not been run.</li>
 <li><b>The ladder's fit to the one talent tree is unmeasured.</b></li>
-<li><b>The end boss is a PLACEHOLDER</b> by designer decision: statted as a hard boss, a name,
-and no bespoke mechanics beyond the two abilities the ladder adds.</li>
+<li><b>The end boss's figures are first guesses</b>: statted as a hard boss, with the two abilities the ladder adds and its
+Royal Edict at every rung, each figure left for tuning.</li>
 <li>The Waystone Shard, Horn of the First War and three events carry
 <b>provisional magnitudes</b>.</li>
 </ul>

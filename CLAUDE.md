@@ -4944,9 +4944,13 @@ same breath as the removal.
   Entombed: frozen until a cleanse thaws it — every cleanse that lifts a freeze, Unburden, Dispel and a Cleansing Draught among
   them — or until the Titan falls (`entombs`; the length in `_freeze_turns`, its one copy). A companion is never Entombed, and
   a hero another body freezes thaws after one turn. The bot thaws an Entombed hero first (DV40); `check_ks` holds it.
-- **THE HOLLOW CROWN, THE END BOSS, IS A BOSS FIGHT TOO, AND IS TO BE REVISITED THE SAME WAY — RULED, NOT BUILT** (JW's reading,
-  which the designer places): it is given a strategy of its own by a later batch, and nothing here says it has one. A
-  mini-boss is a composed elite fight, no boss kind, and not one.
+- **THE HOLLOW CROWN, THE END BOSS, IS THE FIFTH BUILT TO IT (KT; the designer's ruling, *Heed the Edict*) — A TEMPO CHECK:
+  spend the cards between its Edicts.** Its Royal Edict, a move of its own on a cooldown, stands from its cast until the Crown's
+  next turn, and while it stands each ability a hero uses but the basic attack costs that hero a share of its maximum health
+  (the designer's, `EDICT_PCT`), paid where Branded's price is paid and, by KT's reading, never felling the hero. **The chip is
+  a display chip**, so no dispel answers the question; patience does — every basic attack is free, and an item costs no turn. A
+  taunt draws its blows and never holds back the Edict (KT's reading). The bot heeds it (DV41); `check_kt` holds it. A mini-boss is a composed elite fight, no boss kind, and
+  not one.
 - **A BOSS AUTHORED FROM NOW ON IS AUTHORED TO IT**: its record names the strategy its fight asks for, and its kit is read
   against that strategy rather than against the other bosses' figures. `check_jw` §0 reads every zone boss `Run.ZONE_DEFS` names
   and the end boss against this block — named in a bullet built to it, or in a bullet marked owed — so a zone added later reds

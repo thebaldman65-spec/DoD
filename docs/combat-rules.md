@@ -107,6 +107,12 @@ inside it breaks that promise.
   `cold_aim` — the Icewrought Titan alone — strikes among the heroes holding the deepest pile of Chilled (every body it could
   strike while no hero holds one), beneath a taunt and Singled Out and ahead of the Broken branch (`battle._cold_aim_pool`);
   Savage Presence, Stalking Horse and evasion still turn a blow from it. Where this block says at whom the policy aims does not move, it speaks of the selection before KS.
+· **KT MOVED WHICH MOVE ONE KIND PREFERS, BY THE DESIGNER's PICK** (KT's report, *Heed the Edict*; the taunt clause KT's
+  reading): a body holding Royal Edict —
+  the Hollow Crown alone — issues it whenever it is ready and none of its own stands, ahead of every support and above a taunt's
+  skip of the support half (`battle._edict_issue`, KL's shape for Blood in the Water); the Edict stands until that body's next
+  turn, ended at the turn-start block (`battle._edict_lapse`). Where this block says which move the policy prefers does not move,
+  it speaks of the selection before KT.
 · **THE PROMISE BINDS THE POLICY, AND THE SELECTION ASKS THE DOOR's COOLDOWN AS IT ASKS ITS PRICE (JI §1).** Which move it
   prefers and at whom is the policy and does not move — the hexes, which joined its random pick at JL §2 and went only at a hero
   who did not carry one, ride blows the attack half reaches since JO §2, so the promise stands with no exception beside it (JL's

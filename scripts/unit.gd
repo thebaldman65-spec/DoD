@@ -227,6 +227,11 @@ var rootbound := 0.0
 # hero its own chill freezes stays Frozen until cleansed or until this body falls (`battle._freeze_turns`, `_thaw_entombed`).
 var cold_aim := false
 var entombs := false
+# BATCH KT — THE HOLLOW CROWN's QUESTION (the designer's *Heed the Edict*): true from the moment this body's Royal Edict resolves
+# until the start of its own next turn, or its fall (`battle._edict_lapse`); while any living body's is true, each ability a hero
+# uses but its basic attack costs that hero a share of its maximum health (`battle._edict_stands`, read in `_resolve`). False on
+# every body that never issued one.
+var edict_standing := false
 var enemy_role := ""        # "tank"/"support"/"damage" — heal-AI priorities
 # BATCH BL §2 — the enemy's KIND ("shieldmaster"), set from the roster config so
 # the recap can aggregate three Shieldmasters into one row. `unit_name` happens

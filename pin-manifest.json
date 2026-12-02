@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2477,
-  "source": 1489,
+  "total": 2484,
+  "source": 1494,
   "other": 370,
-  "document": 618
+  "document": 620
  },
  "floor": {
-  "pins": 2477
+  "pins": 2484
  },
  "falls": [],
  "source_residency": {
   "narrow": 49,
-  "code": 922,
+  "code": 925,
   "absent": 336,
-  "runtime": 115,
+  "runtime": 117,
   "unresolved": 6,
   "comment": 53,
   "missing-file": 5,
@@ -12110,7 +12110,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#418"
+   "g": "check_ji.gd#420"
   },
   {
    "s": "check_ji.gd",
@@ -12121,7 +12121,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#490"
+   "g": "check_ji.gd#494"
   },
   {
    "s": "check_ji.gd",
@@ -12132,7 +12132,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ji.gd#529",
+   "g": "check_ji.gd#533",
    "expr": "MASTER_NEEDLE"
   },
   {
@@ -12144,7 +12144,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_ji.gd#537",
+   "g": "check_ji.gd#541",
    "expr": "String"
   },
   {
@@ -12156,7 +12156,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_ji.gd#570",
+   "g": "check_ji.gd#574",
    "expr": "String"
   },
   {
@@ -12168,7 +12168,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_ji.gd#534"
+   "g": "check_ji.gd#538"
   },
   {
    "s": "check_ji.gd",
@@ -12179,7 +12179,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ji.gd#572"
+   "g": "check_ji.gd#576"
   },
   {
    "s": "check_ji.gd",
@@ -12190,7 +12190,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#556"
+   "g": "check_ji.gd#560"
   },
   {
    "s": "check_ji.gd",
@@ -12201,7 +12201,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#557"
+   "g": "check_ji.gd#561"
   },
   {
    "s": "check_ji.gd",
@@ -12212,7 +12212,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#533"
+   "g": "check_ji.gd#537"
   },
   {
    "s": "check_ji.gd",
@@ -12223,7 +12223,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ji.gd#622",
+   "g": "check_ji.gd#626",
    "expr": "pair"
   },
   {
@@ -12235,7 +12235,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ji.gd#624",
+   "g": "check_ji.gd#628",
    "expr": "String"
   },
   {
@@ -14182,6 +14182,86 @@
    "k": "literal",
    "how": "read",
    "g": "check_ks.gd#367"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s4_lapse",
+   "h": "scripts/battle.gd",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kt.gd#212",
+   "expr": "LAPSE_CALL"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s4_lapse",
+   "h": "scripts/battle.gd",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kt.gd#216",
+   "expr": "LAPSE_CALL"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s4_lapse",
+   "h": "scripts/battle.gd",
+   "n": "is frozen solid and loses their turn",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kt.gd#214"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s4_lapse",
+   "h": "scripts/battle.gd",
+   "n": "is stunned and loses their turn",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kt.gd#213"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s4_lapse",
+   "h": "scripts/battle.gd",
+   "n": "u.free_action_taken = false",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kt.gd#215"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s7_record",
+   "h": "CLAUDE.md",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kt.gd#303",
+   "expr": "BLOCK_HEAD"
+  },
+  {
+   "s": "check_kt.gd",
+   "fn": "_s7_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kt.gd#304"
   },
   {
    "s": "test_batch_ah.gd",

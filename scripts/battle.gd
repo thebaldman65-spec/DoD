@@ -1163,6 +1163,8 @@ const FLANK_PCT := 0.5                        # a Flank move: more to a hero ano
 const FLANK_MOVES := ["Harrying Bite", "Cinder Flank", "Gang Gore", "Pack Rend"]  # the Flank moves, by name (the support half's way)
 const MARK_PCT := 0.25                        # Doomed (Carrion Mark): more from every blow of the warband on the hero
 const BRAND_PCT := 0.06                       # Branded (Rot Brand): of the hero's maximum health, for each ability it uses
+# BATCH KT — THE HOLLOW CROWN's FIGURE, the designer's first guess (*Heed the Edict*), its own constant.
+const EDICT_PCT := 0.15                       # Royal Edict: of the hero's maximum health, for each ability it uses under an Edict
 # The afflictions that bind their bearer's own turns: a status's clock ticks at its bearer's turn start, before it acts, so each
 # binds one turn fewer than it is laid for, and the intent hover says the turns it binds, as the card does (KJ, KK) — and since
 # KN the chip too (`BattleUnit.bearer_turn_words`), off the one list, the unit's.
@@ -3908,6 +3910,10 @@ func _run_battle() -> void:
 		u.free_action_taken = false
 		if u.rune_growing_edge > 0 and u.stance == "aggressive":
 			u.whetstone_turns += 1
+		# BATCH KT §1 — A ROYAL EDICT STANDS UNTIL ITS ISSUER's NEXT TURN, and ends here, at the one turn-start block, so a
+		# turn that ends early (a stun, a freeze) still ends it (`_edict_lapse`).
+		if u.edict_standing:
+			_edict_lapse(u)
 		# Batch AW §2: the holy ground is a Faith engine in the BASE KIT now.
 		_ground_faith_tick(u)
 		# BATCH CE — DIVINE PRESENCE (Matins, renamed at CG §1) pays here, ABOVE
@@ -5340,6 +5346,10 @@ func _autoplay_pick(u: BattleUnit) -> Array:
 	var ks_thaw := _bot_thaw_pick(u)
 	if not ks_thaw.is_empty():
 		return ks_thaw
+	# BATCH KT §2 — THE BOT HEEDS THE EDICT (a POLICY, DV41): while an Edict stands it uses its basic attack at its mark.
+	var kt_edict := _bot_edict_pick(u)
+	if not kt_edict.is_empty():
+		return kt_edict
 	var pick := _autoplay_pick_kit(u)
 	# **BATCH IV §3 — THE ROTATION's PICK ASKS THE PLAYER's DOOR (DV05).** `_resolve` asks none, so a
 	# pick that reaches it is paid and resolved: a gate added to `_ability_usable` reached the drafted
@@ -9169,7 +9179,7 @@ func _intent_ability_usable(u: BattleUnit, ab: Ability) -> bool:
 		return false
 	# BATCH DS — HEADS DOWN (Sharpshooter draft). THE ONE CONDITION THE WHOLE
 	# CARD IS, and its position is the entire design. `_choose_enemy_action`'s
-	# POLICY was untouched until KL's ready move first (BL §1's promise; it asks only the door's price, IN §3,
+	# POLICY was untouched until KL's ready move first and KT's Edict (BL §1's promise; it asks only the door's price, IN §3,
 	# and its cooldown, JI §1), so the enemy still SELECTS freely a turn ahead
 	# and the suppression lands here, at re-validation,
 	# where the caller already logs "cannot bring X to bear — it falls back to
@@ -9180,7 +9190,8 @@ func _intent_ability_usable(u: BattleUnit, ab: Ability) -> bool:
 	# IDENTITY AGAINST `_cheapest_attack` RATHER THAN `cost > 0`.** The first
 	# version of this clause tested cost, on the assumption that an enemy's
 	# better options are the ones it pays for. **THEY ARE NOT: 46 OF THE 50 (70 OF 74 WITH JK's SPENDS, 74 OF 78 WITH JL's HEXES, 72 OF 76 SINCE JO §2 FOLDED TWO,
-	# 97 OF 107 SINCE KJ CUT EVERY KIT TO ITS TIER, 95 OF 105 SINCE KL TOOK BLOOD TRIBUTE AND STONE SLING) ENEMY ABILITIES IN
+	# 97 OF 107 SINCE KJ CUT EVERY KIT TO ITS TIER, 95 OF 105 SINCE KL TOOK BLOOD TRIBUTE AND STONE SLING, 96 OF 106 SINCE KT's
+	# ROYAL EDICT) ENEMY ABILITIES IN
 	# `data/enemies.json` COST ZERO** — Chain Lightning and
 	# Healing Wave among them, and Sundering Strike and Poison Arrow until KJ cut them — so a cost
 	# test would have left the card refusing FOUR abilities in the whole game
@@ -9414,7 +9425,7 @@ func _enemy_turn(u: BattleUnit) -> void:
 # rules inside it is a diff that broke the promise. **KL MOVED THE POLICY, BY THE
 # DESIGNER's ANSWERS**: a ready move before the basic, and Blood in the Water's
 # untaunted aim. **KS MOVED THE AIM, BY THE DESIGNER's PICK**: a body carrying `cold_aim`
-# strikes among the most Chilled heroes (`_cold_aim_pool`).
+# strikes among the most Chilled heroes (`_cold_aim_pool`); **KT's Edict comes before the support half** (`_edict_issue`).
 # BATCH JI §1 — AND IT ASKS THE COOLDOWN, AS IT ASKS THE PRICE SINCE IN §3. A cooldown
 # is a rule of the door (`_intent_ability_usable` refuses a cooling move), not a
 # policy: the choice reads which moves will be ready when it resolves
@@ -9464,6 +9475,13 @@ func _choose_enemy_action(u: BattleUnit, ticks_ahead := 1) -> Dictionary:
 	var ks_aim_all: Array = living
 	if not is_mocked and u.cold_aim:
 		living = _cold_aim_pool(living)
+	# BATCH KT §1 — THE HOLLOW CROWN's ROYAL EDICT (the designer's *Heed the Edict*) IS ISSUED UNDER A TAUNT TOO, ahead of every
+	# support, whenever it is ready and none stands: KL's shape for Blood in the Water, so a taunt answers the Crown's blows and
+	# not its question (KT's reading).
+	var kt_edict := _edict_issue(u, ticks_ahead)
+	if not kt_edict.is_empty():
+		return {"ability": kt_edict[0], "target": kt_edict[1], "support": true,
+			"message": "", "logs": []}
 	# Support behaviors (Wild Growth, the heals, the guards) — a taunt forces attacking instead.
 	if not is_mocked:
 		var support := _enemy_support_action(u, ticks_ahead)
@@ -11219,6 +11237,19 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 		attacker.float_text("-%d" % (br_before - attacker.hp), Color(0.85, 0.45, 0.35))
 		_log("   → Branded: %s pays %d health for %s" % [attacker.unit_name, br_before - attacker.hp,
 			ab.display_name], "#d07858")
+	# BATCH KT §1 — THE ROYAL EDICT (the Hollow Crown's question, the designer's *Heed the Edict*): while an Edict stands, each
+	# ability a hero uses costs it `EDICT_PCT` of its maximum health, here beside Branded's and by the same definition of a cast;
+	# the basic attack is no ability, a companion pays nothing, and the price never fells. A Branded hero pays both.
+	if (attacker.is_hero and not attacker.is_companion and not is_counter and _edict_stands()
+			and not attacker.abilities.is_empty() and ab != attacker.abilities[0]):
+		var ed_cost := maxi(int(round(attacker.max_hp * EDICT_PCT)), 1)
+		var ed_before: int = attacker.hp
+		attacker.hp = maxi(attacker.hp - ed_cost, 1)
+		_book_self_cost(attacker, ed_before, ab.display_name)
+		if ed_before - attacker.hp > 0:
+			attacker.float_text("-%d" % (ed_before - attacker.hp), Color(0.78, 0.66, 0.98))
+			_log("   → Royal Edict: %s pays %d health for %s" % [attacker.unit_name, ed_before - attacker.hp,
+				ab.display_name], "#b8a4f0")
 	attacker.refresh_bars()
 	# BATCH HZ §2 — BOIL OVER POURS OUT THE WHOLE BAR, HERE, beside the line every
 	# price is paid at and for the same reason: the bar leaves before the strike, so
@@ -18434,6 +18465,9 @@ func _on_unit_died(u: BattleUnit) -> void:
 		# BATCH KS §1 — AND A BODY THAT ENTOMBS FALLS: every hero it Entombed thaws.
 		if u.entombs:
 			_thaw_entombed(u)
+		# BATCH KT §1 — AND A BODY WHOSE EDICT STANDS FALLS: the Edict ends with it.
+		if u.edict_standing:
+			_edict_lapse(u, "ends with its fall")
 		# BATCH JW §3 — THE STALL RULE's SECOND HALF: when no pickable body of the warband stands, every submerged one surfaces,
 		# so while any enemy lives one can be picked.
 		_surface_if_alone()
@@ -26201,6 +26235,14 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_log("%s: %s — %s takes 25%% less damage (%s)" % [
 				attacker.unit_name, ab.display_name,
 				"it" if target == attacker else target.unit_name, _laid_words(target, 3)], "#e0a0a0")
+		"royal_edict":
+			# BATCH KT §1 — THE HOLLOW CROWN's EDICT: it stands on its issuer until that body's next turn (`_edict_lapse`).
+			attacker.edict_standing = true
+			_sync_edict(attacker)
+			_sfx("parry", -7.0, 0.5)
+			_message("%s issues a Royal Edict!" % attacker.unit_name)
+			_log("%s: %s — until its next turn, each ability a hero uses but the basic attack costs that hero %d%% of its maximum health" % [
+				attacker.unit_name, ab.display_name, int(round(EDICT_PCT * 100))], "#b8a4f0")
 		"wild_growth":
 			_sfx("heal", -6.0, 0.8)
 			# BATCH JJ §3 — a warband heal: its figure, no more than the pool can pay, paid point for point.
@@ -33191,7 +33233,7 @@ func _sync_rootbound() -> void:
 
 # BATCH KE §2 — THE BOT ANSWERS THE WARDEN's QUESTION, A POLICY (DV38 in the census of record): its MARK — Broken first, then
 # lowest health — passes over a body that is Rootbound now while another pickable body stands, as a player reading the chip
-# would. Asked at the bot's five mark sites only — the fallback's, the two kit branches', the Bastion's and the Cleric's Ruin
+# would. Asked at the bot's six mark sites only — the fallback's, the two kit branches', the Bastion's, the Edict's (KT) and the Cleric's Ruin
 # focus; a card's own aim, and a rule's own choice of the lowest-health foe (Long Watch, a companion's re-aim, the eagle's
 # dive), read `_lowest_hp` as they stand.
 func _bot_mark_pool(foes: Array) -> Array:
@@ -33224,6 +33266,64 @@ func _sync_overheat(u: BattleUnit) -> void:
 	elif shown:
 		u.remove_display_chip("overheated")
 		_log("%s is no longer Overheated" % u.unit_name, "#f08040")
+
+
+# ══ BATCH KT §1 — THE ROYAL EDICT: THE HOLLOW CROWN's QUESTION (the designer's ruling, *Heed the Edict*) ════════════════════
+# Whether an Edict stands: any living body whose `edict_standing` is set. The one answer the toll (`_resolve`) and the bot ask.
+func _edict_stands() -> bool:
+	for e in enemies:
+		if is_instance_valid(e) and not e.dead and e.edict_standing:
+			return true
+	return false
+
+
+# The Edict to issue now: Royal Edict when it is ready (by the move's turn, `ticks_ahead`) and none of this body's stands;
+# nothing otherwise. Asked by `_choose_enemy_action` above the taunt's skip.
+func _edict_issue(u: BattleUnit, ticks_ahead := 1) -> Array:
+	if u == null or u.is_hero or u.edict_standing:
+		return []
+	var edict := _find_ready(u, "Royal Edict", ticks_ahead)
+	# Under the Long Silence a spent Edict is passed by here (the close-read's L2), so the Crown chooses among its other moves.
+	return [edict, u] if edict != null and not u.silenced(edict) else []
+
+
+# The chip: a DISPLAY chip (IG §1), never a status, so nothing dispels, cleanses, purges, ticks or counts it — its clock is the
+# issuer's field. Its words read the figure off `EDICT_PCT`.
+func _sync_edict(u: BattleUnit) -> void:
+	if u == null or not is_instance_valid(u) or u.is_hero:
+		return
+	if u.edict_standing and not u.dead:
+		var pct := int(round(EDICT_PCT * 100))
+		u.set_display_chip("royal_edict", "Royal Edict", "Ed", Color(0.72, 0.62, 0.98),
+			"Until its next turn, each ability a hero\nuses, but the basic attack, costs that\nhero %d%% of its maximum health." % [pct])
+	elif u.has_display_chip("royal_edict"):
+		u.remove_display_chip("royal_edict")
+
+
+# The Edict ends: at the start of its issuer's next turn (the turn-start block), or with its fall (`_on_unit_died`).
+func _edict_lapse(u: BattleUnit, why := "") -> void:
+	if u == null or not is_instance_valid(u) or not u.edict_standing:
+		return
+	u.edict_standing = false
+	_sync_edict(u)
+	_log("%s's Royal Edict %s" % [u.unit_name, why if why != "" else "lapses"], "#b8a4f0")
+
+
+# BATCH KT §2 — THE BOT HEEDS THE EDICT (a POLICY, DV41): while one stands, the basic attack at the bot's mark — the fallback
+# arm's aim (`_bot_mark_pool`, a Broken body first) — so the bot pays no toll. Items cost no turn and stay as they are. Nothing
+# when no Edict stands, or when the basic cannot be used.
+func _bot_edict_pick(u: BattleUnit) -> Array:
+	if u == null or not u.is_hero or u.is_companion or u.abilities.is_empty() or not _edict_stands():
+		return []
+	var basic: Ability = u.abilities[0]
+	if not _ability_usable(u, basic):
+		return []
+	var ed_foes := enemies.filter(func(e): return _pickable(e))
+	if ed_foes.is_empty():
+		return []
+	var ed_mark := _bot_mark_pool(ed_foes)
+	var ed_broken := ed_mark.filter(func(e): return e.broken)
+	return [basic, _lowest_hp(ed_broken) if not ed_broken.is_empty() else _lowest_hp(ed_mark)]
 
 
 # The vow's name, for a line that says it refused a blow.

@@ -17,6 +17,109 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KT — 2026-12-01, FROM `docs/state.md` AS KS LEFT IT (`50ff7e0`)
+
+*Thirteen closed items — RULED AND NOT BUILT's end-boss bullet, built, and twelve of FOUND AT KJ, KH and KG — archived because the state stood 4.04 KiB under its ceiling, which does not move (`docs/reports/KT.md`): process records repaired or named, records that ask nothing, superseded re-roll figures and names the designer gave. Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KT — *each word for word as it stood, with what closed it*
+
+*From RULED AND NOT BUILT — built at KT, the last boss owed (the new text's reader's M3):*
+- **THE END BOSS's STRATEGY — RULED, NOT BUILT (the designer's value of 14 November, JW §0;
+  the end boss JW's reading).** Every boss fight has a strategy specific to it (`CLAUDE.md`, its own block): the Bone Shepherd
+  (JW), the Withered Warden (KE, *Kill the grove first*), the Ash-Wrought Tyrant (KR, *Break the Verdict*) and the Icewrought
+  Titan (KS, *Thaw the Entombed*) are built to it, and the Hollow Crown, the end boss, is owed one, revisited the same way by a
+  later batch (JW's reading, until the designer places it). `check_jw` §0 reads
+  each against the block.
+
+*From FOUND AT KJ AND NOT FIXED — a process record, named at KJ:*
+- **THE ROUTING OF RECORD WAS TAKEN AFTER THE WORK** (the recon battery's `check_iu` §8): KJ built its rework, its repairs, its
+  documents and its recon before writing `docs/reports/KJ-routing.md`, a step Lane A takes before its first lane edit. The record
+  was taken after the recon, from HEAD's state, and its blocks were read against the finished work by the blocks' reader and the
+  close-read; what they found is mended in KJ or listed here. `check_iu` §8 holds that the record exists and has its shape, never
+  when it was taken, so nothing reds on the order.
+
+*From FOUND AT KJ AND NOT FIXED — a process record, named at KJ:*
+- **THE NEW TEXT's READER WAS TAKEN AFTER THE PRE-RUN OF RECORD**, a Lane A step before it: three readers on the new words in
+  the documents, the state and the game (`report/newtext/` in KJ's work folder) found 40, three of them picked words the code
+  did not keep — a brace struck by an area blow beside its target, Flank's span on a companion, Frost Fury's *"The first
+  time"* — each built or mended in KJ, and the acceptance run on the repaired tree (`docs/reports/KJ.md` §5). **That
+  acceptance found a gate its pre-run did not run**: the pre-run took 31 targets chosen by what each reads, and `check_hz` §1a,
+  which names no file and reads a Silence's hover line live, held its old *"for 2 turns"*; repaired to its intent, its readers
+  replayed.
+
+*From FOUND AT KH AND NOT FIXED — repaired at KH:*
+- **THE REPLAY TABLE HAD NO ROW FOR TWO KINDS JX NEVER MOVED** (the blocks' reader's H1): `Gate.rosters_before_jx` puts back the
+  tags `docs/reports/JX-rosters.tsv` names, and the Slinger and the Wolfrider, `[1, 2]` before JX and at it, were not among its 24
+  rows; KH is the first batch to move them, so every gate that replays an earlier warband through the door read KH's tags for the
+  two. **Repaired at KH**: two true rows (a no-op on HEAD), and the STAGES block's *every kind's tags* now says what the table
+  holds. A batch that moves a kind JX did not owes the table its row before the recon.
+
+*From FOUND AT KH AND NOT FIXED — a record that asks nothing; the band held:*
+- **THE REFERENCE BOARD THE LINE PRICES HEALS AND SPENDS ON MOVED, AND NO BAND WITH IT** (the blocks' reader's M7): KH's seven
+  are the designer's figures — the Orcs' — so the board's medians move from 130.0 and 37.025 to 127.5 (KF's again) and
+  36.984 (`check_jk` §2's own median, read to three places; it prints 37.0);
+  every heal and spend is priced anew and none crosses a band (the line model over 157 moves, the reader's, and `check_ji`, `check_jk`
+  green in recon 1).
+
+*From FOUND AT KH AND NOT FIXED — the designer's names, as shown; no rule forbids a shared word:*
+- **EIGHT OF THE NEW NAMES SHARE A WORD WITH A LIVE ONE, AND ONE NEAR-MISSES A RUNE** (the reader's L1 and H6): Trampling Rush beside
+  Trampling Charge; Tusk Gore and Goring Charge beside Gore; Rot Bolt beside Hex Bolt, Rotting Fist and Black Rot; Sour Cloud beside
+  Sour Whisper; the Blightcap beside the Blight-Speaker; Bough Strike beside Strike; and
+  the Bristleback and its Tusk Gore beside the Beastmaster's rune *Tusk and Bristle*, a boar's call (the close-read's P2). The
+  Heartwood Sentinel near-misses the rune *Cold Hearth*, a five-letter prefix — named in `check_ho` §5e's `NEAR_MISSES`, as JU named
+  the Grave Husk. Each name is the designer's, as shown (answer 2); labels in the warband's namespace, which no code reads but
+  Shielding and Healing Wave (kept). *Since KJ Trampling Rush, Trampling Charge and Sour Cloud are in no kit, and no kind carries Shielding.*
+
+*From FOUND AT KH AND NOT FIXED — the designer took both:*
+- **TWO OF KH's RECOMMENDED OPTIONS SAID MORE THAN WHAT THEY BUILT** (the fresh reader's H3): question 2's *These seven* said
+  *"One new enemy for each kind of fighter the Forest loses"* — the Forest loses both its Orc brutes (the Orc Brute and the Ash Hurler)
+  and gets no new one, keeping the Bog Troll and the Rot Behemoth, and keeps one copied mender, the Grove Tender, for the three that
+  left beside the Grave Totem; question 3's *Each copies its Orc* said *"so the Forest fights as hard as it does today"* — KH's sim
+  read the Forest's Rage Company easier (KH's RULINGS OWED, item 5a, archived at KI; answered *Play it as built*). The designer took both; the texts were KH's, and a question put
+  is a claim.
+
+*From FOUND AT KH AND NOT FIXED — a re-roll's record; its figures superseded by every recon since:*
+- **EVERY SEEDED ROAD THROUGH THE FOREST OF OLD OR THE SCARLANDS RE-ROLLED, AND A LIVE STRETCH WITH THEM** (KH's recon 1, `logs/r1out` in KH's work folder): the rosters' kinds and the data's order moved, so every die after a node composed in roster 1 or 2 moves, and a run draws one of the two at least three times in four. `check_gp`'s row fell 495 → 482 (its two arms 30 and 27 battles, both to zone 3 slot 17, on HEAD's code with KH's data); `check_gj`'s carried red reads +171 / 191 where KG's read +172 / 192, the Bell still on its road; and `check_go` §12's first stretch — the fixture's Orcs, re-dealt — lost its four heroes inside 1,711 frames with three engines silent, where HEAD's dice fired all nine by frame 540: repaired by construction (the foes at half their Attack, a hero under three quarters back at full), green on KH's tree and on HEAD's, and a control bites on it.
+
+*From FOUND AT KG AND NOT FIXED — a process record, named at KG:*
+- **THE ROUTING OF RECORD WAS TAKEN AFTER THE FIRST LANE EDIT** (`logs/.first_lane_edit` 21:35:49, the edit landing in `lanes/b1`'s
+  `data/enemies.json` at 21:35:52; `route/.taken` 21:36:06, in KG's work folder): the floor takes the routing before any edit reaches a
+  lane. The lane held the data and the gates' edits alone; the subjects were written from the record, and the routing and the blocks'
+  reader read HEAD's state. Named, not repaired: a routing taken after the edit could only have been steered by it if it read the
+  lane, and it read HEAD.
+
+*From FOUND AT KG AND NOT FIXED — a record that asks nothing; the band held:*
+- **THE REFERENCE BOARD THE LINE PRICES HEALS AND SPENDS ON MOVED, AND NO BAND WITH IT** (the blocks' reader's M1): JS and JW
+  picked their kinds so the board stood (JS's ruling 2, JW's ruling 2); KG's three are the designer's figures — two bodies of 250
+  over the median and one of 110 under, three basics over — so it moves from 127.5 and 36.595 to 130.0 and 37.025. Every heal and
+  spend is priced anew, none crosses a band (the line model over 133 moves, `scratch/lm_kg.txt` in KG's work folder); the nearest
+  are Dark Vigil 1.96 (held 4) and the Shepherd's Call the Drowned 1.36 (held 4). The gates that hold a table priced on the old
+  board read it with the kinds written since set aside (`check_js` §2, repaired at KG).
+
+*From FOUND AT KG AND NOT FIXED — the designer's names, as shown; no rule forbids a shared word:*
+- **EIGHT OF KG's NAMES SHARE A WORD WITH A LIVE ONE** (`logs/namesweep.txt` in KG's work folder, its four-letter floor, and a second look at the three-letter *Cut*; 644 names): Frostbrand Cut
+  beside Ragged Cut and Wheeling Cut; Glacial Hew beside
+  Glacial Prison; Sunken Cleave beside Cinder Cleave and Cleave; Marshlight Chain beside Chain Lightning and Chain Fire; Avalanche
+  Maul and Barrow Maul beside Chieftain's Maul (on purpose: the copies'); the Drowned Thane and Drowned Blade beside Call the Drowned
+  and the Drowned Barrow, and Drowned Blade beside Long Blade, Naked Blade and Turn the Blade. No exact hit, none near a rune `check_ho` §5e holds; labels in the warband's namespace, which no code reads
+  but Healing Wave (kept).
+
+*From FOUND AT KG AND NOT FIXED — nothing built rests on the error:*
+- **THE FIFTH QUESTION's SECOND OPTION MISSTATED TWO ENTRENCHES** (`RECORD_KG.md`, answer 5): *4, like most Entrenches* said it
+  *Matches the Icebound Bulwark, Mossback and the others*; the Bulwark's and the Mossback's Entrench cool 3 (of the thirteen
+  Entrenches beside the Witch's, seven cool 4, four 3, two 2 — the question's *Most other Entrenches wait 4 turns* holds). The
+  designer took the first option, which stated the Shaman's 2 rightly, so nothing built rests on the error; named, as a question put
+  is a claim. *Since KJ the Bulwark's Entrench, and the three Mauls named above, are in no kit.*
+
+*From FOUND AT KG AND NOT FIXED — a re-roll's record; its figures superseded by every recon since:*
+- **EVERY SEEDED ROAD THROUGH THE FROZEN PLAINS OR THE DROWNED BARROW RE-ROLLED AGAIN** (KG's recon 1, `logs/r1out` in KG's work
+  folder): the rosters' kinds and the data's order moved, so every die after a node composed in roster 4 or 6 moves. `check_gp`'s
+  row rose 478 → 495 (its two arms 31 and 29 battles, both to zone 3 slot 17, on HEAD's code with KG's data); `check_gj`'s carried
+  red reads +172 / 192 where KF's read +176 / 196, the Bell still on its road. Every whole-run sim figure through either zone taken
+  before KG met the Orc Chief at its elite nodes and, in the Barrow, no mender (THE BARGAIN DECK's GRADES keeps the chain).
+
+---
+
 ## ARCHIVED AT KS — 2026-12-01, FROM `docs/state.md` AS KR LEFT IT (`ebcf888`)
 
 *Two closed blocks, five closed items and two copies of FOUND AT KF's open one, archived because the state stood 3.42 KiB under its ceiling (`docs/reports/KS.md`): KE's and KC's RULINGS OWED — KE's strategy ruled by the designer and built, KC's ceiling ruled by the designer, every reading of each taken — and the items the close-read found closed. Each one's way back stands in it.*

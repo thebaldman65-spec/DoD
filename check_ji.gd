@@ -41,7 +41,10 @@ const LINE := 1.4
 # BATCH KG §1 — the two Maul copies, uncooled as the Chief's, the designer's (RECORD_KG, answer 1: *None, as the Chief*).
 # BATCH KH §1 — and the Antlered Huntmaster's, the Chief's Maul copied with his every figure, the designer's (RECORD_KH,
 # answer 3: *Each copies its Orc*).
-const TUNED := {"rimeclad_warlord/Avalanche Maul": 0, "drowned_thane/Barrow Maul": 0, "antlered_huntmaster/Antler Rend": 0}
+# BATCH KT — and the Hollow Crown's Royal Edict at the designer's cooldown (RECORD_KT, *Heed the Edict*): a move with no blow,
+# which the line prices at none.
+const TUNED := {"rimeclad_warlord/Avalanche Maul": 0, "drowned_thane/Barrow Maul": 0, "antlered_huntmaster/Antler Rend": 0,
+	"hollow_crown/Royal Edict": 3}
 # BATCH KJ — THE THREE MAUL COPIES ABOVE ARE NOT IN THE GAME SINCE KJ (War Cry took each Maul's place, the designer's F1 pick), nor are
 # nine of the moves `HELD` names below: KJ cut every kit to its tier. Their entries stand as KG's, KH's and JO's records of the
 # warband before KJ — `check_jo` §1 holds `HELD` against that warband, `check_jk` §2 reads it for the spends still in the game — and
@@ -99,7 +102,7 @@ const SELF_HEALS := ["Regenerate"]
 const UNPRICED := ["enemy_shield", "cleanse_allies"]
 # BATCH KJ — THE SUPPORT HALF's OTHER CASTS THAT COOL: the guard and the brace KJ's designer picked (`_enemy_support_action` finds each
 # by its payload). §1c drives each on the support board, as a heal is, since a taunt passes the support half by.
-const SUPPORT_CASTS := ["bodyguard", "brace"]
+const SUPPORT_CASTS := ["bodyguard", "brace", "royal_edict"]
 # The data as it stood before the warband took cooldowns, every `cooldown` key aside: no other figure moved.
 # JJ §3 re-pinned it: Healing Wave's words lost *under 40% health* with the policy that read it (the healers heal whenever the
 # warband's pool allows and a body is hurt); its 25% and every other figure stand.
@@ -562,9 +565,12 @@ func _s1c_the_selection(s: Node) -> void:
 		if ab != null and (HEALS.has(ab.special) or SUPPORT_CASTS.has(ab.special)):
 			_support_board(f, others)
 			_full_pool(s)
+			f.edict_standing = false
 		elif ab != null:
 			# A TAUNT FORCES THE ATTACK: the support half is passed by, so the choice is among the attacks alone.
 			s._apply_status(f, "mocked", 9, 0, 0, _heroes(s)[0])
+			# BATCH KT — and the Crown's Edict, issued under a taunt too, is held standing, so the choice is the attacks'.
+			f.edict_standing = true
 		if ab == null:
 			dead.append("%s's %s is not in its kit" % [kind, name])
 			continue
@@ -640,8 +646,11 @@ func _s1c_the_callers(s: Node, f: BattleUnit, others: Array) -> void:
 		if HEALS.has(ab.special) or SUPPORT_CASTS.has(ab.special):
 			_support_board(f, others)
 			_full_pool(s)
+			f.edict_standing = false
 		else:
 			s._apply_status(f, "mocked", 9, 0, 0, _heroes(s)[0])
+			# BATCH KT — the Crown's Edict held standing, as above.
+			f.edict_standing = true
 		driven += 1
 		# A TURN's END, TWO ON THE COUNTER: one at the move's turn — the plate must not show it.
 		for _j in 40:
