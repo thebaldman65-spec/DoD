@@ -2596,6 +2596,7 @@ const CONJ_FEEDS := {
 	"Blizzard": ["chilled"], "Glacial Prison": ["chilled"], "Rimebinding": ["chilled"], "Cryoclasm": ["chilled"],
 	"Deep Winter": ["chilled"], "Hoarfrost Armor": ["chilled"],
 	"Bola": ["cripple"], "Lunge": ["cripple"], "Stalking Horse": ["cripple"],
+	"Called Shot": ["sunder"], "Sever": ["sunder"],
 }
 
 

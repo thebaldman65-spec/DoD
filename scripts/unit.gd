@@ -137,7 +137,9 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# Burn and the Chilled inside it are what count, two, and the composition none.
 	"rupture",
 	# BATCH KU — `seize` (Chilled + Cripple), the second conjunction, listed for Rupture's three reasons.
-	"seize"]
+	"seize",
+	# BATCH KX — `marrowfire` (Sunder + Burn), the third, listed for the same three.
+	"marrowfire"]
 
 # BATCH JQ §2 — THE FOUR HEXES, AS A LIST. The data does not mark the family: each hex is a row of `DEBUFF_IDS` (JL §2)
 # beside every other affliction, the status rows of three say *(a hex the warband laid)* in their prose and Fester's says
@@ -3627,7 +3629,10 @@ static func _resync_composition(entry: Dictionary) -> void:
 			else "%d turn%s" % [int(b.turns), "" if int(b.turns) == 1 else "s"]
 		var stack_tag := " x%d" % int(b.get("stacks", 1)) \
 			if int(b.get("stacks", 1)) > 1 else ""
-		lines.append("%s%s: %s" % [String(b.label), stack_tag, span])
+		# BATCH KX — a Sunder inside a composition says what it takes, so a Marrowfire's chip shows each step its fire burns.
+		var cut_tag := " -%d%% armor" % mini(int(round(SUNDER_STEP * 100.0)) * maxi(int(b.get("power", 0)), 1), 100) \
+			if String(b.id) == "sunder" else ""
+		lines.append("%s%s%s: %s" % [String(b.label), cut_tag, stack_tag, span])
 	var head := "%s, joined (%s degree)." % [" + ".join(
 		bases_of(entry).map(func(b): return String(b.label))), tier_ordinal(tier_of(entry))]
 	var out: Array = [head]
@@ -4365,7 +4370,7 @@ func effective_armor() -> float:
 		a *= 0.7
 	# BATCH HF — RENDING BLOWS DEEPENS SUNDER, AND THE DEPTHS ADD. One Sunder is
 	# the 35% it always was (x0.65, byte for byte); the status's power is how
-	# many a Rending Blows Warrior has stacked, and each takes 35% more of the
+	# many a Rending Blows Warrior has stacked (or a Marrowfire's fire has burned, KX), and each takes 35% more of the
 	# armor this line started from — 70% at two, and three times 35% is past a
 	# whole armor value, so the third is FLOORED AT ZERO rather than reading
 	# negative. A Sunder laid by anything else carries power 0 and reads one deep.
@@ -4375,7 +4380,7 @@ func effective_armor() -> float:
 
 
 # BATCH HF — one Sunder's share of armor, and how deep the Sunder on this body
-# stands (1 unless a Rending Blows Crushing Blow deepened it). THE ONE ANSWER:
+# stands (1 unless a Rending Blows Crushing Blow or a Marrowfire deepened it). THE ONE ANSWER:
 # the armor line above and the chip `battle.gd` stamps both read it.
 const SUNDER_STEP := 0.35
 # BATCH JK §1 — what a warband's Entrench multiplies its armor by (the battle's spend lays it; this door reads it).
@@ -4397,6 +4402,12 @@ func sunder_depth() -> int:
 	if not has_status("sunder"):
 		return 0
 	return maxi(int(get_status("sunder").get("power", 0)), 1)
+
+
+# BATCH KX — THE DEPTH THAT LEAVES NO ARMOR, read off `SUNDER_STEP` and never written as a figure: the floor Marrowfire deepens
+# a Sunder to (`battle._dot_tick_rider`), and the depth the armor line floors at none.
+static func sunder_floor_depth() -> int:
+	return ceili(1.0 / SUNDER_STEP)
 
 
 func _refresh_chips() -> void:

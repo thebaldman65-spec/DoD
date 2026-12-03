@@ -3,10 +3,10 @@
 #
 # What this gate asserts, section by section (`docs/reports/KU.md` has the working):
 #
-#   §1  THE DATA: the table holds Rupture and Seize, in that order, and nothing else; Seize's row is its own (its chip `Sz`, no
+#   §1  THE DATA: the table holds Rupture then Seize, first and second (Marrowfire third since KX); Seize's row is its own (its chip `Sz`, no
 #       tag beside it, case set aside, every line inside the ceiling); it is an affliction and no tick; what it lays as it
 #       forms is one Stun, its count the design's *its turn* (pinned here, the one place); the glossary has it, the
-#       conjunctions entry names two, the Stun's names it; the three designed conjunctions stay unbuilt.
+#       conjunctions entry names Seize (two at KU, three since KX), the Stun's names it; the designed conjunctions stay unbuilt.
 #   §2  IT FORMS, in either order, at the status door: one chip, second degree, both ingredients present, and a Stun laid on
 #       the body with the hero who completed it as its source; the chip's line, the log and the readout say what the Stun did;
 #       no script adds a Cripple around the door.
@@ -20,7 +20,7 @@
 #       meeting a Seize stands alone; a Chill freed from a Rupture beside a Cripple joins it only at the next landing.
 #   §8  A CLEANSE lifts it whole; on a hero it forms too and costs the turn, and Ironclad refuses the Stun — the chip says so;
 #       on a companion it forms and lays no Stun (a companion takes no turn of its own), and the chip and the log say so.
-#   §9  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Seize is built and the three are not.
+#   §9  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Seize is built and the designed ones are not.
 #   §10 The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a lost turn is worth two cards — the design's, and
@@ -36,7 +36,8 @@ const SCRATCH_RELICS := "user://ku_relics.json"
 const FRAME_CAP := 30000
 # THE DESIGN's FIGURE, held here as the ruling (HS §4: *the target loses its turn*): one Stun.
 const DESIGN_TURNS := 1
-const DESIGNED := ["marrowfire", "contagion", "reckoning"]
+# BATCH KX — Marrowfire left the list: built at KX (the designer's *Fire eats armor*), a status row now.
+const DESIGNED := ["contagion", "reckoning"]
 const CEILING := 44
 
 var _g := Gate.new()
@@ -169,7 +170,8 @@ func _s1_data() -> void:
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
 	print("    the table: %s" % [conj])
-	ok(conj.keys() == ["rupture", "seize"], "§1: the table is not Rupture then Seize, in that order: %s" % [conj.keys()])
+	# BATCH KX — Marrowfire is the third row, after Seize: the two are still first and second, in that order.
+	ok(conj.keys().slice(0, 2) == ["rupture", "seize"], "§1: the table is not Rupture then Seize, in that order: %s" % [conj.keys()])
 	var sz: Array = conj.get("seize", [])
 	ok(sz.size() == 2 and sz.has("chilled") and sz.has("cripple"), "§1: Seize is not Chilled and Cripple: %s" % [sz])
 	var row: Array = info.get("seize", [])
@@ -214,9 +216,10 @@ func _s1_data() -> void:
 		"§1: the glossary's Seize does not say the lost turn, the boss's Break and its degree")
 	ok((gz.get("see_also", []) as Array).has("conjunctions") and (gc.get("see_also", []) as Array).has("status_seize"),
 		"§1: Seize and the conjunctions entry do not point at each other")
-	ok(String(gc.get("long", "")).contains("TWO ARE KNOWN SO FAR") and String(gc.get("long", "")).contains("Seize, Chilled and Cripple")
+	# BATCH KX — the entry names three since Marrowfire; it still names Seize.
+	ok(String(gc.get("long", "")).contains("ARE KNOWN SO FAR") and String(gc.get("long", "")).contains("Seize, Chilled and Cripple")
 		and not String(gc.get("long", "")).contains("ONE IS KNOWN"),
-		"§1: the conjunctions entry does not name the two in the game")
+		"§1: the conjunctions entry does not name Seize among those in the game")
 	ok(String(gs.get("long", "")).contains("a Seize as it forms"), "§1: the Stun's glossary entry does not name Seize among its sources")
 
 
@@ -558,7 +561,7 @@ func _s8_cleanse_and_hero() -> void:
 # ── §9 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s9_record() -> void:
-	print("\n§9 — the documents say Seize is built and the three are not")
+	print("\n§9 — the documents say Seize is built and the designed ones are not")
 	var master := FileAccess.get_file_as_string("res://docs/master.html")
 	var row_at := master.find("<tr><td>Seize</td>")
 	var row := master.substr(row_at, master.find("</tr>", row_at) - row_at) if row_at >= 0 else ""
@@ -567,14 +570,16 @@ func _s9_record() -> void:
 		"§9: master.html's status table has no Seize row saying its ingredients, degree, chip, the lost turn and the boss's Break")
 	var blk_at := master.find("<p><b>CONJUNCTIONS")
 	var blk := master.substr(blk_at, master.find("<h3>", blk_at) - blk_at) if blk_at >= 0 else ""
-	ok(blk.contains("Two are in the game") and blk.contains("Seize</b> (Chilled + Cripple") and not blk.contains("One is in the game"),
-		"§9: master.html's conjunction block does not say the two in the game")
+	# BATCH KX — three are in the game since Marrowfire; the block still names Seize.
+	ok(blk.contains("are in the game") and blk.contains("Seize</b> (Chilled + Cripple") and not blk.contains("One is in the game"),
+		"§9: master.html's conjunction block does not say Seize is in the game")
 	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
-	ok(cblk.contains("Rupture (Burn + Chilled) and Seize (Chilled + Cripple) are the two that ship")
-		and cblk.contains("Marrowfire, Contagion and Reckoning are") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
-		"§9: CLAUDE.md's conjunction block does not say Seize ships and three are designed")
+	# BATCH KX — Marrowfire ships too (*the three that ship*), and the two still designed are Contagion and Reckoning.
+	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("that ship")
+		and cblk.contains("Contagion and Reckoning are") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
+		"§9: CLAUDE.md's conjunction block does not say Seize ships and Contagion and Reckoning are designed")
 	var state := FileAccess.get_file_as_string("res://docs/state.md")
 	# The block keeps its name (`check_is` §5 holds IS's measurement by it); its heading says Seize is built, and the bullet
 	# that called Seize designed is gone from it.

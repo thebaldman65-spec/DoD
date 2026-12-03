@@ -4,6 +4,25 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Marrowfire: the third conjunction (Batch KX) — 2026-12-03
+
+**Why the fire eats the armor (the designer's *Fire eats armor*).** Of the four effects put on the design pass, it was the one that
+makes the two halves need each other: a Burn reads fire resistance and never armor, so a Sunder does nothing for it, and a
+conjunction that only added a Burn's damage to a Sunder's cut would be a damage dial. Deepening the Sunder makes the Burn the clock
+the armor runs out on, and it pays every turn the fire keeps burning, as Rupture's Break does.
+
+**Why Sunder's own figure, to the depth that leaves none.** The step is `SUNDER_STEP`, the step Rending Blows already deepens by,
+and the floor is read off it (`BattleUnit.sunder_floor_depth`), so no number is new and a re-tune of Sunder moves Marrowfire with
+it. Balance waits until the core systems are in.
+
+**Why its maker's turn (Rupture's timing).** The designer's ruling for Rupture's Break (JZ §1) answers the same question: a
+conjunction's own half is paid on the turn of the hero who made it, so a held body still pays, and on its bearer's own pass only
+where no such hero stands. Marrowfire takes that timing whole rather than a second one.
+
+**Why the first to form keeps its ingredient (KX's reading).** An ingredient joins one conjunction (KU), so a Burn inside a
+Marrowfire is not free for a Chill. The alternative — the table's order re-deciding a standing conjunction — would tear one down
+to build another, and is the designer's to choose (KX's RULINGS OWED).
+
 ## Downwind leaves a Frostbind alone (Batch KW) — 2026-12-02
 
 **Why refused, not routed.** A Frostbind is two bodies on one chain, and a copy is one body. Routing it meant deciding which

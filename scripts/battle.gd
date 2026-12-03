@@ -193,6 +193,9 @@ const STATUS_INFO := {
 	# and its chip's tooltip is re-built off its ingredients as they stand. `Sz`, NOT `Se`: Seeding
 	# Embers holds that tag, and case does not tell two tags apart (HV §1).
 	"seize": ["Seize", "Sz", Color(0.62, 0.70, 0.92), "Chilled and Cripple, joined: the body\nloses its next turn as it forms (a boss\nonly once Broken); the chill still slows\nand the cripple still weakens. It ends\nwhen the shorter of the two would."],
+	# BATCH KX — THE THIRD CONJUNCTION (Sunder + Burn). Its row is its words, as Rupture's and Seize's are, and its chip's
+	# tooltip is re-built off its ingredients as they stand. `Mf`: no other status wears it, case set aside (HV §1).
+	"marrowfire": ["Marrowfire", "Mf", Color(0.96, 0.46, 0.22), "Sunder and Burn, joined: the Sunder\ndeepens a step on each turn of the hero\nwho made it (or this body's, if none\nstands), until no armor is left. It\nends when the shorter of the two would."],
 	# ("bleed" had a registry row here until Batch BJ §1 — never applied by any
 	# path and never displayed: the bleed chip is synthesized from bleed_buildup
 	# in unit.gd with its own label and colour. Deleted, not left unreachable.)
@@ -643,8 +646,9 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # casts the Mage's fire before his ice (HR §4f) — so the designer's play is the
 # instrument, and five at once would be five unmeasured figures with no way to
 # tell which one is wrong. **SEIZE IS THE SECOND, BUILT AT KU** (the designer's *Yes, Seize
-# next*, on HS §4's design: Chilled + Cripple, the target loses its turn); Marrowfire,
-# Contagion and Reckoning are designed and NOT built (`docs/state.md`; the two names replaced
+# next*, on HS §4's design: Chilled + Cripple, the target loses its turn); **MARROWFIRE IS THE THIRD,
+# BUILT AT KX** (the designer's *Fire eats armor*: Sunder + Burn, the Sunder deepening on its maker's turn);
+# Contagion and Reckoning are designed and NOT built (`docs/state.md`; Marrowfire and Contagion replaced
 # Breach and Blight at HT §3); the applier census they waited on is taken (`docs/reports/HT.md`
 # §2), and a row for one is the designer's.
 #
@@ -653,7 +657,9 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # never joins a second (a Chill inside a Rupture joins no Seize), and a Chill landing on a body
 # that carries a Burn and a Cripple, both alone, makes a Rupture — the first row. **The order is
 # load-bearing**: a row added later is added knowing which rows it yields to.
-const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"]}
+# **BATCH KX — MARROWFIRE, THE THIRD ROW (Sunder + Burn; the designer's *Fire eats armor*)**, added knowing it yields to
+# both: a Burn landing where a Chill and a Sunder stand alone makes a Rupture, and the Sunder stays alone (KX's reading 2).
+const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
 # PROPOSED AT HS §3, FLAGGED AND NOT TUNED — THE DESIGNER TUNES IT FROM PLAY.** It
@@ -682,6 +688,11 @@ const RUPTURE_BREAK_PER_TICK := 10
 # this is the composition's own half, dealt by `_dot_tick_rider` on its maker's turn (JZ §1), or
 # on the bearer's own pass when no hero who made it stands.
 const TICK_BREAK := {"rupture": RUPTURE_BREAK_PER_TICK}
+# **BATCH KX — MARROWFIRE's OWN HALF: THE STEPS OF SUNDER IT ADDS ON ITS MAKER's TURN** (the designer's *Fire eats armor*, the
+# design pass of 2–3 December): one, Sunder's own `SUNDER_STEP` of the armor, to the depth that leaves none
+# (`BattleUnit.sunder_floor_depth`) — so no figure is new. Dealt on Rupture's timing (JZ §1) inside `_dot_tick_rider`:
+# on its maker's turn, or on the bearer's own pass after its Burn ticks when no hero who made it stands.
+const TICK_DEEPEN := {"marrowfire": 1}
 
 # **BATCH KU — SEIZE's OWN HALF: THE BODY IT FORMS ON LOSES ITS NEXT TURN** (HS §4's design, *the
 # target loses its turn*). It is the game's one Stun, laid through the status door as the Seize
@@ -17342,6 +17353,9 @@ func _conjunction_rider(comp_id: String) -> String:
 	# BATCH KU — Seize's: the Stun it lays as it forms (`FORM_LAYS`; every row lays one).
 	if FORM_LAYS.has(comp_id):
 		return "Forming, it costs its body the next\nturn (a boss only once Broken)."
+	# BATCH KX — Marrowfire's: the Sunder it deepens on its maker's turn (`TICK_DEEPEN`).
+	if int(TICK_DEEPEN.get(comp_id, 0)) > 0:
+		return "Deepens the Sunder a step at the start\nof each turn of the hero who made it, or\nof this body's, if no such hero stands."
 	var bd: int = int(TICK_BREAK.get(comp_id, 0))
 	if bd <= 0:
 		return ""
@@ -17358,6 +17372,15 @@ func _conjunction_rider(comp_id: String) -> String:
 # did as it formed — which the caller puts on the chip, so a body that lost no turn is not promised one
 # then (the line is written as it forms: a Stun a cleanse lifts later leaves it standing).
 func _conj_form_rider(target: BattleUnit, comp_id: String, src: BattleUnit) -> String:
+	# BATCH KX — A COMPANION's MARROWFIRE NEVER DEEPENS (the blocks' reader's M4): its Sunder deepens on the turn of the hero who
+	# made it, or on its body's own pass when no such hero stands, and a companion has no pass of its own — its statuses count
+	# down with its master's turn (`_player_turn`) — so where no standing hero made it, its Sunder never deepens.
+	# The chip says so as it forms, and the log; one a standing hero made deepens on that hero's turn like any other.
+	if TICK_DEEPEN.has(comp_id) and target.is_companion and not target.dead \
+			and _conj_maker(target.composition_of("burn")) == null:
+		_log("   → %s's %s: a companion takes no turn of its own, so its Sunder never deepens" % [target.unit_name,
+			String(STATUS_INFO[comp_id][0])], "#d090e0")
+		return "A companion takes no turn of its own,\nso its Sunder never deepens."
 	var lays: Array = FORM_LAYS.get(comp_id, [])
 	if lays.is_empty() or target.dead:
 		return ""
@@ -17446,7 +17469,8 @@ func _conj_maker(comp: Dictionary) -> BattleUnit:
 	return h if h != null and not h.dead else null
 
 
-# BATCH JZ §1 — A RUPTURE TICKS ON THE TURN OF THE HERO WHO MADE IT (JY's ruling 2, accepted at JZ,
+# BATCH JZ §1 — A RUPTURE TICKS ON THE TURN OF THE HERO WHO MADE IT (and since KX a Marrowfire deepens there,
+# `TICK_DEEPEN`) (JY's ruling 2, accepted at JZ,
 # the designer's): at the start of his turn, beside Burning Ground (the caster's-turn precedent),
 # every composition he made pays its own half — on a HELD body too, which is the ruling's point.
 # It deals nothing itself: `_dot_tick_rider` stays the one Break dealer.
@@ -17457,19 +17481,46 @@ func _conj_maker_tick(u: BattleUnit) -> void:
 		if body.dead:
 			continue
 		var comp: Dictionary = body.composition_of("burn")
-		if comp.is_empty() or not TICK_BREAK.has(String(comp.id)):
+		if comp.is_empty() or not (TICK_BREAK.has(String(comp.id)) or TICK_DEEPEN.has(String(comp.id))):
 			continue
 		if _conj_maker(comp) == u:
 			_dot_tick_rider(body, u)
 
 
-# HS §3 — A COMPOSITION'S OWN HALF: Break damage, through `take_hit`'s Break block like
+# HS §3 — A COMPOSITION'S OWN HALF (since KX a Marrowfire's deepening too, above the Break's returns, so a Broken body
+# deepens): Break damage, through `take_hit`'s Break block like
 # Decay's (every Break-taken term applies), skipped while the body is Broken as Decay's
 # is. Since JZ §1 it is dealt on its maker's turn (`maker`, named in the line), and on
 # the bearer's own pass, after the Burn's tick, only when no standing hero made it.
 func _dot_tick_rider(u: BattleUnit, maker: BattleUnit = null) -> void:
 	var comp: Dictionary = u.composition_of("burn")
 	if comp.is_empty() or u.dead:
+		return
+	# BATCH KX — MARROWFIRE's OWN HALF: THE SUNDER INSIDE IT DEEPENS (the designer's *Fire eats armor*), on the same two
+	# timings, BEFORE the Break's returns — a Broken body deepens too: a Sunder is not hard control, and a boss and an
+	# Ironclad body deepen like any other. `TICK_DEEPEN`'s steps of Sunder's own figure, through `update_status`, as Rending
+	# Blows deepens one, so the armor line and the chip read the depth where the Sunder stands inside the composition; to
+	# the floor (`sunder_floor_depth`), where the log says so and nothing deepens — a deeper Sunder is never made shallower.
+	if TICK_DEEPEN.has(String(comp.id)):
+		var steps: int = int(TICK_DEEPEN[String(comp.id)])
+		if not u.has_status("sunder"):
+			return
+		var depth := u.sunder_depth()
+		var floor_d := BattleUnit.sunder_floor_depth()
+		if depth >= floor_d:
+			if _readout != null:
+				_readout.conj_deepened(u, String(comp.id), depth, false)
+			_log("   → %s's %s burns — the Sunder: %d deep, no armor left to take%s" % [u.unit_name,
+				String(comp.label), depth, _maker_tag(maker)], "#d090e0")
+			return
+		var to := mini(depth + steps, floor_d)
+		var pct := mini(int(round(BattleUnit.SUNDER_STEP * 100.0)) * to, 100)
+		u.update_status("sunder", "D%d" % to, "-%d%% armor (Sundered %d deep)." % [pct, to], to)
+		if _readout != null:
+			_readout.conj_deepened(u, String(comp.id), to, true)
+		u.float_text("-%d%% armor" % pct, STATUS_INFO[String(comp.id)][2])
+		_log("   → %s's %s burns — the Sunder deepens to %d (%d%% of its armor gone)%s" % [u.unit_name,
+			String(comp.label), to, pct, _maker_tag(maker)], "#d090e0")
 		return
 	var bd: int = int(TICK_BREAK.get(String(comp.id), 0))
 	if bd <= 0:

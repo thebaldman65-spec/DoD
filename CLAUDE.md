@@ -2516,7 +2516,7 @@ the block left out, spend what they were paid.
 > **A CONJUNCTION: two statuses that `battle.CONJUNCTIONS` pairs, meeting on one body, become ONE status — one chip — that
 > carries both. A status built from one ability is TIER 1, from two TIER 2, from three TIER 3, and each tier is stronger
 > than the last. The table is the whole vocabulary: a pair not in it does nothing.**
-> Rupture (Burn + Chilled) and Seize (Chilled + Cripple) are the two that ship.
+> Rupture (Burn + Chilled), Seize (Chilled + Cripple) and Marrowfire (Sunder + Burn) are the three that ship.
 
 - **ON SCREEN A TIER IS A DEGREE (HT §1.6, ruled by the designer): *Rupture is a second-degree affliction.*** Every surface a
   player reads says *degree* — the chip, the log, the glossary, `docs/master.html` (`BattleUnit.tier_ordinal`) — and
@@ -2539,7 +2539,11 @@ the block left out, spend what they were paid.
 - **NOTHING RUNS TWICE.** A composition is about what a reader SEES. The Burn inside a Rupture ticks ONCE, as the
   Rupture's (`battle._dot_pass`); the chill slows once; and what a Rupture adds is its own half, dealt at the start
   of its maker's turn (`TICK_BREAK`, `_dot_tick_rider`, `_conj_maker_tick` — JZ §1, JY's ruling 2, the designer's), or with
-  the Burn's tick when no standing hero made it; what a Seize adds, it adds once, as it forms (`FORM_LAYS`, KU).
+  the Burn's tick when no standing hero made it; what a Seize adds, it adds once, as it forms (`FORM_LAYS`, KU); what a
+  Marrowfire adds is its Sunder deepened a step of Sunder's own figure, on Rupture's two timings, to the depth that leaves no
+  armor (`TICK_DEEPEN`, `BattleUnit.sunder_floor_depth`, KX) — through `update_status`, which assigns the depth, so the rider
+  writes only a deeper one and stops at the floor; a Sunder laid again keeps the deeper (`add_status` maxes it), so it is never
+  made shallower.
 - **ITS CLOCK IS THE SHORTER INGREDIENT'S AT EVERY MOMENT, AND THE LONGER STANDS ALONE AFTER IT.** Each ingredient keeps
   its own clock and the composition's is derived (`composition_turns`, a permanent one counting as endless), so the
   window to climb closes with the shorter. When that one runs out, or a consumer eats an ingredient, the composition
@@ -2571,11 +2575,12 @@ the block left out, spend what they were paid.
   nothing on a body without one — and every carrier (Downwind, Frostbind's mate, Rime's echo, Returned Burden) and rider
   (Hoarfrost Armor's, Immolate's) lays through it. **A new route that lays either around the door is this rule broken**, and
   `check_hu` §2 casts every card in the game on a burning and on a chilled board to say so. **A Cripple too, since Seize
-  (KU)**: no script writes one around the door by name (`check_ku` §2). **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
+  (KU)**: no script writes one around the door by name (`check_ku` §2). **And a Sunder, since Marrowfire (KX)** (`check_kx` §2). **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
   bargain's chill is ruptured too — **CONFIRMED (HT §1.5): one rule, one body.** It is nearly unreachable today (a Scarlands
   elite under Hoarfrost with an Ashblade; HR §4g saw none in 300 runs), so it costs the player almost nothing now, and the day an
   enemy is given a chill it is already built. *(Dated: an enemy has chilled heroes since KL — the Icewrought Titan's Entomb — and a
-  Seize reaches a hero wherever an enemy's Cripple meets a Chill, the Grave Totem's under Hoarfrost among them, KU.)*
+  Seize reaches a hero wherever an enemy's Cripple meets a Chill, the Grave Totem's under Hoarfrost among them, KU; and a
+  Marrowfire wherever an enemy's Sunder meets a Burn — the Ash-Wrought Tyrant lays both, KX.)*
 - **THE COMBAT LOG IS ITS INSTRUMENT (HS §5)** — the sim cannot price one, so the designer reads it in play: it forms, it
   ticks (the Burn and its own half apart), an ingredient is re-applied or written, and it ends and why (the clock, a
   consumer, a cleanse, the body). **Every name comes off the data** — the composed row in `STATUS_INFO`, each
@@ -2586,9 +2591,10 @@ the block left out, spend what they were paid.
   and five at once would be five unmeasured figures with no way to tell which one is wrong. **One ships, is played, is
   tuned, and the next arrive against a figure that has been felt.** **KU READS ITS ORDER AS SUPERSEDED (the designer's
   *Yes, Seize next*, 2 December, beside the deferral of every tuning until the core systems are in, 1 December — the
-  designer's to confirm)**: Seize arrived with Rupture untuned, and one still ships at a time. Seize is the second, built at KU; Marrowfire, Contagion and Reckoning are
-  designed — **RULED, NOT BUILT** (`docs/state.md`; *Marrowfire* and *Contagion* replaced *Breach* and *Blight* in the
-  record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
+  designer's to confirm)**: Seize arrived with Rupture untuned, and one still ships at a time. Seize is the second, built at KU.
+  Marrowfire is the third, built at KX (the designer's *Fire eats armor*, the design pass of 2–3 December).
+  Contagion and Reckoning are designed — **RULED, NOT BUILT** (`docs/state.md`; *Marrowfire* and *Contagion* replaced *Breach*
+  and *Blight* in the record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
   hero lays on an enemy, by class, with its readers, its re-application rule, its duration and its `DEBUFF_IDS` row — and
   **the next conjunction, its halves and its class pair are the designer's, decided on it**.
   **The draft label naming a card's conjunction is built** (KV, the designer's *Yes, label next*): every draft card that feeds
@@ -2599,14 +2605,15 @@ the block left out, spend what they were paid.
   rule that door keeps — a boss's immunity until Broken, Ironclad — holds for it with no second copy; it is the landing of the
   hero who completed it, so Downwind carries it and every hook a hero's status reaches, it reaches; it is laid once per
   forming, never again for an ingredient cast inside it; and the chip says what it did on that body. **An ingredient joins one
-  conjunction**: a partner must stand alone, and where one landing could make two, `CONJUNCTIONS`' order decides.
+  conjunction**: a partner must stand alone, and where one landing could make two, `CONJUNCTIONS`' order decides. **The first
+  to form keeps its ingredient (KX's reading, the designer's to confirm)**: a Burn inside a Marrowfire makes no Rupture.
 - **A METER STATE IS NOT A CONJUNCTION HALF (HU, ruled by the designer).** Broken and Bleed are meters, their chips written
   around the status door with no clock and no applier, and HT §2e priced a meter half at eight costs; **item 5 decides it** — a
   cleanse would lift the chip while `broken`, `broken_pending` and the pressure stand, and Returned Burden would cast a
   meterless chip onto an enemy. Three of the four designed conjunctions named one, so **they are re-cut: a Warrior's half is a
-  status he already lays** — Sunder, Stunned or Mocked, all from his kit — **and Marrowfire becomes Sunder + Burn, pending the
-  design pass** (RULED, NOT BUILT). *Contagion*'s name waits on its re-cut; *Marrowfire* ships as a named near-miss when it
-  ships (HP's *Dead Air* beside *Deadfall* is the precedent). **And Broken is not a debuff any count reads**: *Mitigation per
+  status he already lays** — Sunder, Stunned or Mocked, all from his kit — **and Marrowfire became Sunder + Burn, built at
+  KX**. *Contagion*'s name waits on its re-cut; *Marrowfire* shipped as a named near-miss (HP's *Dead Air* beside *Deadfall*
+  is the precedent; `check_kx` §7 holds its sweep's near-misses). **And Broken is not a debuff any count reads**: *Mitigation per
   Debuff You Carry* (`count_debuffs`) excludes it as the breadth count (`battle._status_count`) always has (HU §4, ruled).
   **The Occultist's Madness gate is not a conjunction's to open**: it is boss-gated on Broken and nothing live in his pool
   grinds the meter, which is CE §3's original ask — a Break card in his pool — owed on its own.

@@ -153,11 +153,11 @@ func _s1_lines() -> void:
 	print("    %d cards feed a conjunction, %d lines" % [fed, lines_n])
 	ok(fed > 0 and bad.is_empty(), "§1: a card's label is not its feeds' conjunctions, named off the data: %s" % [bad])
 	ok(both.is_empty(), "§1: a card feeds both halves of one conjunction — its label would read as needing a partner: %s" % [both])
-	# THE THREE SHAPES, by name: a Chill reads both recipes, a Burn Rupture's, a Cripple Seize's.
+	# THE SHAPES, by name: a Chill reads Rupture's and Seize's, a Burn Rupture's and (since KX) Marrowfire's, a Cripple Seize's.
 	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Frostbolt"))) == ["Conjunction: Rupture (Burn + Chilled)", "Conjunction: Seize (Chilled + Cripple)"],
 		"§1: Frostbolt (Chilled) does not read both recipes: %s" % [Classes.conjunction_lines(Classes.pool_ability("Frostbolt"))])
-	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Fireball"))) == ["Conjunction: Rupture (Burn + Chilled)"],
-		"§1: Fireball (Burn) does not read Rupture's recipe: %s" % [Classes.conjunction_lines(Classes.pool_ability("Fireball"))])
+	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Fireball"))) == ["Conjunction: Rupture (Burn + Chilled)", "Conjunction: Marrowfire (Sunder + Burn)"],
+		"§1: Fireball (Burn) does not read Rupture's recipe and Marrowfire's: %s" % [Classes.conjunction_lines(Classes.pool_ability("Fireball"))])
 	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Bola"))) == ["Conjunction: Seize (Chilled + Cripple)"],
 		"§1: Bola (Cripple) does not read Seize's recipe: %s" % [Classes.conjunction_lines(Classes.pool_ability("Bola"))])
 	ok(Classes.conjunction_lines(Classes.pool_ability("Ironclad")).is_empty(), "§1: Ironclad, feeding nothing, carries a label")
@@ -181,10 +181,11 @@ func _s1_lines() -> void:
 
 func _s2_census() -> void:
 	print("\n§2 — every card cast on a clean board: the ingredients it lands are its feeds")
-	# check_hu §2b's board: the Mage holds both his fire and his ice engines, the Hunter the Survivalist's.
+	# check_hu §2b's board: the Mage holds both his fire and his ice engines, the Hunter the Survivalist's — and since KX the
+	# Sharpshooter's too: Called Shot lays its Sunder only from a hero holding Lethal Aim (KX's pre-run found the census blind to it).
 	var s: Node = await Gate.spawn(self, ["warden", "pyromancer", "occultist", "mystic"], {"deterministic": true,
 		"party": {1: {"engines": [_engine("engine_pyromancer"), _engine("engine_cryomancer")]},
-			3: {"engines": [_engine("engine_mystic")]}}})
+			3: {"engines": [_engine("engine_mystic"), _engine("engine_sharpshooter")]}}})
 	Engine.time_scale = 100.0
 	var by_class := {"warrior": _hero(s, "warrior"), "mage": _hero(s, "mage"), "cleric": _hero(s, "cleric"),
 		"hunter": _hero(s, "hunter")}
@@ -311,6 +312,9 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 			(u as BattleUnit).pressure = 0
 			(u as BattleUnit)._refresh_chips()
 			(u as BattleUnit).cooldowns.clear()
+	# BATCH KX — the caster's cooldowns clear even when it has fallen: the strike-backs fell the Warden and the wipe above skips
+	# the fallen, so a card with a cooldown was cast at Good and refused at every cast after (Sever's Sunder is its Perfect's).
+	caster.cooldowns.clear()
 	Engine.time_scale = 100.0
 	(s.get("_holds") as Array).clear()
 	for e in s.get("enemies"):
@@ -334,6 +338,9 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 				s._apply_status(e0, "burn", 5, 0, 6, mage)
 				s._apply_status(e0, "chilled", 3, 0, 0, mage)
 				s._apply_status(e0, "cripple", 3, 0, 0, mage)
+				# BATCH KX — a Sunder, the fourth ingredient, primed LAST: before the Burn it would make a Marrowfire and no Rupture,
+				# and Firedraw's and Pyre Wake's boards need the Burn standing (the blocks' reader's L7).
+				s._apply_status(e0, "sunder", 3, 0, 0, _hero(s, "warrior"))
 	var before := {}
 	for e1 in foes:
 		before[e1] = []

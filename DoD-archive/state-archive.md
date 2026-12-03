@@ -17,6 +17,56 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KX — 2026-12-03, FROM `docs/state.md` AS KW LEFT IT (`dcde032`)
+
+*9 closed matters, in the state's own order — FOUND AT KH AND NOT FIXED; FOUND AT KF AND NOT FIXED; FOUND AT JY AND NOT FIXED; FOUND AT JV AND NOT FIXED; FOUND AT JS AND NOT FIXED; FOUND AT JF AND NOT FIXED; FOUND AT IX AND NOT FIXED; FOUND AT IX AND NOT FIXED; THE FOUR OTHER CONJUNCTIONS — the built conjunction's bullet, and what is closed for room: the state stood 7.27 KiB under its ceiling at the open and 2.72 KiB with KX written, and the ceiling does not move (`docs/reports/KX.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KX — *each word for word as it stood, with what closed it*
+
+*From FOUND AT KH AND NOT FIXED — a record that asks nothing: the arm still asks its question:*
+- **`check_jv` §4 READS GREEN ON KH's ROSTER 1 THROUGH A STAND-IN OF A STAND-IN** (the fresh reader's H4): the blocks' reader read
+  its six stand-ins short on roster 1 (two brute-tagged kinds taken first as bulwark and hexer); recon 1 read it green, 92 / 0 —
+  its walk reads the live data, so the brute role copied the bulwark's stand-in (`standin_standin_bog_troll`), and six kinds still
+  joined the roster. KH wrote a repair to roster 2 and took it out before the freeze: a green arm is not repaired on a prediction.
+  The arm still asks its question (12 kinds → 18); named, not repaired.
+
+*From FOUND AT KF AND NOT FIXED — a re-roll's record and a sim-figure caveat, both superseded since KJ (its own italic; the population row):*
+- **THE SIM's RECORDED FIGURES THROUGH THE FROZEN PLAINS AND THE DROWNED BARROW ARE THE TRAVELLING CORE's, AND EVERY SEEDED ROAD
+  THROUGH EITHER RE-ROLLS**: every whole-run figure taken before KF met rosters 4 and 6 holding twelve core kinds of nineteen (the
+  chain THE BARGAIN DECK's GRADES keeps, one link a roster move), and every die after the first node composed in either zone moves
+  — `check_gf`'s, `check_gp`'s, `check_gv`'s, `check_gj`'s and `check_fh`'s roads and `check_go` §12 among them (KF's recon read
+  each row). KF's sweep reads both rosters on both trees (`docs/reports/KF.md`); the whole-run record is not re-taken. *Since KJ thirty-eight kinds' kits moved, and the Orc Totemist's and the Rotfiend's cost: every seeded road that fights re-rolls in every zone, `check_go` §12's and `check_gp`'s among them; and again since KL.*
+
+*From FOUND AT JY AND NOT FIXED — JY's audit record: each kept item carries its reason where it stands; two archived since, and its Marrowfire built at KX:*
+- **TWELVE SETTLED ITEMS STAY WITH WHAT IS STILL LIVE** (`docs/reports/JY-audit.tsv`, each row's verdict): HW's 6 (answered in JG's brief; `check_jf` §4c reads its words where they stood, `docs/reports/JF-deps.tsv`), GM's 1 (moot for its eight since GS §1; FOUND AT GL's five still point at it), GU's 1 (Arcane Explosion's and Shadowrend's prices are ruled and not built, and named only in `CLAUDE.md`'s EB block), the MANA STAYS, conjunction and Tithe lines of THE PLAYTEST'S OTHER FINDINGS (Channel's tempo payout, the re-cuts, Marrowfire and the talent rebalance owed), the Sweeping Strikes half of THE DRAFT AUDIT (GU's ruling 3; archived at KU), the sync line (JY's ruling 15; archived at KM), the hero sheet (with the rune offer, JY's ruling 8), two boss-pool phrases, and the layer-wide pricing ruling, which its own heading records.
+
+*From FOUND AT JV AND NOT FIXED — a probe record that asks nothing; `check_jv` §4 measures the draw live:*
+- **THE DRAW STILL RISES WITH A ROSTER's KINDS, A LITTLE FASTER THAN THE KINDS** (JV's probes; `check_jv` §4): six kinds more in roster 1 (20 → 26, ×1.30) grow the draw's work ×1.46 and JU's measure of a Forest map's draws 51 → 74 ms, where the list grows ×5.14 and HEAD's measure 819 → 4,294 ms. The record's stop: stated, not widened.
+
+*From FOUND AT JS AND NOT FIXED — a re-roll's record, superseded by its own italics (JW §6, JX §6); the dice rule is HR §6's:*
+- **A SEEDED GATE THAT STARTS A RUN ROLLS ITS FIGHTS ANEW, AND A SIM's ROAD IS NOT THE FOREST's** (JS's ruling 1): the draw spends two
+  dice at `new_run` — a seeded road reads them anew and can follow the draw into the Frozen Plains — `check_gf`'s, `check_gp`'s, `check_gv`'s and `check_gj`'s did at JS's recon, and `check_gp`'s count rose 458 → 484 (HEAD's code with JS's data reads 458); every other seeded row held its count. A sim meets the Frozen Plains in three runs of four and `run_sim`'s per-slot tables mix the zones a stage can hold (four since JX, at every stage),
+  so a figure compared against one of record, taken on the Forest's road, is retaken with `DOD_ZONE_ROTATION=0`. *Since JW it is
+  not: slot 2's die re-rolls every road after it, and JU's four leaving rosters 1 and 3 change what the same die names there, so a
+  `DOD_ZONE_ROTATION=0` road moved too (JW §6, the record's Q10).* *Since JX the held road is the Forest, the Scarlands and the Frozen
+  Plains (JX's ruling 7), so no flag reproduces the Forest's road, and the four-, three- and two-sided dice name new zones on every
+  seed, so the seeded roads re-roll again (JX §6).*
+
+*From FOUND AT JF AND NOT FIXED — a process record; `tools/pos_width.py` is carried by every batch since:*
+- **THE HUNK PASS CLEARS A FIXED-WIDTH READ TOO** (JF §6): `pos_seq.py`'s control found a fixed-width read pushed by lines that hold no needle, and `pos_hunks.py` clears such a read one pass earlier, because it reads needles and no width. At JF the extra pass, `tools/pos_width.py`, sent such reads to the positional reader with the population reads, and none left its subject. The next batch copies it.
+
+*From FOUND AT IX AND NOT FIXED — IX's record, archived at IY; on the warband KJ replaced:*
+- **THE REFERENCE PARTY's HEADROOM CAPS A GIFT** — it ends a bargain fight at 0.944 (on the warband KJ replaced), so a modifier that pays it can read at most 5.6 points above the baseline: *pays the party* (§1) is a verdict this population can barely give.
+
+*From FOUND AT IX AND NOT FIXED — a reading IY §3 did not confirm (archived at IZ); on the warband KJ replaced:*
+- **THE REFERENCE PARTY's HEALING TAKES UP WHAT A TEMPO HALF COSTS** (§2d) — Frenzied's (Leaden's since JA) and Hoarfrost's halves move the healing a bargain fight takes by 35 to 58 of 233 (on the warband KJ replaced), in mirrored pairs, and the party's health at the fight's end does not move. A tempo handle turned to cost a severity is turned against that healing on this party, and a party without it would read the same handle differently — §0.2's one party, met at the repair. Read, not pre-registered; not proved. **IY §3 read it at an extreme and did NOT confirm it**: on the two-sided arms the healing moved with the cost (Hoarfrost) or not at all (Frenzied) — FOUND AT IY, archived at JO.
+
+*From THE FOUR OTHER CONJUNCTIONS — built at KX (the designer's "Fire eats armor"):*
+- **Marrowfire** (*Breach* until HT §3) — **Sunder + Burn, pending the design pass** (it was Broken + Burn). Ships as a named
+  near-miss when it ships.
+
+---
+
 ## ARCHIVED AT KW — 2026-12-02, FROM `docs/state.md` AS KV LEFT IT (`9c322ae`)
 
 *12 closed matters, in the state's own order — KI's RULINGS OWED, item 0; FOUND AT KU AND NOT FIXED; FOUND AT KT AND NOT FIXED; FOUND AT KS AND NOT FIXED; FOUND AT KR AND NOT FIXED; FOUND AT KH AND NOT FIXED; FOUND AT KF AND NOT FIXED; FOUND AT KB AND NOT FIXED; FOUND AT JW AND NOT FIXED; FOUND AT JH AND NOT FIXED; RULED AND NOT BUILT; FOUND AT HT AND NOT FIXED, its census item's three closed clauses — archived because the state stood 3.54 KiB under its ceiling, which does not move (`docs/reports/KW.md`). Each one's way back stands in it; FOUND AT JV's pointer to FOUND AT JW's item went with it.*

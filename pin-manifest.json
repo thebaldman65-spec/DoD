@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2526,
-  "source": 1506,
-  "other": 374,
-  "document": 646
+  "total": 2538,
+  "source": 1510,
+  "other": 377,
+  "document": 651
  },
  "floor": {
-  "pins": 2526
+  "pins": 2538
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
-  "code": 936,
+  "code": 940,
   "absent": 336,
   "runtime": 117,
   "unresolved": 6,
@@ -14388,7 +14388,7 @@
    "s": "check_ku.gd",
    "fn": "_s9_record",
    "h": "CLAUDE.md",
-   "n": "Marrowfire, Contagion and Reckoning are",
+   "n": "Contagion and Reckoning are",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14410,7 +14410,7 @@
    "s": "check_ku.gd",
    "fn": "_s9_record",
    "h": "CLAUDE.md",
-   "n": "Rupture (Burn + Chilled) and Seize (Chilled + Cripple) are the two that ship",
+   "n": "Seize (Chilled + Cripple)",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14443,7 +14443,7 @@
    "s": "check_ku.gd",
    "fn": "_s9_record",
    "h": "docs/master.html",
-   "n": "Two are in the game",
+   "n": "are in the game",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14473,6 +14473,17 @@
    "g": "check_ku.gd#404"
   },
   {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "that ship",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
+  },
+  {
    "s": "check_kv.gd",
    "fn": "_s3_place",
    "h": "scripts/map_screen.gd",
@@ -14481,7 +14492,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#321"
+   "g": "check_kv.gd#323"
   },
   {
    "s": "check_kv.gd",
@@ -14492,7 +14503,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#321"
+   "g": "check_kv.gd#323"
   },
   {
    "s": "check_kv.gd",
@@ -14503,7 +14514,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#321"
+   "g": "check_kv.gd#323"
   },
   {
    "s": "check_kv.gd",
@@ -14514,7 +14525,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#345"
+   "g": "check_kv.gd#347"
   },
   {
    "s": "check_kv.gd",
@@ -14525,7 +14536,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#344"
+   "g": "check_kv.gd#346"
   },
   {
    "s": "check_kv.gd",
@@ -14536,7 +14547,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#342"
+   "g": "check_kv.gd#344"
   },
   {
    "s": "check_kv.gd",
@@ -14547,7 +14558,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#342"
+   "g": "check_kv.gd#344"
   },
   {
    "s": "check_kv.gd",
@@ -14558,7 +14569,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#346"
+   "g": "check_kv.gd#348"
   },
   {
    "s": "check_kv.gd",
@@ -14569,7 +14580,7 @@
    "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#346"
+   "g": "check_kv.gd#348"
   },
   {
    "s": "check_kw.gd",
@@ -14724,6 +14735,127 @@
    "k": "literal",
    "how": "derived",
    "g": "check_kw.gd#225"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "if TICK_DEEPEN.has(String(comp.id)):",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#146"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "not (TICK_BREAK.has(String(comp.id)) or TICK_DEEPEN.has(String(comp.id)))",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#146"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s1_data",
+   "h": "scripts/unit.gd",
+   "n": "return ceili(1.0 / SUNDER_STEP)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#137"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s3_the_fire_eats_the_armor",
+   "h": "scripts/battle.gd",
+   "n": "if rb_to > rb_depth:",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#240"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#475"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#474"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#478"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "**Sunder + Burn, pending the design pass**",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#478"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "<tr><td>Marrowfire</td>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#472"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "MARROWFIRE BUILT AT KX",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#478"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "Three are in the game",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#472"
   },
   {
    "s": "test_batch_ah.gd",

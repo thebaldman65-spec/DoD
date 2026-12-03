@@ -16,7 +16,7 @@
 #   §3  `master.html` STATES WHAT THE GAME IS: the seven fire-and-ice sentences HR §4h found,
 #       each held to the code fact that makes the corrected sentence true, and the copies the
 #       sweep found off the document (the glossary's Overburn, the Glacial Hold rule text).
-#       The designed conjunctions stay unbuilt: `CONJUNCTIONS` keeps its built rows (Rupture; Seize since KU).
+#       The designed conjunctions stay unbuilt: `CONJUNCTIONS` keeps its built rows (Rupture; Seize since KU; Marrowfire since KX).
 #   §4  THE CENSUS'S TWO STRUCTURAL FACTS, driven rather than read: BROKEN is a meter state
 #       with a chip — an entry written around the status door, with no clock and no `src`,
 #       ended only by the recovery — and a WARRIOR HOLDING NO ENGINE lays statuses on an
@@ -539,13 +539,14 @@ func _s3_the_document() -> void:
 		"§3: Overburn's refund is paid at %d sites — the document names six" % (bat.count("_overburn_refund(") - 1))
 	# AND THE DESIGNED CONJUNCTIONS STAY DESIGNED: the rows the designer ruled built, each a composed status. BATCH KU built Seize
 	# (the designer's *Yes, Seize next*, on HS §4's design — the word KU reads as superseding the rule's order, tuned before the next), so
-	# the table holds Rupture and Seize; the three still designed hold nothing.
+	# the table holds Rupture and Seize; the three still designed hold nothing. BATCH KX built Marrowfire (the designer's *Fire eats
+	# armor*, on the design pass of 2–3 December, after HU's re-cut to Sunder + Burn), so the table holds three and two stay designed.
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
-	ok(conj.keys() == ["rupture", "seize"] and info.has("rupture") and info.has("seize"),
-		"§3: `CONJUNCTIONS` holds %s — the built two are Rupture and Seize, and the next is the designer's" % [conj.keys()])
+	ok(conj.keys() == ["rupture", "seize", "marrowfire"] and info.has("rupture") and info.has("seize") and info.has("marrowfire"),
+		"§3: `CONJUNCTIONS` holds %s — the built three are Rupture, Seize and Marrowfire, and the next is the designer's" % [conj.keys()])
 	var built: Array = []
-	for cid in ["marrowfire", "contagion", "reckoning"]:
+	for cid in ["contagion", "reckoning"]:
 		if info.has(cid):
 			built.append(cid)
 	ok(built.is_empty(), "§3: a status carries a designed, unbuilt conjunction's id: %s" % [built])
