@@ -2561,6 +2561,9 @@ static func computed_block(ab: Ability, attack: int = 0,
 		# draft card render Perfect, so all 190 of these are on the screen where
 		# cards are compared and every one of them needs its value resolved.
 		lines.append("Perfect: %s" % resolve_values(ab.perfect_text, ctx))
+	# BATCH KV — THE DRAFT LABEL (HS §3e, the designer's *Yes, label next*): one line for each conjunction the
+	# card feeds (`conjunction_lines`), above the tell, which stays last.
+	lines.append_array(conjunction_lines(ab))
 	# BATCH CM §1 — THE TELL, third of three surfaces, and LAST IN THE BLOCK on
 	# purpose: it is the one line that is about whether the card resolves at all,
 	# so it reads after everything it can take away. The draft card is where the
@@ -2569,6 +2572,79 @@ static func computed_block(ab: Ability, attack: int = 0,
 	if ab.gated:
 		lines.append(GATED_TELL)
 	return "\n".join(lines)
+
+
+# ══ BATCH KV — THE DRAFT LABEL: WHICH CONJUNCTION A CARD FEEDS ════════════════════════════════════════════════
+#
+# **WHAT A CARD FEEDS**: the ingredients of a conjunction (`battle.CONJUNCTIONS`) that its OWN CAST lays on an
+# enemy that lacked it — at any grade, in any guard, on a board that holds what it needs (Firedraw a Burn to move,
+# Rimebinding a body held in the ice) — or that a status it lays on its caster lays on whatever strikes him (a RIDER:
+# Immolate, Hoarfrost Armor, Stalking Horse's cycle). **CLAUDE.md's DH rule decides the riders**: a synergy not on the
+# draft card is a coincidence, not a design (KV's reading 2). **NOT FED**: a card whose own cast lays nothing and only
+# makes another card's landing land twice (Downwind), one that only deepens a Chill already standing (Killing Frost),
+# and anything a rune, a talent or an engine adds — the condition is the card's own (KV's reading 3).
+#
+# **TWO SOURCES, NEVER TWO COPIES OF ONE FACT (the blocks' reader's M2)**: a card whose `applies_status` field lays
+# the ingredient feeds it by that field; `CONJ_FEEDS` names only what no field says — a handler's write (Bola,
+# Lunge, Stoke), a primed board's (Firedraw, Cryoclasm), a rider's. **BOTH ARE HELD EXACTLY TO A DRIVEN CENSUS**
+# (`check_kv` §2: every card of the corpus cast on a clean board, on three primed ones, and struck back where it
+# left its caster a status): a card added later that lays an ingredient reds there until it is named here, a name
+# here that lays none reds, and a row here that repeats its card's field reds §1.
+const CONJ_FEEDS := {
+	"Flamewave": ["burn"], "Cinderfall": ["burn"], "Ember Debt": ["burn"], "Stoke": ["burn"], "Firedraw": ["burn"],
+	"Pyre Wake": ["burn"], "Detonation": ["burn"], "Choking Smoke": ["burn"], "Immolate": ["burn"],
+	"Blizzard": ["chilled"], "Glacial Prison": ["chilled"], "Rimebinding": ["chilled"], "Cryoclasm": ["chilled"],
+	"Deep Winter": ["chilled"], "Hoarfrost Armor": ["chilled"],
+	"Bola": ["cripple"], "Lunge": ["cripple"], "Stalking Horse": ["cripple"],
+}
+
+
+# `battle.gd`'s constants, read where every figure the text resolves reads them (`FIGURE_SOURCES`' cache,
+# `_figure_consts`): with `load` at runtime, never `preload` — that script names autoloads, and a `class_name` script
+# that preloads it breaks every `--script` harness (CT's rule; a runtime `load` reads it even at a harness's first
+# line — KV's probe).
+static func _battle_consts() -> Dictionary:
+	if not _figure_consts.has("Battle"):
+		_figure_consts["Battle"] = (load(String(FIGURE_SOURCES["Battle"])) as Script).get_script_constant_map()
+	return _figure_consts["Battle"]
+
+
+# The ingredients a card feeds: its field's, then the table's — once each, in that order.
+static func conj_feeds(ab: Ability) -> Array:
+	var out: Array = []
+	if ab == null:
+		return out
+	var table: Dictionary = _battle_consts().get("CONJUNCTIONS", {})
+	var ingredients := {}
+	for cid in table:
+		for half in table[cid]:
+			ingredients[String(half)] = true
+	var field := String(ab.applies_status.get("id", ""))
+	if ingredients.has(field):
+		out.append(field)
+	for id in CONJ_FEEDS.get(ab.display_name, []):
+		if not out.has(String(id)):
+			out.append(String(id))
+	return out
+
+
+# **THE LINES**: one for each conjunction a fed ingredient joins, in the table's order, written as the recipe in the
+# block's own *Key: value* form — *Conjunction: Rupture (Burn + Chilled)* — every name off the data (the conjunction
+# block's rule), the halves in the table row's order. A card feeding both halves of one shows its line once.
+static func conjunction_lines(ab: Ability) -> PackedStringArray:
+	var out := PackedStringArray()
+	var feeds := conj_feeds(ab)
+	if feeds.is_empty():
+		return out
+	var m := _battle_consts()
+	var table: Dictionary = m.get("CONJUNCTIONS", {})
+	var info: Dictionary = m.get("STATUS_INFO", {})
+	for cid in table:
+		var pair: Array = table[cid]
+		if feeds.has(String(pair[0])) or feeds.has(String(pair[1])):
+			out.append("Conjunction: %s (%s + %s)" % [String(info[cid][0]), String(info[pair[0]][0]),
+				String(info[pair[1]][0])])
+	return out
 
 
 # ---------- BATCH CL §1 — THE VALUE RESOLVER ----------

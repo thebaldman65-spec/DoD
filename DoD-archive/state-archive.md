@@ -17,6 +17,34 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KV — 2026-12-02, FROM `docs/state.md` AS KU LEFT IT (`91dbd87`)
+
+*Five closed items — FOUND AT KU's draft-label item, closed by KV's build, and its reader's item, a process record, first; then THE PLAYTEST'S OTHER FINDINGS' pilot item, answered at JZ, and its deck item, closed; then THE CLASS MERGE's Channel item, answered at JZ — archived because the state stood 5.48 KiB under its ceiling, which does not move (`docs/reports/KV.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KV — *each word for word as it stood, with what closed it*
+
+*From FOUND AT KU AND NOT FIXED — built at KV (the designer's *Yes, label next*):*
+- **THE DRAFT LABEL DID NOT SHIP WITH THE SECOND CONJUNCTION**, as ruled (HS §3e): put to the designer (KU's item 7).
+
+*From FOUND AT KU AND NOT FIXED — a process record, taken in KU's own run (as KA's was archived):*
+- **THE BLOCKS' READER REPLIED AFTER THE FIRST LANE EDIT** (Lane A's order); every finding was taken before the run.
+
+*From THE PLAYTEST'S OTHER FINDINGS — answered at JZ, accepted as taken (JY's ruling 1); the decision stands in CLAUDE.md's ceiling block (IV §0.1):*
+- **THE PILOT ENDED AT IV, AND `CLAUDE.md` TAKES NO INDEX (IV §0.1, the designer's)**: three reports, one answer — a bounded read
+  was a sufficient one — and the other file's question closed by IU §2's count (THE SHAPE RECON, below). The close-read is kept as
+  the batch's own (the index section). **The ceiling stays on this file — 520 KiB since JS §0, 440 from JJ §1 — and its restatement on the read was never ruled.** *(answered at JZ — accepted as taken, JY's ruling 1)*
+
+*From THE PLAYTEST'S OTHER FINDINGS — closed: the deck graded (THE BARGAIN DECK's GRADES), the fallen hero built at JD and JE, the crest pool ruled at JG (THE CREST POOL):*
+- **THE DECK IS CLOSED AT TWENTY-FIVE (JC §0.1), AND THE QUEUE IT DISPLACED COMES BACK**: Ambushed a 4, Outpaced and Porous 2s, Fractured a 1, the deck 1×7, 2×7, 3×4, 4×3, 5×4, every one graded. **The fallen hero is ruled and built at JD and sized at JE, and the crest pool is read out at JF and ruled at JG** (THE CREST POOL, above).
+
+*From THE CLASS MERGE — accepted as taken at JZ (JY's ruling 1):*
+- **AND THE ONE OPEN QUESTION INSIDE CHANNEL IS A RULING, NOT MACHINERY: there is no `is_spell`
+  flag on `Ability`.** *(accepted as taken at JZ — spell damage is not physical, JY's ruling 1)* The available partition is `dmg_type` — *arcane / nature / shadow / holy /
+  physical / fire / frost* — so *spell damage* has to mean *not physical*, or Channel pays into
+  `dmg_bonus` and buys the basic attack with it.
+
+---
+
 ## ARCHIVED AT KU — 2026-12-02, FROM `docs/state.md` AS KT LEFT IT (`193ef79`)
 
 *Nine closed items — THE FOUR OTHER CONJUNCTIONS' Seize bullet, built, first; then, in the file's order, six of FOUND AT KA, JW, JT, JJ, JI and GY that KT's close-read listed safe, FOUND AT JJ's dice record (KU's close-read) and THE DRAFT AUDIT's boss-channel item, answered at JZ — archived because the state stood 6.26 KiB under its ceiling, which does not move (`docs/reports/KU.md`). Each one's way back stands in it.*

@@ -2590,9 +2590,10 @@ the block left out, spend what they were paid.
   designed — **RULED, NOT BUILT** (`docs/state.md`; *Marrowfire* and *Contagion* replaced *Breach* and *Blight* in the
   record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
   hero lays on an enemy, by class, with its readers, its re-application rule, its duration and its `DEBUFF_IDS` row — and
-  **the next conjunction, its halves and its class pair are the designer's, decided on it**. The draft label naming a
-  card's conjunction ships with the second and third — RULED, NOT BUILT (owed with Seize by its own reason; not built at
-  KU, and put to the designer — `docs/state.md`, KU's RULINGS OWED, item 7).
+  **the next conjunction, its halves and its class pair are the designer's, decided on it**.
+  **The draft label naming a card's conjunction is built** (KV, the designer's *Yes, label next*): every draft card that feeds
+  one shows its recipe (`Classes.conjunction_lines`) — a card that lays an ingredient where none stands, or a rider that does
+  (Stalking Horse on one striker in six) — held to a driven census (`check_kv` §2).
 - **WHAT A CONJUNCTION DOES TO ITS BODY AS IT FORMS GOES THROUGH THE STATUS DOOR (KU, Seize's lost turn).** Its own half,
   where it is a status, is laid at `_apply_status` the moment it forms (`battle.FORM_LAYS`, `_conj_form_rider`), so every
   rule that door keeps — a boss's immunity until Broken, Ironclad — holds for it with no second copy; it is the landing of the
@@ -3036,7 +3037,7 @@ was written. No meter is ungoverned. meter | what governs it | where the governo
 ## STANDING REFERENCE — THE COMPUTED BLOCK: ONE BUILDER FOR EVERY STATIC SURFACE, AND THE THIRD COPY THAT STAYS (Batch CK §1, IH §5)
 **`Classes.computed_block(ab, attack, resource)` IS THE ONLY BUILDER OF AN ABILITY'S NUMBERS FOR
 A STATIC SURFACE, AND EVERY STATIC SURFACE SHARES IT.** It emits damage (with school, Break damage and hit
-count), heal, cost, cooldown, initiative and **Perfect**. Its callers:
+count), heal, cost, cooldown, initiative and **Perfect** — and, since KV, the recipe of each conjunction the card feeds. Its callers:
 - **The DRAFT CARD** (`map_screen._offer_card`) — passes `attack = 0`, so it prints the
   ability's **scaling percentage** ("Damage: 35% of Attack (Frost)   BD: 10").
 - **The ABILITY HOVER** (`Run.ability_hover` — the hero sheet's chip tooltip until IH §3, moved at IH §5 with
@@ -5392,6 +5393,9 @@ READ HERE THAN TO REDISCOVER.**
 · **AND A FOURTH DOOR, FOUND IN PLAY: A CARD WHOSE ARM READS NO TARGET IS ON THE HERO TURN'S NO-TARGET LIST (HL §1).**
   `_player_turn` sends every other `special` to the enemy picker, so a self-cast missing from it asks for an enemy its
   handler never reads — Preparation and nine more did until HL. `check_hl` §1e derives the population every battery.
+· **AND A CARD THAT FEEDS A CONJUNCTION IS NAMED IN `Classes.conj_feeds` (KV).** Its `applies_status` field names the
+  ingredient, or `CONJ_FEEDS` does — a handler's write, a primed board's, a rider's; `check_kv` §2 drives every card and reds on
+  one that lays an ingredient where none stands and is not named, so its draft card would hide the recipe.
 · **AND EVERY STATUS THE HEROES LAY ON AN ENEMY IS IN ONE OF TWO LISTS (GM §3).** `_dispellable_buffs` is DERIVED
   from absence in both, so an enemy-side status in neither is one a Mage's Dispel strips — and Dispel's own text
   strips only BENEFICIAL effects from an enemy. An affliction goes in `DEBUFF_IDS`; a MARK, or other work of the

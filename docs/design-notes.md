@@ -4,6 +4,21 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The draft label (Batch KV) — 2026-12-02
+
+**Why now.** It was ruled to ship with the second and third conjunctions, because with one recipe there was nothing to look up.
+With two there is — Chilled feeds both — and the draft is where a player decides what to build toward.
+
+**Why the riders are labelled.** A synergy the draft card does not show is a coincidence, not a design (DH). Immolate and
+Hoarfrost Armor lay their ingredient on whatever strikes their holder, and Stalking Horse a Cripple on one striker in its six-step
+cycle, which is exactly how a player would build a Rupture or a Seize around them. What a rune, a talent or an engine adds is not
+the card's, and a card whose own cast lays nothing, which only makes another card's landing land twice (Downwind), feeds nothing
+of its own.
+
+**Why the recipe, in the block's own form.** *Conjunction: Rupture (Burn + Chilled)* names the result and both halves, reads like
+the lines above it (*Damage: …*, *Cooldown: …*), and is the same line on every card that feeds it — no verb to misread, no
+pronoun, every name off the game's data.
+
 ## Seize: the second conjunction (Batch KU) — 2026-12-02
 
 **Why a lost turn is laid as the game's one Stun.** The design says the target loses its turn; the Stun already costs exactly

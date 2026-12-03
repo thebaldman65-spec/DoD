@@ -2122,7 +2122,8 @@ func _offer_card(cards: VBoxContainer, card_name: String, chosen: bool, on_press
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cards.add_child(text)
 	# BATCH CK §1 — THE COMPUTED BLOCK. Damage, Break damage, cost,
-	# cooldown, initiative and PERFECT, under the description, on the one
+	# cooldown, initiative and PERFECT — and since KV the conjunctions the card
+	# feeds (`Classes.conjunction_lines`) — under the description, on the one
 	# screen whose whole purpose is comparing cards. It is a SECOND LABEL
 	# rather than more text in the first, in a cooler tint, because the
 	# authored sentence and the computed figures are different kinds of

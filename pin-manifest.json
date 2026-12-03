@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2503,
-  "source": 1494,
+  "total": 2512,
+  "source": 1497,
   "other": 372,
-  "document": 637
+  "document": 643
  },
  "floor": {
-  "pins": 2503
+  "pins": 2512
  },
  "falls": [],
  "source_residency": {
   "narrow": 49,
-  "code": 925,
+  "code": 928,
   "absent": 336,
   "runtime": 117,
   "unresolved": 6,
@@ -14471,6 +14471,105 @@
    "k": "literal",
    "how": "derived",
    "g": "check_ku.gd#404"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s3_place",
+   "h": "scripts/map_screen.gd",
+   "n": "Classes.computed_block(ab, 0, res_name)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#321"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s3_place",
+   "h": "scripts/run_state.gd",
+   "n": "Classes.computed_block(ab, int(cfg.get(\"attack\", 100)),",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#321"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s3_place",
+   "h": "scripts/run_state.gd",
+   "n": "Classes.computed_block(now, 0, res)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#321"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#345"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "CLAUDE.md",
+   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#344"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "docs/master.html",
+   "n": "Conjunction: Rupture (Burn + Chilled)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#342"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "docs/master.html",
+   "n": "Every draft card that feeds a conjunction names it",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kv.gd#342"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "CLAUDE.md",
+   "n": "The draft label naming a card's conjunction is built",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kv.gd#346"
+  },
+  {
+   "s": "check_kv.gd",
+   "fn": "_s5_record",
+   "h": "CLAUDE.md",
+   "n": "card's conjunction ships with the second and third — RULED, NOT BUILT",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kv.gd#346"
   },
   {
    "s": "test_batch_ah.gd",
