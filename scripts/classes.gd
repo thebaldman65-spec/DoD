@@ -5974,7 +5974,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack01", "special": "downwind",
 				"perfect_id": "", "perfect_text": "",
-				"description": "For {=Battle.DOWNWIND_TURNS} turns the wind carries it: every\nharmful effect any hero lands on an\nenemy is copied onto a SECOND enemy,\npreferring one that does not have it.\nA snare and Vendetta's lock are never\ncopied. His engine, fed by every hero."})
+				"description": "For {=Battle.DOWNWIND_TURNS} turns the wind carries it: every\nharmful effect any hero lands on an\nenemy is copied onto a SECOND enemy,\npreferring one that does not have it.\nA snare, Vendetta's lock and a Frostbind\nare never copied. His engine, fed by\nevery hero."})
 		# AXIS: spending the breadth. It DELIBERATELY FIGHTS HIS OWN PASSIVE —
 		# what Trapper spent the fight building is what this eats — and that
 		# tension is the point of the card rather than a cost to be smoothed

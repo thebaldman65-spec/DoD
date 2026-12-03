@@ -4,6 +4,17 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Downwind leaves a Frostbind alone (Batch KW) — 2026-12-02
+
+**Why refused, not routed.** A Frostbind is two bodies on one chain, and a copy is one body. Routing it meant deciding which
+body the copied end binds to, and every answer authored something the card never said: a one-way bond, a second chain, or a
+third body on a two-body chain. Refusing it is the rule's own answer for a card's bookkeeping (the snare, the lock), and it was
+the designer's ruling.
+
+**Why at the card and not at the door.** The snare and the lock are refused where their cards lay them, with the carry held
+around the lay, and the door still carries either when anything else lays it. Frostbind's binding is refused the same way, so
+the three are one rule in one place; a refusal by name at the door would have been a second mechanism for the same thing.
+
 ## The draft label (Batch KV) — 2026-12-02
 
 **Why now.** It was ruled to ship with the second and third conjunctions, because with one recipe there was nothing to look up.

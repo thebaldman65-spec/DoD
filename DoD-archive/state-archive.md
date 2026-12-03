@@ -17,6 +17,86 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KW — 2026-12-02, FROM `docs/state.md` AS KV LEFT IT (`9c322ae`)
+
+*12 closed matters, in the state's own order — KI's RULINGS OWED, item 0; FOUND AT KU AND NOT FIXED; FOUND AT KT AND NOT FIXED; FOUND AT KS AND NOT FIXED; FOUND AT KR AND NOT FIXED; FOUND AT KH AND NOT FIXED; FOUND AT KF AND NOT FIXED; FOUND AT KB AND NOT FIXED; FOUND AT JW AND NOT FIXED; FOUND AT JH AND NOT FIXED; RULED AND NOT BUILT; FOUND AT HT AND NOT FIXED, its census item's three closed clauses — archived because the state stood 3.54 KiB under its ceiling, which does not move (`docs/reports/KW.md`). Each one's way back stands in it; FOUND AT JV's pointer to FOUND AT JW's item went with it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KW — *each word for word as it stood, with what closed it*
+
+*From KI's RULINGS OWED, item 0 — built at KJ from the designer's picks (KJ's RULINGS OWED holds the build); the heading stays:*
+0. **THE ENEMY HALF — BUILT AT KJ, as the designer picked it (`RECORD_KJ.md`; KJ's RULINGS OWED) — a health band, the attack at its role's figure (A2), the tier the `power` field itself; as it was ruled at KI (the designer's, 27 November, `RECORD_KI.md` in KI's work folder):** The ask: *"id like
+   to see the enemies abilites have some more depth, mechanics that the player has to play around. i think all enemies should be
+   categorized in tiers that determine their power and ability count ... weaker enemies may have only a basic attack where as tougher
+   ones could have 3 ... make sure the enemies within the packets share synergy across their abilities"*. Its premise that fights
+   are set packets is false — a fight is one of `Run.THEMES`' twelve role recipes filled from its zone's kinds to a power budget — and
+   was said so before four questions were put with their options: synergy **"Combos per recipe"** (each recipe a combo tied to its
+   roles); the ability count **"Spends count"** (tier 1 a basic attack only, tier 2 basic + 1, tier 3 basic + 2, a Malice spend
+   taking a slot); a tier sets **"Cost and stat band"** (the builder's cost, replacing `power`, and a health and attack band, its
+   figures to come before the designer with options); elites and bosses **"Above the tiers"** (an elite three abilities and a spend,
+   each boss its own kit). **What stays the designer's before a batch builds it**: every kind's tier, the bands' figures, each
+   recipe's combo and each kind's abilities, chosen from options.
+
+*From FOUND AT KU AND NOT FIXED — decided and kept at KU; nothing owed:*
+- **THE LOG's *seizes the opening* (Opportunist) is a verb, not a name**; reported, kept.
+
+*From FOUND AT KT AND NOT FIXED — a dice record, superseded by every recon since:*
+- **THE SEEDED ROADS HELD; `check_gj`'s DRAW MOVED** (recon 1): `check_gp`, `check_go`, `check_gf`, `check_gv` and `check_fh` read at
+  KS's counts; `check_gj`'s carried red reads +170 / 190 where KS's read +166 / 186 — the end boss declares its Edict, and with the
+  Edict out of the data it reads KS's (`logs/gj/` in KT's work folder).
+
+*From FOUND AT KS AND NOT FIXED — a dice record of KS's run; KT's Edict moved `check_gj`'s draw since:*
+- **THE SEEDED ROADS THAT FIELD THE TITAN DID NOT RE-ROLL, BECAUSE HE NEVER ACTED ON THEM**: `check_gp`'s and `check_gv`'s logs
+  name him and read as at KR's run of record but for leak counts and runtimes, and neither holds a Glacier Fist or an Entomb;
+  `check_gj`'s and `check_cm_live`'s carried reds read KR's FAIL text. A road on which he strikes would re-deal.
+
+*From FOUND AT KR AND NOT FIXED — a re-roll's record, its figures superseded by every recon since:*
+- **EVERY SEEDED ROAD THAT MEETS THE SCARLANDS' BOSS RE-ROLLED** (KR's recon 1, `logs/r1out` in KR's work folder): the Verdict
+  strikes every ally and the Tyrant is Overheated while it is declared, so every die after the first Tyrant fight a road meets
+  moves. `check_gp`'s row fell 452 → 441 (its road reads as KQ's, entry for entry, until the first blow on the Overheated Tyrant;
+  its no-engine arm walked 31 battles where KQ's walked 29 and was offered 45 cards where KQ's was offered 56, one check a card;
+  both arms to zone 3 slot 17, no failure); `check_gj`'s carried red reads +166 / 186 where KQ's read +179 / 199, the Bell still
+  on its road; `check_go` and `check_cm_live` read as KQ's.
+
+*From FOUND AT KH AND NOT FIXED — TO WATCH IN PLAY holds the roster's change; the sweep's tie stands in `docs/reports/KH.md`:*
+- **THE SCARLANDS CHANGED TOO** (the fresh reader's M1): the Orc Whelp and the Orc Totemist, the Forest's alone before KH, stand in
+  the Scarlands for the first time, and the Rot Behemoth and the Grave Totem left it; its sweep at budget 12 read 30 and 38 wins of
+  50 on HEAD's and KH's trees — a tie by IP §0.4's rule (about 1.7 standard errors). TO WATCH IN PLAY holds it.
+
+*From FOUND AT KF AND NOT FIXED — a process record; the practice now keeps every reader out of the player's folder:*
+- **THE BLOCKS' READER READ THE DESIGNER's PLAYTEST READOUTS IN THE LIVE USER FOLDER** (read, never written; the player's
+  files are hashed at the open and re-hashed at the close, the report's readings). Two it cites, both debug-touched, confirm the premise: in the Drowned Barrow four of twelve composed nodes held no
+  Barrow kind and every elite and mini-boss node held the Orc Chief; in the Frozen Plains two fight nodes held no Frozen Plains
+  kind. KF's own rule is md5 only, and the reader was not told so.
+
+*From FOUND AT KB AND NOT FIXED — a process record of KB's premise table; nothing owed:*
+- **THE RECORD's AND KB's OWN PREMISES: SEVEN DEPARTURES** (the report's premise table, rows 5, 7, 8, 11–14): armour cuts every blow by the same share, not arrows more (PARTLY); Read the Tell reads a declaration and pays nothing for a kill before it (PARTLY); a status does count down at its bearer's own turn start, as guessed, but the cost drawn from it is false — a gap stretches the Hunter's own buffs (the status clock left as it is, message 6); Holy's list is `SPEC_DRAFT_POOLS` and the Last Rites grants Resurrection, not Heal (KB's own brief, FALSE); and two that correct KA's cores recon, which stands in KA's work folder as fact — the tallest class-selection card is the Sharpshooter's, not the Bastion's, and a per-hit rule counts at the strike loop, not at the damage door.
+
+*From FOUND AT JW AND NOT FIXED — a runtime record superseded at JX and since; FOUND AT JV's pointer to it goes with it:*
+- **`check_jv` §1 LISTS THE BARROW TOO** (the blocks' reader): it lists every roster `ZONE_DEFS` names and every zone boss's escort, so roster 6 and a fifth boss widen it — 1,344 lists at JW's recon where JV's pre-run read 1,050 — while JU's four leaving rosters 1 and 3 shrink the old lists by more than the new ones add: 215,809 warbands in the whole walk where JV's read 235,519, and the gate 49 s where it took 54 (its §1 18.1 s against 19.1); `check_jr` §1 and `check_js` §1 list rosters 1 to 3 and 1 to 5, which the four leaving made smaller. *Since JX the two replay the tags as they stood before the fold (`Gate.rosters_before_jx`), and `check_jv` lists the four rosters `ZONE_DEFS` names.* **The record's *two new kinds slow them* did not hold**: the two stand in roster 6 alone.
+
+*With it, FOUND AT JV's first item's pointer to it, word for word:* (FOUND AT JW names the lister roster 6 widens)
+
+*From FOUND AT JH AND NOT FIXED — a process record of JH's cut; `CLAUDE.md` stands far under its ceiling:*
+- **CLAUDE.md's CUT CAME IN UNDER 6 KiB (JH §3)**: 5,094 B. The next-nearest closed block, named and not cut: `## STANDING DESIGN RULE — A RUNE'S COST MAY BE BOUGHT BACK, AND PAYING FOR THAT IS THE DECISION` (2,246 B), its case retired at ET §1 and its node deleted at FX; its ES §3 bullet holds live facts (`test_runes.COST_WITHOUT_A_TERM`, `anchor`'s −10 Speed), which travel with it.
+
+*From RULED AND NOT BUILT — built at KW (the designer's *Yes, Frostbind next*):*
+- **A COPIED FROSTBIND IS REFUSED, NOT ROUTED — RULED, NOT BUILT (HV's ruling 2, answered in HX's brief).** HX changed no game
+  code. The build is one condition in Downwind's carry, and the card's words owe it a third noun beside the snare and Vendetta's
+  lock (the designer's). Until it is built a copied Frostbind is carried as a chip with no partner, which counts for every
+  breadth reader.
+
+*From FOUND AT HT AND NOT FIXED, its census item's three closed clauses — a Downwind copy of Ruin routed through `_gain_ruin` at HV §2 (`check_hv` §2e); the bare copies ruled at HV §2 — the snare and the lock not carried, the Ruin stack and the poison routed — and the Frostbind refused at KW; the chip tags re-tagged at HU §4:*
+…a Downwind copy of
+  Ruin can skip a detonation, …
+…Downwind's bare copies (a partner-less Frostbind, a
+  poison without `_apply_poison`'s stamps, a second permanent taunt off Vendetta, a second spring off Snare Trap — **ruled at
+  HV §2: the snare and Vendetta's lock are not carried, the Ruin stack and the poison take their route, the Frostbind is owed a
+  ruling**), …
+…~~two shared chip tags~~ (**re-tagged at HU §4**, with eleven
+  more the sweep found) …
+
+---
+
 ## ARCHIVED AT KV — 2026-12-02, FROM `docs/state.md` AS KU LEFT IT (`91dbd87`)
 
 *Five closed items — FOUND AT KU's draft-label item, closed by KV's build, and its reader's item, a process record, first; then THE PLAYTEST'S OTHER FINDINGS' pilot item, answered at JZ, and its deck item, closed; then THE CLASS MERGE's Channel item, answered at JZ — archived because the state stood 5.48 KiB under its ceiling, which does not move (`docs/reports/KV.md`). Each one's way back stands in it.*

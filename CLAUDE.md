@@ -5154,9 +5154,9 @@ exactly the inverted card, and it would still read fine on the tooltip.
     (`battle._carry_withheld`; a card that lays its own bookkeeping through the door holds it too), and **a copy that
     skipped its original's route now takes it** — a Ruin stack through `_gain_ruin` (it primes; a Covenant takes its
     share), a poison with `_apply_poison`'s stamps. **The rule names a third, Frostbind, and the
-    designer ruled its copy REFUSED, not routed (HX §0) — RULED, NOT BUILT**: HX changed no game code, so a copied Frostbind is
-    still carried as a chip with no partner, and the batch that builds the refusal owes the card its words for it (the
-    designer's). **The Covenant half of the Ruin route is KEPT (HX §0, ruled)**: every hop is a card doing what its own text
+    designer ruled its copy REFUSED, not routed (HX §0) — built (KW)**: its binding is laid with the carry held off, as the
+    lock and the snare are, so a Frostbind cast beside a Downwind binds its two and no third, and Downwind's card names it
+    beside them. **The Covenant half of the Ruin route is KEPT (HX §0, ruled)**: every hop is a card doing what its own text
     says and the chain is bounded — FC §2's test — so narrowing the route to the arming alone would be four lines of
     special-casing to stop two cards combining as written.
 

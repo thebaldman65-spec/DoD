@@ -17,10 +17,10 @@
 #   §5   The rule recorded where the rules live.
 #   §9   The player's files are as this gate found them.
 #
-# What it cannot assert, said so it is not mistaken for coverage: a Frostbind's copy, which is
-# still a chip with no partner — the brief routed it and the rule names it a binding, and which
-# body a copied end binds to is owed a ruling (printed below, never asserted). `Run` is fetched
-# off the tree, never named.
+# What it cannot assert, said so it is not mistaken for coverage: a Frostbind cast beside a
+# Downwind, whose binding its card lays with the carry held off — refused, not routed, as ruled
+# (`check_kw` holds it). Laid through the door a Frostbind is an affliction and §2a asserts it
+# carried; the copy's missing partner is printed below. `Run` is fetched off the tree, never named.
 extends SceneTree
 
 const Gate = preload("res://gate_fixture.gd")
@@ -213,13 +213,14 @@ func _s2a_every_affliction() -> void:
 		pop.size(), (BattleUnit.DEBUFF_IDS as Array).size(), str(left_out)])
 	ok(pop.size() >= 25, "§2a: the population read %d afflictions" % pop.size())
 	ok(missed.is_empty(), "§2a: Downwind did not carry %s" % str(missed))
-	# Frostbind, recorded and not asserted: the copy is still a chip with no partner (owed a ruling).
+	# A Frostbind laid through the door, recorded: an affliction there, so it is carried with no partner; its card's cast
+	# holds the carry off and copies none (refused, not routed — `check_kw` §1).
 	_wipe_all(s)
 	s._apply_status(hunter, "downwind", 4)
 	var fa: BattleUnit = _foes(s)[0]
 	s._apply_status(fa, "frostbind", 3, 0, 0, _hero(s, "mage"))
 	var fcopy: Array = _others_with(s, fa, "frostbind")
-	print("    [record] a carried Frostbind: %d copies, partner %s — owed a ruling, not asserted" % [fcopy.size(),
+	print("    [record] a Frostbind laid through the door: %d copies, partner %s — its card's cast copies none (check_kw)" % [fcopy.size(),
 		str(fcopy.map(func(f): return String(f.get_status("frostbind").get("partner", "")))) ])
 	await _clear(s)
 

@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2512,
-  "source": 1497,
-  "other": 372,
-  "document": 643
+  "total": 2526,
+  "source": 1506,
+  "other": 374,
+  "document": 646
  },
  "floor": {
-  "pins": 2512
+  "pins": 2526
  },
  "falls": [],
  "source_residency": {
-  "narrow": 49,
-  "code": 928,
+  "narrow": 50,
+  "code": 936,
   "absent": 336,
   "runtime": 117,
   "unresolved": 6,
@@ -14570,6 +14570,160 @@
    "k": "literal",
    "how": "derived",
    "g": "check_kv.gd#346"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s3_the_positive_half",
+   "h": "scripts/battle.gd",
+   "n": ":\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#186"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s3_the_positive_half",
+   "h": "scripts/battle.gd",
+   "n": "frostbind",
+   "p": "-",
+   "r": "narrow",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kw.gd#187"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s3_the_positive_half",
+   "h": "scripts/battle.gd",
+   "n": "if not _downwind_spreading and not _carry_withheld",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#185"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s4_the_words",
+   "h": "docs/master.html",
+   "n": "and a Frostbind chains only the two enemies it was laid on",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#208"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s5_the_record",
+   "h": "docs/state.md",
+   "n": "A COPIED FROSTBIND IS REFUSED, NOT ROUTED — RULED, NOT BUILT",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#218"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s5_the_record",
+   "h": "CLAUDE.md",
+   "n": "a copied Frostbind is still carried as a chip with no partner",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#216"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s5_the_record",
+   "h": "CLAUDE.md",
+   "n": "its binding is laid with the carry held off",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#216"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s5_the_record",
+   "h": "docs/state.md",
+   "n": "its last item, the copied Frostbind's refusal, is built",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#218"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "\t\t\"frostbind\":\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#222"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "\t\t\"resonant_field\":",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kw.gd#223"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "_apply_status(fb_first, \"frostbind\"",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kw.gd#226"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "_apply_status(fb_second, \"frostbind\"",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kw.gd#227"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "_carry_withheld = false",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kw.gd#228"
+  },
+  {
+   "s": "check_kw.gd",
+   "fn": "_s6_the_source",
+   "h": "scripts/battle.gd",
+   "n": "_carry_withheld = true",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kw.gd#225"
   },
   {
    "s": "test_batch_ah.gd",

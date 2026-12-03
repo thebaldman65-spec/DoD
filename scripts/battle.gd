@@ -381,7 +381,7 @@ const STATUS_INFO := {
 	"reacquire": ["Reacquire", "Rq", Color(0.90, 0.65, 0.25), "Named quarry: leaving this enemy\nBANKS his Focus instead of clearing\nit, and coming back gives it over."],
 	"fault_line": ["Fault Line", "FL", Color(0.80, 0.55, 0.20), "Reading the fault: while his Focus\nstands ABOVE the conversion point,\nevery attack he lands also deals\nBreak damage."],
 	"stalking_horse": ["Stalking Horse", "Hs", Color(0.60, 0.80, 0.45), "Playing the stalking horse: enemies\nare drawn to swing at him, and each\nattacker takes a DIFFERENT affliction."],
-	"downwind": ["Downwind", "Wd", Color(0.55, 0.85, 0.55), "Downwind of the pack: every harmful\neffect any hero lands on an enemy is\ncopied onto a second one. A snare\nand Vendetta's lock are never copied."],
+	"downwind": ["Downwind", "Wd", Color(0.55, 0.85, 0.55), "Downwind of the pack: every harmful\neffect any hero lands on an enemy is\ncopied onto a second one. A snare,\nVendetta's lock and a Frostbind are\nnever copied."],
 	"frostbite": ["Frostbite", "Fb", Color(0.45, 0.70, 0.95), "Frostbitten: healing received\nreduced by 50%."],
 	"stabilized": ["Stabilized", "St+", Color(0.55, 0.68, 0.95), "Grounded resonance: takes less\ndamage (10% per stack consumed)."],
 	"overcharged": ["Overcharged", "OC", Color(0.8, 0.5, 1.0), "Overcharge is spent for this\nbattle — the storm has no feeding\nleft in it."],
@@ -770,8 +770,9 @@ var _downwind_spreading := false
 # designer). A status that is a card's bookkeeping — a binding, a slot, a counter the card reads —
 # is laid with this held, and the carry leaves it alone: a copy would be a second instance of a
 # thing the card counts, which is never what the card meant. Vendetta's lock (one enemy, for the
-# fight) and Snare Trap's snare (a trap slot `trap_count` counts) are laid so. Set and cleared
-# around the one `_apply_status` call each card makes, so it never outlives the lay.
+# fight), Snare Trap's snare (a trap slot `trap_count` counts) and Frostbind's binding (two bodies,
+# each the other's partner) are laid so. Set and cleared around the lays each card makes — one, or
+# Frostbind's two — so it never outlives them.
 var _carry_withheld := false
 # BATCH HV §2 — WHAT `_apply_poison` STAMPS ON A POISON AFTER IT LANDS (sticky, its full
 # duration), held while it lays the stacks so the carry's copy takes them too: a copy routed
@@ -17161,10 +17162,10 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 				# lays a status without it, so the copy carrying it was the anomaly.
 				#
 				# **C (HV §2) — AND NOTHING THAT IS A CARD'S OWN BOOKKEEPING IS CARRIED AT ALL**: the
-				# condition above reads `_carry_withheld`, held by Vendetta's lock and Snare Trap's
-				# snare as each is laid (see the flag). A Frostbind is a binding too, and is still
-				# carried as a chip with no partner — the brief routed it, and which body a copied end
-				# binds to is owed a ruling (`docs/reports/HV.md` §2c).
+				# condition above reads `_carry_withheld`, held by Vendetta's lock, Snare Trap's
+				# snare and Frostbind's binding as each is laid (see the flag). A copied Frostbind was a
+				# chip with no partner; HV §2c put it to the designer, who ruled it refused, not routed
+				# (HX §0) — built at KW.
 				var dw_turns := ORDINARY_FREEZE_TURNS if id == "frozen" else turns
 				# **BATCH HV §2 — A COPY TAKES THE ORIGINAL'S OWN ROUTE (ruled), as A took the hold's.**
 				# A Ruin stack goes through `_gain_ruin`, the one door a stack is meant to arrive by: a
@@ -24794,8 +24795,13 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				# honestly rather than leaving a half-bond pointing at a body
 				# that is no longer bound. `_frostbind_partner` is THE ONE answer
 				# to "who is this chained to" and every reader goes through it.
+				# THE BINDING IS THE CARD's OWN BOOKKEEPING, SO DOWNWIND LEAVES IT ALONE (HV §2c's ruling, the
+				# designer's, answered in HX's brief: refused, not routed). A copy was a third body on a two-body
+				# chain, bound to nobody. Held around both lays, as the snare's and the lock's are.
+				_carry_withheld = true
 				_apply_status(fb_first, "frostbind", fb_turns, 0, 0, attacker)
 				_apply_status(fb_second, "frostbind", fb_turns, 0, 0, attacker)
+				_carry_withheld = false
 				var fb_st1 := fb_first.get_status("frostbind")
 				if not fb_st1.is_empty():
 					fb_st1["partner"] = fb_second.unit_name
@@ -25317,7 +25323,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_apply_status(attacker, "downwind", dw_turns)
 			_sfx("heal", -9.0, 0.7)
 			_message("%s puts the field downwind" % attacker.unit_name)
-			_log("%s: Downwind — for %s every harmful effect any hero lands is copied onto a second enemy (never a snare, nor Vendetta's lock)" % [
+			_log("%s: Downwind — for %s every harmful effect any hero lands is copied onto a second enemy (never a snare, nor Vendetta's lock, nor a Frostbind)" % [
 				attacker.unit_name, _laid_words(attacker, dw_turns)], "#70d878")
 		# CULL — HARVEST'S YIELD, THE FIELD'S DAMAGE. It shares `_harvest_yield`
 		# with Harvest so the two can never disagree about what a sticky poison
