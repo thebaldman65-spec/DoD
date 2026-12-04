@@ -16,8 +16,8 @@
 #   §3  `master.html` STATES WHAT THE GAME IS: the seven fire-and-ice sentences HR §4h found,
 #       each held to the code fact that makes the corrected sentence true, and the copies the
 #       sweep found off the document (the glossary's Overburn, the Glacial Hold rule text).
-#       The designed conjunctions stay unbuilt: `CONJUNCTIONS` keeps its built rows (Rupture; Seize since KU; Marrowfire since KX;
-#       Foxglove, Contagion's re-cut, since KY).
+#       The designed conjunctions are built: `CONJUNCTIONS` keeps its built rows (Rupture; Seize since KU; Marrowfire since KX;
+#       Foxglove, Contagion's re-cut, since KY; Reckoning since KZ, the last of the five).
 #   §4  THE CENSUS'S TWO STRUCTURAL FACTS, driven rather than read: BROKEN is a meter state
 #       with a chip — an entry written around the status door, with no clock and no `src`,
 #       ended only by the recovery — and a WARRIOR HOLDING NO ENGINE lays statuses on an
@@ -544,16 +544,19 @@ func _s3_the_document() -> void:
 	# armor*, on the design pass of 2–3 December, after HU's re-cut to Sunder + Burn), so the table holds three and two stay designed.
 	# BATCH KY built Foxglove (Contagion re-cut to Poison + Mocked, the designer's *Venom builds*, 3 December), so the table holds
 	# four; Reckoning stays designed, and no status takes Contagion's old id — the re-cut took a name of its own.
+	# BATCH KZ built Reckoning (Ruin + Stunned, HU's re-cut, the designer's *The bill comes due*, 3 December), so the table holds
+	# five — HS §4's five, every one built — and Contagion's old id is still the one no status may take.
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
-	ok(conj.keys() == ["rupture", "seize", "marrowfire", "foxglove"] and info.has("rupture") and info.has("seize") and info.has("marrowfire")
-			and info.has("foxglove"),
-		"§3: `CONJUNCTIONS` holds %s — the built four are Rupture, Seize, Marrowfire and Foxglove, and the next is the designer's" % [conj.keys()])
+	ok(conj.keys() == ["rupture", "seize", "marrowfire", "foxglove", "reckoning"] and info.has("rupture") and info.has("seize")
+			and info.has("marrowfire") and info.has("foxglove") and info.has("reckoning"),
+		"§3: `CONJUNCTIONS` holds %s — the built five are Rupture, Seize, Marrowfire, Foxglove and Reckoning, and a sixth is the designer's" % [conj.keys()])
 	var built: Array = []
-	for cid in ["contagion", "reckoning"]:
+	# BATCH KZ — Reckoning's id is a built row now; Contagion's is the re-cut's old id, which no status may take.
+	for cid in ["contagion"]:
 		if info.has(cid):
 			built.append(cid)
-	ok(built.is_empty(), "§3: a status carries a designed, unbuilt conjunction's id: %s" % [built])
+	ok(built.is_empty(), "§3: a status carries a retired conjunction's id: %s" % [built])
 
 
 # ── §4 — THE CENSUS'S TWO STRUCTURAL FACTS ──────────────────────────────────

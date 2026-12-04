@@ -55,7 +55,8 @@ const KEPT_APART := [
 	["_use_item", "fortify", "the pouch is the party's — an item is used at a hero's turn and is no hero's card"],
 	["_use_item", "hexed", "the pouch is the party's — DI §2 left the Visage unstamped: the party uses items"],
 	["_bewitched_strike", "dazed", "an enemy laying it on an enemy under the charm — DI §2's ambiguous source"],
-	["_gain_ruin", "ruin_primed", "the Ruin engine's own clock, consumed as the bearer next acts"],
+	# BATCH KZ — the lay moved into `_prime_ruin`, the primer's one writer, which `_gain_ruin` and a forming Reckoning call.
+	["_prime_ruin", "ruin_primed", "the Ruin engine's own clock, consumed at the bearer's next turn start"],
 ]
 # §1 — A CLERIC's CLAUSE WITH A SOURCELESS CALL, ALLOWED ONLY WHILE IT IS DORMANT: {clause: the field that opens it}. The arm
 # exemption is the one inside `_resolve_special`; Blessed Vestments' ward is a helper the arm walk does not read.

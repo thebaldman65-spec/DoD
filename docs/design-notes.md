@@ -4,6 +4,31 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Reckoning: the fifth conjunction (Batch KZ) — 2026-12-04
+
+**Why Ruin + Stunned (the designer's *The bill comes due*).** HS §4 designed Reckoning as Ruin + Broken, and Broken is a meter
+(HU), so its Warrior's half had to be a status he already lays. Stunned is his, and in no other conjunction: every Warrior's
+Pommel Strike lays one, and every Hunter's Snare Trap springs one.
+
+**Why it primes, whatever the count.** The Occultist's payoff is the tenth stack's blast, which an ordinary fight rarely reaches
+(AX §0). A Stun is a turn the body cannot spend, and priming its Ruin as it forms cashes the mark on that turn. No number is new:
+the blast is the tenth stack's, at the bearer's next turn start as a primed Ruin's always was, and the stacks stay as they always
+have.
+
+**Why once, as it forms (Seize's timing).** What a conjunction does as it forms, it does once, through the status door
+(`FORM_LAYS`, KU). A primer standing already is not doubled — one blast, not two — and with no Occultist standing a primer would
+fizzle at the blast, so none is laid.
+
+**Why the primer carries no source (KZ's reading).** A tenth stack's primer is laid with none, and Reckoning's is the same primer
+through the same writer (`_prime_ruin`). So no hero's term reaches it (IL §1 keeps it apart from Sanctity's), and Downwind
+would carry it no more than a tenth stack's: its carry reads afflictions (`DEBUFF_IDS`), and the primer is none.
+
+**Why a sprung Reckoning blasts at once (KZ's reading).** A trap springs at its body's turn start, after that turn start has
+read the primer, and the Stun's lost turn ticks a one-turn primer away — so a Reckoning a spring made would never blast. The
+turn start reads the primer again below the springs (`_spring_primer_blast`), as Suffering's drip sits above the first read
+(BU): a primer laid in a turn start's own pass goes off in it, on the turn its Stun costs. A Reckoning Suffering's drip
+forms, above the first read, blasts at that read the same way.
+
 ## Foxglove: the fourth conjunction (Batch KY) — 2026-12-03
 
 **Why Poison + Mocked (the design pass, 3 December).** Contagion was Poison + Bleed, and Bleed is a meter (HU), so its Warrior's

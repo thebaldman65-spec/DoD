@@ -38,7 +38,7 @@ const CONTENT_AT_HEAD := {"abilities": "b40ad23bc9956e7e48f579d9a98b6da4", "tale
 # BATCH KJ — and the enemy rework's seven: four hexes the warband lays on a hero, three a body of it wears.
 const AUTHORED_SINCE := {"abilities": ["Forsake", "Read the Tell"], "statuses": ["forsaken", "black_rot", "noxious_fumes", "submerged",
 	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury",
-	"seize", "marrowfire", "foxglove"]}  # BATCH KU — Seize, the second conjunction, a status built after this gate landed; KX's Marrowfire, the third; KY's Foxglove, the fourth
+	"seize", "marrowfire", "foxglove", "reckoning"]}  # BATCH KU — Seize, the second conjunction, a status built after this gate landed; KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
 # BATCH KB — TWO CARDS RENAMED AND FOUR RUNE ROWS MOVED AFTER THIS GATE LANDED, PUT BACK (the designer's renames and the
 # conversion): the names read as JP's tree held them, both at once, and the rune rows as they stood, the two cores KB added out.
 const RENAMED_SINCE := {"Greater Heal": "Heal", "Heal": "Ministration"}

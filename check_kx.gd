@@ -39,7 +39,8 @@ const SCRATCH_RELICS := "user://kx_relics.json"
 # THE DESIGN's STEP, held here as the ruling (*the Sunder deepens one step*): one step a maker's turn.
 const DESIGN_STEPS := 1
 # BATCH KY — Contagion's re-cut was built as Foxglove, a name of its own: its old id still carries no row, so it stays listed.
-const STILL_DESIGNED := ["contagion", "reckoning"]
+# BATCH KZ — Reckoning is built (Ruin + Stunned), so its id carries a row and leaves the list; Contagion's old id stays.
+const STILL_DESIGNED := ["contagion"]
 const CEILING := 44
 # §7 — the name's own rows, and the near-misses KX's sweep named (BR §1; `docs/reports/KX.md`): *fire* and *arrow* sit inside it.
 const OWN_NAMES := ["glossary:Marrowfire", "glossary id:status_marrowfire", "status:Marrowfire", "status id:marrowfire"]
@@ -639,9 +640,10 @@ func _s8_record() -> void:
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	# BATCH KY — Contagion's re-cut is built as Foxglove, so the one still designed is Reckoning.
-	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Reckoning is designed")
+	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
+	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Reckoning is the fifth, built at KZ")
 		and not cblk.contains("Marrowfire becomes Sunder + Burn, pending the design pass"),
-		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built and the designed one is not")
+		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built, or that Reckoning is")
 	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
 	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT") and state.contains("MARROWFIRE BUILT AT KX")
 		and not state.contains("**Sunder + Burn, pending the design pass**"),

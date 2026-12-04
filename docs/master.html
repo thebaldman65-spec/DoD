@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-03 (Batch KY &mdash; Foxglove, the fourth conjunction)</b></p>
+<p align="right"><b>Last updated: 2026-12-04 (Batch KZ &mdash; Reckoning, the fifth conjunction)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -855,6 +855,14 @@ chips become one. Its Poison ticks when the Poison would, for every stack, and i
 stands &mdash; or on the body's own turn, after its Poison ticks, where no standing hero made it; a boss and a Broken body gain
 stacks too, and the chip shows the stacks. It lasts as long as the SHORTER of the two would have, and the other then stands alone
 with what it had left &mdash; a Poison with every stack the venom gave it. A cleanse lifts it whole.</td></tr>
+<tr><td>Reckoning</td><td><b>Ruin and Stunned, joined</b> (a second-degree conjunction; chip <b>Rn</b>):
+it forms the moment either lands on a body carrying the other, in either order, and the two
+chips become one. <b>The bill comes due</b>: as it forms, its Ruin is <b>primed</b> however few stacks it holds, so the Old
+Gods' blast goes off the next time the body's turn begins (at once, if it forms as that turn begins: a trap's spring or Suffering's drip), and the stacks
+stay; a Ruin primed already is not primed twice, and with no Occultist standing nothing is primed &mdash; the chip says which. Its Ruin still marks and its Stun still costs the
+turn, and a boss takes the Stun only once it is Broken, or from a Perfect Pommel Strike. It lasts as long as the SHORTER of the
+two would have &mdash; the Stun's, since Ruin never wears off &mdash; and the Ruin then stands alone with every stack. A
+cleanse lifts it whole.</td></tr>
 <tr><td>Poison</td><td>3% of the applier's Attack in nature damage per stack each turn
 (nature resists apply); stacks
 additively, and a new Poison refreshes the timer. Never ticks on the turn it lands. A Foxglove adds a stack on each turn of the
@@ -909,7 +917,7 @@ off — only Harvest, Cull, Requiem, Transference (which moves it to another ene
 away):
 +2% damage taken per stack; heroes striking the bearer heal 2% of damage dealt per
 stack (capped at 40%). Every TENTH stack it is PRIMED and detonates on the bearer's
-next turn — and the stacks SURVIVE the blast.</td></tr>
+next turn — and the stacks SURVIVE the blast. Joined with a Stun it makes a Reckoning, which primes it as it forms, however few stacks it holds.</td></tr>
 <tr><td>Psychosis</td><td>Madness: 50% each turn to turn on its own — attacking a fellow,
 or casting its helpful magic on the hero side instead. A boss REFUSES it until Broken —
 the Break meter is the key.</td></tr>
@@ -1013,7 +1021,7 @@ survive at 1 HP and the Cleric loses 1 Mercy. She must be holding one when it la
 <tr><td>Surge</td><td>+20% attack.</td></tr>
 <tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip; and a taunted Hollow Crown still issues its Royal Edict. Joined with a Poison it makes a Foxglove, and it taunts there as it does alone.</td></tr>
 <tr><td>Quick Draw</td><td>All abilities act 50% faster.</td></tr>
-<tr><td>Stunned</td><td>Loses their next turn. A Seize lays it as it forms.</td></tr>
+<tr><td>Stunned</td><td>Loses their next turn. A Seize lays it as it forms. Joined with a Ruin it makes a Reckoning, whose Ruin is primed as it forms &mdash; a Seize's Stun included.</td></tr>
 <tr><td>Shieldwall</td><td>+25% Block chance while the stance holds.</td></tr>
 <tr><td>Empower</td><td>+25% damage dealt.</td></tr>
 <tr><td>Exposed</td><td>Takes 15% more damage.</td></tr>
@@ -1068,11 +1076,12 @@ when that figure does, or when the body falls. <b>A warband body's passive chips
 <p><b>CONJUNCTIONS &mdash; two afflictions meeting on one body make a third.</b> A pair the game
 knows becomes ONE status with one chip, which says what it is made of: a status built from two
 is <b>second-degree</b>, from three <b>third-degree</b>, each stronger than the last &mdash; Rupture is a
-second-degree affliction. <b>Four are in the game:
-Rupture</b> (Burn + Chilled, above), <b>Seize</b> (Chilled + Cripple, above), <b>Marrowfire</b> (Sunder + Burn, above) <b>and
-Foxglove</b> (Poison + Mocked, above). Four rules hold for every one &mdash; worded below for Rupture; a Seize's Chill and Cripple
-are found, slow and weaken the same way, a Marrowfire's Sunder and Burn are found, cut and burn the same way, and a Foxglove's
-Poison and Mocked are found, tick and taunt the same way:</p>
+second-degree affliction. <b>Five are in the game:
+Rupture</b> (Burn + Chilled, above), <b>Seize</b> (Chilled + Cripple, above), <b>Marrowfire</b> (Sunder + Burn, above),
+<b>Foxglove</b> (Poison + Mocked, above) <b>and Reckoning</b> (Ruin + Stunned, above). Four rules hold for every one &mdash;
+worded below for Rupture; a Seize's Chill and Cripple are found, slow and weaken the same way, a Marrowfire's Sunder and Burn are
+found, cut and burn the same way, a Foxglove's Poison and Mocked are found, tick and taunt the same way, and a Reckoning's Ruin
+and Stun are found, mark and stun the same way:</p>
 <ul>
 <li><b>What it is made of still stands.</b> Every card that asks whether the body is Burning
 or Chilled finds both inside a Rupture, its chill's stacks still count and still slow, and
@@ -1116,11 +1125,19 @@ Poison's own ticks &mdash; so a boss and a Broken body gain stacks like any othe
 of a warband with Blood in the Water ignores it, and its chip says so. When it ends, a Poison left standing keeps every stack the
 venom gave it. Nothing lays a Mocked on a hero, so only an enemy carries
 one.</p>
+<p><b>Reckoning's own half is the bill come due</b>: as it forms &mdash; whichever of its Ruin and its Stun lands second, a
+Seize's Stun included &mdash; its Ruin is primed, however few stacks it holds, so the Old Gods' blast goes off the next time the
+body's turn begins &mdash; at once, if it forms as that turn begins (a trap's spring, Suffering's drip) &mdash; before the Stun
+takes that turn: the blast a primed Ruin sets off, and the heroes feast as they do on one. The
+stacks stay. It primes once, as it forms: a Ruin primed already is not primed twice, and with no Occultist standing nothing is
+primed, since the blast is the Occultist's. When the Stun is spent the Reckoning ends, and the Ruin stands alone with every stack. A boss
+takes a Stun only once it is Broken, or from a Perfect Pommel Strike, so only then does a Reckoning form on one. Nothing lays a
+Ruin on a hero, so only an enemy carries one.</p>
 <p>The combat log says when a conjunction forms (what landed on what, its degree, how long it
 lasts and whose clock that is), every tick with its Burn and its Break apart (on a Broken body,
 that no Break landed), the turn a Seize costs or the boss's refusal, each step a Marrowfire's fire adds to its Sunder (and,
-at no armor, that nothing is left to take), each stack a Foxglove's venom adds to its Poison, every time an ingredient is
-cast again or a card changes its
+at no armor, that nothing is left to take), each stack a Foxglove's venom adds to its Poison, the Ruin a Reckoning primes as
+it forms (or why it primed none), every time an ingredient is cast again or a card changes its
 clock, and how it ended &mdash; the clock, a card consuming an ingredient, a cleanse, or the body falling.</p>
 <h3>4.7 Items in battle</h3>
 <p>The hero inventory is shared and opens as a picker via <b>Alt</b> or the "[Alt] Items"
@@ -1770,10 +1787,13 @@ sit its <b>damage</b> (as a share of Attack, with its school), its <b>Break dama
 <b>hit count</b> where it strikes more than once, its <b>heal</b>, its <b>cost</b>, its
 <b>cooldown</b>, its <b>initiative cost</b>, its <b>Perfect bonus</b> and, for a card that feeds a conjunction, <b>its
 recipe</b> (<i>Conjunction: Rupture (Burn + Chilled)</i>, one line for each it can feed) &mdash; a card that lays a Burn, a
-Chill, a Cripple, a Sunder, a Poison or a Mocked where none stands, lays a status that lays one on whatever strikes its holder
-(Stalking Horse's Poison and its Cripple, each on one striker in six), sets a snare whose spring lays one (Snare Trap's
-Poison), or has a companion lay one (an Ursus's Mocked: its roar as Summon Ursus or Call the Wilds fields it, its drag at
-Bestial Wrath). The draft screen and
+Chill, a Cripple, a Sunder, a Poison, a Mocked, a Ruin or a Stun where none stands, lays a status that lays one on whatever
+strikes its holder (Stalking Horse's Poison and its Cripple, each on one striker in six), sets a snare or a trap whose spring
+lays one (Snare Trap's Poison and its Stun, Snare Line's and
+Deadfall's Stun), opens a wound that lays one each turn or anoints the blades that lay one (Suffering's and Anointing's Ruin),
+or has a companion lay one (an Ursus's Mocked: its roar as Summon Ursus or Call the Wilds fields it, its drag at Bestial Wrath;
+an Aper's Stun, its third charge, at Savage Sweep). The Ruin Wrath of the Old Gods marks beside every affliction its holder lays
+is that engine's, not a card's, and names no card. The draft screen and
 the glossary are the two surfaces
 <a href="text-standard.html">the text standard</a> allows arithmetic on, and this is the screen
 whose whole purpose is comparing cards — many damaging abilities never state their
@@ -2500,9 +2520,10 @@ own Requiem and Transference (which moves it to another enemy), and the Open Wou
 that is deliberately uncapped), and heroes striking it
 heal <b>2% of the damage dealt PER STACK</b>, and <b>the whole draught is capped at 40% of the
 damage dealt</b>, whatever the stacks. <b>Every TENTH stack</b> the mark is primed and
-DETONATES when its bearer next acts: <b>90% of the Occultist's Attack</b> as shadow
+DETONATES at the start of its bearer's next turn: <b>90% of the Occultist's Attack</b> as shadow
 damage, and every hero heals <b>25% of the Occultist's max health</b>. <b>The stacks
-SURVIVE the blast</b>, so the next detonation waits for the next multiple of ten. <b>The RUNE OF THE SHARED RUIN
+SURVIVE the blast</b>, so the next detonation waits for the next multiple of ten, or for a Reckoning, which primes the
+mark as it forms. <b>The RUNE OF THE SHARED RUIN
 sends HALF the surviving stacks, rounded down, to the enemy carrying the most Ruin</b> &mdash;
 a MOVE, so the bearer loses what the receiver gains, and it costs him no cadence because
 detonation arms on a MULTIPLE (a pile halved from 20 to 10 is still exactly one threshold from
@@ -3719,7 +3740,7 @@ relics, the rung), then one line at every fight's end: the fight's frame (zone, 
 bargain, the turns it took, who fell), every hero's resource as play can read it (turns opened at a full
 bar, turns on which every costed card cost more than he held and turns on which one did, the lowest bar),
 every conjunction that formed (its degree, its ingredients, the turns it stood, the Break its ticks put on the meter, what a
-Seize's Stun did as it formed, the steps a Marrowfire added to its Sunder, the stacks a Foxglove added to its Poison, and why it ended &mdash; its clock, a cleanse, an ingredient consumed, its body dying, or the fight ending with it standing),
+Seize's Stun did as it formed, the steps a Marrowfire added to its Sunder, the stacks a Foxglove added to its Poison, what a Reckoning did to its Ruin as it formed, and why it ended &mdash; its clock, a cleanse, an ingredient consumed, its body dying, or the fight ending with it standing),
 every Boil Over (the Rage poured, its damage, the core, his best ordinary turn), the Vow of Silence (the
 healing it added, the damage it refused) and a Hierophant's Sanctity. <b>Every debug action is named</b> &mdash; on the
 run's line when it came first, on a line of its own the moment it is taken after that, and on every fight it touched (a

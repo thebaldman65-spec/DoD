@@ -6,7 +6,7 @@
 #   §1  THE DATA: the table holds Rupture, Seize, Marrowfire and Foxglove, in that order; Foxglove is Poison and Mocked; its row
 #       is its own (its chip `Fx`, no tag beside it, case set aside, every line inside the ceiling); it is an affliction; its half
 #       adds one Poison stack a maker's turn (`TICK_GROW`) and nothing else; the glossary has it and the conjunctions entry names
-#       four; Contagion's old id holds no row (its re-cut took Foxglove's name) and Reckoning stays unbuilt; nothing live writes
+#       four (five since KZ); Contagion's old id holds no row (its re-cut took Foxglove's name); nothing live writes
 #       `slow_acting`, whose Poison is `sticky` and would wear Perfected Toxin's words after a stack.
 #   §2  IT FORMS, in either order, at the status door: one chip, second degree, both ingredients present, the Poison one stack and
 #       the taunt still naming its taunter — and the enemy still aims at him, and a Blood in the Water body's chip says its
@@ -26,8 +26,8 @@
 #       inside it stacks there and makes no second.
 #   §7  THE DRAFT LABEL: Mocking Blow and Snare Trap name Foxglove's recipe, Explosive Shot (a Poison by its field) too; no other name the game
 #       holds is Foxglove, and its near-misses are the set KY named (BR §1's sweep).
-#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Foxglove is built; CLAUDE.md's, that Reckoning
-#       stays designed.
+#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Foxglove is built; CLAUDE.md's, since KZ, that
+#       Reckoning is built too.
 #   §9  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a Poison that grows while its body is held under a taunt
@@ -43,9 +43,9 @@ const SCRATCH_PROFILE := "user://ky_profile.json"
 const SCRATCH_RELICS := "user://ky_relics.json"
 # THE DESIGN's STACK, held here as the ruling (*the Poison gains one stack*): one stack a maker's turn.
 const DESIGN_STACKS := 1
-# Reckoning stays designed. Contagion's re-cut was built under Foxglove's name, so its old id is checked apart (`RETIRED_ID`):
-# a row under it would be the re-cut built twice.
-const STILL_DESIGNED := ["reckoning"]
+# Contagion's re-cut was built under Foxglove's name, so its old id is checked apart (`RETIRED_ID`): a row under it would be the
+# re-cut built twice. BATCH KZ — Reckoning is built (Ruin + Stunned), so nothing stays designed and the list is empty.
+const STILL_DESIGNED := []
 const RETIRED_ID := "contagion"
 const CEILING := 44
 # §7 — the name's own rows, and the near-misses KY's sweep named (BR §1; `docs/reports/KY.md`).
@@ -187,7 +187,8 @@ func _s1_data() -> void:
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
 	print("    the table: %s" % [conj])
-	ok(conj.keys() == ["rupture", "seize", "marrowfire", "foxglove"],
+	# BATCH KZ — Reckoning is the fifth row, after Foxglove: the four are still first to fourth, in that order.
+	ok(conj.keys().slice(0, 4) == ["rupture", "seize", "marrowfire", "foxglove"],
 		"§1: the table is not Rupture, Seize, Marrowfire, then Foxglove: %s" % [conj.keys()])
 	var fx: Array = conj.get("foxglove", [])
 	ok(fx.size() == 2 and fx.has("poison") and fx.has("mocked"), "§1: Foxglove is not Poison and Mocked: %s" % [fx])
@@ -240,15 +241,16 @@ func _s1_data() -> void:
 	ok(Glossary.entry("status_foxglove").size() > 0 and String(Glossary.entry("status_foxglove").get("term", "")) == "Foxglove",
 		"§1: the glossary has no Foxglove at the id its chip reads")
 	var cj := String(Glossary.entry("conjunctions").get("long", ""))
-	ok(cj.contains("FOUR ARE KNOWN SO FAR") and cj.contains("Foxglove, Poison and Mocked"),
-		"§1: the conjunctions entry does not name four, Foxglove among them")
+	# BATCH KZ — the entry names five since Reckoning; it still names Foxglove.
+	ok(cj.contains("ARE KNOWN SO FAR") and cj.contains("Foxglove, Poison and Mocked"),
+		"§1: the conjunctions entry does not name Foxglove among those known")
 	var built: Array = []
 	for cid in STILL_DESIGNED:
 		if info.has(cid) or conj.has(cid):
 			built.append(cid)
 	print("    the still designed: %s, unbuilt; the retired id %s: %s" % [STILL_DESIGNED, RETIRED_ID,
 		"a row" if (info.has(RETIRED_ID) or conj.has(RETIRED_ID)) else "no row"])
-	ok(built.is_empty(), "§1: the still-designed Reckoning carries a row: %s" % [built])
+	ok(built.is_empty(), "§1: a conjunction still designed carries a row: %s" % [built])
 	ok(not info.has(RETIRED_ID) and not conj.has(RETIRED_ID),
 		"§1: Contagion's old id carries a row — its re-cut is built as Foxglove, so that is the re-cut built twice")
 
@@ -617,7 +619,8 @@ func _s7_the_label() -> void:
 	var sn := Array(Classes.conjunction_lines(Classes.pool_ability("Snare Trap")))
 	print("    Mocking Blow: %s; Snare Trap: %s; Explosive Shot: %s" % [mb, sn, es])
 	ok(mb == [want], "§7: Mocking Blow does not read Foxglove's recipe: %s" % [mb])
-	ok(sn == [want], "§7: Snare Trap (its spring's Poison) does not read Foxglove's recipe: %s" % [sn])
+	# BATCH KZ — its spring lays a Stun too, Reckoning's half, so it reads that recipe beside this one.
+	ok(sn.has(want), "§7: Snare Trap (its spring's Poison) does not read Foxglove's recipe: %s" % [sn])
 	ok(es == [want], "§7: Explosive Shot (a Poison by its field) does not read Foxglove's recipe: %s" % [es])
 	# THE NAME, SWEPT AGAINST EVERY NAME THE GAME HOLDS (BR §1; `check_hp` §2f's populations and its reading of a near-miss):
 	# its own rows are the status's and the glossary's; every other exact name reds, and the near-misses are held to the set
@@ -715,16 +718,18 @@ func _flat(t: String) -> String:
 
 
 func _s8_record() -> void:
-	print("\n§8 — the documents say Foxglove is built, and Reckoning stays designed")
+	print("\n§8 — the documents say Foxglove is built, and Reckoning since KZ")
 	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
-	ok(master.contains("<tr><td>Foxglove</td>") and master.contains("Four are in the game"),
-		"§8: master.html has no Foxglove row, or its conjunction block does not say four are in the game")
+	# BATCH KZ — five are in the game since Reckoning; the row is still Foxglove's.
+	ok(master.contains("<tr><td>Foxglove</td>") and master.contains("are in the game"),
+		"§8: master.html has no Foxglove row, or its conjunction block does not say which are in the game")
 	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
-	ok(cblk.contains("Foxglove is the fourth, built at KY") and cblk.contains("Reckoning is designed")
+	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
+	ok(cblk.contains("Foxglove is the fourth, built at KY") and cblk.contains("Reckoning is the fifth, built at KZ")
 		and not cblk.contains("Contagion and Reckoning are designed"),
-		"§8: CLAUDE.md's conjunction block does not say Foxglove is built and Reckoning stays designed")
+		"§8: CLAUDE.md's conjunction block does not say Foxglove is built, or that Reckoning is")
 	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
 	ok(state.contains("FOXGLOVE BUILT AT KY") and not state.contains("Contagion and Reckoning are designed"),
 		"§8: docs/state.md's conjunction block does not say Foxglove is built, or still holds Contagion designed")

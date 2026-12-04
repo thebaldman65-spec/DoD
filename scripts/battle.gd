@@ -199,6 +199,10 @@ const STATUS_INFO := {
 	# BATCH KY — THE FOURTH CONJUNCTION (Poison + Mocked). Its row is its words, as the other three's are, and its chip's
 	# tooltip is re-built off its ingredients as they stand. `Fx`: no other status wears it, case set aside (HV §1).
 	"foxglove": ["Foxglove", "Fx", Color(0.62, 0.36, 0.78), "Poison and Mocked, joined: the Poison\ngains a stack on each turn of the hero\nwho made it (or this body's, if none\nstands). It ends when the shorter of\nthe two would."],
+	# BATCH KZ — THE FIFTH CONJUNCTION (Ruin + Stunned). Its row is its words, as the other four's are, and its chip's tooltip
+	# is re-built off its ingredients as they stand. `Rn`, NOT `Rk`: Black Rot wears that one, and case does not tell two tags
+	# apart (HV §1).
+	"reckoning": ["Reckoning", "Rn", Color(0.80, 0.34, 0.64), "Ruin and Stunned, joined: as it forms,\nits Ruin is primed (whatever its count),\nso the Old Gods' blast goes off as\nthis body's turn begins. It ends when\nthe shorter of the two would."],
 	# ("bleed" had a registry row here until Batch BJ §1 — never applied by any
 	# path and never displayed: the bleed chip is synthesized from bleed_buildup
 	# in unit.gd with its own label and colour. Deleted, not left unreachable.)
@@ -220,7 +224,7 @@ const STATUS_INFO := {
 	"psychosis": ["Psychosis", "Py", Color(0.82, 0.42, 0.92), "Madness: 50% each turn to turn on\nits own — attacking a fellow, or\ncasting its helpful magic on the\nenemy side."],
 	"decay": ["Decay", "Dc", Color(0.62, 0.52, 0.35), "Rotting: takes 10 Break damage at\nthe start of each turn."],
 	"ruin": ["Ruin", "R1", Color(0.72, 0.32, 0.82), "Marked by the Old Gods: takes 2%%\nmore damage per stack; heroes\nstriking this unit heal. No ceiling,\ndoes not wear off; detonates every\n%dth stack." % [RUIN_THRESHOLD]],
-	"ruin_primed": ["Ruin (primed)", "R!", Color(0.9, 0.3, 0.9), "The Old Gods reach through: Ruin\ndetonates when this unit next\nacts — and the stacks REMAIN."],
+	"ruin_primed": ["Ruin (primed)", "R!", Color(0.9, 0.3, 0.9), "The Old Gods reach through: Ruin\ndetonates as this unit's turn\nbegins — and the stacks REMAIN."],
 	"hysteria": ["Mass Hysteria", "MH", Color(0.9, 0.5, 0.9), "Next turn: strikes a fellow with\nDOUBLE Break damage, Sundering\nthem."],
 	"invig": ["Invigoration", "Iv", Color(0.45, 0.6, 0.95), "Restores Mana at the start of\neach turn (Dark Pact talent)."],
 	"devotion": ["Devotion Aura", "DA", Color(0.95, 0.8, 0.45), "We Do Not Break: takes less Break\ndamage."],
@@ -652,9 +656,9 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # next*, on HS §4's design: Chilled + Cripple, the target loses its turn); **MARROWFIRE IS THE THIRD,
 # BUILT AT KX** (the designer's *Fire eats armor*: Sunder + Burn, the Sunder deepening on its maker's turn);
 # **FOXGLOVE IS THE FOURTH, BUILT AT KY** (the designer's *Venom builds*: Poison + Mocked, HU's re-cut of Contagion, the Poison
-# gaining a stack on its maker's turn); Reckoning is designed and NOT built (`docs/state.md`; Marrowfire and Contagion replaced
-# Breach and Blight at HT §3, and Foxglove the name Contagion at KY); the applier census it waits on is taken
-# (`docs/reports/HT.md` §2), and its re-cut is the designer's.
+# gaining a stack on its maker's turn); **RECKONING IS THE FIFTH, BUILT AT KZ** (the designer's *The bill comes due*: Ruin +
+# Stunned, HU's re-cut of HS §4's Ruin + Broken, its Ruin primed as it forms) — the last of HS §4's five. Marrowfire and
+# Contagion replaced Breach and Blight at HT §3, and Foxglove the name Contagion at KY.
 #
 # **THE TABLE IS WALKED IN ITS ORDER, AND THE FIRST PAIR FOUND FORMS (KU's reading 4)**: a
 # status joins only a partner standing ALONE, so an ingredient already inside one composition
@@ -666,7 +670,10 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # **BATCH KY — FOXGLOVE, THE FOURTH ROW (Poison + Mocked; the designer's *Venom builds*)**: neither half is in another
 # row, so the order decides nothing for it today; a row added later that names a Poison or a Mocked is added knowing it
 # yields to this one.
-const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"]}
+# **BATCH KZ — RECKONING, THE FIFTH ROW (Ruin + Stunned; the designer's *The bill comes due*)**: neither half is in another
+# row, so the order decides nothing for it today. The Stun a Seize lays as it forms meets the door like any landing
+# (`FORM_LAYS`), so a Seize forming on a body that wears a lone Ruin makes a Reckoning too — one rule, not a case.
+const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"], "reckoning": ["ruin", "stunned"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
 # PROPOSED AT HS §3, FLAGGED AND NOT TUNED — THE DESIGNER TUNES IT FROM PLAY.** It
@@ -725,6 +732,16 @@ const SEIZE_STUN_TURNS := 1
 # status laid here meets the door like any landing, so it could complete another conjunction whose
 # half it is (the HU re-cut names Stunned among a Warrior's halves): `_conjoin` runs for it too.
 const FORM_LAYS := {"seize": ["stunned", SEIZE_STUN_TURNS]}
+# **BATCH KZ — RECKONING's OWN HALF: ITS RUIN IS PRIMED AS IT FORMS** (the designer's *The bill comes due*, the design pass of
+# 3 December): the Old Gods' primer (`ruin_primed`) laid where its Ruin stands, whatever its stack count, by the primer's one
+# writer (`_prime_ruin`), so the blast goes off as its body's turn begins (`_detonate_ruin`, above the Stun's own branch: a
+# Stunned body still takes the blast, then loses the turn; one a spring or Suffering's drip forms, in that same turn start) and
+# the stacks stay. **NO FIGURE**: Seize's timing, no new number.
+# **ONCE, AS IT FORMS (KU's reading 2)**: a Ruin or a Stun laid again inside a standing Reckoning primes nothing, and a primer is
+# laid again only when a new Reckoning forms; a body already primed takes no second (one blast, not two); and where no Occultist
+# stands nothing is primed — a primer nobody answers fizzles at `_detonate_ruin`. A table of its own, never a `FORM_LAYS` row:
+# every row there lays a Stun (`check_ku` §1).
+const FORM_PRIMES := ["reckoning"]
 
 var heroes: Array = []
 var enemies: Array = []
@@ -4178,6 +4195,10 @@ func _run_battle() -> void:
 		# it walked into the trap.
 		_deadfall_tick(u)
 		if u.dead:
+			continue
+		# BATCH KZ — AND A PRIMER LAID IN THIS TURN START's OWN PASS BLASTS IN IT (`_spring_primer_blast`): a spring above makes
+		# a Reckoning on a lone Ruin, and the Stun's branch below would tick its one-turn primer away.
+		if _spring_primer_blast(u):
 			continue
 		# Wind-up cancel (Batch V): a charger who loses this turn loses the
 		# blow with it — Broken, Frozen, and Stunned all drop the stone.
@@ -17357,6 +17378,9 @@ func _conjoin(target: BattleUnit, id: String, src: BattleUnit) -> void:
 # built from the constant at render time (CL §1: a figure is computed, never
 # authored). Empty for a composition that adds nothing of its own.
 func _conjunction_rider(comp_id: String) -> String:
+	# BATCH KZ — Reckoning's: the Ruin it primes as it forms (`FORM_PRIMES`).
+	if FORM_PRIMES.has(comp_id):
+		return "Forming, it primes its Ruin: the Old\nGods' blast goes off as this body's\nturn begins."
 	# BATCH KU — Seize's: the Stun it lays as it forms (`FORM_LAYS`; every row lays one).
 	if FORM_LAYS.has(comp_id):
 		return "Forming, it costs its body the next\nturn (a boss only once Broken)."
@@ -17391,6 +17415,9 @@ func _conj_form_rider(target: BattleUnit, comp_id: String, src: BattleUnit) -> S
 		_log("   → %s's %s: a companion takes no turn of its own, so its Sunder never deepens" % [target.unit_name,
 			String(STATUS_INFO[comp_id][0])], "#d090e0")
 		return "A companion takes no turn of its own,\nso its Sunder never deepens."
+	# BATCH KZ — a Reckoning primes its Ruin as it forms (`FORM_PRIMES`, `_conj_form_prime`).
+	if FORM_PRIMES.has(comp_id):
+		return _conj_form_prime(target, comp_id)
 	var lays: Array = FORM_LAYS.get(comp_id, [])
 	if lays.is_empty() or target.dead:
 		return ""
@@ -17429,6 +17456,46 @@ func _conj_form_rider(target: BattleUnit, comp_id: String, src: BattleUnit) -> S
 		line = "As it formed, its Stun was refused:\nno turn is lost."
 	if _readout != null:
 		_readout.conj_form_laid(target, comp_id, outcome)
+	return line
+
+
+# BATCH KZ — RECKONING's OWN HALF AS IT FORMS (`FORM_PRIMES`; the designer's *The bill comes due*): its Ruin is primed, whatever
+# its count, by the primer's one writer (`_prime_ruin`, `_gain_ruin`'s own lines), so the blast goes off as its body's turn
+# begins and the stacks stay. Its outcomes are said on the chip and in the log as it forms, and booked (`conj_form_primed`): a
+# body primed already takes no second primer (one blast, not two); where no Occultist stands nothing is primed (a primer with
+# nobody to answer it fizzles at `_detonate_ruin`, so laying one would promise a blast that never comes); otherwise primed
+# (`refused` is a guard: no door refuses the primer today — it is no affliction, and no boss rule or ward reads it). The
+# primer carries no source, as `_gain_ruin` lays it: it is the Old Gods' notice, no hero's landing (IL §1 keeps it apart from
+# Sanctity's term); Downwind's carry reads `DEBUFF_IDS` only, and the primer is not there, so it is never carried. A Ruin stands only on an enemy (`_gain_ruin` refuses a hero), so
+# a Reckoning forms on no hero and no companion.
+func _conj_form_prime(target: BattleUnit, comp_id: String) -> String:
+	if target.dead:
+		return ""
+	var cname := String(STATUS_INFO[comp_id][0])
+	var outcome := ""
+	var line := ""
+	if target.has_status("ruin_primed"):
+		outcome = "already"
+		line = "As it formed, its Ruin was primed\nalready: one blast, not two."
+		_log("   → %s's %s: its Ruin was primed already — one blast, not two" % [target.unit_name, cname], "#d090e0")
+	elif _living_occultist() == null:
+		outcome = "none"
+		line = "As it formed, no Occultist stood to\nanswer it: its Ruin was not primed."
+		_log("   → %s's %s: no Occultist stands to answer it, so its Ruin is not primed" % [target.unit_name, cname],
+			"#d090e0")
+	else:
+		_prime_ruin(target, target.status_stacks("ruin"))
+		if target.has_status("ruin_primed"):
+			outcome = "primed"
+			line = "As it formed, it primed its Ruin: the\nblast comes as this body's turn begins."
+			_log("   → %s's %s: its Ruin is primed — the blast comes as its turn begins, and the stacks stay" % [
+				target.unit_name, cname], "#d090e0")
+		else:
+			outcome = "refused"
+			line = "As it formed, its Ruin's primer was\nrefused: no blast comes."
+			_log("   → %s's %s: its Ruin's primer was refused — no blast comes" % [target.unit_name, cname], "#d090e0")
+	if _readout != null:
+		_readout.conj_form_primed(target, comp_id, outcome)
 	return line
 
 
@@ -20887,6 +20954,31 @@ const OLD_GODS_MARK := 2
 var _ruin_spreading := false
 
 
+# BATCH KZ — THE PRIMER's ONE WRITER: the Old Gods take notice. `_gain_ruin` lays it at every threshold-th stack and a
+# Reckoning as it forms (`_conj_form_prime`), so the two cannot lay it two ways. No source: it is the Old Gods' notice, no
+# hero's landing.
+func _prime_ruin(target: BattleUnit, stacks: int) -> void:
+	_apply_status(target, "ruin_primed", 1)
+	_log("   → The Old Gods take notice — %s's Ruin is PRIMED (%d stack%s)" % [target.unit_name, stacks,
+		"" if stacks == 1 else "s"], "#c060d0")
+
+
+# BATCH KZ — A PRIMER LAID IN ITS BEARER's OWN TURN START BLASTS IN IT (Suffering's reason, BU: a drip below the check would
+# silently cost a turn). A spring lays its Stun on a lone Ruin at its body's turn start, below the turn start's first check, and
+# a Reckoning forms and primes it; the Stun's branch then ticks the one-turn primer away before the next turn start could read
+# it, so a Reckoning a spring makes would never blast. The first check consumed any older primer, so one standing here was laid
+# since: it blasts now, on the turn its Stun costs. Its own function so a gate can drive it (`_deadfall_tick`'s reason, BD);
+# true where its bearer fell.
+func _spring_primer_blast(u: BattleUnit) -> bool:
+	if u.is_hero or u.dead or not u.has_status("ruin_primed"):
+		return false
+	_detonate_ruin(u)
+	if u.dead:
+		_check_end()
+		return true
+	return false
+
+
 # Wrath of the Old Gods: every Occultist-applied debuff marks its victim.
 #
 # THE ARMING TEST IS "DID A STACK LAND ON A MULTIPLE OF THE THRESHOLD", NOT
@@ -20912,9 +21004,7 @@ func _gain_ruin(target: BattleUnit, n: int = 1) -> void:
 		# otherwise arm the bomb.
 		var st := target.status_stacks("ruin")
 		if st > 0 and st % step == 0 and not target.has_status("ruin_primed"):
-			_apply_status(target, "ruin_primed", 1)
-			_log("   → The Old Gods take notice — %s's Ruin is PRIMED (%d stacks)" % [
-				target.unit_name, st], "#c060d0")
+			_prime_ruin(target, st)
 	_stamp_ruin_chip(target)
 	# BATCH BO §5 — COVENANT OF ASH. Every stack landing on ANY enemy also
 	# lands on the covenant's bearer. IT IS THE LAST THING THIS FUNCTION DOES
@@ -26495,7 +26585,10 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					cl_a.remove_status(cl_pick.id)
 					# Ruin and its primer travel together — the rite averts
 					# the detonation, not just the mark.
-					if cl_pick.id == "ruin":
+					# BATCH KZ — AND A RECKONING TAKEN WHOLE TAKES ITS RUIN, SO ITS PRIMER GOES TOO (FOUND AT HT: this asked
+					# the top level only, so a Ruin inside a composition would have left its primer standing).
+					if cl_pick.id == "ruin" or BattleUnit.bases_of(cl_pick).any(
+							func(p): return String(p.id) == "ruin"):
 						cl_a.remove_status("ruin_primed")
 					_log("   → Cleansing Rite strips %s from %s" % [cl_pick.label,
 						cl_a.unit_name], "#e8d090")
@@ -27353,6 +27446,9 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					# status without arming anything — the threshold lives in
 					# `_gain_ruin` alone — and the count is corrected on the
 					# next line.
+					# BATCH KZ — EXCEPT ON A STUNNED BODY: there the Ruin it adds joins the Stun in a
+					# Reckoning, which primes it as it forms (one rule, every Stun), and the primer's
+					# log counts the one stack the door laid, before the depth is set below.
 					_apply_status(target, "ruin", -1, 0, 0, attacker)
 					tf_have = target.status_stacks("ruin")
 				target.set_ruin_stacks(tf_have + tf_moved + tf_bonus)

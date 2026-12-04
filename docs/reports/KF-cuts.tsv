@@ -7,6 +7,7 @@ rupture	Rupture	Ru	debuff	in DEBUFF_IDS — the game's registry of debuffs, whic
 seize	Seize	Sz	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 marrowfire	Marrowfire	Mf	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 foxglove	Foxglove	Fx	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
+reckoning	Reckoning	Rn	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 sunder	Sunder	D	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 ward	Ward	W	buff	helps its bearer; its words name no harm to it
 fortify	Fortify	+D	buff	helps its bearer; its words name no harm to it

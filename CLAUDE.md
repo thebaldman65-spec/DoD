@@ -2516,8 +2516,8 @@ the block left out, spend what they were paid.
 > **A CONJUNCTION: two statuses that `battle.CONJUNCTIONS` pairs, meeting on one body, become ONE status — one chip — that
 > carries both. A status built from one ability is TIER 1, from two TIER 2, from three TIER 3, and each tier is stronger
 > than the last. The table is the whole vocabulary: a pair not in it does nothing.**
-> Rupture (Burn + Chilled), Seize (Chilled + Cripple), Marrowfire (Sunder + Burn) and Foxglove (Poison + Mocked) are the four
-> that ship.
+> Rupture (Burn + Chilled), Seize (Chilled + Cripple), Marrowfire (Sunder + Burn), Foxglove (Poison + Mocked) and Reckoning
+> (Ruin + Stunned) are the five that ship.
 
 - **ON SCREEN A TIER IS A DEGREE (HT §1.6, ruled by the designer): *Rupture is a second-degree affliction.*** Every surface a
   player reads says *degree* — the chip, the log, the glossary, `docs/master.html` (`BattleUnit.tier_ordinal`) — and
@@ -2530,7 +2530,7 @@ the block left out, spend what they were paid.
   target — Fellowship's shape at a larger size (HR §4c). **A conjunction never removes what it is made of.**
 - **ONE ENTRY CARRIES ITS INGREDIENTS WHOLE** (`BattleUnit.compose`, its `parts`): each keeps its own turns, power, tick,
   stacks and `src_name`. **COMPONENTS ARE PRESENCE**: `has_status`, `get_status`, `status_power`, `status_stacks`,
-  `update_status`, `remove_status` and `set_chilled_stacks` find an ingredient inside a composition, and `get_status`
+  `update_status`, `remove_status`, `set_chilled_stacks` and (since KZ) `set_ruin_stacks` find an ingredient inside a composition, and `get_status`
   hands back the ingredient's own live entry. **A reader that walks `u.statuses` itself sees the composition and not
   its ingredients** — the chip row's view and a cleanse's, and nobody else's.
 - **TIER IS WEIGHT: A READER THAT COUNTS DISTINCT AFFLICTIONS COUNTS INGREDIENTS** (`base_statuses()`), so a tier-N
@@ -2546,7 +2546,9 @@ the block left out, spend what they were paid.
   writes only a deeper one and stops at the floor; a Sunder laid again keeps the deeper (`add_status` maxes it), so it is never
   made shallower; what a Foxglove adds is a stack on its Poison, on the same two timings, its timer left where it stands
   (`TICK_GROW`, `BattleUnit.poison_grow`, KY; Cocktail's stacks the precedent) — one writer of a Poison's ordinary words
-  (`_poison_words`) for the door's re-application and the stack.
+  (`_poison_words`) for the door's re-application and the stack; and what a Reckoning adds is its Ruin primed, once, as it
+  forms, whatever its count (`FORM_PRIMES`, `_conj_form_prime`, KZ) — through `_prime_ruin`, the primer's one writer, which a
+  tenth stack calls too; a primer standing already is not doubled, and with no Occultist standing none is laid.
 - **ITS CLOCK IS THE SHORTER INGREDIENT'S AT EVERY MOMENT, AND THE LONGER STANDS ALONE AFTER IT.** Each ingredient keeps
   its own clock and the composition's is derived (`composition_turns`, a permanent one counting as endless), so the
   window to climb closes with the shorter. When that one runs out, or a consumer eats an ingredient, the composition
@@ -2579,13 +2581,13 @@ the block left out, spend what they were paid.
   (Hoarfrost Armor's, Immolate's) lays through it. **A new route that lays either around the door is this rule broken**, and
   `check_hu` §2 casts every card in the game on a burning and on a chilled board to say so. **A Cripple too, since Seize
   (KU)**: no script writes one around the door by name (`check_ku` §2). **And a Sunder, since Marrowfire (KX)** (`check_kx` §2). **And a Poison and a
-  Mocked, since Foxglove (KY)** (`check_ky` §2). **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
+  Mocked, since Foxglove (KY)** (`check_ky` §2). **And a Ruin and a Stun, since Reckoning (KZ)** (`check_kz` §2). **It applies to every body**: a hero carrying an Ashblade's Burn under the Hoarfrost
   bargain's chill is ruptured too — **CONFIRMED (HT §1.5): one rule, one body.** It is nearly unreachable today (a Scarlands
   elite under Hoarfrost with an Ashblade; HR §4g saw none in 300 runs), so it costs the player almost nothing now, and the day an
   enemy is given a chill it is already built. *(Dated: an enemy has chilled heroes since KL — the Icewrought Titan's Entomb — and a
   Seize reaches a hero wherever an enemy's Cripple meets a Chill, the Grave Totem's under Hoarfrost among them, KU; and a
   Marrowfire wherever an enemy's Sunder meets a Burn — the Ash-Wrought Tyrant lays both, KX. Nothing lays a Mocked on a hero,
-  so a Foxglove forms on enemies only, KY.)*
+  so a Foxglove forms on enemies only, KY; nor a Ruin, so a Reckoning forms on enemies only, KZ.)*
 - **THE COMBAT LOG IS ITS INSTRUMENT (HS §5)** — the sim cannot price one, so the designer reads it in play: it forms, it
   ticks (the Burn and its own half apart), an ingredient is re-applied or written, and it ends and why (the clock, a
   consumer, a cleanse, the body). **Every name comes off the data** — the composed row in `STATUS_INFO`, each
@@ -2599,19 +2601,27 @@ the block left out, spend what they were paid.
   designer's to confirm)**: Seize arrived with Rupture untuned, and one still ships at a time. Seize is the second, built at KU.
   Marrowfire is the third, built at KX (the designer's *Fire eats armor*, the design pass of 2–3 December).
   Foxglove is the fourth, built at KY — Contagion re-cut to Poison + Mocked (the designer's *Venom builds*, 3 December; the
-  name *Foxglove* is KY's, the designer's to reverse). Reckoning is designed — **RULED, NOT BUILT** (`docs/state.md`;
-  *Marrowfire* and *Contagion* replaced *Breach* and *Blight* in the record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
+  name *Foxglove* is KY's, the designer's to reverse). Reckoning is the fifth, built at KZ — Ruin + Stunned, HU's re-cut of
+  HS §4's Ruin + Broken (the designer's *The bill comes due*, 3 December) — the last of HS §4's five (*Marrowfire* and
+  *Contagion* replaced *Breach* and *Blight* in the record at HT §3, both failing BR §1's sweep). **The applier census is taken (`docs/reports/HT.md` §2)** — every status a
   hero lays on an enemy, by class, with its readers, its re-application rule, its duration and its `DEBUFF_IDS` row — and
   **the next conjunction, its halves and its class pair are the designer's, decided on it**.
   **The draft label naming a card's conjunction is built** (KV, the designer's *Yes, label next*): every draft card that feeds
   one shows its recipe (`Classes.conjunction_lines`) — a card that lays an ingredient where none stands, or a rider that does
   (Stalking Horse on one striker in six), or a snare whose spring does (Snare Trap's Poison, sprung by the census since KY) —
-  held to a driven census (`check_kv` §2).
+  held to a driven census (`check_kv` §2), which since KZ drives a line, a deadfall, a wound and an anointed blade the same way
+  and seats the Old Gods' engine off the caster, so the Ruin it marks beside any affliction is never a card's (KV's reading 3).
 - **WHAT A CONJUNCTION DOES TO ITS BODY AS IT FORMS GOES THROUGH THE STATUS DOOR (KU, Seize's lost turn).** Its own half,
   where it is a status, is laid at `_apply_status` the moment it forms (`battle.FORM_LAYS`, `_conj_form_rider`), so every
   rule that door keeps — a boss's immunity until Broken, Ironclad — holds for it with no second copy; it is the landing of the
   hero who completed it, so Downwind carries it and every hook a hero's status reaches, it reaches; it is laid once per
-  forming, never again for an ingredient cast inside it; and the chip says what it did on that body. **An ingredient joins one
+  forming, never again for an ingredient cast inside it; and the chip says what it did on that body.
+  **A Reckoning's primer is the Ruin's own (KZ's reading)**: it is laid as a tenth stack lays it, with no source, so it is no
+  hero's landing (IL §1 keeps it apart from Sanctity's term); Downwind carries it no more than a tenth stack's, since its
+  carry reads afflictions (`DEBUFF_IDS`) only.
+  **A trap's Reckoning blasts as it springs (KZ's reading)**: the turn start reads the primer again below the springs
+  (`_spring_primer_blast`), since the Stun's lost turn would tick a one-turn primer away — on the turn its Stun costs. A
+  Reckoning Suffering's drip forms blasts at once too: the drip sits above the first read. **An ingredient joins one
   conjunction**: a partner must stand alone, and where one landing could make two, `CONJUNCTIONS`' order decides. **The first
   to form keeps its ingredient (KX's reading, the designer's to confirm)**: a Burn inside a Marrowfire makes no Rupture.
 - **A METER STATE IS NOT A CONJUNCTION HALF (HU, ruled by the designer).** Broken and Bleed are meters, their chips written
@@ -2619,7 +2629,7 @@ the block left out, spend what they were paid.
   cleanse would lift the chip while `broken`, `broken_pending` and the pressure stand, and Returned Burden would cast a
   meterless chip onto an enemy. Three of the four designed conjunctions named one, so **they are re-cut: a Warrior's half is a
   status he already lays** — Sunder, Stunned or Mocked, all from his kit — **and Marrowfire became Sunder + Burn, built at
-  KX, and Contagion Poison + Mocked, built at KY as *Foxglove***. *Marrowfire* shipped as a named near-miss (HP's *Dead Air* beside *Deadfall*
+  KX, Contagion Poison + Mocked, built at KY as *Foxglove*, and Reckoning Ruin + Stunned, built at KZ**. *Marrowfire* shipped as a named near-miss (HP's *Dead Air* beside *Deadfall*
   is the precedent; `check_kx` §7 holds its sweep's near-misses). **And Broken is not a debuff any count reads**: *Mitigation per
   Debuff You Carry* (`count_debuffs`) excludes it as the breadth count (`battle._status_count`) always has (HU §4, ruled).
   **The Occultist's Madness gate is not a conjunction's to open**: it is boss-gated on Broken and nothing live in his pool
@@ -3013,7 +3023,7 @@ was written. No meter is ungoverned. meter | what governs it | where the governo
   **NEITHER IS A CONTRADICTION TO BE "FIXED"**: AT's "nothing removes it" described the PASSIVE
   (no decay, no cap, no reset), and an earned spender is the exception a player buys. No test ever
   asserted the absolute — checked across every suite at BT, not assumed.
-· **Ruin** (uncapped, never clears but under the Open Wound rune, which decays it a stack a turn, detonates every 10th stack — the Deepening Hex rune takes the step to
+· **Ruin** (uncapped, never clears but under the Open Wound rune, which decays it a stack a turn, detonates every 10th stack, or once a Reckoning primes it (KZ) — the Deepening Hex rune takes the step to
   `RUIN_FLOOR`; the Avatar of Ruin's 5 is a read nothing has written since FX, corrected at HS §1) | the
   LIFESTEAL caps at RUIN_LEECH_CAP = 0.40 of the damage dealt, whatever the stacks and
   whatever the talents (Soul Glut's read included, though nothing has written it since FX); the amplification is ALLOWED to run |

@@ -2579,12 +2579,16 @@ static func computed_block(ab: Ability, attack: int = 0,
 # **WHAT A CARD FEEDS**: the ingredients of a conjunction (`battle.CONJUNCTIONS`) that its OWN CAST lays on an
 # enemy that lacked it — at any grade, in any guard, on a board that holds what it needs (Firedraw a Burn to move,
 # Rimebinding a body held in the ice) — or that a status it lays on its caster lays on whatever strikes him (a RIDER:
-# Immolate, Hoarfrost Armor, Stalking Horse's cycle) — or that a trap its cast sets lays as it springs (Snare Trap), or a beast
-# lays at its word (an Ursus's arrival roar: Summon Ursus, Call the Wilds; a standing Ursus's drag: Bestial Wrath).
+# Immolate, Hoarfrost Armor, Stalking Horse's cycle) — or that a trap its cast sets lays as it springs (Snare Trap; since KZ
+# Snare Line and Deadfall), or a beast lays at its word (an Ursus's arrival roar: Summon Ursus, Call the Wilds; a standing
+# Ursus's drag: Bestial Wrath; since KZ an Aper's third charge: Savage Sweep). **BATCH KZ — or that its cast leaves to lay one
+# later**: a wound it opens drips a Ruin (Suffering), and a blade it anoints marks what it strikes (Anointing). Counter Time's
+# own cast lays its Stun on its one target (its handler; it takes no stance).
 # **CLAUDE.md's DH rule decides the riders**: a synergy not on the
 # draft card is a coincidence, not a design (KV's reading 2). **NOT FED**: a card whose own cast lays nothing and only
 # makes another card's landing land twice (Downwind), one that only deepens a Chill already standing (Killing Frost),
-# and anything a rune, a talent or an engine adds — the condition is the card's own (KV's reading 3).
+# and anything a rune, a talent or an engine adds — the Ruin Wrath of the Old Gods marks beside every affliction its holder
+# lays included (KZ: Hex of Ruin carries no label) — the condition is the card's own (KV's reading 3).
 #
 # **TWO SOURCES, NEVER TWO COPIES OF ONE FACT (the blocks' reader's M2)**: a card whose `applies_status` field lays
 # the ingredient feeds it by that field; `CONJ_FEEDS` names only what no field says — a handler's write (Bola,
@@ -2600,9 +2604,12 @@ const CONJ_FEEDS := {
 	"Bola": ["cripple"], "Lunge": ["cripple"], "Stalking Horse": ["cripple", "poison"],
 	"Called Shot": ["sunder"], "Sever": ["sunder"],
 	"Mocking Blow": ["mocked"], "Eye of the Storm": ["mocked"], "Vendetta": ["mocked"],
-	"Shrapnel Charge": ["poison"], "Loaded Shot": ["poison"], "Snare Trap": ["poison"],
+	"Shrapnel Charge": ["poison"], "Loaded Shot": ["poison"], "Snare Trap": ["poison", "stunned"],
 	"Call of the Wild": ["mocked"],
 	"Summon Ursus": ["mocked"], "Bestial Wrath": ["mocked"], "Call the Wilds": ["mocked"],
+	# BATCH KZ — Reckoning's halves (Ruin + Stunned), as the census found them; Pommel Strike's Stun is its field's.
+	"Counter Time": ["stunned"], "Deadfall": ["stunned"], "Snare Line": ["stunned"], "Savage Sweep": ["stunned"],
+	"Bewitch": ["ruin"], "Covenant of Ash": ["ruin"], "Suffering": ["ruin"], "Transference": ["ruin"], "Anointing": ["ruin"],
 }
 
 

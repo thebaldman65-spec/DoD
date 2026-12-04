@@ -294,7 +294,7 @@ func conj_formed(body, made: Dictionary, label: String, a: String, b: String, by
 		"name": label, "degree": BattleUnit.tier_ordinal(BattleUnit.tier_of(made)),
 		"ingredients": [a, b], "on": String(body.unit_name), "by": by,
 		"formed_turn": _turns, "stood": 0, "ticks": 0, "break": 0, "broke": false,
-		"lost_turn": "", "deepened": 0, "grew": 0, "ended": "", "ended_turn": -1})
+		"lost_turn": "", "deepened": 0, "grew": 0, "primed": "", "ended": "", "ended_turn": -1})
 
 
 # BATCH KU — what a conjunction's own half did as it formed (`battle._conj_form_rider`): a Seize's Stun —
@@ -306,6 +306,16 @@ func conj_form_laid(body, comp_id: String, outcome: String) -> void:
 	for c in _conj:
 		if int(c["iid"]) == iid and String(c["id"]) == comp_id and bool(c["open"]):
 			c["lost_turn"] = outcome
+			return
+
+
+# BATCH KZ — what a Reckoning did to its Ruin as it formed (`battle._conj_form_prime`): primed; already primed (one blast, not
+# two); none (no Occultist stood to answer it); refused.
+func conj_form_primed(body, comp_id: String, outcome: String) -> void:
+	var iid: int = body.get_instance_id()
+	for c in _conj:
+		if int(c["iid"]) == iid and String(c["id"]) == comp_id and bool(c["open"]):
+			c["primed"] = outcome
 			return
 
 
@@ -424,7 +434,7 @@ func _fight_line(n: int, victory: bool, stalemate: bool, forfeit: String, pendin
 			_close(c, ENDED_AT_FIGHT_END if standing else "")
 		conj.append({"name": c["name"], "degree": c["degree"], "ingredients": c["ingredients"],
 			"on": c["on"], "by": c["by"], "formed_turn": c["formed_turn"],
-			"stood": c["stood"], "ticks": c["ticks"], "break": c["break"], "broke": c["broke"], "lost_turn": c["lost_turn"], "deepened": c["deepened"], "grew": c["grew"],
+			"stood": c["stood"], "ticks": c["ticks"], "break": c["break"], "broke": c["broke"], "lost_turn": c["lost_turn"], "deepened": c["deepened"], "grew": c["grew"], "primed": c["primed"],
 			"standing_at_end": standing, "ended": c["ended"], "ended_turn": c["ended_turn"]})
 	# BATCH IH §0.2 — every debug action that touched this fight: those taken since the last
 	# fight's line (on the map, or in this fight), then the switches in force as it opened.
@@ -473,7 +483,7 @@ func _header(resumed: bool) -> Dictionary:
 			"low_water": "his lowest bar this fight, as a fraction of its maximum",
 			"best_ordinary_turn": "his most damage in one turn without a Boil Over",
 			"vow": "Vow of Silence: the healing its term added, and what it refused",
-			"conjunctions": "stood = the afflicted body's own turns it stood; break = what its ticks ground out on the meter, after the body's Constitution; ended = why it left the body; lost_turn = what a Seize's Stun did as it formed (lost, resisted by an unbroken boss, refused, already Stunned, none on a companion); deepened = the steps a Marrowfire's fire added to its Sunder (its ticks count the turns its half ran, a step each or none at the floor); grew = the stacks a Foxglove added to its Poison, TICK_GROW's a tick",
+			"conjunctions": "stood = the afflicted body's own turns it stood; break = what its ticks ground out on the meter, after the body's Constitution; ended = why it left the body; lost_turn = what a Seize's Stun did as it formed (lost, resisted by an unbroken boss, refused, already Stunned, none on a companion); deepened = the steps a Marrowfire's fire added to its Sunder (its ticks count the turns its half ran, a step each or none at the floor); grew = the stacks a Foxglove added to its Poison, TICK_GROW's a tick; primed = what a Reckoning did to its Ruin as it formed (primed, already primed, none with no Occultist standing; refused, a guard no door reaches today)",
 			"debug": "a debug action that touched the fight: on the map since the last fight, in this fight, or a switch in force as it opened; a fight that names one prices nothing",
 			"lineage": "the lineage's key (the Devout's is inquisitor); empty for a hero whose core rune is his class's spine or a rule engine, which carry none — core_kind says which"}}
 

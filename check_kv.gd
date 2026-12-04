@@ -7,8 +7,10 @@
 #       block's form, every name read off `battle.CONJUNCTIONS` and `STATUS_INFO`; a card feeding none gets none; the table names
 #       cards, repeats no field, and no card feeds both halves of one conjunction; the label's code says no *tier*.
 #   §2  THE CENSUS, EXACT: every card of the corpus cast on a clean board — at two grades, the Warrior in both guards — then,
-#       where it laid nothing, on three primed boards, and struck back where it left its caster a status; the ingredients each
-#       lands are `Classes.conj_feeds` (its field and the table), no more and no fewer.
+#       where it laid nothing, on three primed boards, and struck back where it left its caster a status; a snare, a line and a
+#       deadfall it set spring, a wound it opened drips, and a blade it anointed strikes, each before the count (KY, KZ); the Old
+#       Gods' engine sits off the caster, so its mark is never a card's (KZ, §2d's two arms); the ingredients each lands are
+#       `Classes.conj_feeds` (its field and the table), no more and no fewer.
 #   §3  THE PLACE: the lines sit in the draft card's block above the gated tell, and the block is what the draft card, the Kit
 #       panel's hover and the upgrade preview read.
 #   §4  THE WIDTH: every label line inside the 258px card at font 11.
@@ -273,6 +275,7 @@ func _s2_census() -> void:
 	s.queue_free()
 	await process_frame
 	await _s2b_barb()
+	await _s2d_old_gods()
 	var hunter_never: Array = never.filter(func(n): return String(owner.get(n, "")) == "hunter")
 	var c2: Array = await _s2c_companions(hunter_never, ingredients)
 	for nm6 in (c2[0] as Dictionary):
@@ -406,7 +409,7 @@ func _s2c_companions(names: Array, ingredients: Array) -> Array:
 # (`prime`) the other foes, or the target, carry every ingredient first. Returns [refused, the ingredients that landed on a foe
 # that lacked them].
 func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: String, sd: int, ingredients: Array,
-		prime := "") -> Array:
+		prime := "", hold_gods := true) -> Array:
 	# check_hu §2b's wipe: no status, no Break standing or pending, no pressure — a Break's hitstop puts the time scale back to
 	# one (`battle._break_impact`), so the scale is set again before every cast.
 	for u in (s.get("heroes") as Array) + (s.get("enemies") as Array):
@@ -422,6 +425,15 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	caster.cooldowns.clear()
 	Engine.time_scale = 100.0
 	(s.get("_holds") as Array).clear()
+	# BATCH KZ — THE OLD GODS' MARK IS THE ENGINE's, NOT A CARD's (KV's reading 3): Wrath of the Old Gods lays a Ruin wherever its
+	# holder lands any affliction, so with the engine in the caster's seat every affliction he casts would be credited a Ruin. The
+	# engine sits off the caster, on another standing hero, so an Occultist still stands for a Ruin a card's own handler lays
+	# (`_gain_ruin` asks only that one stands — Covenant of Ash's two, Bewitch's mark), and `_s2d_old_gods` proves the hold with
+	# both arms. A deadfall an earlier cast armed is disarmed: it is a hero's field, which the wipe above does not reach.
+	_seat_old_gods(s, caster, not hold_gods)
+	for dh in s.get("heroes"):
+		(dh as BattleUnit).deadfall_armed = 0
+		(dh as BattleUnit).deadfall_dormant = 0
 	for e in s.get("enemies"):
 		(e as BattleUnit).max_hp = 999999
 		(e as BattleUnit).hp = 999999
@@ -450,6 +462,10 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 				# conjunction with the four above, so the order decides nothing.
 				s._apply_status(e0, "poison", 5, 0, 6, _hero(s, "hunter"))
 				s._apply_status(e0, "mocked", 3, (s.get("heroes") as Array).find(_hero(s, "warrior")), 0, _hero(s, "warrior"))
+				# BATCH KZ — a Ruin and a Stun, the seventh and eighth (Reckoning's), primed last: they share no conjunction with the six
+				# above, and the Ruin's door needs an Occultist standing, which the hold keeps (Transference's board needs the mark).
+				s._gain_ruin(e0, 2)
+				s._apply_status(e0, "stunned", 1, 0, 0, _hero(s, "warrior"))
 	var before := {}
 	for e1 in foes:
 		before[e1] = []
@@ -473,6 +489,27 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	for sn in foes:
 		if (sn as BattleUnit).has_status("snared"):
 			s._snare_spring(sn)
+	# BATCH KZ — AND A LINE, A DEADFALL AND A WOUND PAY BEFORE THE COUNT, as the snare does: Snare Line's spring and Suffering's
+	# drip come at the marked body's turn start (`_snare_line_tick`, `_suffering_tick`), and a deadfall the cast armed springs on
+	# the first foe to stir (`_deadfall_tick`), so each is driven here as that turn would drive it. And a cast that anoints the
+	# heroes' blades (Anointing: every hero's hits lay a Ruin) is struck forward — a standing anointed hero's first card at the
+	# first foe, since the caster may have fallen on this board (the wipe skips the fallen, and the anointing skips them too).
+	for sl in foes:
+		if (sl as BattleUnit).has_status("snare_line"):
+			s._snare_line_tick(sl)
+		if (sl as BattleUnit).has_status("suffering"):
+			s._suffering_tick(sl)
+	if caster.deadfall_armed > 0 and not (foes[0] as BattleUnit).dead:
+		s._deadfall_tick(foes[0])
+	if ab != null and not (foes[0] as BattleUnit).dead:
+		for bh in s.get("heroes"):
+			var bu: BattleUnit = bh
+			if bu.dead or bu.is_companion or not bu.has_status("anointed"):
+				continue
+			bu.cooldowns.clear()
+			bu.resource = 99999
+			await s._resolve(bu, bu.abilities[0], foes[0], "good")
+			break
 	var out: Array = []
 	for e2 in foes:
 		for id in ingredients:
@@ -498,6 +535,63 @@ func _strike_back(s: Node, foes: Array, tgt: BattleUnit, hold_barb := true) -> v
 		tgt.hp = tgt.max_hp
 	if seat >= 0:
 		tgt.engines.insert(seat, "trapper")
+
+
+# BATCH KZ — THE OLD GODS' ENGINE, SEATED FOR A CAST: on the caster (`on_caster`, §2d's seated arm), or else on another standing
+# hero — moved there if the caster holds it — so an Occultist stands for every Ruin a card lays and none is the Wrath's on the
+# caster's own landing. A board seating no holder is left as it is.
+func _seat_old_gods(s: Node, caster: BattleUnit, on_caster: bool) -> void:
+	var holder: BattleUnit = null
+	for h in s.get("heroes"):
+		if (h as BattleUnit).engines.has("old_gods"):
+			holder = h
+	if holder == null:
+		return
+	var to: BattleUnit = caster if on_caster else null
+	if not on_caster:
+		if holder != caster and not holder.dead:
+			return
+		for h2 in s.get("heroes"):
+			if h2 != caster and not (h2 as BattleUnit).dead and not (h2 as BattleUnit).is_companion:
+				to = h2
+				break
+	if to == null or to == holder:
+		return
+	holder.engines.erase("old_gods")
+	to.engines.append("old_gods")
+
+
+# BATCH KZ — THE OLD GODS' HOLD's TWO ARMS, ON A BOARD OF THEIR OWN: Hex of Ruin lays its field's affliction, and the Ruin beside
+# it is the Wrath's alone — cast with the engine in its caster's seat it lands a Ruin (the arm that shows the hold has something to
+# hold), and with the engine held off him none; Covenant of Ash's own two land in both arms (a card's own Ruin is not held).
+func _s2d_old_gods() -> void:
+	var s: Node = await Gate.spawn(self, ["warden", "pyromancer", "occultist", "mystic"], {"deterministic": true})
+	Engine.time_scale = 100.0
+	var occ: BattleUnit = _hero(s, "cleric")
+	ok(occ != null and occ.has_engine("old_gods"), "§2d: the hold's board seats no Occultist holding the Old Gods")
+	if occ == null:
+		s.queue_free()
+		await process_frame
+		return
+	var ingredients: Array = _joins().keys()
+	var got := {}
+	for nm in ["Hex of Ruin", "Covenant of Ash"]:
+		var ab: Ability = s._find_ability(occ, nm)
+		if ab == null:
+			ab = Classes.pool_ability(nm)
+			occ.abilities.append(ab)
+		for hold in [false, true]:
+			var r: Array = await _cast(s, occ, ab, "", "good", 7, ingredients, "", hold)
+			got["%s, %s" % [nm, "held off" if hold else "seated"]] = [] if r[0] else r[1]
+	print("    the hold, what landed: %s" % [got])
+	ok((got.get("Hex of Ruin, seated", []) as Array).has("ruin"),
+		"§2d: Hex of Ruin cast with the engine in its seat laid no Ruin — the hold proves nothing")
+	ok(not (got.get("Hex of Ruin, held off", []) as Array).has("ruin"),
+		"§2d: Hex of Ruin cast with the engine held off its caster laid a Ruin — the hold does not hold")
+	ok((got.get("Covenant of Ash, seated", []) as Array).has("ruin") and (got.get("Covenant of Ash, held off", []) as Array).has("ruin"),
+		"§2d: Covenant of Ash's own Ruin did not land in both arms — the hold took a card's own Ruin")
+	s.queue_free()
+	await process_frame
 
 
 # ── §3 — THE PLACE ───────────────────────────────────────────────────────────

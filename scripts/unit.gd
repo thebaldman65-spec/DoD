@@ -141,7 +141,9 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# BATCH KX — `marrowfire` (Sunder + Burn), the third, listed for the same three.
 	"marrowfire",
 	# BATCH KY — `foxglove` (Poison + Mocked), the fourth, listed for the same three.
-	"foxglove"]
+	"foxglove",
+	# BATCH KZ — `reckoning` (Ruin + Stunned), the fifth, listed for the same three.
+	"reckoning"]
 
 # BATCH JQ §2 — THE FOUR HEXES, AS A LIST. The data does not mark the family: each hex is a row of `DEBUFF_IDS` (JL §2)
 # beside every other affliction, the status rows of three say *(a hex the warband laid)* in their prose and Fester's says
@@ -5530,12 +5532,14 @@ func set_ruin_stacks(n: int) -> void:
 	if n <= 0:
 		remove_status("ruin")
 		return
-	for st in statuses:
-		if st.id == "ruin":
-			st.stacks = n
-			st.short = "R%d" % n
-			_refresh_chips()
-			return
+	# BATCH KZ — THE RUIN IS FOUND WHERE IT STANDS, INSIDE A RECKONING TOO (FOUND AT HS: this walked the top level only, so
+	# Transference onto a body whose Ruin a Reckoning holds would have set it nowhere) — `set_chilled_stacks`' shape.
+	var rs: Dictionary = _find_status("ruin")
+	if rs.is_empty():
+		return
+	rs.stacks = n
+	rs.short = "R%d" % n
+	_refresh_chips()
 
 
 # BATCH KE §1 — ROOTBOUND's CUT, IN THE TWO DOORS (`take_hit`, `take_tick_damage`), right below the deal gate and above

@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2550,
-  "source": 1516,
-  "other": 379,
-  "document": 655
+  "total": 2569,
+  "source": 1530,
+  "other": 380,
+  "document": 659
  },
  "floor": {
-  "pins": 2550
+  "pins": 2569
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
-  "code": 945,
+  "code": 957,
   "absent": 336,
-  "runtime": 118,
+  "runtime": 120,
   "unresolved": 6,
   "comment": 53,
   "missing-file": 5,
@@ -14399,7 +14399,7 @@
    "s": "check_ku.gd",
    "fn": "_s9_record",
    "h": "CLAUDE.md",
-   "n": "Reckoning is designed",
+   "n": "Reckoning is the fifth, built at KZ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14492,7 +14492,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#422"
+   "g": "check_kv.gd#489"
   },
   {
    "s": "check_kv.gd",
@@ -14503,7 +14503,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#422"
+   "g": "check_kv.gd#489"
   },
   {
    "s": "check_kv.gd",
@@ -14514,7 +14514,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#422"
+   "g": "check_kv.gd#489"
   },
   {
    "s": "check_kv.gd",
@@ -14525,7 +14525,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#446"
+   "g": "check_kv.gd#513"
   },
   {
    "s": "check_kv.gd",
@@ -14536,7 +14536,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#445"
+   "g": "check_kv.gd#512"
   },
   {
    "s": "check_kv.gd",
@@ -14547,7 +14547,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#443"
+   "g": "check_kv.gd#510"
   },
   {
    "s": "check_kv.gd",
@@ -14558,7 +14558,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#443"
+   "g": "check_kv.gd#510"
   },
   {
    "s": "check_kv.gd",
@@ -14569,7 +14569,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#447"
+   "g": "check_kv.gd#514"
   },
   {
    "s": "check_kv.gd",
@@ -14580,7 +14580,7 @@
    "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#447"
+   "g": "check_kv.gd#514"
   },
   {
    "s": "check_kw.gd",
@@ -14982,12 +14982,223 @@
    "s": "check_ky.gd",
    "fn": "_s8_record",
    "h": "docs/master.html",
-   "n": "Four are in the game",
+   "n": "are in the game",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_ky.gd#524"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kz.gd#136",
+   "expr": "lay_line"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_kz.gd#139",
+   "expr": "lay_line"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "\nfunc ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#137"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#138"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "_prime_ruin(target, st)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#141"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "_prime_ruin(target, target.status_stacks(\"ruin\"))",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#141"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "\t\t_deadfall_tick(u)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#330"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "\nfunc ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#325"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "\nfunc _run_battle(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#324"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "_snare_spring(u)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#328"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "_suffering_tick(u)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#332"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "if _spring_primer_blast(u):",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#331"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "if not u.is_hero and u.has_status(\"ruin_primed\"):",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#327"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s4_the_blast",
+   "h": "scripts/battle.gd",
+   "n": "if u.has_status(\"stunned\"):\n\t\t\tu.remove_status(\"stunned\")",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_kz.gd#329"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#548"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#547"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "<tr><td>Reckoning</td>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#545"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "Five are in the game",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#545"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "RECKONING BUILT AT KZ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#552"
   },
   {
    "s": "test_batch_ah.gd",

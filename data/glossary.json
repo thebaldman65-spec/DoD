@@ -176,11 +176,12 @@
   "term": "Stunned",
   "category": "statuses",
   "short": "Loses their next turn.",
-  "long": "A stunned unit skips its next turn entirely (statuses and cooldowns still tick during the skipped turn). Bosses are immune unless Broken - except to a Perfect Pommel Strike. Sources include Pommel Strike, sprung traps and a Seize as it forms.",
+  "long": "A stunned unit skips its next turn entirely (statuses and cooldowns still tick during the skipped turn). Bosses are immune unless Broken - except to a Perfect Pommel Strike. Sources include Pommel Strike, sprung traps and a Seize as it forms. Joined with a Ruin it makes a Reckoning, whose Ruin is primed as it forms.",
   "see_also": [
    "status_broken",
    "status_frozen",
-   "status_seize"
+   "status_seize",
+   "status_reckoning"
   ]
  },
  {
@@ -316,6 +317,19 @@
    "conjunctions",
    "status_poison",
    "status_mocked",
+   "status_broken"
+  ]
+ },
+ {
+  "id": "status_reckoning",
+  "term": "Reckoning",
+  "category": "statuses",
+  "short": "Ruin and Stunned, joined: as it forms, its Ruin is primed, so the Old Gods' blast comes as the body's turn begins.",
+  "long": "Ruin and Stunned JOINED into one status - a second-degree Conjunction. It forms the moment either lands on a body already carrying the other, in either order, and it shows as one chip where two stood. THE BILL COMES DUE: as it forms, its Ruin is PRIMED, however few stacks it holds, so the Old Gods' blast goes off the next time the body's turn begins (at once, if it forms as that turn begins: a trap's spring or Suffering's drip) - and the stacks stay. It primes once, as it forms: a Ruin primed already is not primed twice, and with no Occultist standing nothing is primed. It still marks and still stuns: every card that asks whether the body carries Ruin or is Stunned still finds both, and the Stun still costs the turn. A boss takes a Stun only once it is Broken, or from a Perfect Pommel Strike, so only then does one form on a boss. It lasts only as long as the SHORTER of the two would have - the Stun's, since Ruin never wears off - so when the Stun is spent the Ruin stands alone again with every stack. A cleanse lifts the whole Reckoning as one status.",
+  "see_also": [
+   "conjunctions",
+   "status_ruin",
+   "status_stunned",
    "status_broken"
   ]
  },
@@ -499,10 +513,11 @@
   "term": "Ruin",
   "category": "statuses",
   "short": "Marked {=Battle.OLD_GODS_MARK} per debuff: +2% damage taken per stack; no cap, and it does not wear off.",
-  "long": "The Occultist's debuffs mark enemies with {=Battle.OLD_GODS_MARK} Ruin apiece, and the mark lasts: it has NO MAXIMUM, it DOES NOT WEAR OFF, and it survives its own detonation. Only a few things take it away - a hero's Harvest or Cull, the Occultist's own Requiem and Transference (which moves it to another enemy), and the Open Wound rune, which wears it down a stack a turn. Each stack is +2% damage taken, and each stack deepens the draught heroes drink when they strike it - 2% of the damage dealt per stack, capped at {=Battle.RUIN_LEECH_CAP*100}% however many stacks and talents pile up. Every TENTH stack the mark is primed and DETONATES when the victim next acts: shadow damage off the Occultist's Attack, and the heroes are mended by the Old Gods' feast. The stacks SURVIVE the blast, so the next one waits for the next multiple of ten.",
+  "long": "The Occultist's debuffs mark enemies with {=Battle.OLD_GODS_MARK} Ruin apiece, and the mark lasts: it has NO MAXIMUM, it DOES NOT WEAR OFF, and it survives its own detonation. Only a few things take it away - a hero's Harvest or Cull, the Occultist's own Requiem and Transference (which moves it to another enemy), and the Open Wound rune, which wears it down a stack a turn. Each stack is +2% damage taken, and each stack deepens the draught heroes drink when they strike it - 2% of the damage dealt per stack, capped at {=Battle.RUIN_LEECH_CAP*100}% however many stacks and talents pile up. Every TENTH stack the mark is primed and DETONATES at the start of the victim's next turn: shadow damage off the Occultist's Attack, and the heroes are mended by the Old Gods' feast. The stacks SURVIVE the blast, so the next one waits for the next multiple of ten - or for a Reckoning (Ruin joined with a Stun), which primes it as it forms, however few stacks it holds.",
   "see_also": [
    "res_ruin",
-   "dmg_shadow"
+   "dmg_shadow",
+   "status_reckoning"
   ]
  },
  {
@@ -1376,18 +1391,21 @@
   "term": "Conjunctions",
   "category": "combat",
   "short": "Two afflictions meeting on one body can join into a stronger one.",
-  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status, unless an ingredient cannot be cleansed: then it takes none of it. Casting an ingredient again follows that ingredient's own rule. FOUR ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; Marrowfire, Sunder and Burn; and Foxglove, Poison and Mocked. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes (a snare it sets that lays one as it springs, and a companion that lays one at its call, count as its cast): Conjunction: Rupture (Burn + Chilled).",
+  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status, unless an ingredient cannot be cleansed: then it takes none of it. Casting an ingredient again follows that ingredient's own rule. FIVE ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; Marrowfire, Sunder and Burn; Foxglove, Poison and Mocked; and Reckoning, Ruin and Stunned. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes (a snare or a trap it sets that lays one as it springs, a wound it opens or a blade it anoints that lays one, and a companion that lays one at its call, count as its cast; the Ruin Wrath of the Old Gods marks beside any affliction is the engine's, not a card's): Conjunction: Rupture (Burn + Chilled).",
   "see_also": [
    "status_rupture",
    "status_seize",
    "status_marrowfire",
    "status_foxglove",
+   "status_reckoning",
    "status_burn",
    "status_chilled",
    "status_cripple",
    "status_sunder",
    "status_poison",
-   "status_mocked"
+   "status_mocked",
+   "status_ruin",
+   "status_stunned"
   ]
  }
 ]

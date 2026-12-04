@@ -17,6 +17,87 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KZ — 2026-12-04, FROM `docs/state.md` AS KY LEFT IT (`2ccc6c5`)
+
+*4 closed matters, in the state's own order — FOUND AT KH AND NOT FIXED; FOUND AT HT AND NOT FIXED; THE FOUR OTHER CONJUNCTIONS; FOUND AT GN AND NOT FIXED; and four whole blocks, GO's RULINGS OWED, THE SKILL CHECK'S DIFFICULTY, THE DRAFT AUDIT and THE THREE PRICING QUESTIONS — the built conjunction's bullet, the rite's read KZ closed, and what is closed for room: the state stood 6.17 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/KZ.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KZ — *each word for word as it stood, with what closed it*
+
+*From FOUND AT KH AND NOT FIXED — answered by the designer, *Play it as built* (KH's ruling 5, archived at KI); TO WATCH IN PLAY's Forest entry holds the look:*
+- **THE FOREST's CHEAPEST FIGHTS ARE THINNER** (the blocks' reader's L4): roster 1 holds two kinds of power 1 where it held five, so
+  Warband (three kinds at least) cannot compose at a fight budget of 3 there, and Ritual needs 6 and Lightning Storm 4; some theme
+  composes at every budget a node rolls (`check_kf` §2, `check_kh` §2 print what each zone never fields). The designer's figures
+  are the Orcs'; whether the Forest's cheapest fights read as samey is TO WATCH IN PLAY's. KH's sim read the thinner draw in an elite
+  theme: the Forest's Rage Company won 156 of 200 on KH's tree against 133 on HEAD's, and 153 with the Orcs' resists put back —
+  the draw, not the designer's resists — answered by the designer, *Play it as built* (KH's RULINGS OWED, item 5, archived at KI). *Still so since KJ; roster 2 holds four kinds of power 1 (three since KL, the Slinger gone) (the Orc Totemist moved up) and roster 6 one, the Grave Husk (the Rotfiend moved up).*
+
+*From FOUND AT HT AND NOT FIXED — closed at KZ: the rite asks for a composition holding Ruin too (KZ's reading 7):*
+- **THE RITE'S SECOND ID READ IS THE SAME SHAPE AS THE ONE §1.4 FIXED**: a stripped `ruin` takes `ruin_primed` too — correct while
+  Ruin is no ingredient; Reckoning's batch owes it the lookup, beside `log_bleed_chip` and `set_ruin_stacks` (HS). *Since KJ no kind casts the Cleansing Rite (KJ's RULINGS OWED, item 4), so the read is dormant until a kind carries it again.*
+
+*From THE FOUR OTHER CONJUNCTIONS — re-cut as Ruin + Stunned and built at KZ (the designer's "The bill comes due"):*
+- **Reckoning** — Ruin + Broken, **re-cut owed** (Broken is a meter).
+
+*From FOUND AT GN AND NOT FIXED — closed: the card's *ally* is the code's — GN-4 accepted as built at JZ (JY's ruling 1):*
+- **TRIPWIRE ANSWERS A BLOW ON A COMPANION.** The brief said *a hero*; the block reads any hero-side body, and every
+  Hunter held Tripwire from GN to HB (a drafted card since, off the Survivalist's shelf) — measured, a melee blow on
+  his bear is answered for 75%. The card's *ally* is
+  the code's.
+
+### ~~GO's RULINGS OWED~~ — **ITS ONE ITEM A RECORD (GO-12, NOT A RULING): THE BOT's RULE STANDS AS POLICY ROW DV19 OF IU-bot-divergence.tsv, AND check_go §11 DRIVES IT; ARCHIVED AT KZ FOR ROOM** — *its heading as it stood:* **ONE LEFT, A RECORD (12); THE BASTION's (4) ARCHIVED AT IQ, THE NAMES' (2) AT JY, AND NINE ANSWERED AT JZ (JY's RULINGS 1 AND 4) AND ARCHIVED**
+
+Full working: `docs/reports/GO.md`, NEEDS A RULING.
+
+12. **THE BOT'S BASTION CASE** (`_bot_redoubt_pick`: spend a bank at least one basic's worth) is an implementation
+    call that moves simulated figures only.
+
+### ~~THE SKILL CHECK'S DIFFICULTY IS RULED AND BUILT~~ — **NOTHING ABOUT THE RULING IS OPEN (SKILL-b1, NOT A RULING): THE EY RULE AND ITS FIGURE STAND IN CLAUDE.md, AND check_cs §4's BOUND STILL REDS A BATCH THAT WIDENS A WINDOW; ARCHIVED AT KZ FOR ROOM** — *its heading as it stood:* **ONE OBSERVATION IS OWED FORWARD (EY)**
+
+**Full evidence: `docs/reports/EY.md`.** The designer ruled the checks too hard, `sweep_time` moved
+0.72 → 1.00 and the half-widths were deliberately left alone. **Nothing about the ruling is open.**
+This item carries the two things a later batch must not re-derive from scratch:
+
+- **THE SHARPSHOOTER'S FOUR-PRESS OPENING GOOD WINDOW IS 97.3% OF THE TRACK** — a miss band of
+  6.9 ms at each end of his 520 ms pass. It is the arithmetic working as designed (`SS_SEQ_OPEN`
+  holds his SEQUENCE risk flat, and a flatter sequence at an easier base is a wider opening), and
+  nothing in EY touched it. **But there is no tolerance left to spend on him**, and `check_cs` §4's
+  flat-difficulty assertion now passes at **0.011 against its 0.02 bound** where it used to pass at
+  0.003. **The next batch to widen a window is the one that finds out.**
+
+### ~~THE DRAFT AUDIT~~ — **NOTHING IN IT STILL OPEN AND NO GATE ENCODING IT, IN ITS OWN WORDS; JY's AUDIT READ ITS ROWS NOT A RULING, SETTLED OR ARCHIVED; ARCHIVED AT KZ FOR ROOM** — *its heading as it stood:* TWO FINDINGS RULED AT DR; THE HUNTER's GAP AND THE CONCENTRATIONS SETTLED AND ARCHIVED AT JY, ASHES OF AL'AR's COOLDOWN IN JY's RULING 1; JY's RULINGS ON IT ACCEPTED AT JZ: DRAFT-q3 ANSWERED AND ARCHIVED AT KU
+
+**Full evidence: `docs/draft-audit.html` (both grade-2 findings now carry a RESOLVED banner) and
+`docs/reports/DQ.md`.** Nothing below is still open (JY's audit: the records, Sweeping Strikes' half settled, Ashes of Al'ar's cooldown in JY's ruling 1 — both halves archived at KU), and **no gate encodes any of it**, because
+a gate encodes a ruling.
+
+**ITS ARITHMETIC WAS RE-DERIVED AT DY §5 BY DQ's UNCHANGED METHOD** — the pool rows that moved, the Warden's ten decisions
+across ten cards and the Mage class pool's six across seven, and the two counts made by different methods, labelled — and
+the figures are `docs/reports/DY.md` §5.
+- **`test_batch_cd.PER_SPEC_DEPTH` IS STILL THE ONE AUTHORITATIVE DEPTH TABLE** — this page is not
+  an instrument and nothing re-derives it, which is exactly the hazard DJ recorded a rule about.
+  **The Beastmaster's 8-of-8 engine binding reads 10-of-10** and is if anything tighter *(moot since GP's one pool; archived at JY)*.
+
+### ~~THE THREE PRICING QUESTIONS~~ — **NONE OPEN: THE LAYER-WIDE RULING STANDS IN CLAUDE.md's STANDING DESIGN RULE (EB §1), HELD BY check_ea §4 AND check_eb §1; THE OTHER THREE ANSWERED AND ARCHIVED; ARCHIVED AT KZ FOR ROOM** — *its heading as it stood:* THE LAYER-WIDE ONE IS **RULED AT EB §1**; OF THE OTHER THREE, DIVINE WRATH's IS JY's RULING 16, ARCANE SURGE's IN RULING 1 AND SANCTUARY's SETTLED AT GS §1 (ARCHIVED AT JY); DIVINE WRATH's AND ARCANE SURGE's ANSWERED AT JZ (JY's RULINGS 16 AND 1) AND ARCHIVED; NONE OPEN
+
+**RULED AT EB §1: THE PROTECTED CORE IS THE BASELINE AND THE DRAFT CARD PAYS FOR ITS SLOT.** The
+13-of-17 is the design working, not a mispricing, and `CLAUDE.md` carries the ruling with its
+reasoning AND its counter-reading. **`check_eb` §1 asserts the INVERSION — over every card a hero can earn, paired by class, since GU** — a draft card cheaper on
+resource AND shorter on cooldown than a comparable core — **with exactly one crossover named
+(Divine Plea against Renewal), in both directions.** **GS dissolved that one — Renewal is a draft card now —
+and its returning cards brought three: Fireball and Frostbolt against Magic Missiles, Aimed Shot against
+Powershot — ruled and RETUNED TO THE BASELINE AT GT §2, so `check_eb` §1 reads no crossover now.** The cap's 29.5%-against-12.8% is the same
+relationship through the cap and is not a second finding. **`Ability.PURE_BUFFS` was not widened
+and no magnitude moved.** The measurement below is kept because the ruling is *about* it.
+
+**AND EA §3 ANSWERED THE QUESTION DZ's §2 RAISED: IT IS NOT ONE CARD, IT IS THE LAYER** — the pairs, the counts and the
+cap's reach are `docs/reports/EA.md` §3. **EB §1 RULED IT: the first reading is intended**, and `CLAUDE.md` carries the
+ruling with the counter-reading beside it; `check_ea` §4 pins the direction and `check_eb` §1 the per-pair inversion.
+
+**Full working: `docs/reports/DZ.md` §2 (the first two) and `docs/reports/DY.md` §1 (all three as
+first raised).** DZ measured and ruled on nothing.
+
+---
+
 ## ARCHIVED AT KY — 2026-12-03, FROM `docs/state.md` AS KX LEFT IT (`2d40f59`)
 
 *7 closed matters, in the state's own order — FOUND AT JN AND NOT FIXED; FOUND AT JL AND NOT FIXED; FOUND AT JE AND NOT FIXED; FOUND AT JC AND NOT FIXED; THE CREST POOL; THE CREST POOL; THE FOUR OTHER CONJUNCTIONS; and one whole block, THE TALENT LAYER IS BUILT (FX) — the re-cut conjunction's bullet, and what is closed for room: the state stood 6.98 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/KY.md`). Each one's way back stands in it.*
