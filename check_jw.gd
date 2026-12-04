@@ -325,7 +325,9 @@ func _s2_the_shepherd() -> void:
 	# BATCH JX §3 — REPAIRED TO ITS INTENT (the designer's ruling): his fourth move is Bone Smash, his basic, and Soul Leech an ability;
 	# the borrowed Rally answered JK's floor, which JX §2 removed.
 	var smash := _ab(sh, "Bone Smash")
-	ok(leech != null and fumes != null and call != null and smash != null and sh.abilities.size() == 4, "§2: the Shepherd's kit is not Bone Smash, Soul Leech, Noxious Fumes and Call the Drowned: %s" % str(sh.abilities.map(func(a): return (a as Ability).display_name)))
+	# BATCH LA — a zone boss holds an Overrun beside its own spend (the designer's *Elites and zone bosses*), last on its list.
+	var over: Ability = sh.abilities[sh.abilities.size() - 1] if sh.abilities.size() > 0 else null
+	ok(leech != null and fumes != null and call != null and smash != null and sh.abilities.size() == 5 and over != null and over.special == "malice_overrun", "§2: the Shepherd's kit is not Bone Smash, Soul Leech, Noxious Fumes and Call the Drowned, and an Overrun last: %s" % str(sh.abilities.map(func(a): return (a as Ability).display_name)))
 	if leech == null or fumes == null or call == null:
 		await _done(s)
 		return

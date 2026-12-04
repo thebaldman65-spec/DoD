@@ -837,7 +837,8 @@ func _s5_not_done() -> void:
 	var spends := Gate.fn_body("scripts/battle.gd", "_resolve_special", _cache).count("_malice_pay(")
 	var strike := Gate.fn_body("scripts/battle.gd", "_resolve", _cache)
 	print("    Malice goes out at %d calls: %d in the warband's heal, %d in the spends' arms" % [pays, heal, spends])
-	ok(pays == 4 and heal == 1 and spends == 3 and not strike.contains("_malice_pay(") and not strike.contains("malice -="),
+	# BATCH LA — the Overrun's arm is a fourth spend the warband buys, paid in `_resolve_special` as the others are.
+	ok(pays == 5 and heal == 1 and spends == 4 and not strike.contains("_malice_pay(") and not strike.contains("malice -="),
 		"§5: Malice goes out somewhere the warband did not buy it — a drain entered the strike loop (%d calls)" % pays)
 	var vars: Array = []
 	for p in (load("res://scripts/ability.gd") as Script).get_script_property_list():

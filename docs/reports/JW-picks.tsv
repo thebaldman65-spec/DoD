@@ -1,7 +1,6 @@
 file	line	function	code	class	note (a line number inside a note is HEAD b38bf2d's; the line column is the tree's)
 scripts/battle.gd	664		var enemies: Array = []	S	Declaration of the warband array; no body is chosen.
 scripts/battle.gd	1341	_ready	RunSim.note_battle_start(Run, heroes, enemies, sim_stats)	S	Sim ledger: RunSim.note_battle_start measures both sides as spawned.
-scripts/battle.gd	2224	_spawn_units	enemies.append(eu)	S	Spawn: appends the body.
 scripts/battle.gd	2227	_spawn_units	_fit_enemy_target_zones(enemies)	S	UI geometry: fits each body's click zone. The picker arms only pool members (`_pick_target` set_targetable), so a submerged body is unclickable once the pools change; no edit.
 scripts/battle.gd	2242	_spawn_units	for u in heroes + enemies:	S	Opening turn order (next_time roll).
 scripts/battle.gd	2352	_stamp_fk_enemy_runes	for e in enemies:	S	Spawn-time rune stamps (burn clock held / chill uncapped flags).
@@ -86,7 +85,6 @@ scripts/battle.gd	9620	_submerge_holds	return enemies.any(func(e): return e != u
 scripts/battle.gd	9624	_surface_if_alone	if enemies.any(func(e): return _pickable(e)):	C	JW: the stall rule asks whether any body of the warband can be picked — an existence test.
 scripts/battle.gd	9626	_surface_if_alone	for e in enemies:	S	JW: every submerged body surfaces — the status lifted from each, no body chosen as a target.
 scripts/battle.gd	9665	_corpse_explosion	var nbrs: Array = _adjacent_enemies(u).filter(func(e): return _pickable(e))	P	JW: Corpse Explosion heals one living neighbour, `_pickable`, the lower-health of two.
-scripts/battle.gd	9705	_raise_holds	for e in enemies:	S	Raise bookkeeping: another body's declared Raise names this fallen body.
 scripts/battle.gd	9717	_spend_declared	for e in enemies:	S	Has any standing body declared this spend.
 scripts/battle.gd	9742	_warband_spend	var standing: Array = enemies.filter(func(e): return not e.dead)	C	Malice spends: `standing` sizes the Rally condition (>= MALICE_RALLY_BODIES) and tests whether any is already rallied/entrenched; counts.
 scripts/battle.gd	9745	_warband_spend	var fallen: Array = enemies.filter(func(e): return _raise_holds(e, u) and _enemy_ready(u, raise, ticks_ahead, e, held))	S	Raise chooses a DOWN body; `_pickable` is false for every dead body, so it cannot apply here (statuses are cleared on death).
@@ -218,3 +216,13 @@ scripts/battle.gd	10275	_kj_guard_for	for e in enemies:	P	KJ: the guard (Shield 
 scripts/battle.gd	10197	_kj_debuff_count	for e in enemies:	R	KJ: Compounding Curse — reads the warband's names, standing or fallen, to count the debuffs on a hero its bodies laid (the page's *from this warband*); no body is chosen, so the door is not its question.
 scripts/battle.gd	33274	_edict_stands	for e in enemies:	R	Whether an Edict stands (KT): any living body whose `edict_standing` is set; no body is chosen, a read of the warband as `_malice_price`'s walk.
 scripts/battle.gd	33321	_bot_edict_pick	var ed_foes := enemies.filter(func(e): return _pickable(e))	P	The bot heeding the Edict (KT, DV41): its basic at its mark among the pickable bodies (`_bot_mark_pool`, Broken first), as `_autoplay_pick`'s fallback. GUARD: an empty pool returns nothing before `_lowest_hp`.
+scripts/battle.gd	10121	_fallen_spoken_for	for e in enemies:	S	LA: Raise and Overrun bookkeeping: another body's declared Raise or Overrun names this fallen body (the Raise's walk, moved).
+scripts/battle.gd	10133	_overrun_holds	if body == null or not is_instance_valid(body) or body.is_hero or not body.dead or not enemies.has(body):	S	LA: Overrun bookkeeping: the fallen body is still of the warband; no body is chosen.
+scripts/battle.gd	10270	_overrun_join	_fit_enemy_target_zones(enemies.filter(func(e): return not e.dead))	S	LA: UI geometry: re-fits the standing bodies' click zones with the called body among them.
+scripts/battle.gd	10264	_overrun_join	enemies[idx] = u	S	LA: the Overrun's door: the called body takes the fallen one's place; the fallen body leaves the warband.
+scripts/battle.gd	10278	_overrun_join	for w in heroes + enemies + companions:	S	LA: the back of the turn order: the latest turn every other unit waits for; no body is chosen.
+scripts/battle.gd	10258	_overrun_join	var idx := enemies.find(fallen)	S	LA: the Overrun's door: the fallen body's place in the formation; no standing body is chosen.
+scripts/battle.gd	10262	_overrun_join	var spot: Vector2 = (ENEMY_LAYOUTS[clampi(enemies.size(), 1, 6)] as Array)[mini(idx, 5)]	S	LA: the Overrun's door: the layout spot the opening gave that place.
+scripts/battle.gd	10114	_raise_holds	or not enemies.has(body):	S	LA: Raise bookkeeping: a body an Overrun replaced is out of the warband, so no Raise stands it up; no body is chosen.
+scripts/battle.gd	2311	_spawn_units	enemies.append(_field_enemy(composition[i], layout[i], i))	S	LA: Spawn: appends each body, fielded by `_field_enemy` (the one door an Overrun's body passes too).
+scripts/battle.gd	10183	_warband_spend	var down: Array = enemies.filter(func(e): return _overrun_holds(e, u) and _enemy_ready(u, overrun, ticks_ahead, e, held))	S	LA: the Overrun chooses a DOWN body to replace, as the Raise does; `_pickable` is false for every dead body, so it cannot apply here.

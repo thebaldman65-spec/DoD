@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2569,
+  "total": 2570,
   "source": 1530,
-  "other": 380,
+  "other": 381,
   "document": 659
  },
  "floor": {
-  "pins": 2569
+  "pins": 2570
  },
  "falls": [],
  "source_residency": {
@@ -12438,7 +12438,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#221",
+   "g": "check_jk.gd#233",
    "expr": "ANSWERED"
   },
   {
@@ -12450,7 +12450,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jk.gd#219"
+   "g": "check_jk.gd#231"
   },
   {
    "s": "check_jk.gd",
@@ -12461,7 +12461,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jk.gd#479"
+   "g": "check_jk.gd#493"
   },
   {
    "s": "check_jk.gd",
@@ -12472,7 +12472,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#544",
+   "g": "check_jk.gd#568",
    "expr": "OVERRUN_RECORD"
   },
   {
@@ -12484,8 +12484,19 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#544",
+   "g": "check_jk.gd#568",
    "expr": "OVERRUN_TAKES"
+  },
+  {
+   "s": "check_jk.gd",
+   "fn": "_s1_overrun",
+   "h": "docs/state.md",
+   "n": "There is no Overrun",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_jk.gd#568"
   },
   {
    "s": "check_jk.gd",
@@ -12496,7 +12507,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#729",
+   "g": "check_jk.gd#753",
    "expr": "fig"
   },
   {
@@ -12508,7 +12519,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jk.gd#773"
+   "g": "check_jk.gd#797"
   },
   {
    "s": "check_jl.gd",
@@ -12542,7 +12553,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jl.gd#838",
+   "g": "check_jl.gd#842",
    "expr": "fig"
   },
   {
@@ -13544,7 +13555,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jx.gd#186"
+   "g": "check_jx.gd#187"
   },
   {
    "s": "check_jz.gd",

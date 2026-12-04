@@ -43,6 +43,8 @@ const OWED_LIVE := "\n### JW's RULINGS OWED"
 const OWED_STRUCK := "\n### ~~JW's RULINGS OWED~~"
 const BOSS := "bone_shepherd"
 const KIT := ["Bone Smash", "Soul Leech", "Noxious Fumes", "Call the Drowned"]
+# BATCH LA — a zone boss holds an Overrun beside its own spend (the designer's *Elites and zone bosses*), last on its list.
+const KIT_SINCE := ["Overrun"]
 const SEEDS := 400
 # The two zone events whose `zone_slot` named every stage their zone could stand at before JX; the one narrower stays.
 const FREED := ["forest_spring", "scarland_mirage"]
@@ -194,7 +196,8 @@ func _s1_the_stages(order: Array) -> void:
 	_run.zone_idx = keep_idx
 	ok(wrong_roster.is_empty(), "§1: a zone does not field its own roster and boss at every stage: %s" % str(wrong_roster))
 	var ladder := Gate.fn_body("scripts/run_state.gd", "_zone_ladder", _cache)
-	var spawn := Gate.strip_comments(Gate.fn_body("scripts/battle.gd", "_spawn_units", _cache))
+	# BATCH LA — every body is fielded by `_field_enemy` since LA, the opening's and an Overrun's: the multipliers are read there.
+	var spawn := Gate.strip_comments(Gate.fn_body("scripts/battle.gd", "_field_enemy", _cache))
 	ok(ladder.contains("func _zone_ladder(slot: int) -> float:") and not ladder.contains("zone_draw") and not ladder.contains("ZONE_DEFS"),
 		"§1: the stage's multiplier reads the zone — `_zone_ladder` is no longer the stage's alone")
 	ok(spawn.contains("slot_mult = Run.zone_base_mult(Run.zone_idx + 1)") and spawn.contains("hp_mult = Run.zone_base_mult_hp(Run.zone_idx + 1)"),
@@ -270,8 +273,8 @@ func _s3_the_shepherd() -> void:
 	var kit: Array = sh.get("abilities", [])
 	var names: Array = kit.map(func(a): return String(a.get("display_name", "")))
 	print("    the kit: %s" % ", ".join(PackedStringArray(names)))
-	ok(names == KIT, "§3: the Shepherd's kit is %s, not %s" % [str(names), str(KIT)])
-	if names != KIT:
+	ok(names == KIT + KIT_SINCE, "§3: the Shepherd's kit is %s, not %s" % [str(names), str(KIT + KIT_SINCE)])
+	if names != KIT + KIT_SINCE:
 		return
 	var smash: Dictionary = kit[0]
 	var leech: Dictionary = kit[1]

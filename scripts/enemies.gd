@@ -76,6 +76,14 @@ static func kinds_for_roster(roster: int) -> Array:
 	return out
 
 
+# BATCH LA — the rosters a kind is tagged for (its `zones`, as ints): an Overrun's caller calls its own roster's small body.
+static func rosters_of(kind: String) -> Array:
+	var out: Array = []
+	for r in _load().get(kind, {}).get("zones", []):
+		out.append(int(r))
+	return out
+
+
 # A battle-ready config: ints restored, tint array -> Color, ability
 # dicts -> Ability objects ("target": "ally" -> the enum).
 #

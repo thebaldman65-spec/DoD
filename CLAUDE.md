@@ -1567,7 +1567,7 @@ as a live decision.
   `Target.ENEMY`** — a boss authored that way wards a hero. **Every self-cast in the game is
   tagged `"ally"`**: the Hollow Crown's Regalia, the Fen Lurker's Submerge, the guards (Shield Guard, Rootguard and
   Bog Guard) and the braces (Frozen Stance and Moss Shell), the Rimehorn's Frost Fury, a slot that is never cast, and the warband's
-  Malice spends — Rally, Entrench and Raise.
+  Malice spends — Rally, Entrench, Raise and Overrun.
   **The unit a support cast lands on is chosen in `_enemy_support_action`, and a spend's in `_warband_spend`, which
   `_declare_intent` asks (JL §1) — not in the data** — re-point a cast there, never in the JSON.
 - **A PAYLOAD SHARED BY TWO ABILITIES MUST LOG `ab.display_name`, NEVER A LITERAL NAME.** The

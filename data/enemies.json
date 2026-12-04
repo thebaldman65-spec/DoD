@@ -645,6 +645,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband deals {=Battle.MALICE_RALLY_PCT*100}% more damage\nwith its blows for {=Battle.MALICE_RALLY_TURNS} turns, for\n{=Battle.MALICE_RALLY_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -719,6 +726,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband's armor is multiplied\nby {=Unit.MALICE_ENTRENCH_MULT} for {=Battle.MALICE_ENTRENCH_TURNS} turns, for {=Battle.MALICE_ENTRENCH_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -1065,6 +1079,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband deals {=Battle.MALICE_RALLY_PCT*100}% more damage\nwith its blows for {=Battle.MALICE_RALLY_TURNS} turns, for\n{=Battle.MALICE_RALLY_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -1157,6 +1178,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband deals {=Battle.MALICE_RALLY_PCT*100}% more damage\nwith its blows for {=Battle.MALICE_RALLY_TURNS} turns, for\n{=Battle.MALICE_RALLY_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -1822,6 +1850,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband's armor is multiplied\nby {=Unit.MALICE_ENTRENCH_MULT} for {=Battle.MALICE_ENTRENCH_TURNS} turns, for {=Battle.MALICE_ENTRENCH_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -1897,6 +1932,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband deals {=Battle.MALICE_RALLY_PCT*100}% more damage\nwith its blows for {=Battle.MALICE_RALLY_TURNS} turns, for\n{=Battle.MALICE_RALLY_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -2263,6 +2305,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Stands a fallen body of its warband back\nup at {=Battle.MALICE_RAISE_PCT*100}% of its maximum health, for\nthat health in Malice (once a body, a fight)."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },
@@ -2338,6 +2387,13 @@
     "anim": "attack02",
     "target": "ally",
     "description": "Its whole warband deals {=Battle.MALICE_RALLY_PCT*100}% more damage\nwith its blows for {=Battle.MALICE_RALLY_TURNS} turns, for\n{=Battle.MALICE_RALLY_PRICE} Malice."
+   },
+   {
+    "display_name": "Overrun",
+    "special": "malice_overrun",
+    "anim": "attack02",
+    "target": "ally",
+    "description": "Calls a fresh body of its zone into the\nplace of a fallen body of its warband, at\nthe back of the turn order, for {=Battle.MALICE_OVERRUN_PRICE} Malice\n(once a fight)."
    }
   ]
  },

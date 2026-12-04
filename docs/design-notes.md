@@ -4,6 +4,16 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Overrun: the warband's fourth spend (Batch LA) — 2026-12-04
+
+**Why in the fallen body's place.** The field lays out at most six bodies, and every plate, click zone and neighbour reads the warband in formation order. A body that takes a fallen one's index and spot needs no seventh slot and moves nobody's neighbours, and the designer's option text said so: *in the fallen one's place*. The fallen node is hidden and kept rather than freed, so whatever still names it (a log, a ledger, a hero's mark) stays valid; it leaves `enemies`, which is what makes it *gone for good*: no Raise, pick or neighbour walks anything else.
+
+**Why one function fields every body.** *As strong as any body in that fight* is a promise about scaling, and a second copy of the opening's arithmetic would drift from the first the day either moved. So the opening's per-body work became one function, and the Overrun's door calls it.
+
+**Why the Raise first, and the lesser body.** A Raise puts the largest fallen body back; an Overrun replaces the smallest, so a caller that holds both keeps the most valuable corpse for a Raise it can make. The two never reach for one body, so neither is wasted on a body the other has spoken for.
+
+**Why flat.** The JK brief priced it at the whelp's health, which JK found past the pool's cap from zone two's fifth slot at Warden; the designer took a flat 90, as the Rally and the Entrench are flat. The figure is provisional: balancing waits until the core systems are in.
+
 ## Reckoning: the fifth conjunction (Batch KZ) — 2026-12-04
 
 **Why Ruin + Stunned (the designer's *The bill comes due*).** HS §4 designed Reckoning as Ruin + Broken, and Broken is a meter

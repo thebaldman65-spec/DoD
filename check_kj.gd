@@ -7,7 +7,7 @@
 #
 #   §1  THE TIERS AND THE KITS, IN THE DATA: a kind's tier is its `power` (the builder's cost), 1 to 3 for every regular kind,
 #       the Orc Totemist and the Rotfiend at 2; a tier-N kind carries N moves and passives (a passive in a move's place, KL); a tier-1 kind carries no Malice spend, a tier-3
-#       kind and an elite exactly one, Raise only on the Ritual Chanter and the Grave Totem beside the bosses' own; each
+#       kind and an elite exactly one of the three (an elite the Overrun beside it since LA, which `check_la` holds), Raise only on the Ritual Chanter and the Grave Totem beside the bosses' own; each
 #       tier's health stands in its band; five tier-1 basics carry their signature effect at the ruled chance; every new move
 #       carries the figures the designer ruled; the four elites carry one War Cry, each in the type of the blow it took the
 #       place of (KJ's item 10, answered at KK).

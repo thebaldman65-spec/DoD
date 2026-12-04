@@ -1557,7 +1557,8 @@ const ENEMY_LAYOUTS := {
 # a hero's plate is 86 px with two resource bars (73 with one), so the heroes' stack steps 90 from
 # 170 — six plates (four heroes and The Pack's two beasts) end at 706, under the turn strip (it ends
 # at 88) and the crest strip above plate 0. An enemy's is 77 since KM's attack line (74 until KM) — 90 for the five that carry Rage (the
-# four elites and the Ash-Wrought Tyrant; two until KH's) — and a warband never grows mid-fight, so its stack is laid by
+# four elites and the Ash-Wrought Tyrant; two until KH's) — and a warband never grows mid-fight (an Overrun's body takes a
+# fallen one's place, and the stack is laid again then: LA), so its stack is laid by
 # each plate's own height (`_stack_enemy_plates`) from 200, clear of the combat log above (to ~168),
 # with `ENEMY_PLATE_GAP` between: six at 74 ended at 664, above the DEBUG button (678) they ran into at
 # 82 from 210; since KM six at 77 would end at 682, so a stack whose foot would pass the button lifts until it clears it
@@ -2304,70 +2305,10 @@ func _spawn_units() -> void:
 		var kj_theme := String(Run.encounter.get("theme", ""))
 		_kj_combo = kj_theme if KJ_COMBOS.has(kj_theme) else ""
 	var layout: Array = ENEMY_LAYOUTS[clampi(composition.size(), 1, 6)]
-	# Scaling rebase (Batch 36, rates halved in Batch T): each zone runs its
-	# OWN tier ladder (+2% Attack / +2.5% HP of base per tier) — 1..16 since
-	# BATCH BK lengthened the zone, and the RATE is deliberately unchanged.
-	# The rate is what was authored; holding the old top (x1.30 HP / x1.24
-	# attack at slot 12) would have meant re-deriving a number nobody set,
-	# and the party's own +2%-a-win ladder gained the same four steps. The
-	# budget ramp WAS rescaled instead (Run.battle_budget) and for a
-	# different, structural reason: at the old slope slot 15 would have
-	# reached the boss's own 10-12 band. Slot 16 now reads x1.40 / x1.32.
-	# The zone's SLOT in the run applies a flat base multiplier on top (1st
-	# zone x1.0, 2nd x1.5, 3rd x2.2 — Run.zone_base_mult, position not
-	# identity). The slot multiplier carries between-zone escalation; the
-	# tier rate compounds on the budget ramp WITHIN a zone, and at +4%/+5%
-	# those two multiplicative sources outran the party's one additive one.
-	# Health pools stay multiples of 10 (rounded UP). Standalone unscaled.
-	# BATCH EO §2: TWO multipliers now, and the only thing they disagree about
-	# is the rung. `slot_mult` carries it onto ATTACK, which is the rung's
-	# forgiveness; `hp_mult` floors it out of HEALTH, which is the fight's
-	# length and therefore whether the enemy gets to ask its question at all.
-	# Identical above rung 1 by construction — see Run.zone_base_mult_hp.
-	var zone_tier := 0
-	var slot_mult := 1.0
-	var hp_mult := 1.0
-	if Run.active:
-		zone_tier = clampi(Run.slot_idx + 1, 1, Run.SLOTS_PER_ZONE)
-		slot_mult = Run.zone_base_mult(Run.zone_idx + 1)
-		hp_mult = Run.zone_base_mult_hp(Run.zone_idx + 1)
-		# BATCH GJ §3 — THE END BOSS TAKES NO DISCOUNT FROM THE RUNG. Its two
-		# multipliers are one, `Run.end_boss_mult` — the ladder with the rung
-		# floored at 1.0 — so rung 1 meets it at rung 2's strength and rungs 2 and
-		# 3 spawn it exactly as before. Keyed on the NODE, not the creature: GI
-		# made the node's identity the authority for what a boss node fields.
-		if String(Run.encounter.get("type", "")) == "endboss":
-			slot_mult = Run.end_boss_mult(Run.zone_idx + 1)
-			hp_mult = Run.end_boss_mult(Run.zone_idx + 1)
+	# BATCH LA — EACH BODY IS FIELDED BY `_field_enemy`, the one door an Overrun's body passes too (the designer's *as strong as
+	# any body in that fight*): the zone's and the slot's scaling, the mini-boss's health, the warpaint and the Glass Prison's hook.
 	for i in composition.size():
-		var cfg := _enemy_config(composition[i])
-		var tint: Color = cfg["tint"]
-		cfg.erase("tint")
-		# The mini-boss (Batch AH): an elite warband with a BOSS-TIER health
-		# pool and nothing else changed. x1.5 puts a chief's 250 at 375, in
-		# among the two authored bosses (370 / 500), so the node reads as
-		# "between an elite and a boss" the way it is meant to — a longer
-		# fight, not a harder-hitting one.
-		var mb_hp := MINIBOSS_HP_MULT \
-			if Run.active and Run.encounter.get("type", "") == "miniboss" else 1.0
-		if zone_tier > 0:
-			cfg["max_hp"] = int(ceil(cfg["max_hp"] * hp_mult * mb_hp
-				* (1.0 + 0.025 * zone_tier) / 10.0) * 10.0)
-			cfg["attack"] = int(round(cfg["attack"] * slot_mult
-				* (1.0 + 0.02 * zone_tier)))
-		elif mb_hp > 1.0:
-			cfg["max_hp"] = int(ceil(cfg["max_hp"] * mb_hp / 10.0) * 10.0)
-		if Run.active and Run.zone_idx > 0:
-			# Deeper zones keep their scorched warpaint.
-			tint = tint.lerp(Color(1.0, 0.6, 0.45), 0.35)
-		var eu := _make_unit(cfg, layout[i], tint,
-			Vector2(ENEMY_PLATE_X, ENEMY_PLATE_TOP + i * ENEMY_PLATE_STEP))
-		# BATCH FK — the Glass Prison's shatter hook. Wired on every enemy at
-		# the spawn rather than at the seal, because a body that is never sealed
-		# never sets `glass_hold` and so never calls it — one wiring site beats
-		# a conditional one that a later seal path could forget.
-		eu.glass_cb = _on_glass_shatter
-		enemies.append(eu)
+		enemies.append(_field_enemy(composition[i], layout[i], i))
 	_stack_enemy_plates()
 	# BATCH HW §1d — the warband stands where the layout put it: fit each one's click zone.
 	_fit_enemy_target_zones(enemies)
@@ -2406,6 +2347,75 @@ func _spawn_units() -> void:
 	_open_live_payloads()
 
 
+# BATCH LA — ONE BODY OF THE WARBAND AS THE FIGHT FIELDS IT, the opening's and an Overrun's alike: its config scaled by the zone
+# and the slot it stands at, the mini-boss's health, a deeper zone's warpaint, the unit made at `spot` with its plate at `idx`, and
+# the Glass Prison's hook. The caller puts it into `enemies` — `_spawn_units` at the opening, `_overrun_join` in a fallen body's place.
+func _field_enemy(kind: String, spot: Vector2, idx: int) -> BattleUnit:
+	# Scaling rebase (Batch 36, rates halved in Batch T): each zone runs its
+	# OWN tier ladder (+2% Attack / +2.5% HP of base per tier) — 1..16 since
+	# BATCH BK lengthened the zone, and the RATE is deliberately unchanged.
+	# The rate is what was authored; holding the old top (x1.30 HP / x1.24
+	# attack at slot 12) would have meant re-deriving a number nobody set,
+	# and the party's own +2%-a-win ladder gained the same four steps. The
+	# budget ramp WAS rescaled instead (Run.battle_budget) and for a
+	# different, structural reason: at the old slope slot 15 would have
+	# reached the boss's own 10-12 band. Slot 16 now reads x1.40 / x1.32.
+	# The zone's SLOT in the run applies a flat base multiplier on top (1st
+	# zone x1.0, 2nd x1.5, 3rd x2.2 — Run.zone_base_mult, position not
+	# identity). The slot multiplier carries between-zone escalation; the
+	# tier rate compounds on the budget ramp WITHIN a zone, and at +4%/+5%
+	# those two multiplicative sources outran the party's one additive one.
+	# Health pools stay multiples of 10 (rounded UP). Standalone unscaled.
+	# BATCH EO §2: TWO multipliers now, and the only thing they disagree about
+	# is the rung. `slot_mult` carries it onto ATTACK, which is the rung's
+	# forgiveness; `hp_mult` floors it out of HEALTH, which is the fight's
+	# length and therefore whether the enemy gets to ask its question at all.
+	# Identical above rung 1 by construction — see Run.zone_base_mult_hp.
+	var zone_tier := 0
+	var slot_mult := 1.0
+	var hp_mult := 1.0
+	if Run.active:
+		zone_tier = clampi(Run.slot_idx + 1, 1, Run.SLOTS_PER_ZONE)
+		slot_mult = Run.zone_base_mult(Run.zone_idx + 1)
+		hp_mult = Run.zone_base_mult_hp(Run.zone_idx + 1)
+		# BATCH GJ §3 — THE END BOSS TAKES NO DISCOUNT FROM THE RUNG. Its two
+		# multipliers are one, `Run.end_boss_mult` — the ladder with the rung
+		# floored at 1.0 — so rung 1 meets it at rung 2's strength and rungs 2 and
+		# 3 spawn it exactly as before. Keyed on the NODE, not the creature: GI
+		# made the node's identity the authority for what a boss node fields.
+		if String(Run.encounter.get("type", "")) == "endboss":
+			slot_mult = Run.end_boss_mult(Run.zone_idx + 1)
+			hp_mult = Run.end_boss_mult(Run.zone_idx + 1)
+	var cfg := _enemy_config(kind)
+	var tint: Color = cfg["tint"]
+	cfg.erase("tint")
+	# The mini-boss (Batch AH): an elite warband with a BOSS-TIER health
+	# pool and nothing else changed. x1.5 puts a chief's 250 at 375, in
+	# among the two authored bosses (370 / 500), so the node reads as
+	# "between an elite and a boss" the way it is meant to — a longer
+	# fight, not a harder-hitting one.
+	var mb_hp := MINIBOSS_HP_MULT \
+		if Run.active and Run.encounter.get("type", "") == "miniboss" else 1.0
+	if zone_tier > 0:
+		cfg["max_hp"] = int(ceil(cfg["max_hp"] * hp_mult * mb_hp
+			* (1.0 + 0.025 * zone_tier) / 10.0) * 10.0)
+		cfg["attack"] = int(round(cfg["attack"] * slot_mult
+			* (1.0 + 0.02 * zone_tier)))
+	elif mb_hp > 1.0:
+		cfg["max_hp"] = int(ceil(cfg["max_hp"] * mb_hp / 10.0) * 10.0)
+	if Run.active and Run.zone_idx > 0:
+		# Deeper zones keep their scorched warpaint.
+		tint = tint.lerp(Color(1.0, 0.6, 0.45), 0.35)
+	var eu := _make_unit(cfg, spot, tint,
+		Vector2(ENEMY_PLATE_X, ENEMY_PLATE_TOP + idx * ENEMY_PLATE_STEP))
+	# BATCH FK — the Glass Prison's shatter hook. Wired on every enemy at
+	# the spawn rather than at the seal, because a body that is never sealed
+	# never sets `glass_hold` and so never calls it — one wiring site beats
+	# a conditional one that a later seal path could forget.
+	eu.glass_cb = _on_glass_shatter
+	return eu
+
+
 # ══ BATCH HW §1d — AN ENEMY'S CLICK ZONE IS ITS OWN BODY, AND NO TWO OVERLAP ═══
 #
 # **WHAT OVERLAPPED.** Every unit's zone was a fixed 140x220 box centred on it
@@ -2417,7 +2427,8 @@ func _spawn_units() -> void:
 # (`unit.idle_body_rect`) grown by `TARGET_ZONE_MARGIN`, and where two still meet the
 # overlap is split between them at its middle, across its thinner side. A zone only
 # ever shrinks, so no pair split here can be made to overlap again by a later one.
-# Enemies only: they are placed once, here, and never move home. A hero's zone and a
+# Enemies only: they are placed once, here, and never move home — an Overrun's body takes the
+# spot of the one it replaces, and the standing bodies' fit is taken again then (LA). A hero's zone and a
 # companion's are unchanged (`docs/state.md` carries that they overlap the same way).
 const TARGET_ZONE_MARGIN := 8.0
 
@@ -2478,10 +2489,12 @@ func _fit_enemy_target_zones(units: Array) -> void:
 # **STAMPED ONCE, AT THE SPAWN, AND NEVER RE-READ.** A Pyromancer who falls
 # mid-battle leaves the fires he lit standing, which is the same contract
 # `slow_burn` gives (the marker is on the body, not on the caster) and the same
-# one Guardian Angel's stamp gives. **NOTHING JOINS THE ENEMY SIDE AFTER THIS
-# PASS** — every summon in the game is hero-side (`companions`), and
-# `_next_unit()` walks `heroes + enemies` — so a single stamp at the spawn is
-# the whole population rather than a first instalment of it.
+# one Guardian Angel's stamp gives. **A BODY JOINS THE ENEMY SIDE AFTER THIS
+# PASS ONLY BY AN OVERRUN (LA), AND EACH TAKES THESE TWO FLAGS OFF THE BODY IT
+# REPLACES (`_overrun_join`)** — every other summon in the game is hero-side
+# (`companions`), and `_next_unit()` walks `heroes + enemies` — so a stamp at
+# the spawn, copied onto each such body, is the whole population rather than a
+# first instalment of it.
 #
 # **BATCH HE §1 — AND EACH STAMP ASKS ITS WEARER'S ENGINE (ruled).** Long Fuse is
 # the Pyromancer's and Deep Cold the Cryomancer's, gated on the engine that lays
@@ -9261,7 +9274,7 @@ func _intent_ability_usable(u: BattleUnit, ab: Ability) -> bool:
 	# version of this clause tested cost, on the assumption that an enemy's
 	# better options are the ones it pays for. **THEY ARE NOT: 46 OF THE 50 (70 OF 74 WITH JK's SPENDS, 74 OF 78 WITH JL's HEXES, 72 OF 76 SINCE JO §2 FOLDED TWO,
 	# 97 OF 107 SINCE KJ CUT EVERY KIT TO ITS TIER, 95 OF 105 SINCE KL TOOK BLOOD TRIBUTE AND STONE SLING, 96 OF 106 SINCE KT's
-	# ROYAL EDICT) ENEMY ABILITIES IN
+	# ROYAL EDICT, 104 OF 114 SINCE LA's OVERRUN) ENEMY ABILITIES IN
 	# `data/enemies.json` COST ZERO** — Chain Lightning and
 	# Healing Wave among them, and Sundering Strike and Poison Arrow until KJ cut them — so a cost
 	# test would have left the card refusing FOUR abilities in the whole game
@@ -9949,7 +9962,7 @@ func _warband_heal(caster: BattleUnit, body: BattleUnit, special: String, figure
 	return got
 
 
-# ══ BATCH JK §1 — WHAT ELSE THE POOL BUYS: THREE SPENDS, EACH A MOVE ON A KIND's LIST ═════════════════════════════════
+# ══ BATCH JK §1 — WHAT ELSE THE POOL BUYS: THREE SPENDS (FOUR SINCE LA's OVERRUN), EACH A MOVE ON A KIND's LIST ═══════
 #
 # **THE POOL BUYS HEALTH AT ONE MALICE A POINT; EVERYTHING ELSE HAS A FLAT PRICE (JK §2).** A RAISE stands a fallen body of
 # the warband back up at `MALICE_RAISE_PCT` of its health, once a body a fight, and costs the health it stands the body up with. A
@@ -9959,9 +9972,11 @@ func _warband_heal(caster: BattleUnit, body: BattleUnit, special: String, figure
 # `MALICE_ENTRENCH_PRICE`. **A SPEND IS A MOVE, NOT A SIDE's ACTION**: it stands on a kind's list in `data/enemies.json`, the
 # support half chooses it last (`_warband_spend`, after every heal and ward, so their policy stands), and it asks
 # `_enemy_ready` for its cooldown and for its price on the body it names, as a heal does; a declared spend sets its price
-# aside. **No new body joins the warband mid-fight, so there is no Overrun** (JK §1 premise 1): nothing puts a new body into
-# the turn order once a fight has opened, on either side — a Raise and a Resurrection put a fallen one back.
-const MALICE_SPENDS := ["malice_raise", "malice_rally", "malice_entrench"]
+# aside. **AN OVERRUN PUTS A NEW BODY INTO THE FIGHT, SINCE LA** (the designer's *Elites and zone bosses* and *Flat 90*; JK §1
+# premise 1 found no such path, and `_overrun_join` is its one door): an elite or a zone boss, once a body of its warband has
+# fallen, calls its zone's small body into the fallen one's place at the back of the order — once a fight, for
+# `MALICE_OVERRUN_PRICE` — and the fallen body leaves the field for good. A Raise and a Resurrection put a fallen one back.
+const MALICE_SPENDS := ["malice_raise", "malice_rally", "malice_entrench", "malice_overrun"]
 const MALICE_RAISE_PCT := 0.40
 const MALICE_RALLY_PCT := 0.30
 # A Rally's clock counts down at each of a body's turn starts, before it acts, so a body strikes rallied on one turn fewer than
@@ -9976,6 +9991,13 @@ const MALICE_ENTRENCH_PRICE := 30
 const MALICE_RALLY_BODIES := 2
 var _malice_raised: Array = []   # the bodies a Raise stood up this fight: once a body, a fight
 var _submerged_once: Array = []  # BATCH JW §3 — the bodies that have submerged this fight: once a body, a fight
+# BATCH LA — THE OVERRUN (the designer's *Elites and zone bosses* and *Flat 90*): a flat price, as the Rally's and the Entrench's
+# are; the small body each roster calls, its power-1 skirmisher of least health — the Scarlands' Orc Whelp, the JK brief's
+# whelp, over the Orc Raider — read off the caller's own roster, so a fight outside a run calls what a run would.
+const MALICE_OVERRUN_PRICE := 90
+const OVERRUN_KINDS := {1: "thornling", 2: "whelp", 4: "frostbitten_thrall", 6: "grave_husk"}
+var _overrun_called: Array = []  # the callers that have called this fight: once a caller, a fight
+var _overrun_gone: Array = []    # the fallen bodies a called body replaced: out of `enemies`, hidden, kept
 
 
 # The unit's move carrying `special`, or null.
@@ -10085,18 +10107,32 @@ func _raise_figure(body: BattleUnit) -> int:
 	return maxi(int(body.max_hp * MALICE_RAISE_PCT), 1)
 
 
-# A body a Raise can stand up: down, of the warband, not raised this fight, and named by no other declared Raise.
+# A body a Raise can stand up: down, of the warband — still in it, so never one an Overrun replaced (LA: *gone for good and
+# can't be Raised*) — not raised this fight, and named by no other declared Raise or Overrun.
 func _raise_holds(body: BattleUnit, asker: BattleUnit = null) -> bool:
-	if body == null or not is_instance_valid(body) or body.is_hero or not body.dead or _malice_raised.has(body):
+	if body == null or not is_instance_valid(body) or body.is_hero or not body.dead or _malice_raised.has(body) \
+			or not enemies.has(body):
 		return false
+	return not _fallen_spoken_for(body, asker)
+
+
+# BATCH LA — A FALLEN BODY ANOTHER BODY's DECLARED RAISE OR OVERRUN ALREADY NAMES, so the two spends never reach for one body.
+func _fallen_spoken_for(body: BattleUnit, asker: BattleUnit = null) -> bool:
 	for e in enemies:
 		if e == asker or e.dead:
 			continue
 		var rd: Dictionary = e.intent.get("spend", {})
 		var ia: Variant = rd.get("ability")
-		if ia is Ability and (ia as Ability).special == "malice_raise" and rd.get("target") == body:
-			return false
-	return true
+		if ia is Ability and String((ia as Ability).special) in ["malice_raise", "malice_overrun"] and rd.get("target") == body:
+			return true
+	return false
+
+
+# BATCH LA — A FALLEN BODY AN OVERRUN CAN FILL: down, still of the warband, and named by no other declared Raise or Overrun.
+func _overrun_holds(body: BattleUnit, asker: BattleUnit = null) -> bool:
+	if body == null or not is_instance_valid(body) or body.is_hero or not body.dead or not enemies.has(body):
+		return false
+	return not _fallen_spoken_for(body, asker)
 
 
 # Whether a standing body of the warband has declared a spend carrying `special` (JL §1: it rides the declaration).
@@ -10119,6 +10155,8 @@ func _spend_price(ab: Ability, body: BattleUnit) -> int:
 		return MALICE_RALLY_PRICE
 	if "malice_entrench" == sp:
 		return MALICE_ENTRENCH_PRICE
+	if "malice_overrun" == sp:
+		return MALICE_OVERRUN_PRICE
 	return 0
 
 
@@ -10136,6 +10174,19 @@ func _warband_spend(u: BattleUnit, ticks_ahead := 1, held := 0) -> Array:
 				if f.max_hp > big.max_hp:
 					big = f
 			return [raise, big]
+	# BATCH LA — AN OVERRUN, after the Raise and before the Rally: a caller that has not called this fight, while a fallen body of
+	# its warband stays down and no Overrun is declared, calls its zone's small body into the place of the fallen body of least
+	# maximum health — so a Raise, asked first, keeps the largest it can pay for.
+	var overrun := _find_spend(u, "malice_overrun")
+	if overrun != null and not _overrun_called.has(u) and not _spend_declared("malice_overrun") and _overrun_kind(u) != "" \
+			and _enemy_ready(u, overrun, ticks_ahead):
+		var down: Array = enemies.filter(func(e): return _overrun_holds(e, u) and _enemy_ready(u, overrun, ticks_ahead, e, held))
+		if not down.is_empty():
+			var least: BattleUnit = down[0]
+			for d in down:
+				if d.max_hp < least.max_hp:
+					least = d
+			return [overrun, least]
 	var rally := _find_spend(u, "malice_rally")
 	if rally != null and standing.size() >= MALICE_RALLY_BODIES and not _spend_declared("malice_rally") \
 			and not standing.any(func(e): return e.has_status("warband_rally")) \
@@ -10167,6 +10218,9 @@ func _warband_free_spend(u: BattleUnit, sp: Dictionary) -> void:
 	if ab.special == "malice_raise" and not _raise_holds(t, u):
 		_log("%s: %s finds no fallen body to stand up" % [u.unit_name, ab.display_name], "#909090")
 		return
+	if ab.special == "malice_overrun" and (_overrun_called.has(u) or not _overrun_holds(t, u)):
+		_log("%s: %s finds no fallen body to fill" % [u.unit_name, ab.display_name], "#909090")
+		return
 	_dmg_frame(u, ab.display_name)
 	if not debug_cooldowns_off:
 		u.start_cooldown(ab)
@@ -10174,6 +10228,70 @@ func _warband_free_spend(u: BattleUnit, sp: Dictionary) -> void:
 		u.silence_spent[ab.display_name] = true
 	_istat("spend_free")
 	await _resolve_special(u, ab, t if t != null else u, "good", 1.0)
+
+
+# BATCH LA — THE SMALL BODY A CALLER's OVERRUN BRINGS: its own roster's, off `OVERRUN_KINDS`; "" for a kind of no such roster.
+func _overrun_kind(caller: BattleUnit) -> String:
+	if caller == null or caller.is_hero:
+		return ""
+	for r in Enemies.rosters_of(caller.enemy_kind):
+		if OVERRUN_KINDS.has(r):
+			return String(OVERRUN_KINDS[r])
+	return ""
+
+
+# BATCH LA — THE OVERRUN's ONE DOOR, and the only place but the opening a body joins the warband. The called body is fielded as
+# the opening fields one (`_field_enemy`) at the fallen body's spot, plate and place in the formation order; the fallen node
+# leaves the field — hidden with its plate, kept, so whatever names it stays valid, and out of `enemies`, so no Raise, pick or
+# neighbour finds it again. Everything the opening laid on every body is laid on this one: the bargain's stamp, the runes'
+# (Long Fuse, Deep Cold — copied off the body it replaces, which the opening stamped, since their wearer may have fallen
+# since), Rootbound's question and the passives; the stack is laid again and the pool's strip redrawn beside it, and the
+# standing bodies' click zones fitted again, as the opening fits them. A Rally or an Entrench already running is not laid on it:
+# those are laid on the bodies standing when bought. Its first turn comes after every unit now waiting (the back of the
+# order) — the caller's own next turn is not yet set while it acts, so it may come either side; under Outpaced, whose spans
+# put the warband first, that is the next span, and under Ambushed it is not held, as no body of the warband is.
+# It declares at once; the arm that calls it pays `MALICE_OVERRUN_PRICE`. Its death passes the one death door. Cursed
+# Company's Compounding Curse counts the debuffs laid under the name of a body in `enemies`, so a replaced body's leave its
+# count once no body of its name stands there (a called body of its own kind keeps them counting); that recipe is a fight
+# node's, and no caller stands in one.
+func _overrun_join(caller: BattleUnit, fallen: BattleUnit, ab: Ability) -> BattleUnit:
+	var idx := enemies.find(fallen)
+	var kind := _overrun_kind(caller)
+	if idx < 0 or kind == "":
+		return null
+	var spot: Vector2 = (ENEMY_LAYOUTS[clampi(enemies.size(), 1, 6)] as Array)[mini(idx, 5)]
+	var u := _field_enemy(kind, spot, idx)
+	enemies[idx] = u
+	fallen.leave_field()
+	_overrun_gone.append(fallen)
+	_overrun_called.append(caller)
+	_stack_enemy_plates()
+	_draw_malice_strip()
+	_fit_enemy_target_zones(enemies.filter(func(e): return not e.dead))
+	var mod_id := _active_modifier()
+	if mod_id != "":
+		_stamp_modifier(u, mod_id)
+	u.burn_clock_held = fallen.burn_clock_held
+	u.chill_uncapped = fallen.chill_uncapped
+	_sync_rootbound()
+	var back := _clock
+	for w in heroes + enemies + companions:
+		if w != u and not w.dead and w.next_time < INF:
+			back = maxf(back, w.next_time)
+	u.next_time = back + 0.01
+	if _modifier_is("outpaced"):
+		var next_span := (floorf(back / OUTPACED_SPAN) + 1.0) * OUTPACED_SPAN
+		u.next_time = maxf(u.next_time, next_span)
+	_sfx("heal", -6.0, 0.6)
+	u.float_text("OVERRUN", MALICE_COLOR, false, true)
+	_message("%s: %s!" % [caller.unit_name, ab.display_name])
+	_log("%s: %s — %s joins the warband in %s's place, at the back of the order — %d Malice" % [caller.unit_name,
+		ab.display_name, u.unit_name, fallen.unit_name, MALICE_OVERRUN_PRICE], "#c04868")
+	_istat("overrun")
+	_declare_intent(u)
+	_rebuild_turn_bar()
+	_kl_refresh_passives()
+	return u
 
 
 # ══ BATCH JJ §2 — THE WARBAND's POOL ON SCREEN ════════════════════════════════════════════════════════════════════════
@@ -10315,8 +10433,8 @@ func _malice_words() -> String:
 		MALICE_DAMAGE_STEP, MALICE_PER_KILL]))
 	lines.append_array(_wrap_words("A body that dies Forsaken: its death feeds it nothing — not its kill, nor what the blow spent past its last; the damage dealt it still fills."))
 	lines.append_array(_wrap_words("A heal the warband casts costs a point of Malice for every point of health it restores."))
-	lines.append_array(_wrap_words("A Raise costs the health it stands a fallen body up with, %d%% of its maximum; a Rally %d; an Entrench %d." % [
-		int(round(MALICE_RAISE_PCT * 100)), MALICE_RALLY_PRICE, MALICE_ENTRENCH_PRICE]))
+	lines.append_array(_wrap_words("A Raise costs the health it stands a fallen body up with, %d%% of its maximum; a Rally %d; an Entrench %d; an Overrun %d." % [
+		int(round(MALICE_RAISE_PCT * 100)), MALICE_RALLY_PRICE, MALICE_ENTRENCH_PRICE, MALICE_OVERRUN_PRICE]))
 	var spenders := PackedStringArray()
 	for e in enemies:
 		if e.dead:
@@ -26690,6 +26808,13 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_message("%s: %s!" % [attacker.unit_name, ab.display_name])
 			_log("%s: %s — its warband's armor is multiplied by %d (%s) — %d Malice" % [
 				attacker.unit_name, ab.display_name, BattleUnit.MALICE_ENTRENCH_MULT, _laid_words(attacker, MALICE_ENTRENCH_TURNS), MALICE_ENTRENCH_PRICE], "#c04868")
+		"malice_overrun":
+			# BATCH LA — OVERRUN: the caller's zone's small body takes a fallen body's place at the back of the order, once a caller
+			# a fight, for `MALICE_OVERRUN_PRICE`, paid here as every spend is paid in its own arm — `_overrun_join` is the one door.
+			if _overrun_called.has(attacker) or not _overrun_holds(target, attacker) or _overrun_kind(attacker) == "":
+				_log("%s: %s finds no fallen body to fill" % [attacker.unit_name, ab.display_name], "#909090")
+			elif _overrun_join(attacker, target, ab) != null:
+				_malice_pay(MALICE_OVERRUN_PRICE)
 		"wildfire":
 			# Batch AG: the wide payoff, and Batch AR's WIDE RELEASE VALVE —
 			# Detonation empties one bank, this one skims them all. Every
@@ -33511,7 +33636,7 @@ func _rootbound_holds(u: BattleUnit) -> bool:
 # The chip, re-read off the board: a DISPLAY chip (IG §1), never a status, so nothing dispels, cleanses, purges, ticks or
 # counts it. Laid while the grove stands, taken off when the body stands alone, laid again when a body is Raised; its words
 # read the figure off the body (HO §0). Called at the spawn's end, at the one way down (`_on_unit_died`) and the one way back
-# up (`_on_unit_revived`) — every door the warband's standing changes through. A change is logged once.
+# up (`_on_unit_revived`), and at an Overrun's join (`_overrun_join`, LA) — every door the warband's standing changes through. A change is logged once.
 func _sync_rootbound() -> void:
 	for e in enemies:
 		if not is_instance_valid(e) or e.dead or e.rootbound <= 0.0:

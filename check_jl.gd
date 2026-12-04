@@ -427,7 +427,8 @@ func _s1_every_kind_declares(s: Node, free: bool) -> void:
 	var as_action: Array = []
 	var ruled_on := 0
 	for kind in data:
-		var ruled: Array = JK.kj_ruled_spends(String(kind), data[kind], before)
+		# BATCH LA — and the Overrun beside them, where the designer's answer puts one (`check_jk`'s `ruled_spends`).
+		var ruled: Array = JK.ruled_spends(String(kind), data[kind], before)
 		if not ruled.is_empty():
 			ruled_on += 1
 		_as_kind(f, String(kind))
@@ -461,6 +462,10 @@ func _s1_the_free_turn(s: Node, free: bool) -> void:
 	# Rally (the designer's answer) beside a Strike of another delay, so the drive takes the Chief.
 	_as_kind(f, "chief")
 	_spend_board(s)
+	# BATCH LA — THE CHIEF HAS CALLED THIS FIGHT, SO IT RALLIES: the board lays a body down, and an Overrun is asked before a
+	# Rally, so the Chief is marked as having called (repaired to intent: the drive is the free turn, and its spend the Rally).
+	var called: Array = s.get("_overrun_called")
+	called.append(f)
 	# THE BLOW MUST NOT SHARE THE SPEND's DELAY, or a turn the spend took would read as the blow's (the new text's reader's M1): the
 	# Chief declares again until its blow is one whose delay differs from the Rally's, and says which it declared.
 	var act: Variant = null
@@ -479,6 +484,7 @@ func _s1_the_free_turn(s: Node, free: bool) -> void:
 			and String((act as Ability).special) != "windup",
 		"§1: the premise — the Orc Chief declares a Rally beside a blow of another delay (%s, %s)" % [sp, str(act)])
 	if not (act is Ability):
+		called.erase(f)
 		return
 	var ab: Ability = act
 	# THE PLATE NAMES BOTH, THE SPEND FIRST, AND THE HOVER SAYS IT IS BOUGHT FIRST AND FREE (§1 premise 1: what the player sees).
@@ -496,6 +502,7 @@ func _s1_the_free_turn(s: Node, free: bool) -> void:
 	s.set("debug_enemies_off", false)
 	await s._enemy_turn(f)
 	s.set("debug_enemies_off", true)
+	called.erase(f)
 	var dt := f.next_time - t0
 	var want := ab.delay * 100.0 / f.effective_speed() * f.momentum_delay_mult()
 	var rallied := _foes(s).filter(func(e): return (e as BattleUnit).has_status("warband_rally")).size()
@@ -1130,7 +1137,8 @@ func _s4_not_done(s: Node) -> void:
 			continue
 		var have := []
 		for a in data[c[0]]["abilities"]:
-			if String(a.get("special", "")).begins_with("malice_"):
+			# BATCH LA — the Overrun joined the lists after JK's table was taken, set aside as a kind added since is.
+			if String(a.get("special", "")).begins_with("malice_") and String(a.get("special", "")) != JK.OVERRUN_SPECIAL:
 				have.append("%s %d" % [String(a["display_name"]), int(a.get("cooldown", 0))])
 		var ruled: Array = JK.kj_ruled_spends(c[0], data[c[0]], before)
 		var cut := []

@@ -12,12 +12,14 @@
 #        RAISE stands a
 #        fallen body up at its share of its health, un-Broken, once a body a fight (C02, C03); RALLY's blow is struck harder and
 #        no heal it reaches restores or pays past its figure, so the reserve's arithmetic stands (C04); ENTRENCH is read at the one
-#        door every blow's armor passes, and a blow reads it there (C05); OVERRUN is absent and the record says so, and nothing
-#        puts a body into the warband once a fight has opened (C06); a spend is a move on a list, chosen by the support half,
+#        door every blow's armor passes, and a blow reads it there (C05); OVERRUN — absent until LA, and since LA built (the
+#        designer's *Elites and zone bosses*) — puts a body into the warband at one door beside the opening's, the kinds holding
+#        it are the elites and the zone bosses, and the record says it is built (C06); a spend is a move on a list, chosen by the support half,
 #        paid in its arm, never a side's action (C09).
 #   §2   THE PRICES: a Raise by the health it stands a body up with, a Rally and an Entrench flat — each on its own line (C07);
 #        the selection never takes a spend the pool cannot pay and takes one it can, and a declared spend sets its price aside
-#        (C08); every spend cools, by JI's line, read out of `check_ji` (C10).
+#        (C08); every spend with a worth cools, by JI's line, read out of `check_ji` (C10) — the Overrun, once a caller a
+#        fight, carries no worth and no cooldown (LA).
 #   §3   THE READING: the record holds the drive's ledger and its spend counts, as the kept table holds them (C11).
 #   §4   WHAT IS DELIBERATELY NOT DONE: the fill, the cap and every heal's price as JJ left them (C12); the deck at twenty-five
 #        (C13); no enemy kind added, and no move but the spends, to the warband as KJ found it (its kept copy: KJ's rework is the
@@ -81,8 +83,14 @@ const SCRATCH_RELICS := "user://jk_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const ANSWERED := "all accepted as taken"
 const SPENDS_HEAD := "### THE WARBAND's SPENDS"
-const OVERRUN_RECORD := "There is no Overrun"
-const OVERRUN_TAKES := "a place in the turn order"
+# BATCH LA — THE OVERRUN IS BUILT (the designer's *Elites and zone bosses* and *Flat 90*): the record's words for it, where JK's
+# said there was none and what one would take.
+const OVERRUN_RECORD := "leaves the field for good"
+const OVERRUN_TAKES := "at the back of the turn order"
+const OVERRUN_MASTER := "An Overrun brings a fresh body"
+const OVERRUN_SPECIAL := "malice_overrun"
+const OVERRUN_NAME := "Overrun"
+const OVERRUN_HOLDERS := 8
 const KEPT_COVER := "res://docs/reports/JK-spends.tsv"
 const KEPT_DRAIN := "res://docs/reports/JK-drain.tsv"
 
@@ -245,6 +253,21 @@ func _spend_specials(s: Node) -> Array:
 
 # BATCH KJ — THE SPENDS THE RULE PUTS ON A KIND, as specials (the designer's answer, `SPEND_TIER`): `v` its entry today, `before`
 # the warband as KJ found it (`Gate.warband_before_kj()`), off which a boss's are read — KJ left the bosses whole.
+# BATCH LA — THE RULE ON WHO CALLS AN OVERRUN (the designer's *Elites and zone bosses*): an elite, or a boss of one roster — a
+# zone's own boss, never the end boss, which stands at the end of every road. `check_la` reads it here.
+static func la_ruled_overrun(v: Dictionary) -> bool:
+	var roles: Array = v.get("roles", [])
+	return roles.has("elite") or (bool(v.get("is_boss", false)) and (v.get("zones", []) as Array).size() == 1)
+
+
+# THE SPENDS THE RULES PUT ON A KIND: KJ's, and since LA an Overrun beside them where the designer's answer puts one.
+static func ruled_spends(kind: String, v: Dictionary, before: Dictionary) -> Array:
+	var out: Array = kj_ruled_spends(kind, v, before).duplicate()
+	if la_ruled_overrun(v):
+		out.append(OVERRUN_SPECIAL)
+	return out
+
+
 static func kj_ruled_spends(kind: String, v: Dictionary, before: Dictionary) -> Array:
 	if bool(v.get("is_boss", false)):
 		var kept: Array = []
@@ -401,7 +424,8 @@ func _s1_every_kind_buys(s: Node, spends: bool) -> void:
 			none.append(String(kind))
 		# BATCH KJ — EVERY KIND HOLDS WHAT THE RULE PUTS ON IT, NO MORE AND NO LESS (the designer's answer, `kj_ruled_spends`): JK
 		# asked that every kind hold one; KJ gave a spend to the tougher kinds only, so the question is the rule's, of every kind.
-		var ruled := kj_ruled_spends(String(kind), data[kind], before)
+		# BATCH LA — and the Overrun beside them, where the designer's answer puts one (`ruled_spends`).
+		var ruled := ruled_spends(String(kind), data[kind], before)
 		var have_sp := mine_sp.duplicate()
 		have_sp.sort()
 		var want_sp := ruled.duplicate()
@@ -459,6 +483,9 @@ func _s1_every_kind_buys(s: Node, spends: bool) -> void:
 					cut.append(then_cells[then_cells.size() - 1])
 		var want := []
 		for nm in holds.get(c[0], []):
+			# BATCH LA — the Overrun joined the lists after the kept table was taken, set aside as a kind added since is.
+			if String(nm) == OVERRUN_NAME:
+				continue
 			want.append("%s %d" % [nm, _data_cd(c[0], String(nm))])
 		if c[5] != ", ".join(PackedStringArray(then_cells)):
 			wrong.append("%s: the table says '%s', the warband as KJ found it '%s'" % [c[0], c[5], ", ".join(PackedStringArray(then_cells))])
@@ -706,27 +733,42 @@ func _s1_entrench(s: Node, spends: bool) -> void:
 	_pool(s, 0)
 
 
-# OVERRUN (C06): no body joins the warband once a fight has opened, no kind's list holds one, and the record says so.
+# OVERRUN (C06) — REPAIRED TO INTENT AT LA (the designer's *Elites and zone bosses* and *Flat 90*). JK asked that no body join the
+# warband once a fight had opened, as the record of a spend ruled and not yet built; LA built it, so the question is the rule's now: a body
+# joins at two doors only, the opening's and the Overrun's — the census reads a write into a place (`enemies[i] = u`) beside every
+# append, since that is the Overrun's — the kinds holding one are the elites and the zone bosses, and the record says it is built.
 func _s1_overrun() -> void:
-	print("\n§1 — Overrun: no body joins the warband mid-fight, and the record says so")
+	print("\n§1 — Overrun: a body joins the warband at the opening's door and the Overrun's alone, and the record says so")
 	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var into := RegEx.new()
+	into.compile("enemies\\[[^\\]]+\\]\\s*=[^=]")
 	var adders: Array = []
 	for chunk in src.split("\nfunc "):
 		if chunk.contains("enemies.append(") or chunk.contains("enemies.push_back(") or chunk.contains("enemies.insert(") \
-				or chunk.contains("enemies.append_array(") or chunk.contains("enemies += ") or chunk.contains("enemies = enemies +"):
+				or chunk.contains("enemies.append_array(") or chunk.contains("enemies += ") or chunk.contains("enemies = enemies +") \
+				or into.search(chunk) != null:
 			adders.append(String(chunk.split("(")[0]).strip_edges())
+	adders.sort()
 	print("    the functions that put a body into the warband: %s" % str(adders))
-	ok(adders == ["_spawn_units"], "§1: a body joins the warband outside the fight's opening, in %s — an Overrun's body would need its place in the order" % str(adders))
+	ok(adders == ["_overrun_join", "_spawn_units"], "§1: a body joins the warband at %s, not at the opening's door and the Overrun's alone" % str(adders))
 	var data: Dictionary = Enemies._load()
 	var named: Array = []
+	var off: Array = []
 	for kind in data:
+		var holds := false
 		for a in data[kind]["abilities"]:
-			if String(a.get("display_name", "")) == "Overrun" or String(a.get("special", "")).contains("overrun"):
-				named.append(String(kind))
-	ok(named.is_empty(), "§1: a kind holds an Overrun the game cannot field: %s" % [named])
+			if String(a.get("display_name", "")) == OVERRUN_NAME or String(a.get("special", "")) == OVERRUN_SPECIAL:
+				holds = true
+		if holds:
+			named.append(String(kind))
+		if holds != la_ruled_overrun(data[kind]):
+			off.append("%s %s" % [kind, "holds one" if holds else "holds none"])
+	print("    the kinds holding an Overrun: %d — %s" % [named.size(), str(named)])
+	ok(off.is_empty() and named.size() == OVERRUN_HOLDERS, "§1: the kinds holding an Overrun are not the elites and the zone bosses, %d of them: %s" % [OVERRUN_HOLDERS, off])
 	var block := _flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD))
-	ok(block.contains(OVERRUN_RECORD) and block.contains(OVERRUN_TAKES), "§1: Overrun's absence is not reported — the record does not say there is none and what it would take")
-	ok(not _untagged(_doc("res://docs/master.html")).contains("Overrun"), "§1: the master document names an Overrun the game does not hold")
+	ok(block.contains(OVERRUN_RECORD) and block.contains(OVERRUN_TAKES) and not block.contains("There is no Overrun"),
+		"§1: the record does not say the Overrun is built — its body at the back of the turn order, the fallen one gone for good")
+	ok(_untagged(_doc("res://docs/master.html")).contains(OVERRUN_MASTER), "§1: the master document does not describe the Overrun the game holds")
 
 
 # THE SHAPE (C09): a spend is a move on a list, chosen by the support half and paid in its own arm, never a side's action.
@@ -842,9 +884,9 @@ func _s2_the_prices(s: Node, spends: bool) -> void:
 	_pool(s, 0)
 
 
-# EVERY SPEND COOLS, BY JI's LINE (C10): its worth on the reference board against its own kind's basic, the line read out of check_ji.
+# EVERY SPEND WITH A WORTH COOLS, BY JI's LINE (C10) — the Overrun carries none (LA): its worth on the reference board against its own kind's basic, the line read out of check_ji.
 func _s2_the_cooldowns(s: Node, spends: bool) -> void:
-	print("\n§2 — every spend cools, by JI's line")
+	print("\n§2 — every spend with a worth cools, by JI's line")
 	var rx := RegEx.new()
 	rx.compile("\\nconst LINE := ([0-9.]+)\\n")
 	var m := rx.search(_doc(LINE_SOURCE))

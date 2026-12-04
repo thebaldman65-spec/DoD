@@ -159,19 +159,23 @@ inside it breaks that promise.
   spread Burn with no source, the Wasting bargain's tick — fills nothing but its kill.** **A heal on a blighted body restores
   nothing, so `_malice_price` prices it at nothing**: the pool never keeps a healer off Blight the Well.
 · **WHAT ELSE THE POOL BUYS IS A MOVE ON ITS KIND's LIST, NEVER A SIDE's ACTION (JK §1, §2), AND IT COSTS ITS BODY NO TURN (JL §1).**
-  A Raise, a Rally and an Entrench stand in `data/enemies.json`. **One rides a body's declaration beside its action** (`intent.spend`):
+  A Raise, a Rally and an Entrench stand in `data/enemies.json`, and an Overrun on the four elites and the four zone bosses. **One rides a body's declaration beside its action** (`intent.spend`):
   `_declare_intent` asks `_warband_spend` after the action is chosen, so after every heal and ward and the healers' policy stands,
   and it asks `_enemy_ready` its cooldown and its price on the body it names beside what the action already sets aside (`held`) —
   **it is bought first on the body's turn** (`_warband_free_spend`: the door's refusals asked again, its cooldown started, its arm
   paying, no delay charged) and the body then acts as declared; one rides a declaration, so one a turn — **the pool buys health at one
   Malice a point** (a Raise costs the health it stands a body up with, `_raise_figure`) **and everything else flat** (a Rally
-  `MALICE_RALLY_PRICE`, an Entrench `MALICE_ENTRENCH_PRICE`) — so a declared spend sets its price aside as a heal does (`_malice_free`
+  `MALICE_RALLY_PRICE`, an Entrench `MALICE_ENTRENCH_PRICE`, an Overrun `MALICE_OVERRUN_PRICE`) — so a declared spend sets its price aside as a heal does (`_malice_free`
   reads the rider), and its arm in `_resolve_special` pays. **A Rally is read in the strike loop and nowhere a heal passes; an Entrench at `effective_armor()`,
   the one door**; a Raise is `revive`, once a body a fight, the body down un-Broken (JD §3) and its first turn a basic
   swing after it rises. **A spend is never the declared action, so `_revalidate_intent` never meets one**; a Raise's own body is
-  asked still down and unraised when it is bought. A
-  Rally's clock counts down before its bearer acts, so a body strikes rallied one turn fewer than the clock — the body that bought it once more, since it acts on the turn it buys. No new body joins
-  the warband once a fight has opened, so there is no Overrun (JK's ruling 1, accepted at JL §0).
+  asked still down and unraised when it is bought, and an Overrun's still down and of the warband, its caller not yet called
+  (`_overrun_holds`, and `_overrun_called` for the caller). A
+  Rally's clock counts down before its bearer acts, so a body strikes rallied one turn fewer than the clock — the body that bought it once more, since it acts on the turn it buys. A new body can join
+  the warband once a fight has opened, an Overrun's, one a caller, and only through `_overrun_join`: it takes a fallen body's index, spot
+  and plate, its first turn after every unit waiting (the next span under Outpaced; under Ambushed not held, so it may act before the heroes
+  the ambush holds), and the fallen body leaves `enemies` for good, so every loop over
+  the warband walks the new body and never the old (the designer's *Elites and zone bosses*; JK's ruling 1, accepted at JL §0).
 · **~~A HEX IS A MOVE ON ITS KIND's LIST, CHOSEN AS AN AFFLICTION IS, AT A HERO WHO DOES NOT CARRY IT (JL §2)~~ — SUPERSEDED AT JO §2,
   BY THE DESIGNER's RULE BELOW, AND KEPT AS IT STOOD.** Gall, Sap, Mire and
   Fester (special *warband_hex*, its status the move's own `applies_status`) deal nothing, so the attack half's `damage > 0` never

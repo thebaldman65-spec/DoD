@@ -2852,6 +2852,14 @@ func place_plate(pos: Vector2) -> void:
 		_plate_root.position = pos
 
 
+# BATCH LA — A BODY AN OVERRUN REPLACED LEAVES THE FIELD: hidden with its sibling plate, never freed, so whatever still names it
+# stays valid; the battle takes it out of `enemies`.
+func leave_field() -> void:
+	visible = false
+	if _plate_root != null and is_instance_valid(_plate_root):
+		_plate_root.visible = false
+
+
 # Frees the sibling nameplate along with the unit — companion cleanup:
 # a replaced beast must give its plate slot back (queue_free alone leaves
 # the plate behind, because it is NOT a child of the unit).

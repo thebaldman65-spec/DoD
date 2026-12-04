@@ -17,6 +17,91 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LA — 2026-12-04, FROM `docs/state.md` AS KZ LEFT IT (`c3d579d`)
+
+*4 closed matters, in the state's own order — KJ's struck 9.–11., GW's fourth item, GP's second and FIVE MORE THINGS FH FOUND's pin-manifest item — and three whole blocks, KM's, KL's and KK's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room. The state stood 7.49 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LA.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT LA — *each word for word as it stood, with what closed it*
+
+*From KJ's RULINGS OWED — struck, answered and built at KK, and archived as put at KL:*
+9.–11. ~~**THE THREE QUESTIONS NO ANSWER SETTLED**~~ — **ANSWERED AFTER KJ AND BUILT AT KK** (KK's RULINGS OWED); as put, in `DoD-archive/state-archive.md`, KL's cut.
+
+*From GW's RULINGS OWED — a repair's record: `check_ez` §4 still asserts the carries by name, and JY's audit read GW-4 as no ruling:*
+4. **`check_ez` §4's WRITER SWEEP WAS REPAIRED TO INTENT RATHER THAN EXEMPTED.** It accused the new copy — a script
+   writing a `rune_` field — and the charter it enforces is that `runes.json` decides a rune's MAGNITUDE, which a carry
+   between two units does not. The sweep now separates a propagation (a right-hand side that reads the same field off
+   another unit) from a decision, and **asserts the carries by name**, so a second one reds and the batch that writes
+   it says why. The alternative was an exemption for one file, which `check_ds` already ruled against.
+
+*From GP's RULINGS OWED — the ruling working, as it says; JY's audit read GP-2 as no ruling:*
+2. **THIRTY-FOUR CARDS BECOME UNREACHABLE TO A HERO WHO HOLDS NO ENGINE — THIRTY-SEVEN SINCE GS**, whose three
+   (Death Ray, Hymn of Hope, Resurrection) had been opening-kit cards and entered the pool gated. Before the merge they
+   were offered and did nothing; a Mage who drops Runaway Resonance now loses seven cards from his offers at once. That is the ruling
+   working, and a player feels it.
+
+*From FIVE MORE THINGS FH FOUND AND DID NOT FIX — a rule in `docs/instrument-rules.md` since, with the same figures:*
+- **`build_pin_manifest.py` BINDS A HOLDER OFF `var x :=` AND NEVER OFF `var x: String =`**, so a
+  gate written with explicit types pins nothing the manifest can see and `--check` reports
+  `current`. `check_fh` contributed **0 pins typed and 5 inferred**; the manifest went 1412 → 1417
+  once two declarations were rewritten. Now a rule in `docs/instrument-rules.md`.
+
+### ~~KM's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's MESSAGE BUILT AT KM; KM's SIX READINGS TAKEN; ARCHIVED AT LA FOR ROOM** — *its heading as it stood:* **THE DESIGNER's MESSAGE BUILT, NO QUESTION PUT; SIX OF KM's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
+The designer's message (28 November), built at KM (`docs/reports/KM.md`).
+
+1. **FOCUS FIRE READS THE RANGE**: its aim, 15%, chip, log and words read `is_ranged`, not the `sniper` role. **The alternative**:
+   the words alone, false over the role. **Reversing it**: `battle._km_ranged`.
+2. **RANGED OR MELEE IS THE BODY's**, on every move aimed at the heroes. **The alternative**: a key a move. **Reversing it**: a
+   line of `_intent_hover_text`.
+3. **THE ATTACK LINE AT 11, THICKENED, ITS ROW 16 PX**, the stack ending above the DEBUG menu; a spend line trims more, its
+   hover naming both (since KN it steps down to fit, KN's item 4). **The alternative**: 10. **Reversing it**: `PLATE_INTENT_FONT`, `PLATE_INTENT_H`, `PLATE_INTENT_EMBOLDEN`, `ENEMY_PLATE_FLOOR`.
+4. **THE TIER: *(Tier 1)*–*(Tier 3)* BY POWER, *(Elite)*, *(Boss)***. **The alternative**: a number for all. **Reversing it**:
+   `BattleUnit.tier_tag`.
+5. **ALPHA COUNTS THE TIER** (`ALPHA_TIER`), the same seven kinds. **The alternative**: the words over the `brute` role.
+   **Reversing it**: `battle._km_tier3`.
+6. **THE IMAGES ARE BATTLE ART; THE MAP AND EVENT SCREEN KEEP THE FOREST's, TINTED.** **The alternative**: the images there too,
+   cropped. **Reversing it**: `_build_arena`'s `bg_by_zone`; `Run.PLACEHOLDER_TINT`.
+
+### ~~KL's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's SIX PLAYTEST ANSWERS BUILT AT KL; KL's SIX READINGS TAKEN; ARCHIVED AT LA FOR ROOM** — *its heading as it stood:* **THE DESIGNER's PLAYTEST BUILT: SIX ANSWERS (EVERY ONE THE RECOMMENDED OPTION); SIX OF KL's OWN READINGS, TAKEN, NONE A FIGURE**
+The designer's playtest message (28 November) and six answers with their options, built at KL (`docs/reports/KL.md`).
+
+1. **EVERY COMBO SHOWS ITSELF, NOT BLOOD TRIBUTE ALONE.** *"when something similar to this happens"* is read as every passive the
+   warband carries, the twelve combos among them. **The alternative**: Blood Tribute and
+   Pack Tactics alone. **Reversing it**: the `_kl_fired` calls in `_kj_out_mult`, `_kj_in_mult`, `_warband_heal` and `_enemy_turn`.
+2. **A FALL FEEDS BLOOD TRIBUTE ONCE, AS IT FALLS**: a Raise takes none back, and a raised body's second fall feeds it again
+   (answer 1's *"for the rest of the fight"*). **The alternative**: the bodies counted down. **Reversing it**: `_kl_tribute`.
+3. **CINDER CLEAVE STRIKES TWO AS SWIPE DOES**: the second hero at random, each for the full blow, each burned 3 turns, always.
+   **The alternative**: the hero beside the target, or the blow split. **Reversing it**: keys in `data/enemies.json`.
+4. **NO TAUNT REACHES A BLOOD IN THE WATER BODY**: Mocked, Savage Presence and the Stalking Horse pull none, and a taunted body
+   casts its support and buys its spend as if untaunted; *"weakest"* is the lowest share of its health (the reading put in the
+   question), a tie to the first seat, the aim taken again as the blow goes. **The alternative**: the taunt still keeps the support half and the buy. **Reversing it**: `kl_untaunted` and the
+   declaration's spend test.
+5. **THE BASIC IS THE KIT's FIRST MOVE, AND THE BREAK EXPLOIT STANDS**: a Broken hero still draws the hardest ready hit.
+   **The alternative**: a ready move first there too. **Reversing it**: `_choose_enemy_action`. *Since KS the Titan passes over a
+   Broken hero outside the most Chilled (KS's reading 3).*
+6. **A SAVED SLINGER READS AS AN ARCHER, AND THE TWO ZONES ON THE FOREST's ART ARE TINTED.** **The alternative**: a raider (the
+   config's old fallback); no tint. **Reversing it**: `Enemies.RETIRED`; `Run.PLACEHOLDER_TINT`. *Since KM their battles wear their own art, untinted; the tint stands on the map and the event screen (KM's item 6).*
+
+### ~~KK's RULINGS OWED~~ — **ALL SETTLED: KJ's THREE QUESTIONS ANSWERED BY THE DESIGNER AND BUILT AT KK; KK's THREE READINGS TAKEN; ARCHIVED AT LA FOR ROOM** — *its heading as it stood:* **KJ's THREE QUESTIONS ANSWERED BY THE DESIGNER (EVERY ONE THE RECOMMENDED OPTION) AND BUILT; THREE OF KK's OWN READINGS, TAKEN, NONE A FIGURE**
+The designer's answers, 27 November, to KJ's NEEDS A RULING items 9–11 as put with their options: item 9 "As built
+(Recommended)", nothing moved; item 10 "Its Maul's type (Recommended)"; item 11 "Laid for 4: 3 turns (Recommended)". Built at KK
+(`docs/reports/KK.md`); KJ's items 1–8 were not asked and stand owed there.
+
+1. **THE CHIEF's WAR CRY STAYS PHYSICAL.** *"Its Maul's type"* is read as the type of the blow each War Cry took the place of at
+   KJ, off the warband KJ kept: the Orc Chief's Chieftain's Maul carried no type key, so its War Cry carries none and is physical,
+   as the Chief's other blows; the Huntmaster's blow was Antler Rend, not a Maul by name, and its nature is the type taken. **The
+   alternative**: a type for the Chief's War Cry, which no blow of the Chief ever had. **Reversing it**: a key.
+2. **THE HOVER SAYS THE TURNS A BRAND BINDS, AS IT SAYS A SILENCE's.** The answer kept the card's words, *"for 3 turns"*; laid for
+   4, the hover's *"for 4 turns"* would stand beside them — the card-against-hover shape KJ mended for a Silence (its P-02). So the
+   hover names the turns bound for both afflictions that bind their bearer's own turns (`battle.BEARER_TURN_STATUSES`). **The
+   alternative**: the laid count on the hover, beside the card's three. **Reversing it**: a name off the list.
+3. **ROT BRAND's CARD TYPES ITS 3, AND `check_kj` HOLDS IT.** A token reads the laid count, and the token door reads a field or a
+   field times a figure, never a field less one, so the card's figure is typed and `check_kj` §2 holds it to the laid count and to a
+   driven Brand (II §0.7: a text's number read off the code, or an instrument that asserts the two agree). **The alternative**: a
+   `figure_` count on `Battle`, or a token that subtracts — code no answer asked for. **Reversing it**: the token back, which would
+   print the laid 4.
+
+---
+
 ## ARCHIVED AT KZ — 2026-12-04, FROM `docs/state.md` AS KY LEFT IT (`2ccc6c5`)
 
 *4 closed matters, in the state's own order — FOUND AT KH AND NOT FIXED; FOUND AT HT AND NOT FIXED; THE FOUR OTHER CONJUNCTIONS; FOUND AT GN AND NOT FIXED; and four whole blocks, GO's RULINGS OWED, THE SKILL CHECK'S DIFFICULTY, THE DRAFT AUDIT and THE THREE PRICING QUESTIONS — the built conjunction's bullet, the rite's read KZ closed, and what is closed for room: the state stood 6.17 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/KZ.md`). Each one's way back stands in it.*

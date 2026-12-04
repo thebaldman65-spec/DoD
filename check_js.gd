@@ -962,8 +962,9 @@ func _s3_the_titan_data() -> void:
 	ok(String(st.get("id", "")) == ENTOMB_LAYS and int(st.get("turns", 0)) == FREEZE_TURNS, "§3: the Titan's %s lays no chill of %d turns: %s" % [FREEZE, FREEZE_TURNS, str(st)])
 	ok(not bool(fz.get("aoe", false)) and String(fz.get("target", "")) != "ally" and int(fz.get("damage", 0)) > 0 and String(fz.get("special", "")) == "",
 		"§3: the Titan's chill does not ride a blow at one hero — a blow, single, struck at the heroes, no special")
-	var spends := (kd.get("abilities", []) as Array).filter(func(a): return String((a as Dictionary).get("special", "")).begins_with("malice_"))
-	ok(spends.size() == 1, "§3: the Titan holds %d Malice spends, not one" % spends.size())
+	# BATCH LA — a zone boss holds an Overrun beside its own spend (the designer's *Elites and zone bosses*): its own is still one.
+	var spends := (kd.get("abilities", []) as Array).filter(func(a): return String((a as Dictionary).get("special", "")).begins_with("malice_") and String((a as Dictionary).get("special", "")) != "malice_overrun")
+	ok(spends.size() == 1, "§3: the Titan holds %d Malice spends of its own, not one" % spends.size())
 	# C12 — NO RUNG TAG, AND ITS KIT THE SAME AT EVERY RUNG.
 	var tagged := (kd.get("abilities", []) as Array).filter(func(a): return (a as Dictionary).has("rung"))
 	var low: Array = (Enemies.config(BOSS, 1)["abilities"] as Array).map(func(a): return (a as Ability).display_name)
