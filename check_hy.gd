@@ -64,7 +64,7 @@ const DAMAGE_FUNCS := {
 	"battle.gd::_use_item": "OWN — the bomb is the pouch's, so its frame names nobody (HY §1b)",
 	"battle.gd::_resolve": "ACTION — framed at its entry and re-established after every nested resolve; its retaliations borrow (HY §1c)",
 	"battle.gd::_killing_cold_cast": "BORROWS — inside the caster's own cast, before its strike (HY's census)",
-	"battle.gd::_dot_tick_rider": "BREAK — a Rupture's tick rider (and a Marrowfire's deepening, which deals nothing)",
+	"battle.gd::_dot_tick_rider": "BREAK — a Rupture's tick rider (and a Marrowfire's deepening and a Foxglove's stack, which deal nothing)",
 	"battle.gd::_arcane_arrow_splash": "ACTION",
 	"battle.gd::_crossfire_splash": "ACTION",
 	"battle.gd::_arcane_echo_repeat": "ACTION",

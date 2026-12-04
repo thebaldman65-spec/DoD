@@ -307,6 +307,19 @@
   ]
  },
  {
+  "id": "status_foxglove",
+  "term": "Foxglove",
+  "category": "statuses",
+  "short": "Poison and Mocked, joined: the Poison gains a stack on each turn of the hero who made it.",
+  "long": "Poison and Mocked JOINED into one status - a second-degree Conjunction. It forms the moment either lands on a body already carrying the other, in either order, and it shows as one chip where two stood. THE VENOM BUILDS: at the start of each turn of the hero who made it, the Poison inside gains a stack, and its timer stays where it stands; where no hero who made it stands, it gains its stack on the body's own turn instead, after its Poison ticks. It deals nothing itself - the stacks bite on the Poison's own ticks - so a boss and a Broken body gain stacks too. It still poisons and still taunts: every card that asks whether the body is Poisoned or Mocked still finds both, and the Mocked taunts as it does alone. Casting either again inside it follows that one's own rule. It lasts only as long as the SHORTER of the two would have; when that one runs out, the other stands alone again with what it had left - a Poison with every stack the venom gave it. A cleanse lifts the whole Foxglove as one status, unless its Poison cannot be cleansed: then it lifts none of it.",
+  "see_also": [
+   "conjunctions",
+   "status_poison",
+   "status_mocked",
+   "status_broken"
+  ]
+ },
+ {
   "id": "status_slow_burn",
   "term": "Slow Burn",
   "category": "statuses",
@@ -322,10 +335,11 @@
   "term": "Poison",
   "category": "statuses",
   "short": "Stacking nature damage at each turn start, skipping the first after it lands.",
-  "long": "Each poison stack ticks for about {=Battle.DOT_STATUSES.poison}% of the applier's Attack at the victim's turn start, and stacks have no cap - the pile grows, and each new stack refreshes the timer. Poison is nature-typed, so nature resists blunt it.",
+  "long": "Each poison stack ticks for about {=Battle.DOT_STATUSES.poison}% of the applier's Attack at the victim's turn start, and stacks have no cap - the pile grows, and each new stack refreshes the timer. Poison is nature-typed, so nature resists blunt it. Inside a Foxglove it gains a stack on each turn of the hero who made the Foxglove, or on the body's own turn when no such hero stands; that stack leaves the timer as it stands.",
   "see_also": [
    "dmg_nature",
-   "status_burn"
+   "status_burn",
+   "status_foxglove"
   ]
  },
  {
@@ -366,8 +380,10 @@
   "term": "Mocked",
   "category": "statuses",
   "short": "Must attack the taunter.",
-  "long": "A mocked enemy can only aim its attacks at whoever taunted it - the Warrior's Mocking Blow and the bear's Guardian's Roar both force the fight onto the sturdiest ally on the field. A warband with Blood in the Water ignores taunts.",
-  "see_also": []
+  "long": "A mocked enemy can only aim its attacks at whoever taunted it - the Warrior's Mocking Blow and the bear's Guardian's Roar both force the fight onto the sturdiest ally on the field. A warband with Blood in the Water ignores taunts. Joined with a Poison it makes a Foxglove, and it taunts there as it does alone.",
+  "see_also": [
+   "status_foxglove"
+  ]
  },
  {
   "id": "status_exposed",
@@ -1360,15 +1376,18 @@
   "term": "Conjunctions",
   "category": "combat",
   "short": "Two afflictions meeting on one body can join into a stronger one.",
-  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status. Casting an ingredient again follows that ingredient's own rule. THREE ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; and Marrowfire, Sunder and Burn. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes: Conjunction: Rupture (Burn + Chilled).",
+  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status, unless an ingredient cannot be cleansed: then it takes none of it. Casting an ingredient again follows that ingredient's own rule. FOUR ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; Marrowfire, Sunder and Burn; and Foxglove, Poison and Mocked. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes (a snare it sets that lays one as it springs, and a companion that lays one at its call, count as its cast): Conjunction: Rupture (Burn + Chilled).",
   "see_also": [
    "status_rupture",
    "status_seize",
    "status_marrowfire",
+   "status_foxglove",
    "status_burn",
    "status_chilled",
    "status_cripple",
-   "status_sunder"
+   "status_sunder",
+   "status_poison",
+   "status_mocked"
   ]
  }
 ]

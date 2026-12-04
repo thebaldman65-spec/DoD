@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-03 (Batch KX &mdash; Marrowfire, the third conjunction)</b></p>
+<p align="right"><b>Last updated: 2026-12-03 (Batch KY &mdash; Foxglove, the fourth conjunction)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -848,9 +848,17 @@ Sunder's own share of the armor again &mdash; or with the Burn's own tick where 
 left; a boss and a Broken body deepen too, and the chip shows how much armor its Sunder takes. It lasts as long as the SHORTER
 of the two would have, and the other then stands alone with what it had left &mdash; a Sunder at the depth the fire left it.
 A cleanse lifts it whole.</td></tr>
+<tr><td>Foxglove</td><td><b>Poison and Mocked, joined</b> (a second-degree conjunction; chip <b>Fx</b>):
+it forms the moment either lands on a body carrying the other, in either order, and the two
+chips become one. Its Poison ticks when the Poison would, for every stack, and its Mocked taunts as one alone does.
+<b>The venom builds</b>: at the start of each turn of the hero who made it, the Poison inside gains a stack, its timer left as it
+stands &mdash; or on the body's own turn, after its Poison ticks, where no standing hero made it; a boss and a Broken body gain
+stacks too, and the chip shows the stacks. It lasts as long as the SHORTER of the two would have, and the other then stands alone
+with what it had left &mdash; a Poison with every stack the venom gave it. A cleanse lifts it whole.</td></tr>
 <tr><td>Poison</td><td>3% of the applier's Attack in nature damage per stack each turn
 (nature resists apply); stacks
-additively, new stacks refresh the timer. Never ticks on the turn it lands.</td></tr>
+additively, and a new Poison refreshes the timer. Never ticks on the turn it lands. A Foxglove adds a stack on each turn of the
+hero who made the Foxglove, or on the body's own turn when no such hero stands, and leaves the timer as it stands.</td></tr>
 <tr><td>Bleed</td><td>Buildup meter; bleeds out for 20% max HP at 100 (ignores
 armor).</td></tr>
 <tr><td>Dazed</td><td>Single-target attacks are 20% more likely to miss (3 turns; Timber Slam).</td></tr>
@@ -1003,7 +1011,7 @@ with a live counter, and released by it (nothing in the game applies it at prese
 survive at 1 HP and the Cleric loses 1 Mercy. She must be holding one when it lands
 (Holy ability, 2 turns).</td></tr>
 <tr><td>Surge</td><td>+20% attack.</td></tr>
-<tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip; and a taunted Hollow Crown still issues its Royal Edict.</td></tr>
+<tr><td>Mocked</td><td>Must attack the Warrior who mocked them &mdash; but a warband with Blood in the Water ignores taunts, and a taunted body of it says so on its chip; and a taunted Hollow Crown still issues its Royal Edict. Joined with a Poison it makes a Foxglove, and it taunts there as it does alone.</td></tr>
 <tr><td>Quick Draw</td><td>All abilities act 50% faster.</td></tr>
 <tr><td>Stunned</td><td>Loses their next turn. A Seize lays it as it forms.</td></tr>
 <tr><td>Shieldwall</td><td>+25% Block chance while the stance holds.</td></tr>
@@ -1060,10 +1068,11 @@ when that figure does, or when the body falls. <b>A warband body's passive chips
 <p><b>CONJUNCTIONS &mdash; two afflictions meeting on one body make a third.</b> A pair the game
 knows becomes ONE status with one chip, which says what it is made of: a status built from two
 is <b>second-degree</b>, from three <b>third-degree</b>, each stronger than the last &mdash; Rupture is a
-second-degree affliction. <b>Three are in the game:
-Rupture</b> (Burn + Chilled, above), <b>Seize</b> (Chilled + Cripple, above) <b>and Marrowfire</b> (Sunder + Burn, above). Four
-rules hold for every one &mdash; worded below for Rupture; a Seize's Chill and Cripple are found, slow and weaken the same way,
-and a Marrowfire's Sunder and Burn are found, cut and burn the same way:</p>
+second-degree affliction. <b>Four are in the game:
+Rupture</b> (Burn + Chilled, above), <b>Seize</b> (Chilled + Cripple, above), <b>Marrowfire</b> (Sunder + Burn, above) <b>and
+Foxglove</b> (Poison + Mocked, above). Four rules hold for every one &mdash; worded below for Rupture; a Seize's Chill and Cripple
+are found, slow and weaken the same way, a Marrowfire's Sunder and Burn are found, cut and burn the same way, and a Foxglove's
+Poison and Mocked are found, tick and taunt the same way:</p>
 <ul>
 <li><b>What it is made of still stands.</b> Every card that asks whether the body is Burning
 or Chilled finds both inside a Rupture, its chill's stacks still count and still slow, and
@@ -1099,10 +1108,19 @@ Blow under Rending Blows, never makes it shallower, and when it ends a Sunder le
 to. It forms on a hero too, wherever an enemy's Sunder meets a Burn, and deepens on that hero's own turn; a companion takes no
 turn of its own, so a Marrowfire on one that no hero made never deepens. <b>The first to form keeps its ingredient</b>: a Burn
 inside a Marrowfire makes no Rupture when a Chill lands, and a Sunder landing on a Rupture stands alone.</p>
+<p><b>Foxglove's own half is venom, a stack at a time</b>: at the start of each turn of the hero who made it &mdash; the one
+whose Poison or Mocked completed it, a companion's counted as its Hunter's &mdash; the Poison inside gains a stack, and its timer stays where it stands: the stack is
+the venom's, not a new Poison, so the Foxglove still ends with the shorter of its two. Where no hero who made it stands, it gains
+its stack on its bearer's own turn instead, after its Poison ticks. It deals nothing itself &mdash; the stacks bite on the
+Poison's own ticks &mdash; so a boss and a Broken body gain stacks like any other. Its Mocked taunts as one alone does, so a body
+of a warband with Blood in the Water ignores it, and its chip says so. When it ends, a Poison left standing keeps every stack the
+venom gave it. Nothing lays a Mocked on a hero, so only an enemy carries
+one.</p>
 <p>The combat log says when a conjunction forms (what landed on what, its degree, how long it
 lasts and whose clock that is), every tick with its Burn and its Break apart (on a Broken body,
 that no Break landed), the turn a Seize costs or the boss's refusal, each step a Marrowfire's fire adds to its Sunder (and,
-at no armor, that nothing is left to take), every time an ingredient is cast again or a card changes its
+at no armor, that nothing is left to take), each stack a Foxglove's venom adds to its Poison, every time an ingredient is
+cast again or a card changes its
 clock, and how it ended &mdash; the clock, a card consuming an ingredient, a cleanse, or the body falling.</p>
 <h3>4.7 Items in battle</h3>
 <p>The hero inventory is shared and opens as a picker via <b>Alt</b> or the "[Alt] Items"
@@ -1752,8 +1770,10 @@ sit its <b>damage</b> (as a share of Attack, with its school), its <b>Break dama
 <b>hit count</b> where it strikes more than once, its <b>heal</b>, its <b>cost</b>, its
 <b>cooldown</b>, its <b>initiative cost</b>, its <b>Perfect bonus</b> and, for a card that feeds a conjunction, <b>its
 recipe</b> (<i>Conjunction: Rupture (Burn + Chilled)</i>, one line for each it can feed) &mdash; a card that lays a Burn, a
-Chill, a Cripple or a Sunder where none stands, or lays a status that lays one on whatever strikes its holder (Stalking Horse's on one
-striker in six). The draft screen and
+Chill, a Cripple, a Sunder, a Poison or a Mocked where none stands, lays a status that lays one on whatever strikes its holder
+(Stalking Horse's Poison and its Cripple, each on one striker in six), sets a snare whose spring lays one (Snare Trap's
+Poison), or has a companion lay one (an Ursus's Mocked: its roar as Summon Ursus or Call the Wilds fields it, its drag at
+Bestial Wrath). The draft screen and
 the glossary are the two surfaces
 <a href="text-standard.html">the text standard</a> allows arithmetic on, and this is the screen
 whose whole purpose is comparing cards — many damaging abilities never state their
@@ -3699,7 +3719,7 @@ relics, the rung), then one line at every fight's end: the fight's frame (zone, 
 bargain, the turns it took, who fell), every hero's resource as play can read it (turns opened at a full
 bar, turns on which every costed card cost more than he held and turns on which one did, the lowest bar),
 every conjunction that formed (its degree, its ingredients, the turns it stood, the Break its ticks put on the meter, what a
-Seize's Stun did as it formed, the steps a Marrowfire added to its Sunder, and why it ended &mdash; its clock, a cleanse, an ingredient consumed, its body dying, or the fight ending with it standing),
+Seize's Stun did as it formed, the steps a Marrowfire added to its Sunder, the stacks a Foxglove added to its Poison, and why it ended &mdash; its clock, a cleanse, an ingredient consumed, its body dying, or the fight ending with it standing),
 every Boil Over (the Rage poured, its damage, the core, his best ordinary turn), the Vow of Silence (the
 healing it added, the damage it refused) and a Hierophant's Sanctity. <b>Every debug action is named</b> &mdash; on the
 run's line when it came first, on a line of its own the moment it is taken after that, and on every fight it touched (a

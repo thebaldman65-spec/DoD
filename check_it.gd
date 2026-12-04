@@ -446,7 +446,7 @@ const FIGURES := [
 	["src:scripts/unit.gd:_chilled_desc", "at %d stacks", "", "CHILLED_FREEZE_STACKS]", "scripts/battle.gd", "_apply_status", "if target.status_stacks(\"chilled\") >= BattleUnit.CHILLED_FREEZE_STACKS and not target.has_status(\"frozen\"):"],
 	["rune:deep_cold", "cap at four", "four", "Unit.CHILLED_FREEZE_STACKS", "scripts/unit.gd", "add_status", "s.stacks = mini(int(s.stacks), CHILLED_FREEZE_STACKS)"],
 	["card:Powershot:desc", "+2% damage", "2%", "Battle.POWERSHOT_PCT_PER_POINT", "scripts/battle.gd", "_resolve", "var ps_step := POWERSHOT_PCT_PER_POINT + attacker.opp_aim_step"],
-	["card:Snare Trap:desc", "Poisoned for 4", "4", "Battle.SNARE_TRAP_POISON_TURNS", "scripts/battle.gd", "_run_battle", "_apply_poison(heroes[sn_idx], u, SNARE_TRAP_POISON_TURNS)"],
+	["card:Snare Trap:desc", "Poisoned for 4", "4", "Battle.SNARE_TRAP_POISON_TURNS", "scripts/battle.gd", "_snare_spring", "_apply_poison(heroes[sn_idx], u, SNARE_TRAP_POISON_TURNS)"],
 	["card:Snare Trap:desc", "for 1 turn", "1", "Battle.TRAP_STUN_TURNS", "scripts/battle.gd", "_spring_trap", "_apply_status(victim, \"stunned\", TRAP_STUN_TURNS, 0, 0, placer, force_stun)"],
 	["card:Field Dressing:desc", "18% of", "18%", "Battle.FIELD_DRESSING_PCT*100", "scripts/battle.gd", "_resolve_special", "var fd_pct := FIELD_DRESSING_PERFECT_PCT if is_perfect else FIELD_DRESSING_PCT"],
 	["card:Field Dressing:perfect", "{mhp:24}", "24", "Battle.FIELD_DRESSING_PERFECT_PCT*100", "scripts/battle.gd", "_resolve_special", "var fd_pct := FIELD_DRESSING_PERFECT_PCT if is_perfect else FIELD_DRESSING_PCT"],

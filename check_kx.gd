@@ -6,7 +6,7 @@
 #   §1  THE DATA: the table holds Rupture, Seize and Marrowfire, in that order; Marrowfire is Sunder and Burn; its row is its own
 #       (its chip `Mf`, no tag beside it, case set aside, every line inside the ceiling); it is an affliction; its half deepens
 #       one step of Sunder a maker's turn, to the depth that leaves no armor — read off `SUNDER_STEP`, never written; the
-#       glossary has it and the conjunctions entry names three; Contagion and Reckoning stay unbuilt.
+#       glossary has it and the conjunctions entry names it (three at KX, four since KY); the designed ones stay unbuilt.
 #   §2  IT FORMS, in either order, at the status door: one chip, second degree, both ingredients present, and the armor still cut
 #       by the Sunder inside it exactly as by a Sunder alone; the log and the readout say it formed; no script writes a Sunder
 #       around the door.
@@ -23,7 +23,7 @@
 #       order); a Sunder landing on a Rupture stands alone, and a Chill on a Marrowfire (the first to form keeps its ingredient).
 #   §7  THE DRAFT LABEL: Crushing Blow names Marrowfire's recipe, Fireball both of its own, and Called Shot and Sever feed it;
 #       no other name the game holds is Marrowfire, and its near-misses are the set KX named (BR §1's sweep).
-#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Marrowfire is built and two stay designed.
+#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Marrowfire is built and the designed ones are not.
 #   §9  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a body stripped of its armor is worth the two cards —
@@ -38,6 +38,7 @@ const SCRATCH_PROFILE := "user://kx_profile.json"
 const SCRATCH_RELICS := "user://kx_relics.json"
 # THE DESIGN's STEP, held here as the ruling (*the Sunder deepens one step*): one step a maker's turn.
 const DESIGN_STEPS := 1
+# BATCH KY — Contagion's re-cut was built as Foxglove, a name of its own: its old id still carries no row, so it stays listed.
 const STILL_DESIGNED := ["contagion", "reckoning"]
 const CEILING := 44
 # §7 — the name's own rows, and the near-misses KX's sweep named (BR §1; `docs/reports/KX.md`): *fire* and *arrow* sit inside it.
@@ -188,7 +189,8 @@ func _s1_data() -> void:
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
 	print("    the table: %s" % [conj])
-	ok(conj.keys() == ["rupture", "seize", "marrowfire"], "§1: the table is not Rupture, Seize, then Marrowfire: %s" % [conj.keys()])
+	# BATCH KY — Foxglove is the fourth row, after Marrowfire: the three are still first, second and third, in that order.
+	ok(conj.keys().slice(0, 3) == ["rupture", "seize", "marrowfire"], "§1: the table is not Rupture, Seize, then Marrowfire: %s" % [conj.keys()])
 	var mf: Array = conj.get("marrowfire", [])
 	ok(mf.size() == 2 and mf.has("sunder") and mf.has("burn"), "§1: Marrowfire is not Sunder and Burn: %s" % [mf])
 	var row: Array = info.get("marrowfire", [])
@@ -219,8 +221,9 @@ func _s1_data() -> void:
 	ok(Glossary.entry("status_marrowfire").size() > 0 and String(Glossary.entry("status_marrowfire").get("term", "")) == "Marrowfire",
 		"§1: the glossary has no Marrowfire at the id its chip reads")
 	var cj := String(Glossary.entry("conjunctions").get("long", ""))
-	ok(cj.contains("THREE ARE KNOWN SO FAR") and cj.contains("Marrowfire, Sunder and Burn"),
-		"§1: the conjunctions entry does not name three, Marrowfire among them")
+	# BATCH KY — the entry names four since Foxglove; it still names Marrowfire.
+	ok(cj.contains("ARE KNOWN SO FAR") and cj.contains("Marrowfire, Sunder and Burn"),
+		"§1: the conjunctions entry does not name Marrowfire among those known")
 	var built: Array = []
 	for cid in STILL_DESIGNED:
 		if info.has(cid) or conj.has(cid):
@@ -627,16 +630,18 @@ func _flat(t: String) -> String:
 
 
 func _s8_record() -> void:
-	print("\n§8 — the documents say Marrowfire is built, and two stay designed")
+	print("\n§8 — the documents say Marrowfire is built, and the designed ones are not")
 	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
-	ok(master.contains("<tr><td>Marrowfire</td>") and master.contains("Three are in the game"),
-		"§8: master.html has no Marrowfire row, or its conjunction block does not say three are in the game")
+	# BATCH KY — four are in the game since Foxglove; the row is still Marrowfire's.
+	ok(master.contains("<tr><td>Marrowfire</td>") and master.contains("are in the game"),
+		"§8: master.html has no Marrowfire row, or its conjunction block does not say which are in the game")
 	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
-	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Contagion and Reckoning are designed")
+	# BATCH KY — Contagion's re-cut is built as Foxglove, so the one still designed is Reckoning.
+	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Reckoning is designed")
 		and not cblk.contains("Marrowfire becomes Sunder + Burn, pending the design pass"),
-		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built and two stay designed")
+		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built and the designed one is not")
 	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
 	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT") and state.contains("MARROWFIRE BUILT AT KX")
 		and not state.contains("**Sunder + Burn, pending the design pass**"),

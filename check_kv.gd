@@ -270,6 +270,16 @@ func _s2_census() -> void:
 			var ids: Array = landed.keys()
 			ids.sort()
 			found[nm2] = ids
+	s.queue_free()
+	await process_frame
+	await _s2b_barb()
+	var hunter_never: Array = never.filter(func(n): return String(owner.get(n, "")) == "hunter")
+	var c2: Array = await _s2c_companions(hunter_never, ingredients)
+	for nm6 in (c2[0] as Dictionary):
+		found[nm6] = (c2[0] as Dictionary)[nm6]
+	for nm7 in (c2[1] as Array):
+		never.erase(nm7)
+	casts += int(c2[2])
 	var corpus_n := Classes.ability_corpus().size()
 	print("    CHECKED %d of %d cards, %d casts (%d on a primed board); refused at every drive: %d %s" % [cards, corpus_n, casts,
 		primed, never.size(), never])
@@ -293,8 +303,103 @@ func _s2_census() -> void:
 	print("    the feeds: %d cards (%d by the table)" % [feeds.size(), Classes.CONJ_FEEDS.size()])
 	ok(missing.is_empty(), "§2: a card lands an ingredient its feeds do not name: %s" % [missing])
 	ok(extra.is_empty(), "§2: the feeds name a card that landed no ingredient: %s" % [extra])
+
+
+# BATCH KY — THE HOLD's TWO ARMS, ON A BOARD OF THEIR OWN: the Survivalist wears Thin Blood — seated by the spawn as a run seats
+# a worn rune, never written onto the unit (`check_gw` §2's shape) — so the barb is certain on every strike at him; struck with
+# the engine in its seat, the strikers take a Poison (the arm that shows the barb is there to hold), and struck with it held out,
+# none.
+func _s2b_barb() -> void:
+	var thin_r: Dictionary = Runes.build("thin_blood")
+	thin_r["equipped"] = true
+	var s: Node = await Gate.spawn(self, ["warden", "pyromancer", "occultist", "mystic"], {"deterministic": true,
+		"party": {3: {"runes": [thin_r]}}})
+	Engine.time_scale = 100.0
+	var hunter: BattleUnit = _hero(s, "hunter")
+	var foes: Array = (s.get("enemies") as Array).filter(func(e): return not (e as BattleUnit).dead)
+	ok(hunter != null and hunter.has_engine("trapper") and hunter.rune_thin_blood > 0 and not foes.is_empty(),
+		"§2b: the barb's board seats no Survivalist holding the Trapper engine and wearing Thin Blood")
+	if hunter == null or foes.is_empty():
+		s.queue_free()
+		await process_frame
+		return
+	var seats_before: Array = hunter.engines.duplicate()
+	var got := []
+	for hold in [false, true]:
+		for u in (s.get("heroes") as Array) + foes:
+			if not (u as BattleUnit).dead:
+				(u as BattleUnit).statuses = []
+				(u as BattleUnit)._refresh_chips()
+		for e in foes:
+			(e as BattleUnit).max_hp = 999999
+			(e as BattleUnit).hp = 999999
+		Engine.time_scale = 100.0
+		await _strike_back(s, foes, hunter, hold)
+		got.append(foes.filter(func(e): return (e as BattleUnit).has_status("poison")).size())
+	print("    the barb, certain: %d striker(s) Poisoned with the engine seated, %d with it held out" % [got[0], got[1]])
+	ok(got[0] > 0, "§2b: with Thin Blood and the engine seated no striker took the barb's Poison — the hold proves nothing")
+	ok(got[1] == 0, "§2b: with the engine held out %d striker(s) took a Poison — the hold does not hold the barb" % got[1])
+	ok(hunter.engines == seats_before, "§2b: the strike-back did not give the Hunter his engines back in their seats: %s" % [hunter.engines])
 	s.queue_free()
 	await process_frame
+
+
+# BATCH KY — §2c, THE CARDS A COMPANION ANSWERS (the new text's reader's H1): a Hunter card refused at every drive on the census
+# board — its Survivalist has no beast to call or to order — is driven again on a Beastmaster's board, with no beast standing and
+# with each kind standing (the three every pet card offers, and the rune's), at both grades; what it lays on a foe that lacked it
+# counts as on the first board. An Ursus's arrival roars a Mocked (Summon Ursus, Call the Wilds), and Bestial Wrath's bear drags
+# three. Returns [what each card landed, the cards it could cast, its casts].
+func _s2c_companions(names: Array, ingredients: Array) -> Array:
+	var s: Node = await Gate.spawn(self, ["warden", "pyromancer", "occultist", "beastmaster"], {"deterministic": true})
+	Engine.time_scale = 100.0
+	var h: BattleUnit = _hero(s, "hunter")
+	ok(h != null and h.has_engine("pack"), "§2c: the companion board seats no Beastmaster holding the Pack engine")
+	var found := {}
+	var usable: Array = []
+	var casts := 0
+	if h == null:
+		s.queue_free()
+		await process_frame
+		return [found, usable, casts]
+	var kinds: Array = [""]
+	kinds.append_array(Classes.COMPANION_KINDS)
+	kinds.append_array(Classes.RUNE_COMPANION_KINDS)
+	for nm in names:
+		var ab: Ability = s._find_ability(h, String(nm))
+		if ab == null:
+			ab = Classes.pool_ability(String(nm))
+			if ab == null:
+				continue
+			h.abilities.append(ab)
+		var landed := {}
+		for kind in kinds:
+			for grade in GRADES:
+				for sd in SEEDS:
+					for b in h.beasts.duplicate():
+						s._free_beast(h, b)
+					await process_frame
+					if String(kind) != "":
+						await s._do_summon(h, String(kind), h)
+					var r: Array = await _cast(s, h, ab, "", String(grade), int(sd), ingredients)
+					if r[0]:
+						continue
+					casts += 1
+					if not usable.has(nm):
+						usable.append(nm)
+					for id in r[1]:
+						landed[id] = true
+		if not landed.is_empty():
+			var ids: Array = landed.keys()
+			ids.sort()
+			found[nm] = ids
+	for b2 in h.beasts.duplicate():
+		s._free_beast(h, b2)
+	print("    the companion board: %d of %d cards cast, %d casts, beasts %s; landed %s" % [usable.size(), names.size(), casts,
+		kinds, found])
+	ok(usable.size() > 0 and casts > 0, "§2c: the companion board cast none of the %d cards — the drive asks nothing" % names.size())
+	s.queue_free()
+	await process_frame
+	return [found, usable, casts]
 
 
 # One cast: every body wiped, the foes made too big to fall, the caster paid in full, the Warrior in `guard`; on a primed board
@@ -341,6 +446,10 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 				# BATCH KX — a Sunder, the fourth ingredient, primed LAST: before the Burn it would make a Marrowfire and no Rupture,
 				# and Firedraw's and Pyre Wake's boards need the Burn standing (the blocks' reader's L7).
 				s._apply_status(e0, "sunder", 3, 0, 0, _hero(s, "warrior"))
+				# BATCH KY — a Poison and a Mocked, the fifth and sixth ingredients (Foxglove's), primed after: they share no
+				# conjunction with the four above, so the order decides nothing.
+				s._apply_status(e0, "poison", 5, 0, 6, _hero(s, "hunter"))
+				s._apply_status(e0, "mocked", 3, (s.get("heroes") as Array).find(_hero(s, "warrior")), 0, _hero(s, "warrior"))
 	var before := {}
 	for e1 in foes:
 		before[e1] = []
@@ -359,6 +468,11 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	var own_new := caster.statuses.filter(func(x): return not own_before.has(String(x.id)))
 	if ab == null or not own_new.is_empty():
 		await _strike_back(s, foes, caster)
+	# BATCH KY — A SNARE SPRINGS BEFORE THE COUNT: a Snare Trap's Poison is its spring's, at the snared body's next turn start
+	# (`battle._snare_spring`, its own function since KY), so every snared foe springs here, as its turn would spring it.
+	for sn in foes:
+		if (sn as BattleUnit).has_status("snared"):
+			s._snare_spring(sn)
 	var out: Array = []
 	for e2 in foes:
 		for id in ingredients:
@@ -367,13 +481,23 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	return [false, out]
 
 
-func _strike_back(s: Node, foes: Array, tgt: BattleUnit) -> void:
+# BATCH KY — THE TRAPPER's BARB IS HELD OUT OF A STRIKE-BACK: a Survivalist struck Poisons the striker one strike in four
+# (`battle._resolve`, `strike_target.has_engine("trapper")`), the engine's work and a coin — and since Foxglove a Poison is an
+# ingredient, so the barb would credit a card with it, or red the baseline. The struck hero holds no Trapper engine for the
+# strikes and gets it back in its seat after; what a CARD laid on him (Stalking Horse's cycle) still pays out. `_s2b_barb`
+# proves the hold with both arms.
+func _strike_back(s: Node, foes: Array, tgt: BattleUnit, hold_barb := true) -> void:
+	var seat := tgt.engines.find("trapper") if hold_barb else -1
+	if seat >= 0:
+		tgt.engines.remove_at(seat)
 	for f in foes:
 		if (f as BattleUnit).dead or tgt.dead:
 			continue
 		(f as BattleUnit).resource = 99999
 		await s._resolve(f, (f as BattleUnit).abilities[0], tgt, "good")
 		tgt.hp = tgt.max_hp
+	if seat >= 0:
+		tgt.engines.insert(seat, "trapper")
 
 
 # ── §3 — THE PLACE ───────────────────────────────────────────────────────────

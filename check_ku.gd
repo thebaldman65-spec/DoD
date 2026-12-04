@@ -577,9 +577,10 @@ func _s9_record() -> void:
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
 	# BATCH KX — Marrowfire ships too (*the three that ship*), and the two still designed are Contagion and Reckoning.
+	# BATCH KY — Foxglove ships too (Contagion's re-cut), so the one still designed is Reckoning.
 	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("that ship")
-		and cblk.contains("Contagion and Reckoning are") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
-		"§9: CLAUDE.md's conjunction block does not say Seize ships and Contagion and Reckoning are designed")
+		and cblk.contains("Reckoning is designed") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
+		"§9: CLAUDE.md's conjunction block does not say Seize ships and the designed one is unbuilt")
 	var state := FileAccess.get_file_as_string("res://docs/state.md")
 	# The block keeps its name (`check_is` §5 holds IS's measurement by it); its heading says Seize is built, and the bullet
 	# that called Seize designed is gone from it.

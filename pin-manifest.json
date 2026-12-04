@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2538,
-  "source": 1510,
-  "other": 377,
-  "document": 651
+  "total": 2550,
+  "source": 1516,
+  "other": 379,
+  "document": 655
  },
  "floor": {
-  "pins": 2538
+  "pins": 2550
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
-  "code": 940,
+  "code": 945,
   "absent": 336,
-  "runtime": 117,
+  "runtime": 118,
   "unresolved": 6,
   "comment": 53,
   "missing-file": 5,
@@ -14387,17 +14387,6 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "Contagion and Reckoning are",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ku.gd#411"
-  },
-  {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
    "h": "docs/master.html",
    "n": "One is in the game",
    "p": "-",
@@ -14405,6 +14394,17 @@
    "k": "literal",
    "how": "derived",
    "g": "check_ku.gd#407"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "CLAUDE.md",
+   "n": "Reckoning is designed",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
   },
   {
    "s": "check_ku.gd",
@@ -14492,7 +14492,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#323"
+   "g": "check_kv.gd#422"
   },
   {
    "s": "check_kv.gd",
@@ -14503,7 +14503,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#323"
+   "g": "check_kv.gd#422"
   },
   {
    "s": "check_kv.gd",
@@ -14514,7 +14514,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#323"
+   "g": "check_kv.gd#422"
   },
   {
    "s": "check_kv.gd",
@@ -14525,7 +14525,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#347"
+   "g": "check_kv.gd#446"
   },
   {
    "s": "check_kv.gd",
@@ -14536,7 +14536,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#346"
+   "g": "check_kv.gd#445"
   },
   {
    "s": "check_kv.gd",
@@ -14547,7 +14547,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#344"
+   "g": "check_kv.gd#443"
   },
   {
    "s": "check_kv.gd",
@@ -14558,7 +14558,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#344"
+   "g": "check_kv.gd#443"
   },
   {
    "s": "check_kv.gd",
@@ -14569,7 +14569,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#348"
+   "g": "check_kv.gd#447"
   },
   {
    "s": "check_kv.gd",
@@ -14580,7 +14580,7 @@
    "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#348"
+   "g": "check_kv.gd#447"
   },
   {
    "s": "check_kw.gd",
@@ -14850,12 +14850,144 @@
    "s": "check_kx.gd",
    "fn": "_s8_record",
    "h": "docs/master.html",
-   "n": "Three are in the game",
+   "n": "are in the game",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_kx.gd#472"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "_dot_tick_rider(body, u, \"poison\")",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#129"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "_dot_tick_rider(u, null, \"poison\")",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#129"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/unit.gd",
+   "n": "_poison_words(s)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#130"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/unit.gd",
+   "n": "_poison_words(s, not bool(s.get(\"sticky\", false)))",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#130"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/battle.gd",
+   "n": "if TICK_GROW.has(String(comp.id)):",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#129"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s1_data",
+   "h": "scripts/unit.gd",
+   "n": "s.short = \"P%d\"",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_ky.gd#130"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "\n## ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#527"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "CLAUDE.md",
+   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#526"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "<tr><td>Foxglove</td>",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#524"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "Contagion and Reckoning are designed",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#530"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/state.md",
+   "n": "FOXGLOVE BUILT AT KY",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#530"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "Four are in the game",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#524"
   },
   {
    "s": "test_batch_ah.gd",

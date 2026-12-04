@@ -17,6 +17,58 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT KY — 2026-12-03, FROM `docs/state.md` AS KX LEFT IT (`2d40f59`)
+
+*7 closed matters, in the state's own order — FOUND AT JN AND NOT FIXED; FOUND AT JL AND NOT FIXED; FOUND AT JE AND NOT FIXED; FOUND AT JC AND NOT FIXED; THE CREST POOL; THE CREST POOL; THE FOUR OTHER CONJUNCTIONS; and one whole block, THE TALENT LAYER IS BUILT (FX) — the re-cut conjunction's bullet, and what is closed for room: the state stood 6.98 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/KY.md`). Each one's way back stands in it.*
+
+### ITEMS CLOSED AND ARCHIVED AT KY — *each word for word as it stood, with what closed it*
+
+*From FOUND AT JN AND NOT FIXED — its card left every kit at KJ; the designer's CX item accepted as taken at JZ (JY's ruling 1) and archived; what it lists since is built:*
+- **POISON ARROW NOW LAYS A DEBUFF ONE TURN LONGER THAN ITS COOLDOWN** (*Named by the designer, carried from CX*; the CX item accepted as taken at JZ, JY's ruling 1, and archived): six of the ten moves that laid a debuff and carried no cooldown carry one now — Sundering Strike, Poison Arrow, Withering Hex, Ride-by Slash, Flame Lick and Swampy Grasp — each its debuff's length but Poison Arrow's (3 against 2); since JO §2 Gall, Mire and Bone Rattle's Sap lay 3 against a cooldown of 2 too (JO's ruling 5, accepted at JP §0); and since JW Noxious Fumes lays 3 and cools 2, and Rake's Black Rot never runs out and Rake does not cool. *Since KJ the six and Rake are in no kit; no cooling move KJ wrote lays longer than it cools (its bites ride uncooled basics); Noxious Fumes still lays 3 against 2, and since KL Entomb its Chilled 3 against 2.*
+
+*From FOUND AT JL AND NOT FIXED — ruled (JL's ruling 3, accepted at JM §0): not re-derived, as the brief ordered:*
+- **A SPEND's COOLDOWN WAS PRICED AGAINST A TURN NO SPEND GIVES UP NOW** (JL §1 premise 3; JL's ruling 3, accepted at JM §0): not re-derived, as the brief ordered.
+
+*From FOUND AT JE AND NOT FIXED — a record that asks nothing: §4.9b's head says the later wins, and no batch was asked to merge them:*
+- **THE TEXT STANDARD's §4.9 AND §4.9b OVERLAP** (JE §3): §4.9 is the account of how each failure was found and §4.9b the shorter statement, and §4.9b's head says the later wins. A rewrite into one is a words batch nobody asked for.
+
+*From FOUND AT JC AND NOT FIXED — its own words: the deck is closed (`check_jf` §5), so nothing follows:*
+- **`OUTPACED_SPAN` IS A VALUE, AND IT WAS NEVER DRIVEN** (JC §0.2): the brief calls Outpaced a rule with no value to turn. A wider span hands the warband more turns ahead of the heroes, so its ceiling was not read as Fractured's and Porous's were. The deck is closed, so nothing follows.
+
+*From THE CREST POOL — its direction taken: Communion authored at JG §1, re-keyed at JH §1; the pool's ruling stands in `CLAUDE.md`'s crest block:*
+- **THE FINDING IS THE POOL, NOT THE RUNES (IA §0.2)**: three of the four live crest runes were disaster insurance and the fourth, Tithe, is
+  unconditional — a narrow design for the one slot the party shares. **The direction out**: `heroes_hold_core` has been live since
+  HQ and is a condition that is not a death, so a crest rune keyed on what the party CARRIES is buildable today against HO §3's
+  census. **The designer authored one at JG and re-keyed it at JH onto what every hero wears, above.**
+
+*From THE CREST POOL — ruled and built (JD §0.1, JE §0.1); every clause stands in `CLAUDE.md`'s A FALL STAYS INSIDE ITS FIGHT:*
+- **WHETHER A FALLEN HERO STAYS DOWN BETWEEN FIGHTS IS RULED: A FALL STAYS INSIDE ITS FIGHT (JD §0.1, `CLAUDE.md`'s block of that name), AND THE TRACE IS THE BASE CLEARING HEAL (JE §0.1).** **Dirge's question closes with it**: HQ §1 read *Dirge farms nothing* inside a fight only, and since a hero cannot be held down across fights there is nothing to farm; JE's arm reads a fight with a hero down no longer under it (30.4 hero turns left to 29.2, first fall of a won fight, Warden). **The Cairn of the Fallen** stands at 12, the pool's top, and makes whole each hero a fight left down. **Cairnmoss Poultice** buys back the base and adds no figure of its own. **The relics on the hook** reach a hero who fell. **The map's Revive Potion** path is deleted; the potion works in a fight.
+
+*From THE FOUR OTHER CONJUNCTIONS — re-cut as Foxglove and built at KY (the designer's "Venom builds"):*
+- **Contagion** (*Blight* until HT §3) — Poison + Bleed, **re-cut owed** (Bleed is a meter); **the name waits on the re-cut**.
+
+### ~~THE TALENT LAYER IS BUILT (FX); FIVE THINGS IN IT, AND SEVEN OF FW'S EDGES, ARE THE DESIGNER'S~~ — **TWO RECORDS THAT ASK THE DESIGNER NOTHING (JY's AUDIT: FX-T5 AND FX-E8, NOT A RULING); EDGE 8's IDEA STANDS IN THE CX BLOCK; ARCHIVED AT KY FOR ROOM** — *its heading as it stood:* **ITS THINGS AND EDGES ANSWERED AT JZ (JY's RULINGS 1, 13 AND 15, ACCEPTED AS RECOMMENDED): 10 ARCHIVED, TWO RECORDS LEFT**
+
+**FX BUILT THE LAYER AND LEFT EIGHT THINGS FOR THE DESIGNER** (`docs/reports/FX.md`, under NEEDS A RULING). Three
+are ruled since, two at FY and one at GB, and four at JZ (JY's ruling 1, archived); the one left is a record:
+
+5. **The playtest save cannot feel the spend gate.** Its folded purses (65–68) exceed the tree's 54.
+
+**FW's list below is kept as the record. FX ruled two of its nine (the DO charter and the trees' size), and JZ six (JY's
+rulings 13 and 15, archived): the five edges no node of the 27 reaches — a relic hook, a spine, a class passive, the basic
+attack, a spec status — are `CLAUDE.md`'s talent rule now. The one left, edge 8, enemy interference, is an idea waiting
+for the designer's shape (JY's ruling 11).**
+
+**Full evidence: `docs/systems-recon.html`** — every system in its own `SR-` section; §3 (`SR-LINE`) holds the
+edges and §4 (`SR-COUNT`) the count. The brief said the designer rules on the edges; FW ruled on none. **These are
+the things a later batch must not re-derive:**
+
+8. **ENEMY INTERFERENCE WITH THE SKILL CHECK** — priced in `SR-INTERFERE`: two flavours are profile keys, all four
+   need one hero-to-bar hook, and no instrument could measure any of them because the bot never reads a profile.
+   Built, it would be a third, non-opt-in exception to the standing profile rule. *(answered at JZ — an idea waiting for the designer's shape, JY's ruling 11)*
+
+---
+
 ## ARCHIVED AT KX — 2026-12-03, FROM `docs/state.md` AS KW LEFT IT (`dcde032`)
 
 *9 closed matters, in the state's own order — FOUND AT KH AND NOT FIXED; FOUND AT KF AND NOT FIXED; FOUND AT JY AND NOT FIXED; FOUND AT JV AND NOT FIXED; FOUND AT JS AND NOT FIXED; FOUND AT JF AND NOT FIXED; FOUND AT IX AND NOT FIXED; FOUND AT IX AND NOT FIXED; THE FOUR OTHER CONJUNCTIONS — the built conjunction's bullet, and what is closed for room: the state stood 7.27 KiB under its ceiling at the open and 2.72 KiB with KX written, and the ceiling does not move (`docs/reports/KX.md`). Each one's way back stands in it.*

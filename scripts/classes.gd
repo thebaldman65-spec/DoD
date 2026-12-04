@@ -2579,7 +2579,9 @@ static func computed_block(ab: Ability, attack: int = 0,
 # **WHAT A CARD FEEDS**: the ingredients of a conjunction (`battle.CONJUNCTIONS`) that its OWN CAST lays on an
 # enemy that lacked it — at any grade, in any guard, on a board that holds what it needs (Firedraw a Burn to move,
 # Rimebinding a body held in the ice) — or that a status it lays on its caster lays on whatever strikes him (a RIDER:
-# Immolate, Hoarfrost Armor, Stalking Horse's cycle). **CLAUDE.md's DH rule decides the riders**: a synergy not on the
+# Immolate, Hoarfrost Armor, Stalking Horse's cycle) — or that a trap its cast sets lays as it springs (Snare Trap), or a beast
+# lays at its word (an Ursus's arrival roar: Summon Ursus, Call the Wilds; a standing Ursus's drag: Bestial Wrath).
+# **CLAUDE.md's DH rule decides the riders**: a synergy not on the
 # draft card is a coincidence, not a design (KV's reading 2). **NOT FED**: a card whose own cast lays nothing and only
 # makes another card's landing land twice (Downwind), one that only deepens a Chill already standing (Killing Frost),
 # and anything a rune, a talent or an engine adds — the condition is the card's own (KV's reading 3).
@@ -2588,15 +2590,19 @@ static func computed_block(ab: Ability, attack: int = 0,
 # the ingredient feeds it by that field; `CONJ_FEEDS` names only what no field says — a handler's write (Bola,
 # Lunge, Stoke), a primed board's (Firedraw, Cryoclasm), a rider's. **BOTH ARE HELD EXACTLY TO A DRIVEN CENSUS**
 # (`check_kv` §2: every card of the corpus cast on a clean board, on three primed ones, and struck back where it
-# left its caster a status): a card added later that lays an ingredient reds there until it is named here, a name
+# left its caster a status; a Beastmaster's card with each beast standing, §2c): a card added later that lays an ingredient reds there until it is named here, a name
 # here that lays none reds, and a row here that repeats its card's field reds §1.
 const CONJ_FEEDS := {
 	"Flamewave": ["burn"], "Cinderfall": ["burn"], "Ember Debt": ["burn"], "Stoke": ["burn"], "Firedraw": ["burn"],
 	"Pyre Wake": ["burn"], "Detonation": ["burn"], "Choking Smoke": ["burn"], "Immolate": ["burn"],
 	"Blizzard": ["chilled"], "Glacial Prison": ["chilled"], "Rimebinding": ["chilled"], "Cryoclasm": ["chilled"],
 	"Deep Winter": ["chilled"], "Hoarfrost Armor": ["chilled"],
-	"Bola": ["cripple"], "Lunge": ["cripple"], "Stalking Horse": ["cripple"],
+	"Bola": ["cripple"], "Lunge": ["cripple"], "Stalking Horse": ["cripple", "poison"],
 	"Called Shot": ["sunder"], "Sever": ["sunder"],
+	"Mocking Blow": ["mocked"], "Eye of the Storm": ["mocked"], "Vendetta": ["mocked"],
+	"Shrapnel Charge": ["poison"], "Loaded Shot": ["poison"], "Snare Trap": ["poison"],
+	"Call of the Wild": ["mocked"],
+	"Summon Ursus": ["mocked"], "Bestial Wrath": ["mocked"], "Call the Wilds": ["mocked"],
 }
 
 

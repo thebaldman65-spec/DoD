@@ -294,7 +294,7 @@ func conj_formed(body, made: Dictionary, label: String, a: String, b: String, by
 		"name": label, "degree": BattleUnit.tier_ordinal(BattleUnit.tier_of(made)),
 		"ingredients": [a, b], "on": String(body.unit_name), "by": by,
 		"formed_turn": _turns, "stood": 0, "ticks": 0, "break": 0, "broke": false,
-		"lost_turn": "", "deepened": 0, "ended": "", "ended_turn": -1})
+		"lost_turn": "", "deepened": 0, "grew": 0, "ended": "", "ended_turn": -1})
 
 
 # BATCH KU — what a conjunction's own half did as it formed (`battle._conj_form_rider`): a Seize's Stun —
@@ -341,6 +341,17 @@ func conj_deepened(body, comp_id: String, to: int, moved: bool) -> void:
 			c["ticks"] = int(c["ticks"]) + 1
 			if moved:
 				c["deepened"] = int(c["deepened"]) + 1
+			return
+
+
+# BATCH KY — Foxglove's own half on its maker's turn, or on its bearer's pass when none stands (`battle._dot_tick_rider`): a
+# tick, and the stacks its Poison gained (`steps`, `TICK_GROW`'s; `stacks`, what it holds now, read by the log, not booked).
+func conj_grew(body, comp_id: String, stacks: int, steps := 1) -> void:
+	var iid: int = body.get_instance_id()
+	for c in _conj:
+		if int(c["iid"]) == iid and String(c["id"]) == comp_id and bool(c["open"]):
+			c["ticks"] = int(c["ticks"]) + 1
+			c["grew"] = int(c["grew"]) + steps
 			return
 
 
@@ -413,7 +424,7 @@ func _fight_line(n: int, victory: bool, stalemate: bool, forfeit: String, pendin
 			_close(c, ENDED_AT_FIGHT_END if standing else "")
 		conj.append({"name": c["name"], "degree": c["degree"], "ingredients": c["ingredients"],
 			"on": c["on"], "by": c["by"], "formed_turn": c["formed_turn"],
-			"stood": c["stood"], "ticks": c["ticks"], "break": c["break"], "broke": c["broke"], "lost_turn": c["lost_turn"], "deepened": c["deepened"],
+			"stood": c["stood"], "ticks": c["ticks"], "break": c["break"], "broke": c["broke"], "lost_turn": c["lost_turn"], "deepened": c["deepened"], "grew": c["grew"],
 			"standing_at_end": standing, "ended": c["ended"], "ended_turn": c["ended_turn"]})
 	# BATCH IH §0.2 — every debug action that touched this fight: those taken since the last
 	# fight's line (on the map, or in this fight), then the switches in force as it opened.
@@ -462,7 +473,7 @@ func _header(resumed: bool) -> Dictionary:
 			"low_water": "his lowest bar this fight, as a fraction of its maximum",
 			"best_ordinary_turn": "his most damage in one turn without a Boil Over",
 			"vow": "Vow of Silence: the healing its term added, and what it refused",
-			"conjunctions": "stood = the afflicted body's own turns it stood; break = what its ticks ground out on the meter, after the body's Constitution; ended = why it left the body; lost_turn = what a Seize's Stun did as it formed (lost, resisted by an unbroken boss, refused, already Stunned, none on a companion); deepened = the steps a Marrowfire's fire added to its Sunder (its ticks count the turns its half ran, a step each or none at the floor)",
+			"conjunctions": "stood = the afflicted body's own turns it stood; break = what its ticks ground out on the meter, after the body's Constitution; ended = why it left the body; lost_turn = what a Seize's Stun did as it formed (lost, resisted by an unbroken boss, refused, already Stunned, none on a companion); deepened = the steps a Marrowfire's fire added to its Sunder (its ticks count the turns its half ran, a step each or none at the floor); grew = the stacks a Foxglove added to its Poison, TICK_GROW's a tick",
 			"debug": "a debug action that touched the fight: on the map since the last fight, in this fight, or a switch in force as it opened; a fight that names one prices nothing",
 			"lineage": "the lineage's key (the Devout's is inquisitor); empty for a hero whose core rune is his class's spine or a rule engine, which carry none — core_kind says which"}}
 

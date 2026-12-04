@@ -139,7 +139,9 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# BATCH KU — `seize` (Chilled + Cripple), the second conjunction, listed for Rupture's three reasons.
 	"seize",
 	# BATCH KX — `marrowfire` (Sunder + Burn), the third, listed for the same three.
-	"marrowfire"]
+	"marrowfire",
+	# BATCH KY — `foxglove` (Poison + Mocked), the fourth, listed for the same three.
+	"foxglove"]
 
 # BATCH JQ §2 — THE FOUR HEXES, AS A LIST. The data does not mark the family: each hex is a row of `DEBUFF_IDS` (JL §2)
 # beside every other affliction, the status rows of three say *(a hex the warband laid)* in their prose and Fester's says
@@ -3632,6 +3634,10 @@ static func _resync_composition(entry: Dictionary) -> void:
 		# BATCH KX — a Sunder inside a composition says what it takes, so a Marrowfire's chip shows each step its fire burns.
 		var cut_tag := " -%d%% armor" % mini(int(round(SUNDER_STEP * 100.0)) * maxi(int(b.get("power", 0)), 1), 100) \
 			if String(b.id) == "sunder" else ""
+		# BATCH KY — a Mocked its warband ignores (Blood in the Water, KN's words on it) says so here too, so a Foxglove's chip
+		# never promises a pull the combo refuses.
+		if String(b.id) == "mocked" and String(b.get("desc", "")) == MOCKED_UNPULLED_DESC:
+			cut_tag = ", ignored by its warband"
 		lines.append("%s%s%s: %s" % [String(b.label), cut_tag, stack_tag, span])
 	var head := "%s, joined (%s degree)." % [" + ".join(
 		bases_of(entry).map(func(b): return String(b.label))), tier_ordinal(tier_of(entry))]
@@ -3742,9 +3748,7 @@ func add_status(id: String, label: String, short: String, color: Color, turns: i
 			s.turns = turns
 			if tick > 0:
 				s["tick"] = tick
-			s.short = "P%d" % s.stacks
-			s.desc = "Takes %d nature damage at the start of each\nturn (%d per stack); new stacks refresh the timer." % [
-				int(s.get("tick", 3)) * s.stacks, int(s.get("tick", 3))]
+			_poison_words(s)
 			float_text("%s x%d" % [label, s.stacks], color)
 		elif id == "black_rot":
 			# BATCH JW §3 — BLACK ROT STACKS, an arm of its own beside Fester's: a stack for every application. It is battle-long
@@ -3842,6 +3846,34 @@ func _black_rot_words(s: Dictionary) -> void:
 	s["short"] = "Rk%d" % stacks
 	s["desc"] = "Black Rot: takes %d damage at the start of\neach turn (%d%% of maximum health a stack).\nIt never runs out; a cleanse lifts it." % [
 		maxi(int(round(max_hp * BLACK_ROT_PCT * stacks)), 1), int(round(BLACK_ROT_PCT * 100))]
+
+
+# BATCH KY — A POISON's ORDINARY WORDS, ONE WRITER (`_fester_words`' shape): the door's re-application and a Foxglove's stack
+# (`poison_grow`) both write them, so those two cannot word one Poison two ways. Cocktail and a permanent Poison's own words
+# (`battle._cocktail_tick`, `battle._perfected_chip`) are written over them by their own writers, after a stack as after a
+# re-application.
+static func _poison_words(s: Dictionary, words := true) -> void:
+	s.short = "P%d" % int(s.stacks)
+	if not words:
+		return
+	s.desc = "Takes %d nature damage at the start of each\nturn (%d per stack); new stacks refresh the timer." % [
+		int(s.get("tick", 3)) * int(s.stacks), int(s.get("tick", 3))]
+
+
+# BATCH KY — A FOXGLOVE's STACK (`battle._dot_tick_rider`, the designer's *Venom builds*): the Poison gains `steps` stacks
+# where it stands — inside the composition too — and nothing else: its timer stands as it was, as Cocktail's stacks leave it
+# (KY's reading; a refresh to the longest it was given would let a Foxglove under a battle-long Mocked grow all fight). A
+# Perfected Toxin Poison's words are its own writer's (`battle._perfected_chip`, which the rider calls after the stack): only
+# its count moves here. Any other Poison, a battle-long one included (the Long Poison rune's), is worded at its new count.
+# Returns the stacks it now holds (0 with no Poison standing).
+func poison_grow(steps: int) -> int:
+	var s: Dictionary = _find_status("poison")
+	if s.is_empty():
+		return 0
+	s.stacks = int(s.get("stacks", 1)) + steps
+	_poison_words(s, not bool(s.get("sticky", false)))
+	_refresh_chips()
+	return int(s.stacks)
 
 
 # BATCH JL §2 — FESTER GROWS: after each of its bearer's ticks it gains a stack and its full clock back — Poison's rule, a new

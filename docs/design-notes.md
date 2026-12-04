@@ -4,6 +4,24 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Foxglove: the fourth conjunction (Batch KY) — 2026-12-03
+
+**Why Poison + Mocked (the design pass, 3 December).** Contagion was Poison + Bleed, and Bleed is a meter (HU), so its Warrior's
+half had to be a status he already lays — Sunder, Stunned or Mocked. The design pass settled Mocked: every Warrior's kit holds
+Mocking Blow, and the Hunter's Poison stays the class pair HS §4 named.
+
+**Why the venom builds (the designer's *Venom builds*).** The half reads Poison's own step: a stack is what an application adds.
+So no number is new — one stack on each of its maker's turns, Marrowfire's timing whole (JZ §1's for Rupture: its maker's turn,
+or the bearer's own pass after its tick where no such hero stands).
+
+**Why the stack leaves the timer alone (KY's reading).** The designer's words give the stack and nothing else, and Cocktail's
+stacks already leave the timer standing. A refresh would read the venom as a new application; under a battle-long Mocked
+(Vendetta's) it would keep the Foxglove standing, a stack a round, for the whole fight. Left
+alone, the Foxglove ends with the shorter of its two, as every conjunction does.
+
+**Why *Foxglove* (KY's name, the designer's to reverse).** *Contagion* is the reserved space's own word (HT §3a). Foxglove is a
+hunter's plant and a heart poison, and no name in the game is near it.
+
 ## Marrowfire: the third conjunction (Batch KX) — 2026-12-03
 
 **Why the fire eats the armor (the designer's *Fire eats armor*).** Of the four effects put on the design pass, it was the one that

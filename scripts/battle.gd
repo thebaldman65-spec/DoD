@@ -196,6 +196,9 @@ const STATUS_INFO := {
 	# BATCH KX — THE THIRD CONJUNCTION (Sunder + Burn). Its row is its words, as Rupture's and Seize's are, and its chip's
 	# tooltip is re-built off its ingredients as they stand. `Mf`: no other status wears it, case set aside (HV §1).
 	"marrowfire": ["Marrowfire", "Mf", Color(0.96, 0.46, 0.22), "Sunder and Burn, joined: the Sunder\ndeepens a step on each turn of the hero\nwho made it (or this body's, if none\nstands), until no armor is left. It\nends when the shorter of the two would."],
+	# BATCH KY — THE FOURTH CONJUNCTION (Poison + Mocked). Its row is its words, as the other three's are, and its chip's
+	# tooltip is re-built off its ingredients as they stand. `Fx`: no other status wears it, case set aside (HV §1).
+	"foxglove": ["Foxglove", "Fx", Color(0.62, 0.36, 0.78), "Poison and Mocked, joined: the Poison\ngains a stack on each turn of the hero\nwho made it (or this body's, if none\nstands). It ends when the shorter of\nthe two would."],
 	# ("bleed" had a registry row here until Batch BJ §1 — never applied by any
 	# path and never displayed: the bleed chip is synthesized from bleed_buildup
 	# in unit.gd with its own label and colour. Deleted, not left unreachable.)
@@ -648,9 +651,10 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # tell which one is wrong. **SEIZE IS THE SECOND, BUILT AT KU** (the designer's *Yes, Seize
 # next*, on HS §4's design: Chilled + Cripple, the target loses its turn); **MARROWFIRE IS THE THIRD,
 # BUILT AT KX** (the designer's *Fire eats armor*: Sunder + Burn, the Sunder deepening on its maker's turn);
-# Contagion and Reckoning are designed and NOT built (`docs/state.md`; Marrowfire and Contagion replaced
-# Breach and Blight at HT §3); the applier census they waited on is taken (`docs/reports/HT.md`
-# §2), and a row for one is the designer's.
+# **FOXGLOVE IS THE FOURTH, BUILT AT KY** (the designer's *Venom builds*: Poison + Mocked, HU's re-cut of Contagion, the Poison
+# gaining a stack on its maker's turn); Reckoning is designed and NOT built (`docs/state.md`; Marrowfire and Contagion replaced
+# Breach and Blight at HT §3, and Foxglove the name Contagion at KY); the applier census it waits on is taken
+# (`docs/reports/HT.md` §2), and its re-cut is the designer's.
 #
 # **THE TABLE IS WALKED IN ITS ORDER, AND THE FIRST PAIR FOUND FORMS (KU's reading 4)**: a
 # status joins only a partner standing ALONE, so an ingredient already inside one composition
@@ -659,7 +663,10 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # load-bearing**: a row added later is added knowing which rows it yields to.
 # **BATCH KX — MARROWFIRE, THE THIRD ROW (Sunder + Burn; the designer's *Fire eats armor*)**, added knowing it yields to
 # both: a Burn landing where a Chill and a Sunder stand alone makes a Rupture, and the Sunder stays alone (KX's reading 2).
-const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"]}
+# **BATCH KY — FOXGLOVE, THE FOURTH ROW (Poison + Mocked; the designer's *Venom builds*)**: neither half is in another
+# row, so the order decides nothing for it today; a row added later that names a Poison or a Mocked is added knowing it
+# yields to this one.
+const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
 # PROPOSED AT HS §3, FLAGGED AND NOT TUNED — THE DESIGNER TUNES IT FROM PLAY.** It
@@ -693,6 +700,12 @@ const TICK_BREAK := {"rupture": RUPTURE_BREAK_PER_TICK}
 # (`BattleUnit.sunder_floor_depth`) — so no figure is new. Dealt on Rupture's timing (JZ §1) inside `_dot_tick_rider`:
 # on its maker's turn, or on the bearer's own pass after its Burn ticks when no hero who made it stands.
 const TICK_DEEPEN := {"marrowfire": 1}
+# **BATCH KY — FOXGLOVE's OWN HALF: THE STACKS OF POISON IT ADDS ON ITS MAKER's TURN** (the designer's *Venom builds*, the design
+# pass of 3 December): one, a Poison stack — what an application adds — and only that: its timer stands as it was, as
+# Cocktail's stacks leave it (`BattleUnit.poison_grow`; KY's reading, the blocks' reader's H2 — a refresh would never let a
+# Foxglove under a battle-long Mocked end). A tuning handle, parked. Dealt on Rupture's timing (JZ §1) inside
+# `_dot_tick_rider`: on its maker's turn, or on the bearer's own pass after its Poison ticks when no hero who made it stands.
+const TICK_GROW := {"foxglove": 1}
 
 # **BATCH KU — SEIZE's OWN HALF: THE BODY IT FORMS ON LOSES ITS NEXT TURN** (HS §4's design, *the
 # target loses its turn*). It is the game's one Stun, laid through the status door as the Seize
@@ -3453,7 +3466,7 @@ func _rebuild_turn_bar(preview_unit: BattleUnit = null, preview_ability: Ability
 # BATCH HS §2 — the damage-over-time pass at the top of a unit's turn, extracted
 # from `_run_battle` unchanged. A composition's Burn ticks here once, as the
 # composition's; its own half rides its maker's turn since JZ §1 (`_conj_maker_tick`),
-# and this pass only when no standing hero made it.
+# and this pass only when no standing hero made it — a Foxglove's Poison the same since KY.
 func _dot_pass(u: BattleUnit) -> void:
 	for dot_id in DOT_STATUSES:
 		if u.has_status(dot_id) and not u.dead:
@@ -3553,6 +3566,10 @@ func _dot_pass(u: BattleUnit) -> void:
 			if dot_id == "burn" and not dot_comp.is_empty() and not dot_died \
 					and _conj_maker(dot_comp) == null:
 				_dot_tick_rider(u)
+			# BATCH KY — A FOXGLOVE's POISON GROWS ON ITS BEARER's PASS, after the tick, when no hero who made it stands.
+			if dot_id == "poison" and not dot_comp.is_empty() and not dot_died \
+					and TICK_GROW.has(String(dot_comp.id)) and _conj_maker(dot_comp) == null:
+				_dot_tick_rider(u, null, "poison")
 			# BATCH JL §2 — AND FESTER GROWS, after its tick: a stack and its full clock back, until it is cleansed.
 			if dot_id == "fester" and not dot_died:
 				u.fester_grow()
@@ -4145,18 +4162,8 @@ func _run_battle() -> void:
 					bc_h.unit_name, bc_got], "#b0a8e0")
 		# Survivalist traps spring the moment their victim moves: the snare
 		# on this enemy first, then any armed deadfall (whoever acts first).
-		if not u.is_hero and not u.dead and u.has_status("snared"):
-			var sn_idx := u.status_power("snared")
-			u.remove_status("snared")
-			if sn_idx >= 0 and sn_idx < heroes.size() and not heroes[sn_idx].dead:
-				_message("The snare springs on %s!" % u.unit_name)
-				_log("%s's snare springs on %s" % [heroes[sn_idx].unit_name,
-					u.unit_name], "#c8a860")
-				# BATCH CR §1 — THE SPRING NO LONGER FORCES ITS STUN. A boss
-				# shrugs it off until BROKEN, through the one check in
-				# `_apply_status`; the Poison is laid for its full turns either way.
-				_spring_trap(heroes[sn_idx], u, 0.0)
-				_apply_poison(heroes[sn_idx], u, SNARE_TRAP_POISON_TURNS)
+		# BATCH KY — the snare's spring is its own function (`_snare_spring`), for the reason beside `_snare_line_tick`.
+		_snare_spring(u)
 		# BATCH BO §5 — SNARE LINE, beside the snare it mirrors. Its body is its own
 		# function since HY §1b (`_deadfall_tick`'s reason: `_run_battle` cannot be
 		# driven headlessly, and the spring now owes a frame a gate must read).
@@ -17353,6 +17360,9 @@ func _conjunction_rider(comp_id: String) -> String:
 	# BATCH KU — Seize's: the Stun it lays as it forms (`FORM_LAYS`; every row lays one).
 	if FORM_LAYS.has(comp_id):
 		return "Forming, it costs its body the next\nturn (a boss only once Broken)."
+	# BATCH KY — Foxglove's: the stack its Poison gains on its maker's turn (`TICK_GROW`).
+	if int(TICK_GROW.get(comp_id, 0)) > 0:
+		return "Adds a stack to its Poison at the start\nof each turn of the hero who made it, or\nof this body's, if no such hero stands."
 	# BATCH KX — Marrowfire's: the Sunder it deepens on its maker's turn (`TICK_DEEPEN`).
 	if int(TICK_DEEPEN.get(comp_id, 0)) > 0:
 		return "Deepens the Sunder a step at the start\nof each turn of the hero who made it, or\nof this body's, if no such hero stands."
@@ -17470,7 +17480,7 @@ func _conj_maker(comp: Dictionary) -> BattleUnit:
 
 
 # BATCH JZ §1 — A RUPTURE TICKS ON THE TURN OF THE HERO WHO MADE IT (and since KX a Marrowfire deepens there,
-# `TICK_DEEPEN`) (JY's ruling 2, accepted at JZ,
+# `TICK_DEEPEN`, and since KY a Foxglove's Poison grows there, `TICK_GROW`) (JY's ruling 2, accepted at JZ,
 # the designer's): at the start of his turn, beside Burning Ground (the caster's-turn precedent),
 # every composition he made pays its own half — on a HELD body too, which is the ruling's point.
 # It deals nothing itself: `_dot_tick_rider` stays the one Break dealer.
@@ -17481,6 +17491,11 @@ func _conj_maker_tick(u: BattleUnit) -> void:
 		if body.dead:
 			continue
 		var comp: Dictionary = body.composition_of("burn")
+		# BATCH KY — AND A FOXGLOVE's POISON GROWS THERE (`TICK_GROW`): its composition holds a Poison and no Burn, so it is
+		# found by its own ingredient in this same walk — a body wearing a Rupture and a Foxglove he made pays both.
+		var vcomp: Dictionary = body.composition_of("poison")
+		if not vcomp.is_empty() and TICK_GROW.has(String(vcomp.id)) and _conj_maker(vcomp) == u:
+			_dot_tick_rider(body, u, "poison")
 		if comp.is_empty() or not (TICK_BREAK.has(String(comp.id)) or TICK_DEEPEN.has(String(comp.id))):
 			continue
 		if _conj_maker(comp) == u:
@@ -17488,13 +17503,36 @@ func _conj_maker_tick(u: BattleUnit) -> void:
 
 
 # HS §3 — A COMPOSITION'S OWN HALF (since KX a Marrowfire's deepening too, above the Break's returns, so a Broken body
-# deepens): Break damage, through `take_hit`'s Break block like
+# deepens; since KY a Foxglove's stack, its composition found by its Poison, `key`): Break damage, through `take_hit`'s Break
+# block like
 # Decay's (every Break-taken term applies), skipped while the body is Broken as Decay's
 # is. Since JZ §1 it is dealt on its maker's turn (`maker`, named in the line), and on
 # the bearer's own pass, after the Burn's tick, only when no standing hero made it.
-func _dot_tick_rider(u: BattleUnit, maker: BattleUnit = null) -> void:
-	var comp: Dictionary = u.composition_of("burn")
+func _dot_tick_rider(u: BattleUnit, maker: BattleUnit = null, key := "burn") -> void:
+	var comp: Dictionary = u.composition_of(key)
 	if comp.is_empty() or u.dead:
+		return
+	# BATCH KY — FOXGLOVE's OWN HALF: THE POISON INSIDE IT GAINS A STACK (the designer's *Venom builds*), on the same two
+	# timings — its composition found by its Poison (`key`). `TICK_GROW`'s stacks, each what an application adds, the timer
+	# standing as it was (`BattleUnit.poison_grow`, Cocktail's stacks the precedent). It is no landing — no door, no snapshot:
+	# the new stack ticks at the Poison's standing tick. It deals nothing itself, so a boss and a Broken body gain one too.
+	# Its float is steady (no draw), so a stack moves no dice.
+	if TICK_GROW.has(String(comp.id)):
+		var grow: int = int(TICK_GROW[String(comp.id)])
+		if not u.has_status("poison"):
+			return
+		var was := maxi(u.status_stacks("poison"), 1)
+		var now := u.poison_grow(grow)
+		var pt := int(u.get_status("poison").get("turns", 0))
+		# A Perfected Toxin Poison wears its own writer's words, after a stack as after Creeping Death's: `poison_grow`
+		# moved its count only.
+		if bool(u.get_status("poison").get("sticky", false)):
+			_perfected_chip(u, u.get_status("poison"))
+		if _readout != null:
+			_readout.conj_grew(u, String(comp.id), now, grow)
+		u.float_text("Poison x%d" % now, STATUS_INFO[String(comp.id)][2], false, true)
+		_log("   → %s's %s — the Poison gains a stack: x%d → x%d, %s%s" % [u.unit_name, String(comp.label),
+			was, now, "battle-long" if pt < 0 else "%s left" % BattleUnit.turns_words(pt), _maker_tag(maker)], "#d090e0")
 		return
 	# BATCH KX — MARROWFIRE's OWN HALF: THE SUNDER INSIDE IT DEEPENS (the designer's *Fire eats armor*), on the same two
 	# timings, BEFORE the Break's returns — a Broken body deepens too: a Sunder is not hard control, and a boss and an
@@ -28805,6 +28843,25 @@ func _battle_trance_tick(u: BattleUnit) -> void:
 	_log("   → Battle Trance: %s comes back %d — %d%% of maximum plus half of the %d he took since his last turn" % [
 		u.unit_name, healed, int(round(BATTLE_TRANCE_FLOOR * 100)), taken],
 		"#e09070")
+
+
+# BATCH KY — THE SNARE's SPRING, MOVED HERE FROM `_run_battle` WORD FOR WORD AND CALLED FROM THE SAME SITE, for
+# `_snare_line_tick`'s reason below (`_run_battle` cannot be driven headlessly): a Snare Trap's spring lays its Poison through
+# `_apply_poison`, so where a Mocked stands it makes a Foxglove with the Hunter its maker — `check_ky` §2 drives it, and the
+# draft label's census springs it (`check_kv` §2).
+func _snare_spring(u: BattleUnit) -> void:
+	if not u.is_hero and not u.dead and u.has_status("snared"):
+		var sn_idx := u.status_power("snared")
+		u.remove_status("snared")
+		if sn_idx >= 0 and sn_idx < heroes.size() and not heroes[sn_idx].dead:
+			_message("The snare springs on %s!" % u.unit_name)
+			_log("%s's snare springs on %s" % [heroes[sn_idx].unit_name,
+				u.unit_name], "#c8a860")
+			# BATCH CR §1 — THE SPRING NO LONGER FORCES ITS STUN. A boss
+			# shrugs it off until BROKEN, through the one check in
+			# `_apply_status`; the Poison is laid for its full turns either way.
+			_spring_trap(heroes[sn_idx], u, 0.0)
+			_apply_poison(heroes[sn_idx], u, SNARE_TRAP_POISON_TURNS)
 
 
 # BATCH BO §5 — SNARE LINE. The traps stop waiting: every enemy that
