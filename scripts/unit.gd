@@ -2616,6 +2616,9 @@ var died_cb := Callable()
 # is every door a hero's standing changes through, and a condition read as the
 # fight runs is re-read at both (`battle._reread_live`).
 var revived_cb := Callable()
+# BATCH LB — AND EVERY BREAK PASSES `take_hit`'s ONE `broken = true` LINE, which calls this with the body: the heroes' Resolve
+# fills by a Break there (`battle._on_unit_broke`), whoever dealt it.
+var broke_cb := Callable()
 
 
 # SAVAGE ASSAULT's payout, read at the ONE general damage multiplier beside
@@ -5452,6 +5455,9 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 			# BATCH KJ — a Break ends a guard (the designer's pick: Breaking the guard is how it is played around).
 			if has_status("guarding"):
 				remove_status("guarding", "a Break")
+			# BATCH LB — the Break reported, once, here where it is written.
+			if broke_cb.is_valid():
+				broke_cb.call(self)
 	if hp <= 0:
 		_die()
 	elif not just_broke:

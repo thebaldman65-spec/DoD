@@ -4,6 +4,18 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Resolve: the heroes' pool (Batch LB) — 2026-12-04
+
+**Why feats, not hurt.** The warband's Malice fills by what the heroes do to it; the heroes' pool fills by what they pull off — a kill, a Break, a Perfect press — so the pool pays good play and never pays for getting hit, which is the trap a pool paid in damage taken walks into (CZ §1's Blood Frenzy).
+
+**Why free beside the action, one a turn.** The items' shape, already learned: a call is a choice made on a hero's own turn and it costs no tempo, so the pool is spent in the moment the heroes earn it, and one a turn keeps a full pool from being dumped at once.
+
+**Why the caller's own pull waits.** Press On pulls every hero's next turn, but the caller's next turn is set by the action it has not taken yet; pulled at the call it would be pulled against now and lost, so its share is owed and paid once the action has set it.
+
+**Why the heroes and not the companions.** A companion has no turn of its own and the moves' words say hero, so the three reach the four heroes; a companion is not cut, pulled or raised by them.
+
+**Why Rise Again.** The designer's name was *Second Wind*, the Holy's card; two things with one name are the collision the roster sweep exists to stop, so the move is built under another name until the designer picks one.
+
 ## The Overrun: the warband's fourth spend (Batch LA) — 2026-12-04
 
 **Why in the fallen body's place.** The field lays out at most six bodies, and every plate, click zone and neighbour reads the warband in formation order. A body that takes a fallen one's index and spot needs no seventh slot and moves nobody's neighbours, and the designer's option text said so: *in the fallen one's place*. The fallen node is hidden and kept rather than freed, so whatever still names it (a log, a ledger, a hero's mark) stays valid; it leaves `enemies`, which is what makes it *gone for good*: no Raise, pick or neighbour walks anything else.

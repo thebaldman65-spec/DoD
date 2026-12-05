@@ -1087,6 +1087,7 @@ func _s6_nothing_over_anything() -> void:
 			and int(_configs.get("bargain cards", 0)) >= 18 and int(_configs.get("turn strip", 0)) >= 4
 			and int(_configs.get("crest strip", 0)) >= 4 and int(_configs.get("skill-check bar", 0)) >= 4
 			and int(_configs.get("bargain strip", 0)) >= 4 and int(_configs.get("malice strip", 0)) >= 4
+			and int(_configs.get("resolve strip", 0)) >= 4
 			and int(_configs.get("plate stacks", 0)) >= 40
 			and _sanctioned > 100,
 		"§6: the walk held too little to mean anything — %s, %d values in bars" % [_configs, _sanctioned])
@@ -1241,6 +1242,20 @@ func _walk_field(s: Node) -> void:
 		if mstrip != null:
 			_hold("malice strip", "the Malice strip at its cap", Rect2(Vector2(lrect.position.x, lrect.end.y),
 				Vector2(1280.0 - lrect.position.x, 720.0 - lrect.end.y)), mstrip.get_children())
+	# BATCH LB — THE HEROES' POOL, at its cap (its widest count): its row and bar above the heroes' plates, a plate wide, held
+	# from the forfeit line's foot to the crest strip's top (`check_lb` §6 holds where).
+	if s.has_method("_draw_resolve_strip"):
+		var rmap := (s.get_script() as Script).get_script_constant_map()
+		s.set("resolve", int(rmap.get("RESOLVE_CAP", 0)))
+		s.call("_draw_resolve_strip")
+		await Gate.frames(self, 1)
+		var rstrip: Node = s.get("_resolve_strip")
+		var nudge: Control = s.get("_forfeit_nudge")
+		var rtop: float = nudge.position.y + nudge.size.y if nudge != null else 0.0
+		var rfoot: float = float(rmap.get("PLATE_TOP", 0.0)) - 16.0
+		if rstrip != null:
+			_hold("resolve strip", "the Resolve strip at its cap", Rect2(Vector2(float(rmap.get("HERO_PLATE_X", 0.0)), rtop),
+				Vector2(BattleUnit.PLATE_W, rfoot - rtop)), rstrip.get_children())
 	# 4 — THE INTENT LINE ABSENT, the row emptied.
 	for u3 in heroes + (s.get("companions") as Array) + enemies:
 		(u3 as BattleUnit).statuses = []

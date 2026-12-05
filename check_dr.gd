@@ -201,7 +201,11 @@ func _s2_revival() -> void:
 	var n := code.count(".revive(")
 	# BATCH JK §1 — AND A THIRD, THE WARBAND's RAISE: an enemy's move, which stands a fallen body of the warband up, so revival
 	# among the HEROES' abilities is still the Cleric's alone; a fourth caller is the trip this count exists for.
-	ok(n == 3, "`.revive(` has %d call sites in battle.gd code, not 3 (Resurrection, the Revive Potion, the warband's Raise)" % n)
+	# BATCH LB — AND A FOURTH, RISE AGAIN, the trip taken on purpose: a move the heroes' Resolve buys (the designer's pick, 4
+	# December), once a fight, from a pool any hero calls. It is no ability and no spec holds it, so among the heroes' ABILITIES
+	# revival is still the Cleric's alone; beside it stand the Revive Potion and now Rise Again, which are no ability, and the
+	# report says so.
+	ok(n == 4, "`.revive(` has %d call sites in battle.gd code, not 4 (Resurrection, the Revive Potion, the warband's Raise, the heroes' Rise Again)" % n)
 	var mr_at := code.find("\"malice_raise\":")
 	var mr_arm := code.substr(mr_at, code.find("\"malice_rally\":", mr_at) - mr_at) if mr_at >= 0 else ""
 	ok(mr_arm.contains(".revive("), "the warband's Raise is not the third caller — a third reviving hero ability would read the same count")
@@ -257,9 +261,9 @@ func _s2_revival() -> void:
 			revivers[String(cab.display_name)] = true
 	ok(revivers.keys() == ["Resurrection"],
 		"cards carrying `resurrection`: %s — exactly one, Resurrection, wherever it is defined" % str(revivers.keys()))
-	print("  Revival is one ability (Resurrection, the %s's, offered to a %s holder) plus two non-ability channels" % [
+	print("  Revival is one ability (Resurrection, the %s's, offered to a %s holder) plus three non-ability channels" % [
 		REVIVE_CLASS, REVIVE_ENGINE])
-	print("  — the Revive Potion item and the `revive_pct` map event. Reported, not ruled.")
+	print("  — the Revive Potion item, the heroes' Rise Again (bought with Resolve) and the `revive_pct` map event. Reported, not ruled.")
 
 
 # ---------------- §3 — COOLDOWN MANIPULATION IS **SHARED** ----------------

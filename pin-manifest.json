@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2570,
-  "source": 1530,
-  "other": 381,
-  "document": 659
+  "total": 2575,
+  "source": 1532,
+  "other": 383,
+  "document": 660
  },
  "floor": {
-  "pins": 2570
+  "pins": 2575
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
-  "code": 957,
+  "code": 958,
   "absent": 336,
-  "runtime": 120,
+  "runtime": 121,
   "unresolved": 6,
   "comment": 53,
   "missing-file": 5,
@@ -15210,6 +15210,62 @@
    "k": "literal",
    "how": "read",
    "g": "check_kz.gd#552"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "runtime",
+   "k": "composed",
+   "how": "param",
+   "g": "check_lb.gd#61"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n#",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_lb.gd#65"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_body",
+   "h": "scripts/battle.gd",
+   "n": "\nfunc ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lb.gd#79"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_body",
+   "h": "scripts/battle.gd",
+   "n": "\nfunc %s(",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_lb.gd#76"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_s7_documents",
+   "h": "docs/master.html",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_lb.gd#528",
+   "expr": "row"
   },
   {
    "s": "test_batch_ah.gd",

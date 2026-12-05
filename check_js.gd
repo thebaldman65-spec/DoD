@@ -101,7 +101,8 @@ const STATUS_IDS_MD5 := "73daa5a35fc15fe44b74bf493d079976"
 # BATCH KJ — and the enemy rework's seven: four hexes the warband lays on a hero, three a body of it wears.
 const STATUSES_SINCE := ["black_rot", "noxious_fumes", "submerged",
 	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury",
-	"seize", "marrowfire", "foxglove", "reckoning"]  # BATCH KU — Seize, the second conjunction, built after JS (the designer's *Yes, Seize next*); KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
+	"seize", "marrowfire", "foxglove", "reckoning",  # BATCH KU — Seize, the second conjunction, built after JS (the designer's *Yes, Seize next*); KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
+	"stand_together"]  # BATCH LB — Stand Together, a move the heroes' Resolve buys (the designer's pick, 4 December)
 # BATCH KJ — WHAT KJ's REWORK MOVED IN A KIND (the designer's picks: each kit cut to its tier, two kinds a tier up, seven healths
 # into their band): §1's replay of JS's world reads these as KJ found them, and the live ones come back after it.
 const KJ_FIELDS := ["abilities", "power", "max_hp"]

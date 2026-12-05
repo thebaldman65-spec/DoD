@@ -8,6 +8,7 @@ seize	Seize	Sz	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Ir
 marrowfire	Marrowfire	Mf	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 foxglove	Foxglove	Fx	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 reckoning	Reckoning	Rn	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
+stand_together	Stand Together	Tg	buff	helps its bearer; its words name no harm to it
 sunder	Sunder	D	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 ward	Ward	W	buff	helps its bearer; its words name no harm to it
 fortify	Fortify	+D	buff	helps its bearer; its words name no harm to it

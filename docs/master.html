@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-04 (Batch LA &mdash; the Overrun, the warband's fourth spend)</b></p>
+<p align="right"><b>Last updated: 2026-12-04 (Batch LB &mdash; Resolve, the heroes' pool)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -708,6 +708,7 @@ shows on the ability button ("CD n") and in its tooltip. <b>An enemy's biggest m
 its own turns, and its plate's <b>CD</b> chip shows it (&sect;9).</li>
 <li><b>Malice:</b> the warband's one pool, filled by what the heroes do to it; every heal the warband casts costs a point of it
 for every point of health it restores, it buys a Raise, a Rally, an Entrench or an Overrun, and its strip stands above the warband's plates (&sect;9).</li>
+<li><b>Resolve:</b> the heroes' one pool, filled by what the heroes pull off &mdash; a kill, a Break, a Perfect press; any hero may call one of its three moves beside its action, and its bar stands above the heroes' plates (&sect;4.11).</li>
 <li><b>Buff / Debuff (keywords):</b> a DEBUFF is any negative status effect, a BUFF any
 positive one, as the game's debuff list names them; a hero's plate frames each, and a COST &mdash; a harm a hero's own card
 lays on him that the list does not name and no cleanse lifts &mdash; is framed red as a debuff is and named apart. The talent that counts debuffs (the tree's Iron Will)
@@ -881,6 +882,7 @@ blow land whole.</td></tr>
 Its chip is <b>Ry</b>.</td></tr>
 <tr><td>Entrenched</td><td>Its armor is multiplied: every standing body of a warband that bought an Entrench with its Malice
 (&sect;9). Its chip is <b>Et</b>.</td></tr>
+<tr><td>Stand Together</td><td>Takes 25% less damage from blows: every standing hero, when a hero calls Stand Together with the heroes' Resolve (&sect;4.11), for 3 turns. Its chip is <b>Tg</b>.</td></tr>
 <tr><td>Gall</td><td>Its healing received is cut: a warband hex that no move of the warband lays (&sect;9). Its chip is <b>Ga</b>.</td></tr>
 <tr><td>Sap</td><td>What its Rage or Mana gains is cut: a warband hex that no move of the warband lays (&sect;9). Its chip is <b>Sa</b>.</td></tr>
 <tr><td>Mire</td><td>It acts more slowly, its turns arriving later: a warband hex that no move of the warband lays (&sect;9). Its chip is <b>Me</b>.</td></tr>
@@ -1242,6 +1244,12 @@ Psychosis take the turn, so the announced action does not happen.</p>
 text. No banner text appears at the top of the battle. Where the log says how many turns a status is laid for, it counts
 a Fleeting fight's cut &mdash; on such a fight, the turns that fight leaves it. A status's turns count down at the start of its
 bearer's turn, before it acts.</p>
+
+<h3>4.11 The heroes' Resolve</h3>
+<p><b>The heroes share one pool, Resolve, the answer to the warband's Malice.</b> Resolve fills by 25 when a body of the warband falls, by 25 when one is Broken and by 10 for a Perfect press, and holds 150; Stand Together cuts the damage every hero takes from blows by 25% for 3 turns, for 40 Resolve; Press On brings every hero's next turn 50% of a basic swing sooner, for 30; Rise Again stands a fallen hero up at 40% of its maximum health, once a fight, for 90.
+A kill counts whoever dealt it, a Forsaken body's too; a Break counts once, when the meter fills; a Perfect press is a cast graded Perfect or a Perfect brace, and a Sharpshooter's chain counts once, by its first press. What the cap refuses is lost. The pool is the fight's: every fight opens with it empty, a quit fight too, and nothing carries to the next.</p>
+<p><b>A call costs no turn.</b> On a hero's own turn, before it acts, the <b>Resolve</b> button in the action bar opens the three moves, each with its price; a move the pool cannot pay, or one that would change nothing, is greyed and its hover says why. A hero calls one move a turn, beside its action and any item it uses. <b>Stand Together</b> lays its status on every standing hero (a companion is not a hero and takes none), and it cuts the warband's blows, not a tick of damage over time; it is greyed while every standing hero already holds it for as long as a call would lay it. <b>Press On</b> moves every standing hero's next turn sooner, never earlier than now, and the caller's own comes sooner once its action has set it. <b>Rise Again</b> stands a fallen hero back up, its first turn a basic swing after the caller's, as a Revive Potion's hero is re-slotted; with two heroes down the caller picks which.</p>
+<p><b>Its bar stands above the heroes' plates</b>, at the left edge under the turn bar: RESOLVE and its count on a row, the bar under it filling from the left. Its hover states the rule.</p>
 
 <h2>5. Heroes</h2>
 <p><b>All ability damage is a % of the user's Attack</b> (see §4.3); the flat numbers in
@@ -3453,7 +3461,9 @@ which, and for what it pays, every figure read off the rune itself. <b>The Crest
 the CREST strip above the heroes' plates</b>, never one on every hero; Communion's chip carries a count beside it, <b>n of m</b>: of the heroes who stand, how many wear
 two or more core runes. <b>The warband's pool, Malice, stands in a column of its own</b> at the screen's right edge, down the enemies' plates and
 at least as tall as their stack, filling from its foot and flashing as it moves; MALICE and its count out of its cap stand on a row above
-it, below the combat log; hover either for how it fills, what it buys and which of the warband spend it. <b>Left of the MALICE
+it, below the combat log; hover either for how it fills, what it buys and which of the warband spend it. <b>The heroes' pool, Resolve, stands on a bar of its own</b> above the heroes' plates
+at the screen's left edge, a plate wide, under the turn bar: RESOLVE and its count out of its cap on a row, the bar under it
+filling from the left; hover either for how it fills and what each move buys (&sect;4.11). <b>Left of the MALICE
 row stands the fight's combo</b> when its recipe carries one (&sect;9): its name in capitals &mdash; COMBINED ARMS, ALPHA, THE RITE and
 the rest &mdash; with The Rite's count beside it, falling from 4 on each healer's turn, and Static Charge's charges out of 3
 beside it (STATIC CHARGE 0/3); hover the row for the combo's rule. The bodies it works through each wear its chip (&sect;9).
@@ -3482,7 +3492,7 @@ buildup and meter value, Poison lines show stack counts and damage per turn, and
 report their stack multiplier.</li>
 <li><b>Action bar:</b> Basic attack button; <b>Abilities ▾</b> — a button list where hovering
 each entry live-previews its initiative cost on the bar (costs shown, unaffordable entries
-greyed); <b>[Alt] Items</b> — opens the item picker. <b>A long list pages.</b> When it holds more
+greyed); <b>[Alt] Items</b> — opens the item picker; <b>Resolve</b> — opens the three moves the heroes' Resolve buys (&sect;4.11), greyed with its reason when none can be called. <b>A long list pages.</b> When it holds more
 cards than the hotkeys reach, it shows one page at a time, with <b>◂ Prev</b>, the page
 (<i>1 of 3</i>) and <b>Next ▸</b> under the last card: page one is exactly the keyed cards, every
 card keeps its place on its page, and the list reopens on the page it last showed for that hero.

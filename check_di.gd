@@ -172,7 +172,10 @@ const SRC_FLOOR := 107
 # the door as the Seize forms, passing the source whose write completed it (a hero's, in every drive), DI's rule, so `with_src`
 # moves with it.
 # `SRC_FLOOR` did not move.
-const CALL_SITES := 231
+# **BATCH LB MOVED IT 231 -> 232, AND SAYS WHY. Net +1, one arrival.** Stand Together (`_resolve_call`, a move the heroes' Resolve
+# buys) lays `stand_together` on every standing hero, passing the hero who called it as the source, DI's rule, so `with_src` moves
+# with it. `SRC_FLOOR` did not move.
+const CALL_SITES := 232
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

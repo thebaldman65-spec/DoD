@@ -2400,7 +2400,7 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 
 - **ASSERTED, NOT ONLY FIXED (`check_ih` §6).** Every battle plate — every class, lineage and enemy kind, as spawned, at its
   longest values, with its chip row full, with no intent, with a hero fallen — the turn strip's slots, the crest strip,
-  the bargain strip at its widest name (IO §5), the Malice strip at its cap (JJ §2), the skill-check bar, every map card in every state and every bargain card: no two drawn rects meet but a value inside
+  the bargain strip at its widest name (IO §5), the Malice strip at its cap (JJ §2), the Resolve strip at its cap (LB), the skill-check bar, every map card in every state and every bargain card: no two drawn rects meet but a value inside
   its own bar (or a fill in its track), none runs past its container, no line is wider than its box. **A Label's rect is
   its LINE BOX, never its ink.** A new plate or card joins that walk, and the walk names its fullest and its emptiest.
 - **THREE GODOT FACTS MADE EVERY ONE OF IH's FINDINGS, AND THEY BIND EVERY CONTROL BUILT IN CODE.** (1) A Control's theme
@@ -5205,8 +5205,9 @@ today; a property is the thing worth pinning.
   read *the Holy Cleric* while a hero was a lineage).** Resurrection is drafted off the Holy's shelf of the
   one Cleric pool and offered only to a hero holding Mercy (its `ENGINE_READ` row); no other class is
   handed a card carrying the special, by any pool, kit or basic (`check_dr` §2). True with a qualifier
-  the gate prints rather than hides: `BattleUnit.revive()` has **two** callers, `resurrection` and the
-  **REVIVE POTION**, and the event verb `revive_pct` is a third, which no event uses since JD. **Exclusive as an ability; not
+  the gate prints rather than hides: `BattleUnit.revive()` has **four** callers, `resurrection`, the
+  **REVIVE POTION**, the warband's Raise (JK) and the heroes' Rise Again (LB), and the event verb `revive_pct` is a fifth,
+  which no event uses since JD. **Exclusive as an ability; not
   exclusive as a channel.**
 · **COOLDOWN MANIPULATION IS *NOT* THE SWORDMASTER'S, AND THE CLAIM THAT IT WAS IS THE USEFUL
   RECORD.** `_tick_cooldowns` has **SEVEN** callers: Answering Steel and Battle Poise (his),

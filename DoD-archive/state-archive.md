@@ -17,6 +17,46 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LB — 2026-12-04, FROM `docs/state.md` AS LA LEFT IT (`cc47beb`)
+
+*Three whole blocks, KP's, KO's and KN's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room. The state stood 7.94 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LB.md`). Each one's way back stands in it.*
+
+### ~~KP's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's PICK BUILT AT KP; KP's TWO READINGS TAKEN; ARCHIVED AT LB FOR ROOM** — *its heading as it stood:* **THE DESIGNER's PICK BUILT (THE FLEETING LOG FIX, ONE OF TWO PUT); TWO OF KP's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
+The designer's pick (30 November, *"Fleeting log fix"*), built at KP (`docs/reports/KP.md`).
+
+1. **EVERY LOG LINE THAT SAYS A STATUS's TURNS COUNTS FLEETING's CUT** (`laid_turns`, which `add_status` lays by), where FOUND
+   AT KO named five. **The alternative**: the five. **Reversing it**: `_laid_words`.
+2. **A CAST's LINE SAYS WHAT IT LAID, NOT THE CLOCK STANDING** (Burn's total, Chilled's reset and the Open Line read the clock).
+   **The alternative**: the body's clock. **Reversing it**: `_laid_words` reading the status.
+
+### ~~KO's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's PICK BUILT AT KO; KO's TWO READINGS TAKEN; ARCHIVED AT LB FOR ROOM** — *its heading as it stood:* **THE DESIGNER's PICK BUILT (THE FLEETING WORDS FIX, ONE OF TWO PUT); TWO OF KO's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
+The designer's pick (30 November, *"fleeting words fix"*), built at KO (`docs/reports/KO.md`).
+
+1. **EVERY STATUS LINE COUNTS THE CUT** on a Fleeting fight, a Brand's and a Silence's the turns bound (KN's item 2). **The
+   alternative**: the data's turns. **Reversing it**: `ko_laid`.
+2. **THE MOVES KEEP THEIR WORDS; THE BARGAIN's FOLLOW THEM** where that line moved or the words state two or more turns, a
+   Brand's and a Silence's saying what it binds there. **The alternative**: the words rewritten for the fight. **Reversing
+   it**: the bargain's block in `_intent_hover_text`.
+
+### ~~KN's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's ANSWER BUILT AT KN; KN's FIVE READINGS TAKEN; ARCHIVED AT LB FOR ROOM** — *its heading as it stood:* **THE DESIGNER's CLEANUP BUILT: ONE ANSWER (THE RECOMMENDED OPTION); FIVE OF KN's OWN READINGS, TAKEN, NONE A BALANCE FIGURE**
+The designer's ask (29 November, *"lets do a cleanup run"*) and its one answer, built at KN (`docs/reports/KN.md`).
+
+0. **PACK TACTICS' WORDS, NOT ITS BODIES** (the designer's pick of three, *"Fix the words only (Recommended)"*): *each skirmisher
+   and sniper*, a chip marking each; its bodies unchanged. **The others put**: every ranged unit, as Focus Fire; the whole warband.
+1. **THE CHIP SAYS THE TURNS BOUND**, a Brand's and a Silence's alone (`BEARER_TURN_STATUSES`): *on its next N turns*; inside its
+   bearer's turn, the clock ticked, *this turn and its next N*; *fades before its next turn*. **The alternative**: the clock less
+   one, no turn read. **Reversing it**: `BattleUnit.bearer_turn_words`, `_turn_ticked`.
+2. **THE HOVER COUNTS THE FIGHT's FLEETING CUT**, off its bargain, never the target (HZ §1a): a Brand laid for one *fades before that hero's
+   next turn*; the Silence's own words name no turn. **The alternative**: the card's count. **Reversing it**: `ko_laid` (every status's since KO).
+3. **THE TAUNT CARDS KEEP THEIR WORDS**: the exception told on the taunted body's chip, in the glossary and by the combo;
+   Goading Roar's words name when its cut pays, and that he stands. **The alternative**: a clause on each card. **Reversing it**: `_kn_status_desc`.
+4. **ONE SIZE DOWN, 10, THEN THE SHORT FORM** (II §0.5's floor; 22 of 44 spend lines show the spend's mark alone), never a
+   second row. **The alternative**: down to 8, five short. **Reversing it**: `PLATE_INTENT_FONT_MIN`.
+5. **THE BOTS STILL TAUNT IN BLOOD IN THE WATER**: their policy left, so no sim figure moves. **The alternative**: a bot that
+   knows. **Reversing it**: none written.
+
+---
+
 ## ARCHIVED AT LA — 2026-12-04, FROM `docs/state.md` AS KZ LEFT IT (`c3d579d`)
 
 *4 closed matters, in the state's own order — KJ's struck 9.–11., GW's fourth item, GP's second and FIVE MORE THINGS FH FOUND's pin-manifest item — and three whole blocks, KM's, KL's and KK's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room. The state stood 7.49 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LA.md`). Each one's way back stands in it.*

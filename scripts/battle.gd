@@ -266,6 +266,7 @@ const STATUS_INFO := {
 	"noxious_fumes": ["Noxious Fumes", "Fu", Color(0.56, 0.64, 0.30), "Single-target attacks are %d%%\nmore likely to miss." % [int(round(NOXIOUS_FUMES_MISS_PCT * 100))]],
 	"submerged": ["Submerged", "Su", Color(0.30, 0.50, 0.56), "Beneath the water: no blow, card or\nspell can pick it. It still acts."],
 	"shielded": ["Shielded", "Sh", Color(0.95, 0.65, 0.25), "Takes 25% less strike damage\n(the Hollow Crown's Regalia)."],
+	"stand_together": ["Stand Together", "Tg", Color(0.96, 0.78, 0.30), "Takes %d%% less damage from blows\n(Stand Together, bought with the\nheroes' Resolve)." % [int(round(RESOLVE_STAND_CUT * 100))]],
 	# BATCH KJ — THE REWORK's STATUSES: four afflictions the warband lays on a hero, three a body of it wears.
 	"silenced": ["Silenced", "Sd", Color(0.70, 0.75, 0.95), "Only its basic attack, on each turn\nit binds (a Silence)."],
 	"branded": ["Branded", "Bm", Color(0.85, 0.45, 0.35), "Each ability this hero uses costs it\n%d%% of its maximum health (a Brand)." % [int(round(BRAND_PCT * 100))]],
@@ -2314,6 +2315,8 @@ func _spawn_units() -> void:
 	_fit_enemy_target_zones(enemies)
 	# BATCH JJ §2 — and its pool stands above it, empty, for the whole fight.
 	_draw_malice_strip()
+	# BATCH LB — and the heroes' Resolve above theirs, empty too.
+	_draw_resolve_strip()
 	# BATCH KJ — and the recipe's combo beside it, when the fight carries one.
 	_draw_combo_row()
 	# BATCH KL — and every passive's chip on the bodies it works through.
@@ -2726,6 +2729,9 @@ func _make_unit(config: Dictionary, pos: Vector2, tint: Color,
 	# BATCH HP §1 — AND THE WAY BACK UP. `revive()` is the only other writer of
 	# `dead`, so the two callbacks are every door a hero's standing changes through.
 	u.revived_cb = _on_unit_revived
+	# BATCH LB — AND THE BREAK DOOR, stamped where every unit passes for the same reason: the heroes' Resolve fills by a
+	# Break of the warband's (`_on_unit_broke`).
+	u.broke_cb = _on_unit_broke
 	# BATCH HF — VOW OF SILENCE'S DOOR, stamped where every unit passes for the
 	# same reason as the four above: any body can be struck.
 	u.deal_gate_cb = _deal_gate
@@ -3419,6 +3425,8 @@ func _rebuild_turn_bar(preview_unit: BattleUnit = null, preview_ability: Ability
 				entry.t += preview_unit.momentum_delay_mult() \
 					* (preview_ability.delay + _overdraw_preview_delay(preview_unit, preview_ability)) \
 					* 100.0 / preview_unit.effective_speed()
+				# BATCH LB — and a Press On the caller owes lands once this action has set its turn (`_resolve_press_settle`).
+				entry.t = maxf(entry.t - _resolve_press_owed, _clock)
 	for i in 14:
 		var best: Dictionary = {}
 		for entry in sim:
@@ -4863,6 +4871,8 @@ func _player_turn(u: BattleUnit) -> void:
 		return  # a companion or DoT already ended it; the loop will notice
 	current_hero = u
 	item_used = false
+	resolve_used = false  # BATCH LB — one Resolve call a turn, as one item
+	_resolve_press_owed = 0.0
 	empower_armed = false  # Mercy Empowerment never carries between turns
 	overdraw_armed = 0     # nor does an Ambusher's overdraw (BATCH KB)
 	u.rampage_chains = 0   # the capstone's kill-recast budget is per turn
@@ -4953,6 +4963,10 @@ func _player_turn(u: BattleUnit) -> void:
 		_log("Item: Health Potion — %s +%d HP (bot)" % [u.unit_name, drank],
 			"#e0c060")
 		RunSim.items_used += 1
+	# BATCH LB — THE BOT CALLS RESOLVE BEFORE IT ACTS, through the player's door (`_resolve_call`) at the player's prices,
+	# one a turn. Its choice is a POLICY (`_bot_resolve_pick`), and like the potion above it is a run sim's only.
+	if autoplay and RunSim.active and not battle_over:
+		await _bot_resolve(u)
 	if _readout != null:
 		_readout.turn_choose(u)
 	_show_actions(u)
@@ -5316,6 +5330,10 @@ func _player_turn(u: BattleUnit) -> void:
 	#
 	# IT COVERS AUTOPLAY AND SIMS FOR FREE (§3): the bot's rolled grade arrives in
 	# the same local, so a bot Sloppy loses the same cast a player's does.
+	# BATCH LB — A PERFECT PRESS FILLS THE HEROES' RESOLVE: the cast's grade, the bar's or the bot's roll, read where the
+	# gate reads it. A cast with no bar resolves at Good and fills nothing; a Sharpshooter's sequence is one press here.
+	if grade == "perfect":
+		_resolve_fill(RESOLVE_PER_PERFECT)
 	if autoplay:
 		overdraw_armed = _bot_overdraw(u, ab, target)  # BATCH KB — the Ambusher's policy; 0 for anyone else
 	if ab.gated and grade == "fail":
@@ -5330,6 +5348,7 @@ func _player_turn(u: BattleUnit) -> void:
 	# it. After the engine, the switch has already been paid for and what the
 	# sequence bought survives it.
 	_pay_sequence_focus(u, ab)
+	_resolve_press_settle(u)  # BATCH LB — a Press On this hero called: its own next turn, now that its action set it
 	# ---- BATCH BM §2: the two row-8 nodes that fire when a hero's turn ENDS ----
 	# PRACTISED HANDS (Survivalist, Guerilla row 8): the COUNT of actions
 	# becomes the weapon. Improvised pays for his first two; this pays for
@@ -6858,6 +6877,7 @@ func _show_actions(u: BattleUnit) -> void:
 	_open_popups.clear()
 	_close_summon_picker()
 	_close_item_picker()
+	_close_resolve_picker()
 	# Hotkeys map to menu entries, not raw ability slots: the basic attack is
 	# always Q, "Summon Companion" (when the hero has summons) owns W, and the
 	# remaining abilities take the following keys in kit order.
@@ -6945,6 +6965,7 @@ func _show_actions(u: BattleUnit) -> void:
 	menu_btn.pressed.connect(_open_ability_popup.bind(popup, menu_btn))
 	action_box.add_child(menu_btn)
 	action_box.add_child(_build_items_menu())
+	action_box.add_child(_build_resolve_menu(u))  # BATCH LB
 	# Mercy (Holy Cleric): the Empower toggle arms the next supporting cast
 	# for +1 stack. Empowered casts forgo their perfect bonus.
 	if u.second_resource_name == "Mercy":
@@ -8265,6 +8286,7 @@ func _swap_choice(u: BattleUnit, call: Ability) -> Ability:
 # swap clones at the same price, one per companion the hero can call.
 func _open_summon_picker(u: BattleUnit) -> void:
 	_close_summon_picker()
+	_close_resolve_picker()  # BATCH LB — one picker at a time
 	# At beast capacity the picker offers SWAPS instead: cheap, quick
 	# clones that share one "Swap Companion" cooldown (set in _do_summon).
 	var swapping := _beasts(u).size() >= _beast_cap(u)
@@ -8389,6 +8411,7 @@ func _clear_delay_preview() -> void:
 func _on_ability_button(ab: Ability) -> void:
 	_close_summon_picker()
 	_close_item_picker()
+	_close_resolve_picker()
 	_sfx("click", -12.0)
 	# Called Shot picks its spot BEFORE targeting (bot auto-picks).
 	if ab.display_name == "Called Shot" and called_mode == "" and not autoplay:
@@ -8718,6 +8741,7 @@ func _open_item_picker() -> void:
 	if current_hero == null or not action_panel.visible or item_used:
 		return
 	_close_summon_picker()
+	_close_resolve_picker()  # BATCH LB — the two pickers stand at one place
 	_close_item_picker()
 	_item_picker = PanelContainer.new()
 	_item_picker.position = Vector2(500, 430)
@@ -13840,6 +13864,9 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			# Shielded: the Hollow Crown's Regalia, its ward on itself.
 			if strike_target.has_status("shielded"):
 				raw *= 0.75
+			# BATCH LB — Stand Together: the heroes' Resolve bought it, beside the Regalia's figure.
+			if strike_target.has_status("stand_together"):
+				raw *= 1.0 - RESOLVE_STAND_CUT
 			# BATCH KJ — THE REWORK's INCOMING CUTS, beside Shielded: a Hunkered body, and the recipe's guards (`_kj_in_mult`).
 			if attacker.is_hero and not strike_target.is_hero:
 				raw *= _kj_in_mult(strike_target)
@@ -18853,6 +18880,8 @@ func _on_unit_died(u: BattleUnit) -> void:
 			_log("   → Forsaken: %s's death feeds the warband no Malice" % u.unit_name, "#a89cc8")
 		else:
 			_malice_fill(MALICE_PER_KILL)
+		# BATCH LB — AND THE HEROES' RESOLVE BY A KILL's WORTH, whoever dealt it; a Forsaken death too (Forsaken guards Malice only).
+		_resolve_fill(RESOLVE_PER_KILL)
 		# SAVAGE ASSAULT — the enemy's death is the Reaver's when the frame that
 		# killed it names him: his strike, his handler, his echo or a tick he laid.
 		# An ally's kill, a companion's and the enemy's own do not count.
@@ -30737,6 +30766,10 @@ func _input(event: InputEvent) -> void:
 		# X cancels whatever cancel is on screen: a picker, a skill check,
 		# or targeting.
 		if event.keycode == KEY_X:
+			if _resolve_picker != null:
+				_close_resolve_picker()
+				get_viewport().set_input_as_handled()
+				return
 			if _item_picker != null:
 				_close_item_picker()
 				get_viewport().set_input_as_handled()
@@ -31040,6 +31073,7 @@ func _defensive_brace(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 		braced = grade == "perfect"
 	if braced:
 		_stat("def_perfect")
+		_resolve_fill(RESOLVE_PER_PERFECT)  # BATCH LB — a Perfect brace is a Perfect press
 		# ONE LINE PER ATTACK, HERE RATHER THAN AT THE TWO ARITHMETIC SITES,
 		# because those sit inside the strike loop and a doubled three-strike
 		# would print the same brace six times. Silent mitigation is mitigation
@@ -34268,3 +34302,393 @@ func _break_impact() -> void:
 	punch.tween_property(cam, "zoom", Vector2(1.06, 1.06), 0.08) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	punch.tween_property(cam, "zoom", Vector2(1.0, 1.0), 0.25)
+
+
+# ══ BATCH LB — RESOLVE: ONE POOL FOR THE HEROES, FILLED BY WHAT THEY PULL OFF, SPENT ON THREE MOVES ══════════════════════════
+#
+# The designer's word (4 December): the heroes' answer to the warband's Malice. It fills by `RESOLVE_PER_KILL` when a body of the
+# warband falls, whoever dealt it (`_on_unit_died`, beside Malice's kill term); by `RESOLVE_PER_BREAK` when one is Broken
+# (`_on_unit_broke`, which `unit.take_hit` calls on its one Break line); and by `RESOLVE_PER_PERFECT` for a Perfect press — a
+# hero's cast graded Perfect (`_player_turn`, the bar's or the bot's roll) and a Perfect defensive brace (`_defensive_brace`). It
+# holds `RESOLVE_CAP`; what the cap refuses is counted as wasted.
+#
+# **IT IS THE FIGHT's**, as Malice is: a battle var, empty at every opening, and a quit fight restarts it empty — nothing rides
+# the save, so no key and no version.
+#
+# **A CALL IS FREE BESIDE THE HERO's ACTION, ONE A TURN** (`resolve_used`, reset where `item_used` is) — the items' shape: the
+# hero calls from the action bar's Resolve button before acting, and the bar comes back. Three moves, each through
+# `_resolve_call`, the one door the button and the bot both use, and `_resolve_refusal` the one answer to *can it be called*:
+#   STAND TOGETHER — every standing hero takes `RESOLVE_STAND_CUT` less from blows for `RESOLVE_STAND_TURNS` turns
+#     (`stand_together`, read in the strike loop beside Shielded, the Regalia's figure), for `RESOLVE_STAND_PRICE`.
+#   PRESS ON — every standing hero's next turn comes `RESOLVE_PRESS_SWING` of a basic swing sooner, in its own speed, never before
+#     now; the caller's next turn is set by its action, so its pull is owed and paid after it (`_resolve_press_settle`), for
+#     `RESOLVE_PRESS_PRICE`.
+#   RISE AGAIN — a fallen hero stands up at `RESOLVE_RISE_PCT` of its maximum health, its turn a basic swing after the caller's (the
+#     Revive Potion's line), once a fight, for `RESOLVE_RISE_PRICE`. The designer named it *Second Wind*; the Holy's card holds
+#     that name.
+# The moves reach the four (`heroes`), never a companion: a companion has no turn of its own, and the words say hero.
+const RESOLVE_CAP := 150
+const RESOLVE_PER_KILL := 25
+const RESOLVE_PER_BREAK := 25
+const RESOLVE_PER_PERFECT := 10
+const RESOLVE_STAND_CUT := 0.25
+const RESOLVE_STAND_TURNS := 3
+const RESOLVE_STAND_PRICE := 40
+const RESOLVE_PRESS_SWING := 0.5
+const RESOLVE_PRESS_PRICE := 30
+const RESOLVE_RISE_PCT := 0.40
+const RESOLVE_RISE_PRICE := 90
+const RESOLVE_MOVES := ["stand", "press", "rise"]
+const RESOLVE_NAMES := {"stand": "Stand Together", "press": "Press On", "rise": "Rise Again"}
+# The bot's POLICY, not a rule: it calls Stand Together while no hero holds it and one standing is below this share of its health.
+const RESOLVE_BOT_HURT := 0.5
+var resolve := 0
+# What the pool did this fight: points it was given, took, let fall at the cap and spent; and each move's calls.
+var resolve_ledger := {"generated": 0, "banked": 0, "wasted": 0, "spent": 0}
+var resolve_calls := {"stand": 0, "press": 0, "rise": 0}
+var resolve_used := false       # the acting hero has called one this turn
+var _resolve_rose := false      # Rise Again, once a fight
+var _resolve_press_owed := 0.0  # the caller's own Press On pull, paid once its action has set its next turn
+
+
+# The one way Resolve comes in. What the cap refuses is wasted, and counted.
+func _resolve_fill(points: int) -> void:
+	if points <= 0:
+		return
+	var got := mini(points, maxi(RESOLVE_CAP - resolve, 0))
+	resolve += got
+	resolve_ledger["generated"] += points
+	resolve_ledger["banked"] += got
+	resolve_ledger["wasted"] += points - got
+	_refresh_resolve_strip()
+
+
+# The one way Resolve goes out: a call's price.
+func _resolve_pay(points: int) -> void:
+	if points <= 0:
+		return
+	resolve = maxi(resolve - points, 0)
+	resolve_ledger["spent"] += points
+	_refresh_resolve_strip()
+
+
+# The Break door (`unit.take_hit`'s one Break line): a body of the warband Broken fills it.
+func _on_unit_broke(u: BattleUnit) -> void:
+	if u != null and not u.is_hero:
+		_resolve_fill(RESOLVE_PER_BREAK)
+
+
+func _resolve_price(move: String) -> int:
+	match move:
+		"stand":
+			return RESOLVE_STAND_PRICE
+		"press":
+			return RESOLVE_PRESS_PRICE
+		"rise":
+			return RESOLVE_RISE_PRICE
+	return 0
+
+
+# Why `u` cannot call `move` now, or "" when it can — the one answer the button, the picker and the bot ask.
+func _resolve_refusal(u: BattleUnit, move: String) -> String:
+	if u == null or u.dead or not u.is_hero or u.is_companion:
+		return "Only a hero calls Resolve, on its own turn."
+	if battle_over:
+		return "The fight is over."
+	if resolve_used:
+		return "Already called this turn."
+	if resolve < _resolve_price(move):
+		return "Needs %d Resolve." % _resolve_price(move)
+	match move:
+		"stand":
+			# A call that improves nothing is refused: every standing hero already holds it for as long as a call would lay it.
+			var stand_gains := false
+			for h in heroes:
+				if h.dead:
+					continue
+				var st: Dictionary = h.get_status("stand_together")
+				if st.is_empty() or BattleUnit.status_turns_left(st) < h.laid_turns(RESOLVE_STAND_TURNS):
+					stand_gains = true
+			if not stand_gains:
+				return "Every hero already stands together."
+		"rise":
+			if _resolve_rose:
+				return "Already called this fight."
+			if not heroes.any(func(h): return h.dead):
+				return "No hero has fallen."
+	return ""
+
+
+# The one door a call passes, the button's and the bot's: pays, resolves, says so. False when nothing was called (a refusal, or
+# Rise Again's pick withdrawn — nothing is paid before the pick).
+func _resolve_call(u: BattleUnit, move: String) -> bool:
+	if _resolve_refusal(u, move) != "":
+		return false
+	var fallen: BattleUnit = null
+	if move == "rise":
+		var down := heroes.filter(func(h): return h.dead)
+		fallen = down[0]
+		if down.size() > 1 and not autoplay:
+			fallen = await _pick_target(down)
+		if fallen == null or not fallen.dead or _resolve_refusal(u, move) != "":
+			return false
+	resolve_used = true
+	var price := _resolve_price(move)
+	_resolve_pay(price)
+	resolve_calls[move] = int(resolve_calls.get(move, 0)) + 1
+	_istat("resolve_" + move)
+	match move:
+		"stand":
+			for h in heroes:
+				if not h.dead:
+					_apply_status(h, "stand_together", RESOLVE_STAND_TURNS, 0, 0, u)
+			_sfx("potion", -6.0, 0.9)
+			u.float_text("STAND TOGETHER", RESOLVE_COLOR, false, true)
+			_message("The heroes stand together!")
+			_log("Resolve: %s calls Stand Together — every hero takes %d%% less from blows for %s (%d Resolve)" % [
+				u.unit_name, int(round(RESOLVE_STAND_CUT * 100)), _laid_words(u, RESOLVE_STAND_TURNS), price], "#e8c060")
+		"press":
+			for h in heroes:
+				if h.dead:
+					continue
+				var pull: float = BASIC_DELAY * RESOLVE_PRESS_SWING * 100.0 / h.effective_speed()
+				if h == u:
+					_resolve_press_owed = pull
+				else:
+					h.next_time = maxf(h.next_time - pull, _clock)
+			_sfx("potion", -8.0, 1.2)
+			u.float_text("PRESS ON", RESOLVE_COLOR, false, true)
+			_message("The heroes press on!")
+			_log("Resolve: %s calls Press On — every hero's next turn comes %d%% of a basic swing sooner (%d Resolve)" % [
+				u.unit_name, int(round(RESOLVE_PRESS_SWING * 100)), price], "#e8c060")
+			_rebuild_turn_bar()
+		"rise":
+			_resolve_rose = true
+			fallen.revive(RESOLVE_RISE_PCT)
+			fallen.next_time = u.next_time + BASIC_DELAY * 100.0 / fallen.effective_speed()
+			_sfx("heal", -4.0, 0.65)
+			fallen.float_text("RISES AGAIN", RESOLVE_COLOR, false, true)
+			_message("%s rises again!" % fallen.unit_name)
+			_log("Resolve: %s calls Rise Again — %s stands up at %d%% health (%d Resolve)" % [
+				u.unit_name, fallen.unit_name, int(round(RESOLVE_RISE_PCT * 100)), price], "#e8c060")
+			_rebuild_turn_bar()
+	return true
+
+
+# Press On's pull on the hero that called it, once its action has set its next turn; never before now.
+func _resolve_press_settle(u: BattleUnit) -> void:
+	if _resolve_press_owed <= 0.0:
+		return
+	var owed := _resolve_press_owed
+	_resolve_press_owed = 0.0
+	if u == null or u.dead:
+		return
+	u.next_time = maxf(u.next_time - owed, _clock)
+	_rebuild_turn_bar()
+
+
+# ---------- the bot: the player's door, its own choice ----------
+
+# Rise Again while a hero is down (and nothing else while it waits for the price); else Stand Together while no hero holds it and
+# one standing is hurt; else Press On when the pool is full. The first fallen hero in the order is the one it stands up.
+func _bot_resolve_pick(u: BattleUnit) -> String:
+	if heroes.any(func(h): return h.dead) and not _resolve_rose:
+		return "rise" if _resolve_refusal(u, "rise") == "" else ""
+	if _resolve_refusal(u, "stand") == "" \
+			and not heroes.any(func(h): return not h.dead and h.has_status("stand_together")) \
+			and heroes.any(func(h): return not h.dead and h.hp < h.max_hp * RESOLVE_BOT_HURT):
+		return "stand"
+	if _resolve_refusal(u, "press") == "" and resolve >= RESOLVE_CAP:
+		return "press"
+	return ""
+
+
+func _bot_resolve(u: BattleUnit) -> void:
+	var move := _bot_resolve_pick(u)
+	if move != "":
+		await _resolve_call(u, move)
+
+
+# ---------- the action bar's Resolve button and its picker ----------
+
+func _build_resolve_menu(u: BattleUnit) -> Button:
+	var btn := Button.new()
+	btn.text = "Resolve %d" % resolve
+	btn.custom_minimum_size = Vector2(96, 32)
+	btn.add_theme_font_size_override("font_size", 13)
+	var why := ""
+	if resolve_used:
+		why = "Already called this turn."
+	elif not RESOLVE_MOVES.any(func(m): return _resolve_refusal(u, m) == ""):
+		why = "Nothing can be called now."
+	btn.disabled = why != ""
+	btn.tooltip_text = ("%s\n" % why if why != "" else "") + "The heroes' Resolve: %d of %d.\nCall one move beside this turn's action." % [
+		resolve, RESOLVE_CAP]
+	btn.pressed.connect(_open_resolve_picker)
+	return btn
+
+
+var _resolve_picker: PanelContainer = null
+
+
+func _open_resolve_picker() -> void:
+	if current_hero == null or not action_panel.visible or resolve_used:
+		return
+	_close_summon_picker()
+	_close_item_picker()
+	_close_resolve_picker()
+	for p in _open_popups:
+		if is_instance_valid(p) and p.visible:
+			p.hide()
+	_resolve_picker = PanelContainer.new()
+	_resolve_picker.position = Vector2(500, 430)
+	ui.add_child(_resolve_picker)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	_resolve_picker.add_child(box)
+	var title := Label.new()
+	title.text = "RESOLVE %d of %d —  one call a turn · X closes" % [resolve, RESOLVE_CAP]
+	title.add_theme_font_size_override("font_size", 10)
+	title.add_theme_color_override("font_color", RESOLVE_COLOR)
+	box.add_child(title)
+	for move in RESOLVE_MOVES:
+		var b := Button.new()
+		b.text = "%s  (%d)" % [RESOLVE_NAMES[move], _resolve_price(move)]
+		b.custom_minimum_size = Vector2(232, 30)
+		b.add_theme_font_size_override("font_size", 12)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.focus_mode = Control.FOCUS_NONE
+		var why := _resolve_refusal(current_hero, move)
+		b.disabled = why != ""
+		b.tooltip_text = "\n".join(_resolve_move_words(move)) + ("\n\n%s" % why if why != "" else "")
+		b.set_meta("resolve_move", move)
+		b.pressed.connect(_on_resolve_move.bind(move))
+		box.add_child(b)
+
+
+func _close_resolve_picker() -> void:
+	if _resolve_picker != null and is_instance_valid(_resolve_picker):
+		_resolve_picker.queue_free()
+	_resolve_picker = null
+
+
+func _on_resolve_move(move: String) -> void:
+	var u := current_hero
+	_close_resolve_picker()
+	if u == null or u.dead or not action_panel.visible:
+		return
+	action_panel.visible = false
+	await _resolve_call(u, move)
+	if not battle_over and current_hero == u and not u.dead:
+		_show_actions(u)
+
+
+# ---------- the bar above the heroes' plates ----------
+#
+# **A pool the player cannot see is a pool the player cannot plan with.** Resolve is the heroes', not a hero's, so it stands on no
+# plate: RESOLVE and its count on a row, its bar under it filling from the left, above the heroes' plates at the left edge —
+# under the turn strip and the forfeit line, above the crest strip (`PLATE_TOP` less its 16). Its hover is the rule, every figure
+# off its constant. A sim draws nothing.
+const RESOLVE_HEAD_Y := 112.0
+const RESOLVE_HEAD_H := 17.0      # a font-12 line
+const RESOLVE_BAR_Y := RESOLVE_HEAD_Y + RESOLVE_HEAD_H + 2.0
+const RESOLVE_BAR_H := 14.0
+const RESOLVE_BAR_W := BattleUnit.PLATE_W
+const RESOLVE_BAR_INSET := 2.0
+const RESOLVE_COLOR := Color(0.96, 0.78, 0.30)
+const RESOLVE_FRAME_COLOR := Color(0.58, 0.45, 0.16)
+var _resolve_strip: Node2D = null
+var _resolve_fill_rect: ColorRect = null
+var _resolve_track: ColorRect = null
+var _resolve_count: Label = null
+var _resolve_hover: Control = null
+var _resolve_head_hover: Control = null
+var _resolve_drawn := -1
+
+
+func _draw_resolve_strip() -> void:
+	if sim:
+		return
+	if _resolve_strip != null and is_instance_valid(_resolve_strip):
+		_resolve_strip.queue_free()
+	_resolve_strip = Node2D.new()
+	add_child(_resolve_strip)
+	_resolve_drawn = -1
+	var x := HERO_PLATE_X
+	var head := Label.new()
+	head.text = "RESOLVE"
+	head.add_theme_font_size_override("font_size", 12)
+	head.add_theme_color_override("font_color", RESOLVE_COLOR)
+	head.add_theme_stylebox_override("normal", _malice_head_box())
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BattleUnit._put(_resolve_strip, head, Vector2(x, RESOLVE_HEAD_Y), Vector2(72, RESOLVE_HEAD_H))
+	_resolve_count = Label.new()
+	_resolve_count.add_theme_font_size_override("font_size", 12)
+	_resolve_count.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	_resolve_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_resolve_count.add_theme_stylebox_override("normal", _malice_head_box())
+	_resolve_count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BattleUnit._put(_resolve_strip, _resolve_count, Vector2(x + RESOLVE_BAR_W - 58, RESOLVE_HEAD_Y), Vector2(58, RESOLVE_HEAD_H))
+	var frame := ColorRect.new()
+	frame.color = RESOLVE_FRAME_COLOR
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BattleUnit._put(_resolve_strip, frame, Vector2(x, RESOLVE_BAR_Y), Vector2(RESOLVE_BAR_W, RESOLVE_BAR_H))
+	_resolve_track = ColorRect.new()
+	_resolve_track.color = Color(0.12, 0.10, 0.06, 0.97)
+	_resolve_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BattleUnit._put(_resolve_strip, _resolve_track, Vector2(x + RESOLVE_BAR_INSET, RESOLVE_BAR_Y + RESOLVE_BAR_INSET),
+		Vector2(RESOLVE_BAR_W - 2 * RESOLVE_BAR_INSET, RESOLVE_BAR_H - 2 * RESOLVE_BAR_INSET))
+	_resolve_fill_rect = ColorRect.new()
+	_resolve_fill_rect.color = RESOLVE_COLOR
+	_resolve_fill_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BattleUnit._put(_resolve_strip, _resolve_fill_rect, _resolve_track.position, Vector2(0, _resolve_track.size.y))
+	_resolve_head_hover = Control.new()
+	_resolve_head_hover.mouse_filter = Control.MOUSE_FILTER_STOP
+	BattleUnit._put(_resolve_strip, _resolve_head_hover, Vector2(x, RESOLVE_HEAD_Y), Vector2(RESOLVE_BAR_W, RESOLVE_HEAD_H))
+	_resolve_hover = Control.new()
+	_resolve_hover.mouse_filter = Control.MOUSE_FILTER_STOP
+	BattleUnit._put(_resolve_strip, _resolve_hover, Vector2(x, RESOLVE_BAR_Y), Vector2(RESOLVE_BAR_W, RESOLVE_BAR_H))
+	_refresh_resolve_strip()
+
+
+func _refresh_resolve_strip() -> void:
+	if sim or _resolve_strip == null or not is_instance_valid(_resolve_strip):
+		return
+	var inner := _resolve_track.size.x
+	_resolve_fill_rect.size = Vector2(inner * clampf(float(resolve) / RESOLVE_CAP, 0.0, 1.0), _resolve_track.size.y)
+	_resolve_count.text = "%d/%d" % [resolve, RESOLVE_CAP]
+	var words := _resolve_words()
+	_resolve_hover.tooltip_text = words
+	_resolve_head_hover.tooltip_text = words
+	# A change in the pool flashes the fill, as Malice's does.
+	if _resolve_drawn >= 0 and resolve != _resolve_drawn and is_inside_tree():
+		_resolve_fill_rect.modulate = Color(1.9, 1.9, 1.9)
+		create_tween().tween_property(_resolve_fill_rect, "modulate", Color.WHITE, 0.4)
+	_resolve_drawn = resolve
+
+
+# One move in words, every figure off its constant, hand-broken for a tooltip that does not wrap.
+func _resolve_move_words(move: String) -> PackedStringArray:
+	match move:
+		"stand":
+			return _wrap_words("Stand Together (%d Resolve): every hero takes %d%% less damage from blows for %d turns." % [
+				RESOLVE_STAND_PRICE, int(round(RESOLVE_STAND_CUT * 100)), RESOLVE_STAND_TURNS])
+		"press":
+			return _wrap_words("Press On (%d Resolve): every hero's next turn comes %d%% of a basic swing sooner." % [
+				RESOLVE_PRESS_PRICE, int(round(RESOLVE_PRESS_SWING * 100))])
+		"rise":
+			return _wrap_words("Rise Again (%d Resolve): a fallen hero stands up at %d%% of its maximum health. Once a fight." % [
+				RESOLVE_RISE_PRICE, int(round(RESOLVE_RISE_PCT * 100))])
+	return PackedStringArray()
+
+
+# THE RULE IN WORDS, every figure off its constant.
+func _resolve_words() -> String:
+	var lines := PackedStringArray(["Resolve — the heroes' pool: %d of %d" % [resolve, RESOLVE_CAP]])
+	lines.append_array(_wrap_words("It fills by %d when a body of the warband falls, by %d when one is Broken, and by %d for a Perfect press — a cast graded Perfect, or a Perfect brace." % [
+		RESOLVE_PER_KILL, RESOLVE_PER_BREAK, RESOLVE_PER_PERFECT]))
+	lines.append_array(_wrap_words("Any hero may call one move on its own turn, beside its action:"))
+	for move in RESOLVE_MOVES:
+		lines.append_array(_resolve_move_words(move))
+	lines.append_array(_wrap_words("It is empty at every fight's start."))
+	return "\n".join(lines)
