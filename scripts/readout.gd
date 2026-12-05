@@ -110,7 +110,9 @@ func begin(run: Node, battle: Node, heroes: Array, player: bool) -> void:
 		"slot": int(run.get("slot_idx")), "node": int(run.get("node_idx")),
 		"encounter": String(enc.get("type", "fight")), "theme": String(enc.get("theme", "")),
 		"enemies": (enc.get("enemies", []) as Array).duplicate(),
-		"bargain": String(run.get("pending_modifier"))}
+		"bargain": String(run.get("pending_modifier")),
+		# BATCH LC — the clock as the fight opens, and whether the Decay laid the modifier above (a twist, not a bargain).
+		"decay": int(run.get("decay")), "decay_twist": bool(enc.get("decay_twist", false))}
 	_in_force = switches_in_force(run, battle)
 
 

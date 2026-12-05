@@ -380,6 +380,13 @@ var seen_events: Array = []  # event ids drawn this run (non-repeating pool)
 # with nothing on it. `resume_scene` is where a resumed run is placed.
 var pending_modifier := ""
 var pending_reward := {}   # the reward the accepted option pays on victory
+# BATCH LC — THE DECAY, ONE CLOCK FOR THE WHOLE RUN (the designer's). Its constants and doors stand beside the fixed
+# modifier's (`DECAY_MAX`); these two are the run's state, saved since v18.
+var decay := 0
+# The run slot (`run_slot_number`, 1 to 49, so the next zone's Peddler at the same column is a new visit) Ward the Road
+# was last bought at: once a visit. It greys the button for the rest of the visit, and it is saved with the run;
+# the shop saves only as it is left, so a resumed visit comes back from before any ward bought in it.
+var decay_ward_slot := -1
 # BATCH GF — THE NODES A BARGAIN PRECEDES, written once because two places ask:
 # the map's step onto a node, and the resume that puts a party back in front of
 # one. A second copy of this list is how the two would come to disagree.
@@ -808,6 +815,9 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	pending_modifier = ""
 	pending_reward = {}
 	pending_item_offers = []
+	# BATCH LC — the Decay opens every run at 0, unwarded.
+	decay = 0
+	decay_ward_slot = -1
 	# BATCH HK §2 — a fresh run opens with an empty bag, an empty party slot and
 	# nothing waiting on a full holding's panel (HR §1: and no drop to toast).
 	rune_bag = []
@@ -1132,6 +1142,9 @@ func advance(node: int) -> void:
 	slot_idx += 1
 	node_idx = clampi(node, 0, maxi(map[slot_idx].size() - 1, 0))
 	map[slot_idx][node_idx]["visited"] = true
+	# BATCH LC — EVERY STEP FEEDS THE DECAY, a blacksmith, a merchant and an event as much as a fight: this is the one
+	# mover, so the map, its debug walk and the sim all pay it.
+	add_decay(DECAY_PER_STEP)
 
 
 func current_node() -> Dictionary:
@@ -1345,7 +1358,7 @@ const ZONE_BASE_MULTS := [1.0, 1.5, 2.2]
 # replacement.
 const DIFFICULTIES := {
 	"wanderer": {"rung": 1, "name": "Wanderer", "mult": 0.50,
-		"blurb": "The Decay is thin here. No twist.",
+		"blurb": "The rung lays no twist of its own.",
 		"safe_band": [1, 2], "gamble_band": [3, 4], "fixed_modifier": false},
 	"warden": {"rung": 2, "name": "Warden", "mult": 1.00,
 		"blurb": "The guaranteed mild bargain gets less mild.",
@@ -4527,6 +4540,7 @@ func save_run() -> void:
 		"pending_shop": pending_shop, "specs_chosen": specs_chosen,
 		"active_relics": active_relics, "relic_holders": relic_holders, "map": map,
 		"combat_wins": combat_wins,
+		"decay": decay, "decay_ward_slot": decay_ward_slot,
 	}, true)
 
 
@@ -4557,7 +4571,10 @@ func has_save() -> bool:
 # **BATCH KD — v17: THE RELICS' HOLDERS** (`relic_holders`). Without the bump a v16 build would read the save, keep every
 # key it knows and write the holders away on its next save — the destructive case a bump is for (IB §0.2); with it, a v16
 # build refuses the save and keeps it (HL §5). A v16 save loads here with its held relics owed. The floor does not move.
-const SAVE_VERSION := 17
+# **BATCH LC — v18: THE DECAY** (`decay`, `decay_ward_slot`). A v17 build would read the save and write the clock away on its
+# next save — a key an older build drops, the case a bump is for (IB §0.2). A v17 save loads here at 0, unwarded. The floor
+# does not move.
+const SAVE_VERSION := 18
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -4697,6 +4714,9 @@ func load_run() -> bool:
 	# exactly as it always did; `resume_scene` decides what the record means.
 	pending_event = String(data.get("pending_event", ""))
 	pending_modifier = String(data.get("pending_modifier", ""))
+	# BATCH LC — THE DECAY, read with defaults: a v17 save carries neither key and opens at 0, unwarded.
+	decay = clampi(int(data.get("decay", 0)), 0, DECAY_MAX)
+	decay_ward_slot = int(data.get("decay_ward_slot", -1))
 	var saved_reward: Variant = data.get("pending_reward", {})
 	pending_reward = saved_reward if saved_reward is Dictionary else {}
 	var saved_encounter: Variant = data.get("encounter", {})
@@ -5954,6 +5974,187 @@ func arms_fixed_modifier(node_type: String) -> bool:
 
 func offers_bargain(node_type: String) -> bool:
 	return node_type in BARGAIN_NODES and not arms_fixed_modifier(node_type)
+
+
+# ══ BATCH LC — THE DECAY: ONE CLOCK FOR THE WHOLE RUN (the designer's, RECORD_LC) ═════════════════════════════════════
+#
+# **IT RISES WITH THE ROAD AND WITH FIGHTS THAT DRAG ON, AND THE BOSSES PUSH IT BACK.** Every step on the map adds
+# `DECAY_PER_STEP` (`advance`, the one mover); a won fight that ran past `DECAY_LONG_FIGHT_TURNS` turns — every unit's
+# turn, `battle._turns_taken` — adds 1 for every full `DECAY_LONG_FIGHT_STEP` turns past it; beating the mini-boss
+# lowers it by `DECAY_MINIBOSS_PUSH` and a zone boss by `DECAY_ZONE_BOSS_PUSH` (`decay_after_victory`, which the
+# battle's victory and the sim's both call). It holds `DECAY_MAX` and never resets inside a run: a later zone starts
+# darker if the road before it was slow. Ward the Road at the Peddler and three events' choices lower it too.
+# **PAST EACH OF ITS MARKS** (`DECAY_MARKS`) every ordinary fight carries one twist from the deck with no reward
+# (`arm_decay_twist`), its severities widening a mark at a time (`DECAY_TWIST_BANDS`), and an event's gold costs and the
+# damage it deals grow by `DECAY_EVENT_GROWTH` a mark (`Events.choice_now`). Every figure is the designer's and
+# provisional: balance waits until the core systems are in.
+const DECAY_MAX := 100
+const DECAY_MARKS := [25, 50, 75]
+const DECAY_PER_STEP := 2
+const DECAY_LONG_FIGHT_TURNS := 60
+const DECAY_LONG_FIGHT_STEP := 10
+const DECAY_MINIBOSS_PUSH := 5
+const DECAY_ZONE_BOSS_PUSH := 10
+const DECAY_EVENT_GROWTH := 0.25
+const DECAY_WARD := 10
+const DECAY_WARD_PRICE := 40
+# The nodes a twist can land on: the ordinary fight. **An elite always fights a bargain** (`offer_screen.gd`: there is no
+# decline), and the designer's *"a fight you bargained for keeps its own"* is IR §1a's shape — a modifier with no reward and
+# a bargain never meet, the meeting removed rather than arbitrated — so an elite is not here, and `arms_decay_twist` asks
+# `offers_bargain` as well, so a node that offers one never arms.
+const DECAY_TWIST_NODES := ["fight"]
+# The severities a twist draws from, a band per mark passed: mild past the first (the Wanderer's safe band), up to medium
+# past the second, up to hard past the third. Never 5 — a bargain's alone, priced with a reward (IN §1) — and never a
+# modifier that hands the warband free turns (`opening_burst`, JC §0.6), as `_fixed_modifier_pool`.
+const DECAY_TWIST_BANDS := [[1, 2], [1, 3], [1, 4]]
+
+
+# How many marks the clock stands at or past, 0 to `DECAY_MARKS.size()`.
+func decay_mark() -> int:
+	var n := 0
+	for m in DECAY_MARKS:
+		if decay >= int(m):
+			n += 1
+	return n
+
+
+# The one writer: moves the clock by `points`, held inside 0 and `DECAY_MAX`, and returns how far it really moved.
+func add_decay(points: int) -> int:
+	var was := decay
+	decay = clampi(decay + points, 0, DECAY_MAX)
+	return decay - was
+
+
+# What an event's gold costs and harms are multiplied by at the clock's mark (`Events.choice_now`).
+func decay_event_mult() -> float:
+	return 1.0 + DECAY_EVENT_GROWTH * decay_mark()
+
+
+# What a won fight of `turns` turns feeds the clock: 1 for every full `DECAY_LONG_FIGHT_STEP` past the bar.
+func decay_long_fight_points(turns: int) -> int:
+	if turns <= DECAY_LONG_FIGHT_TURNS:
+		return 0
+	return floori(float(turns - DECAY_LONG_FIGHT_TURNS) / float(DECAY_LONG_FIGHT_STEP))
+
+
+# What a won fight does to the clock — its length first, then the mini-boss's or a zone boss's push-back — and the line
+# the victory says it in ("" when it moved nothing). The end boss is no zone boss, and nothing follows it.
+func decay_after_victory(node_type: String, turns: int) -> String:
+	var said := PackedStringArray()
+	var fed := add_decay(decay_long_fight_points(turns))
+	if fed > 0:
+		said.append("the long fight feeds it (+%d)" % fed)
+	var push := 0
+	var who := ""
+	if node_type == "miniboss":
+		push = DECAY_MINIBOSS_PUSH
+		who = "the mini-boss"
+	elif node_type == "boss":
+		push = DECAY_ZONE_BOSS_PUSH
+		who = "the zone boss"
+	if push > 0:
+		var fell := -add_decay(-push)
+		if fell > 0:
+			said.append("%s's fall pushes it back (-%d)" % [who, fell])
+	if said.is_empty():
+		return ""
+	return "THE DECAY: %s — %d of %d." % ["; ".join(said), decay, DECAY_MAX]
+
+
+# The modifiers a twist draws from past `mark` marks: the deck inside the mark's band, less any `opening_burst`.
+func decay_twist_pool(mark: int) -> Array:
+	if mark < 1:
+		return []
+	var band: Array = DECAY_TWIST_BANDS[clampi(mark, 1, DECAY_TWIST_BANDS.size()) - 1]
+	var pool: Array = []
+	for id in MODIFIERS:
+		if bool(MODIFIERS[id].get("opening_burst", false)):
+			continue
+		var sev := modifier_severity(String(id))
+		if sev >= int(band[0]) and sev <= int(band[1]):
+			pool.append(String(id))
+	return pool
+
+
+# Whether stepping onto a node of `node_type` arms the Decay's twist now: past a mark, a twist node, no bargain.
+func arms_decay_twist(node_type: String) -> bool:
+	return decay_mark() > 0 and node_type in DECAY_TWIST_NODES and not offers_bargain(node_type) \
+		and not decay_twist_pool(decay_mark()).is_empty()
+
+
+# Arms the twist, after the encounter is set and beside `arm_fixed_modifier` (the map's step and the sim's walk). Never
+# stacks: a modifier already pending stands. The encounter carries a flag that the Decay laid the pending modifier, for
+# the strip's word — a flag, never a second id the load door would have to answer for (IQ §4).
+# Returns the modifier armed, or "".
+func arm_decay_twist(node_type: String) -> String:
+	if not arms_decay_twist(node_type) or pending_modifier != "":
+		return ""
+	pending_modifier = String(decay_twist_pool(decay_mark()).pick_random())
+	encounter["decay_twist"] = true
+	return pending_modifier
+
+
+# Whether the fight's modifier is the one the Decay laid (the battle strip's head reads THE DECAY for it): the pending
+# modifier, on an encounter the Decay flagged.
+func is_decay_twist(mod_id: String) -> bool:
+	return mod_id != "" and mod_id == pending_modifier and bool(encounter.get("decay_twist", false))
+
+
+# Ward the Road's price at the Peddler: its figure, less the discount every listed price honours.
+func decay_ward_price() -> int:
+	return maxi(int(round(DECAY_WARD_PRICE * (1.0 - relic_add("shop_discount")))), 1)
+
+
+# Why Ward the Road cannot be bought now, or "" when it can.
+func ward_refusal() -> String:
+	if decay_ward_slot == run_slot_number():
+		return "The road here is warded already: once a visit."
+	if decay <= 0:
+		return "The Decay stands at 0: there is nothing to ward against."
+	if gold < decay_ward_price():
+		return "Needs %d gold (the heroes have %d)." % [decay_ward_price(), gold]
+	return ""
+
+
+# The one door: pays the price, lowers the clock by `DECAY_WARD`, marks the visit. The Peddler's button and the sim's
+# bot both buy through it.
+func ward_the_road() -> bool:
+	if ward_refusal() != "":
+		return false
+	var price := decay_ward_price()
+	gold -= price
+	tally_add("gold_spent", price)
+	add_decay(-DECAY_WARD)
+	decay_ward_slot = run_slot_number()
+	return true
+
+
+# The meter's hover on the map: the clock and its rule, every figure read off its constant (II §0.7). Short lines: a
+# default tooltip does not wrap.
+func decay_words() -> String:
+	var marks := PackedStringArray()
+	for m in DECAY_MARKS:
+		marks.append(str(int(m)))
+	var tops := PackedStringArray()
+	for b in DECAY_TWIST_BANDS:
+		tops.append(str(int((b as Array)[1])))
+	var lines := PackedStringArray()
+	lines.append("THE DECAY — %d of %d%s" % [decay, DECAY_MAX,
+		(", past mark %d of %d" % [decay_mark(), DECAY_MARKS.size()]) if decay_mark() > 0 else ""])
+	lines.append("Each step on the map adds %d." % DECAY_PER_STEP)
+	lines.append("A won fight adds 1 more for every %d turns" % DECAY_LONG_FIGHT_STEP)
+	lines.append("it runs past %d (every turn counts)." % DECAY_LONG_FIGHT_TURNS)
+	lines.append("Past each mark (%s):" % ", ".join(marks))
+	lines.append("every ordinary fight carries a twist,")
+	lines.append("no reward, of severity up to %s;" % ", ".join(tops))
+	lines.append("an event's gold costs and damage grow")
+	lines.append("by %d%% a mark." % int(round(DECAY_EVENT_GROWTH * 100.0)))
+	lines.append("Beating the mini-boss takes off %d," % DECAY_MINIBOSS_PUSH)
+	lines.append("a zone boss %d." % DECAY_ZONE_BOSS_PUSH)
+	lines.append("Ward the Road at the Peddler takes off %d" % DECAY_WARD)
+	lines.append("for %d gold, once a visit." % decay_ward_price())
+	lines.append("Some events offer a way to push it back.")
+	return "\n".join(lines)
 
 
 # The accepted option, armed for the battle about to start.

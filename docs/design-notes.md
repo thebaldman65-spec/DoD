@@ -4,6 +4,18 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Decay: one clock for the whole run (Batch LC) — 2026-12-05
+
+**Why a clock.** Every pressure the game had lived inside a fight or a zone; nothing asked how the whole run was going. The Decay is the one pressure that carries: a slow first zone is paid for in the second and third, and fast, clean play is what keeps it low.
+
+**Why steps and long fights.** A step is the run's unit of time, so every node counts, a shop as much as a fight. A long fight is the other way a run can be slow, and it only counts past a length a typical fight never reaches, so ordinary play is not taxed for its turns.
+
+**Why a twist with no reward.** It reuses the bargain deck, which the player already reads, and it is the fixed modifier's shape: difficulty, not a trade. So it keeps that shape's limits too — never severity 5, never a burst opener — and it never meets a bargain: a fight the player bargained for keeps its own, and a twist laid on top would make the bargain's twist worth less.
+
+**Why costs and harms grow, and not the gains.** A darker road takes more and gives the same. A loss of maximum health and an item taken are kept as they are: neither is a gold cost or a blow, and growing either would turn a choice's trade into a different trade.
+
+**Why the push-backs cost something.** A free push-back is a reset button. The bosses push it back because beating one is progress; the ward and the three event choices each charge a price the game already charges elsewhere, so lowering the Decay is a trade the player weighs.
+
 ## Resolve: the heroes' pool (Batch LB) — 2026-12-04
 
 **Why feats, not hurt.** The warband's Malice fills by what the heroes do to it; the heroes' pool fills by what they pull off — a kill, a Break, a Perfect press — so the pool pays good play and never pays for getting hit, which is the trap a pool paid in damage taken walks into (CZ §1's Blood Frenzy).

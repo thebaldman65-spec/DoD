@@ -73,12 +73,27 @@ func _draw_screen() -> void:
 	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(text)
+	# BATCH LC — THE DECAY GROWS THIS ROAD's COSTS, said once above the choices; each choice below is drawn as the Decay
+	# makes it (`Events.choice_now`), its figure, its requirement and its greyed reason the grown ones.
+	var mult: float = Run.decay_event_mult()
+	if mult > 1.0:
+		var dk := Label.new()
+		dk.text = "The Decay presses on this road (mark %d): every gold cost and all damage here is %d%% greater." % [
+			Run.decay_mark(), int(round((mult - 1.0) * 100.0))]
+		dk.add_theme_font_size_override("font_size", 14)
+		dk.add_theme_color_override("font_color", Color(0.78, 0.6, 0.66))
+		dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dk.custom_minimum_size = Vector2(560, 0)
+		dk.set_meta("decay_line", true)
+		vbox.add_child(dk)
 
 	for choice in cfg.get("choices", []):
+		var now: Dictionary = Events.choice_now(Run, choice)
 		var btn := Button.new()
-		btn.text = String(choice["label"])
+		btn.text = String(now["label"])
 		btn.custom_minimum_size = Vector2(560, 46)
-		var req: Dictionary = choice.get("requires", {})
+		var req: Dictionary = now.get("requires", {})
 		var fail := Events.failed_reason(Run, req)
 		if fail != "":
 			btn.disabled = true
@@ -103,7 +118,8 @@ func _choose(choice: Dictionary) -> void:
 		return
 	_resolved = true
 	var lines := PackedStringArray()
-	for fx in choice.get("effects", []):
+	# BATCH LC — applied as the Decay makes it, the figure the button showed.
+	for fx in Events.choice_now(Run, choice).get("effects", []):
 		var line := Events.apply(Run, fx)
 		if line != "":
 			lines.append(line)
@@ -176,9 +192,9 @@ func _walk_away() -> Dictionary:
 	var choices: Array = Events.config(Run.pending_event).get("choices", [])
 	for c in choices:
 		if (c as Dictionary).get("effects", []).is_empty() \
-				and Events.failed_reason(Run, (c as Dictionary).get("requires", {})) == "":
+				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":
 			return c
-	if choices.size() == 1 and Events.failed_reason(Run, (choices[0] as Dictionary).get("requires", {})) == "":
+	if choices.size() == 1 and Events.failed_reason(Run, Events.choice_now(Run, choices[0]).get("requires", {})) == "":
 		return choices[0]
 	return {}
 

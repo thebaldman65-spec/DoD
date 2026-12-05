@@ -42,6 +42,8 @@
 #   revive_pct    {amount}                 all fallen return at % max HP
 #   relic_grant   {}                       random inactive relic joins the
 #                                          run (slots full = 40g instead)
+#   decay         {amount}                 the Decay moved by `amount`
+#                                          (BATCH LC; never grown by it)
 #
 # TARGET SELECTORS: "party" (default) | "random" | "lowest_hp" | "fell"
 #   | "class:<warrior|mage|cleric|hunter>" — living members only, except
@@ -57,7 +59,7 @@ const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
-	"revive_pct", "relic_grant", "rune_grant", "ability_draft"]
+	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay"]
 
 # §4's own worked example — "health for a rune" — needs a rune the event can
 # hand over, and nothing in the vocabulary could hand one over. ONE new verb,
@@ -230,6 +232,42 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 # JSON arrays hold floats; slots are ints — compare loosely.
 static func _slot_listed(slots: Array, slot: int) -> bool:
 	return slots.has(slot) or slots.has(float(slot))
+
+
+# ══ BATCH LC — THE CHOICE AS THE DECAY MAKES IT (the designer's: past each mark an event's gold costs and the damage it
+# deals grow by a quarter; its good outcomes stay the same) ══════════════════════════════════════════════════════════════
+# One door: the event screen draws, greys and applies a choice through it, and the sim's bot reads through it, so the
+# player and the bot meet one price. A HARM is a `gold` or `gold_pct` loss or a `damage_pct`; each is multiplied by
+# `Run.decay_event_mult()`, a `min_gold` grows with its cost, and the figure the label states is rewritten to the grown
+# one. A gain never grows, nor a `max_hp_pct` or an item taken (neither is a gold cost or damage dealt), nor the `decay`
+# verb. Called on a choice as authored, never on one it already grew. Below the first mark it returns the choice itself.
+static func choice_now(run: Node, choice: Dictionary) -> Dictionary:
+	var mult: float = run.decay_event_mult()
+	if mult <= 1.0:
+		return choice
+	var out: Dictionary = choice.duplicate(true)
+	var label := String(out.get("label", ""))
+	for fx in out.get("effects", []):
+		var amount := float(fx.get("amount", 0.0))
+		match String(fx.get("effect", "")):
+			"gold":
+				if amount < 0.0:
+					var was := int(round(-amount))
+					var now := int(round(was * mult))
+					fx["amount"] = -now
+					label = label.replace("-%d gold" % was, "-%d gold" % now).replace(" %d gold" % was, " %d gold" % now)
+			"gold_pct":
+				if amount < 0.0:
+					fx["amount"] = amount * mult
+			"damage_pct":
+				var was_pct := int(round(amount * 100.0))
+				fx["amount"] = amount * mult
+				label = label.replace("-%d%% health" % was_pct, "-%d%% health" % int(round(amount * mult * 100.0)))
+	var req: Dictionary = out.get("requires", {})
+	if req.has("min_gold"):
+		req["min_gold"] = int(round(float(req["min_gold"]) * mult))
+	out["label"] = label
+	return out
 
 
 # ---------- the dispatch table ----------
@@ -453,6 +491,10 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			if Relics.is_held(relic_id):
 				return "RELIC: %s — handed to one hero on the map" % String(Relics.POOL[relic_id].get("name", relic_id))
 			return "RELIC: %s" % String(Relics.POOL[relic_id].get("name", relic_id))
+		"decay":
+			# BATCH LC — the Decay moved by the choice's own figure, through the one writer (`Run.add_decay`).
+			var moved: int = run.add_decay(int(amount))
+			return "%+d Decay (%d of %d)" % [moved, int(run.get("decay")), int(run.DECAY_MAX)]
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 

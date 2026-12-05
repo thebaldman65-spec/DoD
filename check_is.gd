@@ -67,6 +67,8 @@ const SAVE_KEYS := {
 	"active_relics": "read at its door: `Relics.POOL.get` adds nothing for an id it lacks",
 	"relic_holders": "KD: an entry for a relic not carried or not held, or an index that is no hero's, is dropped and said (`_repair_relic_holders`)",
 	"map": "the board — the floor (BK)",
+	"decay": "LC: a number, read clamped to 0 and `DECAY_MAX`; a save without it opens at 0",
+	"decay_ward_slot": "LC: a run slot number — it names nothing a later build can lose; a save without it reads -1",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",

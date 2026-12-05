@@ -1579,7 +1579,7 @@ as a live decision.
 
 ## Architecture (all UI built in code, no editor scenes)
 - `scripts/run_state.gd` (autoload `Run`): party/items/gold/the LINE/zones,
-  save (user://run_save.bin v17, auto-saved at every step onto a node, at every
+  save (user://run_save.bin v18, auto-saved at every step onto a node, at every
   resolution, and inside a fight as each party loss lands — GH; `resume_scene` places
   a resumed run — GF), relic slots
   (max 3) and who holds each held one (KD), the offer table (MODIFIERS/REWARDS), merchant+event scheduling,
@@ -1631,12 +1631,13 @@ questions now; `can_equip`, `equipped_learned` and `Profile.equip_cell` are dele
 · **VERSIONS** — `Profile` is **v3** (FX: the ledger keys to the CLASS) and reads a **v2 profile
   by a one-step migration** that folds its twelve spec purses into four. **Its floor,
   `MIN_VERSION`, is 2 — the oldest version this build carries a migration for** — so a v1 profile
-  is REFUSED rather than silently zeroed. The run save is **v17** and **a pre-v10 save is REFUSED and
+  is REFUSED rather than silently zeroed. The run save is **v18** and **a pre-v10 save is REFUSED and
   cleared** (the final zone gained a 17th slot; a v9 map has no position after its boss).
   **v11 (CT), v12 (EG), v13 (GF), v14 (HK: the rune bag, the crest and the waiting drops), v15 (HR: the
   bag's class and core runes handed to their heroes on load), v16 (KB: two cards' names read by the save's version,
-  two cores made ordinary runes) AND v17 (KD: who holds each held relic — a v16 save loads with its held relics owed,
-  handed at the next map arrival) ARE ALL TOLERANT AND NONE MOVED THE REFUSAL
+  two cores made ordinary runes), v17 (KD: who holds each held relic — a v16 save loads with its held relics owed,
+  handed at the next map arrival) AND v18 (LC: the Decay and its ward — a v17 save loads with the Decay at 0, unwarded)
+  ARE ALL TOLERANT AND NONE MOVED THE REFUSAL
   THRESHOLD** — the
   threshold is a claim about a structure this build cannot walk, and a version bump for a field
   with a sane default is not one. **DO NOT RAISE THE THRESHOLD TO MATCH THE VERSION.** **AND A SAVE FROM A NEWER
@@ -1841,7 +1842,7 @@ decision and the STRUCTURE is what shipped.
   `Run.FIXED_MODIFIER_BAND`, the modifiers of severity 3–4 (eight until IX §3's scale, five at IX, seven at IY §4's grades, six at IZ's, seven at JB's), less what `opening_burst` marks, so six draw since JC, never from severity 5 (IN §1; CONFIRMED AT IO §0.4, the
   designer's)**: a modifier with no reward is not a bargain, so a severity 5 there would be pure difficulty with no
   twist bought — a difficulty slider nothing prices. **Which modifiers stand there is the grades'**: a re-grade moves the band's
-  contents with it, and the batch that re-grades says what the fixed encounters draw after. **AND IT DRAWS NO BURST OPENER (JC §0.6, the
+  contents with it, and the batch that re-grades says what the fixed encounters and the Decay's marks draw after. **AND IT DRAWS NO BURST OPENER (JC §0.6, the
   designer's)**: a fixed encounter is a tax, not a bargain, so it draws the mildest shapes, and a free run of warband turns before the heroes act is the
   one shape that does not belong there: the opening turn matters most where the fight is hardest. **`opening_burst` is a field on the modifier and
   the band reads the field, never a name**, so the next burst card carries it and inherits the rule with no brief.
@@ -1851,6 +1852,14 @@ decision and the STRUCTURE is what shipped.
   arbitrated**: a fixed modifier is difficulty with no reward and a bargain is a twist that pays — opposite things — and a
   precedence would leave a dealt offer doing nothing. `Run.offers_bargain` is the one question the map's press, the sim and
   `resume_scene` ask; a Ruin run loses one offer for each mini-boss it reaches.
+· **THE DECAY's TWIST IS A FIXED MODIFIER's SHAPE, AND IT MEETS NOTHING (LC, the designer's: *"Never two at once: a fight you
+  bargained for keeps its own"*).** Past a mark of the run's clock, `Run.decay`, every ordinary fight draws one modifier with
+  no reward (`Run.arm_decay_twist`, armed at both walk sites right after `arm_fixed_modifier`) from `Run.DECAY_TWIST_BANDS`,
+  and it arms only where `offers_bargain` is false and nothing is pending: an elite fights the bargain it was dealt and a Ruin
+  boss its fixed modifier, so a fight carries one modifier whichever door armed it. **It draws as the fixed modifier draws**
+  — never severity 5 and never what `opening_burst` marks — for the reasons above: a twist with no reward is difficulty,
+  not a trade. *LC's reading, not the word's letter: the bands per mark (1–2, 1–3, 1–4 for the designer's mild, medium and
+  hard), and the elite's twist taken by its bargain.*
 · **SEVERITY 5 IS RUIN's ALONE, AND NONE OF ITS MODIFIERS ZEROES A CLASS's KIT (IN §1, the designer's).**
   No other rung's band reaches it, so a severity-5 modifier is one Wanderer and Warden are never offered —
   `check_in` §1 asserts that over the data, not only through the means. **A modifier that makes one hero's

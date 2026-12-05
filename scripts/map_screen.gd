@@ -397,6 +397,53 @@ func _draw_header() -> void:
 		bpop.add_submenu_node_item("Test a node", summon, 9)
 	bpop.id_pressed.connect(_on_burger)
 	add_child(burger)
+	_draw_decay_meter()
+
+
+# ══ BATCH LC — THE DECAY's METER, ON THE HEADER's TOP RIGHT ══════════════════════════════════════════════════════════════
+# The clock as a bar, its three marks drawn on it, its count on it, and its rule on the hover with every figure read off a
+# constant (`Run.decay_words`). The fill takes a new tint at each mark passed (`DECAY_METER_TINTS`). The marks are drawn under the count, so the
+# count stays legible.
+const DECAY_METER_POS := Vector2(1076.0, 20.0)
+const DECAY_METER_W := 184.0
+const DECAY_METER_H := 18.0
+const DECAY_METER_TINTS := [Color(0.42, 0.50, 0.40), Color(0.55, 0.52, 0.30), Color(0.62, 0.38, 0.26), Color(0.56, 0.22, 0.36)]
+
+
+func _draw_decay_meter() -> void:
+	var back := ColorRect.new()
+	back.position = DECAY_METER_POS
+	back.size = Vector2(DECAY_METER_W, DECAY_METER_H)
+	back.color = Color(0.12, 0.11, 0.14)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
+	var fill := ColorRect.new()
+	fill.position = DECAY_METER_POS
+	fill.size = Vector2(DECAY_METER_W * clampf(float(Run.decay) / float(Run.DECAY_MAX), 0.0, 1.0), DECAY_METER_H)
+	fill.color = DECAY_METER_TINTS[clampi(Run.decay_mark(), 0, DECAY_METER_TINTS.size() - 1)]
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fill)
+	for m in Run.DECAY_MARKS:
+		var tick := ColorRect.new()
+		tick.position = DECAY_METER_POS + Vector2(DECAY_METER_W * float(m) / float(Run.DECAY_MAX) - 1.0, 0.0)
+		tick.size = Vector2(2.0, DECAY_METER_H)
+		tick.color = Color(0.9, 0.85, 0.7, 0.75)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(tick)
+	var lbl := Label.new()
+	lbl.text = "Decay %d / %d" % [Run.decay, Run.DECAY_MAX]
+	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_color_override("font_color", Color(0.95, 0.93, 0.9))
+	lbl.add_theme_constant_override("outline_size", 3)
+	lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.tooltip_text = Run.decay_words()
+	lbl.mouse_filter = Control.MOUSE_FILTER_STOP
+	lbl.set_meta("decay_meter", true)
+	add_child(lbl)
+	lbl.position = DECAY_METER_POS
+	lbl.size = Vector2(DECAY_METER_W, DECAY_METER_H)
 
 
 # BATCH GI — whether the node the next step reaches is the end boss, read off
@@ -634,7 +681,8 @@ func _node_tooltip(node: Dictionary, s: int, reachable_still: bool) -> String:
 		# nobody wears.
 		"merchant":
 			return ("%s — THE PEDDLER\nPotions, and one rune offered to every hero. He buys\n" +
-				"back a rune nobody wears for a third.%s") % [head, closed]
+				"back a rune nobody wears for a third.\nWard the Road lowers the Decay by %d for %dg,\n" +
+				"once a visit.%s") % [head, Run.DECAY_WARD, Run.decay_ward_price(), closed]
 		"event":
 			return ("%s — ???\nSomething stands on the road. It may want to trade, " +
 				"it\nmay be a gift, and it may simply cost you.%s") % [head, closed]
@@ -4266,6 +4314,7 @@ func _on_node_pressed(j: int) -> void:
 	Run.encounter = {"type": ty, "enemies": warband,
 		"theme": node.get("theme", "Warband")}
 	Run.arm_fixed_modifier(ty)  # BATCH BM §5: rung 3's second twist
+	Run.arm_decay_twist(ty)  # BATCH LC — the Decay's twist, past a mark, where no bargain is offered
 	Run.save_run()
 	# Batch AO §2: the offer is an EVENT, not a toll booth — fights and bosses
 	# walk straight in, elites and mini-bosses are preceded by the bargain.

@@ -860,6 +860,9 @@ var _clock := 0.0  # the acting unit's position on the timeline, this turn
 # keyed on a local inside it could never be tested — a test advances this field
 # by hand and asserts the second application is refused.
 var _turns_taken := 0
+# BATCH LC — what the won fight did to the Decay (`Run.decay_after_victory`), said on the victory screen and, at a boss,
+# on the boss's own.
+var _decay_line := ""
 var empower_armed := false  # Mercy: the next heal cast spends +1 stack
 var overdraw_armed := 0  # BATCH KB — the Ambusher: copies asked for the next attack, clamped per card at the cast
 var _debug_popup: PopupMenu
@@ -31531,7 +31534,11 @@ func _draw_bargain_strip() -> void:
 	_bargain_strip.position = BARGAIN_STRIP_POS
 	add_child(_bargain_strip)
 	var head := Label.new()
-	head.text = "BARGAIN" if not Run.pending_reward.is_empty() else "IMPOSED"
+	# BATCH LC — a twist the Decay laid says so: it is neither bought nor the rung's.
+	var by_decay: bool = Run.pending_reward.is_empty() and Run.is_decay_twist(mod_id)
+	if by_decay:
+		tip += "\nThe Decay laid it, past mark %d: it pays nothing." % Run.decay_mark()
+	head.text = "BARGAIN" if not Run.pending_reward.is_empty() else ("THE DECAY" if by_decay else "IMPOSED")
 	head.add_theme_font_size_override("font_size", 9)
 	head.add_theme_color_override("font_color", tint)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -31858,6 +31865,10 @@ func _check_end() -> void:
 		var spoils := ""
 		if reward_text != "":
 			spoils += "\n\nTHE BARGAIN\n%s" % reward_text
+		# BATCH LC — THE DECAY: a long fight feeds it, the mini-boss and a zone boss push it back (the one door).
+		_decay_line = Run.decay_after_victory(node_type, _turns_taken)
+		if _decay_line != "":
+			spoils += "\n\n" + _decay_line
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
@@ -32007,6 +32018,9 @@ func _check_end() -> void:
 func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 	var relic := Relics.unlock_random()
 	var boss_text := "+%d gold." % gold_gain
+	# BATCH LC — the boss's fall moved the Decay (`_check_end`'s victory branch asked the door before this screen).
+	if _decay_line != "":
+		boss_text += "\n\n" + _decay_line
 	if not is_end:
 		Run.bank_zone_boss_points()
 		# BATCH GF — "EACH SPEC" UNTIL GF, AND NO SPEC HAS BANKED ANYTHING SINCE FX:

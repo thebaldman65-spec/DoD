@@ -65,6 +65,23 @@
                 "outcome": "The bowl fills with light and will not stop filling."
             },
             {
+                "label": "Tend the shrine (-40 gold, the Decay -10)",
+                "requires": {
+                    "min_gold": 40
+                },
+                "effects": [
+                    {
+                        "effect": "gold",
+                        "amount": -40
+                    },
+                    {
+                        "effect": "decay",
+                        "amount": -10
+                    }
+                ],
+                "outcome": "The candles take. For a while the rot at the road's edge draws back from the light."
+            },
+            {
                 "label": "Move on",
                 "effects": [],
                 "outcome": "The shrine's hum fades behind you like a held breath."
@@ -133,6 +150,21 @@
                 "outcome": "Four hands on the stone. It drinks from all of you and teaches all of you."
             },
             {
+                "label": "Bleed into the soil (every hero -15% health, the Decay -10)",
+                "effects": [
+                    {
+                        "effect": "damage_pct",
+                        "amount": 0.15,
+                        "target": "party"
+                    },
+                    {
+                        "effect": "decay",
+                        "amount": -10
+                    }
+                ],
+                "outcome": "The ground drinks, and the grey creeping through it stops to drink too."
+            },
+            {
                 "label": "Refuse",
                 "effects": [],
                 "outcome": "The altar waits. It has always waited. It will keep waiting."
@@ -174,6 +206,21 @@
                     }
                 ],
                 "outcome": "You carry it out in both arms. Something in you sags to make room."
+            },
+            {
+                "label": "Smash it (every hero -5% max health, the Decay -10)",
+                "effects": [
+                    {
+                        "effect": "max_hp_pct",
+                        "amount": -0.05,
+                        "target": "party"
+                    },
+                    {
+                        "effect": "decay",
+                        "amount": -10
+                    }
+                ],
+                "outcome": "It shatters with a sound like a breath let out. Something in the wood loosens its grip."
             },
             {
                 "label": "Leave it grinning",

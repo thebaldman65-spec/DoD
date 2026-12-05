@@ -17,6 +17,131 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LC — 2026-12-05, FROM `docs/state.md` AS LB LEFT IT (`0962e7b`)
+
+*Six whole blocks, KX's, KW's, KV's, KU's and KS's RULINGS OWED, all settled, their readings the designer's to reverse from here, and THE CLASS MERGE, every step of its running order done: what is closed, for room. The state stood 1.27 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LC.md`). Each one's way back stands in it.*
+
+### ~~KX's RULINGS OWED~~ — **ALL SETTLED: MARROWFIRE BUILT AT KX; KX's SEVEN READINGS TAKEN; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **MARROWFIRE BUILT (THE DESIGNER's *FIRE EATS ARMOR*); SEVEN READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KX.md` in KX's work folder); the working, `docs/reports/KX.md`. Balance stays parked (KR's item 0).
+
+1. **MARROWFIRE, BUILT (KX §1)**: Sunder and Burn on one body join; at the start of each turn of the hero who made it — on its
+   bearer's own pass where no such hero stands — its Sunder deepens one step of Sunder's own figure, to the depth that leaves no
+   armor. The designer's *Fire eats armor*, on the design pass *Yes, Marrowfire next* opened.
+
+KX's readings, each the designer's to reverse:
+2. **THE FIRST TO FORM KEEPS ITS INGREDIENT** (KU's reading 4, the blocks' reader's H2): a Burn inside a Marrowfire makes no
+   Rupture when a Chill lands, nor one inside a Rupture a Marrowfire; the table's order decides a tie. With a Warrior or a Sharpshooter beside a
+   fire hero, Ruptures form less often. **Else**: a later pair re-decides by the table, tearing the first down.
+3. **ONE RULE, ONE BODY** (HT §1.5): a hero forms one where an enemy's Sunder meets a Burn, deepening on its own pass — the
+   Ash-Wrought Tyrant lays both (Cinder Cleave burns two, Immolating Wave every hero at 80%; the Verdict Sunders each at 70%). A Hallowed hero's still deepens:
+   the step is `update_status`, not the door. **Else**: heroes excluded at the rider (TO WATCH IN PLAY).
+4. **A COMPANION's NEVER DEEPENS**: it has no pass of its own, so one no standing hero made only counts down; its chip and the
+   log say so (KU's reading 6's twin).
+5. **MASS HYSTERIA FEEDS NOTHING** (KV's reading 3): its Sunder is the hysterical enemy's own blow, not the card's cast; not
+   labelled. **Else**: label it and drive the next enemy turn in the census.
+6. **SUNDER's STEP, TO SUNDER's FLOOR**: one step (`TICK_DEEPEN`, pinned in `check_kx` §1) of `SUNDER_STEP`, to the first depth
+   that leaves no armor (`sunder_floor_depth`), where the log says so; a Sunder laid again never shallows it. A tuning handle, parked.
+7. **THE CHIP SHOWS THE CUT**: inside a composition the Sunder's line reads its cut (*Sunder -70% armor*); its own `D2` short is
+   never drawn there. **Else**: a rider line rewritten each step.
+8. **THE LABEL**: Called Shot (its default spot) and Sever (on a Perfect) feed it, as Crushing Blow does by its field; the Judgement talent's Sunder is no card's. Called Shot's spot is the card's own condition, inside Lethal Aim's block by placement — not an engine's addition in KV's reading 3's sense.
+
+### ~~KW's RULINGS OWED~~ — **ALL SETTLED: THE REFUSAL BUILT AT KW; KW's THREE READINGS TAKEN; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **A COPIED FROSTBIND REFUSED, BUILT (THE DESIGNER's *YES, FROSTBIND NEXT*); THREE READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KW.md` in KW's work folder); the working, `docs/reports/KW.md`. Balance stays parked (KR's item 0).
+
+1. **THE REFUSAL, BUILT (KW §1)**: Frostbind's binding is laid with the carry held off, as the snare and the lock are, so a
+   Frostbind cast beside a Downwind binds its two and no third, the Carrion rune or none — HV §2c's ruling, answered in HX's brief.
+
+KW's readings, each the designer's to reverse:
+2. **AT THE CARD, NOT THE DOOR**: the ruling's record named *one condition in Downwind's carry*; the carry's condition already
+   reads `_carry_withheld`, and the card holds it, as the snare's and the lock's do. A Frostbind laid through the door by anything
+   but its card — nothing does — would be carried, bound to nobody. **Else**: refuse the id at the door too.
+3. **THE THIRD NOUN**: *A snare, Vendetta's lock and a Frostbind are never copied* on the card and the chip; the cast's line
+   *never a snare, nor Vendetta's lock, nor a Frostbind*.
+4. **ONLY THE BINDING**: a Chill laid on a bound body is an affliction, and Downwind still carries it.
+
+### ~~KV's RULINGS OWED~~ — **ALL SETTLED: THE LABEL BUILT AT KV; KV's FIVE READINGS TAKEN; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **THE DRAFT LABEL BUILT (THE DESIGNER's *YES, LABEL NEXT*); FIVE READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KV.md` in KV's work folder); the working, `docs/reports/KV.md`. Balance stays parked (KR's item 0).
+
+1. **THE DRAFT LABEL, BUILT (KV §1)**: a draft card that feeds a conjunction shows its recipe under its figures, above the gated
+   tell — *Conjunction: Rupture (Burn + Chilled)* — one line for each; the Kit panel's and the kit preview's hovers show it too. KU's item 7, answered.
+
+KV's readings, each the designer's to reverse:
+2. **A RIDER FEEDS** (DH's rule): Immolate and Hoarfrost Armor lay theirs on whatever strikes their holder; Stalking Horse a
+   Cripple on one striker in its six-step cycle.
+3. **THE CARD's OWN CONDITION ONLY**: a grade, a guard, a board it needs (Firedraw, Cryoclasm), an ingredient laid where none
+   stood; never what a rune, a talent or an engine adds. Downwind, which only makes another card's landing land twice, feeds
+   nothing; Killing Frost, which only deepens a standing Chill, is not labelled, though a stack on a freed Chill can make a Seize.
+4. **THE RECIPE, IN THE BLOCK's FORM**: one line a conjunction, every name off the data. **Else**: *Joins Burn into Rupture*.
+5. **AT THE FOOT OF THE FIGURES**: above the tell; none in the battle tooltip. **Else**: above the description, as EK's tag
+   line sits; the tooltip too.
+6. **A CONSUMER IS NOT LABELLED FOR EATING**: Wildfire shortens a Burn and Funeral Pyre ends one; Detonation (on a Perfect),
+   Cinderfall, Firedraw and Pyre Wake, which also lay one, are labelled.
+
+### ~~KU's RULINGS OWED~~ — **ALL SETTLED: SEIZE BUILT AT KU; KU's SEVEN READINGS TAKEN, ITS QUESTION ANSWERED AT KV; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **SEIZE BUILT (THE DESIGNER's *YES, SEIZE NEXT*); SEVEN READINGS TAKEN, NONE A FIGURE; THE DRAFT LABEL A QUESTION, ANSWERED AT KV**
+The designer's words (`RECORD_KU.md` in KU's work folder); the working, `docs/reports/KU.md`. Balance stays parked (KR's item 0).
+
+1. **SEIZE, BUILT (KU §1)**: Chilled + Cripple; one chip (`Sz`); as it forms its body loses its next turn — the one Stun, through
+   the status door, so an unbroken boss resists it. KU reads the word as superseding *one ships, is played, is tuned*'s order
+   (the designer's to confirm).
+
+KU's readings, each the designer's to reverse:
+2. **ONCE, AS IT FORMS**: an ingredient cast again inside it costs no second turn. **Else**: a turn lost every turn it stands.
+3. **THE STUN IS ITS MAKER's LANDING**: Downwind carries it as every Stun (HU §3b; every other enemy under the Carrion rune);
+   every hook a hero's status reaches, it reaches.
+4. **THE TABLE's ORDER DECIDES A TIE**: a Chill on a body carrying a Burn and a Cripple makes a Rupture. **Else**: first stood wins.
+5. **A FREED INGREDIENT JOINS ONLY AT THE NEXT LANDING** (the forming is at the door, as built).
+6. **ONE RULE, ONE BODY**: an enemy's Cripple and Chill Seize a hero (HT §1.5's rule); Ironclad refuses the Stun; a companion
+   takes no turn of its own, so none is lost (KS's Entombed precedent).
+7. **THE DRAFT LABEL — A QUESTION**: answered *Yes, label next*, and built at KV (KV's RULINGS OWED, item 1).
+8. **A BODY A CRYOMANCER HOLDS LOSES THE STUN's TURN WHEN THE HOLD ENDS** (read at source); ordinary ice thaws on the Stun's turn.
+
+### ~~KS's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's PICK BUILT AT KS; KS's EIGHT READINGS TAKEN; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **THE DESIGNER's PICK BUILT (*THAW THE ENTOMBED*); EIGHT OF KS's OWN READINGS, TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KS.md` in KS's work folder); the working, `docs/reports/KS.md`. Balance stays parked (KR's
+RULINGS OWED, item 0).
+
+1. **THE ICEWROUGHT TITAN's QUESTION, ANSWERED (*"Thaw the Entombed (Recommended)"*) AND BUILT AT KS §1**: Glacier Fist lays a
+   stack of Chilled and Entomb two; his blows aim at the most Chilled hero; a hero he freezes stays Frozen until a cleanse thaws
+   it, or until he falls (the option's figures, as shown).
+
+KS's readings, each the designer's to reverse:
+2. **HIS BLOWS ARE HIS TWO DAMAGING MOVES**: Entrench, a support move, aims at no one.
+3. **THE MOST CHILLED HERO IS ONE OF THE FOUR**: a companion is aimed at only while no hero is Chilled; a tie goes to the game's
+   own pick among them; a taunt and Singled Out still win, Savage Presence, Stalking Horse and evasion still turn a blow, and a
+   Broken hero is exploited only among the most Chilled; an Entombed hero stays in the aim (FOUND AT KS). **Reversing it**:
+   `battle._cold_aim_pool`.
+4. **ENTOMBED REACHES THE FOUR HEROES**: a companion takes no turn of its own, so a frozen one would lose nothing; *a hero he
+   freezes* is a fourth stack his own chill lays while he stands; a hero any other body freezes thaws after one turn. **Reversing it**: `_entombs`.
+5. **EVERY CLEANSE THAT LIFTS A FREEZE THAWS IT**: the option's three — Unburden, Dispel, a Cleansing Draught — and the aimed
+   cleanses talents and runes cast on a hero (Cleanse Debuffs Each Turn, the Rune of the Medic among them), whose pick takes the
+   freeze first after any hex and leaves the pile; Hallowed refuses the chill and Ironclad the freeze.
+6. **A LANDING LAYS ITS STACKS UNTIL ONE FREEZES THE BODY**: a hero already frozen takes both; Static Charge's area copy carries
+   the two. **Reversing it**: the loop at `_resolve`'s status site.
+7. **RETURNED BURDEN SENDS A LIFTED FREEZE BACK FOR ONE TURN**, Downwind's rule, never a fight-long freeze on a Broken boss.
+8. **THE AIM IS READ AS THE MOVE IS DECLARED**, as every enemy's; a target gone by the blow is re-aimed at random
+   (`_revalidate_intent`); the hover names no target.
+9. **THE BOT THAWS FIRST** (KS §2; a POLICY, DV40): Unburden or Dispel on an Entombed hero, ahead of every pick but Redoubt's.
+
+### ~~THE CLASS MERGE~~ ~~IS MEASURED AND UNRULED~~ WAS MEASURED AT FP AND IS RULED — **EVERY STEP OF ITS RUNNING ORDER DONE; THE POTENCY LAYER's WAIT STANDS IN SANCTITY's STEP AND `CLAUDE.md`, THE RECON's REACH IN `docs/merge-recon.html`; ARCHIVED AT LC FOR ROOM** — *its heading as it stood:* **A PROJECT ON ITS OWN BRANCH SINCE FQ; STEPS 1–5 BUILT (3's NINE ENGINES AT GO, 4's POOL MERGE AT GP, 5 AT GP AND GV), AND THE RUNE SCOPES MERGED AT HC; STEP 6 CENSUSED AT HA, ITS FIRST HALF TAKEN AT HD, ITS RETIREMENTS AT HH AND ITS RE-POINTS AT HI AND HJ — **EVERY STEP OF THE RUNNING ORDER IS DONE** (its record archived at JH §3)**
+
+**Full evidence: `docs/merge-recon.html`, written to be read section by section across many
+batches. `docs/reports/FP.md` is the batch's own working.** FP authored nothing and proposed
+nothing: it measured what dissolving the twelve specs into their four classes would cost, and the
+ruling was the designer's, taken at FQ. **Nothing below is a recommendation about whether to do it.** These are
+the things a later batch must not re-derive from scratch:
+
+- **THE ONE PART WORTH BUILDING WHETHER OR NOT THE MERGE HAPPENED WAS THE THREE SPINES AS MACHINERY
+  ON NOBODY, AND FT BUILT THEM** (the spines item, archived at KM). **Sanctity's status-potency layer is still
+  the single largest unbuilt system the recon found — the one a merged tree needs independently, and
+  the one any future batch wanting a status to be worth more to one hero than to another also needs.**
+- **WHAT THE RECON DID NOT REACH, SO IT IS NOT READ AS CLEAN:** **no balance judgement and not one
+  magnitude** — *survives* means *still does what its text says*, never *is still correctly
+  priced*; the **enemy, event and relic layers** were swept for spec literals only (2 sites, both
+  in `relics.gd`); and the **card classification in §4c is coarse, with both of its instrument
+  faults reported in place** — a card that FEEDS an engine without READING it counts as
+  engine-free there, which under-states the Pyromancer and the Survivalist most.
+
+---
+
 ## ARCHIVED AT LB — 2026-12-04, FROM `docs/state.md` AS LA LEFT IT (`cc47beb`)
 
 *Three whole blocks, KP's, KO's and KN's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room. The state stood 7.94 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LB.md`). Each one's way back stands in it.*

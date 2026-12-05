@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2575,
-  "source": 1532,
-  "other": 383,
+  "total": 2581,
+  "source": 1536,
+  "other": 385,
   "document": 660
  },
  "floor": {
-  "pins": 2575
+  "pins": 2581
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
-  "code": 958,
+  "code": 962,
   "absent": 336,
   "runtime": 121,
   "unresolved": 6,
@@ -15266,6 +15266,72 @@
    "how": "read",
    "g": "check_lb.gd#528",
    "expr": "row"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "runtime",
+   "k": "composed",
+   "how": "param",
+   "g": "check_lc.gd#65"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n#",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_lc.gd#69"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_s2_raises",
+   "h": "scripts/battle.gd",
+   "n": "var bargain := Run.claim_reward()",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lc.gd#233"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_s4_events",
+   "h": "scripts/event_screen.gd",
+   "n": "btn.text = String(now[\"label\"])",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lc.gd#450"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_s4_events",
+   "h": "scripts/event_screen.gd",
+   "n": "var now: Dictionary = Events.choice_now(Run, choice)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lc.gd#450"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_s4_events",
+   "h": "scripts/event_screen.gd",
+   "n": "var req: Dictionary = now.get(\"requires\", {})",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lc.gd#450"
   },
   {
    "s": "test_batch_ah.gd",

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-04 (Batch LB &mdash; Resolve, the heroes' pool)</b></p>
+<p align="right"><b>Last updated: 2026-12-05 (Batch LC &mdash; the Decay, one clock for the whole run)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -57,7 +57,7 @@ twist</b> as well as scaling, because stat inflation alone is a wall and a named
 ladder. <b>Every scaling number below is provisional and is the designer's to set.</b>
 <table border="1" cellpadding="4">
 <tr><th>Rung</th><th>Enemies</th><th>Twist</th><th>Opens</th></tr>
-<tr><td><b>1 — Wanderer</b></td><td>×0.50 <b>damage only</b><br>(full health; <b>never the end boss</b>, which meets rung 1 at rung 2's strength)</td><td>none</td><td>talent tier 1</td></tr>
+<tr><td><b>1 — Wanderer</b></td><td>×0.50 <b>damage only</b><br>(full health; <b>never the end boss</b>, which meets rung 1 at rung 2's strength)</td><td>none of its own (the Decay's runs on every rung, &sect;3d)</td><td>talent tier 1</td></tr>
 <tr><td><b>2 — Warden</b></td><td>×1.00 <b>damage</b><br>(health <b>identical to rung 1</b>)</td><td>the safe bargain gets less mild: its safe option
 is dealt from severity 1&ndash;3 and its gambles at severity 4</td><td>talent tier 2</td></tr>
 <tr><td><b>3 — Ruin</b></td><td>×1.30</td><td><b>no mild option</b>: its safe option is dealt from severity 3&ndash;4 and its
@@ -234,7 +234,7 @@ sealed and nothing is announced &mdash; the geometry does it.</p>
 only if two or more nodes are reachable <i>and</i> they are not all the same type.</p>
 
 <h3>The five node types</h3>
-<p><b>Fight</b> nodes are battles. <b>Hovering any node scouts it</b> &mdash; theme, full
+<p><b>Fight</b> nodes are battles; past a mark of the Decay each carries a twist (&sect;3d). <b>Hovering any node scouts it</b> &mdash; theme, full
 lineup, and the band's damage-type identity ("Resists: Nature x3 / Soft to: Fire x2"), from
 the moment the zone is generated &mdash; and a node the heroes can no longer reach is drawn
 nearly out, so the cost of the last step is visible on the board.
@@ -376,11 +376,11 @@ applied at battle spawn) / item / random_item / revive_pct (the fallen
 return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full) / <b>rune_grant</b>
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 <b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
-other owed pick) —
+other owed pick) / <b>decay</b> (moves the Decay, &sect;3d) —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight). Adding an event is a JSON edit; adding a verb is one handler. <b>20 events</b>
-ship now. Seen events persist in the save and never repeat within a run until the pool
+ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
@@ -481,10 +481,18 @@ scrollbar, so <b>the whole zone can be read before the first step</b>. Edges are
 Cleared nodes are dim green and their edges gold; the nodes the heroes may step onto wear their
 full type colour, are larger, and are the only ones clickable; the road ahead recedes grey;
 and <b>a node this route can no longer reach is drawn nearly out</b>, which is the only way a
-player sees what the last step cost. Also on screen: gold, the interactive potion inventory
+player sees what the last step cost. Also on screen: gold, the Decay's meter on the top right (&sect;3d), the interactive potion inventory
 (§3c), and the burger menu (Restart Run / Glossary / Quit to Main Menu / Quit to Desktop).
 There is no roster button and no separate roster screen.</li>
 </ul>
+
+<h3>3d. The Decay &mdash; one clock for the whole run</h3>
+<p><b>The Decay is the run's clock</b>, from the first step to the end boss, and nothing resets it between zones: a road walked slowly early is darker later. The Decay holds 100, with marks at 25, 50 and 75; every step on the map adds 2, a won fight adds 1 more for every 10 turns it ran past 60, the mini-boss's fall takes off 5 and a zone boss's 10, Ward the Road takes off 10 for 40 gold, and past each mark an event's gold costs and harms grow by 25%.
+A step is any node, a merchant, a blacksmith or an event as much as a fight; a fight's turns count every unit's turn, and only a won fight books them. The end boss pushes nothing back: the run ends there.</p>
+<p><b>Past each mark, every ordinary fight carries a twist with no reward</b>: one modifier drawn from the bargain deck (&sect;3a) &mdash; severity 1&ndash;2 past the first mark, up to 3 past the second, up to 4 past the third; never severity 5 and never Ambushed. <b>Never two at once</b>: an elite and the mini-boss fight the bargain they were dealt, and a boss takes none (on Ruin the mini-boss and every boss keep their fixed one, &sect;2). The battle's strip names a twist the Decay laid <b>THE DECAY</b>, and its hover says it pays nothing.</p>
+<p><b>Past each mark, events turn grimmer</b>: every gold cost and every harm an event deals grows by a quarter for each mark passed (half again past the second, three quarters past the third), and a gold requirement grows with the cost it guards. The choice shows the grown figure, and the event says that the Decay presses on it. Good outcomes stay the same, and a loss of maximum health or an item taken is not a harm that grows.</p>
+<p><b>What pushes it back</b>: the mini-boss and the zone bosses as they fall; <b>Ward the Road</b> at the Peddler (&sect;8); and three events, each with a choice that lowers it at a cost &mdash; the Withered Shrine (40 gold), the Blood Altar (every hero 15% of its maximum health, as a blow) and the Cursed Idol (every hero 5% of its maximum health); past a mark the first two costs grow as every event's do. The Decay is the same on every rung, Wanderer's included: a rung's own twist (&sect;2) and the Decay's are two things. It is not the dormant status called Decay in the status table, which nothing in the game applies.</p>
+<p><b>Its meter stands on the map's top right</b>: a bar with its three marks drawn on it and its count out of 100; its hover states the rule.</p>
 
 <h2>4. Combat System</h2>
 <h3>4.1 Initiative timeline</h3>
@@ -924,7 +932,7 @@ next turn — and the stacks SURVIVE the blast. Joined with a Stun it makes a Re
 or casting its helpful magic on the hero side instead. A boss REFUSES it until Broken —
 the Break meter is the key.</td></tr>
 <tr><td>Decay</td><td>Rotting: takes 10 Break damage at the start of each turn (nothing in
-the game applies it at present).</td></tr>
+the game applies it at present). Not the run's clock of the same name (&sect;3d).</td></tr>
 <tr><td>Bewitched</td><td>Charmed: basic-attacks its own allies, Dazing them with every
 strike (Occultist's Bewitch, 3 turns). A boss REFUSES it until Broken.</td></tr>
 <tr><td>Mass Hysteria</td><td>Strikes a fellow with DOUBLE Break damage on its next turn,
@@ -2889,6 +2897,7 @@ four types in the four slots a zone-1 pouch holds (&sect;3c). The Defense Potion
 included, and the slot comes free with it. <b>A sale is always a loss</b>, or the shop becomes a free
 locker and the slot cap stops meaning anything. A sale pays on an emptied slot too, and pays the
 same: the slot is what is being sold.</li>
+<li><b>Ward the Road:</b> the Peddler lowers the Decay by 10 for 40 gold, discounts included, once a visit (&sect;3d). The button stands on the right of the top band, beside the gold count, and it is greyed, its reason on its hover, while the Decay stands at 0, while the gold is short, or once the road here is warded.</li>
 <li><b>Slots are a second currency.</b> With 4&ndash;6 slots the merchant asks what you will give up. <b>Cursed Visage</b> and <b>Resonating Hourglass</b> are <b>shop-only and never drop</b>, so what they
 cost is what they are worth; the <b>Cleansing Draught</b> is in the loot pool at a light weight.</li>
 <li><b>The blacksmith &mdash; the gold sink</b>. <b>A blacksmith consumes no slot.</b> It sells
@@ -3164,7 +3173,7 @@ Constitution, resistances) pay only the hero holding them, and say
 an event's is handed at the next arrival. One hero may hold several, and keeps each for the run; a hero card's tooltip
 names what he holds. <b>The other thirteen pay every hero</b> and are handed to nobody: the purse, the pouch, the shop,
 the elite's spoils, the victory's gold, heal and Mana, a fallen hero's recovery and Bottled Storm's floor.
-`Run.relic_holders` keeps who holds what (the run save, v17); a holder is made only through `Run.hand_relic`.
+`Run.relic_holders` keeps who holds what (kept in the run save); a holder is made only through `Run.hand_relic`.
 <br><b>WHAT A RELIC IS FOR, versus a talent and a rune.</b> A relic sets up the
 RUN, a talent changes what every hero of a CLASS does inside a fight, and a rune is the one
 layer that can be tied to a SPEC. <b>No permanent layer is spec-specific.</b> A relic is chosen
@@ -3469,7 +3478,7 @@ the rest &mdash; with The Rite's count beside it, falling from 4 on each healer'
 beside it (STATIC CHARGE 0/3); hover the row for the combo's rule. The bodies it works through each wear its chip (&sect;9).
 <b>The fight's modifier stands in a strip of its own</b>,
 at the top of the screen between the turn strip and the combat log: <b>BARGAIN</b> when the heroes bought its terms at the
-offer, <b>IMPOSED</b> when Ruin's road laid it on a node a route cannot duck, then <b>one chip in the modifier's own
+offer, <b>IMPOSED</b> when Ruin's road laid it on a node a route cannot duck, <b>THE DECAY</b> when the Decay laid it on an ordinary fight past one of its marks, with no reward (&sect;3d), then <b>one chip in the modifier's own
 letters</b> (no other chip in the game shows them), its <b>severity pips</b> as the offer card draws them, and its name; hover
 the chip or the name for its severity and its rule. It wears none of the game's four marks &mdash; it is not a decision, an
 upgrade, a rune or a thing paying nothing &mdash; and is marked instead by the offer card's own tint and pips. Chipped: the Crest's rune, a

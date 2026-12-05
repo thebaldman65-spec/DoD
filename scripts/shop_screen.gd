@@ -1,5 +1,6 @@
 # Shop node: spend gold on consumables and class runes (run-long ability
-# and stat modifiers, one copy each).
+# and stat modifiers, one copy each), and on Ward the Road, which lowers the
+# Decay once a visit (BATCH LC, `Run.ward_the_road`).
 #
 # BATCH HK §3 — THE PEDDLER BUYS AND SELLS (ruled). A rune is 150g (the data's
 # price, read at `Run.rune_price`) and goes into the BAG, never onto a hero —
@@ -120,6 +121,22 @@ func _draw_screen() -> void:
 	gold_label.size = Vector2(1280, 24)
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(gold_label)
+
+	# ── BATCH LC — WARD THE ROAD: the Decay lowered for a price, once a visit ──
+	# The one door is `Run.ward_the_road`; a greyed button says why (`Run.ward_refusal`). On the top band's right, clear of
+	# the gold line, the title and the rune column's header below it.
+	var ward := Button.new()
+	ward.text = "Ward the Road — %dg   (the Decay -%d)" % [Run.decay_ward_price(), Run.DECAY_WARD]
+	ward.custom_minimum_size = Vector2(WARD_W, 32)
+	ward.position = WARD_POS
+	ward.add_theme_font_size_override("font_size", 13)
+	var ward_why: String = Run.ward_refusal()
+	ward.tooltip_text = "Lower the Decay by %d, once a visit. It stands at %d of %d.%s" % [
+		Run.DECAY_WARD, Run.decay, Run.DECAY_MAX, ("\n\n" + ward_why) if ward_why != "" else ""]
+	ward.disabled = ward_why != ""
+	ward.set_meta("ward_the_road", true)
+	ward.pressed.connect(_ward_the_road)
+	add_child(ward)
 
 	# Consumables column.
 	#
@@ -385,6 +402,19 @@ func _hero_label(idx: int) -> String:
 # Peddler's Lodestone and kin: every listed price honors the discount.
 func _price(base: int) -> int:
 	return maxi(int(round(base * (1.0 - Run.relic_add("shop_discount")))), 1)
+
+
+# BATCH LC — Ward the Road's place on the top band, and its press (the one door decides; a refusal costs nothing).
+const WARD_POS := Vector2(920, 84)
+const WARD_W := 340
+
+
+func _ward_the_road() -> void:
+	if not Run.ward_the_road():
+		return
+	_sell_pending = ""
+	_rune_sell_pending = ""
+	_draw_screen()
 
 
 func _buy_item(id: String) -> void:

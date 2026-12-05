@@ -114,6 +114,15 @@ static var upgrade_taken := 0     # mini-boss ability upgrades resolved
 # now, not dealt onto the board.
 static var merchants_seen := 0
 static var events_seen := 0
+# BATCH LC — THE DECAY in a sim: the clock at each run's end (summed, and the highest), the twists it armed, the wards the
+# bot bought, the event choices that pushed it back, and the points long fights earned (before the clamp at the cap). Counted, so the report says the
+# system ran; no figure here is a balance reading.
+static var decay_end_sum := 0
+static var decay_end_max := 0
+static var decay_twists := 0
+static var decay_wards := 0
+static var decay_event_pushes := 0
+static var decay_long_points := 0
 # Batch BK §3: the gold sink, split by how it FAILS — no gold is a pricing
 # problem, nothing eligible is a pool problem, and the two want different
 # fixes. `blacksmiths_seen` counts nodes WALKED, not nodes dealt.
@@ -418,6 +427,8 @@ static func walk_to_next_fight(run: Node) -> bool:
 		run.encounter = {"type": ty, "enemies": warband,
 			"theme": node.get("theme", "Warband")}
 		run.arm_fixed_modifier(ty)  # BATCH BM §5: rung 3's second twist
+		if run.arm_decay_twist(ty) != "":  # BATCH LC — the Decay's twist, the map's own door
+			decay_twists += 1
 		return true
 	return false  # unreachable: the loop only leaves through a return
 
@@ -629,6 +640,13 @@ static func _sim_take_drop(run: Node) -> void:
 
 
 static func _shop_visit(run: Node) -> void:
+	# BATCH LC — ward once, through the Peddler's own door, when the Decay stands at a mark and the purse clears the reserve
+	# after the price (a POLICY, DV43): the player may ward at any count.
+	if run.decay_mark() > 0 and run.gold - run.decay_ward_price() >= GOLD_RESERVE:
+		var ward_price: int = run.decay_ward_price()
+		if run.ward_the_road():
+			_run_gold_spent += ward_price
+			decay_wards += 1
 	var heal_price := _price(run, int(run.ITEM_PRICES["health"]))
 	for m in run.party:
 		if float(m["hp"]) / float(m["max_hp"]) < 0.5 \
@@ -769,13 +787,34 @@ static func _resolve_event(run: Node) -> void:
 		return
 	run.seen_events.append(id)
 	event_counts[id] = int(event_counts.get(id, 0)) + 1
-	for choice in Events.config(id).get("choices", []):
+	# BATCH LC — every choice read as the Decay makes it (`Events.choice_now`, the screen's door: no divergence, the player's
+	# price). Past a mark, an open choice that lowers the Decay first (a POLICY, DV43); otherwise the first open choice.
+	var choices: Array = []
+	for c in Events.config(id).get("choices", []):
+		choices.append(Events.choice_now(run, c))
+	if run.decay_mark() > 0:
+		var pushes: Array = []
+		for c in choices:
+			if Events.requires_met(run, c.get("requires", {})) and _lowers_decay(c):
+				pushes.append(c)
+		if not pushes.is_empty():
+			decay_event_pushes += 1
+			choices = pushes
+	for choice in choices:
 		if Events.requires_met(run, choice.get("requires", {})):
 			for fx in choice.get("effects", []):
 				Events.apply(run, fx)
 			# BATCH KD — a relic the event granted is handed now, as the player's next arrival would hand it.
 			hand_owed_relics(run)
 			return
+
+
+# BATCH LC — whether a choice lowers the Decay (the bot's policy, DV43).
+static func _lowers_decay(choice: Dictionary) -> bool:
+	for fx in choice.get("effects", []):
+		if String(fx.get("effect", "")) == "decay" and float(fx.get("amount", 0.0)) < 0.0:
+			return true
+	return false
 
 
 # Called after _spawn_units: measure both sides AS SPAWNED — talents, node
@@ -871,6 +910,9 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 	# a hero (`Run.claim_reward`), answered with the elite's below.
 	var owed_before := _owed_runes(run)
 	var bargain: Dictionary = run.claim_reward()
+	# BATCH LC — the Decay's door, as the battle's victory asks it: the long fight, then a boss's push-back.
+	decay_long_points += int(run.decay_long_fight_points(int(battle._turns_taken)))
+	run.decay_after_victory(node_type, int(battle._turns_taken))
 	var answering: Array = _newly_owed(run, owed_before, "bargain")
 	var merchant_owed: bool = bool(bargain.get("shop", false))
 	var run_over := false
@@ -982,6 +1024,8 @@ static func _finish_run(run: Node, battle, done: bool) -> void:
 	# gold + income, net of event losses), so earned = spent + unspent.
 	gold_spent += _run_gold_spent
 	gold_unspent += run.gold
+	decay_end_sum += int(run.decay)  # BATCH LC
+	decay_end_max = maxi(decay_end_max, int(run.decay))
 	gold_earned += run.gold + _run_gold_spent
 	for id in run.items:
 		items_left += int(run.items[id])
@@ -1599,6 +1643,10 @@ static func _print_report(battle) -> void:
 	# run) rather than against a per-fight chance.
 	print("Merchants met: %.2f/run walked + %.2f/run bought with a bargain   Events: %.2f/run" % [
 		merchants_seen / runs, merchants_bought / runs, events_seen / runs])
+	# BATCH LC — the Decay ran: where the clock ended, what it armed, what pushed it back.
+	print("The Decay: %.1f at a run's end (highest %d)   twists armed %.2f/run   wards %.2f/run   event push-backs %.2f/run   long-fight points %.2f/run" % [
+		decay_end_sum / runs, decay_end_max, decay_twists / runs, decay_wards / runs, decay_event_pushes / runs,
+		decay_long_points / runs])
 	# §3: the gold sink, and the number this batch was written for. Split by
 	# how a visit failed — no gold and nothing eligible want different fixes.
 	var smith_conv := 0.0
