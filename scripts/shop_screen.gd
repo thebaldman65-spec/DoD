@@ -138,6 +138,23 @@ func _draw_screen() -> void:
 	ward.pressed.connect(_ward_the_road)
 	add_child(ward)
 
+	# ── BATCH LD — TREAT A WOUND: the oldest wound of the hero carrying the most, as often as the gold allows ──
+	# The one door is `Run.treat_wound`; the button names whom and which before it is pressed, and a greyed one says why
+	# (`Run.treat_refusal`). On the top band's left, mirroring Ward the Road on its right.
+	var treat := Button.new()
+	var treat_who: String = Run.treat_words()
+	treat.text = "Treat a Wound — %dg%s" % [Run.wound_treat_price(), ("   (%s)" % treat_who) if treat_who != "" else ""]
+	treat.custom_minimum_size = Vector2(TREAT_W, 32)
+	treat.position = TREAT_POS
+	treat.add_theme_font_size_override("font_size", 13)
+	var treat_why: String = Run.treat_refusal()
+	treat.tooltip_text = "Treat one lasting wound: the oldest wound of the hero\ncarrying the most, the first in the line-up on a tie.%s" % [
+		("\n\n" + treat_why) if treat_why != "" else ""]
+	treat.disabled = treat_why != ""
+	treat.set_meta("treat_a_wound", true)
+	treat.pressed.connect(_treat_a_wound)
+	add_child(treat)
+
 	# Consumables column.
 	#
 	# BATCH CT: EIGHT ITEM TYPES, NOT FIVE, AND THE OLD PITCH DOES NOT HOLD THEM.
@@ -411,6 +428,19 @@ const WARD_W := 340
 
 func _ward_the_road() -> void:
 	if not Run.ward_the_road():
+		return
+	_sell_pending = ""
+	_rune_sell_pending = ""
+	_draw_screen()
+
+
+# BATCH LD — Treat a Wound's place on the top band, and its press (the one door decides; a refusal costs nothing).
+const TREAT_POS := Vector2(20, 84)
+const TREAT_W := 380
+
+
+func _treat_a_wound() -> void:
+	if not Run.treat_wound():
 		return
 	_sell_pending = ""
 	_rune_sell_pending = ""

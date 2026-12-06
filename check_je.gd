@@ -181,6 +181,9 @@ func _new_run(relics: Array) -> void:
 	_run.pending_rune_drops = []
 	_run.party_runes = []
 	_run.items = {}
+	# BATCH LD: the hero who falls is seated at the wounds' limit with three that cut no health, so a won fight's draw adds
+	# none and the floor read here is the one the return wrote (a Deep Gash would rescale his maximum after it).
+	_run.party[FELL]["wounds"] = ["hand", "hand", "hand"]
 
 
 func _heroes(s: Node) -> Array:

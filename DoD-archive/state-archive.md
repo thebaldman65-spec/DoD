@@ -17,6 +17,128 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LD — 2026-12-05, FROM `docs/state.md` AS LC LEFT IT (`45a320d`)
+
+*Four whole blocks, LA's, KZ's, KY's and KT's RULINGS OWED, all settled, their readings the designer's to reverse from here, and KT's parked wait carried into KR's item 0: what is closed, for room. The state stood 2.28 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LD.md`). Each one's way back stands in it.*
+
+### ~~LA's RULINGS OWED~~ — **ALL SETTLED: THE OVERRUN BUILT AT LA; LA's SIX READINGS TAKEN; ARCHIVED AT LD FOR ROOM** — *its heading as it stood:* **THE OVERRUN BUILT (THE DESIGNER's *ELITES AND ZONE BOSSES* AND *FLAT 90*); THE WARBAND's FOURTH SPEND; SIX READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_LA.md` in LA's work folder); the working, `docs/reports/LA.md`. Balance stays parked (KR's item 0).
+
+1. **THE OVERRUN, BUILT (LA §1)**: the four elites (the Antlered Huntmaster, the Orc Chief, the Rimeclad Warlord, the Drowned
+   Thane) and the four zone bosses (the Withered Warden, the Ash-Wrought Tyrant, the Icewrought Titan, the Bone Shepherd) hold one
+   beside their own spend. Once a body of the caller's warband has fallen it buys the Overrun once a fight, free beside its own
+   action, and its zone's own small body — a Thornling, an Orc Whelp, a Frostbitten Thrall or a Grave Husk — takes the fallen one's
+   place at the back of the turn order, as strong as any body in that fight. The fallen one is gone for good; the new one's death
+   counts like any other. The designer's *Elites and zone bosses* and *Flat 90* (always 90 Malice, provisional until balancing).
+   JK's ruling 1 (accepted at JL §0), held unbuilt from JK until now, is built.
+
+LA's readings, each the designer's to reverse:
+2. **IN THE FALLEN BODY's PLACE**: the new body takes its index in the warband, its spot and its plate, so the field needs no
+   seventh slot and no neighbour moves; the fallen body is hidden and kept, never freed, so whatever still names it stays valid,
+   and it leaves the warband, so no pick, Raise, neighbour or loop reaches it again. **Else**: a seventh slot past the six.
+3. **THE RAISE FIRST, THE LESSER BODY**: a caller that can raise (the Bone Shepherd) asks its Raise first; the Overrun fills the
+   fallen body with the least maximum health, and a body a declared Raise reaches for is never filled, nor the reverse — a
+   Raise the caller can make keeps the most valuable corpse. **Else**: the Overrun first, or into the greatest body.
+4. **ONCE A CALLER, ONE AT A TIME**: *once a fight* is read per caller, so two callers in one warband may each call one; a
+   second caller declares none while another's is declared. **Else**: once a warband a fight.
+5. **AS STRONG AS THE OPENING's, BY ONE FUNCTION**: *as strong as any body in that fight* is the opening's own scaling — the
+   zone's and the slot's, the stage's — so the opening now fields every body through `_field_enemy`, which the Overrun calls;
+   the bargain laid on the fight is stamped on it, the runes' two flags (Long Fuse, Deep Cold) are copied off the body it
+   replaces — the opening stamped that body, and the wearer may have fallen since — and Rootbound is taken again; a Rally or
+   an Entrench already running stays on the bodies it was laid on. **Else**: the kind's bare figures, or the runes asked again
+   of whoever stands, or a running Rally laid on the new body.
+6. **ITS FIRST TURN AFTER EVERY UNIT WAITING, AND IT DECLARES AT ONCE**: *at the back of the turn order* is read as after the
+   latest unit already waiting, heroes and companions included — the caller's own next turn is not yet set while it acts, so
+   it may come either side; under Outpaced, whose spans put the warband first, that is the next span, and under Ambushed it is
+   not held, as no body of the warband is; its plate shows its declaration from the moment it joins. **Else**: a basic swing after the call, as a raised body's.
+7. **ONE CARD ON ALL EIGHT, NAMING NO BODY**: `check_kh` and `check_kg` hold the elites' moves equal to the Orc Chief's, key by
+   key, so the card says *a fresh body of its zone* and the combat log names the body as it joins. **Else**: each card names its
+   body, and the two gates read the Overrun apart.
+
+### ~~KZ's RULINGS OWED~~ — **ALL SETTLED: RECKONING BUILT AT KZ; KZ's SEVEN READINGS TAKEN; ARCHIVED AT LD FOR ROOM** — *its heading as it stood:* **RECKONING BUILT (THE DESIGNER's *THE BILL COMES DUE*); EVERY DESIGNED CONJUNCTION BUILT; SEVEN READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KZ.md` in KZ's work folder); the working, `docs/reports/KZ.md`. Balance stays parked (KR's item 0).
+
+1. **RECKONING, BUILT (KZ §1)**: Ruin and Stunned on one body join; as it forms, its Ruin is primed whatever its count, so the
+   Old Gods' blast goes off at the start of its body's next turn, and the stacks stay. The designer's *The bill comes due*, on
+   *Yes, Reckoning next*: every Warrior's Pommel Strike and every Hunter's Snare Trap make it. HS §4's five are all built.
+
+KZ's readings, each the designer's to reverse:
+2. **THE CHIP IS `Rn`**: the plan's `Rk` is Black Rot's (HU §4: no two statuses share letters). **Else**: the designer's letters.
+3. **ONCE, AS IT FORMS**: a Ruin primed already is not primed again, nor a Reckoning's at its tenth stack (one primer, one
+   blast), and with no Occultist standing none is laid — `_gain_ruin` lays nothing then either, and a primer with nobody to
+   answer it fizzles at the blast. **Else**: lay it anyway, so a revived Occultist's blast still comes.
+4. **THE PRIMER IS THE RUIN's OWN**: laid as a tenth stack lays it, with no source, so it is no hero's landing (Sanctity does not
+   lengthen it; IL §1 keeps it apart). Downwind carries no primer either way: its carry reads afflictions only. **Else**: the
+   completing hero's landing, which Sanctity then lengthens.
+5. **A TRAP's RECKONING BLASTS AS IT SPRINGS**: a spring lays its Stun after the turn start read the primer, and the lost turn
+   ticks a one-turn primer away, so the turn start reads it again below the springs (`_spring_primer_blast`; Suffering's reason,
+   BU) and the blast lands on the turn the Stun costs; one Suffering's drip forms, above the first read, blasts there too. **Else**: the primer outlives the lost turn and blasts at the next.
+6. **ONE RULE, EVERY STUN**: a Seize's Stun on a lone Ruin makes a Reckoning too, and Transference onto a Stunned body makes a
+   primed one there; Stunned is in no other conjunction's table, which is the designer's condition. Nothing lays a Ruin on a hero,
+   so only an enemy carries one.
+7. **THE RITE TAKES IT WHOLE, PRIMER AND ALL** (FOUND AT HT's *second id read*, closed): it asks for a composition holding Ruin
+   too. No kind carries the rite since KJ, so this is dormant.
+8. **THE LABEL**: Pommel Strike (its field), Counter Time, Snare Trap (beside Foxglove), Snare Line, Deadfall and Savage Sweep (an Aper's third charge) name Reckoning for its Stun; Bewitch, Covenant of Ash, Suffering, Transference and Anointing for its Ruin. The Ruin Wrath of the Old Gods marks beside every affliction its holder lays is the engine's, not
+   a card's (KV's reading 3, archived at LC): Hex of Ruin carries no label, and the census seats the engine off the caster (`check_kv` §2d proves
+   the hold both ways). **Else**: label every card an Occultist holding the engine casts.
+
+### ~~KY's RULINGS OWED~~ — **ALL SETTLED: FOXGLOVE BUILT AT KY; KY's EIGHT READINGS TAKEN; ARCHIVED AT LD FOR ROOM** — *its heading as it stood:* **FOXGLOVE BUILT (THE DESIGNER's *VENOM BUILDS*); EIGHT READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_KY.md` in KY's work folder); the working, `docs/reports/KY.md`. Balance stays parked (KR's item 0).
+
+1. **FOXGLOVE, BUILT (KY §1)**: Poison and Mocked on one body join; at the start of each turn of the hero who made it — on its
+   bearer's own pass, after its Poison ticks, where no such hero stands — its Poison gains one stack. The designer's *Venom
+   builds*, on the design pass *Yes, Contagion next* opened: every Warrior's Mocking Blow and every Hunter's Snare Trap make it.
+
+KY's readings, each the designer's to reverse:
+2. **THE NAME, *FOXGLOVE***: *Contagion* is the reserved space's own word (HT §3a); a hunter's plant and a heart poison, with no
+   name in the game near it (`check_ky` §7). **Else**: the designer's name.
+3. **THE STACK ONLY** (the blocks' reader's H2): the stack leaves the Poison's timer where it stands, as Cocktail's stacks do, so a
+   Foxglove ends with the shorter of its two. **Else**: the timer refreshed to the longest it was given (Fester's grow) — under a
+   battle-long Mocked (Vendetta's) a Foxglove would then stand all fight, a stack a round.
+4. **SNARE TRAP IS LABELLED**: its Poison is its own spring's, at its victim's next turn start, with no other card; the spring is
+   its own function since KY (`_snare_spring`, moved from `_run_battle` word for word), so the census springs it. **Else**:
+   unlabelled, as a delayed lay.
+5. **VENOM COATING FEEDS NOTHING** (as KX's reading 5 ruled Mass Hysteria's, archived at LC): its Poison rides the Hunter's later strikes,
+   not its cast; not labelled. **Else**: label it and drive a strike out in the census.
+6. **THE STACK IS NO LANDING**: it passes no door — no snapshot, no Creeping Death, no Downwind, no Sanctity — and ticks at the
+   Poison's standing tick, as Cocktail's does. `TICK_GROW` is a tuning handle, parked.
+7. **ONE RULE, ONE BODY**: nothing lays a Mocked on a hero, so only an enemy carries one today; a companion's Mocked names its
+   hunter, so that path needs nothing. A Blood in the Water body's chip says its warband ignores the taunt (KN's words, kept).
+8. **THE LABEL**: Mocking Blow, Eye of the Storm and Vendetta (their handlers' taunts), Call of the Wild (the bodiless Guardian's
+   Roar it fires — the census found it, not the reading), Shrapnel Charge, Loaded Shot's Perfect, Stalking Horse's cycle and Snare
+   Trap's spring, and Summon Ursus and Call the Wilds (an Ursus's arrival roar) and Bestial Wrath (a standing Ursus's drag) —
+   the census's Beastmaster board found these three (`check_kv` §2c) — by the table; Explosive Shot by its field.
+9. **SUMMON COMPANION CARRIES NO LABEL** (the new text's reader's H1): its cast opens a picker the census cannot drive, and the
+   Ursus the picker calls is Summon Ursus's call, built in `battle._summon_choice` by `Classes.companion_call`, which is
+   labelled; the glossary's *a companion that lays one at its call* reads wider. **Else**: label it Foxglove too, held by a
+   drive through the picker.
+
+### ~~KT's RULINGS OWED~~ — **ALL SETTLED: THE DESIGNER's PICK BUILT AT KT; KT's SEVEN READINGS TAKEN, ITS PARKED WAIT CARRIED INTO KR's ITEM 0; ARCHIVED AT LD FOR ROOM** — *its heading as it stood:* **THE DESIGNER's PICK BUILT (*HEED THE EDICT*); SEVEN OF KT's OWN READINGS, TAKEN, AND ONE FIGURE PARKED**
+The designer's words (`RECORD_KT.md` in KT's work folder); the working, `docs/reports/KT.md`. Balance stays parked (KR's
+RULINGS OWED, item 0).
+
+1. **THE HOLLOW CROWN's QUESTION, ANSWERED (*"Heed the Edict (Recommended)"*) AND BUILT AT KT §1**: Royal Edict, cooling 3,
+   stands from its cast until the Crown's next turn; under it each ability a hero uses but the basic attack costs that hero 15%
+   of its maximum health; a display chip no dispel lifts (the option's figures, as shown).
+2. **ITS WAIT IS PARKED**, a figure no answer gave: the initiative the move costs, which sets how long the Edict stands before the
+   Crown's next turn — Regalia's 3.0, its sibling self-cast's, until balancing opens.
+
+KT's readings, each the designer's to reverse:
+3. **A TAUNT DOES NOT HOLD IT BACK**: the Crown issues its Edict under a taunt, ahead of every support — KL's shape for Blood in
+   the Water — so a taunt answers its blows, not its question. **The alternative**: a taunted Crown strikes, and a Warrior's
+   Mocking Blow stops every Edict. **Reversing it**: `battle._edict_issue`'s call, moved below the taunt's skip.
+4. **THE PRICE NEVER FELLS A HERO** (Branded's idiom): a hero with less pays down to 1. **The alternative**: the toll can fell.
+5. **A CAST IS BRANDED's CAST**: a counter, a free copy, a gated Sloppy and an item pay nothing; Twin Hunt's and Snap Shot's free
+   casts pay; the Sharpshooter's presses are his basic; a companion pays nothing; a Branded hero pays both.
+6. **A BREAK OR A STUN THROWS A DECLARED EDICT AWAY UNSPENT**, unlike the Tyrant's Verdict: it is declared again at once; a
+   standing Edict ends only at the Crown's next turn or its fall.
+7. **IT COMES FIRST**: whenever it is ready and none stands, ahead of Regalia, so the Crown opens with it.
+8. **THE BOT HEEDS IT** (KT §2; a POLICY, DV41): its basic attack at its mark while an Edict stands, so its Cleric heals nobody then.
+9. **IT COMES AT EVERY RUNG**: the option named no rung, so the Edict carries no rung tag. **The alternative**: a rung tag, as
+   Sundering Decree's and The Long Dark's.
+
+---
+
 ## ARCHIVED AT LC — 2026-12-05, FROM `docs/state.md` AS LB LEFT IT (`0962e7b`)
 
 *Six whole blocks, KX's, KW's, KV's, KU's and KS's RULINGS OWED, all settled, their readings the designer's to reverse from here, and THE CLASS MERGE, every step of its running order done: what is closed, for room. The state stood 1.27 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LC.md`). Each one's way back stands in it.*

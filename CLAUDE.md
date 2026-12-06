@@ -1652,7 +1652,8 @@ questions now; `can_equip`, `equipped_learned` and `Profile.equip_cell` are dele
   older build drops on its next save. **The refusal costs more than the misreading**: `save` is a no-op while refused,
   so a bump would turn a cosmetic *3 of 2 slots filled* into a session that cannot be saved. **GH MOVED NO
   VERSION**: a fight's losses are written to `hp`, `mana` and `items`, which v13 already carries, and
-  to one member key, `companions_standing`, riding the party dict the way `bm_equipped` does.
+  to one member key, `companions_standing`, riding the party dict the way `bm_equipped` does. **Nor did LD**: a hero's
+  lasting wounds are one more member key, `wounds`, guarded at the load.
 · **DELETED, NOT ZEROED** (each pinned ABSENT in test_batch_bm): `Run.award_talent_points`,
   `Run.award_spec_point`, `member["talent_points"]`, `member["talent_flex"]`,
   `Talents.can_learn`, `Talents.purse_for`, `Talents.points_spent`, `MAX_PER_ROW`, the events
@@ -1755,7 +1756,7 @@ prices, elite spoils, and the clearing heal for a hero left down. **NOT ONE RELI
 read site of `relic_add` / `relic_dict` — and since KD `hero_relic_add` / `hero_relic_dict`, read in `_spawn_units` alone —
 which land in `_spawn_units`, `_check_end`,
 `new_run`, `award_gold`, `claim_reward`, `victory_heal_pct`, `fallen_heal_pct`, `clearing_heal_note`, the price functions (`draft_price`,
-`blacksmith_price`, `rune_price`, and the shop's and RunSim's `_price`) and RunSim's `on_battle_end`. And the header's own
+`blacksmith_price`, `rune_price`, `decay_ward_price`, `wound_treat_price`, and the shop's and RunSim's `_price`) and RunSim's `on_battle_end`. And the header's own
 *"NEEDS PLUMBING (declared out for now)"* list — on-kill and per-turn procs, revive-on-death,
 enemy-side auras, DoT-tick and Break-damage multipliers — **is precisely the in-combat category.**
 A talent counter, by contrast, is a `BattleUnit` field read inside `battle.gd`'s combat math, and
@@ -3951,7 +3952,7 @@ five reachable at once.
 ## STANDING RULE — A FALL STAYS INSIDE ITS FIGHT (Batch JD §0.1, ruled by the designer)
 > **THE FALL DOES NOT LAST. A HERO WHO FALLS WALKS OUT AT THE 20% FLOOR. THE BASE CLEARING HEAL PASSES HIM BY, AND EVERY RELIC THAT ADDS TO IT REACHES HIM.**
 
-**The body does not outlast its fight; what it cost does.**
+**The body does not outlast its fight; what it cost does — and since LD so does a lasting wound (the last bullet).**
 - **THREE REASONS, IN THE ORDER THAT DECIDED IT.** Only two of the seven things the question priced needed a fall that lasts, the Cairn and the map's Revive Potion; the other five needed a
   figure named. Those two would have cost every grade and every completion figure in the project, each measured with heroes returned after every won fight. And the rate says who a heavier
   ruling lands on: a fall is rare where a run finishes and common where it does not, so a lasting fall is a penalty aimed at parties already losing, and falls would breed falls (the floor
@@ -3976,6 +3977,19 @@ five reachable at once.
 - **A WEIGHT GATES FREQUENCY AND A REQUIREMENT GATES RELEVANCE. DO NOT GATE TWICE (JE §0.4, the designer's).** A boon that needs a specific thing to have just happened carries a high weight
   inside that condition. The Cairn stands at the pool's top weight for that reason: at its old weight it was drawn 3 times in 240 runs, and a beat that rare is a rumour.
   **A REQUIREMENT ABOUT THE PARTY's SHAPE IS KNOWN WHEN THE PLAYER PICKS, AND THE PLAYER CHOSE INTO IT, SO ITS WEIGHT IS DOING HONEST WORK. A REQUIREMENT ABOUT WHAT JUST HAPPENED IS NOT CHOSEN AND FIRES RARELY, AND THAT IS THE ONE *DO NOT GATE TWICE* IS FOR (JF §0.4, the designer's).** The Old Trapper's Camp and the Humming Obelisk each need a spec in the party, and both stay at 8.
+- **A FALL NOW LEAVES A LASTING WOUND (LD, the designer's pick of *Lasting wounds*, 5 December).** The floor, the base
+  heal passing him by, every relic reaching him and the zone bosses' restore stand. What no longer holds is that nothing of
+  a fall outlasts its fight: a hero still down when a fight is won also takes one wound, drawn at `Run.wound_the_fallen`
+  right after the return at both victory sites and read off `BattleUnit.FELL_LAST_FIGHT`, so a hero raised inside the fight
+  takes none, as JE §0.5 rules for the mark. **So a Deep Gash he carries also lowers the maximum he opens the next fight
+  against**, beside the base heal; **JE §0.1's *the same thing every time* holds for the health and not for the wound** — its
+  kind is drawn, and a fourth fall draws none; and the end boss is fought whole in health, a hero carrying in what the third
+  zone boss left (it treats each hero's oldest). The *wound* the restore bullet above takes with the mark is the fall's lost
+  health. **Neither JD's three reasons above (two of the seven things priced needed a fall that lasts; every grade and
+  completion figure was measured with heroes returned whole; a lasting fall lands on runs already losing, and falls breed
+  falls) nor JE §0.1 were put to the designer when the system was picked**, so all four stand in LD's RULINGS OWED, beside the batch's provisional
+  figures, for the balancing pass. The treatments (the Peddler, three events, every zone boss) are the answer LD builds;
+  master §3e states the rule.
 
 ## STANDING RULE — BREAK IS A SECONDARY TAG ONLY (Batch FD §2, ruled by the designer)
 

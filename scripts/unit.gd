@@ -4541,7 +4541,8 @@ func _refresh_chips() -> void:
 # chip are in it, and no cleanse lifts either: the word is the registry, not a promise of a cleanse). A COST is a status a
 # hero's own card lays on him that harms him and that no cleanse may lift, outside that list: `PLATE_COST_IDS`, one of them
 # (Boil Over's) with no writer today. A composition
-# cuts as the worst of its ingredients. Every other status, and every display chip, is a BUFF. A debuff and a cost take the
+# cuts as the worst of its ingredients. Every other status, and every display chip, is a BUFF (but a lasting wound's chip, a
+# COST: `PLATE_WOUND_IDS`, LD). A debuff and a cost take the
 # red frame, thicker, so harm reads apart from help without colour; the hover's first word tells the two harms apart.
 # **The hero side only** — heroes and companions: on an enemy a status that is not a debuff is its own boon or the party's
 # mark (`battle.gd`'s `DISPEL_NEVER`), which this file cannot tell apart, so an enemy's plate is drawn as it was. An engine
@@ -4549,6 +4550,8 @@ func _refresh_chips() -> void:
 # id, is classed in KF's census of record (`docs/reports/KF-cuts.tsv`), which `check_kf` §1 holds to this function, so a new
 # status reds until it is classed.
 const PLATE_COST_IDS := ["berserk_risk", "formless_recoil", "threshold_lock", "overcharged", "boil_over"]
+# BATCH LD — the four lasting wounds' display chips (`battle._lay_wound_chips`): harms no cleanse lifts, drawn as costs.
+const PLATE_WOUND_IDS := ["wound_gash", "wound_hand", "wound_leg", "wound_concussion"]
 const PLATE_CUT_WORDS := {"debuff": "Debuff", "cost": "Cost", "buff": "Buff"}
 const PLATE_DEBUFF_FRAME := Color(0.93, 0.20, 0.18)
 const PLATE_BUFF_FRAME := Color(0.42, 0.88, 0.44)
@@ -4569,7 +4572,7 @@ static func status_cut(s: Dictionary) -> String:
 	var id := String(s.get("id", ""))
 	if DEBUFF_IDS.has(id):
 		return "debuff"
-	return "cost" if PLATE_COST_IDS.has(id) else "buff"
+	return "cost" if PLATE_COST_IDS.has(id) or PLATE_WOUND_IDS.has(id) else "buff"
 
 
 # BATCH IH §6 — a chip's width is its tag's at the chip's font, with a margin; never under 12.

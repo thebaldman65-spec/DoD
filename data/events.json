@@ -257,6 +257,19 @@
                 "outcome": "The water tastes of a morning from before all this."
             },
             {
+                "label": "Wash a wound in the spring (one wound treated)",
+                "requires": {
+                    "wounded": "party"
+                },
+                "effects": [
+                    {
+                        "effect": "treat_wound",
+                        "target": "party"
+                    }
+                ],
+                "outcome": "The cold water draws the rot out of an old hurt."
+            },
+            {
                 "label": "Press on",
                 "effects": [],
                 "outcome": "Clean water in a rotting wood. You trust nothing here."
@@ -405,6 +418,19 @@
                     }
                 ],
                 "outcome": "Whoever they were, they ran lighter than they planned."
+            },
+            {
+                "label": "Use the field dressings (one wound treated)",
+                "requires": {
+                    "wounded": "party"
+                },
+                "effects": [
+                    {
+                        "effect": "treat_wound",
+                        "target": "party"
+                    }
+                ],
+                "outcome": "Clean linen and a steady hand: one hurt closes."
             },
             {
                 "label": "Leave it for their ghost",
@@ -679,6 +705,19 @@
                     }
                 ],
                 "outcome": "The cairn takes their silence and hands back their breath."
+            },
+            {
+                "label": "Lay a wounded hero upon the stones (one wound treated)",
+                "requires": {
+                    "wounded": "fell"
+                },
+                "effects": [
+                    {
+                        "effect": "treat_wound",
+                        "target": "fell"
+                    }
+                ],
+                "outcome": "The stones take the wound as they once took the dead."
             },
             {
                 "label": "Carry them onward",

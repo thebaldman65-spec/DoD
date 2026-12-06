@@ -776,6 +776,10 @@ func _draw_hero_card(idx: int, at: Vector2) -> void:
 # keeps its 44-px column (expand mode before size: it drew at its texture's own size, the Berserker's
 # 64-px bust over his name and his Rage line); every label is parented before it is sized (sized first
 # it takes the default font's 22-px line); a bar's value is drawn in a bar as tall as its line.
+# BATCH LD — the wound mark's room at the badge row's right: three tags at font 12 (`check_ld` measures the widest).
+const WOUND_MARK_W := 70
+
+
 func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	var member: Dictionary = Run.party[idx]
 	var key := String(member["key"])
@@ -1027,6 +1031,25 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		badges.append("◆ %d upgrade" % owed_ups)
 	if owed_runes > 0:
 		badges.append("◆ %d rune" % owed_runes)
+	# BATCH LD — LASTING WOUNDS: a mark per wound on this row's right (`Run.WOUND_INFO`'s letters, the battle chip's),
+	# its hover naming each. A child of the card button that passes the press through, as the ↑ badge is; the badges
+	# give up its room while it shows (IH §6: nothing on a card drawn over anything else).
+	var wounds: Array = Run.wounds_of(member)
+	if not wounds.is_empty():
+		var tags := PackedStringArray()
+		for wk in wounds:
+			tags.append(String(Run.WOUND_INFO[String(wk)][1]))
+		var wmark := Label.new()
+		wmark.add_theme_font_size_override("font_size", 12)
+		wmark.text = " ".join(tags)
+		wmark.add_theme_color_override("font_color", Color(0.9, 0.42, 0.38))
+		wmark.tooltip_text = Run.wound_words(member)
+		wmark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		wmark.mouse_filter = Control.MOUSE_FILTER_PASS
+		wmark.set_meta("wound_mark", idx)
+		open.add_child(wmark)
+		wmark.position = Vector2(CARD_W - 8 - WOUND_MARK_W, 92)
+		wmark.size = Vector2(WOUND_MARK_W, 18)
 	if not badges.is_empty():
 		var badge := Label.new()
 		badge.text = "  ".join(badges)
@@ -1035,7 +1058,13 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(badge)
 		badge.position = at + Vector2(8, 92)
-		badge.size = Vector2(CARD_W - 16, 18)
+		# BATCH LD — the wound mark takes its room at the row's right, and badges too wide for what is left drop a size, as
+		# the name does — the font before the size (IA's label trap: a size set first is held to the face).
+		var badge_room: float = CARD_W - 16 - ((WOUND_MARK_W + 4) if not wounds.is_empty() else 0.0)
+		if not wounds.is_empty() and badge.get_theme_font("font").get_string_size(badge.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x \
+				> badge_room:
+			badge.add_theme_font_size_override("font_size", 10)
+		badge.size = Vector2(badge_room, 18)
 
 	# An owed pick opens the hero's own screen (ID §1: every kind is a section of it). It
 	# stays ON THE CARD in the sense that matters — the player never has to know which

@@ -44,6 +44,9 @@
 #                                          run (slots full = 40g instead)
 #   decay         {amount}                 the Decay moved by `amount`
 #                                          (BATCH LC; never grown by it)
+#   treat_wound   {target}                 one wound treated: the oldest of
+#                                          the target's hero carrying the
+#                                          most (BATCH LD, `Run.wound_to_treat`)
 #
 # TARGET SELECTORS: "party" (default) | "random" | "lowest_hp" | "fell"
 #   | "class:<warrior|mage|cleric|hunter>" — living members only, except
@@ -52,14 +55,15 @@
 #
 # REQUIREMENT CONDITIONS (event-level gates selection, choice-level
 # greys the button): min_gold, max_gold, zone_slot [slots], zone [zone ids],
-# has_item {id}, spec_in_party [spec ids], fallen_hero (bool), fell_last_fight (bool).
+# has_item {id}, spec_in_party [spec ids], fallen_hero (bool), fell_last_fight (bool),
+# wounded (a target selector: a hero it selects carries a wound — BATCH LD).
 class_name Events
 
 const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
-	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay"]
+	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound"]
 
 # §4's own worked example — "health for a rune" — needs a rune the event can
 # hand over, and nothing in the vocabulary could hand one over. ONE new verb,
@@ -226,6 +230,11 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 		if bool(req["fell_last_fight"]) != any_fell:
 			return "Needs a hero left down by the last fight." if bool(req["fell_last_fight"]) \
 				else "Needs every hero standing when the last fight ended."
+	# BATCH LD — A TREATMENT GREYS UNTIL IT HAS A WOUND TO TREAT: the value is the choice's own target selector, so a
+	# choice that treats a hero who fell asks whether a hero who fell carries one.
+	if req.has("wounded") and run.wound_to_treat(_targets(run, {"target": String(req["wounded"])})).is_empty():
+		return "Needs a hero carrying a wound." if String(req["wounded"]) != "fell" \
+			else "Needs a hero left down by the last fight who carries a wound."
 	return ""
 
 
@@ -241,6 +250,7 @@ static func _slot_listed(slots: Array, slot: int) -> bool:
 # `Run.decay_event_mult()`, a `min_gold` grows with its cost, and the figure the label states is rewritten to the grown
 # one. A gain never grows, nor a `max_hp_pct` or an item taken (neither is a gold cost or damage dealt), nor the `decay`
 # verb. Called on a choice as authored, never on one it already grew. Below the first mark it returns the choice itself.
+# (BATCH LD: nor the `treat_wound` verb, which is no gold cost and deals no damage.)
 static func choice_now(run: Node, choice: Dictionary) -> Dictionary:
 	var mult: float = run.decay_event_mult()
 	if mult <= 1.0:
@@ -491,6 +501,13 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			if Relics.is_held(relic_id):
 				return "RELIC: %s — handed to one hero on the map" % String(Relics.POOL[relic_id].get("name", relic_id))
 			return "RELIC: %s" % String(Relics.POOL[relic_id].get("name", relic_id))
+		"treat_wound":
+			# BATCH LD — one wound treated, through the one remover (`Run.treat_one`), on the hero the one rule picks.
+			var patient: Dictionary = run.wound_to_treat(_targets(run, fx))
+			if patient.is_empty():
+				return ""
+			var healed: String = run.treat_one(patient)
+			return "%s: the %s is treated" % [_who(patient), String(run.WOUND_INFO[healed][0])]
 		"decay":
 			# BATCH LC — the Decay moved by the choice's own figure, through the one writer (`Run.add_decay`).
 			var moved: int = run.add_decay(int(amount))

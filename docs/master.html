@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-05 (Batch LC &mdash; the Decay, one clock for the whole run)</b></p>
+<p align="right"><b>Last updated: 2026-12-05 (Batch LD &mdash; lasting wounds)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -109,7 +109,7 @@ hand every hero an <b>ability pick, up to three offered</b>, and <b>one more abi
 from that hero's spec pool first — and when that is spent, from his CLASS DRAFT POOL, so the
 award pays nothing only once he owns every card of that pool he can be offered (§6a). The <b>final boss</b> awards a relic unlock and big gold and <i>ends the run</i> — no
 ability pick, because nothing follows it to use one on. Fallen heroes return after a won
-battle at 20% max HP ("the Untouched refuse to stay down").</li>
+battle at 20% max HP ("the Untouched refuse to stay down"), and each under the limit takes a lasting wound, the end boss's fight excepted (&sect;3e).</li>
 <li><b>Defeat:</b> the run ends, the save is cleared, back to a new draft. Quitting after the last
 hero falls does not undo it: Continue opens straight onto the defeat.</li>
 <li><b>Saving:</b> auto-save to user://run_save.bin (format <b>v15</b>) the moment the heroes
@@ -361,7 +361,7 @@ with extra steps, not a gamble.</p>
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
 buttons.</b> 8 authored.</li>
-<li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down.</li>
+<li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
 could not have avoided is only fair if it costs a resource, never a run. 4 authored: Ashfall
@@ -376,16 +376,16 @@ applied at battle spawn) / item / random_item / revive_pct (the fallen
 return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full) / <b>rune_grant</b>
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 <b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
-other owed pick) / <b>decay</b> (moves the Decay, &sect;3d) —
+other owed pick) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, &sect;3e) —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
-fallen_hero (no event uses it), fell_last_fight). Adding an event is a JSON edit; adding a verb is one handler. <b>20 events</b>
+fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e)). Adding an event is a JSON edit; adding a verb is one handler. <b>20 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>
-(the Chalice of Dawn relic's 10% stacks on top). A hero still down when the fight ends walks out at the floor instead: that base passes that hero by, unless Cairnmoss Poultice is carried, and every relic that adds to it reaches that hero all the same, so a fall costs the same whatever relics are carried. A hero raised inside the fight stands and takes it with the rest. All three zone bosses restore every hero, the third before the end boss, so a fall in those three fights leaves no mark and the end boss is fought whole. <b>Potions are usable on the map screen</b>,
+(the Chalice of Dawn relic's 10% stacks on top). A hero still down when the fight ends walks out at the floor instead: that base passes that hero by, unless Cairnmoss Poultice is carried, and every relic that adds to it reaches that hero all the same, so a fall costs the same whatever relics are carried. A hero raised inside the fight stands and takes it with the rest. All three zone bosses restore every hero, the third before the end boss, so the health a fall in those three fights cost does not outlast it, and the end boss is fought at full health. What a fall can leave past its fight is a lasting wound (&sect;3e), and a zone boss's fall treats one on every hero. <b>Potions are usable on the map screen</b>,
 not only in battle: the inventory is interactive and targets a hero from the stat cards. Five
 items are <b>battle-only</b> — the Bomb (nothing on the road to throw it at), the Revive Potion
 (no hero lies fallen between fights), the Cleansing
@@ -461,7 +461,7 @@ cache &mdash; then a full pouch's offer and a full holding's panel. Each choice 
 it rather than behind a hover. <b>Later</b> leaves every pick on the screen owed: the card keeps a
 <b>&#9670; N</b> badge naming it and a <b>CHOOSE</b> button that opens the screen again, and it opens by itself
 again the next time the heroes arrive. A rune held and not worn never opens anything
-&mdash; the &#10022;N marker shows it.
+&mdash; the &#10022;N marker shows it. A hero carrying a lasting wound shows a mark for each on the right of that row (Gh, Bh, Lg, Cn), its hover naming them (&sect;3e).
 <br><b>Under the pouch sits the rune bag's row</b>: the bag's count out of six, a <b>&#10022;N
 marker</b> counting the crest runes waiting in it, a drop waiting on it if one is, and the Crest's
 rune or "&mdash; empty &mdash;". Either opens the bag, in two sections, separated, as the rune panel is:
@@ -493,6 +493,12 @@ A step is any node, a merchant, a blacksmith or an event as much as a fight; a f
 <p><b>Past each mark, events turn grimmer</b>: every gold cost and every harm an event deals grows by a quarter for each mark passed (half again past the second, three quarters past the third), and a gold requirement grows with the cost it guards. The choice shows the grown figure, and the event says that the Decay presses on it. Good outcomes stay the same, and a loss of maximum health or an item taken is not a harm that grows.</p>
 <p><b>What pushes it back</b>: the mini-boss and the zone bosses as they fall; <b>Ward the Road</b> at the Peddler (&sect;8); and three events, each with a choice that lowers it at a cost &mdash; the Withered Shrine (40 gold), the Blood Altar (every hero 15% of its maximum health, as a blow) and the Cursed Idol (every hero 5% of its maximum health); past a mark the first two costs grow as every event's do. The Decay is the same on every rung, Wanderer's included: a rung's own twist (&sect;2) and the Decay's are two things. It is not the dormant status called Decay in the status table, which nothing in the game applies.</p>
 <p><b>Its meter stands on the map's top right</b>: a bar with its three marks drawn on it and its count out of 100; its hover states the rule.</p>
+
+<h3>3e. Lasting wounds</h3>
+<p><b>A fall can outlast its fight.</b> A hero still down when a fight is won takes one lasting wound, drawn at random: Deep Gash (10% less maximum health), Broken Hand (10% less Attack), Lame Leg (10% less Speed) or Concussion (20% less maximum Mana or Rage); a hero carries at most 3, and the Peddler treats the oldest wound of the hero carrying the most for 50 gold.
+Each wound weakens one thing until it is treated: a <b>Deep Gash</b> the hero's maximum health, a <b>Broken Hand</b> the hero's Attack (the figure most of the hero's blows are reckoned from), a <b>Lame Leg</b> the hero's Speed (every turn comes later) and a <b>Concussion</b> the hero's own bar &mdash; a Mana hero opens a fight with less because the bar holds less, and a Warrior's Rage tops out lower; the Sharpshooter's Focus is untouched. The same wound can be drawn again and counts again: two Lame Legs are twice the cut. A hero raised inside the fight (a Revive Potion, Resurrection, Rise Again) or kept from falling (Rite of Return) is standing when it is won and takes none; a hero who falls carrying the limit already takes no more, and still gets back up at the floor (&sect;3c). Companions take none.</p>
+<p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. A hero's wounds ride that hero's entry in the run save.</p>
+<p><b>They show</b> as a chip on the hero in a fight, one for each kind carried (Gh, Bh, Lg, Cn), its hover naming the wound, its cut and its count; and as a mark on the map card for each wound, on the right of the badge row, its hover listing them and the ways back. The victory card names who took which wound, and a zone boss's card who was treated.</p>
 
 <h2>4. Combat System</h2>
 <h3>4.1 Initiative timeline</h3>
@@ -2898,6 +2904,7 @@ included, and the slot comes free with it. <b>A sale is always a loss</b>, or th
 locker and the slot cap stops meaning anything. A sale pays on an emptied slot too, and pays the
 same: the slot is what is being sold.</li>
 <li><b>Ward the Road:</b> the Peddler lowers the Decay by 10 for 40 gold, discounts included, once a visit (&sect;3d). The button stands on the right of the top band, beside the gold count, and it is greyed, its reason on its hover, while the Decay stands at 0, while the gold is short, or once the road here is warded.</li>
+<li><b>Treat a Wound:</b> the Peddler treats one lasting wound for the price on its button, discounts included, as often as the gold allows (&sect;3e): the oldest wound of the hero carrying the most, the first in the line-up on a tie, named on the button before it is pressed. The button stands on the left of the top band, and it is greyed, its reason on its hover, while no hero carries a wound or while the gold is short.</li>
 <li><b>Slots are a second currency.</b> With 4&ndash;6 slots the merchant asks what you will give up. <b>Cursed Visage</b> and <b>Resonating Hourglass</b> are <b>shop-only and never drop</b>, so what they
 cost is what they are worth; the <b>Cleansing Draught</b> is in the loot pool at a light weight.</li>
 <li><b>The blacksmith &mdash; the gold sink</b>. <b>A blacksmith consumes no slot.</b> It sells

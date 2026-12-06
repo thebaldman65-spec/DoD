@@ -387,6 +387,9 @@ var decay := 0
 # was last bought at: once a visit. It greys the button for the rest of the visit, and it is saved with the run;
 # the shop saves only as it is left, so a resumed visit comes back from before any ward bought in it.
 var decay_ward_slot := -1
+# BATCH LD — the wounds a zone boss's fall treated, [member index, kind] pairs, for the boss card's line
+# (`note_zone_boss_cleared` writes it; nothing saves it — the card is said once).
+var zone_boss_treated: Array = []
 # BATCH GF — THE NODES A BARGAIN PRECEDES, written once because two places ask:
 # the map's step onto a node, and the resume that puts a party back in front of
 # one. A second copy of this list is how the two would come to disagree.
@@ -3484,6 +3487,14 @@ func ability_slot_cap() -> int:
 # count rather than written, so this function cannot drift from the ladder.
 func note_zone_boss_cleared() -> void:
 	zone_bosses_cleared += 1
+	# BATCH LD — AND ITS FALL TREATS EVERY HERO's OLDEST WOUND (one on every hero, the designer's; the oldest, the batch's
+	# rule), here and nowhere else: the game and the sim call this once a zone boss, and a resume from the boss card re-enters
+	# `leave_zone_boss`, never this, so a quit and a resume cannot pay it twice.
+	zone_boss_treated = []
+	for zi in party.size():
+		var zkind := treat_one(party[zi])
+		if zkind != "":
+			zone_boss_treated.append([zi, zkind])
 
 
 # ---------- BATCH EG §2 — THE POOL AND THE LOADOUT ARE TWO SETS ----------
@@ -3709,6 +3720,8 @@ func hero_live_config(member: Dictionary, extra_seated: Array = []) -> Dictionar
 		cfg["attack"] = int(round(base_attack * (1.0 + 0.02 * combat_wins)))
 		cfg["max_hp"] = int(cfg["max_hp"]) \
 			+ int(round(base_hp * 0.02 * combat_wins))
+	# BATCH LD — and the hero's lasting wounds, as the spawn takes them (`apply_wounds`), so the sheet's wound cut is the fight's.
+	apply_wounds(cfg, member)
 	return {"cfg": cfg, "base_attack": base_attack, "landed": landed_upgrades,
 		"engines": engines, "awake": awake, "spec": spec}
 
@@ -4822,6 +4835,20 @@ func _drop_stale_save_keys() -> void:
 		_enter_zone()
 	if pending_event != "" and not Events.ids().has(pending_event):
 		pending_event = ""
+	# BATCH LD — a member's lasting wounds: a list of this build's kinds, the oldest first, no longer than the limit.
+	for ld_m in party:
+		if not (ld_m is Dictionary) or not (ld_m as Dictionary).has(WOUNDS):
+			continue
+		var ld_w: Variant = ld_m[WOUNDS]
+		var ld_keep: Array = []
+		if ld_w is Array:
+			for ld_k in ld_w:
+				if WOUND_KINDS.has(String(ld_k)) and ld_keep.size() < WOUND_LIMIT:
+					ld_keep.append(String(ld_k))
+		if ld_keep.is_empty():
+			ld_m.erase(WOUNDS)
+		else:
+			ld_m[WOUNDS] = ld_keep
 
 
 # ══ BATCH HR §1 — THE MIGRATION: THE BAG IS HANDED OUT ════════════════════════
@@ -6154,6 +6181,255 @@ func decay_words() -> String:
 	lines.append("Ward the Road at the Peddler takes off %d" % DECAY_WARD)
 	lines.append("for %d gold, once a visit." % decay_ward_price())
 	lines.append("Some events offer a way to push it back.")
+	return "\n".join(lines)
+
+
+# ══ BATCH LD — LASTING WOUNDS (the designer's, RECORD_LD) ═════════════════════════════════════════════════════════════
+#
+# **A HERO STILL DOWN WHEN A FIGHT IS WON TAKES A WOUND.** `wound_the_fallen` runs after the victory's sync at both sites
+# (`battle._check_end` and `RunSim.on_battle_end`) and reads the key the sync writes (`BattleUnit.FELL_LAST_FIGHT`), so a
+# hero raised inside the fight takes none. One of `WOUND_KINDS`, drawn evenly, a repeat counted again, up to
+# `WOUND_LIMIT`; a fall past it adds nothing, and the return at the floor is untouched. A wound cuts one figure of the
+# hero's spawn config by its share (`WOUND_CUTS`; `apply_wounds`, read in `battle._spawn_units`) until it is treated, and
+# one rule says which: the oldest wound of the hero carrying the most, the first in the line-up on a tie
+# (`wound_to_treat`, `treat_one`). The Peddler treats one for a price (`treat_wound`), three events offer a treatment (the
+# `Events` verb `treat_wound`), and a zone boss's fall treats every hero's oldest (`note_zone_boss_cleared`). The wounds
+# ride the member (`WOUNDS`, an array of kinds, oldest first, erased when the last goes), so no save version moved.
+# Companions take none: they are no member. Every figure is the batch's and provisional: balance waits until the core
+# systems are in.
+const WOUNDS := "wounds"
+const WOUND_KINDS := ["gash", "hand", "leg", "concussion"]
+# The wound's name, its chip tag (the battle writes the same letters on the hero's chip; `check_ld` holds the two
+# together), and what it weakens.
+const WOUND_INFO := {
+	"gash": ["Deep Gash", "Gh", "maximum health"],
+	"hand": ["Broken Hand", "Bh", "Attack"],
+	"leg": ["Lame Leg", "Lg", "Speed"],
+	"concussion": ["Concussion", "Cn", "maximum Mana or Rage"],
+}
+# The spawn config's key each kind cuts, and the share one wound of it takes off. Concussion cuts the hero's own bar, Mana
+# or Rage; the Sharpshooter's Focus is an engine's meter and no wound reaches it.
+const WOUND_CUTS := {
+	"gash": ["max_hp", 0.10],
+	"hand": ["attack", 0.10],
+	"leg": ["speed", 0.10],
+	"concussion": ["max_resource", 0.20],
+}
+const WOUND_LIMIT := 3
+const WOUND_TREAT_PRICE := 50
+
+
+# The kinds a member carries, oldest first; a kind this build lacks (a later build's save) is dropped at this door.
+func wounds_of(member: Dictionary) -> Array:
+	var out: Array = []
+	for k in member.get(WOUNDS, []):
+		if WOUND_KINDS.has(String(k)):
+			out.append(String(k))
+	return out
+
+
+func wound_count(member: Dictionary, kind: String) -> int:
+	return wounds_of(member).count(kind)
+
+
+# What a member's spawn figure `key` is multiplied by: one, less the cut of every wound on it.
+func wound_factor(member: Dictionary, key: String) -> float:
+	var f := 1.0
+	for kind in WOUND_KINDS:
+		if String(WOUND_CUTS[kind][0]) == key:
+			f -= float(WOUND_CUTS[kind][1]) * wound_count(member, kind)
+	return maxf(f, 0.0)
+
+
+# The wounds a member carries, taken off the hero's spawn config: in `battle._spawn_units`'s run branch, after the node
+# growth and the events' Attack shift, before the unit is made. Speed stays a float; the rest stay whole numbers, never
+# below 1. The resource the config opens with is held under the cut bar.
+func apply_wounds(cfg: Dictionary, member: Dictionary) -> void:
+	if wounds_of(member).is_empty():
+		return
+	var done: Array = []
+	for kind in WOUND_KINDS:
+		var key := String(WOUND_CUTS[kind][0])
+		if done.has(key) or wound_count(member, kind) == 0 or not cfg.has(key):
+			continue
+		done.append(key)
+		var f := wound_factor(member, key)
+		if typeof(cfg[key]) == TYPE_FLOAT:
+			cfg[key] = float(cfg[key]) * f
+		else:
+			cfg[key] = maxi(int(round(float(cfg[key]) * f)), 1)
+	if cfg.has("max_resource") and cfg.has("resource"):
+		cfg["resource"] = mini(int(cfg["resource"]), int(cfg["max_resource"]))
+
+
+# Whether a member's bar is Mana (the Warrior's Rage opens every fight at 0 and is never carried between them).
+func _wound_mana_bar(member: Dictionary) -> bool:
+	return int((HERO_BASE.get(String(member.get("key", "")), {}) as Dictionary).get("mana", 0)) > 0
+
+
+# A wound gained or treated moves the member's maximum health and Mana bar at once, by the change in its factor, so the
+# map's bars tell the truth before the next won fight writes them exactly (`BattleUnit.sync_victory_state`). Health is
+# never raised by it, only held under the maximum.
+func _rescale_wounded(member: Dictionary, was_hp: float, was_bar: float) -> void:
+	var now_hp := wound_factor(member, "max_hp")
+	if now_hp != was_hp and was_hp > 0.0:
+		member["max_hp"] = maxi(int(round(float(member["max_hp"]) * now_hp / was_hp)), 1)
+		member["hp"] = mini(int(member["hp"]), int(member["max_hp"]))
+	var now_bar := wound_factor(member, "max_resource")
+	if now_bar != was_bar and was_bar > 0.0 and _wound_mana_bar(member):
+		member["max_mana"] = maxi(int(round(float(member.get("max_mana", 100)) * now_bar / was_bar)), 1)
+		member["mana"] = mini(int(member.get("mana", 0)), int(member["max_mana"]))
+
+
+# The one writer of a wound: under the limit the kind joins the member and the reflection moves. Whether it landed.
+func add_wound(member: Dictionary, kind: String) -> bool:
+	if not WOUND_KINDS.has(kind) or wounds_of(member).size() >= WOUND_LIMIT:
+		return false
+	var was_hp := wound_factor(member, "max_hp")
+	var was_bar := wound_factor(member, "max_resource")
+	var w: Array = wounds_of(member).duplicate()
+	w.append(kind)
+	member[WOUNDS] = w
+	_rescale_wounded(member, was_hp, was_bar)
+	tally_add("wounds_taken")
+	return true
+
+
+# The one remover: the member's oldest wound goes, and the reflection moves back. The kind treated, or "".
+func treat_one(member: Dictionary) -> String:
+	var w: Array = wounds_of(member).duplicate()
+	if w.is_empty():
+		return ""
+	var was_hp := wound_factor(member, "max_hp")
+	var was_bar := wound_factor(member, "max_resource")
+	var kind := String(w.pop_front())
+	if w.is_empty():
+		member.erase(WOUNDS)
+	else:
+		member[WOUNDS] = w
+	_rescale_wounded(member, was_hp, was_bar)
+	tally_add("wounds_treated")
+	return kind
+
+
+# Whom a treatment reaches in `pool` (members, in line-up order): the one carrying the most, the first on a tie; {} when
+# none carries one.
+func wound_to_treat(pool: Array) -> Dictionary:
+	var best: Dictionary = {}
+	for m in pool:
+		if wounds_of(m).size() > wounds_of(best).size():
+			best = m
+	return best
+
+
+# The draw: every member the won fight left down takes one wound, under the limit; none at the end boss, where the run ends. [member index, kind] pairs for the
+# victory card, the kind "" for a member at the limit, who takes nothing.
+func wound_the_fallen() -> Array:
+	var drawn: Array = []
+	if is_end_boss_slot(slot_idx):
+		return drawn
+	for i in party.size():
+		var m: Dictionary = party[i]
+		if not m.get(BattleUnit.FELL_LAST_FIGHT, false):
+			continue
+		if wounds_of(m).size() >= WOUND_LIMIT:
+			drawn.append([i, ""])
+			continue
+		var kind := String(WOUND_KINDS.pick_random())
+		add_wound(m, kind)
+		drawn.append([i, kind])
+	return drawn
+
+
+# What a wound of `kind` weakens, named for this member when one is given (his own bar for a Concussion).
+func wound_what(kind: String, member: Dictionary = {}) -> String:
+	if kind == "concussion" and not member.is_empty():
+		return "maximum Mana" if _wound_mana_bar(member) else "maximum Rage"
+	return String(WOUND_INFO[kind][2])
+
+
+# What one wound of `kind` takes from this member, in words, its figure read off the constant (II §0.7).
+func wound_cut_words(kind: String, member: Dictionary = {}) -> String:
+	return "%d%% less %s" % [int(round(float(WOUND_CUTS[kind][1]) * 100.0)), wound_what(kind, member)]
+
+
+# The victory card's line for the draw (`wound_the_fallen`), or "".
+func wound_line(drawn: Array) -> String:
+	var said := PackedStringArray()
+	for d in drawn:
+		var m: Dictionary = party[int(d[0])]
+		var kind := String(d[1])
+		if kind == "":
+			said.append("%s carries %d already and takes no more" % [nameplate(m), WOUND_LIMIT])
+		else:
+			said.append("%s takes a %s (%s)" % [nameplate(m), String(WOUND_INFO[kind][0]), wound_cut_words(kind, m)])
+	if said.is_empty():
+		return ""
+	return "LASTING WOUNDS:\n%s." % ";\n".join(said)
+
+
+# The boss card's line for what its fall treated (`zone_boss_treated`), or "".
+func wound_treated_line(pairs: Array) -> String:
+	var said := PackedStringArray()
+	for p in pairs:
+		said.append("%s's %s" % [nameplate(party[int(p[0])]), String(WOUND_INFO[String(p[1])][0])])
+	if said.is_empty():
+		return ""
+	return "THE WOUNDS CLOSE: the zone boss's fall treats\n%s." % ",\n".join(said)
+
+
+# The Peddler's price for a treatment: its figure, less the discount every listed price honours.
+func wound_treat_price() -> int:
+	return maxi(int(round(WOUND_TREAT_PRICE * (1.0 - relic_add("shop_discount")))), 1)
+
+
+# Why the Peddler cannot treat a wound now, or "" when he can.
+func treat_refusal() -> String:
+	if wound_to_treat(party).is_empty():
+		return "No hero carries a wound."
+	if gold < wound_treat_price():
+		return "Needs %d gold (the heroes have %d)." % [wound_treat_price(), gold]
+	return ""
+
+
+# The wound the Peddler would treat now, named ("Berserker's Deep Gash"), or "".
+func treat_words() -> String:
+	var m := wound_to_treat(party)
+	if m.is_empty():
+		return ""
+	return "%s's %s" % [nameplate(m), String(WOUND_INFO[String(wounds_of(m)[0])][0])]
+
+
+# The one door: pays the price and treats the oldest wound of the hero carrying the most. As often as the gold allows; the
+# Peddler's button and the sim's bot both buy through it.
+func treat_wound() -> bool:
+	if treat_refusal() != "":
+		return false
+	var price := wound_treat_price()
+	gold -= price
+	tally_add("gold_spent", price)
+	treat_one(wound_to_treat(party))
+	return true
+
+
+# A wound chip's hover in a fight: the wound, how many, what they take, and the way back. Short lines: a chip's hover does
+# not wrap.
+func wound_chip_desc(member: Dictionary, kind: String) -> String:
+	var n := wound_count(member, kind)
+	var cut := float(WOUND_CUTS[kind][1]) * n
+	return "%s%s: %d%% less %s\nuntil treated." % [String(WOUND_INFO[kind][0]), (" x%d" % n) if n > 1 else "",
+		int(round(cut * 100.0)), wound_what(kind, member)]
+
+
+# The map card's hover on a hero's wounds: each one, oldest first, and the ways back, the price read off its door.
+func wound_words(member: Dictionary) -> String:
+	var lines := PackedStringArray()
+	lines.append("LASTING WOUNDS — %d of %d" % [wounds_of(member).size(), WOUND_LIMIT])
+	for kind in wounds_of(member):
+		lines.append("%s: %s" % [String(WOUND_INFO[String(kind)][0]), wound_cut_words(String(kind), member)])
+	lines.append("The oldest is treated first:")
+	lines.append("by the Peddler for %d gold," % wound_treat_price())
+	lines.append("at some events, or when a zone boss falls.")
 	return "\n".join(lines)
 
 

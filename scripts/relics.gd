@@ -12,7 +12,7 @@
 # without new plumbing; each row names where its hook is read, and some are
 # read at more than one site — gold_find_mult (award_gold, claim_reward),
 # victory_heal_pct (victory_heal_pct, fallen_heal_pct) and fallen_recover
-# (fallen_heal_pct, clearing_heal_note) at two, shop_discount at five price
+# (fallen_heal_pct, clearing_heal_note) at two, shop_discount at seven price
 # functions, one of them the sim's; the sim reads the victory and spoils hooks
 # again (`run_sim.gd`). FOUND AT FW, closed at KD):
 #   start_gold            new_run             flat gold at run start

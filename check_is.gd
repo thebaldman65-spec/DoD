@@ -80,6 +80,7 @@ const MEMBER_KEYS := {
 	"fk_mercy_carry": "a number", "fk_resonance_carry": "a number", "event_attack_pct": "a number",
 	"companions_standing": "read at its door: a kind `COMPANION_STATS` lacks is not returned (GH)",
 	"fell_last_fight": "a flag",
+	"wounds": "LD: read at its door: a kind `WOUND_KINDS` lacks is dropped (`Run.wounds_of`)",
 	"bm_abilities": "CARDS", "bm_equipped": "CARDS", "draft_refused": "CARDS", "draft_candidates": "CARDS",
 	"bm_candidates": "CARDS", "upgrades": "CARDS", "up_candidates": "CARDS",
 	"runes": "RUNES", "engines": "RUNES", "rune_candidates": "RUNES", "engine_offer": "RUNES",
@@ -377,6 +378,7 @@ func _s2_the_load_door() -> void:
 			mkeys[String(k)] = "a saved member"
 	mkeys["companions_standing"] = "battle.COMPANIONS_STANDING"
 	mkeys[BattleUnit.FELL_LAST_FIGHT] = "BattleUnit.FELL_LAST_FIGHT"
+	mkeys[String(consts.get("WOUNDS", "a missing Run.WOUNDS"))] = "Run.WOUNDS, a member key written through a constant"
 	var munsorted := []
 	for k in mkeys:
 		if not MEMBER_KEYS.has(String(k)):

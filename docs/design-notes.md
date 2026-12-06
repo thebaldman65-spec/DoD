@@ -4,6 +4,18 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Lasting wounds (Batch LD) — 2026-12-05
+
+**Why a fall should cost something.** A hero still down at a won fight's end got back up at a fifth of his health and missed one heal; a fall cost little past its own fight. A wound makes keeping a hero standing worth a turn, and gives the raises — the Revive Potion, Resurrection, Rise Again — and Rite of Return a second job: a hero standing at the end takes none.
+
+**Why four, at random.** One for each thing a hero brings to a fight: how long he lasts, how hard he hits, how often he acts and how much he can cast. Drawn at random so a fall is a risk, not a known price, and small enough that a hero with one still plays his part.
+
+**Why a limit.** Three cuts at most, and a fourth fall adds nothing: painful, but a wound never ends a hero's run on its own.
+
+**Why three ways back, and the oldest wound first.** Gold at the Peddler, a choice at three events and a zone boss's fall, like the Decay's push-backs: the player decides what a wound is worth against a potion or an event's gift. The oldest wound goes first at every door; the Peddler and the events take it from the hero carrying the most, so the Peddler's button names it before it is bought, and a zone boss treats every hero's oldest.
+
+**What it overturns, and what it costs.** The fall's standing rule (JD) said a fall does not last, for reasons the designer weighed then: a lasting fall lands hardest on a run already going badly, and falls breed falls. Lasting wounds keep that rule's floor, base heal and relics whole — though a Deep Gash lowers the maximum a hero opens against — and add a lasting cost on purpose. The treatments are the answer this batch builds; whether they are enough is a balancing question, parked with the figures.
+
 ## The Decay: one clock for the whole run (Batch LC) — 2026-12-05
 
 **Why a clock.** Every pressure the game had lived inside a fight or a zone; nothing asked how the whole run was going. The Decay is the one pressure that carries: a slow first zone is paid for in the second and third, and fast, clean play is what keeps it low.
@@ -154,7 +166,7 @@ break — and the question is the player's to answer rather than the game's.
 
 **Why it never fells a hero (KT's reading).** It is a price the hero pays, not a wound anyone deals, as Branded's and Blood
 Offering's are; a cast that killed its own caster would end a hero by a rule the player cannot read on the button. A toll that can
-fell is the alternative, the designer's to choose (KT's RULINGS OWED).
+fell is the alternative, the designer's to choose (KT's RULINGS OWED, archived at LD).
 
 ## The Icewrought Titan: thaw the Entombed (Batch KS) — 2026-12-01
 

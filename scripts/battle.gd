@@ -863,6 +863,8 @@ var _turns_taken := 0
 # BATCH LC — what the won fight did to the Decay (`Run.decay_after_victory`), said on the victory screen and, at a boss,
 # on the boss's own.
 var _decay_line := ""
+# BATCH LD — the wounds the won fight's fallen took (`Run.wound_line`), said on the victory screen and, at a boss, on its own.
+var _wound_line := ""
 var empower_armed := false  # Mercy: the next heal cast spends +1 stack
 var overdraw_armed := 0  # BATCH KB — the Ambusher: copies asked for the next attack, clamped per card at the cast
 var _debug_popup: PopupMenu
@@ -2030,6 +2032,9 @@ func _spawn_units() -> void:
 			var ev_atk: float = Run.party[i].get("event_attack_pct", 0.0)
 			if ev_atk != 0.0:
 				cfg["attack"] = int(round(int(cfg["attack"]) * (1.0 + ev_atk)))
+			# BATCH LD — LASTING WOUNDS: each wound the hero carries takes its share off the figure it weakens, after
+			# the growth and the events' shift, before the unit is made (`Run.apply_wounds`, the one reader).
+			Run.apply_wounds(cfg, Run.party[i])
 		# Heroes with their own art keep original colors — no slot tint.
 		var hero_tint: Color = Classes.HERO_TINTS[i]
 		if SPEC_ART.has(spec):
@@ -2081,6 +2086,9 @@ func _spawn_units() -> void:
 		if u.crushing_blows_ranks > 0:
 			u.set_display_chip("crushing_blows", "Crushing Blows", "+0%",
 				Color(0.86, 0.44, 0.30), "")
+		# BATCH LD — a chip for each kind of wound the hero carries: drawn, never laid through the status door (IE §2a).
+		if Run.active and i < Run.party.size():
+			_lay_wound_chips(u, Run.party[i])
 		if Run.active and i < Run.party.size():
 			# BATCH GH — A HERO WHO FELL IN THIS FIGHT AND WAS QUIT AWAY FROM COMES
 			# BACK DOWN. The floor of 1 stays for the spawn itself, so every stamp
@@ -21901,6 +21909,21 @@ func _gain_faith(u: BattleUnit, n: int, source: String) -> void:
 		_communion_chain = false
 
 
+# BATCH LD — LASTING WOUNDS ON THE HERO's ROW: one display chip a kind carried, its letters the map card's
+# (`Run.WOUND_INFO`, held together by `check_ld`), its hover the count and what they take. Written out per kind, each id
+# and tag a literal, so `check_hu` §4a's tag walk reads them.
+func _lay_wound_chips(u: BattleUnit, member: Dictionary) -> void:
+	var col := Color(0.78, 0.32, 0.30)
+	if Run.wound_count(member, "gash") > 0:
+		u.set_display_chip("wound_gash", "Deep Gash", "Gh", col, Run.wound_chip_desc(member, "gash"))
+	if Run.wound_count(member, "hand") > 0:
+		u.set_display_chip("wound_hand", "Broken Hand", "Bh", col, Run.wound_chip_desc(member, "hand"))
+	if Run.wound_count(member, "leg") > 0:
+		u.set_display_chip("wound_leg", "Lame Leg", "Lg", col, Run.wound_chip_desc(member, "leg"))
+	if Run.wound_count(member, "concussion") > 0:
+		u.set_display_chip("wound_concussion", "Concussion", "Cn", col, Run.wound_chip_desc(member, "concussion"))
+
+
 # BATCH AW §1 — CONVICTION'S THIRD CLAUSE, AND THE ONE PLACE THE DEVOUT'S
 # MAXIMUM GROWS. Every Faith release raises it by 3% of his BASE maximum and
 # heals him for the same amount, so the dividend arrives as usable health
@@ -31839,6 +31862,9 @@ func _check_end() -> void:
 		# fight that fielded them; the next fight's Beastmaster calls his own.
 		for gh_m in Run.party:
 			gh_m.erase(COMPANIONS_STANDING)
+		# BATCH LD — LASTING WOUNDS: a hero still down now takes one (`Run.wound_the_fallen`, the sim's door too), before
+		# the heal, so the heal reads the maximum the wound left.
+		_wound_line = Run.wound_line(Run.wound_the_fallen())
 		var node_type := String(Run.encounter.get("type", "fight"))
 		# BATCH BM §6: NOTHING here awards a talent point any more. Fights,
 		# elites and mini-bosses pay gold and their own spoils; a ZONE BOSS
@@ -31869,6 +31895,8 @@ func _check_end() -> void:
 		_decay_line = Run.decay_after_victory(node_type, _turns_taken)
 		if _decay_line != "":
 			spoils += "\n\n" + _decay_line
+		if _wound_line != "":
+			spoils += "\n\n" + _wound_line
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
@@ -32021,6 +32049,8 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 	# BATCH LC — the boss's fall moved the Decay (`_check_end`'s victory branch asked the door before this screen).
 	if _decay_line != "":
 		boss_text += "\n\n" + _decay_line
+	if _wound_line != "":
+		boss_text += "\n\n" + _wound_line
 	if not is_end:
 		Run.bank_zone_boss_points()
 		# BATCH GF — "EACH SPEC" UNTIL GF, AND NO SPEC HAS BANKED ANYTHING SINCE FX:
@@ -32062,6 +32092,10 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		# rune ladder the brief named did not exist to copy either.
 		var cap_before := Run.ability_slot_cap()
 		Run.note_zone_boss_cleared()
+		# BATCH LD — and the boss's fall treated every hero's oldest wound: the card says whose.
+		var closed := Run.wound_treated_line(Run.zone_boss_treated)
+		if closed != "":
+			boss_text += "\n\n" + closed
 		var cap_now := Run.ability_slot_cap()
 		if cap_now > cap_before:
 			boss_text += "\n\nTHE ROAD TEACHES: every hero carries %d abilities now, not %d." % [

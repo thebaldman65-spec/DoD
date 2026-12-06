@@ -195,6 +195,9 @@ func _new_run(engines: Array, relics: Array) -> void:
 	_run.pending_rune_drops = []
 	_run.party_runes = []
 	_run.items = {}
+	# BATCH LD: the hero who falls is seated at the wounds' limit with three that cut no health, so a won fight's draw adds
+	# none and the floor read here is the one the return wrote (a Deep Gash would rescale his maximum after it).
+	_run.party[FELL]["wounds"] = ["hand", "hand", "hand"]
 
 
 func _heroes(s: Node) -> Array:
@@ -532,7 +535,8 @@ func _s4a_the_cairn() -> void:
 	ok(drawn > 0, "§4a: DRIVEN — the event is never drawn after a real fall")
 	# THE BOON, OFF THE CHOICE ITSELF.
 	var choices: Array = ev.get("choices", [])
-	ok(choices.size() == 2 and (choices[1].get("effects", []) as Array).is_empty(), "§4a: the second choice costs or pays something now")
+	# BATCH LD: the Cairn's treatment stands between its gift and its walk-away, so the walk-away is the last of three.
+	ok(choices.size() == 3 and (choices.back().get("effects", []) as Array).is_empty(), "§4a: the Cairn's choices are not three, or its last (the walk-away) costs or pays something now")
 	var was: Array = (_run.party as Array).map(func(m): return int(m["hp"]))
 	ok(was[FELL] < int(_run.party[FELL]["max_hp"]), "§4a: the board left him whole, so the boon reads nothing")
 	for fx in choices[0].get("effects", []):

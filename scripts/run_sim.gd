@@ -123,6 +123,13 @@ static var decay_twists := 0
 static var decay_wards := 0
 static var decay_event_pushes := 0
 static var decay_long_points := 0
+# BATCH LD — Lasting wounds: drawn, treated by each door, carried at a run's end, and a fall at the limit.
+static var wounds_taken := 0
+static var wounds_at_limit := 0
+static var wounds_treated_shop := 0
+static var wounds_treated_event := 0
+static var wounds_treated_boss := 0
+static var wounds_end_sum := 0
 # Batch BK §3: the gold sink, split by how it FAILS — no gold is a pricing
 # problem, nothing eligible is a pool problem, and the two want different
 # fixes. `blacksmiths_seen` counts nodes WALKED, not nodes dealt.
@@ -647,6 +654,16 @@ static func _shop_visit(run: Node) -> void:
 		if run.ward_the_road():
 			_run_gold_spent += ward_price
 			decay_wards += 1
+	# BATCH LD — treat wounds through the Peddler's own door while the purse clears the reserve after the price (a POLICY,
+	# DV44): the player may treat at any purse. A wound outlasts the fight; a potion's health does not, so it comes first.
+	for _tguard in 16:  # each treatment takes one wound of at most twelve; 16 = runaway insurance
+		if run.treat_refusal() != "" or run.gold - run.wound_treat_price() < GOLD_RESERVE:
+			break
+		var treat_price: int = run.wound_treat_price()
+		if not run.treat_wound():
+			break
+		_run_gold_spent += treat_price
+		wounds_treated_shop += 1
 	var heal_price := _price(run, int(run.ITEM_PRICES["health"]))
 	for m in run.party:
 		if float(m["hp"]) / float(m["max_hp"]) < 0.5 \
@@ -802,11 +819,21 @@ static func _resolve_event(run: Node) -> void:
 			choices = pushes
 	for choice in choices:
 		if Events.requires_met(run, choice.get("requires", {})):
+			var carried_before := _wounds_carried(run)  # BATCH LD
 			for fx in choice.get("effects", []):
 				Events.apply(run, fx)
+			wounds_treated_event += maxi(carried_before - _wounds_carried(run), 0)
 			# BATCH KD — a relic the event granted is handed now, as the player's next arrival would hand it.
 			hand_owed_relics(run)
 			return
+
+
+# BATCH LD — the wounds the line-up carries.
+static func _wounds_carried(run: Node) -> int:
+	var n := 0
+	for m in run.party:
+		n += run.wounds_of(m).size()
+	return n
 
 
 # BATCH LC — whether a choice lowers the Decay (the bot's policy, DV43).
@@ -891,6 +918,12 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 		# implementation on BattleUnit now, shared with battle.gd's victory
 		# branch (Batch BJ §1) — it can no longer drift from the real one.
 		battle.heroes[i].sync_victory_state(run.party[i])
+	# BATCH LD — the battle's own door, after the sync: a hero still down takes a wound.
+	for wd in run.wound_the_fallen():
+		if String(wd[1]) == "":
+			wounds_at_limit += 1
+		else:
+			wounds_taken += 1
 	var node_type := String(run.encounter.get("type", "fight"))
 	run.award_gold(node_type)
 	# **BATCH IV §1a — THE PLAYER's ORDER, `battle._check_end`'s victory branch line for line.** The heal,
@@ -983,6 +1016,7 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 		# final zone has no zone after it — its boss leads on to the end boss, one
 		# slot further, which the walk below reaches like any other fight.
 		run.note_zone_boss_cleared()
+		wounds_treated_boss += run.zone_boss_treated.size()  # BATCH LD — the boss's fall treats every hero's oldest
 		_award_trophies(run)  # never Relics.unlock_random — that persists
 		if not run.has_next_zone():
 			third_boss_kills += 1
@@ -1026,6 +1060,7 @@ static func _finish_run(run: Node, battle, done: bool) -> void:
 	gold_unspent += run.gold
 	decay_end_sum += int(run.decay)  # BATCH LC
 	decay_end_max = maxi(decay_end_max, int(run.decay))
+	wounds_end_sum += _wounds_carried(run)  # BATCH LD
 	gold_earned += run.gold + _run_gold_spent
 	for id in run.items:
 		items_left += int(run.items[id])
@@ -1647,6 +1682,11 @@ static func _print_report(battle) -> void:
 	print("The Decay: %.1f at a run's end (highest %d)   twists armed %.2f/run   wards %.2f/run   event push-backs %.2f/run   long-fight points %.2f/run" % [
 		decay_end_sum / runs, decay_end_max, decay_twists / runs, decay_wards / runs, decay_event_pushes / runs,
 		decay_long_points / runs])
+	# BATCH LD — the wounds ran: how many falls drew one, what treated them, what was left.
+	print("Lasting wounds: taken %.2f/run (a fall at the limit %.2f)   treated %.2f/run (Peddler %.2f, events %.2f, zone bosses %.2f)   carried at a run's end %.2f" % [
+		wounds_taken / runs, wounds_at_limit / runs,
+		(wounds_treated_shop + wounds_treated_event + wounds_treated_boss) / runs,
+		wounds_treated_shop / runs, wounds_treated_event / runs, wounds_treated_boss / runs, wounds_end_sum / runs])
 	# §3: the gold sink, and the number this batch was written for. Split by
 	# how a visit failed — no gold and nothing eligible want different fixes.
 	var smith_conv := 0.0

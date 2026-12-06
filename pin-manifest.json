@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2581,
-  "source": 1536,
-  "other": 385,
+  "total": 2584,
+  "source": 1537,
+  "other": 387,
   "document": 660
  },
  "floor": {
-  "pins": 2581
+  "pins": 2584
  },
  "falls": [],
  "source_residency": {
   "narrow": 50,
   "code": 962,
   "absent": 336,
-  "runtime": 121,
+  "runtime": 122,
   "unresolved": 6,
   "comment": 53,
   "missing-file": 5,
@@ -8132,7 +8132,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_is.gd#481"
+   "g": "check_is.gd#482"
   },
   {
    "s": "check_is.gd",
@@ -8143,7 +8143,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#628",
+   "g": "check_is.gd#629",
    "expr": "_pick_words"
   },
   {
@@ -8155,7 +8155,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#652",
+   "g": "check_is.gd#653",
    "expr": "INDEX_BEGIN"
   },
   {
@@ -8167,7 +8167,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#653",
+   "g": "check_is.gd#654",
    "expr": "INDEX_END"
   },
   {
@@ -8179,7 +8179,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#654",
+   "g": "check_is.gd#655",
    "expr": "INDEX_BEGIN"
   },
   {
@@ -8191,7 +8191,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#654",
+   "g": "check_is.gd#655",
    "expr": "INDEX_END"
   },
   {
@@ -8203,7 +8203,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#668"
+   "g": "check_is.gd#669"
   },
   {
    "s": "check_is.gd",
@@ -8214,7 +8214,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#670"
+   "g": "check_is.gd#671"
   },
   {
    "s": "check_is.gd",
@@ -8225,7 +8225,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#670"
+   "g": "check_is.gd#671"
   },
   {
    "s": "check_is.gd",
@@ -8236,7 +8236,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#670"
+   "g": "check_is.gd#671"
   },
   {
    "s": "check_is.gd",
@@ -8247,7 +8247,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#670"
+   "g": "check_is.gd#671"
   },
   {
    "s": "check_is.gd",
@@ -8258,7 +8258,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#765",
+   "g": "check_is.gd#766",
    "expr": "MOVED_HEADING"
   },
   {
@@ -8270,7 +8270,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#766"
+   "g": "check_is.gd#767"
   },
   {
    "s": "check_is.gd",
@@ -8281,7 +8281,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_is.gd#767"
+   "g": "check_is.gd#768"
   },
   {
    "s": "check_is.gd",
@@ -8292,7 +8292,7 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_is.gd#730"
+   "g": "check_is.gd#731"
   },
   {
    "s": "check_is.gd",
@@ -8303,7 +8303,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#729"
+   "g": "check_is.gd#730"
   },
   {
    "s": "check_is.gd",
@@ -8314,7 +8314,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#729"
+   "g": "check_is.gd#730"
   },
   {
    "s": "check_is.gd",
@@ -8325,7 +8325,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#768"
+   "g": "check_is.gd#769"
   },
   {
    "s": "check_is.gd",
@@ -8336,7 +8336,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#768"
+   "g": "check_is.gd#769"
   },
   {
    "s": "check_iu.gd",
@@ -10515,7 +10515,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#209"
+   "g": "check_jd.gd#210"
   },
   {
    "s": "check_jd.gd",
@@ -10526,7 +10526,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#215"
+   "g": "check_jd.gd#216"
   },
   {
    "s": "check_jd.gd",
@@ -10537,7 +10537,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jd.gd#224"
+   "g": "check_jd.gd#225"
   },
   {
    "s": "check_jd.gd",
@@ -10548,7 +10548,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#226"
+   "g": "check_jd.gd#227"
   },
   {
    "s": "check_jd.gd",
@@ -10559,7 +10559,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jd.gd#225"
+   "g": "check_jd.gd#226"
   },
   {
    "s": "check_jd.gd",
@@ -10570,7 +10570,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#497"
+   "g": "check_jd.gd#498"
   },
   {
    "s": "check_je.gd",
@@ -10603,7 +10603,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#199"
+   "g": "check_je.gd#200"
   },
   {
    "s": "check_je.gd",
@@ -10614,7 +10614,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#201"
+   "g": "check_je.gd#202"
   },
   {
    "s": "check_je.gd",
@@ -10625,7 +10625,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#200"
+   "g": "check_je.gd#201"
   },
   {
    "s": "check_je.gd",
@@ -10636,7 +10636,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#249"
+   "g": "check_je.gd#250"
   },
   {
    "s": "check_je.gd",
@@ -10647,7 +10647,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#260"
+   "g": "check_je.gd#261"
   },
   {
    "s": "check_je.gd",
@@ -10658,7 +10658,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#250"
+   "g": "check_je.gd#251"
   },
   {
    "s": "check_je.gd",
@@ -10669,7 +10669,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#260"
+   "g": "check_je.gd#261"
   },
   {
    "s": "check_je.gd",
@@ -10680,7 +10680,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_je.gd#246"
+   "g": "check_je.gd#247"
   },
   {
    "s": "check_je.gd",
@@ -10691,7 +10691,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_je.gd#247"
+   "g": "check_je.gd#248"
   },
   {
    "s": "check_je.gd",
@@ -10702,19 +10702,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#248"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s2a_the_pooled_reading",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#330",
-   "expr": "SHARPER"
+   "g": "check_je.gd#249"
   },
   {
    "s": "check_je.gd",
@@ -10726,6 +10714,18 @@
    "k": "non-literal",
    "how": "read",
    "g": "check_je.gd#331",
+   "expr": "SHARPER"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s2a_the_pooled_reading",
+   "h": "CLAUDE.md",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_je.gd#332",
    "expr": "POOLED"
   },
   {
@@ -10737,7 +10737,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#327",
+   "g": "check_je.gd#328",
    "expr": "pooled_txt"
   },
   {
@@ -10749,7 +10749,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#328"
+   "g": "check_je.gd#329"
   },
   {
    "s": "check_je.gd",
@@ -10760,7 +10760,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#328"
+   "g": "check_je.gd#329"
   },
   {
    "s": "check_je.gd",
@@ -10771,12 +10771,36 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#334"
+   "g": "check_je.gd#335"
   },
   {
    "s": "check_je.gd",
    "fn": "_s3_the_cut",
    "h": "CLAUDE.md",
+   "n": null,
+   "p": "-",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_je.gd#382",
+   "expr": "String"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s3_the_cut",
+   "h": "CLAUDE.md",
+   "n": null,
+   "p": "-",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_je.gd#387",
+   "expr": "at_head"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s3_the_cut",
+   "h": "DoD-archive/state-archive.md",
    "n": null,
    "p": "-",
    "r": "runtime",
@@ -10788,37 +10812,13 @@
   {
    "s": "check_je.gd",
    "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#386",
-   "expr": "at_head"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "DoD-archive/state-archive.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#380",
-   "expr": "String"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
    "h": "DoD-archive/state-archive.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#387",
+   "g": "check_je.gd#388",
    "expr": "at_head"
   },
   {
@@ -10830,7 +10830,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#375",
+   "g": "check_je.gd#376",
    "expr": "LAW_HEAD"
   },
   {
@@ -10842,7 +10842,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_je.gd#379",
+   "g": "check_je.gd#380",
    "expr": "String"
   },
   {
@@ -10854,7 +10854,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#388"
+   "g": "check_je.gd#389"
   },
   {
    "s": "check_je.gd",
@@ -10865,7 +10865,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#383",
+   "g": "check_je.gd#384",
    "alt": true
   },
   {
@@ -10877,7 +10877,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#377"
+   "g": "check_je.gd#378"
   },
   {
    "s": "check_je.gd",
@@ -10888,7 +10888,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#382"
+   "g": "check_je.gd#383"
   },
   {
    "s": "check_je.gd",
@@ -10899,7 +10899,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#383",
+   "g": "check_je.gd#384",
    "alt": true
   },
   {
@@ -15332,6 +15332,39 @@
    "k": "literal",
    "how": "read",
    "g": "check_lc.gd#450"
+  },
+  {
+   "s": "check_ld.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "runtime",
+   "k": "composed",
+   "how": "param",
+   "g": "check_ld.gd#68"
+  },
+  {
+   "s": "check_ld.gd",
+   "fn": "_block",
+   "h": "docs/state.md",
+   "n": "\n#",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_ld.gd#72"
+  },
+  {
+   "s": "check_ld.gd",
+   "fn": "_s1_figures",
+   "h": "scripts/battle.gd",
+   "n": "set_display_chip(\"wound_%s\", \"%s\", \"%s\",",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_ld.gd#168"
   },
   {
    "s": "test_batch_ah.gd",
