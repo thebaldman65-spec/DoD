@@ -126,14 +126,29 @@ func _test_deletions(RunState) -> void:
 			"roll_ability_offer"]:
 		ok(not run.has_method(gone_fn), "%s() is deleted" % gone_fn)
 	# No rest slot can be generated, in any zone.
+	# BATCH LF — ONE ARM A ZONE, NOT ONE A NODE (the battery audit's finding 7). The maps are unseeded, so a
+	# check a node made the count follow the dice — a band of [6013, 6035] that would hide a lost check. Every node is
+	# still read; the arm names each rest it finds, and a floor holds the walk to as many nodes as slots, summed over the three maps.
 	run.new_run()
+	var walked := 0
+	var slots := 0
 	for zone in 3:
+		var rests: Array = []
+		var nodes := 0
 		for s in run.map.size():
 			for node in run.map[s]:
-				ok(String(node["type"]) != "rest",
-					"zone %d slot %d is not a rest" % [zone + 1, s])
+				nodes += 1
+				if String(node["type"]) == "rest":
+					rests.append(s)
+		walked += nodes
+		slots += run.map.size()
+		ok(nodes > 0 and rests.is_empty(),
+			"zone %d: %d nodes walked, and a slot is a rest — slots %s" % [zone + 1, nodes, str(rests)])
 		if zone < 2:
 			run.advance_zone()
+	ok(walked >= slots,
+		"the three maps held %d nodes over %d slots — a slot held none, so the walk above read less than a map" % [walked, slots])
+	print("  CHECKED %d nodes over %d slots of three maps for a rest" % [walked, slots])
 	run.free()
 
 

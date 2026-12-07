@@ -264,10 +264,16 @@ func _report_reachability() -> void:
 	var from_mini: Array = run.map[run.MINI_SLOT][0]["next"]
 	ok(from_mini.size() == run.map[run.MINI_SLOT + 1].size(),
 		"§1: the mini-boss opens every node of column 8")
-	for node in run.map[run.MINI_SLOT - 1]:
-		ok(node["next"] == [0], "§1: column 7 converges on the mini-boss alone")
-	for node2 in run.map[run.BOSS_SLOT - 1]:
-		ok(node2["next"] == [0], "§1: column 14 converges on the boss alone")
+	# BATCH LF — ONE ARM A COLUMN, NOT ONE A NODE (the battery audit's finding 7): the map is unseeded, so a check a
+	# node made the count follow the column's width. Every node is still read.
+	var c7: Array = run.map[run.MINI_SLOT - 1]
+	var c7_off := c7.filter(func(n): return n["next"] != [0]).size()
+	ok(not c7.is_empty() and c7_off == 0,
+		"§1: column 7 converges on the mini-boss alone — %d of its %d nodes lead elsewhere" % [c7_off, c7.size()])
+	var c14: Array = run.map[run.BOSS_SLOT - 1]
+	var c14_off := c14.filter(func(n): return n["next"] != [0]).size()
+	ok(not c14.is_empty() and c14_off == 0,
+		"§1: column 14 converges on the boss alone — %d of its %d nodes lead elsewhere" % [c14_off, c14.size()])
 
 
 # ---------- §2: type-assignment constraints ----------

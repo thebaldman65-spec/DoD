@@ -87,7 +87,7 @@ const NOT_PULLED := "RECORDED, NOT PULLED"
 # WHERE EACH DIAL's CHANGE IS RECORDED, AND SO WHERE ITS REVERSAL IS WRITTEN — by the order the designer would reach for them.
 const DIAL_BLOCKS := {"1": "### THE CLERIC's MANA RATE", "2": "### THE WARBAND's COOLDOWNS",
 	"3": "### WHAT THE RAISE DID, AND THE GAME WITH TALENTS"}
-# EVERY FUNCTION THAT TURNS THE WARBAND's ATTACKS OFF, IN EVERY GATE, SUITE AND FIXTURE THAT HAS ONE — 44 sites in 31 files: a road
+# EVERY FUNCTION THAT TURNS THE WARBAND's ATTACKS OFF, IN EVERY GATE, SUITE AND FIXTURE THAT HAS ONE — 45 sites in 32 files listed (of the 60 in 45 files that set the switch; its CHECKED line prints both): a road
 # that must not end in a wipe before the screen it asks about, a fight won to read what winning does, or a board where only the gate
 # moves a body (C03). `docs/reports/JP.md` §1 names the reasons. A new gate's switch joins by being listed; none is derived, since a
 # derived list cannot see a switch removed.
@@ -100,7 +100,7 @@ const ATTACKS_OFF := {"check_gj.gd": ["_initialize"], "check_gn.gd": ["_s3_the_s
 	"check_ic.gd": ["_board_under", "_s1a_worn_in_a_fight"], "check_id.gd": ["_s4b_mirrorbound"], "check_ih.gd": ["_s6_nothing_over_anything"],
 	"check_ii.gd": ["_board_under"], "check_jd.gd": ["_next_fight"], "check_je.gd": ["_enter"], "check_jg.gd": ["_fight", "_unslotted_fight"],
 	"check_jh.gd": ["_fight"], "check_ji.gd": ["_board"], "check_jj.gd": ["_board"], "check_jk.gd": ["_board"], "check_jl.gd": ["_board"],
-	"check_jm.gd": ["_board"], "check_jo.gd": ["_board"], "gate_fixture.gd": ["spawn"], "suite_fixture.gd": ["spawn"],
+	"check_jm.gd": ["_board"], "check_jo.gd": ["_board"], "check_lf.gd": ["_s1_the_bell"], "gate_fixture.gd": ["spawn"], "suite_fixture.gd": ["spawn"],
 	"test_batch_al.gd": ["_live_rallying_cry"], "test_batch_ax.gd": ["_live_fervor"]}
 const OFF_LINE := "OS.set_environment(\"DOD_ENEMIES_OFF\", \"1\")"
 # THE COUNT's SHAPE: what each row counts, and the column that says how many attacking fights it was taken over.

@@ -17,6 +17,141 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LF — 2026-12-06, FROM `docs/state.md` AS LD LEFT IT (`a3b8b9b`)
+
+*Two whole blocks, LC's and LB's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room (LD's close-read named both). The state stood 2.78 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LF.md`). Each one's way back stands in it. Then the four items LF closed: the victory card's Bell, the two reds that were on purpose, and `check_hk`'s walk (FOUND AT IX's reading, corrected).*
+
+### ~~LC's RULINGS OWED~~ — **ALL SETTLED: THE DECAY BUILT AT LC; LC's FIFTEEN READINGS TAKEN; ARCHIVED AT LF FOR ROOM** — *its heading as it stood:* **THE DECAY BUILT (THE DESIGNER's PICK OF THREE SYSTEMS, AND EIGHT ANSWERS, EACH THE RECOMMENDED OPTION); ONE CLOCK FOR THE WHOLE RUN; FIFTEEN READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_LC.md` in LC's work folder); the working, `docs/reports/LC.md`. Balance stays parked (KR's item 0).
+
+1. **THE DECAY, BUILT (LC §1)**: one clock for the whole run, holding 100 with marks at 25, 50 and 75; every step on the map
+   adds 2, a won fight 1 more for every 10 turns past 60. Past a mark every ordinary fight carries a twist from the bargain deck
+   with no reward, growing with the marks, and an event's gold costs and harms grow by a quarter a mark. The mini-boss pushes it
+   back 5 and a zone boss 10; the Peddler's Ward the Road 10 for 40 gold, once a visit; three events' new choices 10 at a cost.
+   The designer's answers, each the recommended option; every figure provisional until balancing.
+
+LC's readings, each the designer's to reverse:
+2. **A FULL TEN TURNS PAYS THE LONG FIGHT's 1**: `floor((turns - 60) / 10)`, every unit's turn counted, read at a victory (a lost
+   fight ends the run). **Else**: a part of ten pays too.
+3. **EVERY STEP COUNTS**, a merchant, a blacksmith or an event as much as a fight: `Run.advance` adds it, the one mover.
+   **Else**: fight steps only.
+4. **THE END BOSS PUSHES NOTHING BACK**: it is not a zone boss, and the run ends there. **Else**: 10, as a zone boss.
+5. **AN ELITE KEEPS ITS BARGAIN, AND THE TWIST LANDS ON ORDINARY FIGHTS**: the offer has no decline, so an elite always fights
+   its bargain's modifier, and the twist arms only where `offers_bargain` is false and nothing is pending (IR §1a's shape: the
+   meeting removed, not arbitrated). **Else**: an elite's twist in place of its bargain, or an offer with a decline.
+6. **MILD, MEDIUM AND HARD ARE SEVERITIES 1–2, UP TO 3 AND UP TO 4**, never severity 5 and never a burst opener: a twist with
+   no reward is the fixed modifier's shape (IN §1, JC §0.6). **Else**: severity 5 past the third mark.
+7. **A HARM IS A GOLD COST, A CUT OF THE PURSE OR A BLOW** (`gold` and `gold_pct` below zero, `damage_pct`); a loss of maximum
+   health and an item taken are kept as they are, and a gold requirement grows with the cost it guards; gold rounds to the
+   nearest coin. **Else**: maximum health too.
+8. **THE CHOICE SHOWS THE GROWN FIGURE**: its label's figure rewritten, the event's screen saying the Decay presses on it.
+   **Else**: the authored label and a note.
+9. **THE THREE CHOICES' COSTS ARE ONES THE GAME ALREADY CHARGES, AND THEY GROW AS EVERY EVENT's DO**: the Withered Shrine 40
+   gold (the ward's price), the Blood Altar every hero 15% of its maximum health as a blow (its own price), the Cursed Idol every hero 5% of its
+   maximum health (Wormrot's); each before the walk-away. Past a mark the Shrine's and the Altar's grow (50 gold at the first
+   mark, so the Shrine's parts from the ward's), and the bot takes them only there. A push-back below 10 at a lower Decay
+   (clamped at 0); never greyed for the clock, which stands at 2 or more at any event (the step adds it first). **Else**: other
+   costs, or a choice that lowers the Decay exempt from the growth.
+10. **WARD THE ROAD IS ONCE A VISIT, BY THE NODE**: `decay_ward_slot` holds the run slot (1 to 49, so the next zone's Peddler
+    is a new visit) and is saved with the run (the shop saves only as it is left, so a resumed visit comes back from before any ward bought in it); the discount applies, as on
+    every listed price; greyed at a Decay of 0. **Else**: once a zone, or full price.
+11. **THE METER STANDS ON THE MAP's TOP RIGHT**, and the battle's strip heads a twist the Decay laid *THE DECAY*. **Else**:
+    beside the gold, or the strip's *IMPOSED*.
+12. **THE RUN SAVE IS v18**: a v17 build would write the clock away (IB §0.2); a v17 save loads at 0, unwarded. **Else**: no
+    bump.
+13. **THE BOT MEETS THE DECAY THROUGH THE PLAYER's DOORS**, every event choice read through `Events.choice_now` (no divergence:
+    the player's price), and by a POLICY (DV43) wards once at a merchant and takes an event's choice that lowers it when the
+    Decay stands at a mark. **Else**: another policy.
+14. **THE DECAY IS THE SAME ON EVERY RUNG**: a Ruin boss keeps its fixed modifier and takes no twist, and a Wanderer run meets
+    twists like any other, from its 15th step at the earliest (sooner after a long fight; the mini-boss's fall takes 5 off at the 8th, a zone boss's 10 at the 16th). Wanderer's tooltip said *"The Decay is thin here. No twist."*; it says *"The rung lays
+    no twist of its own."* now. It bears on KQ's parked question 1 (the Wanderer rung against its 70%): the Decay moves the
+    figure that question stands on. **Else**: a rung's own rate, Wanderer's thinner.
+15. **THE FIGHT NODE's HOVER DOES NOT PREDICT A TWIST**: the clock moves between a hover and the step (the step itself, a ward,
+    a boss, a long fight), so a node would promise what its step may not lay; the meter's hover states the rule. **Else**: a
+    line on the next step's fight nodes, read at the step's figure.
+16. **THE CLOCK KEEPS ITS NAME BESIDE A DORMANT STATUS CALLED DECAY** (retired at GG, kept, applied by nothing): the status's
+    row in `docs/master.html` says it is not the clock, and the clock takes no glossary entry of its own (the Peddler's, the
+    map's and the events' entries name it). **Else**: the status renamed.
+
+### ~~LB's RULINGS OWED~~ — **ALL SETTLED: RESOLVE BUILT AT LB; LB's TWELVE READINGS TAKEN; ARCHIVED AT LF FOR ROOM** — *its heading as it stood:* **RESOLVE BUILT (THE DESIGNER's PICK OF FOUR SYSTEMS, AND SIX ANSWERS, EACH THE RECOMMENDED OPTION); THE HEROES' POOL; TWELVE READINGS TAKEN, NONE A FIGURE**
+The designer's words (`RECORD_LB.md` in LB's work folder); the working, `docs/reports/LB.md`. Balance stays parked (KR's item 0).
+
+1. **RESOLVE, BUILT (LB §1)**: the heroes hold one pool, filled by a kill (25), a Break (25) and a Perfect press (10), holding
+   150, empty at every fight's opening. Any hero calls one of three moves a turn, free beside its action: Stand Together (every
+   hero takes 25% less damage from blows for 3 turns, 40), Press On (every hero's next turn half a basic swing sooner, 30) and
+   Rise Again (a fallen hero stands up at 40% health, once a fight, 90). The designer's answers, each the recommended option;
+   every figure Malice's own or the warband's mirror, and provisional until balancing.
+
+LB's readings, each the designer's to reverse:
+2. **RISE AGAIN, NOT *SECOND WIND***: the designer's name for the third move is the Holy's card, and two things under one name
+   are what the roster sweep stops. **Else**: another name, or the card renamed.
+3. **THE POOL IS CALLED RESOLVE** beside the Devout's card Sacred Resolve; no gate or door reads the word, so nothing collides
+   but the ear. **Else**: another name for the pool.
+4. **A KILL IS ANY BODY OF THE WARBAND FALLING**, whoever dealt it — a companion's blow, a tick, a Forsaken body, which fills no
+   Malice — read where Malice's kill term is; a hero falling fills nothing. **Else**: a hero's own blow only.
+5. **A BREAK FILLS ONCE, WHEN THE METER FILLS**, a body of the warband's alone; a Broken body struck again fills nothing, and a
+   blow that Breaks and kills pays both, a Break's and a kill's. **Else**: a hero's Break too, or a killing Break a kill alone.
+6. **A PERFECT PRESS IS A CAST GRADED PERFECT OR A PERFECT BRACE**, the bar's or the bot's roll; a Sharpshooter's chain fills
+   once, by its first press, which sets its grade; a cast with no bar resolves at Good and fills nothing. **Else**: every press
+   of a chain.
+7. **ONE CALL A TURN, BEFORE THE ACTION, FROM THE ACTION BAR's RESOLVE BUTTON**, as an item is used; a move the pool cannot pay,
+   or one that would change nothing, is greyed with its reason. **Else**: a call after the action, or one call a round.
+8. **STAND TOGETHER CUTS BLOWS, NOT TICKS**, on every standing hero, its turns through the status door (a Fleeting fight's cut
+   counts, and a caller's Sanctity lengthens it as any status the caller lays); greyed while every standing hero holds it as long
+   as a call would lay it, read without the caller's Sanctity. **Else**: every source of damage.
+9. **PRESS ON PULLS EACH HERO BY HALF ITS OWN BASIC SWING, NEVER EARLIER THAN NOW**, and the caller's pull is paid once its
+   action has set its next turn. **Else**: one flat figure on the timeline for every hero.
+10. **RISE AGAIN's HERO ACTS A BASIC SWING AFTER THE CALLER**, the Revive Potion's line; with two down the player picks and the
+   bot stands up the first in the order. **Else**: at the back of the turn order.
+11. **THE MOVES REACH THE FOUR HEROES, NEVER A COMPANION**: a companion has no turn of its own, and the words say hero. **Else**:
+   the companions cut, pulled and stood up too.
+12. **THE BAR STANDS ABOVE THE HEROES' PLATES**, at the left under the turn bar, the warband's Malice its mirror on the right.
+   **Else**: beside the action bar.
+13. **THE BOT CALLS IN A RUN SIM ONLY**, after its potion, by a policy (DV42): Rise Again while a hero is down (and nothing else until the pool pays it), Stand Together
+   while none holds it and one is below half its health, Press On at a full pool. **Else**: in every sim, or another policy.
+
+### ITEMS CLOSED AND ARCHIVED AT LF — *each word for word as it stood, with what closed it*
+
+*From FOUND AT GN AND NOT FIXED — fixed at LF: the Bell's coin joins `gold_gain` in `_check_end` and the run's `gold_earned` tally, so both victory cards say the gold that arrived; `check_gj` §4 green, `check_lf` §1 driving an ordinary fight (LF's report, §1):*
+- **PLAYER-FACING: THE VICTORY CARD LEAVES OUT THE TOLLKEEPER'S BELL.** Both victory cards print
+  `Run.award_gold`'s figure, and the Bell's +20 is paid beside it (`battle.gd`, the `victory_gold` hook), so the card
+  says 20 less than the purse gained. **`check_gj` §4 is red because of it**: GN's code moved what the gate's seeded
+  run draws, and that run now holds the Bell (card +178, purse +198 at GN — the figures move with what the deck deals that run, and
+  each batch's reading is the note on `check_gj`'s row in `baselines.json`). **HEAD's code with the Bell forced reds
+  the same arm** (card +157, purse +177, at GN). One expression in `battle.gd`; not in the brief. The red is sanctioned in
+  `baselines.json` until it is fixed.
+
+*From THE REST — closed at LF: the card fixed, the arm green (LF's report, §1):*
+- **`check_gj` reports 1 failure SINCE GN, AND IT IS ON PURPOSE: THE ARM IS RIGHT AND THE GAME IS WRONG.** §4 asserts
+  the victory card's gold is the gold that arrived, and the card leaves out the Tollkeeper's Bell (FOUND AT GN, above);
+  GN's code moved the gate's seeded run onto the Bell. HEAD's code with the Bell forced reds the same arm. It goes back
+  to zero the batch that fixes the card, and its row in `baselines.json` says so.
+
+*From THE REST — closed at LF: the gate repaired to intent, the bar driven as the brace calls it and every attack classified by the brace's own log line, 0 failures (LF's report, §2; the battery audit's ruling 4 (a)):*
+- **`check_cm_live` reports 4 failures — 4 TO 5 SINCE IE. THIS IS THE OLDER OF THE TWO REDS THAT ARE ON PURPOSE.** Identical on
+  unmodified HEAD, recorded as owed in the gate itself. **DB confirmed the four are byte-identical
+  before and after the gate consolidation; DC through DR confirm them again.** It drives an attack at
+  the defensive bar; `check_fh` §7 presses the bar itself.
+  **AND FH NAMED THE CAUSE: THE FOUR ARE ONE FACT, NOT FOUR DEFECTS.** `_defensive_brace` chooses
+  between the bar and a bot roll on `_nobody_can_press()`, which is
+  `sim or autoplay or DisplayServer.get_name() == "headless"` — so under **every** gate in this
+  project the bot branch is taken and **the bar can never open through an attack**. CQ §1 made it
+  that way deliberately, to stop four suites deadlocking on a modal nobody could press. The four
+  reds are `the bar appeared`, `the bar's top line names the incoming blow`, `the brace lands near
+  x0.85` and `the brace's Break half lands near x0.75` — the first two are the bar not opening and
+  the last two are two bot rolls being compared. **The only way to press that bar is a run with a
+  display server**, and `check_fh` §7 drives the bar itself instead (`_run_skill_check(false,
+  "defensive")` grades, says INCOMING and carries no Cancel) while asserting `_nobody_can_press()`
+  is TRUE, so the day that stops being true the gate says so and these four are re-derived.
+  **AND THE FACT REACHES A FIFTH ARM AS A COIN FLIP (IE)**: *a Perfect brace takes less damage than no brace* compares the same two
+  bot rolls, so it passes whenever the dice make the braced total the smaller — ID's 911 against 926, and not IE's 924 against 911,
+  once the engine chips stopped spending a die at every spawn. Its row carries the failures as a band, 4 to 5.
+
+*From FOUND AT IX AND NOT FIXED — closed at LF, its reading corrected: the count never followed the live walk — §7's eight checks sit in no loop, and no helper the walk calls holds one — but §5's load walk over the fixture's runes and §8's over the player's files; each is one arm since LF, so the count is one figure and the seed this item owed is owed no more (LF's report, §3; `check_lf` §4 holds the row exact):*
+- **`check_hk`'s LIVE WALK IS NOT SEEDED, SO ITS COUNT IS A COIN FLIP** — 166 or 168, as the walk meets 26 normal fights or 28 (HEAD's own gate on HEAD's own tree read 166 alone; IW took it for load). Its row is the readings' band since IX ([166, 170]); seeding the walk is the repair, not built.
+
+---
+
 ## ARCHIVED AT LD — 2026-12-05, FROM `docs/state.md` AS LC LEFT IT (`45a320d`)
 
 *Four whole blocks, LA's, KZ's, KY's and KT's RULINGS OWED, all settled, their readings the designer's to reverse from here, and KT's parked wait carried into KR's item 0: what is closed, for room. The state stood 2.28 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LD.md`). Each one's way back stands in it.*

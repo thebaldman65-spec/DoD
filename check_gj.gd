@@ -477,8 +477,9 @@ func _s2_to_s4_the_end_boss() -> void:
 	ok(not head.contains(Enemies.name_after_the(String(_run.boss_kind()))),
 		"§2: the readout names the zone boss the party has already killed — '%s'" % head)
 	# **BATCH GO — THE BELL IS HELD ON PURPOSE NOW.** GN sanctioned §4's red: the
-	# card prints `Run.award_gold`'s figure and the Tollkeeper's Bell pays its +20
-	# beside it. GN's seeded road took the Bell off an event; GO's deal of three
+	# card printed `Run.award_gold`'s figure and the Tollkeeper's Bell paid its +20
+	# beside it, until LF put the Bell's coin into the card's `gold_gain` (so §4 is
+	# green, and the arm a guard). GN's seeded road took the Bell off an event; GO's deal of three
 	# from six moved the road, the run held no relic, and the arm read green with
 	# the defect standing. The Bell is handed to the run here, before the one
 	# victory §4 reads, so the arm meets it whatever the road drew.

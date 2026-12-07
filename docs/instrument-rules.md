@@ -345,7 +345,11 @@ docs contract, the text standard and the fold rule all bind what the game may co
   `baselines.json` — ONE machine-readable file, and the only one. `check_de` reads it; a count
   restated anywhere else points at it, or carries the batch that measured it** — HY §6's rule for a live
   count (its block, below), which this sentence states since IV (IR09, the designer's): `docs/state.md`
-  names two sanctioned reds' failures, each with its batch, and they stand as they are.
+  names each sanctioned red's failures with its batch — ~~two, and they stand as they are~~ *none since LF, which closed
+  `check_gj`'s (the victory card's Bell) and `check_cm_live`'s (its repair).*
+  *And since LF no row is a band: the five the battery audit found (`test_batch_an`, `test_batch_bk`, `check_hk`, `check_iu`
+  and `test_rune_battle`'s failures) are one figure each, held so by `check_lf` §4, and floored by `check_de`. A drift met
+  in one of them is re-derived at its loop, which the FAIL names; putting its band back is a ruling, not a recording.*
   - **A BAND ALSO CARRIES THE NUMBER OF OBSERVATIONS BEHIND IT (STANDING, DE §1).** A band is a
     claim about a distribution nobody has characterised, and **the number of readings behind it is
     part of the claim.** **A band written to a sample's exact extremes is exceeded by roughly two
@@ -857,7 +861,9 @@ gives you N, all born wrong, none of them diffed against anything.
   a gate that names the path only to COMPARE a resumed scene against it included (`check_ho` §2c at
   HO: 42 / 2). **Enter the fight through `Gate.enter_battle`, and ask what opened, never what its
   file is called.** A recon cannot see this red: it runs HEAD's root scripts, so the new gate is not
-  in the copy, and HK's new gate and HO's each met the sweep in a full run. **The gates that walk
+  in the copy, and HK's new gate and HO's each met the sweep in a full run. *(A recon on HEAD's targets. Since LF a Lane A
+  recon on the frozen tree may stand as the run of record, and the new gate is in that tree; the gate-file walkers below
+  still run standalone before it, so a red they find moves the freeze, not a whole run.)* **The gates that walk
   the gate FILES are run standalone against a new gate when it is written**: the targets that open
   the root or read the battery's own list, derived on the batch's tree and never listed — `check_ij` §0.4
   derives both routes and prints the count (the standing rule on a new gate's own source, below).
@@ -1119,8 +1125,11 @@ under the same section title; the shell, the engine and the files is this file's
   in any batch that touches `Ability.gated` or adds an ability.**
 - **`check_cm_live.gd` (Batch CM) DRIVES AN ATTACK AT THE DEFENSIVE BAR; `check_fh` §7 PRESSES THE BAR ITSELF.** Every
   headless battle takes `_defensive_brace`'s bot branch, so no attack reaches `_run_skill_check`'s defensive path
-  headless; `check_fh` §7 calls it directly. It spawns a real non-autoplay battle, drives an enemy attack into a
-  Warden, would press the bar by hand if it opened (headless it never does, so that code never runs), and measures ×0.85 / ×0.75 plus "Sloppy equals Good".
+  headless; `check_fh` §7 calls it directly. *Since LF `check_cm_live` calls it too.* It spawns a real non-autoplay battle, drives an enemy attack into a
+  Warden, ~~would press the bar by hand if it opened (headless it never does, so that code never runs)~~ *since LF drives the
+  bar itself as `check_fh` §7 does, and classifies every attack by the brace's own `→ Braced` log line, so it measures the
+  branch a headless attack takes; the Break half exact, the damage half a mean ratio over a floor of braced samples (LF's
+  report, §2)*, and measures ×0.85 / ×0.75 plus "Sloppy equals Good".
   · **`block_chance = 0.0` DOES NOT TURN A WARDEN'S BLOCK OFF, and it cost this gate a false
     failure.** `_live_block_chance` adds `_plating_slice` (0.15 + Heavy Plating's climb) ON TOP
     of the field. The sum is clamped to [0,1], so **a large NEGATIVE field is what actually
@@ -1999,7 +2008,7 @@ the drive keeps the fast frames.
 
 **THE READERS ARE THE FLOOR AND THE RECON IS THE VARIABLE PART (JF §6, the designer's).** JE's 87-minute recon found two reds; its fresh reader found two unmet orders and eleven false claims in the batch's own report, and three of its readers cost about 1.3 million tokens between them. **~~The blocks' reader, the close-read, a reader on the new text before any pre-run, a positional reader and a fresh reader on the assembled report are not optional and not negotiable against time.~~** *Struck at JT §1 for every lane but A: each lane runs the readers its floor names (A BATCH RUNS THE FLOOR OF ITS LANE, below), and in Lane A all five stand and are not negotiable against time.* **If something must be dropped for time it is a recon, by the rule below, and never a reader.**
 
-**A RECON IS OWED WHEN THE GAME's CODE OR DATA MOVES. A GATE's, AN INSTRUMENT's OR THE RUNNER's OWN CHANGE IS COVERED BY THE PRE-RUN THAT RUNS IT, PLUS THE STANDALONE `check_de` AND THE ACCEPTANCE (JF §6, the designer's, extended to instruments and the runner at JG §0.4; it replaces JE §7's wording, which said *code and gates* where JE did this).** *(Lane A's since JT §1, and Lane B's on the condition its floor names since JV §0; a Lane C batch that moves a gate or the runner replays the readers of what it moved and runs `check_de` standalone over their logs.)* *The test, the batch's reading at JF, confirmed at JG §0.4, the designer's: a diff of `scripts/` and `data/` against the recon's tree or HEAD; a comment moves no die, and a code line owes the recon.* **The acceptance reads the whole either way** *(in Lane A only where an edit lands after the pre-run, by the designer's ruling on JT's candidate; Lanes B and C run none since JT §1)*.
+**A RECON IS OWED WHEN THE GAME's CODE OR DATA MOVES. A GATE's, AN INSTRUMENT's OR THE RUNNER's OWN CHANGE IS COVERED BY THE PRE-RUN THAT RUNS IT, PLUS THE STANDALONE `check_de` AND THE ACCEPTANCE (JF §6, the designer's, extended to instruments and the runner at JG §0.4; it replaces JE §7's wording, which said *code and gates* where JE did this).** *(Lane A's since JT §1, and Lane B's on the condition its floor names since JV §0; a Lane C batch that moves a gate or the runner replays the readers of what it moved and runs `check_de` standalone over their logs.)* *The test, the batch's reading at JF, confirmed at JG §0.4, the designer's: a diff of `scripts/` and `data/` against the recon's tree or HEAD; a comment moves no die, and a code line owes the recon.* **The acceptance reads the whole either way** *(in Lane A only where an edit lands after the pre-run, by the designer's ruling on JT's candidate; Lanes B and C run none since JT §1)*. *In Lane A the pre-run may be the recon itself, one whole run of the tree that lands, where that recon ran on the tree frozen under the pre-run's conditions and held every line (LF §6, LF's reading; the Lane A floor names the conditions).*
 
 **THE POSITIONAL RE-RUN RE-DERIVES ALL 489 READS EVERY BATCH, THE MECHANICAL PASSES DOING WHAT THEY CAN (JF §6, the designer's; JE §7's cut is withdrawn).** *(Every Lane A batch since JT §1: Lanes B and C run no positional reads.)* The honest skip was 26 of 489, and the selecting tool's parse, wrong since IX at the latest, had hidden 65 of JE's 91 skips, 24 of them over files JE edited: a cut worth five per cent is not worth a derivation that was wrong that long. **A haystack the census writes as a population — *every check_ .gd*, *six scripts*, a runtime log — goes to a reader**: it names no file, so no diff can clear it.
 
@@ -2280,7 +2289,9 @@ NOT a wrapping problem.
 > acceptance costs eighty.
 
 - **WHY: A NEW GATE IS NOT IN HEAD's BATTERY, SO NO RECON CAN SEE IT** — a recon runs HEAD's targets, and every target that
-  reads gate source meets the new gate for the first time in the acceptance. **The case is II's own `check_ii`**, which
+  reads gate source meets the new gate for the first time in the acceptance. *(Since LF the recon that stands as a Lane A
+  batch's run of record runs the frozen tree, its new gate in it, under that floor's conditions: the gate-source readers
+  still run standalone first.)* **The case is II's own `check_ii`**, which
   pinned a batch code in a needle: `check_ea` §3 read it 397 / 2 in the first acceptance, which neither recon could have
   shown, and the repair was right and cost a second whole acceptance.
 - **THE POPULATION IS DERIVED ON THE BATCH's TREE, NEVER QUOTED**: `grep -l '"res://"'` over the battery's targets —
@@ -2434,6 +2445,17 @@ NOT a wrapping problem.
   guard; the new text's reader and the close-read; a recon; the pre-run; a new gate; all the positional reads; the controls;
   the fresh reader on the assembled report; ~~the acceptance~~ the acceptance only where an edit lands after the pre-run,
   retired otherwise (the designer's ruling on JT's candidate, 10 November); the landing; the two ceiling readings.
+  · **A RECON THAT IS THE PRE-RUN: ONE WHOLE RUN, NOT TWO (LF §6: LF's reading of the designer's *Yes, start it* on the
+    battery audit's recommendations, 6 December — the reading, not the designer's words, and the designer's to reverse).**
+    A recon launched on the frozen tree that lands, under the pre-run's own conditions, that holds every line IS the pre-run,
+    the run of record: no second whole run of that tree follows it. The conditions: the prediction for every line written
+    before its launch; the tree's md5 freeze taken before it and read back after it; the lane that lands, the battery's own
+    runner and no bound overridden; every reader and control that can mend the tree finished first; nothing else running on
+    the machine. Where the recon ran on another tree, missed a condition, or a line did not hold, it was reconnaissance and
+    the pre-run runs as before; an edit after it owes the acceptance, as an edit after the pre-run does. A recon is still
+    owed where its own rule says. The reason: from LA to LD each batch ran a recon on its final build and then the run of record
+    on that build frozen (their reports call it the acceptance), and the second whole run found nothing the first had not (the battery audit's finding 1, which
+    LF's report, §6, carries).
 - **LANE B, CONTENT — IT PARSES, IT RUNS, THE EXISTING GATES PASS, THE COUNT, THE PUSH CHECK, THE LANDING, THE TWO CEILING
   READINGS.** No routing of record, no blocks' reader, no close-read and no new gate — **unless the content makes a document
   false, and then that document is named and mended, and the batch says so.**

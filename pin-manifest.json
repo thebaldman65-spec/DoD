@@ -2,18 +2,18 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2584,
-  "source": 1537,
-  "other": 387,
-  "document": 660
+  "total": 2600,
+  "source": 1541,
+  "other": 389,
+  "document": 670
  },
  "floor": {
-  "pins": 2584
+  "pins": 2600
  },
  "falls": [],
  "source_residency": {
+  "code": 966,
   "narrow": 50,
-  "code": 962,
   "absent": 336,
   "runtime": 122,
   "unresolved": 6,
@@ -22,6 +22,50 @@
   "alt-sibling": 3
  },
  "pins": [
+  {
+   "s": "check_cm_live.gd",
+   "fn": "_initialize",
+   "h": "scripts/battle.gd",
+   "n": "\n\treturn braced",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "slice",
+   "g": "check_cm_live.gd#88"
+  },
+  {
+   "s": "check_cm_live.gd",
+   "fn": "_initialize",
+   "h": "scripts/battle.gd",
+   "n": ") -> bool:",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_cm_live.gd#88"
+  },
+  {
+   "s": "check_cm_live.gd",
+   "fn": "_initialize",
+   "h": "scripts/battle.gd",
+   "n": "braced = grade == \"perfect\"",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_cm_live.gd#95"
+  },
+  {
+   "s": "check_cm_live.gd",
+   "fn": "_initialize",
+   "h": "scripts/battle.gd",
+   "n": "func _defensive_brace(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_cm_live.gd#88"
+  },
   {
    "s": "check_cs.gd",
    "fn": "_s7_the_long_draw_miss",
@@ -3074,7 +3118,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#443"
+   "g": "check_fx.gd#448"
   },
   {
    "s": "check_fx.gd",
@@ -3085,7 +3129,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#443"
+   "g": "check_fx.gd#448"
   },
   {
    "s": "check_fx.gd",
@@ -3096,7 +3140,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_fx.gd#444"
+   "g": "check_fx.gd#449"
   },
   {
    "s": "check_fx.gd",
@@ -3107,7 +3151,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_fx.gd#444"
+   "g": "check_fx.gd#449"
   },
   {
    "s": "check_fx.gd",
@@ -3118,7 +3162,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_fx.gd#444"
+   "g": "check_fx.gd#449"
   },
   {
    "s": "check_fx.gd",
@@ -3129,7 +3173,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_fx.gd#444"
+   "g": "check_fx.gd#449"
   },
   {
    "s": "check_fx.gd",
@@ -3140,7 +3184,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#442"
+   "g": "check_fx.gd#447"
   },
   {
    "s": "check_fx.gd",
@@ -3162,7 +3206,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#719"
+   "g": "check_fx.gd#724"
   },
   {
    "s": "check_gm.gd",
@@ -3726,14 +3770,14 @@
   },
   {
    "s": "check_hk.gd",
-   "fn": "_s1_the_drop",
+   "fn": "_fn_end",
    "h": "scripts/battle.gd",
-   "n": "\nfunc ",
+   "n": "\n",
    "p": "+",
    "r": "code",
    "k": "literal",
-   "how": "read",
-   "g": "check_hk.gd#195"
+   "how": "param",
+   "g": "check_hk.gd#101"
   },
   {
    "s": "check_hk.gd",
@@ -3744,7 +3788,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#200"
+   "g": "check_hk.gd#210"
   },
   {
    "s": "check_hk.gd",
@@ -3755,7 +3799,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#197"
+   "g": "check_hk.gd#207"
   },
   {
    "s": "check_hk.gd",
@@ -3766,7 +3810,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#200"
+   "g": "check_hk.gd#210"
   },
   {
    "s": "check_hk.gd",
@@ -3777,7 +3821,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#194"
+   "g": "check_hk.gd#204"
   },
   {
    "s": "check_hk.gd",
@@ -3788,7 +3832,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#198"
+   "g": "check_hk.gd#208"
   },
   {
    "s": "check_hk.gd",
@@ -3799,7 +3843,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#197"
+   "g": "check_hk.gd#207"
   },
   {
    "s": "check_hk.gd",
@@ -3810,7 +3854,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#650"
+   "g": "check_hk.gd#660"
   },
   {
    "s": "check_hk.gd",
@@ -3821,7 +3865,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#649"
+   "g": "check_hk.gd#659"
   },
   {
    "s": "check_hk.gd",
@@ -3832,7 +3876,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#651"
+   "g": "check_hk.gd#661"
   },
   {
    "s": "check_hk.gd",
@@ -3843,7 +3887,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#722"
+   "g": "check_hk.gd#737"
   },
   {
    "s": "check_hk.gd",
@@ -3854,7 +3898,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#723"
+   "g": "check_hk.gd#738"
   },
   {
    "s": "check_hk.gd",
@@ -3865,7 +3909,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#726"
+   "g": "check_hk.gd#741"
   },
   {
    "s": "check_hk.gd",
@@ -3876,7 +3920,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#724"
+   "g": "check_hk.gd#739"
   },
   {
    "s": "check_hk.gd",
@@ -3887,7 +3931,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#721"
+   "g": "check_hk.gd#736"
   },
   {
    "s": "check_hl.gd",
@@ -8340,6 +8384,28 @@
   },
   {
    "s": "check_iu.gd",
+   "fn": "_lane_bullet",
+   "h": "docs/instrument-rules.md",
+   "n": "\n- **LANE ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_iu.gd#475"
+  },
+  {
+   "s": "check_iu.gd",
+   "fn": "_lane_bullet",
+   "h": "docs/instrument-rules.md",
+   "n": "\n- **LANE %s, ",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "param",
+   "g": "check_iu.gd#472"
+  },
+  {
+   "s": "check_iu.gd",
    "fn": "_s0_the_rulings",
    "h": "CLAUDE.md",
    "n": "A CONSTANT A TEXT READS HOLDS THE FIGURE THE TEXT STATES",
@@ -8717,7 +8783,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iu.gd#481",
+   "g": "check_iu.gd#496",
    "expr": "LANE_B_NO_ROUTING"
   },
   {
@@ -8729,7 +8795,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#474"
+   "g": "check_iu.gd#488"
   },
   {
    "s": "check_iu.gd",
@@ -8740,7 +8806,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#489"
+   "g": "check_iu.gd#506"
   },
   {
    "s": "check_iu.gd",
@@ -15365,6 +15431,116 @@
    "k": "format",
    "how": "read",
    "g": "check_ld.gd#168"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "\n\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#100"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "\n- **LANE A, STRUCTURAL",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#94"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "\n- **LANE B, ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#95"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "**A RECON IS OWED WHEN THE GAME",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#99"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "holds every line IS the pre-run",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_lf.gd#97"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "no second whole run",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_lf.gd#97"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "one whole run of the tree that lands",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_lf.gd#102"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s2_the_floor",
+   "h": "docs/instrument-rules.md",
+   "n": "the pre-run runs as before",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_lf.gd#98"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s3_the_watchdog",
+   "h": "run_battery.sh",
+   "n": "\nrun_one() {",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#106"
+  },
+  {
+   "s": "check_lf.gd",
+   "fn": "_s3_the_watchdog",
+   "h": "run_battery.sh",
+   "n": "\n}\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lf.gd#107"
   },
   {
    "s": "test_batch_ah.gd",
@@ -22487,7 +22663,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#279"
+   "g": "test_batch_bk.gd#281"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22498,7 +22674,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#279"
+   "g": "test_batch_bk.gd#281"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22509,7 +22685,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#280"
+   "g": "test_batch_bk.gd#282"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22520,7 +22696,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#276"
+   "g": "test_batch_bk.gd#278"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22531,7 +22707,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#276"
+   "g": "test_batch_bk.gd#278"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22542,7 +22718,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#280"
+   "g": "test_batch_bk.gd#282"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22553,7 +22729,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#306"
+   "g": "test_batch_bk.gd#308"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22564,7 +22740,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#307"
+   "g": "test_batch_bk.gd#309"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22575,7 +22751,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#306"
+   "g": "test_batch_bk.gd#308"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22586,7 +22762,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22597,7 +22773,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22608,7 +22784,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22619,7 +22795,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#360"
+   "g": "test_batch_bk.gd#362"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22630,7 +22806,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#355"
+   "g": "test_batch_bk.gd#357"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22641,7 +22817,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#355"
+   "g": "test_batch_bk.gd#357"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22652,7 +22828,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#359"
+   "g": "test_batch_bk.gd#361"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22663,7 +22839,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#359"
+   "g": "test_batch_bk.gd#361"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22674,7 +22850,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#360"
+   "g": "test_batch_bk.gd#362"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22685,7 +22861,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#361"
+   "g": "test_batch_bk.gd#363"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22696,7 +22872,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22707,7 +22883,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22718,7 +22894,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22729,7 +22905,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22740,7 +22916,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#358"
+   "g": "test_batch_bk.gd#360"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22751,7 +22927,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#358"
+   "g": "test_batch_bk.gd#360"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22762,7 +22938,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22773,7 +22949,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22784,7 +22960,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#357"
+   "g": "test_batch_bk.gd#359"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22795,7 +22971,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#362"
+   "g": "test_batch_bk.gd#364"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22806,7 +22982,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#356"
+   "g": "test_batch_bk.gd#358"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22817,7 +22993,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#356"
+   "g": "test_batch_bk.gd#358"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22828,7 +23004,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22839,7 +23015,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#357"
+   "g": "test_batch_bk.gd#359"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22850,7 +23026,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#354"
+   "g": "test_batch_bk.gd#356"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22861,7 +23037,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_bk.gd#369",
+   "g": "test_batch_bk.gd#371",
    "expr": "cdecl"
   },
   {
@@ -22873,7 +23049,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#374"
+   "g": "test_batch_bk.gd#376"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22884,7 +23060,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#370"
+   "g": "test_batch_bk.gd#372"
   },
   {
    "s": "test_batch_bk.gd",
@@ -22895,7 +23071,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#373"
+   "g": "test_batch_bk.gd#375"
   },
   {
    "s": "test_batch_bk.gd",

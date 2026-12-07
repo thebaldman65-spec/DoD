@@ -17,7 +17,8 @@
 #        every fall the record carries names its batch and its reason.
 #   §7   A BARE PROBE IS A LANE: `lane.sh probe` names a probe inside a spent pattern and refuses a file of the game's,
 #        and the user-data folders outside every spent pattern are the live one and the named strays — no new one.
-#   §8   THE ROUTING IS A STEP — LANES A's AND C's SINCE JU §0: the last batch's routing of record stands, with its subjects, the rows the triggers
+#   §8   THE ROUTING IS A STEP — LANES A's AND C's SINCE JU §0, READ ON EVERY LANE SINCE LF: the last batch's routing of record
+#        stands (on Lane B the newest in docs/reports, the last A or C batch's), with its subjects, the rows the triggers
 #        matched (each a block the state file or its archive carries), the core, the three lists — every miss with
 #        ROUTED or NOT ROUTED — and the upkeep as a rate.
 #
@@ -672,6 +673,9 @@ func _s7_the_bare_probe() -> void:
 # (`docs/instrument-rules.md`, *A BATCH RUNS THE FLOOR OF ITS LANE*), so a Lane B batch would red here with nothing wrong. The lane
 # is read where the batch declares it, on the state's *Last batch:* line (the first `Lane A`, `B` or `C` on it), and Lane B is
 # exempt only while the floor's own Lane B sentence says so — strike that sentence and a Lane B batch owes a routing again.
+# **AND SINCE LF EVERY LANE RUNS THE SAME CHECKS (the battery audit's finding 7).** A Lane B batch is no longer skipped: it
+# reads the newest routing of record in docs/reports in place of its own, and Lanes A and C each read their own floor's
+# bullet for the routing of record, so the section's count is one figure on every lane.
 # A line naming no lane is held as before. Every routing still written keeps THE BRIEF'S SUBJECTS as its first heading.
 const LANE_B_NO_ROUTING := "No routing of record, no blocks' reader, no close-read and no new gate"
 const ROUTING_HEADS := ["## THE BRIEF'S SUBJECTS", "## THE ROWS THE TRIGGERS MATCHED", "## THE CORE", "## OPENED", "## NEEDED",
@@ -684,6 +688,27 @@ func _section(txt: String, head: String) -> String:
 		return ""
 	var b := txt.find("\n## ", a + 1)
 	return txt.substr(a + 1, (b - a - 1) if b > 0 else -1)
+
+
+# BATCH LF — the newest routing of record in docs/reports, by its code, ordered as `check_jt` orders the reports (the
+# longer code first, then the later letters), never by a file's time; the section prints the file it picked.
+func _newest_routing() -> String:
+	var best := ""
+	var re := RegEx.create_from_string("^[A-Z]{2,3}-routing\\.md$")
+	for f in DirAccess.get_files_at("res://docs/reports"):
+		var fs := String(f)
+		if re.search(fs) != null and (fs.length() > best.length() or (fs.length() == best.length() and fs > best)):
+			best = fs
+	return ("docs/reports/" + best) if best != "" else "docs/reports/<no routing of record>"
+
+
+# BATCH LF — the floor's bullet for one lane, `- **LANE X, …` up to the next lane's.
+func _lane_bullet(floor_doc: String, lane: String) -> String:
+	var a := floor_doc.find("\n- **LANE %s, " % lane)
+	if a < 0:
+		return ""
+	var b := floor_doc.find("\n- **LANE ", a + 5)
+	return floor_doc.substr(a, (b - a) if b > 0 else 4000)
 
 
 func _s8_the_routing() -> void:
@@ -702,13 +727,23 @@ func _s8_the_routing() -> void:
 	ln.compile("\\bLane ([ABC])\\b")
 	var lane_m := ln.search(last_line)
 	var lane := lane_m.get_string(1) if lane_m != null else ""
+	# BATCH LF — ONE COUNT ON EVERY LANE (the battery audit's finding 7). A Lane B batch owes no routing, so this section
+	# returned after two checks there and ran eighteen on A and C, and the row carried the two lanes as a band, [169, 185],
+	# which would hide sixteen lost checks. Now each lane asks its floor the lane's own question — B that its floor still
+	# exempts it, A and C that theirs still names the routing of record — and every lane reads a routing whole: A and C the
+	# last batch's own, B the newest in docs/reports (the last A or C batch's), so the arms below run on every lane.
+	var floor_doc := _doc("res://docs/instrument-rules.md")
+	var path := "docs/reports/%s-routing.md" % code
 	if lane == "B":
-		var floor_doc := _doc("res://docs/instrument-rules.md")
 		ok(floor_doc.contains(LANE_B_NO_ROUTING),
 			"§8: %s ran Lane B, and docs/instrument-rules.md's Lane B floor no longer says it takes no routing of record" % code)
-		print("    CHECKED %s: Lane B by the state's Last batch line, so no routing of record is owed (the Lane B floor says so)" % code)
-		return
-	var path := "docs/reports/%s-routing.md" % code
+		path = _newest_routing()
+		print("    CHECKED %s: Lane B by the state's Last batch line, so no routing of record is owed (the Lane B floor says so); the newest routing of record, %s, is read in its place" % [code, path])
+	else:
+		var bullet := _lane_bullet(floor_doc, lane if lane != "" else "A")
+		ok(bullet.contains("the routing of record"),
+			"§8: %s ran Lane %s, and docs/instrument-rules.md's Lane %s floor no longer names the routing of record" % [
+				code, lane if lane != "" else "A (no lane named)", lane if lane != "" else "A"])
 	var rec := _doc("res://" + path)
 	ok(rec.length() > 500, "§8: %s is not in the tree — the routing is a step with a written output, before the work" % path)
 	if rec.length() <= 500:

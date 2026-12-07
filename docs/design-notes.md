@@ -4,6 +4,23 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The battery fixes (Batch LF) — 2026-12-06
+
+**Why the Bell joins the card's figure and not `award_gold`.** The card is meant to say what arrived, and the Bell's coin
+arrived. Paying it through `award_gold` would have let the Tithing Scales and the King's Ledger multiply it, which is a balance change nobody
+asked for; adding it after keeps every figure a player is paid exactly where it was and only shows it.
+
+**Why a test is repaired rather than retired.** `check_cm_live` was red on every run because a headless test can never press
+the defensive bar, so four of its questions could not be asked the way it asked them. Each was still worth asking: the bar
+can be driven the way the brace calls it, and the brace's effect can be read off every attack by what the brace logged. A
+test that is always red teaches everyone to ignore red.
+
+**Why exact counts.** A count allowed to wobble by a few hides the loss of a few checks. Every check still runs; where the
+number of things walked depends on dice, the walk is one check that names what it found, plus a floor on how much it walked.
+
+**Why one whole run.** The second whole run of the same frozen tree found nothing the first had not, batch after batch, and
+cost about 84 minutes. The rule keeps the second run wherever the first was taken on a different tree or missed a line.
+
 ## Lasting wounds (Batch LD) — 2026-12-05
 
 **Why a fall should cost something.** A hero still down at a won fight's end got back up at a fifth of his health and missed one heal; a fall cost little past its own fight. A wound makes keeping a hero standing worth a turn, and gives the raises — the Revive Potion, Resurrection, Rise Again — and Rite of Return a second job: a hero standing at the end takes none.

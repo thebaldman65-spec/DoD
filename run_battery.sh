@@ -77,7 +77,7 @@ GATES=(check_parse check_flow check_map check_cl_resolver check_cl_width
        check_ht check_hu check_hv check_hw check_hx check_hy check_hz check_ia
        check_ib check_ic check_id check_ie check_if check_ig check_ih check_ii
        check_ij check_ik check_il check_im check_in check_io check_ip check_iq
-       check_ir check_is check_it check_iu check_iv check_iw check_ix check_iy check_iz check_ja check_jb check_jc check_jd check_je check_jf check_jg check_jh check_ji check_jj check_jk check_jl check_jm check_jn check_jo check_jp check_jq check_jr check_js check_jt check_jv check_jw check_jx check_jz check_ka check_kb check_kd check_ke check_kf check_kg check_kh check_kj check_kl check_km check_kr check_ks check_kt check_ku check_kv check_kw check_kx check_ky check_kz check_la check_lb check_lc check_ld)
+       check_ir check_is check_it check_iu check_iv check_iw check_ix check_iy check_iz check_ja check_jb check_jc check_jd check_je check_jf check_jg check_jh check_ji check_jj check_jk check_jl check_jm check_jn check_jo check_jp check_jq check_jr check_js check_jt check_jv check_jw check_jx check_jz check_ka check_kb check_kd check_ke check_kf check_kg check_kh check_kj check_kl check_km check_kr check_ks check_kt check_ku check_kv check_kw check_kx check_ky check_kz check_la check_lb check_lc check_ld check_lf)
 
 [[ $# -gt 0 ]] && { SUITES=(); for a in "$@"; do SUITES+=("test_batch_$a"); done }
 
@@ -174,6 +174,9 @@ TMO[check_ct_map]=600
 # in the pre-pass, printed as "TIMED OUT", and left `check_de` reading its count
 # as `?`. So it gets its own bound at about twice the measurement, the way
 # `check_map` got its own, and the global bound stays sharp for everything else.
+# BATCH LF — §4(b) RUNS AT GAME SPEED 50 SINCE LF (the battery audit's P1), so its
+# measurement is now seconds, not minutes. The bound stays at 720: retuning the
+# stale bounds is a plain fix LF did not take (LF's report, §9).
 TMO[check_fx]=720
 # BATCH GV — `check_gv` DRIVES EVERY ORDINARY RUNE ON FOUR BOARDS AND WALKS FOUR
 # WHOLE RUNS, AND ITS LONG WALL CLOCK IS THE WORK, NOT A HANG. Sixty runes, each
@@ -229,12 +232,16 @@ run_one() {
     target=(--script "$name.gd")
   fi
   "$GODOT" --headless --path . "${flags[@]}" "${target[@]}" >"$log" 2>&1 &
-  local pid=$! waited=0 timedout=0
+  # BATCH LF — THE WATCHDOG READS THE CLOCK, FIVE TIMES A SECOND (the battery audit's finding 6). It slept two seconds a
+  # turn and added two to a counter: every target was read up to two seconds late, about three and a half minutes a run,
+  # and the bound counted turns of the loop, which run longer than two seconds. `SECONDS` is the shell's own clock in
+  # whole seconds, so the test is `>`: a target is never stopped before its bound, and at most a second and a poll after.
+  local pid=$! start=$SECONDS timedout=0
   while kill -0 $pid 2>/dev/null; do
-    if (( waited >= limit )); then
+    if (( SECONDS - start > limit )); then
       kill -9 $pid 2>/dev/null; timedout=1; break
     fi
-    sleep 2; (( waited += 2 ))
+    sleep 0.2
   done
   wait $pid 2>/dev/null
   # A count with no comma is still a count (BQ's lost grep), and a FAIL line

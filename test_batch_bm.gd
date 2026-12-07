@@ -826,7 +826,8 @@ func _negative_controls() -> void:
 	# wearing a `for` loop instead of a `contains`.
 	_check(vi >= 0, "NEGATIVE 4: the victory-branch anchor resolves, so the slice is real")
 	var victory_code := PackedStringArray()
-	for line in bs.substr(vi, 1400).split("\n"):
+	# BATCH LF: 1400 -> 1800 chars, so the slice still reaches the code it read before LF's five lines went in above it.
+	for line in bs.substr(vi, 1800).split("\n"):
 		var code := String(line).strip_edges()
 		if not code.begins_with("#"):
 			victory_code.append(code)

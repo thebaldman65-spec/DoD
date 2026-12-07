@@ -31882,6 +31882,11 @@ func _check_end() -> void:
 		var v_gold := int(Run.relic_add("victory_gold"))
 		if v_gold > 0:
 			Run.gold += v_gold
+			# BATCH LF — AND IT IS ON THE CARD AND IN THE TALLY. Both victory cards print `gold_gain`, so the Bell's
+			# coin joins it here, after `Run.award_gold` and outside it: `gold_find_mult` (the Tithing Scales, the King's
+			# Ledger) is read inside it, so the Bell's coin stays unmultiplied. The run summary's gold line counts it.
+			gold_gain += v_gold
+			Run.tally_add("gold_earned", v_gold)
 		# §3: the accepted bargain pays out. claim_reward CLEARS the pending
 		# modifier as well, which is why it is called on the victory path even
 		# when there is nothing to pay — nothing may leak into the next battle.
@@ -33119,7 +33124,7 @@ func _summary_lines(snap: Dictionary) -> Array:
 	lines.append(["s", "The run in numbers"])
 	# BATCH GF — TWO LABELS CORRECTED TOWARD THE COUNTERS THEY PRINT. `elites` is
 	# booked by the elite's victory AND the mini-boss's, so it said "Elites"
-	# over both; `gold_earned` is booked by the victory purse, the bargain's gold
+	# over both; `gold_earned` is booked by the victory purse (with the Bell's coin since LF), the bargain's gold
 	# AND a sale at the Peddler, so "earned in combat" was false of every sale.
 	# Event gold books to neither counter, which the line does not claim.
 	lines.append(["p", "Battles won: %d of %d   Elites and mini-bosses taken: %d" % [

@@ -520,7 +520,15 @@ func _s4_every_node_pays() -> void:
 		"§4a: CHECKED %d of %d (four classes x every field the tree writes)" % [landed, 4 * fields.size()])
 	print("  (a) %d field landings checked across four classes; both party stamps reach every hero" % landed)
 	# ── (b) THE READ SITES, each driven on the untalented battle's live units.
+	# BATCH LF — AT GAME SPEED 50 (the battery audit's P1: 366 s to 15 s, the count unmoved). Every read below is a
+	# blow's arithmetic, never a timed screen element (HR §2), so the battle's waits are only waiting. The speed is
+	# re-asserted every frame, because a Break's hitstop writes 1.0 back, and set back to 1.0 after.
+	var _fast := func(): Engine.time_scale = 50.0
+	process_frame.connect(_fast)
+	Engine.time_scale = 50.0
 	await _drive(scene, fields)
+	process_frame.disconnect(_fast)
+	Engine.time_scale = 1.0
 	scene.queue_free()
 	await process_frame
 

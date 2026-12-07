@@ -1835,8 +1835,10 @@ func _s7_the_skill_check() -> void:
 	# `_nobody_can_press()`, which is `sim or autoplay or headless` — so under
 	# `--headless` the player branch is unreachable BY CONSTRUCTION and no
 	# headless gate can press it through an attack. That is what `check_cm_live`'s
-	# four standing failures are, and it is why they are on purpose. What CAN be
-	# driven headless is the bar itself, called the way the brace calls it.
+	# four standing failures were until LF, which repaired it to drive the bar as
+	# this section does and to read the bot's branch, each attack classified by the
+	# brace's own log line. What CAN be driven headless is the bar itself, called
+	# the way the brace calls it.
 	scene.queue_free()
 	await process_frame
 	var dscene: Node = await Gate.spawn(self,
@@ -1866,7 +1868,7 @@ func _s7_the_skill_check() -> void:
 	ok(dscene.sc_cancel == null,
 		"§7: the defensive bar carries a Cancel — a hero cannot decline to be attacked")
 	ok(bool(dscene._nobody_can_press()),
-		"§7: `_nobody_can_press` is FALSE under --headless — the defensive brace's player branch is reachable now and check_cm_live's four standing reds should be re-derived")
+		"§7: `_nobody_can_press` is FALSE under --headless — the defensive brace's player branch is reachable now, and check_cm_live, which reads the bot's branch, should be re-derived")
 	print("    defensive: the bar grades and says INCOMING with no Cancel; the")
 	print("    BRACE's player branch is unreachable headless by construction")
 	dscene.queue_free()
@@ -2326,14 +2328,14 @@ func _s10_the_observations() -> void:
 	# `_defensive_brace` chooses on `_nobody_can_press()`, which is
 	# `sim or autoplay or DisplayServer.get_name() == "headless"` — so under
 	# every gate in this project the bot branch is taken and the bar never
-	# opens through an attack. **`check_cm_live`'s four standing failures are
-	# exactly that** and its own baseline records them as on purpose; what is
-	# worth writing down is that they are not four separate defects but one
-	# consequence of CQ §1's hang fix, and that the only way to press that bar
-	# is a run with a display server.
+	# opens through an attack. **`check_cm_live`'s four standing failures were
+	# exactly that** until LF, its baseline recording them as on purpose: not four
+	# separate defects but one consequence of CQ §1's hang fix, and the only way to
+	# press that bar through an attack is a run with a display server. Since LF
+	# `check_cm_live` drives the bar as §7 does and reads the bot's branch.
 	print("    (2) the defensive brace's PLAYER branch is unreachable under")
-	print("        --headless by construction; check_cm_live's four standing")
-	print("        reds are that one fact, not four defects.")
+	print("        --headless by construction; check_cm_live drives the bar")
+	print("        and reads the bot's branch since LF.")
 	# (3) THE HERO SHEET DRAWS 27 ENABLED BUTTONS THAT DO NOTHING WHEN PRESSED.
 	# `party_screen._make_tree_node` says so in as many words — they are hover
 	# surfaces and `disabled` must stay false or the tooltip stops firing — so

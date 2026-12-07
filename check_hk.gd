@@ -181,6 +181,20 @@ func _clear_bag() -> void:
 	_run.party_runes = []
 
 
+# BATCH LF §3 — where the function opening at `at` ends in `src`: the newline before the first line after its header
+# that is neither blank nor indented (IT §3b), so a window read to it holds the function and nothing after it.
+func _fn_end(src: String, at: int) -> int:
+	if at < 0:
+		return -1
+	var i := src.find("\n", at)
+	while i >= 0 and i + 1 < src.length():
+		var c := src[i + 1]
+		if c != "\t" and c != " " and c != "\n":
+			return i
+		i = src.find("\n", i + 1)
+	return src.length()
+
+
 func _is_battle(s: Node) -> bool:
 	return s != null and s.get("battle_over") is bool
 
@@ -334,14 +348,18 @@ func _s1_the_drop() -> void:
 	ok(picks > 0, "§1d: ...and the zone boss paid no ability pick beside it")
 	# (e) THE SITE: the one call, under the normal fight's node type, in the victory
 	# branch — and `_resolve_boss` reaches none.
+	# BATCH LF §3 — EACH WINDOW ENDS WHERE ITS FUNCTION DOES (IT §3b; the positional census's two MISSES rows on §1e,
+	# repaired at LF §3 by the touch that gave §5 and §8 one figure): each window ran on to the next `func` line and so
+	# carried the next function's header comment, where a word this asks after could stand. `_fn_end` closes it on the
+	# first line after the header that is neither blank nor indented.
 	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
 	var ce := bat.find("func _check_end() -> void:")
-	var ce_end := bat.find("\nfunc ", ce + 10)
+	var ce_end := _fn_end(bat, ce)
 	var body := bat.substr(ce, ce_end - ce)
 	ok(body.count("_fight_drop_line()") == 1 and body.contains("if node_type == \"fight\":\n\t\t\tspoils += _fight_drop_line()"),
 		"§1e: `_check_end`'s victory branch does not call the drop once, under the normal fight's type")
 	var rb := bat.find("func _resolve_boss(")
-	var rb_body := bat.substr(rb, bat.find("\nfunc ", rb + 10) - rb)
+	var rb_body := bat.substr(rb, _fn_end(bat, rb) - rb)
 	ok(rb > 0 and not rb_body.contains("drop_after_fight") and not rb_body.contains("_fight_drop_line"),
 		"§1e: `_resolve_boss` reaches the drop")
 	# (f) ONLY CLASSES PRESENT: a party with no Hunter is never dropped a Hunter rune
@@ -1035,7 +1053,11 @@ func _s5_the_save() -> void:
 		if not over_r.is_empty() else "<none left>"
 	ok(over_w == "pending", "§5: a rune for a hero over his cap landed (%s) instead of waiting" % over_w)
 	# Every rune on a hero is where the save put it, worn or held as it was written.
+	# BATCH LF — ONE ARM OVER THE WALK, NOT ONE A RUNE (the battery audit's finding 7): the count followed the fixture's
+	# runes. Every rune is still read, the arm names each that moved, and a floor holds the walk to the runes built above.
 	var saved_party: Array = old["party"]
+	var load_walked := 0
+	var load_moved: Array = []
 	for i in _run.party.size():
 		var saved_m: Dictionary = saved_party[i]
 		for key in ["runes", "engines"]:
@@ -1044,9 +1066,13 @@ func _s5_the_save() -> void:
 			for j in saved_l.size():
 				var was: Dictionary = saved_l[j]
 				var is_now: Dictionary = now_l[j] if j < now_l.size() else {}
-				ok(String(is_now.get("name", "")) == String(was.get("name", ""))
-						and bool(is_now.get("equipped", false)) == bool(was.get("equipped", false)),
-					"§5: a rune on a hero moved or changed state in the load (%s)" % String(was.get("name", "")))
+				load_walked += 1
+				if not (String(is_now.get("name", "")) == String(was.get("name", ""))
+						and bool(is_now.get("equipped", false)) == bool(was.get("equipped", false))):
+					load_moved.append(String(was.get("name", "")))
+	ok(load_walked >= 4 + others_loose and load_moved.is_empty(),
+		"§5: a rune on a hero moved or changed state in the load (%s) — %d runes walked, %d built" % [
+			", ".join(load_moved), load_walked, 4 + others_loose])
 	_remove(SCRATCH_SAVE)
 	_run.save_path = _run.TEST_SAVE_PATH
 	_clear_bag()
@@ -1377,9 +1403,21 @@ func _s7_the_road() -> void:
 
 func _s8_the_players_files() -> void:
 	print("\n§8 — the player's files")
+	# BATCH LF — TWO ARMS OVER THE THREE FILES, NOT ONE OR TWO A FILE (the battery audit's finding 7): the count followed
+	# which of the player's files the lane's own user folder held. Every file is still read.
+	var moved: Array = []
+	var rewritten: Array = []
+	var present := 0
 	for p in _player:
 		var was: Array = _player[p]
 		var had_now := FileAccess.file_exists(p)
-		ok(had_now == bool(was[0]), "§8: %s %s" % [p, "appeared" if had_now else "vanished"])
+		if had_now != bool(was[0]):
+			moved.append("%s %s" % [p, "appeared" if had_now else "vanished"])
 		if had_now and bool(was[0]):
-			ok(FileAccess.get_file_as_bytes(p) == was[1], "§8: %s was rewritten" % p)
+			present += 1
+			if FileAccess.get_file_as_bytes(p) != was[1]:
+				rewritten.append("%s was rewritten" % p)
+	ok(_player.size() == 3 and moved.is_empty(), "§8: %s" % ("; ".join(moved) if not moved.is_empty() else
+		"%d of the player's three files were read" % _player.size()))
+	ok(rewritten.is_empty(), "§8: %s" % "; ".join(rewritten))
+	print("    CHECKED %d of %d player's files present before and after, %d rewritten" % [present, _player.size(), rewritten.size()])
