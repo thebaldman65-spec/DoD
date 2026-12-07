@@ -4,6 +4,19 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The card-text fixes (Batch LG) — 2026-12-06
+
+**Why the words and not the cards.** The kit review found cards whose text promised something the code does not do, and
+the fix it could make without a design decision was the text. Where the text and the code disagree about what a card
+SHOULD do — the cards with their own special effect that miss the shared damage bonuses — that is the designer's choice
+(the review's D2), so the hover was made to match the blow as it is, and the cards keep their behaviour.
+
+**Why no rune text moved.** Rune content is written with the designer, one rune at a time; a batch never re-authors a
+rune. The review lists what each wrong rune text says and what the code does, and offers no wording.
+
+**Why no number moved, even where a card writes one as a word.** Turning *two turns* into a figure read off a constant is
+right, but several have no constant yet; adding them is a code change of its own, left for the batch that adds them.
+
 ## The battery fixes (Batch LF) — 2026-12-06
 
 **Why the Bell joins the card's figure and not `award_gold`.** The card is meant to say what arrived, and the Bell's coin

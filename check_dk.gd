@@ -143,8 +143,8 @@ const NARROW := {
 # the code contradicts. Still `hero`, which is DK's claim. Read as shown (`_shown`), since IJ's tokens.
 const TEXT_IS_HERO := [
 	"Other heroes regain 20% of resource",
-	"and 15 BD each. Other heroes regain 10%",
-	"every other hero\\nregains 30% of their resource.",
+	"15 Break damage each. Other heroes\\nregain 10%",
+	"every other hero\\nregains 30% of resource.",
 	"Every hero takes 20% less Break damage.",
 	"Heroes under 25% of their maximum health receive 40% more healing.",
 ]

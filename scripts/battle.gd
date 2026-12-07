@@ -217,7 +217,7 @@ const STATUS_INFO := {
 	"poison": ["Poison", "P", Color(0.45, 0.8, 0.3), "Takes %d%% of the applier's Attack as\nnature damage per stack at the start\nof each turn; new stacks refresh the\ntimer." % [DOT_STATUSES["poison"]]],
 	"quickdraw": ["Quick Draw", "QD", Color(0.55, 0.85, 0.40), "All abilities act 50% faster;\nturns arrive sooner."],
 	"parry_up": ["Parry Up", "P+", Color(0.4, 0.9, 1.0), "+%d%% parry chance." % [PRECISION_PARRY_PCT]],
-	"mana_shield": ["Mana Shield", "MS", Color(0.35, 0.6, 1.0), "50% of damage taken converts\ninto Mana."],
+	"mana_shield": ["Mana Shield", "MS", Color(0.35, 0.6, 1.0), "Regains Mana equal to 50% of the\nhealth damage of each hit taken."],
 	"rampage": ["Rampage", "Rp", Color(0.9, 0.3, 0.3), "+1% damage per 10 Bleed buildup\non the enemy warband (at cast time)."],
 	"unity": ["Unity", "Un", Color(0.95, 0.85, 0.4), "Souls bound: the damage of every blow,\nrecoil and bleedout is split evenly\namong the heroes."],
 	"bewitch": ["Bewitched", "Bw", Color(0.75, 0.35, 0.85), "Charmed: basic-attacks its own\nallies, Dazing them with every\nstrike."],
@@ -8488,12 +8488,20 @@ func _on_popup_ability(popup: PopupPanel, ab: Ability) -> void:
 # telegraph prints it as the band it is, never as what the blow will deal.
 func _damage_line(u: BattleUnit, ab: Ability) -> String:
 	var buff_mult := 1.0
-	if u.second_resource_name == "Resonance":
-		buff_mult *= _resonance_dmg_mult(u)
-	if u.has_status("surge"):
-		buff_mult *= 1.2
-	if u.has_status("empower"):
-		buff_mult *= 1.25
+	# BATCH LG — THE HOVER PAYS WHAT THE BLOW PAYS. A card's blow reads these three multipliers in `_resolve`'s strike loop
+	# alone, and a card that resolves with its `special` goes through `_resolve_special` and never reaches that loop
+	# (`_resolve`'s `if ab.special != "":` branch). A companion's own strike reads Surge and Empower too, under the Shared
+	# Hide rune (`_shared_hide_mult`); a companion has no hover card. So on such a card the hover multiplied a figure the
+	# blow is never paid; it shows the card's own band. An enemy's wind-up and Corpse Explosion resolve as copies without
+	# their `special` and do reach the loop; no enemy holds Resonance, Surge or Empower today, so their band is the one they
+	# deal. The day a shared door pays the three on the special path too, this guard goes.
+	if ab.special == "":
+		if u.second_resource_name == "Resonance":
+			buff_mult *= _resonance_dmg_mult(u)
+		if u.has_status("surge"):
+			buff_mult *= 1.2
+		if u.has_status("empower"):
+			buff_mult *= 1.25
 	# Live numbers: the ability's % of this unit's current Attack — and BOIL OVER's is the
 	# bar it would pour out now, flat (JN §0.2), off the same door its strike reads.
 	var base_hit := Classes.rage_dump_damage(u.resource) if Classes.is_rage_dump(ab) else float(ab.damage) * 0.01 * u.attack

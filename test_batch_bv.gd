@@ -395,7 +395,7 @@ func _definitions() -> void:
 		ok(Classes.draft_ability(n).target != Ability.Target.ALLY,
 			"%s is not an ally-facing card" % n)
 	# THE TEXT CARRIES THE CLAUSES A PLAYER WOULD OTHERWISE GUESS WRONG.
-	ok(Classes.draft_ability("Bloodbond").description.to_lower().contains("kill you"),
+	ok(Classes.draft_ability("Bloodbond").description.to_lower().contains("can kill the hunter"),
 		"Bloodbond's own text says the half he takes can kill him")
 	ok(Classes.draft_ability("Trophy Shot").description.to_lower().contains("not kill"),
 		"Trophy Shot's text says outright what happens when it does NOT kill")

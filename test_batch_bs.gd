@@ -1081,7 +1081,7 @@ func _live_ember_debt() -> void:
 		return
 	ok(not ed.description.to_lower().contains("drain"),
 		"its card names no drain (%s)" % ed.description)
-	ok(ed.description.contains("pays you for"),
+	ok(ed.description.contains("pays the Mage\nfor every"),
 		"...and states what it does instead (%s)" % ed.description)
 	var foe: BattleUnit = scene.get("enemies")[0]
 	py.resource = 40

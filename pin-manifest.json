@@ -621,7 +621,7 @@
    "s": "check_dl.gd",
    "fn": "_texts",
    "h": "scripts/classes.gd",
-   "n": "Raise the line: every ally sheds 30",
+   "n": "Raise the line: every ally's Break meter\\nfalls by 30",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -654,7 +654,7 @@
    "s": "check_dl.gd",
    "fn": "_texts",
    "h": "scripts/classes.gd",
-   "n": "every other hero\\nregains 30% of their resource.",
+   "n": "every other hero\\nregains 30% of resource.",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -898,7 +898,7 @@
    "s": "check_dm.gd",
    "fn": "_texts",
    "h": "scripts/classes.gd",
-   "n": "no one can die\\nfor 2 turns. Refunds 5 Rage.",
+   "n": "no ally can die\\nfor 2 turns. Refunds 5 Rage.",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -909,7 +909,7 @@
    "s": "check_dm.gd",
    "fn": "_texts",
    "h": "scripts/classes.gd",
-   "n": "no one can die\\nfor 3 turns.",
+   "n": "no ally can die\\nfor 3 turns.",
    "p": "-",
    "r": "absent",
    "k": "literal",
@@ -6165,7 +6165,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hz.gd#736"
+   "g": "check_hz.gd#763"
   },
   {
    "s": "check_hz.gd",
@@ -6176,7 +6176,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hz.gd#736"
+   "g": "check_hz.gd#763"
   },
   {
    "s": "check_ia.gd",
@@ -22349,6 +22349,17 @@
   {
    "s": "test_batch_bj.gd",
    "fn": "_initialize",
+   "h": "scripts/classes.gd",
+   "n": "each living\\ncompanion makes its own strike",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bj.gd#99"
+  },
+  {
+   "s": "test_batch_bj.gd",
+   "fn": "_initialize",
    "h": "scripts/battle.gd",
    "n": "func _sig(",
    "p": "+",
@@ -22642,17 +22653,6 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bj.gd#103"
-  },
-  {
-   "s": "test_batch_bj.gd",
-   "fn": "_initialize",
-   "h": "scripts/classes.gd",
-   "n": "your living\\ncompanions make their own strikes",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bj.gd#99"
   },
   {
    "s": "test_batch_bk.gd",
@@ -27558,7 +27558,7 @@
    "s": "test_batch_bx.gd",
    "fn": "_retired_word",
    "h": "scripts/classes.gd",
-   "n": "Raise the line: every ally sheds 30",
+   "n": "Raise the line: every ally's Break meter\\nfalls by 30",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -27569,7 +27569,7 @@
    "s": "test_batch_bx.gd",
    "fn": "_retired_word",
    "h": "scripts/classes.gd",
-   "n": "every other hero\\nregains 30% of their resource",
+   "n": "every other hero\\nregains 30% of resource",
    "p": "+",
    "r": "code",
    "k": "literal",

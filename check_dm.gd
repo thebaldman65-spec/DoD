@@ -394,14 +394,15 @@ func _texts() -> void:
 	ok(not cls.contains("A roar every hero answers: +12%"),
 		"...and the card no longer states a magnitude nothing can pay (DO)")
 	# HOLD THE LINE: CV §1's duration ruling, reaching the surface it missed.
-	ok(cls.contains("no one can die\\nfor 2 turns. Refunds 5 Rage."),
+	# BATCH LG — RE-POINTED: the card says *no ally* now (A12 of the kit review); both pins follow the noun.
+	ok(cls.contains("no ally can die\\nfor 2 turns. Refunds 5 Rage."),
 		"Hold the Line's base card no longer states its no-death window as APPLIED (CV §1)")
 	# THE UPGRADED CARD IS GONE WITH THE COLLISION THAT WROTE IT. An `upgrade`
 	# arm fires only where a node's GRANT meets an earned copy; no node grants,
 	# so the 3-turn wording had no source left. **A card that promises what
 	# nothing can grant is the defect DM's own §4 exists to catch**, so its
 	# absence is asserted rather than merely allowed.
-	ok(not cls.contains("no one can die\\nfor 3 turns."),
+	ok(not cls.contains("no ally can die\\nfor 3 turns."),
 		"the UPGRADED Hold the Line card is gone with the collision that wrote it (DO)")
 	ok(not tal.contains("for a turn. Refunds 5 Rage.") and not tal.contains("die\\nfor two turns."),
 		"THE NEGATIVE CONTROL FAILED: Hold the Line's pre-CV translated durations are still in the file")

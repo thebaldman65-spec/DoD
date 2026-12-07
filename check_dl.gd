@@ -222,9 +222,10 @@ func _texts() -> void:
 	var cls := FileAccess.get_file_as_string("res://scripts/classes.gd")
 	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
 	ok(cls != "" and bat != "", "classes.gd and battle.gd are readable")
-	ok(cls.contains("Raise the line: every ally sheds 30"),
+	# BATCH LG — RE-POINTED to the card's new words (the Break meter, not *Pressure*; no pronoun).
+	ok(cls.contains("Raise the line: every ally's Break meter\\nfalls by 30"),
 		"Rallying Shout's Pressure clause stopped saying `ally`, but its read site still reaches a companion")
-	ok(cls.contains("every other hero\\nregains 30% of their resource."),
+	ok(cls.contains("every other hero\\nregains 30% of resource."),
 		"Rallying Shout's resource clause stopped saying `hero`, but a companion still has no bar")
 	ok(not cls.contains("the whole party sheds"),
 		"Rallying Shout's card has gone back to the word that hid it from two sweeps")

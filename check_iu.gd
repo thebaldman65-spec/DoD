@@ -387,7 +387,7 @@ func _s3_the_nine() -> void:
 			var txt := ab.perfect_text if form == "perfect" else ab.description
 			ok(classes_src.contains("{=Battle.%s}" % cname),
 				"§3: %s's card text does not read %s through its door — it types the figure" % [card, cname])
-			ok(txt.contains("%d turns" % v) or txt.contains("%d STRIKES" % v) or txt.contains("%d\nturns" % v),
+			ok(txt.contains("%d turns" % v) or txt.contains("%d\nweapon hits" % v) or txt.contains("%d\nturns" % v),
 				"§3: %s's %s does not state %s's %d" % [card, form, cname, v])
 		# NO `+ 1` BESIDE IT: the difference between a constant and its card lived at the apply, a second copy of one rule.
 		var plus := RegEx.new()

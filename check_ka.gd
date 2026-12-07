@@ -181,7 +181,7 @@ func _s1_to_s3() -> void:
 	var texts := {
 		"Nexus Ward": ["description", "25% of the"],
 		"Heal": ["description", "for 20%"],
-		"Unburden": ["description", "take 30%"],
+		"Unburden": ["description", "takes\n30%"],
 	}
 	for nm in texts:
 		var ab: Ability = Classes.pool_ability(nm)

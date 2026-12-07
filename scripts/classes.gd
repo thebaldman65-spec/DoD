@@ -160,7 +160,7 @@ static func cleric_kit() -> Array:
 		Ability.make({"display_name": "Smite", "dmg_type": "holy", "cost": 0, "damage": 44, "pressure": 16,
 			"delay": 2.0, "anim": "attack01",
 			"perfect_id": "self_heal", "perfect_text": "",
-			"description": "Basic radiant strike."}),
+			"description": "Basic holy strike."}),
 	]
 
 
@@ -3185,7 +3185,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 3,
 				"anim": "attack02", "special": "blood_offering",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Open a vein on purpose: lose {=Battle.BLOOD_OFFERING_PCT*100}% of\nyour CURRENT health and gain {=Battle.BLOOD_OFFERING_RAGE} Rage.\nIt can never take you below 1 — and\nthe lower you are, the less it costs."})
+				"description": "Open a vein on purpose: the Warrior\nloses {=Battle.BLOOD_OFFERING_PCT*100}% of CURRENT health and gains\n{=Battle.BLOOD_OFFERING_RAGE} Rage. It can never take the Warrior\nbelow 1."})
 		# AXIS: the bleedout stops being the enemy's clock. Bloodcraze, Scent of
 		# Blood, Arterial Spray and Blood Tithe are four nodes waiting on a
 		# trigger he cannot pull. IT FIRES THE REAL BLEEDOUT PATH, not a copy,
@@ -3196,7 +3196,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 6, "pressure": 20, "delay": 2.5, "cooldown": 4,
 				"anim": "attack03", "special": "gut_rip",
 				"perfect_id": "", "perfect_text": "{atk:{=Battle.GUT_RIP_PERFECT_PCT}} per 10 buildup",
-				"description": "Tear the wound wide: the target BLEEDS\nOUT at once whatever its buildup, and\ntakes {=@damage}% of Attack for every 10 points\nconsumed. Everything that answers a\nbleedout answers this one."})
+				"description": "Tear the wound wide: the target BLEEDS\nOUT at once whatever its buildup, and\ntakes {=@damage}% of Attack for every 10\nBleed buildup consumed."})
 		# ----- BERSERKER, TRANCHE 2 (Batch BW): spend the rage, take the risk,
 		# and finally get paid back. BP's pair were both single-target and both
 		# about him getting LOW, and nothing in the spec paid him back for being
@@ -3221,7 +3221,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 4,
 				"anim": "attack02", "special": "reckless_abandon", "gated": true,
 				"perfect_id": "", "perfect_text": "{=Battle.RECKLESS_PERFECT_PER_10}% per {=Battle.RECKLESS_STEP} Rage",
-				"description": "Throw everything at it: spend ALL your\nRage, and for {=Battle.RECKLESS_TURNS} turns deal +{=Battle.RECKLESS_PCT_PER_10}% damage\nfor every {=Battle.RECKLESS_STEP} points SPENT. A full bar\nis +20% — and three turns with nothing\nleft to cast."})
+				"description": "Throw everything at it: spend ALL the\nWarrior's Rage, and for {=Battle.RECKLESS_TURNS} turns deal\n+{=Battle.RECKLESS_PCT_PER_10}% damage for every {=Battle.RECKLESS_STEP} points SPENT.\nA full bar is +20%."})
 		# AXIS: the risk dial at maximum, and THE DRAWBACK IS THE PAYOFF. Blood
 		# Frenzy scales his damage with missing health, so taking 30% more
 		# damage drives him into his own power band — the only card in the game
@@ -3250,7 +3250,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack03", "special": "berserk",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Let it take you: your next {=Battle.BERSERK_STRIKES} STRIKES\neach land twice — they wait until\nspent. For {=Battle.BERSERK_RISK_TURNS} turns you take {=Battle.BERSERK_RISK_PCT}% more\ndamage, which is where Blood Frenzy\nlives."})
+				"description": "Let it take the Warrior: the next {=Battle.BERSERK_STRIKES}\nweapon hits each land twice, and the\nbanked hits wait until spent. For {=Battle.BERSERK_RISK_TURNS}\nturns the Warrior takes {=Battle.BERSERK_RISK_PCT}% more damage."})
 		# AXIS: a reason to survive being low. Blood Frenzy pays him for missing
 		# health and NOTHING IN HIS KIT PAYS HIM BACK — that is the sustain hole,
 		# and this fills it out of his own engine rather than with a heal.
@@ -3272,7 +3272,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 30, "pressure": 10, "delay": 2.0, "cooldown": 4,
 				"anim": "attack01",
 				"perfect_id": "", "perfect_text": "{mhp:{=Battle.BLOOD_DEBT_PERFECT_HEAL*100}}",
-				"description": "Name the debt and collect it: strike\nfor {=@damage}% of Attack and MARK the enemy\nfor the rest of the battle. Every time\nit bleeds out you heal {=Battle.BLOOD_DEBT_HEAL*100}% of your\nmaximum health — and the mark SURVIVES\nthe bleedout, so it pays again."})
+				"description": "Name the debt and collect it: strike\nfor {=@damage}% of Attack and MARK the enemy\nfor the rest of the battle. Every time\nit bleeds out, the Warrior heals {=Battle.BLOOD_DEBT_HEAL*100}% of\nmaximum health — and the mark SURVIVES\nthe bleedout, so it pays again."})
 		# ----- SWORDMASTER (Batch BP): what is a stance worth. Stances were a
 		# binary toggle with passive numbers on each side and NOTHING in his kit
 		# ever behaved differently depending on which one he was in. Both entries
@@ -3295,7 +3295,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 3,
 				"anim": "attack01", "special": "precision_strike",
 				"perfect_id": "", "perfect_text": "The stance holds {=Battle.PRECISION_PERFECT_GRANT_TURNS} turns",
-				"description": "Read the guard, then change it.\nFROM AGGRESSIVE: strike TWICE for {=Battle.PRECISION_AGGRO_PCT}%\nof Attack each, and gain +{=Battle.PRECISION_PARRY_PCT}% parry\nfor {=Battle.PRECISION_GRANT_TURNS} turns.\nFROM DEFENSIVE: strike ONCE for {=Battle.PRECISION_DEF_PCT}%\nof Attack with {=Battle.PRECISION_DEF_BD} BD, and your attacks\nignore ALL armor for {=Battle.PRECISION_GRANT_TURNS} turns.\nEither way the stance then SWITCHES."})
+				"description": "Read the stance, then change it.\nFROM AGGRESSIVE: strike TWICE for {=Battle.PRECISION_AGGRO_PCT}%\nof Attack each, and gain +{=Battle.PRECISION_PARRY_PCT}% Parry\nfor {=Battle.PRECISION_GRANT_TURNS} turns.\nFROM DEFENSIVE: strike ONCE for {=Battle.PRECISION_DEF_PCT}%\nof Attack with {=Battle.PRECISION_DEF_BD} Break damage, and the\nWarrior's attacks ignore ALL armor for\n{=Battle.PRECISION_GRANT_TURNS} turns.\nEither way the stance then SWITCHES."})
 		# AXIS: their swing lands somewhere they did not intend. From the front
 		# foot he tricks them into a friend; from the back foot into themselves.
 		# CHARGES, NOT TURNS — they wait until spent, so a Feint cast into a lull
@@ -3305,7 +3305,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 4,
 				"anim": "attack02", "special": "feint",
 				"perfect_id": "", "perfect_text": "A third charge, or {=Battle.FEINT_PERFECT_PCT}% in Aggressive",
-				"description": "Sell an opening.\nFROM AGGRESSIVE: strike for {=Battle.FEINT_STRIKE_PCT}% of\nAttack, and that enemy's next attack\nlands on one of its OWN allies.\nFROM DEFENSIVE: no strike — bank {=Battle.FEINT_GUARDS}\ncharges, each parrying an attack\noutright and returning its damage to\nthe attacker.\nEither way the stance then SWITCHES."})
+				"description": "Sell an opening.\nFROM AGGRESSIVE: strike for {=Battle.FEINT_STRIKE_PCT}% of\nAttack, and that enemy's next attack\nlands on one of its OWN allies.\nFROM DEFENSIVE: no strike — bank {=Battle.FEINT_GUARDS}\ncharges, each Parrying an attack\noutright and returning its damage to\nthe attacker.\nEither way the stance then SWITCHES."})
 		# ----- SWORDMASTER, TRANCHE 2 (Batch BW): THE FIRST STANCE-GATED CARDS.
 		#
 		# THE STANDING RULE THIS BATCH ESTABLISHES, AND IT GOVERNS EVERY FUTURE
@@ -3335,7 +3335,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 40, "pressure": 15, "delay": 2.5, "cooldown": 4,
 				"anim": "attack03",
 				"perfect_id": "sunder", "perfect_text": "Sunders armor by {=Unit.SUNDER_STEP*100}% for {=Unit.SUNDER_TURNS} turns",
-				"description": "REQUIRES THE AGGRESSIVE GUARD.\nCut deep for {=@damage}% of Attack. If the\ntarget is BROKEN this ability's\ncooldown is cleared outright, so the\nwindow can be swung through again\nand again."})
+				"description": "REQUIRES THE AGGRESSIVE STANCE.\nCut deep for {=@damage}% of Attack. If the\ntarget is BROKEN this ability's\ncooldown is cleared outright."})
 		# BATCH DR §3 — THE DEFENSIVE GUARD NOW BUYS SOMETHING, AND THAT IS WHAT
 		# ENDS DQ's FINDING 2. Its stance requirement was pure cost with nothing
 		# bought by it, so ANSWERING STEEL — cheaper (20 v 25), longer (6 turns
@@ -3391,7 +3391,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "battle_poise",
 				"perfect_id": "", "perfect_text": "",
-				"description": "REQUIRES THE DEFENSIVE GUARD.\nFor {=Battle.BATTLE_POISE_TURNS} turns every attack he PARRIES\ntakes a turn off all his other cooldowns —\nand ONCE A TURN a parry also buys a\nfree GUARD CHANGE that costs no action.\nThe guard he needs is never a turn away."})
+				"description": "REQUIRES THE DEFENSIVE STANCE.\nFor {=Battle.BATTLE_POISE_TURNS} turns every attack the Warrior\nPARRIES takes a turn off all the\nWarrior's other cooldowns — and ONCE A\nTURN a Parry also buys a free\nGUARD CHANGE that costs no action."})
 		# AXIS: the only card in the game that lets a build have BOTH HALVES of
 		# its own toggle.
 		#
@@ -3420,7 +3420,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.0, "cooldown": 3,
 				"anim": "attack02", "special": "feigned_guard",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Show them the wrong guard. For {=Battle.FEIGNED_GUARD_TURNS} turns\nyour ABILITIES resolve as though cast\nfrom the OTHER stance — and satisfy\nthat stance's requirement — while you\nkeep the one you are standing in. It\ndoes NOT switch your guard."})
+				"description": "Show the enemy the wrong stance. For\n{=Battle.FEIGNED_GUARD_TURNS} turns the Warrior's ABILITIES resolve\nas though cast from the OTHER stance —\nand satisfy that stance's requirement —\nwhile the Warrior keeps the current one.\nIt does NOT switch the Warrior's stance."})
 		# ----- WARDEN (Batch BP): what does protection look like when it is not
 		# his own. Block is his signature stat and it has only ever protected
 		# him; Taunt brings damage to him one enemy at a time.
@@ -3435,7 +3435,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack01", "special": "covering_guard",
 				"target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Stand over another: for {=Battle.COVERING_GUARD_TURNS} turns YOUR\nBlock chance is rolled against every\nattack aimed at one hero, and a\nsuccess negates it entirely. Nothing\nmoves to you — the blow just stops.\nIt reads your Block LIVE."})
+				"description": "Stand over another: for {=Battle.COVERING_GUARD_TURNS} turns the\nWARRIOR'S Block chance is rolled against\nevery attack aimed at one hero, and a\nsuccess negates it entirely. Nothing\nmoves to the Warrior — the blow just\nstops. It reads the Warrior's Block LIVE."})
 		# AXIS: being outnumbered becomes the point. A party-wide defensive
 		# cooldown that costs him everything, and it is self-balancing — a bigger
 		# field means more mitigation as well as more incoming.
@@ -3444,7 +3444,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 4,
 				"anim": "attack03", "special": "eye_of_storm",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Take the whole field: EVERY enemy is\ntaunted onto you for {=Battle.EYE_STORM_TURNS} turns, and you\ntake {=Battle.EYE_STORM_CUT_PCT}% less damage for each one\ntaunted. The more of them there are,\nthe better you weather it."})
+				"description": "Take the whole field: EVERY enemy is\nMocked and must attack the Warrior for\n{=Battle.EYE_STORM_TURNS} turns, and the Warrior takes {=Battle.EYE_STORM_CUT_PCT}% less\ndamage for each one Mocked."})
 		# ----- WARDEN, TRANCHE 2 (Batch BW): his bulk as a weapon, a permanent
 		# duel, and Block that pays the party. BP's pair were BOTH DEFENSIVE and
 		# he has no offense at all; the first of these three is the answer to
@@ -3470,7 +3470,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 40, "delay": 2.5, "cooldown": 3,
 				"anim": "attack01", "special": "shield_slam",
 				"perfect_id": "", "perfect_text": "{mhp:{=Battle.SHIELD_SLAM_PERFECT_PCT*100}}",
-				"description": "Put the shield through them: damage\nequal to {=Battle.SHIELD_SLAM_PCT*100}% of your MAXIMUM health,\nplus {=@pressure} Break damage. It reads that\nmaximum LIVE."})
+				"description": "Put the shield through the target:\ndamage equal to {=Battle.SHIELD_SLAM_PCT*100}% of the Warrior's\nMAXIMUM health, plus {=@pressure} Break damage. It\nreads that maximum LIVE."})
 		# AXIS: a permanent duel. Eye of the Storm taunts EVERYTHING for two
 		# turns; this locks ONE thing forever, which is the opposite trade and
 		# the reason both are worth holding.
@@ -3503,7 +3503,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 4,
 				"anim": "attack02", "special": "vendetta",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Make it personal: for the REST OF THE\nBATTLE that enemy can attack nobody\nbut you, and you take {=Battle.VENDETTA_PERFECT_CUT*100}% less damage\nfrom it. It ends only when one of you\ndoes, though an enemy's cleanse can\nlift the taunt."})
+				"description": "Make it personal: for the REST OF THE\nBATTLE that enemy is Mocked and can\nattack nobody but the Warrior, and the\nWarrior takes {=Battle.VENDETTA_PERFECT_CUT*100}% less damage from it.\nIt ends only when one of the two does,\nthough an enemy's cleanse can lift Mocked."})
 		# AXIS: his signature stat feeds the party. BLOCK NEGATES AN ATTACK
 		# ENTIRELY AND PAYS HIM NOTHING BEYOND THAT — this is the first thing in
 		# the game that makes a block worth something to anyone else.
@@ -3524,7 +3524,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack03", "special": "aegis_wall",
 				"perfect_id": "", "perfect_text": "",
-				"description": "The wall answers for the heroes: for {=Battle.AEGIS_WALL_TURNS}\nturns every attack you BLOCK heals\nevery hero for {=Battle.AEGIS_WALL_PCT*100}% of your maximum\nhealth. A blow that gets through pays\nnothing — only a block."})
+				"description": "The wall answers for the heroes: for {=Battle.AEGIS_WALL_TURNS}\nturns every attack the Warrior BLOCKS\nheals every hero for {=Battle.AEGIS_WALL_PCT*100}% of the\nWarrior's maximum health. A blow that\ngets through pays nothing — only a Block."})
 		# ===== BATCH CI — TRANCHE 3, THE WARRIOR NINE. THE DRAFT IS COMPLETE. =====
 		#
 		# A CONTIGUOUS BLOCK rather than interleaved with BP's and BW's entries
@@ -3568,7 +3568,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack02", "special": "unslaked",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Nothing settles it. For {=Battle.UNSLAKED_TURNS} turns Blood\nFrenzy's floor keeps the FULL bonus you\nreach instead of half of it. Cast it,\nthen dive: what you bank at the bottom\nis yours for the rest of the battle."})
+				"description": "Nothing settles it. For {=Battle.UNSLAKED_TURNS} turns Blood\nFrenzy's floor keeps the FULL bonus the\nWarrior reaches instead of half of it."})
 		# AXIS: surviving the band he is paid for standing in. Blood Frenzy pays
 		# him for missing health and every other answer to being low is a HEAL,
 		# which lifts him straight back out of his own power band.
@@ -3592,7 +3592,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack02", "special": "spite",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Out of pure spite. For {=Battle.SPITE_TURNS} turns take {=Battle.SPITE_PER_5_MISSING}%\nless damage for every 5% of maximum\nhealth MISSING, up to {=Battle.SPITE_PERFECT_CAP}%. It is\nmitigation and never healing — it keeps\nyou in the frenzy band rather than\nlifting you out of it."})
+				"description": "Out of pure spite. For {=Battle.SPITE_TURNS} turns take {=Battle.SPITE_PER_5_MISSING}%\nless damage for every 5% of maximum\nhealth MISSING, up to {=Battle.SPITE_PERFECT_CAP}%. It is\nmitigation and never healing."})
 		# AXIS: the Rage dump (BATCH HZ §2, ruled at HY). Every other Rage card is
 		# a sip; this one pours out the whole bar at once, so the decision it exists
 		# to make is WAIT OR DUMP NOW. HZ shaped it so a full bar beat the best ordinary
@@ -3650,7 +3650,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack01", "special": "anvil",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Do not move. For 4 turns BLOCKING no\nlonger resets the Heavy Plating bonus,\nso the climb keeps everything it earns\nand the sawtooth becomes a staircase.\nRECOMPENSE is paid nothing while this\nholds — there is no reset to pay it."})
+				"description": "Do not move. For 4 turns BLOCKING no\nlonger resets the Heavy Plating bonus,\nso the climb keeps everything it earns.\nRECOMPENSE is paid nothing while this\nholds."})
 		# AXIS: getting paid for the cruelty instead of preventing it. Anvil
 		# refuses the reset; this one is FUNDED BY IT, and the deeper the climb
 		# was the larger the payout — so the same term that makes the sawtooth
@@ -3675,7 +3675,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack02",
 				"special": "recompense",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Be paid for the loss. For {=Battle.RECOMPENSE_TURNS} turns,\nwhenever Blocking resets your Heavy\nPlating bonus you gain Rage equal to\nthe percentage points lost — a reset\nfrom +32% pays 32 Rage. ANVIL prevents\nthose resets, so the two do not stack."})
+				"description": "Be paid for the loss. For {=Battle.RECOMPENSE_TURNS} turns,\nwhenever Blocking resets the Warrior's\nHeavy Plating bonus, the Warrior gains\nRage equal to the percentage points\nlost — a reset from +32% pays 32 Rage.\nANVIL prevents those resets, so the two\ndo not stack."})
 		# AXIS: the block pointed outward. A Block NEGATES an attack entirely and
 		# pays him nothing beyond that; Aegis Wall made it worth something to the
 		# party, and this makes it worth something to the enemy that threw it.
@@ -3699,7 +3699,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack03", "special": "turn_the_blade",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Send it back. For {=Battle.TURN_THE_BLADE_TURNS} turns every attack\nyou BLOCK deals Break damage to the\nattacker equal to half the damage the\nblock refused. A blow that gets THROUGH\npays nothing — only a block."})
+				"description": "Send it back. For {=Battle.TURN_THE_BLADE_TURNS} turns every attack\nthe Warrior BLOCKS deals Break damage to\nthe attacker equal to half the damage\nthe Block refused. A blow that gets\nTHROUGH pays nothing — only a Block."})
 		# ----- SWORDMASTER: dwell, parry, and neither stance. BP gave him
 		# readers that branch and flip, BW gated cards that require and stay.
 		# These three are the first that argue with the switch itself.
@@ -3729,7 +3729,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack01", "special": "discipline",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Do not be moved. For {=Battle.DISCIPLINE_TURNS} turns, each\nconsecutive turn held in the SAME\nstance strengthens that stance's own\neffect by {=Battle.DISCIPLINE_PERFECT_STEP}%, up to {=Battle.DISCIPLINE_CAP}%. A GUARD CHANGE\nresets the accumulation to nothing —\nand so does any card that switches you."})
+				"description": "Do not be moved. For {=Battle.DISCIPLINE_TURNS} turns, each\nconsecutive turn held in the SAME\nstance adds {=Battle.DISCIPLINE_PERFECT_STEP} points to that stance's\nupside, up to {=Battle.DISCIPLINE_CAP}. A GUARD CHANGE\nresets the accumulation to nothing —\nand so does any card that switches the\nWarrior, or a second cast."})
 		# AXIS: the parry stat finally buying something. He is the only
 		# parry-STAT character in the game — 12% base, plus Sword Mastery,
 		# Swordsmanship and High Guard — and THIS IS THE FIRST CARD THAT READS
@@ -3755,7 +3755,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack02", "special": "answering_steel",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Let the blade answer. For {=Battle.ANSWERING_TURNS} turns your\nparry chance is +{=Battle.ANSWERING_PERFECT_PARRY}%, and every attack\nyou PARRY grants {=Battle.ANSWERING_RAGE} Rage and takes a\nturn off all your other cooldowns. It pays\ntempo, not damage."})
+				"description": "Let the blade answer. For {=Battle.ANSWERING_TURNS} turns the\nWarrior's Parry chance is +{=Battle.ANSWERING_PERFECT_PARRY}%, and every\nattack the Warrior PARRIES grants {=Battle.ANSWERING_RAGE}\nRage and takes a turn off all the\nWarrior's other cooldowns."})
 		# AXIS: being neither, and both. The stance is the spec's one binary and
 		# every card in his pool sits on one side of it; this is the card that
 		# refuses the question for three turns.
@@ -3783,7 +3783,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 6,
 				"anim": "attack03", "special": "formless",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Hold no guard at all. For {=Battle.FORMLESS_TURNS} turns you\ndeal +30% damage AND take 15% less —\nboth stances' upsides and neither\ndownside — and you count as BOTH\nstances for anything that requires one.\nYou cannot Guard Change. When it ends\nyou suffer BOTH downsides for {=Battle.FORMLESS_RECOIL_TURNS} turns."})
+				"description": "Hold no stance at all. For {=Battle.FORMLESS_TURNS} turns the\nWarrior deals +30% damage AND takes 15%\nless — both stances' upsides and neither\ndownside — and counts as BOTH stances\nfor anything that requires one. The\nWarrior cannot Guard Change. When it\nends the Warrior suffers BOTH downsides\nfor {=Battle.FORMLESS_RECOIL_TURNS} turns."})
 		# ----- SWORDMASTER, BATCH DR §4: THE FOUR AXES HIS POOL NEVER HAD.
 		#
 		# DQ MEASURED THIS POOL AS THE MOST CONCENTRATED IN THE GAME: ten cards
@@ -3837,8 +3837,8 @@ static func draft_ability(display_name: String) -> Ability:
 				# neither guard had to be given up. Implemented on the
 				# `is_perfect` branch in the handler, on Precision Strike's
 				# precedent (`perfect_id` empty, the clause in the code).
-				"perfect_id": "", "perfect_text": "Both guards' gifts at once",
-				"description": "Bring the blade all the way round:\nEVERY enemy takes {=@damage}% of Attack and\n{=@pressure} Break.\nFROM AGGRESSIVE: you come up covered —\ntake {=Battle.WHEELING_GUARD_PCT}% less damage for {=Battle.WHEELING_GRANT_TURNS} turns.\nFROM DEFENSIVE: you come up on the\nfront foot — deal +{=Battle.WHEELING_EDGE_PCT}% damage for\n{=Battle.WHEELING_GRANT_TURNS} turns.\nEither way the stance then SWITCHES."})
+				"perfect_id": "", "perfect_text": "Both stances' gifts at once",
+				"description": "Bring the blade all the way round:\nEVERY enemy takes {=@damage}% of Attack and\n{=@pressure} Break damage.\nFROM AGGRESSIVE: the Warrior comes up\ncovered — takes {=Battle.WHEELING_GUARD_PCT}% less damage for\n{=Battle.WHEELING_GRANT_TURNS} turns.\nFROM DEFENSIVE: the Warrior comes up on\nthe front foot — deals +{=Battle.WHEELING_EDGE_PCT}% damage for\n{=Battle.WHEELING_GRANT_TURNS} turns.\nEither way the stance then SWITCHES."})
 		# ----- AXIS: taking the turn instead of the blow. **HIS POOL COULD NOT
 		# TAKE AN ENEMY'S TURN AWAY AT ALL** — ten cards and not one of them was
 		# control. POMMEL STRIKE is his only Stun and it is PROTECTED CORE, so
@@ -3889,7 +3889,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 5,
 				"anim": "attack02", "special": "counter_time",
 				"perfect_id": "", "perfect_text": "",
-				"description": "REQUIRES THE DEFENSIVE GUARD.\nRead the attack and answer it before it\nlands: one enemy loses its next turn.\nIt deals nothing at all — the turn IS\nthe payload.\nA BOSS RESISTS UNTIL BROKEN."})
+				"description": "REQUIRES THE DEFENSIVE STANCE.\nRead the attack and answer it before it\nlands: one enemy loses its next turn.\nA BOSS RESISTS UNTIL BROKEN."})
 		# ----- PYROMANCER: different answers to how do you commit -----
 		# AXIS: spending wide instead of deep. Detonation empties one bank;
 		# this skims every bank, and Overburn refunds every turn it takes. Since
@@ -3900,7 +3900,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cooldown": 3, "aoe": true, "anim": "attack03",
 				"special": "cinderfall",
 				"perfect_id": "", "perfect_text": "Takes {=Battle.CINDERFALL_PERFECT_TAKE} turns of Burn from each",
-				"description": "Rake the whole field for {=@damage}% of Attack,\nthen tear {=Battle.CINDERFALL_TAKE} turns of Burn from EACH\nburning enemy to deal that much again\nto it; an enemy not alight is set\nBurning for {=Battle.CINDERFALL_LIGHT_TURNS} turns. Overburn refunds\nevery turn taken."})
+				"description": "Rake the whole field for {=@damage}% of Attack,\nthen tear {=Battle.CINDERFALL_TAKE} turns of Burn from EACH\nBurning enemy, and that enemy's hit is\ndoubled; an enemy not alight is set\nBurning for {=Battle.CINDERFALL_LIGHT_TURNS} turns. Overburn refunds\nevery turn taken."})
 		# AXIS: PAID BEFORE IT BURNS (BATCH BS §4, re-authored). Its old axis was
 		# "commitment without the bill" — an exemption from Overburn's Mana
 		# drain — and BS deleted the drain, so the card's whole second sentence
@@ -3913,7 +3913,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 0, "pressure": 0, "delay": 2.0,
 				"cooldown": 4, "anim": "attack02", "special": "ember_debt",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Set a debt alight: {=Battle.EMBER_DEBT_TURNS} turns of Burn on\none enemy — and Overburn pays you for\nevery one of them NOW, as though you\nhad already consumed them. The fire\nstill burns its full term."})
+				"description": "Set a debt alight: {=Battle.EMBER_DEBT_TURNS} turns of Burn on\none enemy — and Overburn pays the Mage\nfor every one of those turns NOW, as\nthough already consumed. The fire\nstill burns its full term."})
 		# ----- CRYOMANCER: what do you do with the time you bought -----
 		# AXIS: cashing in without releasing. Shatter and Ice Lance both end the
 		# hold to be paid; this collects interest and leaves the prison standing.
@@ -3922,14 +3922,14 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 8, "pressure": 0, "delay": 2.5,
 				"cooldown": 4, "anim": "attack02", "special": "winters_toll",
 				"perfect_id": "", "perfect_text": "{atk:{=Battle.WINTERS_TOLL_PERFECT_PCT}} per turn held",
-				"description": "Collect the interest: the HELD enemy\ntakes {=@damage}% of Attack for every turn it\nhas spent in the ice — AND THE HOLD\nCONTINUES. Unusable while he holds\nnothing."})
+				"description": "Collect the interest: each HELD enemy\ntakes {=@damage}% of Attack for every turn it\nhas spent held — AND THE HOLD\nCONTINUES. Unusable while no enemy is\nheld."})
 		# AXIS: the hold as a template. One deep prison becomes the next one.
 		"Rimebinding":
 			return Ability.make({"display_name": "Rimebinding", "dmg_type": "frost",
 				"cost": 20, "damage": 0, "pressure": 0, "delay": 2.0,
 				"cooldown": 3, "anim": "attack02", "special": "rimebinding",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Copy the prison: apply Chilled to one\nenemy equal to the stacks standing on\nthe enemy you already hold, plus one. Four\nstacks put it in the ice too."})
+				"description": "Copy the hold: apply Chilled to one\nenemy equal to the stacks standing on\nthe enemy already held, plus one. Four\nstacks Freeze it too — and a Freeze\npast the limit frees the oldest hold."})
 		# ----- ARCANIST: what carries you through the early game -----
 		# AXIS: the ramp defends itself. Worthless at 2 stacks, enormous at 12 —
 		# so it does not rescue his early game, it makes surviving TO the late
@@ -3939,7 +3939,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack03", "special": "null_field",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Fold the storm inward: for {=Battle.NULL_FIELD_TURNS} turns you\ntake {=Battle.NULL_FIELD_PCT_PER_STACK*100}% less damage PER RESONANCE\nSTACK — read live, so it deepens as\nyou keep casting. Just 10% at 2 stacks;\nhalf again at 10."})
+				"description": "Fold the storm inward: for {=Battle.NULL_FIELD_TURNS} turns the\nMage takes {=Battle.NULL_FIELD_PCT_PER_STACK*100}% less damage PER\nRESONANCE STACK — read live, so it\ndeepens as the Mage keeps casting. Just\n10% at 2 stacks; half at 10."})
 		# AXIS: buying the ramp with tempo. His fastest early climb and a card
 		# he would rather not cast late — the correct shape for escalation.
 		"Kindled Mind":
@@ -3947,7 +3947,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 15, "damage": 15, "pressure": 6, "delay": 1.5,
 				"cooldown": 2, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "Builds 4 Resonance",
-				"description": "A small deliberate spark: {=@damage}% of\nAttack, and it banks 3 Resonance\ninstead of 1."})
+				"description": "A small deliberate spark: {=@damage}% of\nAttack, and an Arcanist banks 3\nResonance instead of 1."})
 		# ----- HOLY: what does reversal cost you -----
 		# AXIS: undoing recent history rather than topping up. Enormous on
 		# someone just spiked, worthless on someone healthy.
@@ -3956,7 +3956,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "second_wind_holy", "target": Ability.Target.ALLY,
 				"delay": 2.5, "cooldown": 4, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "Up to {mhp:{=Battle.SECOND_WIND_PERFECT_CAP_PCT*100}|ally}",
-				"description": "Take back the last two turns on the\nturn order: heal an ally for ALL the\ndamage they have taken in that window\n(a companion: all battle), up to {=Battle.SECOND_WIND_CAP_PCT*100}%\nof their maximum. Nothing on someone\nwho has not been hit."})
+				"description": "Take back the last two turns on the\nturn order: heal an ally for ALL the\ndamage that ally has taken in those\nturns (a companion: all battle), up to {=Battle.SECOND_WIND_CAP_PCT*100}%\nof the ally's maximum health. Nothing on\nsomeone who has not been hit."})
 		# AXIS: reversal bought in advance rather than reacted to. Resurrection
 		# undoes a death and costs Mercy; this prevents one and costs her health.
 		"Rite of Return":
@@ -3964,7 +3964,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "rite_of_return", "target": Ability.Target.ALLY,
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 5, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Promise one hero the road back: for {=Battle.RITE_OF_RETURN_TURNS}\nturns, the next blow or tick that would\nfell them restores them to {=Battle.RITE_OF_RETURN_RESTORE_PCT*100}% health\ninstead — and Holy loses {=Battle.RITE_OF_RETURN_TOLL_PCT*100}% of hers\nwhen it pays."})
+				"description": "Promise one hero the road back: for {=Battle.RITE_OF_RETURN_TURNS}\nturns, the next blow or tick that would\nfell that hero restores the hero to {=Battle.RITE_OF_RETURN_RESTORE_PCT*100}%\nhealth instead — and the Holy Cleric\nloses {=Battle.RITE_OF_RETURN_TOLL_PCT*100}% of the Holy Cleric's maximum\nhealth when it pays."})
 		# ----- DEVOUT: what else can he lend -----
 		# AXIS: mitigation by relocation. Divine Shield absorbs a capped amount;
 		# this has no cap, and every hit he eats builds that ally's Faith.
@@ -3973,7 +3973,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "vow_suffering", "target": Ability.Target.ALLY,
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 3, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Take their wounds as your own: for {=Battle.VOW_OF_SUFFERING_TURNS}\nturns HALF the damage that hero takes\nis redirected to the Devout — and\nevery share he eats kindles that hero\n{=Battle.VOW_OF_SUFFERING_FAITH} Faith."})
+				"description": "Take one hero's wounds as the Devout's\nown: for {=Battle.VOW_OF_SUFFERING_TURNS} turns HALF the damage that\nhero takes is redirected to the Devout —\nand every share the Devout eats kindles\nthat hero {=Battle.VOW_OF_SUFFERING_FAITH} Faith."})
 		# AXIS: unspent protection becomes offence. His shields expire unspent
 		# constantly; this makes over-shielding a resource.
 		"Aegis Reversal":
@@ -3981,7 +3981,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "aegis_reversal", "target": Ability.Target.ALLY,
 				"delay": 2.5, "cooldown": 4, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Spend the shield that was never spent:\nconsumes a hero's Divine Shield, and\ntheir next attack deals bonus damage\nworth half again what the shield had left."})
+				"description": "Spend the shield that was never spent:\nconsumes a hero's Divine Shield, and\nthat hero's next attack deals bonus damage\nworth half again what the shield had left."})
 		# ----- OCCULTIST: what else can be corrupted -----
 		# AXIS: corrupting recovery. DELIBERATELY SITUATIONAL — near-dead
 		# against a warband with no healer, decisive against one with. A pool
@@ -4002,7 +4002,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "covenant_ash",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Bind one enemy to the ash: while the\nmark holds, EVERY stack of Ruin\napplied to ANY enemy also lands here.\nTwo Ruin land there as it is bound.\nOne covenant at a time."})
+				"description": "Bind one enemy to the ash: for the rest\nof the battle, EVERY stack of Ruin\napplied to ANY enemy also lands here.\nTwo Ruin land there as it is bound.\nOne covenant at a time."})
 		# ----- BEASTMASTER: what does the partnership give you -----
 		# AXIS: the two bodies acting deliberately, where the rest of his kit
 		# has the beast on its own clock.
@@ -4011,7 +4011,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 40, "pressure": 12, "delay": 2.5, "cooldown": 3,
 				"anim": "attack02", "special": "twin_hunt",
 				"perfect_id": "", "perfect_text": "Companion strikes at {atk:{=Battle.TWIN_HUNT_COMPANION_PERFECT_PCT*100}}",
-				"description": "Strike as one: the Beastmaster and his\ncompanion each hit for {=@damage}% of Attack. If\nthe COMPANION'S blow is the killing one,\nhis next ability costs nothing."})
+				"description": "Strike as one: the Beastmaster and the\ncompanion each hit for {=@damage}% of Attack. If\nthe COMPANION'S blow is the killing one,\nthe Beastmaster's next ability costs\nnothing."})
 		# AXIS: rotation without the tax. BJ measured swaps at 0.05 per trash
 		# battle — the central verb of an entire lane barely happens.
 		"Call the Wilds":
@@ -4019,7 +4019,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "call_wilds", "delay": 2.0, "cooldown": 5,
 				"anim": "attack01",
 				"perfect_id": "", "perfect_text": "The arriving companion strikes twice",
-				"description": "Whistle the pack round: call in the\nabsent companion you are most bonded with,\nkeeping its Loyalty AND paying no Swap\ncooldown — and it strikes the moment\nit arrives."})
+				"description": "Whistle the pack round: call in the\nabsent companion with the most Loyalty,\nkeeping its Loyalty AND paying no Swap\ncooldown — and it strikes the moment\nit arrives."})
 		# ----- SHARPSHOOTER: what breaks the patience, and what pays for it -----
 		# AXIS: hitting the field without breaking the bond.
 		"Called Volley":
@@ -4027,7 +4027,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 20, "pressure": 8, "delay": 3.0, "cooldown": 4,
 				"aoe": true, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "Deals {atk:{=@damage*Ability.GRADE_DMG_MULT.perfect}}",
-				"description": "Loose on the whole line for {=@damage}% of\nAttack — and his Focus and his mark\nsurvive it untouched."})
+				"description": "Loose on the whole line for {=@damage}% of\nAttack — and the Hunter's Focus and\nmark survive it untouched."})
 		# AXIS: patience that accelerates. It deliberately does NOT protect
 		# Focus on the marked enemy's death — Overkill already does that, and an
 		# ability duplicating a row-7 talent is the Deadfall fault.
@@ -4036,7 +4036,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 3,
 				"anim": "attack01", "special": "quarrys_mark",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Name the quarry for the rest of the\nbattle: Focus gained from attacking it\nis DOUBLED, and the mark pays 20 Focus\nat once. One mark at a time.\nSwitching away still clears him — the\nmark makes committing pay faster."})
+				"description": "Name the quarry for the rest of the\nbattle: Focus gained from attacking it\nis DOUBLED, and the mark pays 20 Focus\nat once. One mark at a time.\nSwitching away still clears the Focus."})
 		# ----- SURVIVALIST: what else can be worn down -----
 		# AXIS: an affliction his kit does not otherwise have. Blind is an
 		# EXISTING status at +50% miss — used, not re-authored. Priced against
@@ -4047,7 +4047,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 4, "aoe": true, "anim": "attack03",
 				"special": "choking_smoke",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Foul the air: EVERY enemy is Blinded\nfor {=Battle.CHOKING_SMOKE_TURNS} turns — {=Battle.BLIND_MISS_PCT*100}% more likely to miss.\nArea attacks never miss, so it blanks\nsingle-target blows only.\nThe smoke also sets EVERY enemy\nBurning 2 turns — fuel for a\nPyromancer's Overburn, and one more\naffliction under your own Trapper."})
+				"description": "Foul the air: EVERY enemy is Blinded\nfor {=Battle.CHOKING_SMOKE_TURNS} turns — {=Battle.BLIND_MISS_PCT*100}% more likely to miss.\nArea attacks never miss, so it blanks\nsingle-target blows only.\nThe smoke also sets EVERY enemy\nBurning for 2 turns."})
 		# AXIS: the traps stop waiting.
 		"Snare Line":
 			return Ability.make({"display_name": "Snare Line",
@@ -4055,7 +4055,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 4, "anim": "attack03",
 				"special": "snare_line",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Run a line across the whole field: for\ntwo turns EVERY enemy that acts springs\none of your traps where it stands —\nteeth, Stun and all. It fills no trap\nslot and spends no placed trap."})
+				"description": "Run a line across the whole field: for\ntwo turns EVERY enemy that acts springs\na Deadfall where it stands —\nteeth, Stun and all. It fills no trap\nslot and spends no placed trap."})
 		# ================= BATCH BQ: THE CLASS-WIDE TWELVE =================
 		#
 		# SIX MAGE AND SIX CLERIC, filling half the seam BO opened: one card in
@@ -4108,7 +4108,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack03",
 				"special": "mirror_image",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Step behind four copies of yourself:\nthe next FOUR single-target attacks\nagainst you MISS outright. Area attacks\nnever miss, so they never spend one.\nThe images wait until spent."})
+				"description": "Step behind four copies of the Mage:\nthe next FOUR hits of single-target\nattacks against the Mage MISS outright.\nArea attacks never miss, so never\nspend one. The images wait until spent."})
 		# AXIS: the reliable filler. Multi-hit, so it plays with anything
 		# reading HITS rather than casts, and cheap enough to cast while saving
 		# for something bigger. DELIBERATELY THE LESSER of the Mage's multi-hit
@@ -4121,7 +4121,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 2, "anim": "attack01",
 				"multi_hits": 3,
 				"perfect_id": "", "perfect_text": "A fourth bolt",
-				"description": "Three bolts of raw force into one\nenemy, {=@damage}% of Attack each. Cheap,\ncertain, and it never needs anything\nto be true first."})
+				"description": "Three bolts of raw force into one\nenemy, {=@damage}% of Attack each."})
 		# AXIS: a read on the fight rather than a free button. It costs Mana to
 		# make Mana, so it is net-positive only if the fight lasts — and the
 		# pool's own ceiling is what keeps it honest when he casts it full.
@@ -4131,7 +4131,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 5, "anim": "attack03",
 				"special": "mana_well",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Open the well: for {=Battle.MANA_WELL_TURNS} turns your Mana\nregeneration is DOUBLED. It costs Mana\nto make Mana — a long fight pays for\nit and a short one does not."})
+				"description": "Open the well: for {=Battle.MANA_WELL_TURNS} turns the Mage's\nMana regeneration is DOUBLED."})
 		# AXIS: utility nobody has. TWO HALVES, AND THE ENEMY HALF IS THIN —
 		# `shielded` WAS the ONLY beneficial status an enemy could carry (since JK a warband's Rally and Entrench too) in the
 		# whole game (two of nineteen kinds apply it), so that half removes at
@@ -4144,7 +4144,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 1.5, "cooldown": 3, "anim": "attack02",
 				"special": "dispel",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Unpick what is woven: strip THREE harmful\neffects from an ALLY, or THREE\nbeneficial ones from an ENEMY. Point it at\nwhichever side is wearing something it\nshould not be."})
+				"description": "Unpick what is woven: strip THREE harmful\neffects from an ALLY, or THREE\nbeneficial ones from an ENEMY."})
 		# AXIS: tempo, not damage. Worth most to whoever has the most on
 		# cooldown, so it scales with KIT SIZE rather than with any spec —
 		# which is the cleanest statement of "class-wide" in the pool.
@@ -4154,7 +4154,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 1.0, "cooldown": 3, "anim": "attack03",
 				"special": "blink",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Step out of the moment and back into\nit: every one of your cooldowns loses\ntwo turns. Blink's own does not — a\nself-refunding cooldown is no cooldown\nat all."})
+				"description": "Step out of the moment and back into\nit: every one of the Mage's cooldowns\nloses two turns. Blink's own does not."})
 		# ----- CLERIC: three support-shaped spines with enormous CONDITIONAL
 		# power and no baseline. NONE OF THE THREE CAN SIMPLY HEAL SOMEONE ON
 		# TURN ONE: Holy's healing is gated behind Mercy, the Devout's behind
@@ -4185,7 +4185,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 5, "anim": "attack03",
 				"special": "consecration",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Bless the ground underfoot: for {=Battle.CONSECRATION_TURNS} turns\nEVERY HERO regains {=Battle.CONSECRATION_PCT*100}% of their maximum\nhealth at the start of each of their\nturns."})
+				"description": "Bless the ground underfoot: for {=Battle.CONSECRATION_TURNS} turns\nEVERY HERO regains {=Battle.CONSECRATION_PCT*100}% of that hero's\nmaximum health at the start of each of\nthat hero's turns."})
 		# AXIS: something to do with a turn. All three Clerics have turns where
 		# nobody needs healing and their engine is not ready, and the Break
 		# means that turn still contributes.
@@ -4203,7 +4203,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"dmg_type": "holy", "cost": 15, "damage": 25, "pressure": 20,
 				"delay": 2.0, "cooldown": 2, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "Deals {=@pressure*Ability.GRADE_BD_MULT.perfect} Break damage",
-				"description": "Rebuke one enemy: {=@damage}% of Attack as holy\ndamage and {=@pressure} Break damage. For the\nturns when nobody needs mending and the\nengine is not ready."})
+				"description": "Rebuke one enemy: {=@damage}% of Attack as holy\ndamage and {=@pressure} Break damage."})
 		# AXIS: cleanse with a tail. A PURE cleanse is dead against a warband
 		# that applies nothing, and the mitigation half is what makes it never
 		# a wasted card — the unconditional rule stated as a mechanic rather
@@ -4214,7 +4214,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 1.5, "cooldown": 4, "anim": "attack02",
 				"special": "unburden", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Lift the weight: remove EVERY harmful\neffect from one ally, and they take {=Battle.UNBURDEN_CUT*100}%\nless damage for {=Battle.UNBURDEN_TURNS} turns. With nothing\nto remove it is still the mitigation."})
+				"description": "Lift the weight: remove EVERY harmful\neffect from one ally, and that ally takes\n{=Battle.UNBURDEN_CUT*100}% less damage for {=Battle.UNBURDEN_TURNS} turns. With nothing\nto remove it is still the mitigation."})
 		# AXIS: the only offensive party buff a Cleric has. BANKED, NOT TIMED —
 		# it waits for each hero's next swing rather than expiring on a turn
 		# count, so a slow hero is not cheated of it.
@@ -4224,7 +4224,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack03",
 				"special": "exhortation",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Call them on: EVERY HERO's next attack\ndeals {=Battle.EXHORTATION_PCT}% more damage. It is BANKED,\nnot timed — it waits for each hero's\nnext swing however long they take to\ntake it."})
+				"description": "Call the heroes on: EVERY HERO's next\nattack deals {=Battle.EXHORTATION_PCT}% more damage. It is\nBANKED, not timed — it waits for each\nhero's next swing however late that\nattack comes."})
 		# AXIS: making one heal into two. IT IS THE ONE CLASS ABILITY THAT GETS
 		# BETTER THE MORE SPEC-SPECIFIC THE BUILD IS, a deliberate inversion of
 		# the unconditional-floor role the other five play: Holy's big heals
@@ -4246,7 +4246,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack02",
 				"special": "undying_vigil", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Keep watch over one hero: for {=Battle.UNDYING_VIGIL_TURNS} turns,\nwhenever they are healed BY ANY SOURCE,\na second hero on lower health is healed\nfor half as much."})
+				"description": "Keep watch over one hero: for {=Battle.UNDYING_VIGIL_TURNS} turns,\nwhenever that hero is healed BY ANY\nSOURCE, a second hero on a lower share of\nhealth is healed for half as much."})
 		# BATCH JQ §1 — AXIS: what a kill feeds the warband. Every body of it that falls fills its Malice by a kill's worth and
 		# by what the blow spent past its last, and the Malice buys back what the burst took (heals, a Raise, a Rally); this
 		# mark is the party's say in which kill feeds it nothing. Hunter's Mark's shape — a pure mark, no bar — at Unburden's price,
@@ -4257,7 +4257,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 1.5, "cooldown": 4, "anim": "attack01",
 				"special": "forsake",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Mark one enemy FORSAKEN for {=Battle.FORSAKE_TURNS} turns.\nIf it dies Forsaken, its death feeds the\nwarband no Malice: not the kill, and not\nwhat the killing blow spent past its last."})
+				"description": "Mark one enemy FORSAKEN for {=Battle.FORSAKE_TURNS} turns.\nIf it dies Forsaken, its death feeds the\nwarband no Malice, its overkill included."})
 		# ============ BATCH BR: THE HUNTER AND WARRIOR CLASS-WIDE TWELVE ======
 		#
 		# THE SEAM CLOSES HERE. BQ filled Mage and Cleric; these twelve fill the
@@ -4304,7 +4304,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 3,
 				"anim": "attack02", "special": "field_dressing",
 				"perfect_id": "", "perfect_text": "Heals {mhp:{=Battle.FIELD_DRESSING_PERFECT_PCT*100}}",
-				"description": "Bind the wound where you stand: heal\n{=Battle.FIELD_DRESSING_PCT*100}% of your maximum health and shake\noff one harmful effect. The only\nself-heal a Hunter needs nothing set\nup for."})
+				"description": "Bind the wound where the Hunter stands:\nheal {=Battle.FIELD_DRESSING_PCT*100}% of the Hunter's maximum health\nand shake off one harmful effect."})
 		# AXIS: buying TIME rather than absorbing damage — the defensive shape
 		# the class does not have, stated as evasion so it never overlaps the
 		# Mage's Barrier or the Warden's Block.
@@ -4319,7 +4319,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "camouflage",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Go to ground: for {=Battle.CAMOUFLAGE_TURNS} turns enemies are\n{=Battle.CAMOUFLAGE_PCT}% less likely to aim at you. It buys\nTIME rather than soaking damage —\nnothing about the blow changes, only\nwho it lands on."})
+				"description": "Go to ground: for {=Battle.CAMOUFLAGE_TURNS} turns enemies are\n{=Battle.CAMOUFLAGE_PCT}% less likely to aim at the Hunter."})
 		# AXIS: the reliable strike. Every Hunter kit is built on a conditional
 		# and this works when nothing is set up yet — and being MULTI-HIT is
 		# what makes it play with a charge bank (§1) rather than beside one.
@@ -4333,7 +4333,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 12, "pressure": 8, "delay": 2.5, "cooldown": 3,
 				"anim": "attack02", "multi_hits": 3,
 				"perfect_id": "", "perfect_text": "A fourth shot",
-				"description": "Three shots into one enemy, {=@damage}% of\nAttack each with {=@pressure} Break damage a\nshot. No mark, no bond, no stance —\nit works on turn one."})
+				"description": "Three shots into one enemy, {=@damage}% of\nAttack each with {=@pressure} Break damage a\nshot."})
 		# AXIS: two statuses on one card, and nothing else at all. THE PRICE OF
 		# THE BREADTH IS THAT IT IS ALL IT DOES — no damage, no Break, no third
 		# status — which is what keeps it under the Survivalist's own appliers.
@@ -4342,7 +4342,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 3,
 				"anim": "attack01", "special": "bola",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Whip the cord round its legs: the\ntarget is SLOWED and CRIPPLED for {=Battle.BOLA_TURNS}\nturns. Two afflictions, one card, and\nnot one point of damage."})
+				"description": "Whip the cord round its legs: the\ntarget is SLOWED and CRIPPLED for {=Battle.BOLA_TURNS}\nturns."})
 		# AXIS: focus fire made explicit — the ONLY party-wide amplifier the
 		# class has. It is the enemy that is marked, so every hero and every
 		# beast on the field reads it, which is what separates it from the
@@ -4353,7 +4353,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 4,
 				"anim": "attack01", "special": "hunters_mark",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Call the target out: for {=Battle.HUNTERS_MARK_TURNS} turns EVERY\nALLY deals {=Battle.PARTY_MARK_PCT}% more damage to it. One\nmark at a time — the point is that\nevery ally strikes the same thing."})
+				"description": "Call the target out: for {=Battle.HUNTERS_MARK_TURNS} turns EVERY\nALLY deals {=Battle.PARTY_MARK_PCT}% more damage to it. One\nmark at a time."})
 		# AXIS: a charge BANK, which the class has never had. BANKED, NOT TIMED
 		# — the charges wait until spent, on the Interpose/`shield_charges`
 		# precedent BQ used for Mirror Image, so a cast into a lull is not
@@ -4364,7 +4364,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 5, "anim": "attack03",
 				"special": "arcane_arrows",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Quench six arrows in raw magic: each\nof your next six ATTACKS also strikes\nan additional random enemy for half\ndamage. They wait until spent — and a\nthree-shot volley spends three."})
+				"description": "Quench six arrows in raw magic: each\nof the Hunter's next six ATTACKS also\nstrikes an additional random enemy for\nhalf damage. The arrows wait until\nspent — and a three-shot volley spends\nthree. A second cast refills the count."})
 		# ----- WARRIOR: three spines that are all melee, all Rage-driven and
 		# all REACTIVE. The Berserker needs to be hurt, the Swordmaster needs a
 		# stance and a Break window, the Warden needs to be attacked. NONE CAN
@@ -4398,7 +4398,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "battle_trance",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Go somewhere the pain cannot follow:\nfor {=Battle.BATTLE_TRANCE_TURNS} turns, at the start of each of\nyour turns heal {=Battle.BATTLE_TRANCE_FLOOR*100}% of maximum health\nPLUS HALF of all damage taken since\nyour last turn."})
+				"description": "Go somewhere the pain cannot follow:\nfor {=Battle.BATTLE_TRANCE_TURNS} turns, at the start of each of\nthe Warrior's turns, heal {=Battle.BATTLE_TRANCE_FLOOR*100}% of maximum\nhealth PLUS HALF of all damage taken\nsince the Warrior's last turn. A Stunned\nor Frozen turn heals nothing."})
 		# AXIS: giving away tempo. THE ONLY ABILITY IN THE GAME THAT HANDS AN
 		# ALLY A TURN, and the only tempo tool a class with none can have. It
 		# reuses the EXISTING initiative machinery (the Cryomancer's Shockwave
@@ -4414,7 +4414,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack01", "special": "rally_ally",
 				"target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Shout one hero forward: they act NEXT,\njumping straight to the front of the\norder, and regain {=Battle.RALLY_RESOURCE_PCT*100}% of their\nresource. You gave them the turn — it\ncost you yours."})
+				"description": "Shout one hero forward: that hero acts\nNEXT, jumping straight to the front of\nthe order, and regains {=Battle.RALLY_RESOURCE_PCT*100}% of resource."})
 		# AXIS: reaching something NOW. The very fast initiative is the point —
 		# it is a Warrior's only answer to a caster winding up.
 		#
@@ -4447,7 +4447,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack02", "resource_gain": 30,
 				"applies_status": {"id": "dazed", "turns": 2},
 				"perfect_id": "status_one_more", "perfect_text": "Dazed for 3 turns",
-				"description": "Close the distance before it finishes\nthe cast: {=@damage}% of Attack and {=@pressure} Break\ndamage, and the target is DAZED for {=@applies_status.turns}\nturns. Builds {=@resource_gain} Rage. Nothing else in\nthe kit arrives this fast."})
+				"description": "Close the distance before it finishes\nthe cast: {=@damage}% of Attack and {=@pressure} Break\ndamage, and the target is DAZED for {=@applies_status.turns}\nturns. Builds {=@resource_gain} Rage."})
 		# AXIS: breadth from a narrow class. THREE CHOSEN enemies rather than
 		# three random ones, which is the whole distinction from War Stomp (a
 		# Warden spec-pool entry with the same 15% and the same 15 BD, for LESS
@@ -4459,7 +4459,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack03", "choose_three": true,
 				"perfect_extra_hit": false,
 				"perfect_id": "", "perfect_text": "{atk:{=@damage*Ability.GRADE_DMG_MULT.perfect}}",
-				"description": "One wide swing across three chosen\nenemies: {=@damage}% of Attack and {=@pressure} Break\ndamage each. The narrow class finally\nhits more than one thing."})
+				"description": "One wide swing across three chosen\nenemies: {=@damage}% of Attack and {=@pressure} Break\ndamage each."})
 		# AXIS: the party buff the class lacks. NOTHING A WARRIOR DOES CURRENTLY
 		# IMPROVES ANYONE ELSE'S NUMBERS.
 		#
@@ -4474,7 +4474,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack03", "special": "warcry",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Put the whole line on the front foot:\nevery hero deals {=Battle.WARCRY_PCT}% more damage for\n{=Battle.WARCRY_TURNS} turns. The one thing a Warrior can\ndo for somebody else's numbers."})
+				"description": "Put the whole line on the front foot:\nevery hero deals {=Battle.WARCRY_PCT}% more damage for\n{=Battle.WARCRY_TURNS} turns."})
 		# AXIS: refusing to be stopped. EVERY WARRIOR SPINE DIES TO LOSING A
 		# TURN — a stunned Berserker is not bleeding anyone, a Broken Warden is
 		# not blocking.
@@ -4510,7 +4510,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "ironclad",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Set your teeth: for {=Battle.IRONCLAD_TURNS} turns you cannot\nbe Stunned, Frozen, Dazed or Broken,\nand take {=Battle.IRONCLAD_CUT_PCT}% less damage. The Break\nstill piles up to 99 — it just cannot\ncross until this ends."})
+				"description": "Set the teeth: for {=Battle.IRONCLAD_TURNS} turns the Warrior\ncannot be Stunned, Frozen, Dazed or\nBroken, and takes {=Battle.IRONCLAD_CUT_PCT}% less damage. The\nBreak meter still piles up to 99 — it\njust cannot cross until this ends."})
 		# BATCH JQ §3 — AXIS: reading the warband's telegraph. A body's plate names the move it has declared, and since JQ its
 		# hover the move's cooldown — the CD chip counts down only moves already used — and this blow is worth more the longer
 		# that declared move cools. An ordinary attack (Hunt's shape), so its bar, its miss, its Block and its crit are every blow's.
@@ -4519,7 +4519,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 30, "pressure": 15, "delay": 2.0, "cooldown": 3,
 				"anim": "attack02",
 				"perfect_id": "", "perfect_text": "{atk:{=@damage*Ability.GRADE_DMG_MULT.perfect}}",
-				"description": "Strike at what it means to do: {=@damage}% of\nAttack and {=@pressure} Break damage, {=Battle.READ_THE_TELL_PCT}% more\nfor each turn of cooldown on the move\nthe target has declared, none if that\nmove does not cool."})
+				"description": "Strike at what it means to do: {=@pressure}\nBreak damage and {=@damage}% of Attack,\n{=Battle.READ_THE_TELL_PCT}% more for each turn of cooldown on\nthe move the target has declared, none\nif that move does not cool."})
 		# ========== BATCH BT: TRANCHE 2, THE MAGE NINE ==========
 		#
 		# THE SYNERGY RULE STARTS HERE AND IS STANDING FROM THIS TRANCHE ON.
@@ -4566,7 +4566,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 25, "pressure": 8, "delay": 2.0,
 				"cooldown": 3, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "Burn turns TRIPLED",
-				"description": "Feed the coals: {=@damage}% of Attack, and if\nthe target is Burning its remaining\nBurn turns are DOUBLED; an enemy not\nalight is set Burning for {=Battle.STOKE_LIGHT_TURNS} turns.\nOverburn reads the field BEFORE the\ndoubling — later casts collect on it."})
+				"description": "Feed the coals: {=@damage}% of Attack, and if\nthe target is Burning its remaining\nBurn turns are DOUBLED; an enemy not\nalight is set Burning for {=Battle.STOKE_LIGHT_TURNS} turns.\nOverburn reads the field BEFORE the\ndoubling."})
 		# BATCH IF §2 — SMOULDER, THE DESIGNER'S CARD (IE's ruling 3, authored in IF's brief).
 		# AXIS: Burn supply that buys the Burn, not the hit — the cheapest card that
 		# lights a cold enemy and consumes nothing, so a Mage without Overburn keeps a
@@ -4646,7 +4646,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cooldown": 3, "aoe": true, "anim": "attack03",
 				"special": "killing_frost",
 				"perfect_id": "", "perfect_text": "{=Battle.KILLING_FROST_STACKS_PERFECT} stacks of Chilled each",
-				"description": "Drive the cold home: every CHILLED\nenemy takes {=@damage}% of Attack and gains {=Battle.KILLING_FROST_STACKS}\nmore stacks of Chilled. Enemies that\nare not Chilled are untouched — and\nfour stacks still put one in the ice."})
+				"description": "Drive the cold home: every CHILLED\nenemy takes {=@damage}% of Attack and gains {=Battle.KILLING_FROST_STACKS}\nmore stacks of Chilled. Enemies that\nare not Chilled are untouched — and\nfour stacks still Freeze one."})
 		# AXIS: stacks built without spending a turn applying them, and the only
 		# defence in his kit that a boss cannot shrug (his other one is a hold).
 		# SYNERGY: Frigid Grip and Winter's Depth make every stack both a slow
@@ -4664,7 +4664,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "hoarfrost_armor",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Wear the winter: for {=Battle.HOARFROST_TURNS} turns you take\n{=Battle.HOARFROST_CUT*100}% less damage, and anything that\nstrikes you gains {=Battle.HOARFROST_STACKS} stacks of Chilled.\nThey build the pile by hitting you."})
+				"description": "Wear the winter: for {=Battle.HOARFROST_TURNS} turns the Mage\ntakes {=Battle.HOARFROST_CUT*100}% less damage, and anything that\nstrikes the Mage gains {=Battle.HOARFROST_STACKS} stacks of\nChilled."})
 		# ----- ARCANIST: the first thing in the DRAFT that spends. Every node
 		# and every drafted card he owns READS Resonance; the only spender he
 		# has ever had is STABILIZE, which is a boss-pool pick and vents the
@@ -4687,7 +4687,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 30, "damage": 15, "pressure": 8, "delay": 2.5,
 				"cooldown": 4, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "{atk:20} per stack",
-				"description": "Spend the storm: {=@damage}% of Attack for\nEVERY Resonance stack you hold, then\nyour stacks are HALVED.\nThe curve keeps compounding from where\nit lands — this is a change of slope,\nnot a reset."})
+				"description": "Spend the storm: {=@damage}% of Attack for\nEVERY Resonance stack the Mage holds,\nthen the Mage's stacks are HALVED.\nThe curve keeps compounding from where\nit lands."})
 		# AXIS: the ramp's opening move, and its panic button, in one card.
 		# SYNERGY: the opening cast in a four-enemy fight, and the panic button
 		# late — below half health it pays double exactly when the compounding
@@ -4700,7 +4700,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 15, "damage": 0, "pressure": 0, "delay": 1.0,
 				"cooldown": 3, "anim": "attack01", "special": "inner_arcane",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Gather it in: bank Resonance equal to\nthe number of enemies still ALIVE —\nDOUBLED while you are below half\nhealth — plus one. Widest on turn one,\nand worth most when you are nearly dead."})
+				"description": "Gather it in: bank Resonance equal to\nthe number of enemies still ALIVE —\nDOUBLED while the Mage is below half\nhealth — plus one."})
 		# AXIS: the only reason he has to focus one target. Worthless early (30%
 		# of a small number) and enormous once the passive is paying +117%,
 		# BECAUSE THE ECHO CARRIES HIS FULL MULTIPLIER — it reads the damage the
@@ -4715,7 +4715,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 20, "pressure": 6, "delay": 2.0,
 				"cooldown": 4, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "The echo holds a 4th turn",
-				"description": "Set a resonance in one enemy: {=@damage}% of\nAttack, and for {=Battle.ARCANE_ECHO_TURNS} turns every damaging\nHIT you land anywhere repeats at {=Battle.ARCANE_ECHO_SHARE*100}%\nagainst this target. Cinderfall,\nKilling Frost, Pyre Wake, Wildfire and\nWinter's Toll do not echo.\nA six-bolt Barrage echoes SIX\ntimes. One mark at a time."})
+				"description": "Set an echo in one enemy: {=@damage}% of\nAttack, and for {=Battle.ARCANE_ECHO_TURNS} turns every damaging\nHIT the Mage lands anywhere repeats at\n{=Battle.ARCANE_ECHO_SHARE*100}% against this target. Cinderfall,\nKilling Frost, Pyre Wake, Wildfire and\nWinter's Toll do not echo.\nA six-bolt Barrage echoes SIX\ntimes. One mark at a time."})
 		# ========== BATCH CB: TRANCHE 3, THE MAGE NINE ==========
 		#
 		# THE MAGE POOLS GO 5 -> 8 AND THE MAGE BECOMES THE FIRST CLASS COMPLETE.
@@ -4755,7 +4755,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 0, "pressure": 0, "delay": 2.5,
 				"cooldown": 4, "anim": "attack03", "special": "firedraw",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Pull the field's fire into one body:\nconsume {=Battle.FIREDRAW_TAKE_PERFECT} turns of Burn from every\nOTHER enemy and add all of it here.\nIt takes what is there or {=Battle.FIREDRAW_TAKE_PERFECT}, whichever\nis less, and never touches this\nenemy's own Burn.\nAn enemy already carrying a debuff\nother than Burn gives up 9, not {=Battle.FIREDRAW_TAKE_PERFECT}."})
+				"description": "Pull the field's fire into one body:\npull {=Battle.FIREDRAW_TAKE_PERFECT} turns of Burn from every\nOTHER enemy and add all of it here.\nIt takes what is there or {=Battle.FIREDRAW_TAKE_PERFECT}, whichever\nis less, and never touches this\nenemy's own Burn.\nAn enemy already carrying a debuff\nother than Burn gives up 9, not {=Battle.FIREDRAW_TAKE_PERFECT}."})
 		# AXIS: the bank SCATTERED rather than cashed. A twelve-turn stack
 		# becomes twelve small fires and 96% of Attack spread across the board —
 		# the only card in the game that converts DEPTH into WIDTH.
@@ -4794,7 +4794,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "emberkeep",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Keep the embers: for {=Battle.EMBERKEEP_TURNS} turns every\nBurn ANY HERO applies lands at DOUBLE\nduration — a Survivalist's Choking\nSmoke burns twice as long beside you.\nIt changes what ARRIVES, not what is\nalready burning — fire already on the\nboard is untouched."})
+				"description": "Keep the embers: for {=Battle.EMBERKEEP_TURNS} turns every\nBurn ANY HERO applies lands at DOUBLE\nduration. It changes what ARRIVES, not\nwhat is already Burning — fire already\non the board is untouched."})
 		# ----- CRYOMANCER: copy wide, hit the prisoner, chain two bodies. His
 		# pool assumes a hold and acts on ONE enemy, and his control has always
 		# been one enemy at a time.
@@ -4809,7 +4809,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 0, "pressure": 0, "delay": 2.5,
 				"cooldown": 4, "anim": "attack03", "special": "deep_winter",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Spread the prison thin: every enemy\ngains Chilled equal to HALF the stacks\non the enemy you hold, rounded UP.\nHOLDING NOTHING, IT DOES NOTHING —\nthe prison is the template."})
+				"description": "Spread the hold thin: every enemy\ngains Chilled equal to HALF the stacks\non the held enemy, rounded UP.\nHOLDING NOTHING, IT DOES NOTHING."})
 		# AXIS: hitting the prisoner WITHOUT opening the cell. The hold is a
 		# party-wide +15% damage window that only he can close, and until now
 		# nothing of his own could safely strike into it — ICE LANCE IS THE
@@ -4836,7 +4836,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 25, "pressure": 6, "delay": 2.0,
 				"cooldown": 3, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "Deals {atk:{=@damage*Ability.GRADE_DMG_MULT.perfect}}",
-				"description": "Strike the prisoner: {=@damage}% of Attack.\nAgainst a FROZEN target it deals\nDOUBLE — and it does NOT release the\nhold, so the ice and the damage window\nboth stand."})
+				"description": "{=@damage}% of Attack. Against a FROZEN\ntarget it deals DOUBLE — and it does\nNOT release the hold."})
 		# AXIS: TWO PRISONERS ON ONE CHAIN. It does not grant another hold — it
 		# gives him a second body that SUFFERS WITH THE FIRST, so everything he
 		# does to one happens twice.
@@ -4861,7 +4861,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cooldown": 4, "anim": "attack03", "special": "frostbind",
 				"choose_two": true,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Chain two enemies together for {=Battle.FROSTBIND_TURNS} turns:\nChilled landing on either lands on\nboth, and damage dealt to one is dealt\nto the other at {=Battle.FROSTBIND_SHARE*100}%.\nThe mirrored blow does NOT mirror back.\nIf both reach the threshold, the pair\nfreezes together."})
+				"description": "Chain two enemies together for {=Battle.FROSTBIND_TURNS} turns:\nChilled landing on either lands on\nboth, and damage dealt to one is dealt\nto the other at {=Battle.FROSTBIND_SHARE*100}%.\nThe mirrored blow does NOT mirror back.\nIf both reach the threshold, the pair\nFreezes together."})
 		# ----- ARCANIST: share the curve, buy it early, make it unanswerable.
 		# EVERYTHING HE HAS IS HIS OWN CURVE — nothing shares it, nothing changes
 		# its shape, and nothing gets past what a boss's armor and healing do to
@@ -4887,7 +4887,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 25, "damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "resonant_field",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Tune the others to the storm: for {=Battle.RESONANT_FIELD_TURNS}\nturns every other HERO deals bonus\ndamage equal to HALF your current\nResonance bonus.\nIt reads the meter LIVE — keep\nbuilding and their share climbs too."})
+				"description": "Tune the others to the storm: for {=Battle.RESONANT_FIELD_TURNS}\nturns every other HERO deals bonus\ndamage equal to HALF the Mage's\ncurrent Resonance bonus.\nIt reads the meter LIVE — keep\nbuilding and the other heroes' share\nclimbs too."})
 		# AXIS: the late game bought early, at the cost of the ramp. Below 15 it
 		# is a huge jump; above 15 it is a nerf he would never take — so it
 		# RESCUES A SLOW START and becomes dead weight in a long fight, which is
@@ -4909,7 +4909,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 20, "damage": 0, "pressure": 0, "delay": 1.5,
 				"cooldown": 5, "anim": "attack01", "special": "threshold",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Skip the climb: your Resonance is SET\nto {=Battle.THRESHOLD_STACKS} at once, and you cannot gain any\nmore for {=Battle.THRESHOLD_LOCK_TURNS_PERFECT} turns.\nThe damage-taken penalty arrives with\nthe stacks. Above {=Battle.THRESHOLD_STACKS} it takes them\nAWAY — this is an emergency, not an\nopener."})
+				"description": "Skip the climb: the Mage's Resonance is\nSET to {=Battle.THRESHOLD_STACKS} at once, and the Mage cannot\ngain any more for {=Battle.THRESHOLD_LOCK_TURNS_PERFECT} turns.\nThe damage-taken penalty arrives with\nthe stacks. Above {=Battle.THRESHOLD_STACKS} it takes stacks\nAWAY."})
 		# AXIS: the curve made UNANSWERABLE. His scaling damage is still checked
 		# by armor, resists and enemy healing, and a boss has all three. At 16
 		# stacks this is 160% of Attack THROUGH EVERYTHING, and the heal lock
@@ -4939,7 +4939,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"cost": 30, "damage": 10, "pressure": 8, "delay": 3.0,
 				"cooldown": 5, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "The heal lock holds a 4th turn",
-				"description": "Undo it: {=@damage}% of Attack for EVERY\nResonance stack you hold. Its\nresistances and its armor are IGNORED,\nand it cannot be healed for {=Battle.UNMAKING_LOCK_TURNS} turns.\nAt 16 stacks that is 160% of Attack\nthrough everything."})
+				"description": "Undo it: {=@damage}% of Attack for EVERY\nResonance stack the Mage holds. Its\nresistances and its armor are IGNORED,\nand it cannot be healed for {=Battle.UNMAKING_LOCK_TURNS} turns.\nAt 16 stacks that is 160% of Attack\nthrough everything."})
 		# ========== BATCH BU: TRANCHE 2, THE CLERIC NINE ==========
 		#
 		# ----- HOLY: what else can be reversed. Her pool was Second Wind (undo
@@ -4989,7 +4989,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "recant", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Unspend it: one hero regains {=Battle.RECANT_PCT*100}% of\ntheir MAXIMUM Rage or Mana.\nIt reaches the resource they cast\nwith — never a spec meter like\nResonance, Mercy, Faith or Focus."})
+				"description": "Unspend it: one hero regains {=Battle.RECANT_PCT*100}% of\nthat hero's MAXIMUM Rage or Mana.\nIt reaches the resource that hero casts\nwith — never a spec meter like\nResonance, Mercy, Faith or Focus."})
 		# AXIS: martyrdom as an economy. Mercy arrives when somebody crosses
 		# below half health, so until now the only way to fill her meter was to
 		# let the party be hurt. This is her buying a stack with her own blood,
@@ -5012,7 +5012,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "hurt",
 				"special": "shared_grief",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Take the wound yourself: lose {=Battle.SHARED_GRIEF_COST_PCT*100}% of\nyour MAXIMUM health and gain {=Battle.SHARED_GRIEF_MERCY} Mercy,\n+{=Battle.SHARED_GRIEF_PER_WOUNDED} for every OTHER hero already below\nhalf health.\nIt can never take you below 1.\nA Berserker lives down there — his\nfrenzy band is your Mercy."})
+				"description": "Take the wound: lose {=Battle.SHARED_GRIEF_COST_PCT*100}% of the Cleric's\nMAXIMUM health and gain {=Battle.SHARED_GRIEF_MERCY} Mercy,\n+{=Battle.SHARED_GRIEF_PER_WOUNDED} for every OTHER hero already below\nhalf health.\nIt can never take the Cleric below 1."})
 		# AXIS: her healing becomes a weapon. This is her ONLY offence and the
 		# answer to the turn where nobody is hurt — the turn a healer has
 		# nothing to do is the turn she has done her job.
@@ -5032,7 +5032,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 3, "anim": "attack01",
 				"special": "reprisal",
 				"perfect_id": "", "perfect_text": "{=Battle.REPRISAL_PERFECT_SHARE*100}% of the healing",
-				"description": "Answer for them: deal holy damage\nequal to {=Battle.REPRISAL_SHARE*100}% of the healing you have\nLANDED in the last two turns on the\nturn order.\nOverhealing is not healing — only what\nactually closed a wound counts."})
+				"description": "Answer for the wounded: deal holy damage\nto one enemy equal to {=Battle.REPRISAL_SHARE*100}% of the healing\nthe Cleric has LANDED in the last two\nturns on the turn order.\nOverhealing is not healing — only what\nactually closed a wound counts."})
 		# ----- DEVOUT: what else can he place. His pool was Vow of Suffering
 		# and Aegis Reversal — BOTH ACT ON SHIELDS ALREADY OUT. He could not put
 		# Faith on anyone directly, and nothing in the game read `faith_peak`
@@ -5069,7 +5069,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "ordination",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Ordain the least of them: grant {=Battle.ORDINATION_FAITH} Faith\nto the other hero holding the LEAST.\nIt always finds the floor — never the\nhero who is nearly there — so it carries\nthem toward the release."})
+				"description": "Ordain the least of the heroes: grant {=Battle.ORDINATION_FAITH}\nFaith to the other hero holding the\nLEAST. It always finds the floor — never\nthe hero who is nearly there."})
 		# AXIS: lending the number his whole kit is built on. Divine Shield
 		# absorbs 30% of HIS maximum, Afterglow heals 20% of it, Healing Pulse
 		# ticks 8% of it — every one of those spends the figure. THIS IS THE
@@ -5092,7 +5092,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "fortified_spirit", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "Opens at {mhp:40}",
-				"description": "Lend one hero your own bulk: their\nmaximum health rises by 30% of YOURS\nand they are healed for the same.\nThe loan DECAYS {=Battle.FORTIFIED_SPIRIT_STEP_PCT*100} points a turn over\n{=Battle.FORTIFIED_SPIRIT_STEPS} turns — health clamps under it, so\nheal them while it holds."})
+				"description": "Lend one hero the Cleric's own bulk:\nthat hero's maximum health rises by 30%\nof the CLERIC'S and that hero is healed\nfor the same. The loan DECAYS by {=Battle.FORTIFIED_SPIRIT_STEP_PCT*100}%\nof the Cleric's maximum health a turn\nover {=Battle.FORTIFIED_SPIRIT_STEPS} turns — health clamps under it."})
 		# AXIS: cashing an accumulation nothing else reads. `faith_peak` is the
 		# high-water mark BI introduced so the held half of Faith would stop
 		# fighting the release; it ratchets and never falls inside a battle, so
@@ -5113,7 +5113,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 5, "anim": "attack03",
 				"special": "reliquary",
 				"perfect_id": "", "perfect_text": "{=Battle.RELIQUARY_PERFECT_PCT*100}% per point",
-				"description": "Open the reliquary: every ally is healed\nfor {=Battle.RELIQUARY_PCT*100}% of YOUR maximum health per\npoint of their PEAK Faith this battle.\nNo release lowers the peak — an ally who\nreleased down to zero is still paid for\nwhat they carried."})
+				"description": "Open the reliquary: every hero is healed\nfor {=Battle.RELIQUARY_PCT*100}% of the CLERIC'S maximum health\nper point of that hero's PEAK Faith this\nbattle. No release lowers the peak — a\nhero who released down to zero is still\npaid for what that hero carried."})
 		# ----- OCCULTIST: what else can be done to a mark. His pool was Blight
 		# the Well and Covenant of Ash — BOTH ABOUT WHERE CORRUPTION LANDS. The
 		# mark itself was a number and nothing but a number: everything read its
@@ -5139,7 +5139,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 4, "anim": "attack01",
 				"special": "suffering",
 				"perfect_id": "", "perfect_text": "{=Battle.SUFFERING_PERFECT_RUIN} Ruin a turn",
-				"description": "Open a wound that thinks: {=@damage}% of Attack,\nand you are healed for ALL of the damage\nit deals.\nFor {=Battle.SUFFERING_TURNS} turns the enemy gains {=Battle.SUFFERING_RUIN} Ruin at\nthe start of each of ITS turns — eight\nstacks bought with one turn of yours.\nCast on a BROKEN enemy, the wound runs\ndeeper: 3 Ruin a turn. Whoever breaks\nthem first feeds your madness."})
+				"description": "Open a wound that thinks: {=@damage}% of Attack,\nand the Cleric is healed for ALL of the\ndamage it deals.\nFor {=Battle.SUFFERING_TURNS} turns the enemy gains {=Battle.SUFFERING_RUIN} Ruin at\nthe start of each of ITS turns.\nCast on a BROKEN enemy, the wound runs\ndeeper: 3 Ruin a turn."})
 		# AXIS: corruption relocated rather than spent. His worst case is a deep
 		# mark on something about to die — twelve stacks of work wasted when the
 		# party finishes it. This carries the pile to the boss instead.
@@ -5159,7 +5159,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 3, "anim": "attack02",
 				"special": "transference",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Move the whole mark: EVERY Ruin stack on\nthe deepest-marked other enemy travels\nto this one, and {=Battle.TRANSFERENCE_BONUS} more join them.\nNothing detonates on the way — the\nstacks arrive as the work they already\nwere."})
+				"description": "Move the whole mark: EVERY Ruin stack on\nthe deepest-marked other enemy travels\nto this one, and {=Battle.TRANSFERENCE_BONUS} more stacks join.\nNothing detonates on the way."})
 		# AXIS: the party marks for him. Ruin is his alone; three other heroes
 		# swing every turn and contribute nothing to the meter that IS his
 		# entire spec. This is the tranche's other cross-spec card and the
@@ -5185,7 +5185,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 5, "anim": "attack03",
 				"special": "anointing",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Anoint their blades: for 4 turns EVERY\nhero's attacks apply 1 Ruin.\nIt counts HITS, not casts — a three-hit\nability applies three."})
+				"description": "Anoint the heroes' blades: for 4 turns\nEVERY hero's attacks apply 1 Ruin.\nIt counts HITS, not casts — a three-hit\nability applies three."})
 		# ========== BATCH BV: TRANCHE 2, THE HUNTER NINE ==========
 		#
 		# FIVE OF THE NINE CARRY NO `special` AT ALL, AND THAT IS A DECISION
@@ -5247,7 +5247,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "bloodbond",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Swear the bond: the next blow that\nwould fell your companion is REFUSED,\nand you take a QUARTER of it instead.\nIt waits until it is needed — and the\nquarter you take can kill you."})
+				"description": "Swear the bond: the next blow that\nwould fell the Hunter's companion is\nREFUSED, and the Hunter takes a QUARTER\nof it instead. It waits until needed,\nand that quarter can kill the Hunter."})
 		# AXIS: the partnership made wide. Every companion in the game is
 		# single-target and nothing in his kit changes that, so a Beastmaster
 		# facing four bodies watches his best damage go into one of them.
@@ -5268,7 +5268,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.5, "cooldown": 4,
 				"anim": "attack02", "special": "savage_sweep",
 				"perfect_id": "", "perfect_text": "{=Battle.SAVAGE_SWEEP_PERFECT_LOYALTY} Loyalty",
-				"description": "Loose the pack down the line: your\ncompanion strikes the THREE lowest-\nhealth enemies, and gains {=Battle.SAVAGE_SWEEP_LOYALTY} Loyalty.\nThe run opens {=Battle.SAVAGE_SWEEP_BLEED} Bleed on each, ANY\ncompanion — feeding a Berserker's\nBattle Shout and a Survivalist's\nTrapper."})
+				"description": "Loose the pack down the line: the\nHunter's companion strikes the THREE\nlowest-health enemies, and gains {=Battle.SAVAGE_SWEEP_LOYALTY}\nLoyalty. The sweep lays {=Battle.SAVAGE_SWEEP_BLEED} Bleed\nbuildup on each, ANY companion."})
 		# AXIS: what rotating actually buys. FERAL MOMENTUM and MENAGERIE both
 		# already reward having cycled, but both are small passive trickles; this
 		# is the Pack build's PAYOFF, and it is deliberately near-worthless to a
@@ -5295,7 +5295,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack03", "special": "ghostpack",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Call the whole pack, living and lost:\nfor {=Battle.GHOSTPACK_TURNS} turns EVERY companion you have\nsummoned this battle strikes alongside\nyour attacks for {=Battle.GHOSTPACK_SHARE*100}% — including the\nones no longer standing."})
+				"description": "Call the whole pack, living and lost:\nfor {=Battle.GHOSTPACK_TURNS} turns EVERY companion the Hunter\nhas summoned this battle strikes\nalongside the Hunter's attacks for {=Battle.GHOSTPACK_SHARE*100}%\nof the Hunter's Attack — including the\nones no longer standing."})
 		# ----- SHARPSHOOTER: the multiplier half, the finish, and the field.
 		# His pool was Called Volley and Quarry's Mark — BOTH ABOUT GENERATING
 		# AND KEEPING FOCUS. Nothing read the half PAST 100, where Focus stops
@@ -5322,7 +5322,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 30, "pressure": 10, "delay": 2.5, "cooldown": 4,
 				"anim": "attack02",
 				"perfect_id": "", "perfect_text": "Holds a {=Battle.CROSSFIRE_PERFECT_TURNS}th turn",
-				"description": "Set the crossfire: {=@damage}% of Attack, and\nfor {=Battle.CROSSFIRE_TURNS} turns every CRITICAL hit you\nland also strikes {=Battle.CROSSFIRE_SPLASH_TARGETS} other enemies for\n{=Battle.CROSSFIRE_SHARE*100}% of that crit's damage."})
+				"description": "Set the crossfire: {=@damage}% of Attack, and\nfor {=Battle.CROSSFIRE_TURNS} turns every CRITICAL hit the\nHunter lands also strikes {=Battle.CROSSFIRE_SPLASH_TARGETS} other\nenemies for {=Battle.CROSSFIRE_SHARE*100}% of that crit's damage."})
 		# AXIS: patience rewarded for finishing what he started. A fresh enemy
 		# pays nothing; one at 20% health pays 8 Focus on top of the ordinary
 		# gain — so it accelerates hardest exactly when the target is about to
@@ -5340,7 +5340,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 20, "pressure": 8, "delay": 1.5, "cooldown": 3,
 				"anim": "attack01",
 				"perfect_id": "", "perfect_text": "{=Battle.CALIBRATING_SHOT_PERFECT_PCT*100}% of missing health",
-				"description": "Range them as you fire: {=@damage}% of Attack,\nand you gain Focus equal to {=Battle.CALIBRATING_SHOT_PCT*100}% of\nthe target's MISSING health.\nA fresh enemy pays nothing."})
+				"description": "Range the target as the Hunter fires:\n{=@damage}% of Attack, and the Hunter gains\nFocus equal to {=Battle.CALIBRATING_SHOT_PCT*100}% of the target's\nMISSING health.\nA fresh enemy pays nothing."})
 		# AXIS: the kill stops costing him. A target dying is the most common
 		# event in a fight and it drops him to 50 retained — so the spec whose
 		# entire engine is a meter is punished by the thing it is trying to do.
@@ -5360,7 +5360,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 35, "pressure": 12, "delay": 2.5, "cooldown": 4,
 				"anim": "attack02",
 				"perfect_id": "", "perfect_text": "Deals {atk:{=@damage*Ability.GRADE_DMG_MULT.perfect}}",
-				"description": "Take the trophy: {=@damage}% of Attack. If\nthis KILLS the target your Focus is\nnot reduced at all and carries whole\nto the next enemy you attack.\nIf it does not kill, it is just a shot."})
+				"description": "Take the trophy: {=@damage}% of Attack. If\nthis KILLS the target the Hunter's Focus\nis not reduced at all and carries whole\nto the next enemy the Hunter attacks.\nIf it does not kill, it is just a shot."})
 		# ----- SURVIVALIST: hold the breadth, cash the breadth, buy a turn.
 		# His pool was Choking Smoke and Snare Line — BOTH WIDE, BOTH ONE-SHOT.
 		# His engine is breadth and BREADTH DECAYS: Cripple runs out while he is
@@ -5386,7 +5386,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"dmg_type": "nature", "cost": 20, "damage": 20, "pressure": 8,
 				"delay": 2.0, "cooldown": 4, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "Also lands {=Battle.LOADED_SHOT_PERFECT_POISON_TURNS} turns of Poison",
-				"description": "Reload with the good powder: {=@damage}% of\nAttack, and EVERY harmful effect on\nthe target has its duration reset to\nfull — the uncleansable ones too."})
+				"description": "Reload with the good powder: {=@damage}% of\nAttack, and EVERY affliction on the\ntarget has its duration reset to\nfull — the uncleansable ones too."})
 		# AXIS: the count made into a weapon. It reads how many DIFFERENT
 		# afflictions stand on the body and nothing else — at four statuses 60%
 		# of Attack, at six 90%. The Survivalist's passive has always paid for
@@ -5406,7 +5406,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"dmg_type": "nature", "cost": 25, "damage": 15, "pressure": 10,
 				"delay": 2.5, "cooldown": 4, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "{atk:{=Ability.GRADE_DMG_MULT.perfect*20}} per affliction",
-				"description": "Run the quarry down: {=@damage}% of Attack for\nevery DIFFERENT harmful effect on the\ntarget. Stacks do not count twice —\nfive Poison stacks are one affliction."})
+				"description": "Run the quarry down: {=@damage}% of Attack for\nevery DIFFERENT affliction on the\ntarget. Stacks do not count twice —\nfive Poison stacks are one affliction."})
 		# AXIS: AN EXTRA ACTION IS EXTRA BREADTH, for a spec where every status
 		# costs a whole cast. It is the first extra-turn mechanic in the game.
 		#
@@ -5433,7 +5433,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 5,
 				"anim": "attack01", "special": "preparation",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Ready everything: after your NEXT turn\nyou immediately take ANOTHER one.\nIt is a full turn — your own statuses\ntick again, and it refunds {=Battle.PREPARATION_MANA} Mana.\nOnly one may be pending."})
+				"description": "Ready everything: after the Hunter's NEXT\nturn the Hunter immediately takes ANOTHER\none. It is a full turn — the Hunter's own\nstatuses tick again. The cast refunds\n{=Battle.PREPARATION_MANA} Mana. Only one may be pending."})
 		# ========== BATCH CE: TRANCHE 3, THE CLERIC NINE ==========
 		#
 		# A CONTIGUOUS BLOCK, like CB's and unlike BW's — but the AXIS/SYNERGY
@@ -5494,7 +5494,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack03",
 				"special": "divine_presence",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Keep the watch: for {=Battle.DIVINE_PRESENCE_TURNS} turns, gain {=Battle.DIVINE_PRESENCE_MERCY}\nMercy at the start of every SECOND\nturn of yours on which NO hero fell\nbelow the window. A fall pays the\npassive instead and breaks that watch."})
+				"description": "Keep the watch: for {=Battle.DIVINE_PRESENCE_TURNS} turns, the Cleric\ngains {=Battle.DIVINE_PRESENCE_MERCY} Mercy at the start of every\nSECOND turn of the Cleric's on which NO\nhero fell below half health. A fall pays\nMercy as usual and breaks that watch."})
 		# AXIS: the overflow. Mercy caps at 5 and a bad fight over-earns it; the
 		# excess is simply gone. This is the sixth stack going somewhere.
 		#
@@ -5517,7 +5517,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack02",
 				"special": "alms",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Give away what will not fit: for {=Battle.ALMS_TURNS}\nturns, every stack of Mercy earned at\nthe CAP — by a hero falling below the\nwindow, or by Divine Presence — instead\nwards the hero who earned it, absorbing\n{=Battle.ALMS_WARD_PCT}% of your maximum health."})
+				"description": "Give away what will not fit: for {=Battle.ALMS_TURNS}\nturns, every stack of Mercy earned at\nthe CAP — by a hero falling below half\nhealth, or by Divine Presence — instead\nwards the hero who earned it, absorbing\n{=Battle.ALMS_WARD_PCT}% of the Cleric's maximum health."})
 		# AXIS: the crossing itself. Her engine is fuelled by allies falling
 		# below the window, and every other card of hers is about what to do
 		# once one has. This is the one that REFUSES the fall — and it is the
@@ -5555,7 +5555,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack03",
 				"special": "vespers", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Say the evening office over them: for {=Battle.VESPERS_TURNS}\nturns, or until it fires, the next blow\nthat would take that ally below half\nhealth is absorbed for {=Battle.VESPERS_PCT*100}% of YOUR\nmaximum. No crossing, no Mercy."})
+				"description": "Say the evening office over one ally: for\n{=Battle.VESPERS_TURNS} turns, or until it fires, the next\nblow that would take that ally below half\nhealth is absorbed for {=Battle.VESPERS_PCT*100}% of the\nCLERIC'S maximum. No crossing, no Mercy."})
 		# ----- DEVOUT: two cards against the asymmetry nobody had exploited,
 		# and one shield. FAITH IS PAID ON THE HIGHEST COUNT HELD THIS BATTLE
 		# (`faith_peak`, Batch BI), so an early spike is worth exactly as much
@@ -5596,7 +5596,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 5, "anim": "attack03",
 				"special": "elevation",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Raise them up: every hero gains {=Battle.ELEVATION_STACKS}\nstacks of Faith.\nA hero who reaches the cap with it\nRELEASES on the spot — and their peak\ndoes not fall for it."})
+				"description": "Raise the heroes up: every hero gains {=Battle.ELEVATION_STACKS}\nstacks of Faith.\nA hero who reaches the cap with it\nRELEASES on the spot — and that hero's\npeak does not fall for it."})
 		# AXIS: the payout that does not exist for him. An ally's fifth stack
 		# heals them 15% and hands him Mana; HIS count holds at five and never
 		# releases, so his Faith pools and buys him nothing beyond the peak it
@@ -5638,7 +5638,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "jubilee",
 				"perfect_id": "", "perfect_text": "{mhp:{=Battle.BLESSING_OF_THE_FAITHFUL_PERFECT_PCT*100}} per stack",
-				"description": "Spend ALL your own Faith — {=Battle.BLESSING_OF_THE_FAITHFUL_PCT*100}% of your\nmaximum health and {=Battle.BLESSING_OF_THE_FAITHFUL_MANA_PCT*100}% of maximum Mana\nper stack. Needs {=Battle.JUBILEE_MIN_FAITH} held.\nYour PEAK DROPS TO MATCH: the\nmitigation it bought is spent with it."})
+				"description": "Spend ALL the Cleric's own Faith: per\nstack, the Cleric heals {=Battle.BLESSING_OF_THE_FAITHFUL_PCT*100}% of the\nCleric's maximum health and regains\n{=Battle.BLESSING_OF_THE_FAITHFUL_MANA_PCT*100}% of maximum Mana. Needs {=Battle.JUBILEE_MIN_FAITH} held.\nThe Cleric's PEAK DROPS TO MATCH: the\nmitigation it bought is spent with it."})
 		# AXIS: the absorb, which BI §2 measured as the DRY source of the whole
 		# engine — 1.5 absorbed hits a battle, against the ground's 9.1 Faith.
 		# Conviction builds ONLY on Divine Shield absorbs, so a shield that
@@ -5662,7 +5662,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": Ability.BUFF_DELAY_CAP, "cooldown": 4, "anim": "attack03",
 				"special": "mantle", "target": Ability.Target.ALLY,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Lay the mantle: a Divine Shield worth\n{=Battle.MANTLE_PCT*100}% of your maximum health — and when\nit BREAKS it passes to the hero on the\nlowest health, three times. Every hero\nwho holds it builds Faith from it."})
+				"description": "Lay the mantle: a Divine Shield worth\n{=Battle.MANTLE_PCT*100}% of the Cleric's maximum health —\nand when it BREAKS it passes to the hero\non the lowest health, three times. Every\nhero who holds it builds Faith from it."})
 		# ----- OCCULTIST: he is the boss specialist by construction and the
 		# boss refuses half his kit. Ruin detonates on every tenth stack and
 		# never washes off, so trash dies before the mark matters; meanwhile the
@@ -5698,7 +5698,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 4, "anim": "attack02",
 				"special": "breaking_darkness",
 				"perfect_id": "", "perfect_text": "Holds {=Battle.BREAKING_DARKNESS_PERFECT_TURNS} turns",
-				"description": "Break the dark over it: {=@pressure} Break\ndamage, and for {=Battle.BREAKING_DARKNESS_TURNS} turns EVERY source\nof Break damage lands on it {=Battle.BREAKING_DARKNESS_BD_PCT}%\nharder. Break is what opens the madness\na boss would otherwise refuse.\nEVERY source means allies too: a\nSharpshooter's Fault Line and a\nWarden's Turn the Blade both land\nharder while this holds."})
+				"description": "Break the dark over it: {=@pressure} Break\ndamage, and for {=Battle.BREAKING_DARKNESS_TURNS} turns EVERY source\nof Break damage lands on it {=Battle.BREAKING_DARKNESS_BD_PCT}%\nharder. EVERY source means allies too: a\nSharpshooter's Fault Line and a\nWarden's Turn the Blade both land\nharder while this holds."})
 		# AXIS: the detonation cadence, and the lever nothing pulls. Ruin
 		# detonates on every TENTH stack and the stacks SURVIVE the blast, so a
 		# deep mark is an accumulation the game never lets him cash. This trades
@@ -5730,7 +5730,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 3.0, "cooldown": 5, "anim": "attack03",
 				"special": "requiem", "gated": true,
 				"perfect_id": "", "perfect_text": "{atk:{=Battle.REQUIEM_PERFECT_PER_STACK*100}} per stack",
-				"description": "Sing it out: CONSUMES every stack of\nRuin on one enemy for {=Battle.REQUIEM_PER_STACK*100}% of Attack\neach, and every hero is healed {=Battle.REQUIEM_HEAL_PCT*100}% of\nyour maximum per stack.\nNothing detonates — the mark is spent."})
+				"description": "Sing it out: CONSUMES every stack of\nRuin on one enemy for {=Battle.REQUIEM_PER_STACK*100}% of Attack\neach, and every hero is healed {=Battle.REQUIEM_HEAL_PCT*100}% of\nthe Cleric's maximum per stack.\nNothing detonates — the mark is spent."})
 		# AXIS: the free one, and it is aimed at the half of the game his spec
 		# cannot reach. IT IS THE ONLY CARD OF HIS THAT READS NO RUIN AT ALL —
 		# no stacks to build, no threshold to reach, no mark to spend — so it is
@@ -5763,7 +5763,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"delay": 2.5, "cooldown": 4, "anim": "attack03",
 				"special": "penance",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Set the penance: for {=Battle.PENANCE_TURNS} turns that enemy\ntakes shadow damage equal to {=Battle.PENANCE_MIRROR*100}% of\nthe damage it deals, whoever it hits.\nAn enemy that never swings never pays."})
+				"description": "Set the penance: for {=Battle.PENANCE_TURNS} turns that enemy\ntakes shadow damage equal to {=Battle.PENANCE_MIRROR*100}% of\nthe damage it deals, whoever it hits."})
 		# ========== BATCH CH: TRANCHE 3, THE HUNTER NINE ==========
 		#
 		# A CONTIGUOUS BLOCK (CB's and CE's shape), but the AXIS/SYNERGY check
@@ -5806,7 +5806,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "last_howl",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Swear the last howl: for the rest of the\nbattle, every companion that falls\ngives you +{=Battle.LAST_HOWL_PCT_PER_STACK}% strike damage per stack\nof Loyalty it had earned. The meter\nbreaks as it always did — this is paid\nout of what it held, not instead."})
+				"description": "Swear the last howl: for the rest of the\nbattle, every companion that falls\ngives the Hunter +{=Battle.LAST_HOWL_PCT_PER_STACK}% strike damage per\nstack of Loyalty it had earned. That\nLoyalty still breaks."})
 		# AXIS: the rotation stops costing the bond. THE PACK's whole lane is
 		# named for cycling companions, and BJ measured 0.05 swaps a trash
 		# battle — a verb nobody uses. BM removed the TURN cost (Instinctive
@@ -5829,7 +5829,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "succession",
 				"perfect_id": "", "perfect_text": "",
-				"description": "For {=Battle.SUCCESSION_TURNS} turns a swap hands on the bond:\nthe arriving companion starts with HALF\nthe Loyalty of the one it replaces,\ninstead of whatever it had earned\nbefore. It never lowers a deeper bond."})
+				"description": "For {=Battle.SUCCESSION_TURNS} turns a swap hands on Loyalty:\nthe arriving companion starts with HALF\nthe Loyalty of the one it replaces,\ninstead of whatever it had earned\nbefore. It never lowers a companion's\nLoyalty."})
 		# AXIS: the meter as AMMUNITION. Loyalty pays continuously and has no
 		# ceiling, so a Beastmaster's only question about it is how deep it can
 		# get — never when to cash it. This is the answer, and it is deliberately
@@ -5863,7 +5863,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 12, "delay": 2.5, "cooldown": 4,
 				"anim": "attack02", "special": "unleash", "gated": true,
 				"perfect_id": "", "perfect_text": "{atk:{=Battle.UNLEASH_PERFECT_PCT_PER_STACK*100}} a stack",
-				"description": "Spend the whole bond at once: your\ndeepest companion strikes immediately\nfor {=Battle.UNLEASH_PCT_PER_STACK*100}% of your Attack PER STACK of\nits Loyalty, with Break behind it.\nThat meter resets to zero.\nRequires a companion with Loyalty."})
+				"description": "Cash in the deepest Loyalty: the\ncompanion with the most Loyalty strikes\nimmediately for {=Battle.UNLEASH_PCT_PER_STACK*100}% of the Hunter's\nAttack PER STACK of its Loyalty, with\nBreak damage behind it.\nThat Loyalty resets to zero.\nRequires a companion with Loyalty."})
 		# ----- SHARPSHOOTER: the exception, the threshold, the depth.
 		# THE GAP ALL THREE ARE AUTHORED AGAINST: his pool reads the meter's
 		# FIRST hundred points and nothing else. Focus converts at 100 — every
@@ -5887,7 +5887,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 1.5, "cooldown": 4,
 				"anim": "attack01", "special": "reacquire",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Name one enemy for the rest of the\nbattle. Leaving it BANKS your Focus\ninstead of clearing it, and returning\nto it gives the banked meter back, and\n25 Focus on the mark at once.\nSwitching between any two OTHER\ntargets still clears as it always did."})
+				"description": "Name one enemy for the rest of the\nbattle. Leaving it BANKS the Hunter's\nFocus instead of clearing it, and\nreturning to it gives the banked meter\nback, and 25 Focus on the mark at once.\nSwitching between any two OTHER\ntargets still clears as it always did."})
 		# AXIS: the half of his own passive nothing has ever read, and the Break
 		# lever his whole CLASS lacks. Two separate reasons, and the second is
 		# the one that reaches past this spec: the Hunter has no Break tool
@@ -5906,7 +5906,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "fault_line",
 				"perfect_id": "", "perfect_text": "",
-				"description": "For {=Battle.FAULT_LINE_TURNS} turns, while your Focus stands\nABOVE the conversion point, every\nattack you land also deals {=Battle.FAULT_LINE_BD} Break\ndamage."})
+				"description": "For {=Battle.FAULT_LINE_TURNS} turns, while the Hunter's Focus\nstands ABOVE the conversion point, every\nattack the Hunter lands also deals\n{=Battle.FAULT_LINE_BD} Break damage."})
 		# AXIS: driving an uncapped meter DEEP inside a single turn. Every other
 		# way he builds Focus pays once per turn on one mark, so the meter's
 		# depth is a function of how many turns he stays — this is the only thing
@@ -5940,7 +5940,7 @@ static func draft_ability(display_name: String) -> Ability:
 				# is about its own mechanic rather than about damage.
 				"perfect_id": "",
 				"perfect_text": "A fourth arrow, counted like the rest.",
-				"description": "Three arrows at one mark, {=@damage}% of\nAttack each — and EACH ONE counts\nseparately for Focus, where every\nother volley in the game counts once.\nThe fastest way to a deep meter."})
+				"description": "Three arrows at one mark, {=@damage}% of\nAttack each — and EACH ONE counts\nseparately for Focus, where every\nother volley in the game counts once."})
 		# ----- SURVIVALIST (`mystic`): draw it, spread it, spend it.
 		# THE GAP ALL THREE ARE AUTHORED AGAINST: TRAPPER PAYS FOR BREADTH — +8%
 		# damage per DIFFERENT status on the target — and nothing in his kit has
@@ -5966,7 +5966,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 4,
 				"anim": "attack01", "special": "stalking_horse",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Play the stalking horse for {=Battle.STALKING_HORSE_TURNS} turns:\nenemies are drawn to swing at YOU, and\nevery attacker takes a DIFFERENT\naffliction — Poison, then Cripple, then\nSlowed, Exposed, Dazed and Blind. Your\nown breadth, built off their turns."})
+				"description": "Play the stalking horse for {=Battle.STALKING_HORSE_TURNS} turns:\nenemies are drawn to swing at the HUNTER,\nand every attacker takes a DIFFERENT\naffliction — Poison, then Cripple, then\nSlowed, Exposed, Dazed and Blind."})
 		# AXIS: the party feeding his engine. Trapper's breadth term counts
 		# statuses from ANY source — his `PROTECTED_CORES` entry says so in as
 		# many words — and he is the ONLY spec in the game whose passive an ally
@@ -5988,7 +5988,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 5,
 				"anim": "attack01", "special": "downwind",
 				"perfect_id": "", "perfect_text": "",
-				"description": "For {=Battle.DOWNWIND_TURNS} turns the wind carries it: every\nharmful effect any hero lands on an\nenemy is copied onto a SECOND enemy,\npreferring one that does not have it.\nA snare, Vendetta's lock and a Frostbind\nare never copied. His engine, fed by\nevery hero."})
+				"description": "For {=Battle.DOWNWIND_TURNS} turns the wind carries it: every\naffliction any hero lands on an enemy is\ncopied onto a SECOND enemy, preferring\none that does not have it.\nA snare, Vendetta's lock and a Frostbind\nare never copied."})
 		# AXIS: spending the breadth. It DELIBERATELY FIGHTS HIS OWN PASSIVE —
 		# what Trapper spent the fight building is what this eats — and that
 		# tension is the point of the card rather than a cost to be smoothed
@@ -6020,8 +6020,8 @@ static func draft_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Cull", "dmg_type": "nature",
 				"cost": 30, "damage": 0, "pressure": 0, "delay": 3.0,
 				"cooldown": 5, "anim": "attack03", "special": "cull",
-				"perfect_id": "", "perfect_text": "{atk:{=Battle.CULL_PERFECT_PCT*100}} a status",
-				"description": "CONSUME every affliction on one enemy:\nEVERY enemy takes {=Battle.CULL_PCT*100}% of Attack in\nnature damage per status removed.\nA poison that cannot be cleansed stays\n— and is not paid for. It strips your\nown Trapper bonus from that body."})
+				"perfect_id": "", "perfect_text": "{atk:{=Battle.CULL_PERFECT_PCT*100}} an affliction",
+				"description": "CONSUME every affliction on one enemy:\nEVERY enemy takes {=Battle.CULL_PCT*100}% of Attack in\nnature damage per affliction removed.\nA Poison that cannot be cleansed stays\n— and is not paid for. It strips the\nHunter's own Trapper bonus from that body."})
 		# ================== BATCH DO — THE TWENTY-TWO THAT LEFT THE TREES ==================
 		#
 		# **A TALENT MAY NOT GRANT AN ABILITY.** Twenty-two talent nodes did,
@@ -6080,14 +6080,14 @@ static func draft_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Battle Shout", "cost": 15,
 				"special": "battle_shout", "delay": 1.5, "anim": "attack03", "cooldown": 2,
 				"perfect_id": "", "perfect_text": "",
-				"description": "A roar every hero answers: +8%\ndamage, plus 1% per 20 blood buildup\non the warband. Lasts 2 turns.\nRefunds 5 Rage."})
+				"description": "A roar every hero answers: +8%\ndamage, plus 1% per 20 Bleed buildup\non the warband. Lasts 2 turns.\nRefunds 5 Rage."})
 		"Rampage":
 			return Ability.make({"display_name": "Rampage", "cost": 40,
 				"damage": 20, "pressure": 10, "multi_hits": 3, "bleed_build": 10,
 				"delay": 4.0, "anim": "attack01", "cooldown": 4,
 				"perfect_extra_hit": false,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Three brutal strikes, each building\n{=@bleed_build} bloodloss. If the target dies, Rampage\nimmediately recasts on another enemy."})
+				"description": "Three brutal strikes, each building\n{=@bleed_build} Bleed. If the target dies, Rampage\nimmediately recasts on another enemy."})
 		# BATCH DR §4 — RE-AUTHORED ONTO **BREAK**, AND IT IS THE SHARPEST GAP
 		# IN THE POOL. He has an entire BREAKER lane built around a Break window
 		# — Punishment, Off Balance, Guard Breaker, Overpressure and No Quarter
@@ -6137,80 +6137,80 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 30, "pressure": 20, "delay": 3.5, "anim": "attack02",
 				"cooldown": 3, "resource_gain": 10,
 				"perfect_id": "", "perfect_text": "Initiative cost 3.0 instead",
-				"description": "A committed thrust, and the guard\ndecides where the Break lands.\nAGGRESSIVE: +{=Battle.LUNGE_DEPTH_BD} more Break into that\none enemy, and it leaves them Exposed.\nDEFENSIVE: he does not overreach — {=Battle.LUNGE_BREADTH_BD}\nBreak to EVERY other enemy, and the\ntarget is Crippled. 3 turns either way.\nBuilds {=@resource_gain} Rage."})
+				"description": "A committed thrust, and the stance\ndecides where the Break damage lands.\nAGGRESSIVE: +{=Battle.LUNGE_DEPTH_BD} more Break damage into\nthat one enemy, and it leaves the target\nExposed.\nDEFENSIVE: {=Battle.LUNGE_BREADTH_BD} Break damage to EVERY\nother enemy, and the target is Crippled.\n3 turns either way.\nBuilds {=@resource_gain} Rage."})
 		"Execute":
 			return Ability.make({"display_name": "Execute", "cost": 30,
 				"damage": 55, "pressure": 50, "delay": 2.0, "anim": "attack03",
 				"cooldown": 3,
 				"perfect_id": "", "perfect_text": "Guaranteed critical strike",
-				"description": "End them. Only usable against targets\nbelow 20% health — or Broken ones."})
+				"description": "End the target. Only usable against targets\nbelow 20% health — or Broken ones."})
 		"Hold the Line":
 			return Ability.make({"display_name": "Hold the Line", "cost": 30,
 				"special": "hold_the_line", "delay": 3.0, "anim": "attack03",
 				"cooldown": 6,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Embolden every ally: 50% less Break\ndamage for 2 turns, and no one can die\nfor 2 turns. Refunds 5 Rage."})
+				"description": "Embolden every ally: 50% less Break\ndamage for 2 turns, and no ally can die\nfor 2 turns. Refunds 5 Rage."})
 		"Backdraft":
 			return Ability.make({"display_name": "Backdraft", "cost": 20,
 				"special": "backdraft", "delay": 2.0, "anim": "attack03", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Feed the fire air: every burning enemy\ngains 2 more turns of Burn. It starts\nno fires — it only deepens the ones\nalready lit."})
+				"description": "Feed the fire air: every Burning enemy\ngains 2 more turns of Burn. It starts\nno fires — it only deepens the ones\nalready lit."})
 		"Immolate":
 			return Ability.make({"display_name": "Immolate", "cost": 15,
 				"special": "immolate", "delay": Ability.BUFF_DELAY_CAP,
 				"anim": "attack03", "cooldown": 2,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Wrap yourself in it: for 4 turns you\ntake {=Battle.IMMOLATE_CUT*100}% LESS damage, and whatever\nstrikes you is set Burning for\n3 turns."})
+				"description": "Wrap the Mage in it: for 4 turns the\nMage takes {=Battle.IMMOLATE_CUT*100}% LESS damage, and\nwhatever strikes the Mage is set\nBurning for 3 turns."})
 		"Pyroblast":
 			return Ability.make({"display_name": "Pyroblast", "cost": 45,
 				"dmg_type": "fire", "damage": 55, "pressure": 25, "delay": 6.0,
 				"anim": "attack03", "cooldown": 0,
 				"perfect_id": "", "perfect_text": "",
-				"description": "The long cast: {=@damage}% of Attack in fire,\nand HALF AGAIN against a target that\nis already Burning. It consumes\nnothing — it simply asks you to have\nlit the fire first."})
+				"description": "The long cast: {=@damage}% of Attack in fire,\nand HALF AGAIN against a target that\nis already Burning. It consumes\nnothing."})
 		"Firestorm":
 			return Ability.make({"display_name": "Firestorm", "cost": 30,
 				"dmg_type": "fire", "damage": 12, "pressure": 8, "random_hits": 6,
 				"perfect_extra_hit": false, "delay": 3.5, "anim": "attack03", "cooldown": 4,
 				"applies_status": {"id": "burn", "turns": 2},
 				"perfect_id": "", "perfect_text": "Every enemy takes an even share.",
-				"description": "The sky ignites: 6-8 bolts rake random\nenemies for {=@damage}% of Attack, each one\nsetting its victim Burning for {=@applies_status.turns} turns\nper bolt — repeats stack. Twelve to\nsixteen turns of Burn in one cast."})
+				"description": "The sky ignites: 6-8 bolts rake random\nenemies for {=@damage}% of Attack, each one\nsetting its victim Burning for {=@applies_status.turns} turns\nper bolt — repeats stack."})
 		"Phoenix Rebirth":
 			return Ability.make({"display_name": "Phoenix Rebirth", "cost": 0,
 				"special": "phoenix", "delay": 2.0, "anim": "attack03", "cooldown": 4,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Burn your own life for fuel: pay 15%\nof current health and your Mana\nreturns to FULL. The price is a choice\nyou make, not a clock you carry."})
+				"description": "Burn the Mage's own life for fuel: pay\n15% of the Mage's current health and\nthe Mage's Mana returns to FULL."})
 		"Rime":
 			return Ability.make({"display_name": "Rime", "cost": 25,
 				"special": "rime", "delay": 3.0, "anim": "attack02", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Hoarfrost takes root: Frostbites the\ntarget — 50% less healing received,\nfor 2 turns. For 4 turns, every stack\nof Chilled this enemy gains also\nchills one other random enemy."})
+				"description": "Frost takes root: Frostbites the\ntarget — 50% less healing received,\nfor 2 turns. For 4 turns, every stack\nof Chilled this enemy gains also\nchills one other random enemy."})
 		"Glacial Prison":
 			return Ability.make({"display_name": "Glacial Prison", "cost": 25,
 				"special": "glacial_prison", "delay": 2.5, "anim": "attack03", "cooldown": 4,
 				"perfect_id": "", "perfect_text": "",
-				"description": "The air closes like a fist: the target\nis Frozen OUTRIGHT, whatever its\nChilled stacks, and joins the Glacial\nHold. Bosses still resist until Broken."})
+				"description": "The air closes like a fist: the target\nis Frozen OUTRIGHT, whatever its\nChilled stacks — and HELD while a\nCryomancer stands. Bosses still resist\nuntil Broken."})
 		"Cryoclasm":
 			return Ability.make({"display_name": "Cryoclasm", "cost": 20,
 				"special": "cryoclasm", "delay": 2.0, "anim": "attack02", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Control as a verb: the prison and the\ncold inside it are torn loose and\ndriven onto a DIFFERENT enemy. The\nlockdown relocates without being\nspent, so no release payoff fires."})
+				"description": "The hold and the cold inside it are\ntorn loose and driven onto a DIFFERENT\nenemy, without being spent: it is not a\nrelease. A boss that is not Broken\nrefuses the ice, and the hold is lost."})
 		"Shatter":
 			return Ability.make({"display_name": "Shatter", "cost": 30,
 				"dmg_type": "frost", "damage": 10, "pressure": 10, "aoe": true,
 				"delay": 4.0, "anim": "attack03", "cooldown": 5,
 				"perfect_id": "", "perfect_text": "Cooldown becomes 4 instead",
-				"description": "Every prison breaks at once: each held\nenemy takes {=@damage}% of Attack PER TURN it\nspent frozen (max {=Battle.SHATTER_TURN_CAP}), and is\nreleased. Release now for a modest\nhit, or hold longer and hit harder."})
+				"description": "Every hold breaks at once: each held\nenemy takes {=@damage}% of Attack PER TURN it\nspent held (max {=Battle.SHATTER_TURN_CAP}), and is\nreleased."})
 		"Overcharge":
 			return Ability.make({"display_name": "Overcharge", "cost": 20,
 				"special": "overcharge", "delay": 1.5, "anim": "attack02", "cooldown": 5,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Feed the storm on itself: gain\nResonance equal to the FULL stacks you\nalready hold. Once per battle — the\nhigher you are, the more it pays."})
+				"description": "Feed the storm on itself: gain\nResonance equal to the FULL stacks the\nMage already holds. Once per battle."})
 		"Magi's Wrath":
 			return Ability.make({"display_name": "Magi's Wrath", "cost": 30,
 				"dmg_type": "arcane", "damage": 15, "pressure": 0, "aoe": true,
 				"delay": 4.0, "anim": "attack03", "cooldown": 4, "recoil_base": 0.15,
 				"perfect_id": "", "perfect_text": "Costs 3.5 initiative instead",
-				"description": "The storm unchained: rakes the whole\nenemy team for {=@damage}% of Attack.\nBD = 2.5 x stacks. Recoil {=@recoil_base*100}% of\ndamage dealt, -3% per enemy hit."})
+				"description": "The storm unchained: rakes the whole\nenemy team for {=@damage}% of Attack.\nAn Arcanist deals 2.5 Break damage per\nResonance stack. The Mage takes\n{=@recoil_base*100}% of the damage dealt, -3% per\nenemy hit."})
 		# ========== BATCH DS: THE HUNTER SIX ==========
 		#
 		# TWO PER SPEC, EVERY ONE READING ITS OWN ENGINE. See the header on
@@ -6260,7 +6260,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "bear_brunt",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Put the companion between you and it:\nthe next blow that would fell YOU is\nREFUSED, and your deepest bond takes\nall of it instead.\nIt waits until it is needed — and what\nit takes can kill the companion."})
+				"description": "Put the companion between the Hunter\nand it: the next blow that would fell\nthe HUNTER is REFUSED, and the companion\nwith the most Loyalty takes all of it\ninstead.\nIt waits until it is needed — and what\nit takes can kill the companion."})
 		# AXIS: AMP-TEAM — absent from all twenty-four, and the answer to an
 		# 8-of-8 engine binding: it makes the other three heroes care what the
 		# Loyalty meter reads.
@@ -6276,7 +6276,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 5,
 				"anim": "attack01", "special": "bring_it_down",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Call the kill: for {=Battle.BRING_IT_DOWN_TURNS} turns EVERY hero\ndeals {=Battle.BRING_IT_DOWN_PER}% more damage per stack of\nLoyalty on your deepest bond, up to\n+{=Battle.BRING_IT_DOWN_CAP}%. The bond is not spent — the\nnumber is read as the horn sounds."})
+				"description": "Call the kill: for {=Battle.BRING_IT_DOWN_TURNS} turns EVERY hero\ndeals {=Battle.BRING_IT_DOWN_PER}% more damage per stack of\nLoyalty on the companion with the most\nLoyalty, up to +{=Battle.BRING_IT_DOWN_CAP}%. Loyalty is read at\nthe cast, not spent."})
 		# ----- SHARPSHOOTER: the meter as armour, and the marksman dictating
 		# what an enemy is allowed to bring.
 		#
@@ -6297,7 +6297,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "dug_in",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Set your feet: for {=Battle.DUG_IN_TURNS} turns you take\nless damage — a QUARTER of whatever\nFocus stands when the blow lands, up\nto {=Battle.DUG_IN_CAP}% less.\nBreak the mark and you break the\ncover with it."})
+				"description": "Set the Hunter's feet: for {=Battle.DUG_IN_TURNS} turns the\nHunter takes less damage — a QUARTER of\nwhatever Focus stands when the blow\nlands, up to {=Battle.DUG_IN_CAP}% less.\nSwitching targets breaks the cover."})
 		# AXIS: CTRL, which his pool did not have. It is a genuinely new control
 		# in the project: NOTHING silences an ability today, and it is written
 		# as a downgrade rather than a lost turn precisely so it is not a fourth
@@ -6312,7 +6312,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 20, "pressure": 8, "delay": 2.0, "cooldown": 4,
 				"anim": "attack02",
 				"perfect_id": "", "perfect_text": "Holds a {=Battle.HEADS_DOWN_PERFECT_TURNS}th turn",
-				"description": "Keep them pinned: {=@damage}% of Attack, and\nfor {=Battle.HEADS_DOWN_TURNS} turns that enemy can bring\nNOTHING but its basic attack to bear.\nIt still acts — it simply cannot\nreach for anything better."})
+				"description": "Keep the target pinned: {=@damage}% of Attack,\nand for {=Battle.HEADS_DOWN_TURNS} turns that enemy can bring\nNOTHING but its basic attack to bear.\nIt still acts — it simply cannot\nreach for anything better."})
 		# ----- SURVIVALIST: the affliction board, read as defence and as
 		# sustain. Both are the same measurement the Trapper already runs.
 		#
@@ -6329,7 +6329,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP,
 				"cooldown": 4, "anim": "attack01", "special": "thick_hide",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Toughened by your own trade: for {=Battle.THICK_HIDE_TURNS}\nturns you take {=Battle.THICK_HIDE_PER}% less damage for\nevery DIFFERENT affliction standing on\nwhoever is striking you, up to {=Battle.THICK_HIDE_CAP}%.\nThe wider the board, the harder you\nare to put down."})
+				"description": "Toughened by the Hunter's own trade: for\n{=Battle.THICK_HIDE_TURNS} turns the Hunter takes {=Battle.THICK_HIDE_PER}% less\ndamage for every DIFFERENT affliction\nstanding on whoever is striking the\nHunter, up to {=Battle.THICK_HIDE_CAP}%."})
 		# AXIS: HEAL — absent from all twenty-four, and the axis the whole class
 		# was shortest of. `Field Dressing`'s claim to be "the only self-heal a
 		# Hunter can get" was ALREADY FALSE before this card (Harvest heals, and
@@ -6346,7 +6346,7 @@ static func draft_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "delay": 2.0, "cooldown": 5,
 				"anim": "attack01", "special": "salve",
 				"perfect_id": "", "perfect_text": "Holds a 4th turn",
-				"description": "Distil what you have been laying: for\n{=Battle.SALVE_TURNS} turns you heal {=Battle.SALVE_PER}% of maximum health\nat the start of your turn for every\nDIFFERENT affliction standing on the\nenemies, up to {=Battle.SALVE_CAP}%.\nNothing is consumed — the board keeps\npaying everything else."})
+				"description": "Distil what the Hunter has been laying:\nfor {=Battle.SALVE_TURNS} turns the Hunter heals {=Battle.SALVE_PER}% of\nmaximum health at the start of the\nHunter's turn for every DIFFERENT\naffliction standing on the enemies, up\nto {=Battle.SALVE_CAP}%. Nothing is consumed."})
 	return null
 
 
@@ -6403,17 +6403,17 @@ static func vault_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Rallying Shout", "cost": 25,
 				"special": "rally", "delay": 2.5, "anim": "attack03", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Raise the line: every ally sheds 30\nPressure, and every other hero\nregains 30% of their resource."})
+				"description": "Raise the line: every ally's Break meter\nfalls by 30, and every other hero\nregains 30% of resource."})
 		"Retaliation":
 			return Ability.make({"display_name": "Retaliation", "cost": 20,
 				"special": "retaliate", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack01", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Set the counter-stance: for 4 turns\nevery attacker is answered with a\nbasic strike."})
+				"description": "For 4 turns every attacker whose blow\nlands is answered with a basic attack."})
 		"Mana Shield":
 			return Ability.make({"display_name": "Mana Shield", "cooldown": 3,
 				"cost": 15, "special": "mana_shield", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "50% of damage taken converts into\nMana for 3 turns. It is quick to cast."})
+				"description": "For 3 turns, the Mage regains Mana\nequal to 50% of the health damage of\neach hit the Mage takes."})
 		# BATCH BB §6 — ASHES OF AL'AR GETS A HOME, AND IT NEEDED A WRAPPER.
 		# The batch brief calls this "one array entry"; IT IS NOT, and the
 		# difference is worth stating rather than quietly absorbing. Ashes of
@@ -6439,12 +6439,12 @@ static func vault_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Ashes of Al'ar", "cost": 30,
 				"special": "ashes", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack03", "cooldown": 0,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Wreathe yourself in embers: the next\nblow that would kill you this battle\nreturns you at {=Battle.ASHES_RETURN_PERFECT}% health instead.\nOnce per battle."})
+				"description": "Wreathe the Mage in embers: the next\nblow that would kill the Mage this\nbattle returns the Mage at {=Battle.ASHES_RETURN_PERFECT}% of\nmaximum health instead.\nOnce per battle."})
 		"Arcane Surge":
 			return Ability.make({"display_name": "Arcane Surge", "cost": 15,
 				"special": "surge", "delay": 3.0, "anim": "attack03", "cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "+20% attack on your next turn.\nAn Arcanist also banks 2 Resonance."})
+				"description": "+20% strike damage on the Mage's next\nturn. An Arcanist also banks 2 Resonance."})
 		"Reality Fracture":
 			return Ability.make({"display_name": "Reality Fracture",
 				"dmg_type": "arcane", "cost": 20, "damage": 15, "pressure": 14,
@@ -6463,12 +6463,12 @@ static func vault_ability(display_name: String) -> Ability:
 				"special": "dawnbreak", "target": Ability.Target.ALLY,
 				"delay": 3.0, "anim": "attack02", "cooldown": 2,
 				"perfect_id": "", "perfect_text": "Heals 55",
-				"description": "Call the dawn: heal an ally 40.\nWhatever overflows their bar heals\nthe caster instead."})
+				"description": "Call the dawn: heal an ally for 40\nhealth. Whatever overflows the ally's\nbar heals the Cleric instead."})
 		"Sanctuary":
 			return Ability.make({"display_name": "Sanctuary", "cost": 30,
 				"special": "sanctuary", "delay": 3.5, "anim": "attack03", "cooldown": 4,
 				"perfect_id": "", "perfect_text": "Heals 18%",
-				"description": "Ground made safe: every ally heals\n12% of their max health."})
+				"description": "Ground made safe: every ally heals\n12% of that ally's maximum health."})
 		"Divine Wrath":
 			return Ability.make({"display_name": "Divine Wrath", "cost": 25,
 				"special": "divine_wrath", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack03", "cooldown": 4,
@@ -6478,7 +6478,7 @@ static func vault_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Umbral Sigil", "cooldown": 4,
 				"cost": 20, "special": "umbral_sigil", "delay": 3.0, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Brand one enemy for 4 turns: half of\nevery attack it suffers echoes through\nits whole warband."})
+				"description": "Brand one enemy for 4 turns: half of\nevery strike it suffers echoes through\nits whole warband."})
 	return null
 
 
@@ -6493,7 +6493,7 @@ static func trimmed_kit_ability(display_name: String) -> Ability:
 				"special": "blood_price", "delay": 1.5, "anim": "attack02",
 				"cooldown": 3,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Open his own veins: pays 7.5% of\ncurrent health (never lethal) for\n30 Rage and +25% damage for 2 turns.\nBlood Frenzy wakes when HE says so."})
+				"description": "Open the Warrior's own veins: pays 7.5%\nof current health (never lethal) for\n30 Rage and +25% damage for 2 turns."})
 		# BATCH DK §2 — HERO ON BOTH SURFACES, for Rallying Cry's reason: the
 		# rider refuels a resource bar and a beast has none. Its loop's own
 		# `resource_name == ""` guard already skipped one.
@@ -6502,13 +6502,13 @@ static func trimmed_kit_ability(display_name: String) -> Ability:
 				"pressure": 15, "delay": 3.0, "anim": "attack03", "cooldown": 3,
 				"random_hits": 3, "perfect_extra_hit": false,
 				"perfect_id": "", "perfect_text": "Other heroes regain 20% of resource",
-				"description": "Slam the earth: {=@random_hits} shockwaves rip\nrandom enemies for {=@damage}% Attack damage\nand {=@pressure} BD each. Other heroes regain 10%\nof their resource."})
+				"description": "Slam the earth: {=@random_hits} shockwaves rip\nrandom enemies for {=@damage}% of Attack and\n{=@pressure} Break damage each. Other heroes\nregain 10% of resource."})
 		"Interpose":
 			return Ability.make({"display_name": "Interpose", "cost": 25,
 				"special": "interpose", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack01",
 				"cooldown": 4,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Throw the wall wide: EVERY hero, the\nWarden included, gains a shield charge\n— the next attack against them is\nBLOCKED."})
+				"description": "Throw the wall wide: EVERY hero, the\nWarden included, gains a shield charge\n— the next attack against each hero is\nBLOCKED."})
 		# BATCH GU §2 — PRICED AT THE BASELINE (ruled: a genuine mispricing is
 		# retuned). Earned since AH, it kept the cooldown of 0 it was given as an
 		# opening card, and since GN put Crushing Blow in every Warrior's kit it
@@ -6549,13 +6549,13 @@ static func trimmed_kit_ability(display_name: String) -> Ability:
 				"damage": 0, "pressure": 0, "special": "stabilize", "delay": 1.5,
 				"anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Vent the storm: consumes all\nResonance ABOVE 2 — +5 Mana and +10%\ndamage reduction for 2 turns per\nstack consumed, and heals {mhp:5}.\nUnusable at 2 or fewer."})
+				"description": "Vent the storm: consumes all\nResonance ABOVE 2. For each stack\nconsumed: +5 Mana, and 10% less damage\ntaken for 2 turns.\nHeals {mhp:5}.\nUnusable at 2 or fewer."})
 		"Shatterpoint":
 			return Ability.make({"display_name": "Shatterpoint", "cost": 30,
 				"damage": 20, "pressure": 40, "delay": 3.0, "anim": "attack03",
 				"cooldown": 4,
-				"perfect_id": "", "perfect_text": "+15 bonus BD",
-				"description": "Find the flaw and split it — one of his\nheaviest Break blows. If this hit\nBREAKS the target, he instantly casts\nOverpower on them for free."})
+				"perfect_id": "", "perfect_text": "+15 bonus Break damage",
+				"description": "Find the flaw and split it — one of the\nWarrior's heaviest Break blows. If this\nhit BREAKS the target, the Warrior\ninstantly casts Overpower on the target\nfor free."})
 	return null
 
 
@@ -6582,18 +6582,18 @@ static func survivalist_pool_ability(display_name: String) -> Ability:
 				"delay": 3.0, "anim": "attack03", "aoe": true,
 				"applies_status": {"id": "poison", "turns": 5},
 				"perfect_id": "", "perfect_text": "Deals {atk:12}",
-				"description": "A bursting powder charge rakes ALL\nenemies with nature damage and heavy\nBreak pressure, Poisoning each."})
+				"description": "A bursting powder charge rakes ALL\nenemies with nature damage and heavy\nBreak damage, Poisoning each."})
 		"Venom Coating":
 			return Ability.make({"display_name": "Venom Coating", "cooldown": 5, "cost": 20,
 				"special": "venom_coat", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Coat your arrows: for 4 turns every\nattack applies Poison and refreshes\nexisting Poison timers."})
+				"description": "Coat the Hunter's arrows: for 4 turns\nevery attack applies Poison and\nrefreshes existing Poison timers."})
 		"Hamstring":
 			return Ability.make({"display_name": "Hamstring", "cooldown": 3, "cost": 25,
 				"damage": 20, "pressure": 10, "delay": 2.5, "anim": "attack02",
 				"applies_status": {"id": "cripple", "turns": 3},
 				"perfect_id": "status_plus", "perfect_text": "Everything lasts 4 turns",
-				"description": "A tearing shot through the leg:\nCripple, Slowed AND Exposed for\n{=@applies_status.turns} turns — three statuses in one cast."})
+				"description": "A tearing shot through the leg:\nCripple, Slowed AND Exposed for\n{=@applies_status.turns} turns."})
 		# BATCH BD — RE-SPECCED FROM A ONE-SHOT MINE INTO A PLACED HAZARD.
 		# Read against the base kit, the old Deadfall WAS Snare Trap: same cost,
 		# same initiative, same cooldown, same 1-turn stun at the victim's turn
@@ -6607,12 +6607,12 @@ static func survivalist_pool_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Deadfall", "cooldown": 5, "cost": 25,
 				"special": "deadfall", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Arm a deadfall in the path. The next\nenemy to act takes {=Battle.DEADFALL_SPRING_PCT*100}% Atk nature\ndamage and is Stunned {=Battle.TRAP_STUN_TURNS} turn; the trap\nthen lies dormant {=Battle.DEADFALL_DORMANCY} turns, re-arms and\nsprings again — FOUR times in all.\nIt holds a trap slot until spent."})
+				"description": "Arm a deadfall in the path. The next\nenemy to act takes {=Battle.DEADFALL_SPRING_PCT*100}% of Attack as\nnature damage and is Stunned {=Battle.TRAP_STUN_TURNS} turn; the\ntrap then lies dormant {=Battle.DEADFALL_DORMANCY} turns, re-arms\nand springs again — FOUR times in all.\nIt holds a trap slot until spent."})
 		"Harvest":
 			return Ability.make({"display_name": "Harvest", "cooldown": 4, "cost": 25,
 				"special": "harvest", "delay": 3.0, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "Heals 150% of the damage",
-				"description": "CONSUME every affliction on one enemy:\n12% of Attack per status REMOVED,\nand you heal the same amount.\nA poison that cannot be cleansed\nstays — and is not paid for.\nCashing out strips your own Trapper\nbonus from the target — spend the\nboard wisely.\nA wound an ALLY opened reaps richer:\nup to 18% a status when the whole\nboard is the allies' work."})
+				"description": "CONSUME every affliction on one enemy:\n12% of Attack per affliction REMOVED,\nand the Hunter heals the same amount.\nA Poison that cannot be cleansed\nstays — and is not paid for.\nCashing out strips the Hunter's own\nTrapper bonus from the target.\nEach affliction an ALLY laid pays 18%\nof Attack instead."})
 	return null
 
 
@@ -6631,13 +6631,13 @@ static func sharpshooter_pool_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Quick Draw", "cooldown": 5, "cost": 15,
 				"special": "quickdraw", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Adrenaline takes over: all your abilities\nact 50% faster for 6 turns."})
+				"description": "Adrenaline takes over: all the Hunter's\nabilities act 50% faster for 6 turns."})
 		"Triple Shot":
 			return Ability.make({"display_name": "Triple Shot", "cooldown": 3, "cost": 30,
 				"damage": 18, "multi_hits": 3, "pressure": 8, "delay": 3.0, "anim": "attack02",
 				"perfect_extra_hit": false,
 				"perfect_id": "", "perfect_text": "One arrow is a guaranteed critical.",
-				"description": "Three arrows at one target, {=@damage}% of\nAttack each — every arrow rolls its\ncritical separately. A crit lottery\nfor a deep Focus meter."})
+				"description": "Three arrows at one target, {=@damage}% of\nAttack each — every arrow rolls its\ncritical separately."})
 		"Coup de Grâce":
 			return Ability.make({"display_name": "Coup de Grâce", "cooldown": 4, "cost": 25,
 				"damage": 25, "pressure": 10, "delay": 3.5, "anim": "attack03",
@@ -6653,7 +6653,7 @@ static func sharpshooter_pool_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Called Shot", "cooldown": 3, "cost": 25,
 				"damage": 25, "pressure": 10, "delay": 3.0, "anim": "attack02",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Pick your spot before loosing:\nSUNDER the target's armor by {=Unit.SUNDER_STEP*100}% for\n2 turns, CRACK their Break meter for\n30 BD, or lay them EXPOSED for\n3 turns."})
+				"description": "Pick the spot before loosing:\nSUNDER the target's armor by {=Unit.SUNDER_STEP*100}% for\n2 turns, CRACK its Break bar for\n30 Break damage, or lay it EXPOSED for\n3 turns."})
 	return null
 
 
@@ -6663,22 +6663,22 @@ static func beastmaster_pool_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Bestial Wrath", "cooldown": 3, "cost": 25,
 				"special": "bestial", "delay": 3.5, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Unleash the companion for 3 turns —\nUrsus: max health DOUBLES, +50%\narmor, taunts 3 random enemies.\nCanis: +50% damage and +10 Bleed on\nits bleeding strikes. Aguila: +25%\ndamage and each strike it makes beside\nthe Hunter BLINDS.\nRequires a living companion."})
+				"description": "Unleash the companion for 3 turns —\nUrsus: maximum health DOUBLES, +50%\narmor, 3 random enemies are Mocked.\nCanis: +50% damage and +10 Bleed\nbuildup on its bleeding strikes.\nAguila: +25% damage and each strike it\nmakes beside the Hunter BLINDS.\nRequires a living companion."})
 		"Spirit Bond":
 			return Ability.make({"display_name": "Spirit Bond", "cooldown": 3, "cost": 20,
 				"special": "spirit_bond", "delay": 1.5, "anim": "attack01",
-				"perfect_id": "", "perfect_text": "Both gain +10% max health for 5 turns",
-				"description": "You and every living companion each heal\n25% of their own max health now and\n10% more next turn. You restore 15% max\nMana now and 5% on each of your next\n2 turns. Requires a living companion."})
+				"perfect_id": "", "perfect_text": "Each gains +10% maximum health for 5 turns",
+				"description": "The Hunter heals 25% of the Hunter's\nmaximum health now and 10% more next\nturn; every living companion heals the\nsame share of its own. The Hunter\nrestores 15% of maximum Mana now and\n5% on each of the Hunter's next 2 turns.\nRequires a living companion."})
 		"Primal Surge":
 			return Ability.make({"display_name": "Primal Surge", "cooldown": 2, "cost": 20,
 				"special": "primal_surge", "delay": 3.0, "anim": "attack02",
-				"perfect_id": "", "perfect_text": "The Loyalty is spent but NOT lost",
-				"description": "Spend ALL Loyalty: each living companion\nstrikes for 15% of your Attack per\nstack it spends, and you gain +10%\ndamage for the total turns. Loyalty\nresets to 0. Requires a companion with\nLoyalty."})
+				"perfect_id": "", "perfect_text": "The Loyalty is NOT reset.",
+				"description": "Spend ALL Loyalty: each living companion\nstrikes for 15% of the Hunter's Attack\nper stack it spends, and the Hunter gains\n+10% damage for a turn per stack spent.\nLoyalty resets to 0. Requires a\ncompanion with Loyalty."})
 		"Call of the Wild":
 			return Ability.make({"display_name": "Call of the Wild", "cooldown": 4, "cost": 30,
 				"special": "call_wild", "delay": 4.0, "anim": "attack01",
 				"perfect_id": "", "perfect_text": "",
-				"description": "The whole pack answers: your living\ncompanions make their own strikes, the\nabsent ones appear to strike for 15%\nof your Attack, every arrival effect\nfires, and the absent depart. The call\nstops when the target falls."})
+				"description": "The whole pack answers: each living\ncompanion makes its own strike, the\nabsent ones appear to strike for 15%\nof the Hunter's Attack, every arrival\neffect fires, and the absent depart.\nThe call stops when the target falls."})
 		"Mark of the Hunt":
 			return Ability.make({"display_name": "Mark of the Hunt", "cooldown": 3, "cost": 15,
 				"special": "mark_hunt", "delay": 2.0, "anim": "attack02",
@@ -6706,8 +6706,8 @@ static func pending_talent_ability(display_name: String) -> Ability:
 			return Ability.make({"display_name": "Divine Plea", "cooldown": 2,
 				"cost": 0, "faith_cost": 2, "special": "divine_plea",
 				"target": Ability.Target.ALLY, "delay": 3.0, "anim": "attack02",
-				"perfect_id": "", "perfect_text": "Restores 10 Mana",
-				"description": "Spend {=@faith_cost} Mercy: FULLY heal an ally.\nEmpower for 1 more Mercy: also\ncleanse all debuffs and Hallow them\nagainst new ones for 3 turns."})
+				"perfect_id": "", "perfect_text": "Restores 10 Mana to the Cleric",
+				"description": "Spend {=@faith_cost} Mercy: FULLY heal an ally.\nEmpower for 1 more Mercy: also\ncleanse all harmful effects and Hallow\nthat ally against new ones for 3 turns."})
 		# BATCH AV — THE REVERSAL BUTTON: death itself refused rather than
 		# healed away. NO faith_cost: it costs Mercy ON TRIGGER, not on cast,
 		# so a Cleric holding nothing arms nothing (battle._on_intercession_save
@@ -6725,29 +6725,29 @@ static func pending_talent_ability(display_name: String) -> Ability:
 				# others: deleting a mechanic is a design change, deleting a
 				# claim the game cannot honour is a correction.
 				"perfect_id": "", "perfect_text": "",
-				"description": "For 2 turns the next lethal blow or\ntick against ANY hero is refused — they\nsurvive at 1 health and the Cleric\nloses 1 Mercy. She must be holding\none when it lands."})
+				"description": "For 2 turns the next lethal blow or\ntick against ANY hero is refused — that\nhero survives at 1 health and the Cleric\nloses 1 Mercy. The Cleric must be holding\none when it lands."})
 		"Sacred Resolve":
 			return Ability.make({"display_name": "Sacred Resolve", "cooldown": 5,
 				"cost": 25, "special": "unity", "delay": Ability.BUFF_DELAY_CAP, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "Bind the heroes' souls — all damage\nreceived is split evenly among them\nfor 4 turns (Break damage still lands\non the struck hero)."})
+				"description": "Bind the heroes' souls — the damage of\nevery blow, recoil and bleedout is split\nevenly among the heroes for 4 turns\n(Break damage still lands on the struck\nhero)."})
 		"Mind Flay":
 			return Ability.make({"display_name": "Mind Flay", "cooldown": 2,
 				"dmg_type": "shadow", "cost": 25, "damage": 30, "pressure": 15,
 				"choose_two": true, "delay": 3.0, "anim": "attack03",
 				"applies_status": {"id": "psychosis", "turns": 3},
 				"perfect_id": "status_plus", "perfect_text": "Psychosis lasts 4 turns",
-				"description": "Flay TWO chosen minds: {=@damage}% of Attack\nin shadow each and Psychosis for\n{=@applies_status.turns} turns — madness that turns them\non their own. A BOSS RESISTS UNTIL\nBROKEN."})
+				"description": "Flay TWO chosen minds: {=@damage}% of Attack\nin shadow each and Psychosis for\n{=@applies_status.turns} turns — madness that turns each\ntarget on its own. A BOSS RESISTS UNTIL\nBROKEN."})
 		"Mass Hysteria":
 			return Ability.make({"display_name": "Mass Hysteria", "cooldown": 4,
 				"cost": 30, "special": "hysteria", "delay": 4.0, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "The warband turns on itself: next\nturn every minion strikes a fellow\nwith DOUBLE Break damage, Sundering\nthem for 3 turns. A BOSS RESISTS\nUNTIL BROKEN."})
+				"description": "The warband turns on itself: next\nturn every enemy strikes another\nwith DOUBLE Break damage, Sundering the\none struck for 3 turns. A BOSS RESISTS\nUNTIL BROKEN."})
 		"Bulwark of Fortitude":
 			return Ability.make({"display_name": "Bulwark of Fortitude", "cooldown": 3,
 				"cost": 30, "special": "bulwark", "delay": 3.0, "anim": "attack03",
 				"perfect_id": "", "perfect_text": "",
-				"description": "The unbreakable stand: for 3 turns\nevery hero takes NO Break damage, has\ntheir armor increased by 50%, and\nheals 10% of max health each turn.\nThe cast heals them 5% of max health\nat once."})
+				"description": "The unbreakable stand: for 3 turns\nevery hero takes NO Break damage, has\narmor increased by 50%, and heals 10%\nof that hero's maximum health each turn.\nThe cast heals each hero 5% of that\nhero's maximum health at once."})
 	return null
 
 
@@ -6782,7 +6782,7 @@ static func basic_override_ability(display_name: String) -> Ability:
 				"dmg_type": "shadow", "cost": 0, "damage": 25, "pressure": 16,
 				"delay": 2.0, "anim": "attack01",
 				"applies_status": {"id": "cripple", "turns": 2},
-				"perfect_id": "self_heal", "perfect_text": "{mhp:5}",
+				"perfect_id": "self_heal", "perfect_text": "Heals {mhp:5}",
 				"description": "A rending strike of gnawing shadow:\nCripples the target for {=@applies_status.turns} turns."})
 		"Fireball":
 			return Ability.make({"display_name": "Fireball",
@@ -6790,21 +6790,21 @@ static func basic_override_ability(display_name: String) -> Ability:
 				"delay": 2.0, "cooldown": 2, "anim": "attack01",
 				"applies_status": {"id": "burn", "turns": 3},
 				"perfect_id": "", "perfect_text": "Deals {atk:25}",
-				"description": "A crackling bolt of flame: applies\n{=@applies_status.turns} turns of Burn (reapplying extends\nthe burn)."})
+				"description": "A crackling bolt of flame: applies\n{=@applies_status.turns} turns of Burn. Reapplying extends\nthe Burn."})
 		"Frostbolt":
 			return Ability.make({"display_name": "Frostbolt",
 				"dmg_type": "frost", "cost": 15, "damage": 20, "pressure": 15,
 				"delay": 2.0, "cooldown": 2, "anim": "attack01",
 				"applies_status": {"id": "chilled", "turns": 3},
 				"perfect_id": "", "perfect_text": "Deals {atk:25}",
-				"description": "A shard of biting cold: applies 1 stack\nof Chilled. Four stacks Freeze the\nenemy: under Glacial Hold it is off the\nturn order until the Cryomancer\nreleases it. A boss shrugs it after\none turn."})
+				"description": "A shard of biting cold: applies 1 stack\nof Chilled. Four stacks Freeze the\nenemy: under Glacial Hold it is off the\nturn order until the Cryomancer\nreleases it. A Broken boss shrugs it\nafter one turn."})
 		"Arcane Explosion":
 			return Ability.make({"display_name": "Arcane Explosion",
 				"dmg_type": "arcane", "cost": 0, "damage": 10, "pressure": 10,
 				"delay": 2.0, "anim": "attack01", "random_hits": 2,
 				"perfect_extra_hit": false,
 				"perfect_id": "", "perfect_text": "",
-				"description": "Unstable magic detonates over TWO\nrandom enemies. Builds {=Battle.RESONANCE_PER_CAST} Resonance\n(2 on a critical strike)."})
+				"description": "Unstable magic detonates over TWO\nrandom enemies. An Arcanist builds {=Battle.RESONANCE_PER_CAST}\nResonance (2 on a critical strike)."})
 	return null
 
 
@@ -7021,8 +7021,8 @@ static func spec_abilities(spec: String) -> Array:
 				Ability.make({"display_name": "Bloodlust", "cost": 25, "damage": 26,
 					"pressure": 18, "delay": 3.0, "anim": "attack02", "heal_missing": 0.3,
 					"resource_gain": 10, "cooldown": 2,
-					"perfect_id": "", "perfect_text": "Heals 45% of missing HP",
-					"description": "Strike and drink deep: heals the Warrior\nfor {=@heal_missing*100}% of their missing HP. Builds {=@resource_gain} Rage."}),
+					"perfect_id": "", "perfect_text": "Heals 45% of missing health",
+					"description": "Strike and drink deep: heals the Warrior\nfor {=@heal_missing*100}% of the Warrior's missing health.\nBuilds {=@resource_gain} Rage."}),
 				Ability.make({"display_name": "Wildstrikes", "cost": 35, "damage": 16,
 					"pressure": 14, "delay": 4.5, "anim": "attack03", "aoe": true,
 					"bleed_build": 35, "bleed_chance": 0.5, "resource_gain": 10, "cooldown": 3,
@@ -7033,7 +7033,7 @@ static func spec_abilities(spec: String) -> Array:
 					"perfect_extra_hit": false,
 					"bleed_build": 25, "bleed_chance": 0.5, "resource_gain": 10, "cooldown": 2,
 					"perfect_id": "", "perfect_text": "Bleed lands on every strike.",
-					"description": "Three savage cuts at one target; each\nhit has a {=@bleed_chance*100}% chance to build {=@bleed_build} Bleed —\na full flurry can bleed them out.\nBuilds {=@resource_gain} Rage."}),
+					"description": "Three savage cuts at one target; each\nhit has a {=@bleed_chance*100}% chance to build {=@bleed_build} Bleed —\na full flurry can bleed the target out.\nBuilds {=@resource_gain} Rage."}),
 			]
 		"warden":
 			# VAULTED — Retaliation (counter stance): kept for future return.
@@ -7045,13 +7045,13 @@ static func spec_abilities(spec: String) -> Array:
 			return [
 				Ability.make({"display_name": "Mocking Blow", "cost": 0, "damage": 27, "pressure": 15,
 					"resource_gain": 10, "delay": 2.0, "anim": "attack01", "cooldown": 1,
-					"perfect_id": "", "perfect_text": "Taunts last {=Battle.MOCKING_BLOW_PERFECT_TURNS} turns",
-					"description": "Strike and humiliate: the target AND\none other enemy must attack the Warrior\nfor {=Battle.MOCKING_BLOW_TURNS} turns. Builds {=@resource_gain} Rage."}),
+					"perfect_id": "", "perfect_text": "Mocked lasts {=Battle.MOCKING_BLOW_PERFECT_TURNS} turns",
+					"description": "Strike and humiliate: the target AND\none other enemy are Mocked and must attack\nthe Warrior for {=Battle.MOCKING_BLOW_TURNS} turns. Builds {=@resource_gain} Rage."}),
 				Ability.make({"display_name": "Crushing Blow", "cost": 20, "damage": 43,
 					"pressure": 20, "delay": 3.0, "anim": "attack03", "resource_gain": 10,
 					"cooldown": 2,
 					"applies_status": {"id": "sunder", "turns": BattleUnit.SUNDER_TURNS},
-					"perfect_id": "", "perfect_text": "+{=Battle.CRUSHING_BLOW_PERFECT_BD} bonus BD",
+					"perfect_id": "", "perfect_text": "+{=Battle.CRUSHING_BLOW_PERFECT_BD} bonus Break damage",
 					"description": "Moderate damage. Sunders armor by\n{=Unit.SUNDER_STEP*100}% for {=@applies_status.turns} turns. Builds {=@resource_gain} Rage."}),
 				# Shieldwall graduated from the talent tree (Batch G): his one
 				# moment of control over the Block identity belongs in the base
@@ -7077,7 +7077,7 @@ static func spec_abilities(spec: String) -> Array:
 					"cooldown": 3,
 					"applies_status": {"id": "stunned", "turns": 1},
 					"perfect_id": "", "perfect_text": "The Stun lands even on a boss.",
-					"description": "A skull-ringing bash with a keen {=Battle.POMMEL_STRIKE_CRIT*100}%\ncrit chance: ALWAYS Stuns for {=@applies_status.turns} turn.\nBuilds {=@resource_gain} Rage.\nBosses resist Stun until Broken —\nunless the strike is PERFECT."}),
+					"description": "A skull-ringing bash: ALWAYS Stuns for\n{=@applies_status.turns} turn, with a keen {=Battle.POMMEL_STRIKE_CRIT*100}% crit chance.\nBuilds {=@resource_gain} Rage.\nBosses resist Stun until Broken."}),
 				# Batch AK put Guard Change back in the opening three (see
 				# trimmed_kit_ability for why) — not a free action on
 				# purpose: turn-less actions need engine support, so the
@@ -7087,7 +7087,7 @@ static func spec_abilities(spec: String) -> Array:
 					"special": "guard_change", "delay": 1.5, "anim": "attack01",
 					"cooldown": 1, "resource_gain": 15,
 					"perfect_id": "", "perfect_text": "+10% Parry chance for 2 turns",
-					"description": "Shift to the other stance mid-flow.\nThe pivot presses the opening: 15 BD\nto the enemy nearest to Breaking.\nBuilds {=@resource_gain} Rage."}),
+					"description": "Shift to the other stance mid-flow.\nThe pivot presses the opening: 15 Break\ndamage to the enemy nearest to Breaking.\nBuilds {=@resource_gain} Rage."}),
 			]
 		"pyromancer":
 			# Burn-centric kit (07-16 rework; the core Magic Bolt became
@@ -7101,12 +7101,12 @@ static func spec_abilities(spec: String) -> Array:
 				Ability.make({"display_name": "Detonation", "cooldown": 2, "dmg_type": "fire", "cost": 25,
 					"damage": 25, "pressure": 20, "delay": 3.0, "anim": "attack02",
 					"perfect_id": "", "perfect_text": "Also applies 2 turns of Burn",
-					"description": "The narrow release valve: consumes ONE\ntarget's Burn, adding 250% of its\nremaining damage (tick × turns left\n× 2.5) to this hit. Overburn refunds\n1 Mana for every turn consumed."}),
+					"description": "Consumes ONE target's Burn, adding 250%\nof its remaining damage (tick × turns\nleft × 2.5) to this hit. Overburn\nrefunds 1 Mana for every turn consumed."}),
 				Ability.make({"display_name": "Wildfire", "cooldown": 3, "dmg_type": "fire", "cost": 20,
 					"damage": 0, "pressure": 10, "delay": 2.5, "anim": "attack02",
 					"special": "wildfire",
 					"perfect_id": "", "perfect_text": "Consumes 2 turns from each",
-					"description": "The WIDE release valve: every burning\nenemy loses a turn of Burn and takes\n18% of Attack in fire. Detonation\nempties one bank; this one skims them\nall — and Overburn refunds every\nturn it takes."}),
+					"description": "Every Burning enemy loses a turn of Burn\nand takes 18% of Attack in fire per turn\ntaken. Overburn refunds every turn it\ntakes."}),
 				Ability.make({"display_name": "Flamewave", "cooldown": 2, "dmg_type": "fire", "cost": 25,
 					"damage": 15, "pressure": 5, "delay": 3.0, "anim": "attack03", "aoe": true,
 					"perfect_id": "", "perfect_text": "3 turns of Burn",
@@ -7123,15 +7123,15 @@ static func spec_abilities(spec: String) -> Array:
 					"multi_hits": 3, "perfect_extra_hit": false,
 					"applies_status": {"id": "chilled", "turns": 3},
 					"perfect_id": "", "perfect_text": "Deals {atk:25}",
-					"description": "Three razor shards driven into ONE\ntarget; every shard applies a stack\nof Chilled — three quarters of a hold\nin a single cast."}),
+					"description": "Three razor shards driven into ONE\ntarget; every shard applies a stack\nof Chilled."}),
 				Ability.make({"display_name": "Blizzard", "cooldown": 4, "dmg_type": "frost", "cost": 30,
 					"damage": 15, "pressure": 10, "delay": 3.5, "anim": "attack03", "aoe": true,
 					"perfect_id": "", "perfect_text": "Two stacks of Chilled on every enemy.",
-					"description": "Storm of ice rakes ALL enemies,\nlayering 1-2 stacks of Chilled\non each. It does NOT thaw a hold —\nno damage does."}),
+					"description": "Storm of ice rakes ALL enemies,\nlayering 1-2 stacks of Chilled\non each. It does NOT thaw a hold."}),
 				Ability.make({"display_name": "Ice Lance", "cooldown": 2, "dmg_type": "frost", "cost": 25,
 					"damage": 35, "pressure": 15, "delay": 3.0, "anim": "attack02",
-					"perfect_id": "", "perfect_text": "Deals 20 BD",
-					"description": "A frozen spear driven deep: +5% of\nAttack per Chilled stack on the target,\nand it ALWAYS crits against Frozen\ntargets. Cast on a HELD enemy it is\nthe RELEASE — the ice breaks and the\nenemy returns on {=Battle.HOLD_RELEASE_STACKS} stack of Chilled."}),
+					"perfect_id": "", "perfect_text": "Deals 20 Break damage",
+					"description": "A frozen spear driven deep: +5% of\nAttack per Chilled stack on the target,\nand it is ALWAYS a critical strike\nagainst Frozen targets. Cast on a HELD\nenemy it is the RELEASE — the hold ends\nand the enemy returns on {=Battle.HOLD_RELEASE_STACKS} stack of\nChilled."}),
 			]
 		"arcanist":
 			# Resonance-engine kit (07-20 rework; core Magic Bolt became Arcane
@@ -7150,7 +7150,7 @@ static func spec_abilities(spec: String) -> Array:
 				Ability.make({"display_name": "Arcane Cannon", "cooldown": 2, "dmg_type": "arcane", "cost": 25, "damage": 40,
 					"pressure": 0, "delay": 3.5, "anim": "attack02", "recoil_base": 0.15,
 					"perfect_id": "", "perfect_text": "Costs 3.0 initiative",
-					"description": "Channel raw Resonance into a blast:\n{=@damage}% of Attack, and BD = 5 x current\nstacks. Recoil: the Mage takes {=@recoil_base*100}%\nof the damage dealt."}),
+					"description": "Channel raw Resonance into a blast:\n{=@damage}% of Attack, and an Arcanist deals\n5 Break damage per Resonance stack.\nRecoil: the Mage takes {=@recoil_base*100}%\nof the damage dealt."}),
 				Ability.make({"display_name": "Arcane Barrage", "cooldown": 2, "dmg_type": "arcane", "cost": 20, "damage": 8,
 					"pressure": 3, "delay": 2.5, "anim": "attack03", "random_hits": 6,
 					"perfect_extra_hit": false,
@@ -7167,7 +7167,7 @@ static func spec_abilities(spec: String) -> Array:
 					"damage": 150, "pressure": 0, "delay": 5.0, "anim": "attack03",
 					"gated": true,
 					"perfect_id": "", "perfect_text": "",
-					"description": "The payoff: {=@damage}% of Attack as arcane\nto one enemy. Unusable below {=Battle.DEATH_RAY_STACKS}\nResonance — and it CONSUMES NO\nSTACKS. The ramp never comes down."}),
+					"description": "The payoff: {=@damage}% of Attack as arcane\nto one enemy. Unusable below {=Battle.DEATH_RAY_STACKS}\nResonance — and it CONSUMES NO\nSTACKS."}),
 			]
 		"holy":
 			# Mercy kit (07-22 rework): heals scale off the CASTER's max
@@ -7186,16 +7186,16 @@ static func spec_abilities(spec: String) -> Array:
 			return [
 				Ability.make({"display_name": "Greater Heal", "cooldown": 1, "cost": 20, "special": "holy_heal",
 					"target": Ability.Target.ALLY, "delay": 3.0, "anim": "attack02",
-					"perfect_id": "", "perfect_text": "Also recovers {mhp:5}",
-					"description": "Mend an ally for 40% of the Cleric's\nmax health. Empower for 1 Mercy:\nalso cleanses all harmful effects."}),
+					"perfect_id": "", "perfect_text": "Heals the Cleric {mhp:5}",
+					"description": "Mend an ally for 40% of the Cleric's\nmaximum health. Empower for 1 Mercy:\nalso cleanses all harmful effects."}),
 				Ability.make({"display_name": "Renewal", "cooldown": 3, "cost": 20, "special": "renewal",
 					"target": Ability.Target.ALLY, "delay": 3.0, "anim": "attack02",
-					"perfect_id": "", "perfect_text": "Heals 5% of the Cleric's health at once",
-					"description": "A hero heals 15% of the Cleric's max\nhealth at the start of each of their\nturns, for 5 turns. Empower for\n1 Mercy: Renewal also blankets the\nCleric."}),
+					"perfect_id": "", "perfect_text": "Heals 5% of the Cleric's maximum at once",
+					"description": "A hero heals 15% of the Cleric's maximum\nhealth at the start of each of that\nhero's turns, for 5 turns. Empower for\n1 Mercy: Renewal also blankets the\nCleric."}),
 				Ability.make({"display_name": "Hymn of Hope", "cooldown": 2, "cost": 0, "faith_cost": 1,
 					"special": "hymn", "delay": 3.5, "anim": "attack03",
 					"perfect_id": "", "perfect_text": "Heals 25%",
-					"description": "Spend {=@faith_cost} Mercy: heal ALL heroes for\n20% of their max health. Empower\n(+1 Mercy): 35% instead."}),
+					"description": "Spend {=@faith_cost} Mercy: heal ALL heroes for\n20% of each hero's maximum health.\nEmpower (+1 Mercy): 35% instead."}),
 				pending_talent_ability("Resurrection"),
 			]
 		"inquisitor":
@@ -7208,15 +7208,15 @@ static func spec_abilities(spec: String) -> Array:
 					"target": Ability.Target.ALLY, "delay": Ability.BUFF_DELAY_CAP,
 					"anim": "attack03",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Grant an ally a holy shield that\nabsorbs 35% of the Devout's max\nhealth, then breaks."}),
+					"description": "Grant an ally a holy shield that\nabsorbs 35% of the Cleric's maximum\nhealth, then breaks."}),
 				Ability.make({"display_name": "Consecrated Ground", "cooldown": 3, "cost": 25, "special": "cons_ground",
 					"delay": Ability.BUFF_DELAY_CAP, "anim": "attack03",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Holy ground blooms underfoot: every\nhero takes 15% less damage and\nreflects 10% of damage taken, for 3\nturns — and each is kindled {=Battle.FAITH_PER_GROUND_TURN} Faith\nat the start of their turn while it\nholds."}),
+					"description": "Holy ground blooms underfoot: every\nhero takes 15% less damage and\nreflects 10% of damage taken, for 3\nturns — and each is kindled {=Battle.FAITH_PER_GROUND_TURN} Faith\nat the start of that hero's turn while it\nholds."}),
 				Ability.make({"display_name": "Blessing of Zeal", "cooldown": 2, "cost": 20, "special": "zeal",
 					"target": Ability.Target.ALLY, "delay": 2.0, "anim": "attack02",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Kindle a hero: +15% damage for\n4 turns, their cooldowns tick down\n1 turn NOW, and their Faith gain is\ndoubled while the zeal burns."}),
+					"description": "Kindle a hero: +15% damage for\n4 turns, that hero's cooldowns tick down\n1 turn NOW, and that hero's Faith gain is\ndoubled while Blessing of Zeal holds."}),
 			]
 		"occultist":
 			# Old Gods kit (07-24 rework). VAULTED — kept for future return:
@@ -7228,30 +7228,30 @@ static func spec_abilities(spec: String) -> Array:
 					"pressure": 15, "delay": 2.5, "anim": "attack02", "choose_three": true,
 					"applies_status": {"id": "exposed", "turns": 3},
 					"perfect_id": "", "perfect_text": "No cooldown",
-					"description": "Curse THREE chosen enemies: {=@damage}% of\nAttack in shadow each, leaving them\nExposed for {=@applies_status.turns} turns."}),
+					"description": "Curse THREE chosen enemies: {=@damage}% of\nAttack in shadow each, leaving each target\nExposed for {=@applies_status.turns} turns."}),
 				Ability.make({"display_name": "Bewitch", "cooldown": 4, "cost": 25,
 					"special": "bewitch", "delay": 3.5, "anim": "attack03",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Charm a mind — for 3 turns the target\nbasic-attacks its OWN allies, Dazing\nthem with every strike.\nA BOSS RESISTS UNTIL BROKEN."}),
+					"description": "Charm a mind — for 3 turns the target\nbasic-attacks its OWN allies, Dazing\neach one it strikes.\nA BOSS RESISTS UNTIL BROKEN."}),
 				Ability.make({"display_name": "Dark Pact", "cooldown": 3, "cost": 20,
 					"special": "dark_pact", "delay": 3.0, "anim": "attack02",
-					"perfect_id": "", "perfect_text": "Restores 5 Mana",
-					"description": "Bleed for them: lose 20% max health;\nevery OTHER hero heals 15% of their\nmax health, and the Cleric regains\n30% of max health over 3 turns."}),
+					"perfect_id": "", "perfect_text": "Restores 5 Mana to the Cleric",
+					"description": "Bleed for the heroes: lose 20% maximum\nhealth; every OTHER hero heals 15% of\nthat hero's maximum health, and the\nCleric regains 30% of maximum health\nover 3 turns."}),
 			]
 		"beastmaster":
 			return [
 				Ability.make({"display_name": "Summon Ursus", "cooldown": 3, "cost": 20, "special": "summon",
 					"delay": 3.0, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Call the bear ({=Battle.COMPANION_STATS.ursus.0} HP): attacks with\nyou, striking your target AND adjacent\nenemies for 10% of your Attack.\nPack Bond: enemies are drawn to Ursus;\nyou take {=Battle.SAVAGE_MITIGATION_STEP*100}% less damage.\nOn arrival: GUARDIAN'S ROAR — taunts\nthe weakest enemy, bear takes 25% less\ndamage for 2 turns.\nLoyalty gift: +3% max health per stack."}),
+					"description": "Call the bear ({=Battle.COMPANION_STATS.ursus.0} maximum health):\nattacks with the Hunter, striking the\nHunter's target AND adjacent enemies\nfor 10% of the Hunter's Attack.\nPack Bond: enemies are drawn to Ursus;\nthe Hunter takes {=Battle.SAVAGE_MITIGATION_STEP*100}% less damage.\nOn arrival: GUARDIAN'S ROAR — the\nweakest enemy is Mocked, bear takes\n25% less damage for 2 turns.\nLoyalty gift: +3% maximum health per stack."}),
 				Ability.make({"display_name": "Summon Canis", "cooldown": 3, "cost": 20, "special": "summon",
 					"delay": 3.0, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Call the wolf ({=Battle.COMPANION_STATS.canis.0} HP): attacks with you\nfor 20% of your Attack, building\n20 Bleed. Always ELUSIVE: enemies miss\nit 25% more. Pack Bond: +15% damage\nper enemy under 35% health.\nOn arrival: BLOODHOWL — 15 Bleed\nto every enemy.\nLoyalty gift: +2 Bleed per stack."}),
+					"description": "Call the wolf ({=Battle.COMPANION_STATS.canis.0} maximum health):\nattacks with the Hunter for 20% of the\nHunter's Attack, building 20 Bleed\nbuildup. Always ELUSIVE: enemies miss\nit 25% more. Pack Bond: the Hunter deals\n+15% damage per enemy under 35% health.\nOn arrival: BLOODHOWL — 15 Bleed\nbuildup to every enemy.\nLoyalty gift: +2 Bleed buildup per stack."}),
 				Ability.make({"display_name": "Summon Aguila", "cooldown": 3, "cost": 20, "special": "summon",
 					"delay": 3.0, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Call the eagle ({=Battle.COMPANION_STATS.aguila.0} HP): attacks with you\nfor 20% of your Attack, applying\nExposed. Always ELUSIVE: enemies miss\nit 25% more. Pack Bond: every hero\ngains +10% crit chance.\nOn arrival: dives a chosen enemy for\n15% of your Attack, Dazing them.\nLoyalty gift: ignores 20% armor\nper stack."}),
+					"description": "Call the eagle ({=Battle.COMPANION_STATS.aguila.0} maximum health):\nattacks with the Hunter for 20% of the\nHunter's Attack, applying Exposed.\nAlways ELUSIVE: enemies miss it 25%\nmore. Pack Bond: every hero gains +10%\ncrit chance.\nOn arrival: dives a chosen enemy for\n15% of the Hunter's Attack, Dazing it.\nLoyalty gift: ignores 20% armor\nper stack."}),
 				# BATCH HF — APER, THE BOAR: TUSK AND BRISTLE'S FOURTH CHOICE. The call
 				# is defined HERE, beside the other three, because `companion_call`
 				# reads every companion's call out of this table and a second home for
@@ -7271,11 +7271,11 @@ static func spec_abilities(spec: String) -> Array:
 				Ability.make({"display_name": "Hunter's Instinct", "cooldown": 3, "cost": 20, "special": "instinct",
 					"delay": Ability.BUFF_DELAY_CAP, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Empower your next 3 Quick Shots:\neach deals +10% of your Attack and\nheals your companion for 15% of\nits max health."}),
+					"description": "Sharpen the Hunter's next 3 Quick Shots:\neach deals +10% of the Hunter's Attack\nand heals each companion for 15% of\nits maximum health."}),
 				Ability.make({"display_name": "Kill Command", "cooldown": 3, "cost": 30, "special": "kill_command",
 					"delay": 4.0, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "The companion gains 1 Loyalty",
-					"description": "The order depends on the companion —\nUrsus: mauls for 45% of the Hunter's\nAttack plus 40 Break damage.\nCanis: 3 bites of 18% Attack, 10 Bleed\neach; the wolf feasts, healing 30% of\nits max health.\nAguila: strikes TWO chosen enemies for\n25% Attack, BLINDING them for 3 turns.\nAper: one charge, as beside the Hunter,\ncounted toward the every-third STUN.\nRequires a living companion.\nThe Pack: BOTH companions obey."}),
+					"description": "The order depends on the companion —\nUrsus: mauls for 45% of the Hunter's\nAttack plus 40 Break damage.\nCanis: 3 bites of 18% of Attack, 10 Bleed\nbuildup each; the wolf feasts, healing\n30% of its maximum health.\nAguila: strikes TWO chosen enemies for\n25% of Attack, BLINDING each for 3 turns.\nAper: one ordinary charge, counted toward\nits every-third STUN.\nRequires a living companion.\nThe Pack: BOTH companions obey."}),
 			]
 		"sharpshooter":
 			# BATCH GT §2 — AIMED SHOT IS PRICED AT THE BASELINE (ruled). Drafted
@@ -7287,15 +7287,15 @@ static func spec_abilities(spec: String) -> Array:
 				Ability.make({"display_name": "Aimed Shot", "cooldown": 2, "cost": 25, "damage": 45,
 					"pressure": 15, "delay": 3.0, "anim": "attack02",
 					"perfect_id": "focus20", "perfect_text": "+20 Focus",
-					"description": "A perfect line. Patient, precise, final."}),
+					"description": "Patient, precise, final."}),
 				Ability.make({"display_name": "Powershot", "cooldown": 2, "cost": 25, "damage": 20,
 					"pressure": 20, "delay": 3.0, "anim": "attack03",
 					"perfect_id": "", "perfect_text": "",
-					"description": "+{=Battle.POWERSHOT_PCT_PER_POINT}% damage for every point of the\ntarget's Break bar already FULL —\nallies break them, the marksman\nends them."}),
+					"description": "+{=Battle.POWERSHOT_PCT_PER_POINT}% damage for every percent of the\ntarget's Break bar filled."}),
 				Ability.make({"display_name": "Hold Breath", "cooldown": 3, "cost": 15, "special": "hold_breath",
 					"delay": 1.5, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Patience made literal: gain +40 Focus,\nand your next attack is a GUARANTEED\ncritical that ignores all armor."}),
+					"description": "Patience made literal: gain +40 Focus,\nand the Hunter's next attack is a\nGUARANTEED critical that ignores all\narmor."}),
 			]
 		"mystic":
 			return [
@@ -7308,11 +7308,11 @@ static func spec_abilities(spec: String) -> Array:
 					"pressure": 25, "delay": 3.0, "anim": "attack03", "choose_two": true,
 					"applies_status": {"id": "cripple", "turns": 3},
 					"perfect_id": "status_plus", "perfect_text": "Adds Slowed; everything lasts 4 turns",
-					"description": "A scattering charge rips TWO chosen\nenemies for {=@damage}% of Attack as nature\ndamage each, leaving them Poisoned\nAND Crippled for {=@applies_status.turns} turns. Two\nstatuses on two targets — the engine\nof the hunt."}),
+					"description": "A scattering charge rips TWO chosen\nenemies for {=@damage}% of Attack as nature\ndamage each, leaving each Poisoned\nAND Crippled for {=@applies_status.turns} turns."}),
 				Ability.make({"display_name": "Snare Trap", "cooldown": 3, "cost": 20, "special": "snare_trap",
 					"delay": 2.0, "anim": "attack01",
 					"perfect_id": "", "perfect_text": "",
-					"description": "Rig a snare on one enemy: the next\ntime it acts, it is STUNNED for {=Battle.TRAP_STUN_TURNS} turn\nand Poisoned for {=Battle.SNARE_TRAP_POISON_TURNS}. A BOSS RESISTS\nUNTIL BROKEN."}),
+					"description": "Rig a snare on one enemy: the next\ntime it acts, it is STUNNED for {=Battle.TRAP_STUN_TURNS} turn\nand Poisoned for {=Battle.SNARE_TRAP_POISON_TURNS}. A BOSS RESISTS\nUNTIL BROKEN.\nIt holds a trap slot until sprung."}),
 			]
 	return []
 

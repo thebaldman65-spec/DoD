@@ -31,6 +31,13 @@
 #       pass condition asserted; Last Rites turned off by a dump, allowed and not refused.
 #   §3  THE TOAST NAMES THE PET — a core rune that dismisses the pet, taken after class selection, says
 #       which card leaves the kit, off the data; an ordinary core rune's toast does not.
+#   §4  THE HOVER's BAND PAYS WHAT THE BLOW PAYS (Batch LG) — a card's blow reads Resonance, Surge and Empower in
+#       `_resolve`'s strike loop alone (a companion's own strike reads Surge and Empower under the Shared Hide rune, and
+#       has no hover card), and a card that resolves with its `special` never reaches it, so `_damage_line` multiplies them
+#       onto a card with no `special` and leaves a card with one at its own band (an enemy's wind-up, resolved as a copy
+#       without its `special`, reaches the loop, and no enemy holds the three today). Two probe cards made through `Ability.make`, the same
+#       figures and differing only in `special`, on an Arcanist who gains Resonance and takes Surge and Empower through
+#       their doors. Negative arm: bare, the two print one band.
 #   §9  The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** A tooltip is read off the control the engine would show it
@@ -95,6 +102,7 @@ func _initialize() -> void:
 	await _s1c_the_plates()
 	await _s1d_the_chips()
 	await _s2_the_rage_dump()
+	await _s4_the_special_band()
 	OS.set_environment("DOD_AUTOPLAY", "")
 	OS.set_environment("DOD_ENEMIES_OFF", "")
 	Engine.time_scale = 1.0
@@ -104,6 +112,42 @@ func _initialize() -> void:
 	_s9_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_g.report(self)
+
+
+# ── §4 (Batch LG) ───────────────────────────────────────────────────────
+
+# The probe cards are made here, never drawn from a kit: the line reads `damage`, `pressure`, `dmg_type`, the hit counts and
+# `special`, so two cards that differ in `special` alone isolate the one condition the line asks. Mana Shield's handler name is
+# borrowed for the second because any non-empty `special` routes a cast to `_resolve_special`; neither probe is ever cast.
+func _s4_the_special_band() -> void:
+	print("\n§4 — the hover's band: a strike-loop card's moves with Resonance, Surge and Empower; a card with a special keeps its own")
+	var scene: Node = await _board(["warden", "arcanist", "inquisitor", "mystic"], {})
+	var mage := _hero(scene, "mage")
+	ok(mage != null and String(mage.second_resource_name) == "Resonance",
+		"§4: the Arcanist holds Resonance on this board")
+	if mage == null:
+		await _clear(scene)
+		return
+	var plain: Ability = Ability.make({"display_name": "LG plain probe", "damage": 60, "pressure": 10})
+	var spec: Ability = Ability.make({"display_name": "LG special probe", "damage": 60, "pressure": 10,
+		"special": "mana_shield"})
+	var p0 := String(_call(scene, "_damage_line", [mage, plain], "<no damage line>"))
+	var s0 := String(_call(scene, "_damage_line", [mage, spec], "<no damage line>"))
+	ok(p0 == s0 and p0.begins_with("Damage:"), "§4: bare, the two probes print one band: %s / %s" % [p0, s0])
+	scene.call("_gain_resonance", mage, 3)
+	var p1 := String(_call(scene, "_damage_line", [mage, plain], "<no damage line>"))
+	var s1 := String(_call(scene, "_damage_line", [mage, spec], "<no damage line>"))
+	ok(p1 != p0, "§4: Resonance %d moves the strike-loop card's band: %s → %s" % [mage.second_resource, p0, p1])
+	ok(s1 == s0, "§4: Resonance leaves the special card's band alone: %s → %s" % [s0, s1])
+	scene.call("_apply_status", mage, "surge", 3)
+	scene.call("_apply_status", mage, "empower", 3)
+	var p2 := String(_call(scene, "_damage_line", [mage, plain], "<no damage line>"))
+	var s2 := String(_call(scene, "_damage_line", [mage, spec], "<no damage line>"))
+	ok(mage.has_status("surge") and mage.has_status("empower") and p2 != p1,
+		"§4: Surge and Empower move the strike-loop card's band: %s → %s" % [p1, p2])
+	ok(s2 == s0, "§4: Surge and Empower leave the special card's band alone: %s → %s" % [s0, s2])
+	print("  bare %s | strike loop %s | special %s" % [p0, p2, s2])
+	await _clear(scene)
 
 
 # ── helpers ─────────────────────────────────────────────────────────────────

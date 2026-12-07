@@ -547,7 +547,7 @@ func _s1c_no_everyone() -> void:
 		"§1c: Aegis Wall's words — '%s'" % (_words(aw.description) if aw != null else "no card"))
 	ok(_src("scripts/battle.gd").contains("for aw_h in heroes:") and not _src("scripts/battle.gd").contains("for aw_h in _hero_side()"),
 		"§1c: Aegis Wall's heal no longer walks the heroes alone — its words say hero")
-	ok(hm != null and _words(hm.description).contains("every ally strikes the same thing") and _words(hm.description).contains("EVERY ALLY"),
+	ok(hm != null and _words(hm.description).contains("EVERY ALLY deals"),
 		"§1c: Hunter's Mark's words — '%s'" % (_words(hm.description) if hm != null else "no card"))
 	ok(_body("scripts/battle.gd", "_companion_hit").contains("raw *= _party_mark_mult(victim)"),
 		"§1c: a companion's blow no longer reads Hunter's Mark — its words say ally")

@@ -254,7 +254,8 @@ func _initialize() -> void:
 	# RE-POINTED AT BATCH BX §4 (prose only — "beasts" became "companions").
 	# BJ's question survives whole: the desc must not go back to claiming 15%
 	# for the ones that are STANDING, which is the doc drift BJ found.
-	ok(csrc.contains("your living\\ncompanions make their own strikes"),
+	# RE-POINTED AT BATCH LG (prose only — the pronoun went, so the clause names each companion).
+	ok(csrc.contains("each living\\ncompanion makes its own strike"),
 		"§2: Call of the Wild no longer claims 15% for present companions")
 	# The rune descs corrected toward their payloads.
 	var runes_json := FileAccess.get_file_as_string("res://data/runes.json")

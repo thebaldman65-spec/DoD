@@ -17,6 +17,32 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LG — 2026-12-06, FROM `docs/state.md` AS LF LEFT IT (`9d593c1`)
+
+*The four items LG's card texts closed: Powershot's every point, the word engine on three cards, Pommel Strike's restated Perfect and Magic Missiles' rationale (`docs/reports/LG.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LG — *each word for word as it stood, with what closed it*
+
+*From FOUND AT IT AND NOT FIXED — closed at LG: the card reads "for every percent of the target's Break bar filled" (LG's report, §1):*
+- **POWERSHOT's *EVERY POINT OF THE TARGET's BREAK BAR* IS EVERY PERCENT OF IT**: the strike multiplies `POWERSHOT_PCT_PER_POINT` by the
+  meter's fraction full (pressure over stability, times 100), which is per point only because every stability is 100 today.
+
+*From FOUND AT HL AND NOT FIXED — closed at LG, overturning HN's "stay as authored" in part: each card carried the word in a reason, and the kit review's list cuts reasons (LG's RULINGS OWED, item 3, with the way back; LG's report, §1):*
+- **THREE CARD TEXTS USE *ENGINE* AS A WORD FOR A RULE** (`classes.gd`'s Chastise, *the engine is not ready*; Downwind, *His engine*; Shrapnel Charge, *the engine of the hunt* — IJ tokenised two of the three and kept the word) — card text, left as
+  authored (ruled at HN: the designer's); a player reads *core rune* on every screen and *engine* on three cards.
+
+*From FOUND AT GS AND NOT FIXED — closed at LG: the card's "unless the strike is PERFECT" cut, its Perfect line keeping the rule (LG's report, §1):*
+- **POMMEL STRIKE'S CARD RESTATES ITS PERFECT** — *"unless the strike is PERFECT"* beside a Perfect line saying the
+  same — a second copy the standard does not want. Not authored at GS; the kit took the card as it stood.
+
+*From FOUND AT GQ AND NOT FIXED — closed at LG: Magic Missiles' rationale cut; the line keeps its token's figure (LG's report, §1):*
+- **PLAYER-FACING, MET ON THIS SCREEN FIRST: A KIT TEXT BREAKS THE TEXT STANDARD.** Magic Missiles' *"Cheap, certain, and it
+  never needs anything to be true first"* is design rationale on a card, and it restates *"12% of Attack each"* beside the line
+  that prints it *(Ministration's rationale left with its card at KB, Heal's text written new — archived at KB; Nexus Ward's and
+  Ministration's figures read their constants since IT §2 — archived at IT.)* A kit card's text was outside GQ.
+
+---
+
 ## ARCHIVED AT LF — 2026-12-06, FROM `docs/state.md` AS LD LEFT IT (`a3b8b9b`)
 
 *Two whole blocks, LC's and LB's RULINGS OWED, all settled, their readings the designer's to reverse from here: what is closed, for room (LD's close-read named both). The state stood 2.78 KiB under its ceiling at the open, and the ceiling does not move (`docs/reports/LF.md`). Each one's way back stands in it. Then the four items LF closed: the victory card's Bell, the two reds that were on purpose, and `check_hk`'s walk (FOUND AT IX's reading, corrected).*

@@ -647,7 +647,7 @@ func _kit() -> void:
 	# Burn at half duration, which Batch AG superseded and nobody caught.
 	if by_name.has("Wildfire"):
 		var wf: Ability = by_name["Wildfire"]
-		ok(wf.description.contains("WIDE"),
+		ok(wf.description.contains("Every Burning enemy loses a turn of Burn"),
 			"Wildfire's text names it the wide release valve")
 		ok(wf.description.contains("18%"),
 			"...and states what it actually does — 18% of Attack per turn taken")

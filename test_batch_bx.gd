@@ -1131,9 +1131,10 @@ func _retired_word() -> void:
 	# has no resource bar). A batch that re-flattens it to one word has undone the
 	# ruling, whichever word it picks.
 	var cls := _src("res://scripts/classes.gd")
-	ok(cls.contains("Raise the line: every ally sheds 30"),
+	# BATCH LG — RE-POINTED to the card's new words (the Break meter, not *Pressure*; no pronoun).
+	ok(cls.contains("Raise the line: every ally's Break meter\\nfalls by 30"),
 		"§4b: Rallying Shout's Pressure clause stopped saying `ally` — DL §1 widened its read site")
-	ok(cls.contains("every other hero\\nregains 30% of their resource"),
+	ok(cls.contains("every other hero\\nregains 30% of resource"),
 		"§4b: Rallying Shout's resource clause stopped saying `hero` — a companion still has no bar")
 
 

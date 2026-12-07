@@ -204,7 +204,7 @@ func _s3_the_overrun_was_two_sites() -> void:
 	# **RE-POINTED AT IJ §2 — THE TWO COPIES PARTED ON PURPOSE, SO THE GUARD HOLDS EACH HALF.** Smite
 	# stands in slot 0, which resolves at a fixed Good, so its Perfect never paid and IJ cleared it.
 	# Shadowrend left slot 0 at GS and is graded wherever it is drafted, so its Perfect pays and stays.
-	ok(sr.perfect_text == "{mhp:5}" and sr.perfect_id == "self_heal",
+	ok(sr.perfect_text == "Heals {mhp:5}" and sr.perfect_id == "self_heal",
 		"§3: Shadowrend's Perfect no longer states the heal its `self_heal` pays — `%s`" % sr.perfect_text)
 	ok(sm.perfect_text == "",
 		"§3: Smite's Perfect is back — slot 0 resolves at a fixed Good, so it can never pay — `%s`" % sm.perfect_text)

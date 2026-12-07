@@ -277,7 +277,7 @@ func _s2_texts() -> void:
 	var longest := 0
 	for ln in kd.split("\n"):
 		longest = maxi(longest, String(ln).length())
-	ok(kd.contains("Aper: one charge, as beside the Hunter,\ncounted toward the every-third STUN.")
+	ok(kd.contains("Aper: one ordinary charge, counted toward\nits every-third STUN.")
 			and not kd.to_lower().contains("your") and longest <= 44,
 		"§2: Kill Command's card does not name Aper's order, keeps a pronoun, or runs past 44 (%d)" % longest)
 
