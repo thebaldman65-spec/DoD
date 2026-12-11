@@ -469,13 +469,13 @@
 	"deepening_hex": {
 		"name": "Deepening Hex", "scope": "class:cleric", "written_for": "occultist",
 		"price": 150,
-		"desc": "Ruin detonates TWO stacks sooner, whatever the threshold is \u2014 every 8th instead of every {=Battle.RUIN_THRESHOLD}th, and never sooner than every {=Battle.RUIN_FLOOR}th.",
+		"desc": "Ruin detonates TWO stacks sooner \u2014 every 8th instead of every {=Battle.RUIN_THRESHOLD}th, and never sooner than every {=Battle.RUIN_FLOOR}th.",
 		"payload": {"stat": {"rune_hex_deepen": 2}}
 	},
 	"standing_mark": {
 		"name": "Standing Mark", "scope": "class:cleric", "written_for": "occultist",
 		"price": 150,
-		"desc": "Ruin's lifesteal cap rises from {=Battle.RUIN_LEECH_CAP*100}% to 60%.",
+		"desc": "Ruin's heal cap rises from {=Battle.RUIN_LEECH_CAP*100}% to 60%.",
 		"payload": {"stat": {"rune_ruin_leech_cap": 0.20}}
 	},
 	"split_tongue": {
@@ -489,13 +489,13 @@
 	"shared_ruin": {
 		"name": "Shared Ruin", "scope": "class:cleric", "written_for": "occultist",
 		"price": 150,
-		"desc": "When Ruin detonates, unless a leap primed it, HALF the stacks that survive the blast leap to the enemy carrying the most Ruin.",
+		"desc": "When Ruin detonates, unless a leap primed it, HALF the stacks that survive the blast leap to whichever other enemy carries the most Ruin.",
 		"payload": {"stat": {"rune_shared_ruin": 1}}
 	},
 	"wide_rite": {
 		"name": "Wide Rite", "scope": "class:cleric", "written_for": "occultist",
 		"price": 150,
-		"desc": "Every debuff he applies marks {=@payload.stat.rune_wide_rite} MORE Ruin.",
+		"desc": "Every debuff the Occultist applies marks {=@payload.stat.rune_wide_rite} MORE Ruin.",
 		"payload": {"stat": {"rune_wide_rite": 1}}
 	},
 	"open_wound": {
@@ -508,51 +508,51 @@
 	"standing_wall": {
 		"name": "Standing Wall", "scope": "class:warrior", "written_for": "warden",
 		"price": 150,
-		"desc": "A block HALVES the Heavy Plating bonus instead of clearing it.",
+		"desc": "A Block HALVES the Heavy Plating bonus instead of resetting it.",
 		"payload": {"stat": {"rune_standing_wall": 1}}
 	},
 	"bracing_line": {
 		"name": "Bracing Line", "scope": "class:warrior", "written_for": "warden",
 		"price": 150,
-		"desc": "Other heroes take {=@payload.stat.rune_bracing_line}% less damage while his Heavy Plating bonus stands at +{=Battle.BRACING_LINE_LEVEL}% or higher.",
+		"desc": "Other heroes take {=@payload.stat.rune_bracing_line}% less damage from attacks while the Warrior's Heavy Plating bonus stands at +{=Battle.BRACING_LINE_LEVEL}% or higher.",
 		"payload": {"stat": {"rune_bracing_line": 5}}
 	},
 	"split_shield": {
 		"name": "Split Shield", "scope": "class:warrior", "written_for": "warden",
 		"price": 150,
 		"requires_ability": "Shieldwall",
-		"desc": "Shieldwall is split in two: half its Block for him, and that same half for the hero he sets it in front of.",
+		"desc": "Shieldwall is split in two: half its Block for the Warrior, and that same half for the hero the Warrior sets it in front of.",
 		"payload": {"stat": {"rune_split_shield": 1}}
 	},
 	"long_watch": {
 		"name": "Long Watch", "scope": "class:warrior", "written_for": "warden",
 		"price": 150,
-		"desc": "His Break damage carries to a second enemy.",
+		"desc": "The Warrior's Break damage also lands on the other enemy furthest from full.",
 		"payload": {"stat": {"rune_long_watch": 1}}
 	},
 	"bared_plate": {
 		"name": "Bared Plate", "scope": "class:warrior", "written_for": "warden",
 		"price": 150,
-		"desc": "+{=@payload.stat.rune_bared_plate_bd*100}% Break damage — but he can no longer Block.",
+		"desc": "+{=@payload.stat.rune_bared_plate_bd*100}% Break damage — but the Warrior can no longer Block, except with an Interpose charge.",
 		"payload": {"stat": {"rune_bared_plate_bd": 0.25, "rune_no_block": 1}}
 	},
 	"keen_focus": {
 		"name": "Keen Focus", "scope": "class:hunter", "written_for": "sharpshooter",
 		"price": 150,
-		"desc": "A target switch HALVES his Focus instead of clearing it.",
+		"desc": "A target switch HALVES the Hunter's Focus instead of clearing it.",
 		"payload": {"stat": {"rune_keen_focus": 1}}
 	},
 	"heavy_bolts": {
 		"name": "Heavy Bolts", "scope": "class:hunter", "written_for": "sharpshooter",
 		"price": 150,
-		"desc": "His patience turns into force at 80 Focus rather than {=Unit.FOCUS_CONVERT}.",
+		"desc": "The Hunter's Focus converts to critical multiplier past 80 rather than past {=Unit.FOCUS_CONVERT}.",
 		"payload": {"stat": {"rune_heavy_bolts": 20}}
 	},
 	"ambush": {
 		"name": "Ambush", "scope": "class:hunter", "written_for": "sharpshooter",
 		"price": 150,
 		"requires_ability": "Called Volley",
-		"desc": "Called Volley strikes {=Unit.FOCUS_STEP*100}% harder for every point of Focus he is holding, and still does not clear it.",
+		"desc": "Called Volley strikes {=Unit.FOCUS_STEP*100}% harder for every point of Focus the Hunter holds, and still does not clear it.",
 		"payload": {"stat": {"rune_ambush": 1}}
 	},
 	"wide_watch": {
@@ -565,37 +565,37 @@
 	"shared_mark": {
 		"name": "Shared Mark", "scope": "class:hunter", "written_for": "sharpshooter",
 		"price": 150,
-		"desc": "An ally attacking the enemy he last attacked builds him {=Battle.SHARED_MARK_FOCUS} Focus.",
+		"desc": "An ally attacking the enemy the Hunter last attacked builds the Hunter {=Battle.SHARED_MARK_FOCUS} Focus.",
 		"payload": {"stat": {"rune_shared_mark": 1}}
 	},
 	"long_draw_press": {
 		"name": "Long Draw", "scope": "class:hunter", "written_for": "sharpshooter",
 		"price": 150,
-		"desc": "His basic attack runs one EXTRA press at every stage — but a missed press drains {=Battle.SS_SEQ_MISS_DRAIN} Focus.",
+		"desc": "The Hunter's basic attack runs one EXTRA press at every stage — but a missed press drains {=Battle.SS_SEQ_MISS_DRAIN} Focus.",
 		"payload": {"stat": {"rune_long_draw_presses": 1}}
 	},
 	"long_leash": {
 		"name": "Long Leash", "scope": "class:hunter", "written_for": "beastmaster",
 		"price": 150,
-		"desc": "The Loyalty split point moves from {=Battle.BOND_CONVERT} to 11 — three more stacks buy the companion's strike step before the boon takes over.",
+		"desc": "The Loyalty conversion point moves from {=Battle.BOND_CONVERT} to 11 — three more stacks add to the companion's strike damage before the boon takes over.",
 		"payload": {"stat": {"rune_long_leash": 3}}
 	},
 	"shared_hide": {
 		"name": "Shared Hide", "scope": "class:hunter", "written_for": "beastmaster",
 		"price": 150,
-		"desc": "The companion's blows read every damage buff it wears but Blessing of Zeal — and the two the hunter carries for a bond that broke.",
+		"desc": "The companion's blows read every damage buff it wears but Blessing of Zeal — and the Hunter's own Last Howl and Vengeance.",
 		"payload": {"stat": {"rune_shared_hide": 1}}
 	},
 	"answering_pack": {
 		"name": "Answering Pack", "scope": "class:hunter", "written_for": "beastmaster",
 		"price": 150,
-		"desc": "Once a fight, the deepest bond takes the blow that would fell the hunter.",
+		"desc": "Once a fight, the companion with the most Loyalty takes the blow that would fell the Hunter.",
 		"payload": {"stat": {"rune_answering_pack": 1}}
 	},
 	"second_whistle": {
 		"name": "Second Whistle", "scope": "class:hunter", "written_for": "beastmaster",
 		"price": 150,
-		"desc": "Summon Companion fields each of the three companions with {=@payload.stat.rune_second_whistle} Loyalty already earned.",
+		"desc": "Summon Companion fields each companion with at least {=@payload.stat.rune_second_whistle} Loyalty already earned.",
 		"payload": {"stat": {"rune_second_whistle": 3}}
 	},
 	"shared_scent": {
@@ -614,33 +614,33 @@
 	"last_word": {
 		"name": "Last Word", "scope": "class:warrior", "written_for": "berserker",
 		"price": 150,
-		"desc": "Every time he is brought below a quarter health, he acts immediately. Healing back up and diving again re-arms it.",
+		"desc": "Every time the Warrior is brought below a quarter of maximum health, the Warrior acts immediately. Healing back above the quarter re-arms it.",
 		"payload": {"stat": {"rune_last_word": 1}}
 	},
 	"blood_debt_rune": {
 		"name": "Blood Debt", "scope": "class:warrior", "written_for": "berserker",
 		"price": 150,
 		"requires_ability": "Blood Price",
-		"desc": "The enemy with the most health pays Blood Price's health cost instead of him — and their missing health becomes his Frenzy steps.",
+		"desc": "The enemy with the most health pays Blood Price's health cost instead of the Warrior, and its missing health feeds Blood Frenzy as Rage spent.",
 		"payload": {"stat": {"rune_blood_debt": 1}}
 	},
 	"butchers_bill": {
 		"name": "Butcher's Bill", "scope": "class:warrior", "written_for": "berserker",
 		"price": 150,
 		"requires_ability": "Hack and Slash",
-		"desc": "Landing a Bleed with Hack and Slash has a {=@payload.stat.rune_butchers_bill}% chance to add another strike — once a cast.",
+		"desc": "A Hack and Slash hit that builds Bleed has a {=@payload.stat.rune_butchers_bill}% chance to add another strike — once a cast.",
 		"payload": {"stat": {"rune_butchers_bill": 50}}
 	},
 	"open_vein": {
 		"name": "Open Vein", "scope": "class:warrior", "written_for": "berserker",
 		"price": 150,
-		"desc": "Rage he spends counts DOUBLE toward Blood Frenzy. The band still caps at {=Unit.FRENZY_MAX_STEPS} steps — it fills sooner, never deeper.",
+		"desc": "Rage the Warrior spends counts DOUBLE toward Blood Frenzy, which still caps at {=Unit.FRENZY_MAX_STEPS} steps.",
 		"payload": {"stat": {"rune_open_vein": 1}}
 	},
 	"slaughterhouse_rune": {
 		"name": "Slaughterhouse", "scope": "class:warrior", "written_for": "berserker",
 		"price": 150,
-		"desc": "An enemy that bleeds out grants him a free action — one a turn, however many wounds open.",
+		"desc": "Whenever an enemy bleeds out, the Warrior acts immediately — once a turn, however many wounds open.",
 		"payload": {"stat": {"rune_bleedout_action": 1}}
 	},
 
@@ -667,60 +667,60 @@
 	"ember_leap": {
 		"name": "Ember Leap", "scope": "class:mage", "written_for": "pyromancer",
 		"price": 150,
-		"desc": "When Burn is consumed, the fire jumps to the enemy carrying the LEAST Burn, at half the turns.",
+		"desc": "When Burn is consumed or Ember Debt lays Burn, the fire jumps to the enemy with the LEAST Burn, at half the turns — even the one it left.",
 		"payload": {"stat": {"rune_ember_leap": 1}}
 	},
 	"pyre_debt": {
 		"name": "Pyre Debt", "scope": "class:mage", "written_for": "pyromancer",
 		"price": 150,
-		"desc": "Overburn refunds DOUBLE — but the fire he takes back burns him for a tenth of it.",
+		"desc": "Overburn refunds DOUBLE — but the Mage takes damage equal to a tenth of the Mana refunded.",
 		"payload": {"stat": {"rune_pyre_debt": 10}}
 	},
 
 	"second_winter": {
 		"name": "Second Winter", "scope": "class:mage", "written_for": "cryomancer",
 		"price": 150,
-		"desc": "Breaking a hold leaves the enemy Chilled to the depth the hold was worth, instead of on one stack.",
+		"desc": "When a hold is released, the enemy comes back on one Chilled stack per turn held, as deep as Chilled can stack, instead of on one stack.",
 		"payload": {"stat": {"rune_second_winter": 1}}
 	},
 	"killing_cold_fk": {
 		"name": "Killing Cold", "scope": "class:mage", "written_for": "cryomancer",
 		"price": 150,
-		"desc": "An enemy at maximum Chill takes {=@payload.stat.rune_killing_cold}% of its maximum health per Chilled stack whenever he casts.",
+		"desc": "An enemy at the Chilled cap or past it takes {=@payload.stat.rune_killing_cold}% of its maximum health per Chilled stack each time the Mage casts.",
 		"payload": {"stat": {"rune_killing_cold": 5}}
 	},
 	"glass_prison": {
 		"name": "Glass Prison", "scope": "class:mage", "written_for": "cryomancer",
 		"price": 150,
 		"requires_ability": "Glacial Prison",
-		"desc": "Glacial Prison holds TWO enemies — and both cells are glass: any damage shatters them.",
+		"desc": "Glacial Prison holds TWO enemies, the second picked at random, and the hold limit rises. Any damage to either one ends its hold.",
 		"payload": {"stat": {"rune_glass_prison": 1}}
 	},
 	"cold_snap_fk": {
 		"name": "Cold Snap", "scope": "class:mage", "written_for": "cryomancer",
 		"price": 150,
 		"requires_ability": "Ice Lance",
-		"desc": "Ice Lance strikes EVERY Chilled enemy instead of one.",
+		"desc": "Ice Lance strikes its target and EVERY other Chilled enemy.",
 		"payload": {"stat": {"rune_cold_snap": 1}}
 	},
 	"deep_cold": {
 		"name": "Deep Cold", "scope": "class:mage", "written_for": "cryomancer",
 		"price": 150,
-		"desc": "Chilled stacks he applies no longer cap at four.",
+		"desc": "Chilled stacks on an enemy no longer cap at four.",
 		"payload": {"stat": {"rune_deep_cold": 1}}
 	},
 
 	"resonant_core_fk": {
 		"name": "Resonant Core", "scope": "class:mage", "written_for": "arcanist",
 		"price": 150,
-		"desc": "A tenth of his Resonance carries into the next battle.",
+		"desc": "A tenth of the Mage's Resonance carries into the next battle.",
 		"payload": {"stat": {"rune_resonant_carry": 10}}
 	},
 	"half_note": {
 		"name": "Half Note", "scope": "class:mage", "written_for": "arcanist",
 		"price": 150,
 		"requires_ability": "Arcane Bolt",
-		"desc": "Arcane Bolt keeps THREE QUARTERS of the meter instead of half.",
+		"desc": "Arcane Bolt keeps THREE QUARTERS of the Mage's Resonance instead of half.",
 		"payload": {"stat": {"rune_half_note": 25}}
 	},
 	"overtone": {
@@ -732,33 +732,33 @@
 	"dissonance": {
 		"name": "Dissonance", "scope": "class:mage", "written_for": "arcanist",
 		"price": 150,
-		"desc": "The damage curve reads TWICE his Resonance — and so does the taken curve.",
+		"desc": "The damage curve reads TWICE the Mage's Resonance — and so does the damage-taken curve.",
 		"payload": {"stat": {"rune_dissonance": 1}}
 	},
 	"overflow": {
 		"name": "Overflow", "scope": "class:mage", "written_for": "arcanist",
 		"price": 150,
-		"desc": "A crit builds THREE stacks instead of two.",
+		"desc": "A cast that lands a critical hit builds THREE Resonance instead of two.",
 		"payload": {"stat": {"rune_overflow": 1}}
 	},
 
 	"whetstone": {
 		"name": "Whetstone", "scope": "class:warrior", "written_for": "swordmaster",
 		"price": 150,
-		"desc": "The Aggressive bonus grows {=@payload.stat.rune_seasoned_off_bonus*100}% at once and {=@payload.stat.rune_seasoned_off_bonus*100}% more for each turn he stays in it, and resets on a switch.",
+		"desc": "The Aggressive stance's upside grows {=@payload.stat.rune_seasoned_off_bonus*100} points at once and {=@payload.stat.rune_seasoned_off_bonus*100} points more for each turn the Warrior stays in it, and resets on a switch.",
 		"payload": {"stat": {"rune_growing_edge": 1, "rune_seasoned_off_bonus": 0.03}}
 	},
 	"mirror_guard": {
 		"name": "Mirror Guard", "scope": "class:warrior", "written_for": "swordmaster",
 		"price": 150,
-		"desc": "While Defensive, damage he blocks or parries is dealt back at HALF.",
+		"desc": "While Defensive, a blow the Warrior Blocks or Parries is dealt back to its attacker at HALF.",
 		"payload": {"stat": {"rune_mirror_guard": 50}}
 	},
 	"open_line": {
 		"name": "Open Line", "scope": "class:warrior", "written_for": "swordmaster",
 		"price": 150,
 		"requires_ability": "Guard Change",
-		"desc": "Guard Change no longer switches stance — it grants BOTH stances' upsides for 2 turns, and no recoil.",
+		"desc": "Guard Change no longer switches stance — it grants BOTH stances' upsides and neither downside for 2 turns, and no recoil.",
 		"payload": {"stat": {"rune_open_line": 1}}
 	},
 	"long_blade": {
@@ -798,13 +798,13 @@
 		"name": "Grace", "scope": "class:cleric", "written_for": "holy",
 		"price": 150,
 		"requires_ability": "Hymn of Hope",
-		"desc": "Hymn of Hope's healing is dealt again at the end of the turn, at half.",
+		"desc": "Hymn of Hope's healing is dealt again at the end of the Cleric's turn, at half.",
 		"payload": {"stat": {"rune_grace": 50}}
 	},
 	"martyr_fk": {
 		"name": "Martyr", "scope": "class:cleric", "written_for": "holy",
 		"price": 150,
-		"desc": "He gains Mercy when an enemy strikes him — but he can no longer be healed by anyone but himself.",
+		"desc": "The Cleric gains Mercy when an enemy strikes the Cleric — but can no longer be healed by anyone else.",
 		"payload": {"stat": {"rune_martyr": 1}}
 	},
 
@@ -818,7 +818,7 @@
 	"deep_absorb": {
 		"name": "Deep Absorb", "scope": "class:cleric", "written_for": "inquisitor",
 		"price": 150,
-		"desc": "An absorb grants 3 Faith instead of {=Battle.FAITH_PER_ABSORB}.",
+		"desc": "An absorb by Divine Shield or Mantle grants 3 Faith instead of {=Battle.FAITH_PER_ABSORB}.",
 		"payload": {"stat": {"rune_deep_absorb": 1}}
 	},
 	"fourth_stack": {
@@ -830,27 +830,27 @@
 	"bare_altar": {
 		"name": "Bare Altar", "scope": "class:cleric", "written_for": "inquisitor",
 		"price": 150,
-		"desc": "An absorb grants TWICE the Faith — and Divine Shield absorbs half as much.",
+		"desc": "An absorb by Divine Shield or Mantle grants TWICE the Faith — and Divine Shield absorbs half as much.",
 		"payload": {"stat": {"rune_bare_altar": 1}}
 	},
 
 	"long_poison": {
 		"name": "Long Poison", "scope": "class:hunter", "written_for": "mystic",
 		"price": 150,
-		"desc": "His Poison never expires (not the barb's or Explosive Shot's). It can still be cleansed.",
+		"desc": "The Hunter's Poison never expires (not Explosive Shot's, nor the barb's unless Second Barb lays it). It can still be cleansed.",
 		"payload": {"stat": {"rune_long_poison": 1}}
 	},
 	"second_barb": {
 		"name": "Second Barb", "scope": "class:hunter", "written_for": "mystic",
 		"price": 150,
-		"desc": "Each time the barb fires, the enemy that struck him takes a DIFFERENT affliction, cycling as Stalking Horse does.",
+		"desc": "Each time the barb fires, the enemy that struck the Hunter takes a DIFFERENT affliction, cycling as Stalking Horse does.",
 		"payload": {"stat": {"rune_second_barb": 1}}
 	},
 	"full_board": {
 		"name": "Full Board", "scope": "class:hunter", "written_for": "mystic",
 		"price": 150,
 		"requires_ability": "Cull",
-		"desc": "Cull bills for the whole board and no longer consumes it.",
+		"desc": "Cull pays for the target's afflictions but no longer consumes any.",
 		"payload": {"stat": {"rune_full_board": 1}}
 	},
 	"carrion": {
@@ -863,14 +863,14 @@
 	"thin_blood": {
 		"name": "Thin Blood", "scope": "class:hunter", "written_for": "mystic",
 		"price": 150,
-		"desc": "The barb fires on EVERY strike instead of a quarter — and his Poison deals no damage.",
+		"desc": "The barb fires on EVERY strike instead of a quarter — and the Hunter's Poison deals no damage.",
 		"payload": {"stat": {"rune_thin_blood": 1}}
 	},
 
 	"abundance": {
 		"name": "Abundance", "scope": "class:cleric",
 		"price": 150,
-		"desc": "His healing beyond an ally's missing health becomes a shield on them.",
+		"desc": "The Cleric's healing beyond an ally's missing health becomes a shield on that ally.",
 		"payload": {"stat": {"rune_abundance": 1.0}}
 	},
 	"returned_burden": {
@@ -888,31 +888,31 @@
 	"eleventh_hour": {
 		"name": "Eleventh Hour", "scope": "class:cleric",
 		"price": 150,
-		"desc": "Heal restores twice as much on an ally below {=Battle.ELEVENTH_HOUR_AT*100}% health.",
+		"desc": "The Heal card restores twice as much on an ally below {=Battle.ELEVENTH_HOUR_AT*100}% health.",
 		"payload": {"stat": {"rune_eleventh_hour": 1.0}}
 	},
 	"vow_of_silence": {
 		"name": "Vow of Silence", "scope": "class:cleric",
 		"price": 150,
-		"desc": "His heals are {=@payload.stat.rune_vow_of_silence*100}% stronger (not those Faith and Ruin pay), and he deals no damage.",
+		"desc": "The Cleric's heals are {=@payload.stat.rune_vow_of_silence*100}% stronger (not Faith's or Ruin's own heals), and the Cleric deals no damage, though Break damage still lands.",
 		"payload": {"stat": {"rune_vow_of_silence": 0.5}}
 	},
 	"unravel": {
 		"name": "Unravel", "scope": "class:mage",
 		"price": 150,
-		"desc": "Elemental Weakness spreads to every enemy, not just the target.",
+		"desc": "Magic Burst's Elemental Weakness spreads to every enemy, not just the target.",
 		"payload": {"stat": {"rune_unravel": 1.0}}
 	},
 	"seeking_missiles": {
 		"name": "Seeking Missiles", "scope": "class:mage",
 		"price": 150,
-		"desc": "One extra missile for each enemy under Elemental Weakness.",
+		"desc": "Magic Missiles fires one extra bolt at each enemy under Elemental Weakness.",
 		"payload": {"stat": {"rune_seeking_missiles": 1.0}}
 	},
 	"detonating_ward": {
 		"name": "Detonating Ward", "scope": "class:mage",
 		"price": 150,
-		"desc": "When it breaks or ends, it deals the damage it absorbed to every enemy.",
+		"desc": "When Nexus Ward is used up or runs out, each enemy takes the damage the ward absorbed.",
 		"payload": {"stat": {"rune_detonating_ward": 1.0}}
 	},
 	"clarity": {
@@ -924,31 +924,31 @@
 	"profligate": {
 		"name": "Profligate", "scope": "class:mage",
 		"price": 150,
-		"desc": "His spells deal {=@payload.stat.rune_profligate*100}% more strike damage and cost twice the Mana: a Killing Frost costs double and is paid nothing.",
+		"desc": "The Mage's spells deal {=@payload.stat.rune_profligate*100}% more strike damage and cost twice the Mana: a Killing Frost costs double and is paid nothing.",
 		"payload": {"stat": {"rune_profligate": 0.4}}
 	},
 	"goading_roar": {
 		"name": "Goading Roar", "scope": "class:warrior",
 		"price": 150,
-		"desc": "Enemies he taunts deal {=@payload.stat.rune_goading_roar*100}% less damage while his taunt lasts on them and he stands.",
+		"desc": "Enemies Mocked by the Warrior deal {=@payload.stat.rune_goading_roar*100}% less damage while the Warrior stands.",
 		"payload": {"stat": {"rune_goading_roar": 0.25}}
 	},
 	"rending_blows": {
 		"name": "Rending Blows", "scope": "class:warrior",
 		"price": 150,
-		"desc": "Sunder stacks — each Crushing Blow on an already-Sundered enemy deepens it, up to three times.",
+		"desc": "Sunder stacks — each Crushing Blow on an already-Sundered enemy deepens it, up to three deep.",
 		"payload": {"stat": {"rune_rending_blows": 3.0}}
 	},
 	"grudge": {
 		"name": "Grudge", "scope": "class:warrior",
 		"price": 150,
-		"desc": "He deals {=@payload.stat.rune_grudge_struck*100}% more damage to the last enemy that struck him, and {=@payload.stat.rune_grudge_rest*-100}% less to every other.",
+		"desc": "While the last enemy to strike the Warrior stands, the Warrior deals {=@payload.stat.rune_grudge_struck*100}% more damage to it and {=@payload.stat.rune_grudge_rest*-100}% less to every other.",
 		"payload": {"stat": {"rune_grudge_struck": 0.4, "rune_grudge_rest": -0.2}}
 	},
 	"opportunist": {
 		"name": "Opportunist", "scope": "class:hunter",
 		"price": 150,
-		"desc": "Powershot deals double damage to a stunned enemy.",
+		"desc": "Powershot deals double damage to a Stunned enemy.",
 		"payload": {"stat": {"rune_opportunist_shot": 1.0}}
 	},
 	"tusk_and_bristle": {
@@ -961,7 +961,7 @@
 	"tithe": {
 		"name": "Tithe", "scope": "party",
 		"price": 150,
-		"desc": "A hero's attack that lands Break heals\nthe hero furthest from full, for {=@payload.stat.rune_blood_communion}% of it.",
+		"desc": "A hero's attack heals the hero furthest\nfrom full for {=@payload.stat.rune_blood_communion}% of the Break\ndamage it lands.",
 		"payload": {"stat": {"rune_blood_communion": 30}}
 	},
 	"fellowship": {
@@ -1126,7 +1126,7 @@
 	"engine_quarry_hunt": {
 		"name": "Common Foe", "scope": "class:hunter",
 		"price": 150,
-		"desc": "Every ally deals {=Classes.QUARRY_PCT}% more to the first enemy the Hunter damages each battle, and when it falls, to the enemy with the most health.",
+		"desc": "While the Hunter stands, allies deal {=Classes.QUARRY_PCT}% more to the first enemy the Hunter damages each battle; once it falls, to the enemy with the most health.",
 		"payload": {"stat": {"rune_common_foe": 1.0}}
 	},
 	"engine_opening_strike": {

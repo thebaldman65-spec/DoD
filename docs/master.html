@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-06 (Batch LG &mdash; the card-text fixes)</b></p>
+<p align="right"><b>Last updated: 2026-12-10 (Batch LH &mdash; the rune and engine text fixes)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -702,7 +702,7 @@ stands, kept for a later tree, rune or card.</li>
 <li><b>Block (keyword):</b> fully negates an incoming attack — 100% of the damage, the Break
 damage, and its on-hit effects. Governed by <b>Block %</b>, a SPEC STAT only pure tanks
 carry (currently the Warden: 10% base, +15% from Heavy Plating, plus Heavy Plating's
-climbing bonus — +8% per unblocked attack, cap +40%, reset whenever a Block lands; the Orc
+climbing bonus — +8% per attack that hits him unblocked, but not for a counter or while he is Broken, cap +40%, reset whenever a Block lands; the Orc
 Shieldmaster, the Heartwood Sentinel and the Icebound Bulwark also block at 5%). The Warden's Shieldwall adds a further +25% while its
 stance holds, on the Heavy Plating slice of the roll. Guaranteed blocks come from
 <b>Interpose charges</b> alone — one charge, one blocked attack. Broken units cannot Block.
@@ -1310,7 +1310,7 @@ is hit; every attack builds Rage (Strike 20, all spec/talent attacks 10).</li>
 basic adds +10; potions/Rally restore more.</li>
 <li><b>Focus (SHARPSHOOTER passive, NO CEILING, green second bar):</b> +20 per
 consecutive attack on the same enemy, CLEARED on
-switching targets, up to 50 retained on a kill. THE PAYOFF
+switching targets, up to 50 retained on a kill; an attack on every enemy neither builds nor clears it. THE PAYOFF
 CONVERTS: the first 100 points each grant +0.5% critical chance, and every point past 100
 grants +0.5% of critical MULTIPLIER instead, so ×2.5 becomes ×3 at 200 Focus and ×3.5 at
 300. <b>The game-wide surplus rule in &sect;4.3 is a separate
@@ -1321,7 +1321,7 @@ hero falls below 50% health (any damage source; crossings count each time). Each
 stack held: <b>+5% healing done and 5% less damage taken</b> &mdash; 25% at the five the bar holds. Stacks are SPENT on Hymn of Hope (1), Divine Plea (2),
 and Resurrection (1) — costs are paid before the cast resolves, so a spender heals with
 what remains — or on <b>Empowerment</b>: the Empower toggle (hotkey C) arms the next
-supporting cast for +1 extra stack and a bonus effect. <b>Empowered casts forgo their
+supporting cast for +1 extra stack and a bonus effect, paid only on Greater Heal, Renewal, Hymn of Hope, Resurrection or Divine Plea. <b>Empowered casts forgo their
 perfect bonus.</b> At maximum stacks a
 further crossing is wasted unless <b>Alms</b> holds, which turns it into a ward for the
 ally who earned it.</li>
@@ -1552,9 +1552,9 @@ rule engine has no lineage, and opens with his class's basic attack and his clas
 <tr><td>Rune of the Medic (core)</td><td>Field Kit</td><td>—</td></tr>
 </table>
 <p><b>The three class engines</b> carry no spec: <b>Momentum</b> makes a Warrior's later turns in a
-fight quicker for every exchange — a turn that deals damage and is met by the fight; <b>Channel</b>
+fight quicker for every exchange — a span from the start of one of his turns to the start of the next in which he both deals damage and is struck (a blow reaching him, even one Blocked or Parried, or health lost to anything but a cost he pays); <b>Channel</b>
 adds to a Mage's non-physical damage for every 42 Mana spent in a fight; <b>Sanctity</b> lengthens
-every status a Cleric applies for every 13 statuses landing on a unit or removed from one in a fight (a status running out does not count; a chip drawn on a nameplate
+every timed status a Cleric applies for every 13 statuses landing on a unit that lacks the status or removed from one in a fight, each status on each unit counted once a turn (a status running out does not count; a chip drawn on a nameplate
 is not a status, and counts toward none), to five steps. Each one's chip on the nameplate counts the steps built in the
 fight against its cap, and for Channel and Sanctity its hover says what the next step needs.</p>
 <p><b>The nine rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
@@ -1591,7 +1591,7 @@ companions included &mdash; heals 5% of that damage. When it falls, the enemy wi
 judged in its place. A fallen Cleric judges nothing.</li>
 <li><b>Volley</b> (Hunter): in each attack, every arrow the Hunter or a companion lands on an enemy adds
 Bleed buildup to it &mdash; 4 for the first to land, 8 for the second, 12 for the third, and so on; a
-companion's blow is an arrow and never misses, and a missed or Blocked arrow adds nothing. When two or more
+companion's blow is an arrow and never misses — a Ghostpack strike, an absent companion's strike in Call of the Wild and an Arcane Arrows splash are not arrows — and a missed or Blocked arrow adds nothing. When two or more
 arrows fly at an enemy and every one lands, the last one's buildup counts twice. Once an arrow has landed
 on an enemy, each later arrow at it rolls at least 100% of its damage. Nothing carries from one attack to
 the next.</li>
@@ -2233,7 +2233,7 @@ the two terms pay at the same rate off either bar.</b> The steps are SUMMED and 
 capped at twenty, one past where the missing-health term tops out while he lives — <b>the Rage
 term fills the band SOONER and never makes it deeper</b>, so a Berserker already in the red
 gains at most one step from it. Rage spent counts what actually LEFT the bar, so a card that hands
-some back books only the difference, and a waived cost books nothing.
+some back books only the difference, and a waived cost books nothing; and under the Blood Debt rune, the missing health of the enemy that pays Blood Price's health cost counts as Rage spent too.
 Half the highest
 bonus reached each battle is kept as a RATCHETING FLOOR — the live bonus never drops below
 it, so his fury never fully cools. The floor banks on every hit taken, even one healed away.<br>
@@ -2266,9 +2266,9 @@ in its own sentence. There is no Perfect. Rampage — 40 Rage, 3 × 20 physical 
 arcane (the wall: roughly double the Berserker's effective durability against physical and
 the hardest hero of the four to Break; plate turns aside fire and frost, but raw arcane
 goes straight through it — enemy casters have a real line on him).<br>
-Passive <i>Heavy Plating</i>: <b>+15% Block chance</b>, and every attack against the Warden
-that is NOT Blocked raises his Block chance by <b>+8% for the rest of the battle (cap
-+40%)</b>; any Block resets the bonus. Bad-luck protection, not choice: Blocks arrive on a
+Passive <i>Heavy Plating</i>: <b>+15% Block chance</b>, and every attack that hits the Warden
+and is NOT Blocked raises his Block chance by <b>+8% for the rest of the battle (cap
++40%)</b>, unless it is a counter or he is Broken; any Block resets the bonus. Bad-luck protection, not choice: Blocks arrive on a
 dependable cadence — roughly every third attack — instead of whenever the dice allow, so
 the on-Block talents can actually be planned around. The spec chip shows the <b>LIVE total
 Block chance</b> as it climbs.<br>
@@ -2391,7 +2391,7 @@ Passive <i>Glacial Hold</i>, one mechanic in three clauses. <b>Permafrost</b> �
 stacks applied by the Cryomancer never expire. <b>The hold</b> — a Frozen enemy stays Frozen
 <b>indefinitely</b>: it leaves the initiative bar entirely and is released only when the
 Cryomancer chooses, by Ice Lance, by Shatter, or by freezing past his hold limit (which
-releases the oldest); it also ends if he falls or a hero's Harvest or Cull purges it. <b>Nothing else thaws it: not ally damage, not his own AoE, not
+releases the oldest), while Cryoclasm moves the hold to another enemy, which is not a release; it also ends if he falls or a hero's Harvest or Cull purges it. <b>Nothing else thaws it: not ally damage, not his own AoE, not
 time</b> &mdash; save a cell of the Glass Prison rune, which shatters under any damage. He holds <b>one</b> enemy, and a released enemy comes back at 1 stack of Chilled so the engine stays warm.
 <b>The window</b> — a held enemy takes <b>+15% damage from every hero's strike</b> (a companion's
 blow, a tick and a trap never see it), so the hold is
@@ -2546,7 +2546,7 @@ DETONATES at the start of its bearer's next turn: <b>90% of the Occultist's Atta
 damage, and every hero heals <b>25% of the Occultist's max health</b>. <b>The stacks
 SURVIVE the blast</b>, so the next detonation waits for the next multiple of ten, or for a Reckoning, which primes the
 mark as it forms. <b>The RUNE OF THE SHARED RUIN
-sends HALF the surviving stacks, rounded down, to the enemy carrying the most Ruin</b> &mdash;
+sends HALF the surviving stacks, rounded down, to the other enemy carrying the most Ruin</b> &mdash;
 a MOVE, so the bearer loses what the receiver gains, and it costs him no cadence because
 detonation arms on a MULTIPLE (a pile halved from 20 to 10 is still exactly one threshold from
 its next blast). <b>The jump ARMS the receiver, and a mark a jump primed does not itself jump</b>
@@ -2678,7 +2678,7 @@ range and pays for being reached).<br>
 Passive <i>Lethal Aim</i>: critical hits deal ×2.5 damage
 instead of ×1.5, and the marksman runs on <b>FOCUS (NO CEILING, green second bar)</b>: +20
 whenever they attack the enemy they attacked last turn, CLEARED on
-switching targets, and up to 50 retained on a kill. <b>THE PAYOFF CONVERTS AT 100.</b> The
+switching targets, and up to 50 retained on a kill; an attack on every enemy neither builds nor clears it. <b>THE PAYOFF CONVERTS AT 100.</b> The
 first 100 points of Focus each grant <b>+0.5% critical chance</b> — a hundred points of
 patience is +50% crit. Every point beyond 100 grants <b>+0.5% of critical MULTIPLIER</b>
 instead, so Lethal Aim's ×2.5 becomes ×3 at 200 Focus, ×3.5 at 300, and it never stops
@@ -3000,7 +3000,7 @@ other, and neither before any enemy has struck him or once that enemy has fallen
 <b>Opportunist</b> (Powershot) &mdash; double damage to a stunned enemy, whatever stunned it; <b>Tusk and
 Bristle</b> (Summon Companion) &mdash; a fourth companion, Aper the boar (&sect;6.4), for any Hunter but the
 one holding the Rune of the Sharpshooter (core); <b>Common Foe</b> &mdash; the first enemy the Hunter damages in a
-battle is tracked, and every ally's attacks and abilities that strike it deal 25% more damage, a companion's
+battle is tracked, and while the Hunter stands every ally's attacks and abilities that strike it deal 25% more damage, a companion's
 blows included (damage over time and an ability that works out its own damage do not read it); when it falls, the
 tracking passes to the enemy with the most health; <b>Pounce</b> &mdash; the Hunter's first attack in a battle deals
 200% more damage, and the bonus returns once two of his turns pass without an enemy blow reaching him; a miss keeps

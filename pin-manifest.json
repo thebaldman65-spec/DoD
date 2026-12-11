@@ -2,22 +2,22 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2600,
+  "total": 2601,
   "source": 1541,
-  "other": 389,
+  "other": 390,
   "document": 670
  },
  "floor": {
-  "pins": 2600
+  "pins": 2601
  },
  "falls": [],
  "source_residency": {
-  "code": 966,
+  "code": 968,
   "narrow": 50,
   "absent": 336,
   "runtime": 122,
   "unresolved": 6,
-  "comment": 53,
+  "comment": 51,
   "missing-file": 5,
   "alt-sibling": 3
  },
@@ -14174,7 +14174,18 @@
    "s": "check_km.gd",
    "fn": "_s8_the_words",
    "h": "data/runes.json",
-   "n": "less damage while his taunt lasts on them and he stands.",
+   "n": "Enemies Mocked by the Warrior deal",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_km.gd#409"
+  },
+  {
+   "s": "check_km.gd",
+   "fn": "_s8_the_words",
+   "h": "data/runes.json",
+   "n": "less damage while the Warrior stands.",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -21302,7 +21313,7 @@
    "h": "scripts/classes.gd",
    "n": "HIGHEST COUNT HELD THIS BATTLE",
    "p": "+",
-   "r": "comment",
+   "r": "code",
    "k": "literal",
    "how": "slice",
    "g": "test_batch_bg.gd#141"
@@ -22117,7 +22128,7 @@
    "h": "scripts/classes.gd",
    "n": "HIGHEST COUNT HELD THIS BATTLE",
    "p": "+",
-   "r": "comment",
+   "r": "code",
    "k": "literal",
    "how": "slice",
    "g": "test_batch_bi.gd#168"

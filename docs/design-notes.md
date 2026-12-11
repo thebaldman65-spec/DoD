@@ -4,6 +4,17 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The rune and engine text fixes (Batch LH) — 2026-12-10
+
+**Why a batch rewrote rune text at all.** Rune content is written with the designer, one rune at a time (the rule in
+`CLAUDE.md`). The designer asked for this rewording by name, after keeping every wording call of the card cleanup. The
+rewording moves no magnitude, which is that rule's own test, so the rule stands and its block records the one grant.
+
+**Why some texts still promise more than a few cards deliver.** Cards that run a rule of their own skip the shared damage
+bonuses, and whether those cards should get them is the designer's open decision (the kit review's D2, LE's fourth ruling).
+Narrowing each text to the exception would answer that decision in the words, so the texts keep the rule and the report
+names each one.
+
 ## The card-text fixes (Batch LG) — 2026-12-06
 
 **Why the words and not the cards.** The kit review found cards whose text promised something the code does not do, and

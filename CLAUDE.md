@@ -3430,6 +3430,14 @@ machinery the decision will land on.
   odds and moved **not one authored magnitude**: every `payload`, `price` and `desc` in
   `data/runes.json` is byte-unchanged. The one number it moved is the GENERATED stat family's,
   and only because the ×1/×2/×3 ladder was literally a rarity field.
+· **THE WORDS WERE REWRITTEN ONCE, ON THE DESIGNER's ASK (Batch LH, 10 December 2026).** The designer
+  asked for *"the same cleanup for runes and engines"* that LG gave the cards, so LH reworded 58 rune
+  texts and 20 engine texts to say what the code does, to the text standard. By this block's own test
+  nothing moved: every `payload`, `price` and name is byte-unchanged (the `desc` the ask moved is the
+  only field that changed), and every figure and token in every text is kept, one existing token
+  added where the review asked for a figure the code already holds. The grant was for that rewording; a new rune, a new rule or a new figure is
+  still written with the designer, one rune at a time, and LH's wording calls are the designer's to
+  reverse (LH's report, its RULINGS OWED).
 
 ## STANDING RULE — THERE ARE NO RUNE RARITY TIERS, AND AN OFFER IS FLAT ACROSS THE RUN (Batch ES §1, ruled by the designer)
 

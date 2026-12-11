@@ -1048,7 +1048,7 @@ func _s3_magnitudes() -> void:
 	print("    blocked %.1f · parried %.1f banked; armor alone 0" % [blocked_bank, parried_bank])
 	# The rule text says so.
 	var bt := Classes.engine_desc("redoubt")
-	ok(bt.contains("blocks") and bt.contains("Armor and other") and not bt.contains("cut by armor"),
+	ok(bt.contains("Blocks") and bt.contains("Armor and other") and not bt.contains("cut by armor"),
 		"§3a: the Bastion's rule text still banks armor")
 	s.queue_free()
 	await process_frame

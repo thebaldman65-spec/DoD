@@ -556,7 +556,7 @@ func _s8_the_words() -> void:
 	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
 	ok(gloss.contains("A warband with Blood in the Water ignores taunts."), "§8: the glossary's taunt does not say Blood in the Water ignores it")
 	var runes := FileAccess.get_file_as_string("res://data/runes.json")
-	ok(runes.contains("less damage while his taunt lasts on them and he stands.") and not runes.contains("while they must attack him"),
+	ok(runes.contains("Enemies Mocked by the Warrior deal") and runes.contains("less damage while the Warrior stands.") and not runes.contains("while they must attack him"),
 		"§8: Goading Roar's words do not say its cut pays while his taunt lasts and he stands")
 
 

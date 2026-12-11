@@ -43,7 +43,7 @@ designer's)**: IS's +36,759 B net held **36,315 B of fenced structure** (fence `
 deleting it), so IS grew this file +444 B outside it and the record stays ES's; IV's +17,741 B net held **10,159 B of fenced structure** (fence `INDEX (IS §5)`: the nine population rows and the pilot's close), so IV grew this file +7,582 B outside it and the record stays ES's; `check_fg` §4b holds each claim to its fence. *In the
 preamble for the archive pointer's reason.*
 
-*Last rewritten: 2026-12-06 (Batch LG).*
+*Last rewritten: 2026-12-10 (Batch LH).*
 
 ---
 
@@ -94,9 +94,9 @@ of this pilot is read by a reader that already carries the project's practices, 
 has no instance, and more batches of the same reader will not make one.
 
 **THE CORE — READ WHOLE:**
-- **CORE** `` ## WHERE THE PROJECT IS `` `#481433`
+- **CORE** `` ## WHERE THE PROJECT IS `` `#69b0e9`
 - **CORE** `` ## THE OPEN QUEUE `` `#17e1f1`
-- **CORE** `` ### LG's RULINGS OWED `` `#e7bb6a`
+- **CORE** `` ### LH's RULINGS OWED `` `#ba832c`
 - **CORE** `` ### THE CLERIC's MANA RATE `` `#4eea1d`
 - **CORE** `` ### SANCTITY's STEP `` `#8bc9a7`
 - **CORE** `` ### BOIL OVER'S RATE `` `#6f0308`
@@ -130,6 +130,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 + **POPULATION** **the sim's recorded figures** `#66a139` — Every figure taken through the sim or its bot, and which a bot or instrument repair moved (SUPERSEDED-PENDING); every one taken before KJ met the warband KJ replaced, and KQ re-took the game as played alone (`docs/reports/KQ.md` §1–§4). *lives in:* `` ### FOUND AT LD AND NOT FIXED `` · `` ### FOUND AT LC AND NOT FIXED `` · `` ### FOUND AT LB AND NOT FIXED `` · `` ### FOUND AT LA AND NOT FIXED `` · `` ### FOUND AT KZ AND NOT FIXED `` · `` ### FOUND AT KY AND NOT FIXED `` · `` ### FOUND AT KX AND NOT FIXED `` · `` ### FOUND AT KW AND NOT FIXED `` · `` ### FOUND AT KU AND NOT FIXED `` · `` ### FOUND AT KT AND NOT FIXED `` · `` ### FOUND AT KS AND NOT FIXED `` · `` ### FOUND AT KR AND NOT FIXED `` · `` ### FOUND AT JG AND NOT FIXED ``; `` ### FOUND AT JF AND NOT FIXED ``; `` ### THE BARGAIN DECK's GRADES `` · `` ### THE SHARE CENSUS `` · `` ### THE WARBAND's COOLDOWNS `` · `` ### THE WARBAND's MALICE `` · `` ### THE WARBAND's SPENDS `` · `` ### THE WARBAND's HEXES `` · `` ### THE ARC, READ WHOLE `` · `` ### WHAT THE RAISE DID, AND THE GAME WITH TALENTS `` · `` ### THE SIM's FIGURES, RE-TAKEN AT IW `` · `` ### THE FIRST CLEAN PLAYTHROUGH `` · `` ### Carried, with measurements attached `` · `` ### Small, and still owed `` · `` ### FOUND AT IE AND NOT FIXED `` · `` ### FOUND AT IF AND NOT FIXED `` · `` ### FOUND AT GJ AND NOT FIXED `` · `` ### Carried from the code, reported and deliberately not fixed `` · `` ### FOUND AT JE AND NOT FIXED `` · `` ### FOUND AT JC AND NOT FIXED `` · `` ### FOUND AT HP AND NOT FIXED ``; the core, read whole, holds others (SANCTITY's STEP, THE CLERIC's MANA RATE, BOIL OVER'S RATE, the WHERE block). *records:* docs/reports/KQ.md §1–§4 (KQ's re-take: the game as played at three rungs and four depths of talent, and every spec, on the tree KP left); docs/reports/IV-drive.tsv (IV's paired drive: every default-sim figure, HEAD against IV, and its mark); docs/reports/IW-retake.tsv (IW's re-takes); docs/reports/IW-ladder.tsv and IW-screen.tsv (IW's ladder and screen); check_iw §1 and §3; docs/reports/IX-scale.tsv, IX-onesided.tsv and IX-swing.tsv (IX's baseline, scale, one-sided arms and swing); check_ix §1–§4; docs/reports/IY-seeding.tsv, IY-reach.tsv, IY-handles.tsv and IY-grades.tsv (IY's seeding, reach arms, nine handles and every grade's readings); check_iy §1–§4; docs/reports/IZ-reread.tsv, IZ-scale.tsv, IZ-rekey.tsv, IZ-fire.tsv, IZ-populations.tsv, IZ-band.tsv and IZ-grades.tsv (IZ's re-reads and re-derived scale, Leaden's (Frenzied's) re-key, the fire derivation, the two populations, Warden's arms and every grade); check_iz §1–§6; docs/reports/JI-cooldowns.tsv (JI's before figure, HEAD against JI); docs/reports/JJ-malice.tsv (JJ's reading, JI against JJ); check_jj §6; docs/reports/JK-drain.tsv (JK's reading, JJ against JK); check_jk §3; docs/reports/JL-drive.tsv (JL's reading, JK against JL); check_jl §3; docs/reports/JM-arc.tsv, JM-played.tsv and JM-grades.tsv (JM's readings: the tree before the arc against the tree that lands, the game as played, the five cards); check_jm §1–§3; docs/reports/JN-arc.tsv, JN-played.tsv and JN-thinair.tsv (JN's readings: what §1 did, the game with talents, Thin Air after the cut); check_jn §0, §2; check_ji §3; docs/reports/IU.md §4; docs/reports/IP.md §2; docs/reports/IO.md §2 and §3; check_iv §1c. *triggers:* recorded sim figures, sim figures, enemy ability, boss strategy, Tyrant sim, _kj_out_mult, _kj_aim, measurements affected, which figures move, re-take, SUPERSEDED-PENDING, instrument fidelity, figures a fix could move, one seed block, shared seeds, correlated tie, magnitude times uptime, worth rule, conditional effect worth, DOD_ZONE_ROTATION, roster change, what a zone fields, the sim's recorded figures, an enemy kit, the warband changed
 
 **THE ROWS — ONE A BLOCK, IN FILE ORDER:**
+- `` ### LG's RULINGS OWED `` `#5d583a` — LG's card-text fixes, built; its wording calls and HN's overturn kept by the designer (10 December) and archived at LH; Mana Shield's and the hover's other ways, the names and the figures open. *triggers:* Mana Shield regains Mana, hover _damage_line special guard, review D1–D6, card renames, card figures, status icons old words
 - `` ### LF's RULINGS OWED `` `#94b8f6` — LF's battery fixes, built; three of the battery audit's rulings taken at their recommendation, five open; the other audits named. *triggers:* one whole run, check_cm_live repaired, test_rune_battle flake, the Bell's coin shown, battery audit rulings, LE's four rulings, the audits' reports
 - `` ### LD's RULINGS OWED `` `#6344e2` — LD's lasting wounds, built; a standing rule overturned in part; the figures and the four names parked; nine readings: a repeat, whom a treatment reaches, the Peddler, the events, the boss, the cut, the marks, companions, the bot. *triggers:* lasting wound, the fall does not last, WOUND_CUTS, WOUND_LIMIT, Concussion, DV44
 - `` ### KR's RULINGS OWED `` `#5a2f6a` — KR's pick built (Break the Verdict) and the designer's deferral of balance; eight readings: an ordinary declaration, the spend, the raise's place, every ally. *triggers:* Tyrant's Verdict, Overheated, overheat, Break the Verdict, balance deferred, core systems in, balancing deferred, parked
@@ -293,50 +294,80 @@ population row carries a stamp over its member blocks, in their order, and reds 
 
 ## WHERE THE PROJECT IS
 
-- **Last batch: LG — THE CARD-TEXT FIXES.** **Lane B's floor**: the designer's *Yes, start it* to the card-text batch the kit review proposed (its §7), 6 December (`docs/reports/LG.md`).
-- **§1 — THE CARD TEXTS** (`check_hz` §4): 218 texts on 206 cards rewritten, every claim the review and LE named as wording saying what the code does (Wheeling Cut's damage, LE's HIGH, and the edges `docs/reports/LG.md` names apart), one word per idea, with no pronoun and no reason on a card; Mana Shield's card and status icon say the Mage regains Mana from the health damage of each hit; Berserk counts weapon hits; the card hover's damage line no longer adds Resonance, Surge or Empower to a card with a `special`, which is never paid them. No figure, rune, engine text or name moved.
+- **Last batch: LH — THE RUNE AND ENGINE TEXT FIXES.** **Lane B's floor**: the designer's *lets do the same cleanup for runes and engines*, 10 December, after keeping every LG wording call (*Keep them all*) (`docs/reports/LH.md`).
+- **§1 — THE RUNE AND ENGINE TEXTS**: 58 rune texts, 15 engine texts and the text of 5 rule engines rewritten so each says what the code does, in the cards' words (one word per idea, keywords capitalised, the hero named in place of a pronoun, no reason or advice); the designer's grant over `CLAUDE.md`'s rune rule recorded in its ES block. No figure, payload, price, name or rule moved (one existing token added, Runaway Resonance's build, the review's D7 ask); the 24 engine runes' placeholder texts, the renames and the review's design decisions D1–D6 not taken.
 - **THE SIM's RECORDED FIGURES**: every other figure the population *the sim's recorded figures* holds was taken before KJ replaced the warband, and none was re-taken; KQ's are the game as played alone (`docs/reports/KQ.md` §1–§4), set beside JN's, never over them — and every one, KQ's too, met the single-target Verdict (FOUND AT KR), and none met the Titan's question (FOUND AT KS), the Crown's Edict (FOUND AT KT), a Seize (FOUND AT KU), a Frostbind's copy refused (FOUND AT KW), a Marrowfire (FOUND AT KX), a Foxglove (FOUND AT KY), a Reckoning (FOUND AT KZ), an Overrun (FOUND AT LA), the heroes' Resolve (FOUND AT LB), the Decay (FOUND AT LC) or a lasting wound (FOUND AT LD).
 - **WHAT STANDS, UNTOUCHED, AND FOUR GATES READ IT HERE** (`check_jg` §3c, `check_jk` §5, `check_jl` §5 and `check_jo` §1 read JS §5's words, carried over; `check_js` §5 holds it, beside `check_jr` §1 and §5, `check_jq` §5 and `check_jp` §3): no drain rides a blow and no field joined `Ability` but KR's `overheat`, read at the Break door off a body's declaration, and KS's `status_stacks`, Entomb's two laid through the status door, so **the reserve bug JP found stands as found** (FOUND AT JP); **the Break price**, a point at a hero turn's damage over the Break meter (35.15 over 101.25, 0.3471), and the thirteen bands held at the data's figure (ten until KG, eleven until KH; and three hand-tunes, two since KG and one since KH, and the Crown's Royal Edict a fourth since KT) — since KJ four of the thirteen and none of the three stand in the game, and eighteen cooldowns are the designer's by hand (`check_ji`'s `KJ_RULED`); **the hexes, as they stand**: Gall cuts the healing every hero receives by 50%; Sap cuts what a hero's resource bar gains by 50%; Mire makes a hero act 25% slower; Fester deals 3% of its applier's Attack a stack at each of the hero's turn starts and gains a stack each turn, until it is cleansed. *Since KJ only Fester rides a blow (THE WARBAND's HEXES).* **Malice's three terms and its cap** stand, and **the spends' prices stand: a Raise the health it stands a body up with, a Rally 40 and an Entrench 30, flat.** **Communion stands as JH left it** — *While every hero who stands wears 2 or more core runes, every hero deals 37% more strike damage*. Forsake, Read the Tell and the aiming cleanse stand as JQ built them. The Titan keeps the figures JS gave him, Entomb laying a Chilled stack from KL, not a freeze (the designer's answer 2), and two since KS, Glacier Fist one (the designer's *Thaw the Entombed*); the Hollow Crown its six moves, and Royal Edict beside them since KT (the designer's *Heed the Edict*); the Frozen Plains' six kept theirs until KJ re-cut each kit to its tier and the Icebound Bulwark to 160 (KJ §1), the Matron renamed at `2cb36bd`; since JX the zone stands at any stage with one roster, 4, the finale's three folded into it (THE STAGES). No dial pulled; from JS until KJ no kind's figures moved but the Bone Shepherd's — Bone Smash his basic at the old basic's figures, Soul Leech 30 → 46 and cooling 2, his Rally gone (JX §3); since KJ every ordinary kind's kit moved but the Rot Behemoth's and the Ash Hurler's, and two powers, seven healths and the elites' Maul (KJ §1) — and 24 kinds' roster tags moved with the fold (JX §1); JU's four moved roster at JW §1, into the Drowned Barrow; the deck is closed at twenty-five.
-- **THE VERIFICATION** — `docs/reports/LG.md` §8.
-- **`CLAUDE.md`, READ AT LG's OPEN AND ITS CLOSE**: 541,934 B at the open and 541,934 B = 529.23 KiB at the close, against its 580 KiB ceiling — **50.77 KiB UNDER** (+0 B): 9.8 batches at JG's +5,329 B.
-- **`docs/state.md`, READ AT LG's OPEN AND ITS CLOSE**: 522,062 B at the open and 525,385 B = 513.07 KiB at the close, against its 520 KiB ceiling, **not raised** — **6.93 KiB UNDER** (+3,323 B net at LG, this line included; 1,352 B archived, 4,675 B written): 0.5 batches at JG's 14,605 B written.
-- **LF's PROJECTED FOR LG, CHECKED AT LG**: LF read that at JG's writing LG would close with 45.56 KiB of room in `CLAUDE.md`, and in this file -4.09 KiB under its 520; LG wrote no rule and less than JG's figure here, and **LG closes with 50.77 KiB and 6.93 KiB**, archiving the four items it closed.
-- **PROJECTED FOR LH**: the room at LG's close, less what LH expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 50.77 KiB of room, 9.8 batches at JG's +5,329 B; `docs/state.md` 6.93 KiB, 0.5 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what is closed**. At JG's writing LH would close with 45.56 KiB of room in `CLAUDE.md`, and in this file -7.33 KiB under its 520.
-- **The game files that moved**: `scripts/classes.gd` (218 card texts), `scripts/battle.gd` (`_damage_line`'s guard; Mana Shield's status row) and `data/glossary.json` (the Glacial Hold entry's Cryoclasm sentence) — `docs/reports/LG.md` §1, §2 and §4.
+- **THE VERIFICATION** — `docs/reports/LH.md` §8.
+- **`CLAUDE.md`, READ AT LH's OPEN AND ITS CLOSE**: 541,934 B at the open and 542,727 B = 530.01 KiB at the close, against its 580 KiB ceiling — **49.99 KiB UNDER** (+793 B): 9.6 batches at JG's +5,329 B.
+- **`docs/state.md`, READ AT LH's OPEN AND ITS CLOSE**: 525,385 B at the open and 529,198 B = 516.79 KiB at the close, against its 520 KiB ceiling, **not raised** — **3.21 KiB UNDER** (+3,813 B net at LH, this line included; 3,033 B archived, 6,846 B written): 0.2 batches at JG's 14,605 B written.
+- **LG's PROJECTED FOR LH, CHECKED AT LH**: LG read that at JG's writing LH would close with 45.56 KiB of room in `CLAUDE.md`, and in this file -7.33 KiB under its 520; LH wrote one bullet in `CLAUDE.md` and less than JG's figure here, and **LH closes with 49.99 KiB and 3.21 KiB**, archiving LG's items 1 to 4 (item 2 restated).
+- **PROJECTED FOR LI**: the room at LH's close, less what LI expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 49.99 KiB of room, 9.6 batches at JG's +5,329 B; `docs/state.md` 3.21 KiB, 0.2 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what is closed**. At JG's writing LI would close with 44.79 KiB of room in `CLAUDE.md`, and in this file -11.06 KiB under its 520.
+- **The game files that moved**: `data/runes.json` (58 rune texts) and `scripts/classes.gd` (15 engine texts and 5 rule engines' text) — `docs/reports/LH.md` §1.
 - **Phase.** The merge's running order stays complete; the branch is not merged. **Do not open a `class-merge` save in a build older than HL**: HL's ceiling refuses a newer save from HL's build on — HR's v15, KB's v16, KD's v17 and LC's v18 are the bumps it has guarded — and HJ's and HK's builds, and `main`, carry no ceiling. **Tag `b722cc4` before merging** if the pre-merge game should stay one checkout away; nothing tags it today (HA's advice, its block archived at JH §3).
-- **Next.** **The card-text fixes are built** (LG), after **the battery fixes** (LF), **an audit of every ability and rune** (LE: `docs/reports/LE.md`, its four rulings open, LF's RULINGS OWED item 6), **lasting wounds** (LD), **the Decay** (LC), **Resolve** (LB), **the Overrun** (LA) and **Seize, the draft label, the copied Frostbind's refusal, Marrowfire, Foxglove and Reckoning** (KU, KV, KW, KX, KY, KZ) — every conjunction HS §4 designed: the designer plays them; RULED AND NOT BUILT holds nothing; THE LADDER's C or C+D (put to the designer again at LB's and LD's design passes, and set aside) and GU's two prices stand ruled elsewhere, each the designer's content first; of the systems put at LC and LD, hero team-ups and bounties stand unpicked, and the front and back line is off the list (LD's item 1). **Every boss's strategy is built** (KT). **Balance waits until the core systems are in** (KR's RULINGS OWED, item 0): KQ's three questions and KP's two are parked, and the Overrun's 90, Resolve's figures, the Decay's and the wounds' are provisional. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to LD, LF's and LG's (their RULINGS OWED; KK's to KM's archived at LA, KN's to KP's at LB, KS's and KU's to KX's at LC, KT's, KY's, KZ's and LA's at LD, LB's and LC's at LF); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF).
+- **Next.** **The rune and engine text fixes are built** (LH), after **the card-text fixes** (LG), **the battery fixes** (LF), **an audit of every ability and rune** (LE: `docs/reports/LE.md`, its four rulings open, LF's RULINGS OWED item 6), **lasting wounds** (LD), **the Decay** (LC), **Resolve** (LB), **the Overrun** (LA) and **Seize, the draft label, the copied Frostbind's refusal, Marrowfire, Foxglove and Reckoning** (KU, KV, KW, KX, KY, KZ) — every conjunction HS §4 designed: the designer plays them; RULED AND NOT BUILT holds nothing; THE LADDER's C or C+D (put to the designer again at LB's and LD's design passes, and set aside) and GU's two prices stand ruled elsewhere, each the designer's content first; of the systems put at LC and LD, hero team-ups and bounties stand unpicked, and the front and back line is off the list (LD's item 1). **Every boss's strategy is built** (KT). **Balance waits until the core systems are in** (KR's RULINGS OWED, item 0): KQ's three questions and KP's two are parked, and the Overrun's 90, Resolve's figures, the Decay's and the wounds' are provisional. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to LD and LF's to LH's (their RULINGS OWED; KK's to KM's archived at LA, KN's to KP's at LB, KS's and KU's to KX's at LC, KT's, KY's, KZ's and LA's at LD, LB's and LC's at LF); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF).
 
 ## THE OPEN QUEUE — OWED, AND AWAITING A DECISION
-### LG's RULINGS OWED — **THE CARD-TEXT FIXES BUILT (THE DESIGNER's *YES, START IT*); HN's *STAY AS AUTHORED* OVERTURNED IN PART; SEVEN WORDING CALLS THE DESIGNER's TO REVERSE; RUNES, ENGINES, NAMES AND FIGURES NOT TAKEN**
+### LH's RULINGS OWED — **THE RUNE AND ENGINE TEXT FIXES BUILT (THE DESIGNER's *LETS DO THE SAME CLEANUP FOR RUNES AND ENGINES*); THE ES RULE's GRANT RECORDED; WORDING CALLS THE DESIGNER's TO REVERSE; THE SPECIAL PATH, NAMES AND FIGURES NOT TAKEN**
+The designer's words, 10 December (`RECORD_LH.md` in LH's work folder); the working, `docs/reports/LH.md`. Balance stays parked (KR's item 0); no figure, payload, price, name or rule moved, and one existing token was added
+(Runaway Resonance's build, `Battle.RESONANCE_PER_CAST`, the review's D7 ask).
+
+1. **THE RUNE AND ENGINE TEXTS (LH §1)**: 58 rune texts, 15 engine texts and the text of 5 rule engines, to the
+   review's D7 (its §8), its replies' rune and engine rows and LE §3f and §4, in the cards' words (LG §1: *Break damage*,
+   *maximum health*, *% of Attack*, *Bleed buildup*, *stance*, *affliction*, *Loyalty*, *held*, the status *Mocked*), keywords
+   capitalised, the hero named in place of a pronoun, reasons and advice cut. Each changed claim was read at its code line
+   (each row's source in `edits/texts_lh.json`, LH's work folder). **Else**: any row back to HEAD's words, one at a time, with the pins LH §3 moved for that row.
+2. **THE ES RULE's GRANT (LH §1)**: `CLAUDE.md`'s ES block says a batch never re-authors a rune; the designer asked for this
+   rewording by name, so LH recorded it there as one bullet and moved no magnitude, which is the block's own test. **Else**:
+   the bullet struck and every rune text back to HEAD's.
+3. **WORDING CALLS, THE DESIGNER's TO REVERSE (LH §1)**: *Mocked* for the Warrior's taunt (Goading Roar);
+   *the hero furthest from full* for the lowest share of health (Tithe, Medic; *the other enemy furthest from full* on Long
+   Watch); *damage from attacks* for a cut only the
+   strike loop reads (Bracing Line); *points* and *upside* for a stance's summed bonus (Whetstone); *affliction* for a
+   harmful effect on an enemy (Trapper, Medic), and *harmful effect* kept for what a hero sheds (Medic); *Loyalty* for the
+   companion's meter, and *is lost* for what happens to it when the companion falls; *critical hit* and *critical chance* for *crit*; *acts
+   immediately*, Last Word's words, for Slaughterhouse's *free action*; Seasoned Fighter's signs as *10% more taken* and
+   *10% less dealt*; *a span from the start of one of the Warrior's turns to the start of the next* for Momentum's window;
+   *up to N times* for Sanctity's cap; *a fielded companion* and *no Ghostpack strike or splash* for what Volley counts;
+   *the Chilled cap or past it* for Killing Cold's *maximum Chill*; *used up or runs out* for Nexus Ward ending
+   (Detonating Ward); *heal* for Ruin's *lifesteal* (Standing Mark); and four clauses cut as restatement or flavour (Open Vein's *it fills sooner, never deeper*,
+   Deepening Hex's *whatever the threshold is*, Heavy Bolts' *patience turns into force*, Glass Prison's *cells*). Eight texts
+   were tightened to fit the rune pouch and the Peddler unscrolled (`check_gt`), each keeping its fixes: Mercy, Sanctity,
+   Arbiter, Volley and four ordinary runes (Blood Debt, Ember Leap, Common Foe, Second Winter). One figure the review asked
+   for is now stated with the token that already holds it: Runaway Resonance's build, *1 Resonance* a cast
+   (`Battle.RESONANCE_PER_CAST`). **Else**, one at a time: HEAD's words where LH changed them.
+4. **THE SPECIAL PATH AND THE PAIRS, NOT WRITTEN INTO A TEXT (LH §5)**: a rune or engine bonus that a card running its own
+   code never receives (the review's D2, LE's ruling 4) keeps its rule in the words, and each is named in LH §5, not
+   narrowed; a pair of runes that undo each other (D3) gets no sentence. **Else**: each text narrowed to the exception once
+   the designer rules D2 the other way.
+5. **NOT TAKEN, AND OPEN**: the 24 engine runes' placeholder texts; every rename (D5) and the review's D1–D6; every figure.
+   **Figures a text could state and does not** (LE §3f and §4 ask for five of them; LH's brief kept every text's
+   tokens and digits, one token excepted): Abundance's shield lasts 2 turns, Burning Ground's burn is 5% of the Cleric's maximum
+   health, Second Winter's hold counts at most 12 turns, the press sequence's figures (the glossary's Focus entry states
+   them) and Savage Presence's 75% cap, each with a constant a token could name; the Warden's and Swordmaster's defensive
+   check, which the glossary carries; and Second Barb's 3-turn afflictions, Blood Debt's Blood Frenzy step for each 5% of the payer's maximum health
+   missing and Glass Prison's limit rising by one, inline in the code with nothing to name. **Claims the words alone
+   could not fix**: Runaway Resonance's curve steps and its *NO MAXIMUM* beside a cap of 99; the Devout's *the ally's
+   maximum health* (the releasing hero's own) and its bare *recovers 3%*, both printed by a token; the Occultist's *every
+   tenth stack* and Oathkeeper's *evenly*, figures retyped as words; Ruin's *+2% damage taken*, which a companion's blow
+   and a tick do not read; *debuff* beside *harmful effect* for one set; a spender and a re-judging no text has room for
+   without the rune pouch scrolling (`check_gt` §1: Mercy's list leaves out Intercession, which spends a stack when it
+   saves a hero; Arbiter's raised Cleric judges the next enemy it damages once the mark has fallen with the Cleric down).
+   The chips, status icons, blurbs and glossary rows that keep an old word beside the new texts; and the code gaps the
+   drafters and readers found (LH's FOUND AT LH).
+
+### LG's RULINGS OWED — **THE CARD-TEXT FIXES BUILT (THE DESIGNER's *YES, START IT*); ITS WORDING CALLS AND HN's OVERTURN KEPT BY THE DESIGNER (10 DECEMBER, *KEEP THEM ALL*) AND ARCHIVED AT LH; MANA SHIELD's AND THE HOVER's OTHER WAYS, NAMES AND FIGURES OPEN**
 The designer's words (`RECORD_LG.md` in LG's work folder); the working, `docs/reports/LG.md`. Balance stays parked (KR's item 0); no figure moved, and no rune or engine text.
 
-1. **THE CARD TEXTS (LG §1)**: 218 texts on 206 cards, to the kit review's list (its §7; the review stands outside the repository,
-   save-backups/LG-review/REPORT.md): one word per idea (*Break damage*, *maximum health*, *% of Attack*, *Bleed buildup*,
-   *stance*, *affliction*, *Loyalty*, *held*, the status *Mocked*), keywords capitalised, who is meant in place of a pronoun,
-   reasons and advice cut, and LE §4's wording findings. Each changed claim was read at its code line (LG §1's table). **Else**:
-   any row back to HEAD's words, one at a time, with the pins LG §3 moved for that row (a gate holding the new words reds on a
-   revert until its pin goes back too).
-2. **MANA SHIELD, BERSERK AND THE HOVER (LG §2)**: Mana Shield's card and status icon say the Mage regains Mana equal to half
-   the health damage of each hit; Berserk's *weapon hits*; `_damage_line` multiplies Resonance, Surge and Empower only onto a card
+2. **MANA SHIELD AND THE HOVER (LG §2)**: Mana Shield's card and status icon say the Mage regains Mana equal to half
+   the health damage of each hit; `_damage_line` multiplies Resonance, Surge and Empower only onto a card
    with no `special`, the cards whose blow reads them (`check_hz` §4; an enemy's wind-up, resolved as a copy without its
-   `special`, aside — LG's report, FOUND AT LG). Each old line was false. **Else**: Berserk's *STRIKES* back; the
+   `special`, aside — LG's report, FOUND AT LG). Each old line was false. **Else**: the
    hover's guard removed, which its comment says is due the day a shared door pays the three on the special path (the review's
    D2); or Mana Shield made to do what its old words said, a design change — the Arcanist's Conversion talent already takes
-   damage off a hit and pays it as Mana (`unit.gd`'s `take_hit`). Berserk's banked hits still skip the four Warrior cards with
-   a `special`, as at HEAD: the review's D2, the designer's.
-3. **HN's *STAY AS AUTHORED*, OVERTURNED IN PART (LG §1)**: the three cards that used *engine* for a rule (FOUND AT HL, ruled at
-   HN, the designer's) each carried it in a reason, and the review's list cuts reasons, so the word went with them. **Else**:
-   the three back — Chastise's *For the turns when nobody needs mending and the engine is not ready*, Downwind's *His engine,
-   fed by every hero*, Shrapnel Charge's *Two statuses on two targets — the engine of the hunt*.
-4. **WORDING CALLS, THE DESIGNER's TO REVERSE (LG §1)**: *Mocked*, not *Taunt*, on every taunting card; Hunter's Instinct's
-   *Sharpen* (*Empower* is a status, *primed* is Ruin's); Called Volley keeps *mark* (the streak's target survives it);
-   Retaliation's *whose blow lands* (an enemy ability that deals nothing or runs its own code is not answered either);
-   *of resource* on Rally, Rallying Shout and War Stomp (a share of the maximum); Gut Rip's true *Everything that answers a
-   bleedout answers this one*, cut as advice; Divine Presence's *breaks that watch*. **Else**, one at a time: HEAD's words
-   where LG changed them (*Taunt*, *Empower*, Retaliation's *every attacker*, Gut Rip's sentence); for *of resource*, the
-   share named another way (HEAD's *of their resource* carried a pronoun); and where LG kept HEAD's words, the cut it refused
-   — Called Volley without *mark*, Divine Presence's *ends the watch*.
-5. **NOT TAKEN, AND OPEN**: every rune and engine text and the review's design decisions D1–D7 (its §8); the renames; every
+   damage off a hit and pays it as Mana (`unit.gd`'s `take_hit`). Berserk's *weapon hits* were kept by the designer (10 December) and are
+   archived at LH.
+5. **NOT TAKEN, AND OPEN**: the review's design decisions D1–D6 (its §8; D7's rune and engine texts taken at LH); the renames; every
    figure, and the wording that waits on one (Precision Strike's and Feint's Break damage, Eye of the Storm's cut, Hack and
    Slash's 75 of 100, Formless under Naked Blade, Tripwire's 75%, Stalking Horse's 40%, Bestial Wrath's taunt length, Mass
    Hysteria's cooldown, Fortified Spirit's Perfect, which opens at a bare 40); Heal's and Fortified Spirit's Perfect owner, which waits on

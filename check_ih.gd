@@ -491,7 +491,7 @@ func _s0d_sanctity() -> void:
 	print("\n§0d — Sanctity's rule text names the step and the cap its constants hold")
 	var t := Classes.engine_desc("sanctity")
 	var want_step := "every %d changes" % int(BattleUnit.SANCTITY_PER_STEP)
-	var want_cap := "up to %d." % int(BattleUnit.SANCTITY_MAX_STEPS)
+	var want_cap := "up to %d times." % int(BattleUnit.SANCTITY_MAX_STEPS)
 	print("    %s" % t.replace("\n", " ").left(120))
 	ok(t.contains(want_step) and t.contains(want_cap) and not t.contains("%d"),
 		"§0d: Sanctity's rule does not read `%s` and `%s` off its constants: %s" % [want_step, want_cap, t.left(80)])
@@ -657,7 +657,7 @@ func _s3_the_sheet() -> void:
 	# THE STANCES LINE READS THE FIGHT's FIGURE (IH §3; it read 15 while the fight paid 30).
 	_new_run(["swordmaster", "spine:channel", "inquisitor", "sharpshooter"])
 	var sw: Node = await _sheet(0)
-	var agg := "AGGRESSIVE — +%d%% damage dealt" % int(round(BattleUnit.SEASONED_AGG_DEALT * 100.0))
+	var agg := "AGGRESSIVE — %d%% more damage dealt" % int(round(BattleUnit.SEASONED_AGG_DEALT * 100.0))
 	ok(_texts(sw).any(func(t): return String(t).contains(agg) and not String(t).contains("earnable")),
 		"§3: the Swordmaster's Stances line does not read `%s`, or still calls Guard Change earnable" % agg)
 	# THE POSITIVE ARM — each thing the sheet lost is drawn on its own panel.

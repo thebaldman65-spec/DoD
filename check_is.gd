@@ -90,7 +90,7 @@ const MEMBER_KEYS := {
 # and the Split Shield the census found beside the family), and every function in `battle.gd` that builds a pool on the hero
 # side, sorted. A new one reds until sorted here.
 const NONCARD_PICKS := {
-	"Split Shield": ["HERO", "for the hero he sets it in front of", "_split_shield_allies"],
+	"Split Shield": ["HERO", "for the hero the Warrior sets it in front of", "_split_shield_allies"],
 	"Dispel": ["ALLY", "an ALLY", "_hero_side"],
 	"Cleanse Debuffs Each Turn": ["ALLY", "random allies", "_hero_side"],
 }

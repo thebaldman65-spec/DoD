@@ -107,7 +107,7 @@ const NEAR_MISSES := {
 
 # §4 — Tithe's words as the designer ruled them (HP §4; *the hero furthest from full*
 # ruled at HR §0), the figure left out.
-const TITHE_WORDS := "A hero's attack that lands Break heals\nthe hero furthest from full, for %d%% of it."
+const TITHE_WORDS := "A hero's attack heals the hero furthest\nfrom full for %d%% of the Break\ndamage it lands."
 # §4 — and the talent's over the same read site, narrowed the way Tithe's were (HQ §1),
 # *furthest from full* ruled for both at HR §0, the figure left out; and the words it
 # carried until HQ, and the reading HR's ruling replaced, in both texts.

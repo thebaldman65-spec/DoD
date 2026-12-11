@@ -740,7 +740,7 @@ func _docs() -> void:
 		"...and names no retired node in its place — Perfected Toxin went with its tree")
 	# The passive the player reads on the awakening screen and the hero sheet.
 	var pd := String(Classes.SPEC_INFO["mystic"]["passive_desc"])
-	ok(pd.contains("DIFFERENT status"), "the in-game passive text still names breadth")
+	ok(pd.contains("DIFFERENT affliction"), "the in-game passive text still names breadth")
 	# The spec id is load-bearing and must never be renamed.
 	ok(Classes.SPEC_INFO.has("mystic"),
 		"the spec id is still \"mystic\" — saves and trees key on it")

@@ -17,6 +17,48 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LH — 2026-12-10, FROM `docs/state.md` AS LG LEFT IT (`7d7a1a1`)
+
+*LG's wording calls, which the designer kept on 10 December (*"Keep them all"*): LG's RULINGS OWED items 1, 3 and 4, and item 2 as it stood, whose Berserk half the designer kept and whose Mana Shield and hover halves stay open in LG's block (`docs/reports/LH.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LH — *each word for word as it stood, with what closed it*
+
+*From LG's RULINGS OWED, item 1 — kept by the designer, 10 December, in conversation: *"Keep them all"* (the 218 card texts stand as LG wrote them):*
+1. **THE CARD TEXTS (LG §1)**: 218 texts on 206 cards, to the kit review's list (its §7; the review stands outside the repository,
+   save-backups/LG-review/REPORT.md): one word per idea (*Break damage*, *maximum health*, *% of Attack*, *Bleed buildup*,
+   *stance*, *affliction*, *Loyalty*, *held*, the status *Mocked*), keywords capitalised, who is meant in place of a pronoun,
+   reasons and advice cut, and LE §4's wording findings. Each changed claim was read at its code line (LG §1's table). **Else**:
+   any row back to HEAD's words, one at a time, with the pins LG §3 moved for that row (a gate holding the new words reds on a
+   revert until its pin goes back too).
+
+*From LG's RULINGS OWED, item 2 — kept by the designer, 10 December, in conversation: *"Keep them all"* — Berserk's *weapon hits*; the item's Mana Shield and hover halves stay open, restated in LG's block:*
+2. **MANA SHIELD, BERSERK AND THE HOVER (LG §2)**: Mana Shield's card and status icon say the Mage regains Mana equal to half
+   the health damage of each hit; Berserk's *weapon hits*; `_damage_line` multiplies Resonance, Surge and Empower only onto a card
+   with no `special`, the cards whose blow reads them (`check_hz` §4; an enemy's wind-up, resolved as a copy without its
+   `special`, aside — LG's report, FOUND AT LG). Each old line was false. **Else**: Berserk's *STRIKES* back; the
+   hover's guard removed, which its comment says is due the day a shared door pays the three on the special path (the review's
+   D2); or Mana Shield made to do what its old words said, a design change — the Arcanist's Conversion talent already takes
+   damage off a hit and pays it as Mana (`unit.gd`'s `take_hit`). Berserk's banked hits still skip the four Warrior cards with
+   a `special`, as at HEAD: the review's D2, the designer's.
+
+*From LG's RULINGS OWED, item 3 — kept by the designer, 10 December, in conversation: *"Keep them all"* — the three *engine* lines stay cut, HN's *stay as authored* overturned in part:*
+3. **HN's *STAY AS AUTHORED*, OVERTURNED IN PART (LG §1)**: the three cards that used *engine* for a rule (FOUND AT HL, ruled at
+   HN, the designer's) each carried it in a reason, and the review's list cuts reasons, so the word went with them. **Else**:
+   the three back — Chastise's *For the turns when nobody needs mending and the engine is not ready*, Downwind's *His engine,
+   fed by every hero*, Shrapnel Charge's *Two statuses on two targets — the engine of the hunt*.
+
+*From LG's RULINGS OWED, item 4 — kept by the designer, 10 December, in conversation: *"Keep them all"* — *Mocked*, *Sharpen*, *mark*, *whose blow lands*, *of resource*, Gut Rip's cut sentence and *breaks that watch* stand:*
+4. **WORDING CALLS, THE DESIGNER's TO REVERSE (LG §1)**: *Mocked*, not *Taunt*, on every taunting card; Hunter's Instinct's
+   *Sharpen* (*Empower* is a status, *primed* is Ruin's); Called Volley keeps *mark* (the streak's target survives it);
+   Retaliation's *whose blow lands* (an enemy ability that deals nothing or runs its own code is not answered either);
+   *of resource* on Rally, Rallying Shout and War Stomp (a share of the maximum); Gut Rip's true *Everything that answers a
+   bleedout answers this one*, cut as advice; Divine Presence's *breaks that watch*. **Else**, one at a time: HEAD's words
+   where LG changed them (*Taunt*, *Empower*, Retaliation's *every attacker*, Gut Rip's sentence); for *of resource*, the
+   share named another way (HEAD's *of their resource* carried a pronoun); and where LG kept HEAD's words, the cut it refused
+   — Called Volley without *mark*, Divine Presence's *ends the watch*.
+
+---
+
 ## ARCHIVED AT LG — 2026-12-06, FROM `docs/state.md` AS LF LEFT IT (`9d593c1`)
 
 *The four items LG's card texts closed: Powershot's every point, the word engine on three cards, Pommel Strike's restated Perfect and Magic Missiles' rationale (`docs/reports/LG.md`).*

@@ -403,7 +403,7 @@ func _s03_crest_words() -> void:
 func _s04_blood_debt_words() -> void:
 	print("\n§0.4 — Blood Debt names the enemy with the most health; the tie rule is the glossary's")
 	var desc := Runes.shown_desc(Runes.build("blood_debt_rune"))
-	ok(desc.begins_with("The enemy with the most health pays Blood Price's health cost instead of him"),
+	ok(desc.begins_with("The enemy with the most health pays Blood Price's health cost instead of the Warrior"),
 		"§0.4: the rune does not name its payer ('%s')" % desc)
 	ok(not desc.contains("ENEMY's health") and not desc.contains("fullest"),
 		"§0.4: the rune keeps an old or a fraction word ('%s')" % desc)

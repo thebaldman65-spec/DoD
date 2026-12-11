@@ -128,7 +128,7 @@ func _passive_desc_live(cfg: Dictionary, pid: String) -> String:
 		"seasoned":
 			# BATCH IH §3 — the upside is the fight's own constant (0.30 by ruling since HL §3; this
 			# line read 0.15 until IH), and Guard Change travels with the Stances (HL §1).
-			desc = "Seasoned Fighter: fights in one of two stances.\nAGGRESSIVE — +%d%% damage dealt, +10%% damage taken.\nDEFENSIVE — %d%% less damage taken, -10%% damage dealt.\nStarts each battle Aggressive; Guard Change swaps." % [
+			desc = "Seasoned Fighter: the Warrior fights in one of two\nstances, starting each battle Aggressive;\nGuard Change swaps.\nAGGRESSIVE — %d%% more damage dealt, 10%% more taken.\nDEFENSIVE — %d%% less damage taken, 10%% less dealt." % [
 				int(round((BattleUnit.SEASONED_AGG_DEALT + float(cfg.get("seasoned_off_bonus", 0.0))
 					+ float(cfg.get("rune_seasoned_off_bonus", 0.0))) * 100)),
 				int(round((0.15 + float(cfg.get("seasoned_def_bonus", 0.0))
@@ -151,7 +151,7 @@ func _passive_desc_live(cfg: Dictionary, pid: String) -> String:
 				+ float(cfg.get("rune_bloodrage_step_bonus", 0.0))
 			var br_rage: float = float(BattleUnit.FRENZY_RAGE_PER_STEP) \
 				/ (2.0 if int(cfg.get("rune_open_vein", 0)) > 0 else 1.0)
-			desc = "Blood Frenzy: +%s%% damage for every 5%% of health\nmissing and every %s Rage spent, to at most +%s%%.\n%d%% of the highest bonus reached in a\nbattle is kept as a floor for the rest of it." % [
+			desc = "Blood Frenzy: the Warrior gains a step of\n+%s%% damage for every 5%% of maximum health\nmissing and every %s Rage spent, up to +%s%%.\n%d%% of the highest bonus reached in a battle is\nkept as a floor for the rest of it." % [
 				String.num(br_step, 1), Classes.figure_text(br_rage),
 				String.num(br_step * BattleUnit.FRENZY_MAX_STEPS, 1), br_keep]
 	return Classes.resolve_values(desc,

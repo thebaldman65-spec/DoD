@@ -2110,11 +2110,11 @@ static func protected_names(spec: String) -> Array:
 # player-facing words at all, and a rune a player can hold has to say something.
 const SPINE_INFO := {
 	"momentum": {"class": "warrior", "name": "Momentum",
-		"passive_desc": "Momentum: a turn that deals damage and is met by the\nfight — a blow reaching the Warrior, or health lost — is an\nEXCHANGE. Every exchange makes the Warrior's later turns\nthis battle {=Unit.MOMENTUM_STEP_HASTE*100}% quicker, up to {=Unit.MOMENTUM_MAX_STEPS}."},
+		"passive_desc": "Momentum: a span from the start of one of\nthe Warrior's turns to the start of the next\nin which the Warrior both deals damage and\nis struck — a blow reaching the Warrior,\neven one Blocked or Parried, or health lost\nto anything but a cost the Warrior pays —\nis an EXCHANGE. Every exchange makes the\nWarrior's later turns this battle {=Unit.MOMENTUM_STEP_HASTE*100}%\nquicker, up to {=Unit.MOMENTUM_MAX_STEPS} exchanges."},
 	"channel": {"class": "mage", "name": "Channel",
-		"passive_desc": "Channel: every {=Unit.CHANNEL_MANA_PER_STEP} Mana the Mage spends this battle adds\n+{=Unit.CHANNEL_STEP_BONUS*100}% damage to non-physical attacks, up to {=Unit.CHANNEL_MAX_STEPS} steps. Every\ncast counts as at least {=Unit.CHANNEL_CAST_FLOOR} Mana spent."},
+		"passive_desc": "Channel: every {=Unit.CHANNEL_MANA_PER_STEP} Mana the Mage spends this battle adds\n+{=Unit.CHANNEL_STEP_BONUS*100}% damage to the Mage's non-physical attacks, up to {=Unit.CHANNEL_MAX_STEPS}\nsteps. Every cast counts as at least {=Unit.CHANNEL_CAST_FLOOR} Mana spent."},
 	"sanctity": {"class": "cleric", "name": "Sanctity",
-		"passive_desc": "Sanctity: every %d changes to the statuses on the field\nthis battle — one landing on a unit or removed from one,\nfrom any source; a status running out does not count —\nadd {=Unit.SANCTITY_STEP_TURNS} turn to each status the Cleric applies, up to %d."},
+		"passive_desc": "Sanctity: every %d changes to statuses this\nbattle add {=Unit.SANCTITY_STEP_TURNS} turn to each timed status the\nCleric applies, up to %d times. A change is a\nstatus from any source landing on a unit\nwithout it, or removed (not expired), once a\nturn per status per unit."},
 }
 
 
@@ -2192,10 +2192,10 @@ static func _rule_engine_desc(pid: String) -> String:
 				+ "kill adds nothing.") % [nm, REAVER_KILL_PCT]
 		"redoubt":
 			# BATCH HL §3 — BLOCKED, PARRIED OR ABSORBED, AND NOTHING ELSE (ruled).
-			return ("%s: damage the Warrior blocks,\nparries, or absorbs with a barrier is\n"
+			return ("%s: damage the Warrior Blocks,\nParries, or absorbs with a barrier is\n"
 				+ "banked, with no limit. Armor and other\nmitigation bank nothing, and a miss banks\n"
 				+ "nothing. The Warrior's next basic attack\nthat lands adds the whole bank to its\n"
-				+ "damage and spends it.") % nm
+				+ "damage and spends it. A counter never\nspends it.") % nm
 		"cast_echo":
 			return ("%s: every %s cast the Mage makes\nrepeats. Once it resolves, each enemy it\n"
 				+ "damaged is struck again for %d%% of the\ndamage it took. A cast that deals no\n"
@@ -2208,19 +2208,20 @@ static func _rule_engine_desc(pid: String) -> String:
 		"covenant_oath":
 			return ("%s: the Cleric is bound to the other\nhero with the lowest maximum health.\n"
 				+ "Damage either one takes is split evenly\nbetween the two, and so is healing either\n"
-				+ "one receives. When the bound hero falls,\nthe bond passes to the next such hero.") % nm
+				+ "one receives; self-inflicted damage is not\nsplit. When the bound hero falls, the bond\n"
+				+ "passes to the next such hero. While the\nCleric is down, there is no bond.") % nm
 		"judgment":
-			return ("%s: the first enemy the Cleric\ndamages each battle is judged. Whenever an\n"
-				+ "ally damages the judged enemy, every ally\nheals %d%% of that damage. When the judged\n"
-				+ "enemy falls, the enemy with the most\nhealth is judged in its place.") % [
+			return ("%s: the first enemy the Cleric\ndamages each battle is judged. While the\n"
+				+ "Cleric stands, an ally damaging the judged\nenemy heals every ally %d%% of that damage,\n"
+				+ "and when it falls, the enemy with the most\nhealth is judged in its place.") % [
 				nm, JUDGMENT_HEAL_PCT]
 		"volley":
 			# BATCH KB — the designer's rule, rendered to the text standard (shown in `docs/reports/KB.md` for review).
-			return ("%s: in each attack, every arrow the\nHunter or a companion lands on an enemy\n"
-				+ "adds Bleed buildup to it: %d for the\nfirst to land, %d for the second, %d for\n"
-				+ "the third, and so on. When two or more\narrows fly at an enemy and every one\n"
-				+ "lands, the last one's buildup counts\n%s. Once an arrow has landed on an\n"
-				+ "enemy, each later arrow at it rolls at\nleast %d%% of its damage.") % [
+			return ("%s: in an attack, each arrow the Hunter\nor a fielded companion lands on an enemy —\n"
+				+ "no Ghostpack strike or splash — adds Bleed\nbuildup: %d for the first to land, %d for the\n"
+				+ "second, %d for the third, and so on. If two\nor more arrows at an enemy all land, the\n"
+				+ "last one's buildup counts %s. Once one\nlands, each later arrow at that enemy rolls\n"
+				+ "at least %d%% of its damage.") % [
 				nm, VOLLEY_STEP, VOLLEY_STEP * 2, VOLLEY_STEP * 3,
 				"twice" if VOLLEY_CLEAN_MULT == 2 else "%d times" % VOLLEY_CLEAN_MULT,
 				int(round(VOLLEY_RIDER_FLOOR * 100.0))]
@@ -2232,8 +2233,8 @@ static func _rule_engine_desc(pid: String) -> String:
 				+ "initiative in all, and costs no Mana.\nAn attack on every enemy, a companion's\n"
 				+ "own attack, Twin Hunt, Harvest and Cull\ntake no copies.") % [nm, OVERDRAW_MAX_ARROWS, OVERDRAW_MAX_DELAY]
 		"field_kit":
-			return ("%s: whenever the Hunter lays a harmful\neffect on an enemy, the most wounded hero\n"
-				+ "heals %d%% of that hero's maximum health\nand sheds one harmful effect.") % [
+			return ("%s: whenever the Hunter lays an\naffliction on an enemy, the hero furthest\n"
+				+ "from full heals %d%% of that hero's maximum\nhealth and sheds one harmful effect.") % [
 				nm, FIELD_KIT_HEAL_PCT]
 	return ""
 
@@ -6937,16 +6938,16 @@ const SPEC_INFO := {
 	"berserker": {"name": "Berserker", "constitution": 110, "archetype": "Ramp", "passive": "bloodrage",
 		"max_hp": 175, "armor": 0.15,
 		"resists": {"shadow": 0.10, "nature": 0.10, "frost": -0.15},
-		"passive_desc": "Blood Frenzy: +2% damage for every 5% of health\nmissing and every {=Unit.FRENZY_RAGE_PER_STEP} Rage spent, up to +{=Unit.FRENZY_MAX_STEPS*2}%.\nHalf the highest bonus reached in a battle\nis kept as a floor for the rest of it.",
+		"passive_desc": "Blood Frenzy: the Warrior gains a step of\n+2% damage for every 5% of maximum health\nmissing and every {=Unit.FRENZY_RAGE_PER_STEP} Rage spent, up to +{=Unit.FRENZY_MAX_STEPS*2}%.\nHalf the highest bonus reached in a battle is\nkept as a floor for the rest of it.",
 		"blurb": "Reckless savagery — grows stronger as their blood spills."},
 	"warden": {"name": "Warden", "constitution": 130, "archetype": "Tank", "passive": "heavy_plating",
 		"max_hp": 200, "armor": 0.32, "block_chance": 0.10,
 		"resists": {"fire": 0.15, "frost": 0.15, "arcane": -0.20},
-		"passive_desc": "Heavy Plating: +15% Block chance. Every attack that is\nNOT Blocked raises Block chance by 8% for the rest of\nthe battle (up to +40%); Blocking resets the bonus.",
+		"passive_desc": "Heavy Plating: +15% Block chance for the Warrior.\nEvery attack that hits the Warrior and is NOT\nBlocked raises Block chance by 8% for the rest\nof the battle (up to +40%), unless it is a\ncounter or the Warrior is Broken; Blocking\nresets the bonus.",
 		"blurb": "Protector of the weak — shields allies with their own body."},
 	"swordmaster": {"name": "Swordmaster", "constitution": 120, "archetype": "Bruiser", "passive": "seasoned",
 		"max_hp": 165, "armor": 0.22, "parry_chance": 0.12,
-		"passive_desc": "Seasoned Fighter: fights in one of two stances.\nAGGRESSIVE — +{=Unit.SEASONED_AGG_DEALT*100}% damage dealt, +10% damage taken.\nDEFENSIVE — 15% less damage taken, -10% damage dealt.\nStarts each battle Aggressive; Guard Change swaps.",
+		"passive_desc": "Seasoned Fighter: the Warrior fights in one of two\nstances, starting each battle Aggressive;\nGuard Change swaps.\nAGGRESSIVE — {=Unit.SEASONED_AGG_DEALT*100}% more damage dealt, 10% more taken.\nDEFENSIVE — 15% less damage taken, 10% less dealt.",
 		"blurb": "Precision and technique — presses hard, then weathers the storm."},
 	# The Pyromancer and Cryomancer are mirror-image glass cannons: armoured
 	# in their own element, soft to the opposite — a fire warband and a frost
@@ -6954,7 +6955,7 @@ const SPEC_INFO := {
 	"pyromancer": {"name": "Pyromancer", "constitution": 85, "archetype": "Nuker", "passive": "overburn",
 		"max_hp": 135, "armor": 0.08,
 		"resists": {"fire": 0.30, "frost": -0.20},
-		"passive_desc": "Overburn: +{=Battle.OVERBURN_STEP}% damage for every turn of Burn standing\non the enemy team, up to +{=Battle.OVERBURN_CAP}%. Every turn of Burn\nCONSUMED refunds 1 Mana.",
+		"passive_desc": "Overburn: the Mage deals +{=Battle.OVERBURN_STEP}% damage for every turn\nof Burn standing on the enemy team, up to +{=Battle.OVERBURN_CAP}%.\nEvery turn of Burn CONSUMED refunds 1 Mana.",
 		"blurb": "Aggressive flame — spend everything, or the fire spends you."},
 	# The passive ID stays "permafrost" (Batch AS renamed the PASSIVE to
 	# GLACIAL HOLD; the id is a key battle.gd matches on, like the
@@ -6962,7 +6963,7 @@ const SPEC_INFO := {
 	"cryomancer": {"name": "Cryomancer", "constitution": 85, "archetype": "Control", "passive": "permafrost",
 		"max_hp": 135, "armor": 0.08,
 		"resists": {"frost": 0.30, "fire": -0.20},
-		"passive_desc": "Glacial Hold: Chilled stacks the Cryomancer applies\nnever expire, and a Frozen enemy stays Frozen\nINDEFINITELY — it leaves the turn order until Ice Lance\nor Shatter releases it, or a new freeze passes the limit\nof ONE held enemy (which frees the oldest), or the\nCryomancer falls. Nothing else\nthaws it: not ally damage, not Blizzard, not time. A held\nenemy takes +{=Battle.HOLD_WINDOW}% damage from every hero's strike and\ncomes back on {=Battle.HOLD_RELEASE_STACKS} stack of Chilled. Bosses resist the\nfreeze until Broken and shrug a hold after one turn.",
+		"passive_desc": "Glacial Hold: Chilled stacks the Cryomancer applies\nnever expire, and a Frozen enemy stays Frozen\nINDEFINITELY — it leaves the turn order until Ice Lance\nor Shatter releases it, Cryoclasm moves the hold, a new\nFreeze passes the limit of ONE held enemy (which frees\nthe oldest), or the Cryomancer falls. Nothing else\nthaws it: not ally damage, not Blizzard, not time. A held\nenemy takes +{=Battle.HOLD_WINDOW}% damage from every hero's strike and\ncomes back on {=Battle.HOLD_RELEASE_STACKS} stack of Chilled. Bosses resist the\nFreeze until Broken and shrug a hold after one turn.",
 		"blurb": "Battlefield control — you decide when the enemy acts."},
 	# The Arcanist's health bar is a resource he spends (like the Devout's):
 	# Resonance bills him a COMPOUNDING damage-taken penalty and Cannon recoils
@@ -6971,22 +6972,22 @@ const SPEC_INFO := {
 	"arcanist": {"name": "Arcanist", "constitution": 90, "archetype": "Ramp", "passive": "resonance",
 		"max_hp": 155, "armor": 0.06,
 		"resists": {"arcane": 0.20, "shadow": 0.10, "physical": -0.15},
-		"passive_desc": "Runaway Resonance: damaging casts build stacks (2 on a\ncrit), with NO MAXIMUM, and nothing removes them but\nArcane Bolt, Stabilize and Threshold. Each\nstack deepens the one before it — damage dealt and\ndamage taken both climb faster the more are held — and\neach stack adds +1% critical chance.",
+		"passive_desc": "Runaway Resonance: damaging casts build {=Battle.RESONANCE_PER_CAST} Resonance,\n2 on a critical hit, with NO MAXIMUM, and nothing\nremoves it but Arcane Bolt, Stabilize and Threshold.\nEach stack deepens the one before it — damage dealt\nand damage taken both climb faster the more are held —\nand each stack adds +1% critical chance.",
 		"blurb": "Unstable raw magic — nothing early, everything late."},
 	"holy": {"name": "Holy", "constitution": 100, "archetype": "Healer", "passive": "mercy",
 		"max_hp": 150, "armor": 0.10,
 		"resists": {"holy": 0.20, "shadow": -0.15},
-		"passive_desc": "Mercy: a stack is gained when a hero falls below 50%\nhealth (max 5). Each stack: +5% healing done and {=Battle.MERCY_TAKEN_PER_STACK*100}% less\ndamage taken. Stacks pay for Hymn of Hope, Resurrection\nand Divine Plea, or one Empowers a heal — Empowered casts\nforgo their Perfect bonus.",
+		"passive_desc": "Mercy: a hero falling below 50% health gives\nthe Cleric a stack (max 5): +5% healing done\nand {=Battle.MERCY_TAKEN_PER_STACK*100}% less damage taken each. Stacks pay\nfor Hymn of Hope, Resurrection and Divine Plea,\nor one Empowers any of those, Greater Heal or\nRenewal, losing its Perfect bonus.",
 		"blurb": "Pure vessel of light — mercy hardens into miracles."},
 	"inquisitor": {"name": "Devout", "constitution": 110, "archetype": "Warder", "passive": "conviction",
 		"max_hp": 175, "armor": 0.18,
 		"resists": {"holy": 0.15, "fire": 0.10, "shadow": -0.10},
-		"passive_desc": "Conviction: heroes build Faith whenever Divine Shield\nabsorbs damage for them — {=Battle.FAITH_PER_ABSORB} a hit, max {=Battle.FAITH_RELEASE} stacks, doubled\nunder Blessing of Zeal. Each stack: {=Battle.FAITH_MITIGATION_PCT}% damage mitigation\nand +{=Battle.FAITH_DAMAGE_PCT}% damage dealt, PAID ON THE HIGHEST COUNT HELD\nTHIS BATTLE. At {=Battle.FAITH_RELEASE} the hero is healed for {mhp:{=Battle.FAITH_RELEASE_HEAL*100}|ally}, and\nthe COUNT resets while the peak does not. The Devout\nrecovers {res:{=Battle.FAITH_RELEASE_MANA*100}}, carries Faith as well, and that count\nnever releases.",
+		"passive_desc": "Conviction: a hero builds Faith whenever Divine Shield or\nMantle absorbs damage for that hero — {=Battle.FAITH_PER_ABSORB} a hit, max {=Battle.FAITH_RELEASE}\nstacks, doubled under Blessing of Zeal. Each stack: {=Battle.FAITH_MITIGATION_PCT}%\ndamage mitigation and +{=Battle.FAITH_DAMAGE_PCT}% damage dealt, PAID ON THE\nHIGHEST COUNT HELD THIS BATTLE. At {=Battle.FAITH_RELEASE} the hero is healed for\n{mhp:{=Battle.FAITH_RELEASE_HEAL*100}|ally}, and the COUNT resets while the peak does not.\nThe Devout recovers {res:{=Battle.FAITH_RELEASE_MANA*100}}, carries Faith as well, and that\ncount never releases. While the Devout is down, Faith does\nnothing.",
 		"blurb": "A living shrine — faith made armor for every hero."},
 	"occultist": {"name": "Occultist", "constitution": 95, "archetype": "Pressure", "passive": "old_gods",
 		"max_hp": 155, "armor": 0.08,
 		"resists": {"shadow": 0.25, "nature": 0.10, "fire": -0.20},
-		"passive_desc": "Wrath of the Old Gods: every debuff the Occultist\napplies marks the target with {=Battle.OLD_GODS_MARK} Ruin. The marks have NO\nMAXIMUM, and only an enemy's cleanse washes them off.\nEach stack: +2% damage taken, and heroes\nstriking a Ruined target heal 2% of the damage dealt per\nstack (up to {=Battle.RUIN_LEECH_CAP*100}%). One turn after every tenth stack, Ruin\ndetonates — 90% of Attack as shadow damage, the heroes\neach heal 25% of the Occultist's maximum health, and\nTHE STACKS SURVIVE IT.",
+		"passive_desc": "Wrath of the Old Gods: every debuff the Occultist\napplies marks the target with {=Battle.OLD_GODS_MARK} Ruin. The marks have NO\nMAXIMUM and do not wear off; an enemy's cleanse washes\nthe marks away. Each stack: +2% damage taken, and heroes\nstriking a Ruined target heal 2% of the damage dealt per\nstack (up to {=Battle.RUIN_LEECH_CAP*100}%). One turn after every tenth stack, Ruin\ndetonates — 90% of Attack as shadow damage, the heroes\neach heal 25% of the Occultist's maximum health, and\nTHE STACKS SURVIVE IT. While the Occultist is down, the\nstacks do nothing.",
 		"blurb": "Forbidden rites — leech life and trade blood for power."},
 	# Hunter stat blocks (Batch Q). The Beastmaster's armor is a multiplier
 	# across up to three bodies — companions inherit it at summon — so it
@@ -6994,14 +6995,14 @@ const SPEC_INFO := {
 	"beastmaster": {"name": "Beastmaster", "constitution": 100, "archetype": "Ramp", "passive": "pack",
 		"max_hp": 160, "armor": 0.15,
 		"resists": {"nature": 0.20, "physical": 0.05},
-		"passive_desc": "Pack Bond — the active companion grants its boon. Ursus,\nSavage Presence: enemies are drawn to the bear and the\nBeastmaster takes {=Battle.SAVAGE_MITIGATION_STEP*100}% less damage. Canis: +15% damage per\nenemy under 35% health. Aguila: every hero gains\n+10% crit. LOYALTY (per companion, NO MAXIMUM): +1 each\nturn the companion stands, and on summon or swap; +5%\nstrike damage per stack plus a companion-specific gift,\nand the boon itself grows {=Battle.BOND_STEP*100}% a stack — x2 at five. PAST\n{=Battle.BOND_CONVERT} THE METER CONVERTS: further stacks stop adding to the\nstrike and feed the boon instead. A meter dies with its\ncompanion.",
+		"passive_desc": "Pack Bond — the active companion grants its boon. Ursus,\nSavage Presence: enemies are drawn to the bear and the\nBeastmaster takes {=Battle.SAVAGE_MITIGATION_STEP*100}% less damage. Canis: the\nBeastmaster deals +15% damage per enemy under 35%\nhealth. Aguila: every hero gains +10% critical chance.\nLOYALTY (per companion, NO MAXIMUM): +1 each turn the\ncompanion stands, and on summon or swap; the companion\ndeals +5% strike damage per stack plus a\ncompanion-specific gift, and the boon itself grows\n{=Battle.BOND_STEP*100}% a stack — x2 at five. PAST {=Battle.BOND_CONVERT}, LOYALTY\nCONVERTS: further stacks stop adding to the strike\nand count twice in the boon instead; for Ursus, a\nstack its boon can no longer use returns to the\nstrike. A companion's Loyalty is lost when it falls.",
 		"blurb": "The wilds hunt beside them — every kill is shared."},
 	# The lightest Hunter: a marksman who wants to be at range and pays for
 	# being reached.
 	"sharpshooter": {"name": "Sharpshooter", "constitution": 90, "archetype": "Nuker", "passive": "lethal_aim",
 		"max_hp": 140, "armor": 0.10,
 		"resists": {"nature": 0.10, "physical": -0.10},
-		"passive_desc": "Lethal Aim: critical hits deal x2.5 damage instead of\nx1.5. Each consecutive attack against the same enemy\ngrants +20 FOCUS (NO CEILING; cleared on switching\ntargets, 50 retained on a kill). The first {=Unit.FOCUS_CONVERT} points\neach grant +{=Unit.FOCUS_STEP*100}% critical chance; every point past {=Unit.FOCUS_CONVERT}\ngrants +{=Unit.FOCUS_STEP*100}% CRITICAL MULTIPLIER instead. Every attack\nthat lands without a critical adds +{=Unit.PITY_CRIT_STEP*100}% critical\nchance, kept through a target switch; a critical\nhit resets it. The Sharpshooter fields no companion:\nSummon Companion leaves the kit, and its slot is free.",
+		"passive_desc": "Lethal Aim: critical hits deal x2.5 damage instead of\nx1.5. Each consecutive attack against the same enemy\ngrants +20 FOCUS (NO CEILING; cleared on switching\ntargets, 50 retained on a kill; an attack on every\nenemy neither builds nor clears it). The basic attack\nbecomes a press sequence, longer as Focus grows: each\npress that lands grants Focus. The first {=Unit.FOCUS_CONVERT} points\neach grant +{=Unit.FOCUS_STEP*100}% critical chance; every point past {=Unit.FOCUS_CONVERT}\ngrants +{=Unit.FOCUS_STEP*100}% CRITICAL MULTIPLIER instead. Every attack\nthat lands without a critical adds +{=Unit.PITY_CRIT_STEP*100}% critical\nchance, kept through a target switch; a critical\nhit resets it. The Sharpshooter fields no companion:\nSummon Companion leaves the kit, and its slot is free.",
 		"blurb": "Every arrow an execution — patient, precise, final."},
 	# The toughest Hunter by design: his passive rewards being struck and
 	# Tripwire wants him in the fray. Deep nature affinity from a life
@@ -7009,7 +7010,7 @@ const SPEC_INFO := {
 	"mystic": {"name": "Survivalist", "constitution": 100, "archetype": "Pressure", "passive": "trapper",
 		"max_hp": 170, "armor": 0.18,
 		"resists": {"nature": 0.25, "shadow": 0.10, "arcane": -0.15},
-		"passive_desc": "Trapper: enemies that strike the Hunter have a 25%\nchance to be Poisoned for 5 turns, and the Survivalist's\nabilities deal +8% damage per DIFFERENT status effect\nafflicting the target.",
+		"passive_desc": "Trapper: each enemy strike on the Hunter has a 25%\nchance to fire the barb, which Poisons the striker for\n5 turns. The Hunter's abilities deal +8% damage per\nDIFFERENT affliction on the target.",
 		"blurb": "Endures the wilds and bleeds them dry — traps, powder, and steel."},
 }
 
