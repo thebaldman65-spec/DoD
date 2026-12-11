@@ -14,7 +14,10 @@
 #   §1b THE KIT PREVIEW, FROM THE DRAFT AND THE SHOP — read-only, an overlay that loses nothing: opened
 #       mid-draft from a column, closed, and the staged pick confirmed and landed; from a rune cache's
 #       pick, and the pick landed; from the Peddler, walking all four. Negative arm: a hero with no runes
-#       at all and a starting kit — the preview renders.
+#       at all and a starting kit — the preview renders. **BATCH LJ §2 — from a draft the preview is the
+#       hero window READ-ONLY** (`_open_kit_preview` returns it: meta `hero_window_ro`, z 90, its tabs and
+#       Close its only buttons, no tile a button), opened from a row's Kit on the one picks screen; the
+#       Peddler keeps `scripts/kit_preview.gd`, walking all four.
 #   §1c THE NAMEPLATE IS A SECOND HIT AREA — a left click on a pool unit's plate, pushed through the real
 #       viewport during targeting, picks that unit (the plate, a chip on it, the intent line on it; an
 #       enemy's for a strike, a hero's for a support); a plate outside the pool picks nothing; and the
@@ -272,6 +275,38 @@ func _press_bound(n: Node, method: String, args: Array) -> bool:
 		return false
 	b.emit_signal("pressed")
 	return true
+
+
+# BATCH LJ §2 — the read-only hero windows the map has up (`_open_kit_preview`, meta `hero_window_ro`).
+func _ro_windows(screen: Node) -> Array:
+	var out: Array = []
+	if screen == null:
+		return out
+	for c in screen.get_children():
+		if c is Control and c.has_meta("hero_window_ro") and not c.is_queued_for_deletion():
+			out.append(c)
+	return out
+
+
+# A read-only window's own button carrying meta `key` (and `value`, where given): a tab (`hero_tab`) or Close.
+func _ro_button(w: Node, key: String, value := "") -> Button:
+	var btns: Array = []
+	Gate.buttons(w, btns, false)
+	for b in btns:
+		if (b as Button).has_meta(key) and (value == "" or String((b as Button).get_meta(key)) == value):
+			return b
+	return null
+
+
+# The read-only window switched to its Runes tab through its own tab button: the window it opens in its place.
+func _ro_to_runes(screen: Node, w: Node) -> Node:
+	var tb := _ro_button(w, "hero_tab", "runes")
+	if tb == null:
+		return null
+	tb.emit_signal("pressed")
+	await Gate.frames(self, 2)
+	var now := _ro_windows(screen)
+	return now[0] if now.size() == 1 else null
 
 
 func _kit_button(n: Node, idx: int) -> Button:
@@ -1088,8 +1123,10 @@ func _s1b_the_preview() -> void:
 		if kb != null:
 			kb.emit_signal("pressed")
 			await Gate.frames(self, 2)
-		var pv: Array = _previews(current_scene)
-		ok(pv.size() == 1, "§1b: the column's button opened %d previews" % pv.size())
+		# BATCH LJ §2 — THE PREVIEW IS THE HERO WINDOW, READ-ONLY: one window up (meta `hero_window_ro`), above the
+		# picks screen (z 90 over its 62).
+		var pv: Array = _ro_windows(current_scene)
+		ok(pv.size() == 1 and int((pv[0] as Control).z_index) == 90, "§1b: the column's button opened %d previews" % pv.size())
 		if pv.size() == 1:
 			var p: Node = pv[0]
 			var txt := _texts_joined(p)
@@ -1100,20 +1137,49 @@ func _s1b_the_preview() -> void:
 			# BATCH IA §4 — RE-TUNED, THE QUESTION UNMOVED: the state column's word for a slotted
 			# core rune is the player's, CORE (HL §2's rename finished), where it read ENGINE — and
 			# the arm now reads the row itself, the state beside the name, not the word anywhere.
-			ok(core_name != "" and core_name.contains("(core)") and txt.contains("%s %s" % ["CORE".rpad(8), core_name]),
-				"§1b: the preview does not show the Warrior's core rune as it reads (`%s`, CORE)" % core_name)
+			# BATCH LJ §2 — the window has no state column: a slotted core rune is a tile in the CORE RUNES slot row of
+			# its Runes tab (between that head and the RUNES head), reached through the window's own tab button.
 			var btns: Array = []
-			Gate.buttons(p, btns)
+			Gate.buttons(p, btns, false)
 			var labels: Array = btns.map(func(b): return String((b as Button).text))
-			ok(labels == ["✕  Close"], "§1b: a preview opened from the draft carries buttons %s — it is read-only and stays on its hero" % [labels])
-			ok(txt.contains("%s 1" % _run.nameplate(war)), "§1b: the preview is not on the Warrior, whose decision it is")
-			Gate.press(p, ["✕  Close"])
+			var tabs_here: Array = btns.filter(func(b): return (b as Button).has_meta("hero_tab"))
+			var walks: Array = btns.filter(func(b): return Gate.bound_args(b, "_hw_switch").size() > 0)
+			var off_hero: Array = walks.filter(func(b): return int(Gate.bound_args(b, "_hw_switch")[0]) != 0)
+			ok(btns.size() == 3 and tabs_here.size() == 2 and _ro_button(p, "hero_close") != null and walks.size() == 1
+					and off_hero.is_empty() and int(p.get_meta("hero_window_ro")) == 0,
+				"§1b: a preview opened from the draft carries buttons %s — it is read-only and stays on its hero" % [labels])
+			ok(Gate.has_text(p, _run.nameplate(war)) and int(p.get_meta("hero_window_ro")) == 0,
+				"§1b: the preview is not on the Warrior, whose decision it is")
+			var pr: Node = await _ro_to_runes(current_scene, p)
+			var in_core := false
+			if pr != null:
+				var core_y := -1.0
+				var runes_y := -1.0
+				for c in pr.get_children():
+					if c is Label and String((c as Label).text).begins_with("CORE RUNES — "):
+						core_y = (c as Label).position.y
+					elif c is Label and String((c as Label).text).begins_with("RUNES — "):
+						runes_y = (c as Label).position.y
+				for c in pr.get_children():
+					if (c as Node).has_meta("hero_tile") and String(c.get_meta("hero_tile")) == core_name:
+						in_core = core_y >= 0.0 and runes_y > core_y and (c as Control).position.y > core_y \
+							and (c as Control).position.y < runes_y and not (c is Button)
+			ok(core_name != "" and core_name.contains("(core)") and in_core,
+				"§1b: the preview does not show the Warrior's core rune as it reads (`%s`, CORE)" % core_name)
+			var up1: Array = _ro_windows(current_scene)
+			var shut: Button = _ro_button(up1[0], "hero_close") if up1.size() == 1 else null
+			if shut != null:
+				shut.emit_signal("pressed")
 			await Gate.frames(self, 2)
-		ok(_previews(current_scene).is_empty(), "§1b: the preview did not close")
+		ok(_ro_windows(current_scene).is_empty(), "§1b: the preview did not close")
 		ov = Gate.overlay(current_scene, 62)
 		ok(ov != null and Gate.has_text(ov, "takes %s" % card),
 			"§1b: after the preview closed the draft overlay is gone or lost the staged %s" % card)
-		var took := Gate.press(ov, ["Confirm the draft"]) if ov != null else ""
+		# BATCH LJ §1 — the screen's Confirm is its Done (`_confirm_hero_draft`), pressed by its binding.
+		var done: Button = Gate.bound_button(ov, "_confirm_hero_draft", []) if ov != null else null
+		var took := String(done.text) if done != null else ""
+		if done != null:
+			done.emit_signal("pressed")
 		await Gate.frames(self, 3)
 		ok(took != "" and _run.owned_ability_names(war).has(card),
 			"§1b: the pick did not land after the preview — %s is not the Warrior's (confirm `%s`)" % [card, took])
@@ -1137,11 +1203,11 @@ func _s1b_the_preview() -> void:
 	if kb2 != null:
 		kb2.emit_signal("pressed")
 		await Gate.frames(self, 2)
-		var pv2: Array = _previews(current_scene)
-		ok(pv2.size() == 1 and _texts_joined(pv2[0]).contains("%s 2" % _run.nameplate(mg)),
+		var pv2: Array = _ro_windows(current_scene)
+		ok(pv2.size() == 1 and int(pv2[0].get_meta("hero_window_ro")) == 1 and Gate.has_text(pv2[0], _run.nameplate(mg)),
 			"§1b: the cache's preview did not open on the Mage")
-		if pv2.size() == 1:
-			Gate.press(pv2[0], ["✕  Close"])
+		if pv2.size() == 1 and _ro_button(pv2[0], "hero_close") != null:
+			_ro_button(pv2[0], "hero_close").emit_signal("pressed")
 			await Gate.frames(self, 2)
 	pick_ov = Gate.hero_draft(current_scene)
 	var took2 := ""
@@ -1162,13 +1228,28 @@ func _s1b_the_preview() -> void:
 	await Gate.frames(self, 2)
 	var txt3 := _texts_joined(pv3) if pv3 != null else ""
 	ok(pv3 != null, "§1b: the map has no kit preview to open")
-	var kit3: Array = _run.opening_kit_names(bare)
-	ok(not kit3.is_empty() and kit3.all(func(n): return txt3.contains(String(n))) and txt3.contains("None yet"),
-		"§1b: the bare hero's preview did not render his kit and say he holds no runes:\n%s" % txt3)
-	ok(not txt3.contains("✦"), "§1b: the bare hero's preview marks a held rune he does not have")
+	# BATCH LJ §2 — his runes are the window's Runes tab (its own tab button): the first core slot says he holds none
+	# (HN's line), the others and the rune slots are empty, and the held section holds nothing — no rune is a tile.
+	var pr3: Node = null
 	if pv3 != null:
-		pv3.close_preview()
-	await process_frame
+		pr3 = await _ro_to_runes(mp3, pv3)
+	var txt3r := _texts_joined(pr3) if pr3 != null else ""
+	var tiles3: Array = pr3.get_children().filter(func(c): return (c as Node).has_meta("hero_tile")) if pr3 != null else []
+	var kit3: Array = _run.opening_kit_names(bare)
+	ok(not kit3.is_empty() and kit3.all(func(n): return txt3.contains(String(n))) and tiles3.is_empty()
+			and txt3r.contains("No core rune held. Core runes are found in play, alongside the others.")
+			and txt3r.contains("RUNES — 0 of %d slots" % _run.rune_slots())
+			and txt3r.contains("Nothing held. A rune drops after every normal fight, and the Peddler sells them."),
+		"§1b: the bare hero's preview did not render his kit and say he holds no runes:\n%s\n%s" % [txt3, txt3r])
+	ok(not (txt3 + txt3r).contains("✦") and txt3r.contains("HELD, NOT WORN — 0 of %d" % _run.HERO_HOLD_CAP),
+		"§1b: the bare hero's preview marks a held rune he does not have")
+	# (pv3 is freed by the tab's switch — a freed reference reads as null — so the window up is asked for its Close.)
+	var up3: Array = _ro_windows(mp3)
+	var shut3: Button = _ro_button(up3[0], "hero_close") if up3.size() == 1 else null
+	if shut3 != null:
+		shut3.emit_signal("pressed")
+	await Gate.frames(self, 2)
+	ok(_ro_windows(mp3).is_empty(), "§1b: the bare hero's preview did not close")
 	# (4) THE PEDDLER — the purse is the party's, so the preview walks all four.
 	_new_run()
 	_run.gold = 1000

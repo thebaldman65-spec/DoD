@@ -23,7 +23,9 @@
 #       Penance's mirror book, float and print what landed. Each asks under its own frame, before its door.
 #   §3a ◆ MEANS A DECISION WAITS (IC §0.4): the map card's held upgrades read ↑N, a pick ◆ N kind, a held
 #       rune ✦ N — a holding alone, a pick alone, both at once and beside ✦, each reading as itself; the
-#       corner's text fits its box, and the word is measured.
+#       corner's text fits its box, and the word is measured. **BATCH LJ §3 — the pick badges are gone**: a pick
+#       waiting reads on the card's one door to it, *◆ Choose — n waiting* (its hover names the kind), and a held
+#       rune on the label *✦ n held, not worn*; the arrival's screen is left by its Done with nothing chosen.
 #   §3b THE ARRIVAL'S TAIL WHOLE: a swap offer that finds room, then the full holding's panel, then nothing.
 #   §9  The player's files are as this gate found them.
 #
@@ -889,11 +891,13 @@ func _s3a_the_corner() -> void:
 	var mp := await _to_map()
 	# BATCH ID §1 — RE-POINTED, THE QUESTION UNMOVED: an upgrade owed opens the hero's own screen (its
 	# UPGRADES section), dismissed by its Later, where it opened the pick overlay's *Not yet* until ID.
+	# BATCH LJ §1 — the one picks screen holds both heroes' upgrade rows, and Later is retired: its Done with nothing
+	# chosen leaves both owed and shuts it.
 	for k in 3:
 		var hd: Node = Gate.hero_draft(mp)
 		if hd == null:
 			break
-		var later: Array = Gate.bound_buttons(hd, "_close_hero_draft")
+		var later: Array = Gate.bound_buttons(hd, "_confirm_hero_draft")
 		if later.is_empty():
 			break
 		(later[0] as Button).emit_signal("pressed")
@@ -912,32 +916,42 @@ func _s3a_the_corner() -> void:
 			corner[at] = t
 			corner_lb[at] = lb
 		elif t.contains("◆"):
-			var at2 := _card_at(mp, (lb as Label).position.y)
-			badge[at2] = t
-			var re := RegEx.create_from_string("^(◆ \\d+ (ability|draft|upgrade|rune)(  )?)+$")
-			if re.search(t) == null:
-				stray.append(t)
+			# BATCH LJ §3 — no label carries ◆ now: a pick waiting is the Choose button's face (below).
+			stray.append(t)
 	var choose := {}
 	var mark := {}
 	var mark_btn := {}
 	for i in 4:
 		choose[i] = Gate.bound_button(mp, "_open_hero_draft", [i]) != null
+	# BATCH LJ §3 — the pick's reading is its Choose (bound `_open_hero_draft`, by binding): its face and the kind its
+	# hover names; and a held rune's mark is the `held_marker` label.
 	var btns: Array = []
 	Gate.buttons(mp, btns)
+	var face_re := RegEx.create_from_string("^◆ Choose — \\d+ waiting$")
 	for b in btns:
-		if (b as Button).has_meta("held_marker"):
-			var at3 := _card_at(mp, (b as Button).position.y)
-			mark[at3] = String((b as Button).text)
-			mark_btn[at3] = b
+		var bt := String((b as Button).text)
+		var chose: Array = Gate.bound_args(b, "_open_hero_draft")
+		if not chose.is_empty():
+			badge[int(chose[0])] = "%s | %s" % [bt, String((b as Button).tooltip_text)]
+			if face_re.search(bt) == null:
+				stray.append(bt)
+		elif bt.contains("◆"):
+			stray.append(bt)
+	for lb2 in all_lb:
+		if (lb2 as Label).has_meta("held_marker"):
+			var at3 := _card_at(mp, (lb2 as Label).position.y)
+			mark[at3] = String((lb2 as Label).text)
+			mark_btn[at3] = lb2
 	print("    corners %s; badges %s; CHOOSE %s; ✦ %s" % [corner, badge, choose, mark])
 	ok(String(corner.get(0, "")) == "↑3" and not badge.has(0) and not bool(choose[0]),
 		"§3a: a holding alone did not read ↑3 alone (corner '%s', badge '%s', CHOOSE %s)" % [corner.get(0, ""), badge.get(0, ""), choose[0]])
-	ok(not corner.has(1) and String(badge.get(1, "")) == "◆ 1 upgrade" and bool(choose[1]),
-		"§3a: a pick alone did not read ◆ 1 upgrade alone (corner '%s', badge '%s')" % [corner.get(1, ""), badge.get(1, "")])
-	ok(String(corner.get(2, "")) == "↑2" and String(badge.get(2, "")) == "◆ 1 upgrade" and bool(choose[2]),
+	const ONE_UP := "◆ Choose — 1 waiting | Waiting: 1 ability upgrade."
+	ok(not corner.has(1) and String(badge.get(1, "")) == ONE_UP and bool(choose[1]),
+		"§3a: a pick alone did not read ◆ Choose — 1 waiting, an upgrade, alone (corner '%s', badge '%s')" % [corner.get(1, ""), badge.get(1, "")])
+	ok(String(corner.get(2, "")) == "↑2" and String(badge.get(2, "")) == ONE_UP and bool(choose[2]),
 		"§3a: a holding and a pick did not each read as itself (corner '%s', badge '%s')" % [corner.get(2, ""), badge.get(2, "")])
-	ok(String(corner.get(3, "")) == "↑1" and String(mark.get(3, "")) == "✦ 1",
-		"§3a: held upgrades beside a held rune did not read ↑1 and ✦ 1 (corner '%s', ✦ '%s')" % [corner.get(3, ""), mark.get(3, "")])
+	ok(String(corner.get(3, "")) == "↑1" and String(mark.get(3, "")) == "✦ 1 held, not worn" and not badge.has(3),
+		"§3a: held upgrades beside a held rune did not read ↑1 and ✦ 1 held, not worn (corner '%s', ✦ '%s')" % [corner.get(3, ""), mark.get(3, "")])
 	ok(stray.is_empty(), "§3a: ◆ marks something on the map that is not a pick waiting: %s" % [stray])
 	ok(corner.values().all(func(t): return not String(t).contains("◆") and not String(t).contains("✦")),
 		"§3a: a held-upgrade corner borrows a pick's or a rune's glyph: %s" % [corner.values()])
@@ -946,7 +960,7 @@ func _s3a_the_corner() -> void:
 		var font: Font = (corner_lb[3] as Label).get_theme_font("font")
 		var fs: int = (corner_lb[3] as Label).get_theme_font_size("font_size")
 		var txt_w: float = font.get_string_size(String(corner[3]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var mr: Rect2 = (mark_btn[3] as Button).get_global_rect()
+		var mr: Rect2 = (mark_btn[3] as Control).get_global_rect()
 		var drawn := Rect2(cr.end.x - txt_w, cr.position.y, txt_w, cr.size.y)
 		ok(not drawn.intersects(mr), "§3a: the ↑ corner's text (%s) runs into the ✦ mark (%s)" % [drawn, mr])
 		var widest: float = font.get_string_size("↑%d" % 12, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

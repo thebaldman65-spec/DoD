@@ -13,6 +13,14 @@
 #       class's runes, three more worn: the list scrolls, Close does not move, the
 #       other class's rune is not listed, and the last row's
 #       button can be scrolled wholly into view
+#       BATCH LJ — THE POUCH IS THE HERO WINDOW'S RUNES TAB: the same walk opens it
+#       (`_open_rune_panel`), and a rune's row is a TILE now (meta `hero_tile`, its
+#       name). Nothing scrolls: Close (meta `hero_close`) is on the screen at one
+#       place and closes the window; every rune he holds has its tile, its words
+#       drawn at the tile's one size, cut to the tile at a word where they outrun
+#       it and read whole on its hover; every tile inside the screen and none over
+#       another; the toggle is the tile itself (`_toggle_engine`, worn: off; held:
+#       on); and the full holding's last tile and its Drop are wholly on the screen
 #   §2  THE PEDDLER — four offers, three deals (every seat's longest ordinary rune,
 #       his class's shortest engine rule, his class's longest): no offer overlaps
 #       another, every Buy button is inside the one scroller and can be scrolled
@@ -27,13 +35,16 @@
 #       door or the boss pick's under the engine, the engine dropped through the
 #       pouch's door: kept (in the bag since HK), still carried, its slot still counted, not seated, the
 #       fight runs, the sheet and the Kit panel say why, the save carries it; the
-#       engine slotted again: seated again
+#       engine slotted again: seated again (BATCH LJ — the kit preview and the Kit
+#       panel are the hero window's Abilities tab, read-only and editable: a card
+#       that sits out is ONE tile whose words are the sentence and whose hover is it)
 #   §4  THE BASELINE — Fireball and Frostbolt at Magic Missiles' cost, cooldown and
 #       initiative, Aimed Shot at Powershot's, and nothing else of theirs moved
 #   §5  THE PLAYER'S FILES, AS THEY WERE
 #
 # ── EVERY NEGATIVE ANCHOR HAS ITS POSITIVE ARM ───────────────────────────────
-# Close outside every scroller, beside every rule inside one; no Buy under Leave,
+# Close outside every scroller, beside every rule inside one (BATCH LJ: beside every
+# rule on its own tile, inside the screen, in a window with no scroller); no Buy under Leave,
 # beside every Buy reachable and pressed; a row refused bare, beside the same row
 # opened by its engine; a card that sits out not on the bar, beside a card of the
 # same class seated in the same fight and the row seated again once the engine
@@ -282,6 +293,111 @@ func _label_with(n: Node, needle: String) -> Label:
 	return null
 
 
+# ── BATCH LJ §2 — THE HERO WINDOW'S TILES ───────────────────────────────────
+# A rune or a card in the window is a tile — a Button where it can be pressed, a Panel where it cannot — marked by the
+# game with `hero_tile` (its name, a card's with its ↑ when an upgrade landed); a control is found by that meta, or by
+# its binding, never by its words.
+func _with_meta(n: Node, key: String) -> Array:
+	var out: Array = []
+	_collect_meta(n, key, out)
+	return out
+
+
+func _collect_meta(n: Node, key: String, out: Array) -> void:
+	if n == null or n.is_queued_for_deletion():
+		return
+	if n.has_meta(key):
+		out.append(n)
+	for c in n.get_children():
+		_collect_meta(c, key, out)
+
+
+func _tiles_named(n: Node, nm: String) -> Array:
+	return _with_meta(n, "hero_tile").filter(func(t): return String((t as Node).get_meta("hero_tile")) == nm)
+
+
+func _tile_named(n: Node, nm: String) -> Control:
+	var ts: Array = _tiles_named(n, nm)
+	return ts[0] if not ts.is_empty() else null
+
+
+func _meta_button(n: Node, key: String) -> Button:
+	for b in _with_meta(n, key):
+		if b is Button:
+			return b
+	return null
+
+
+# The label a tile draws its text in: the one that wraps (the name above it is cut to one line).
+func _tile_desc(t: Node) -> Label:
+	if t == null:
+		return null
+	for c in t.get_children():
+		if c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+			return c
+	return null
+
+
+# Whether a tile's words are `whole` — flattened, as the tile lays it — or `whole` cut at a word with an ellipsis where it
+# outran the tile's lines (the window's `_pk_clip`), and so read whole on the tile's hover.
+func _cut_of(shown: String, whole: String) -> bool:
+	var flat := whole.replace("\n", " ")
+	if shown == flat:
+		return true
+	if not shown.ends_with("…"):
+		return false
+	var head := shown.trim_suffix("…")
+	return head != "" and flat.begins_with(head + " ")
+
+
+const SCREEN := Rect2(0, 0, 1280, 720)
+
+
+# Where a tile's words are DRAWN: from the label's top, its width, as tall as its wrapped lines. **Not the label's own
+# rect**, which a label given its words before its width keeps a character wide and that tall (2,068 to 4,424 px in a
+# 95 or 103 px tile, measured while `_hw_tile` did so; it sizes the label first now), while what it draws is the cut
+# text's few lines at the top: the label's minimum height, read at the width it has now, is the drawn foot.
+func _drawn(d: Label) -> Rect2:
+	return Rect2(d.global_position, Vector2(d.size.x, d.get_minimum_size().y))
+
+
+# The rect of a label's last drawn line, laid out as the label lays it (its font and size, its width, word-smart breaks,
+# its line spacing) — for the record of what a tile's button covers, never an assertion.
+func _last_line_rect(d: Label) -> Rect2:
+	var tp := TextParagraph.new()
+	tp.add_string(String(d.text), d.get_theme_font("font"), d.get_theme_font_size("font_size"))
+	tp.width = d.size.x
+	tp.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	var n := tp.get_line_count()
+	if n == 0:
+		return Rect2()
+	var y := 0.0
+	var spacing := float(d.get_theme_constant("line_spacing"))
+	for i in n - 1:
+		y += tp.get_line_size(i).y + spacing
+	return Rect2(d.global_position + Vector2(0, y), Vector2(tp.get_line_width(n - 1), tp.get_line_size(n - 1).y))
+
+
+# The tile's words drawn inside the tile, and the tile inside the screen.
+func _on_tile(t: Control, d: Label) -> bool:
+	return t != null and d != null and SCREEN.encloses(t.get_global_rect()) \
+		and t.get_global_rect().encloses(_drawn(d))
+
+
+# What is wrong with a window's layout: a tile or an empty slot off the screen, or two over each other.
+func _layout_faults(laid: Array) -> Array:
+	var out: Array = []
+	for a in laid.size():
+		var ra: Rect2 = (laid[a] as Control).get_global_rect()
+		if not SCREEN.encloses(ra):
+			out.append("%s off the screen at %s" % [String((laid[a] as Node).get_meta("hero_tile", "an empty slot")), str(ra)])
+		for b in range(a + 1, laid.size()):
+			if ra.intersects((laid[b] as Control).get_global_rect()):
+				out.append("%s over %s" % [String((laid[a] as Node).get_meta("hero_tile", "an empty slot")),
+					String((laid[b] as Node).get_meta("hero_tile", "an empty slot"))])
+	return out
+
+
 func _close_overlays(mp: Node) -> void:
 	for c in mp.get_children():
 		if c is Control and c.z_index == 60:
@@ -404,10 +520,11 @@ func _s1_the_pouch() -> void:
 	var closed := 0
 	var sat_rows := 0
 	var scrolled: Array = []
-	var scrolled_open: Array = []
+	var cut_all := 0
+	var tiles_all := 0
+	var least_room := ["", 9999]
 	var worst := {"alone": ["", 0, 0], "pair": ["", 0, 0], "triple": ["", 0, 0], "set": ["", 0, 0], "six": ["", 0, 0]}
 	var want_sat := 0
-	var scroll_h := 0
 	# **BATCH HK — THE SAME RUNES TO HAND, HELD WHERE THE GAME HOLDS THEM NOW.** HEAD
 	# kept the four unslotted engines, and the ordinary rune, on the hero; since HK a
 	# rune nobody wears is in the bag, and the pouch lists the bag's runes he may wear
@@ -453,9 +570,12 @@ func _s1_the_pouch() -> void:
 			# BATCH IN §4 — THE PICK, NAMED (IM §0.8): the ordinary rune is his class's longest; the label says which.
 			var label := "%s, %s" % [c[0], "the pouch empty" if ordinary == "" \
 				else "one ordinary rune (%s, his class's longest)" % String(Runes.config(_longest_ordinary(String(c[1]))).get("name", "?"))]
+			# BATCH LJ §2 — THE POUCH IS THE HERO WINDOW, OPENED ON ITS RUNES TAB by the same door, and its Close is
+			# the button the game marks `hero_close`.
 			var ov: Node = Gate.overlay(mp, 60)
-			var close: Button = _button(ov, "Close") if ov != null else null
-			ok(close != null, "§1: %s — the pouch drew no Close button" % label)
+			var close: Button = _meta_button(ov, "hero_close") if ov != null else null
+			ok(close != null and ov.has_meta("hero_window") and String(ov.get_meta("tab", "")) == "runes",
+				"§1: %s — the hero window drew no Close button, or did not open on its Runes tab" % label)
 			if close == null:
 				continue
 			seen += 1
@@ -474,59 +594,72 @@ func _s1_the_pouch() -> void:
 			# the ordinary rows' own shape (GX §1, ruled for this pairing). What this
 			# arm measures is unchanged: the text the row carries is drawn whole, at
 			# its size, inside the scroller, with Close where it was.
-			var eng_h := 0.0
+			# **BATCH LJ §2 — A ROW IS A TILE, AND NOTHING SCROLLS.** Each rune he holds is ONE tile (meta `hero_tile`,
+			# its name): its words are the rule — or, sitting out, the sentence — at the tile's one size (11, every tile,
+			# whatever its length, none shrunk to fit it; 12 until LJ, GT §1 overturned here in part), cut at a word where
+			# they outrun the tile's lines; the WHOLE text is the tile's hover; and the words are drawn inside the tile, the
+			# tile inside the screen. The arm asks every rule reachable, whole on hover, where Close cannot be pushed.
 			var sat_out: Array = _run.sitting_out_rune_names(_run.party[idx])
+			var cut := 0
 			for er in held + bagged:
-				var l: Label = _label_with(ov, String(er["name"]) + " — ")
+				var t: Control = _tile_named(ov, String(er["name"]))
 				var want_text: String = Runes.shown_desc(er)
-				if sat_out.has(String(er["name"])) and held.has(er):
-					want_text = _run.rune_sits_out_note(String(er["id"]),
-						_run.held_engines(_run.party[idx])).replace("\n", " ")
-					sat_rows += 1
+				var sits: bool = sat_out.has(String(er["name"])) and held.has(er)
+				if sits:
+					want_text = _run.rune_sits_out_note(String(er["id"]), _run.held_engines(_run.party[idx]))
+				var d: Label = _tile_desc(t)
 				# BATCH IA §3 — A ROW SAYS NO STATE: the section it stands in says it (HK's
 				# *(in the bag)* and HR's *(held)* went with the sections), so a held row ends
 				# on its rule as a slotted one does.
-				ok(l != null and String(l.text).ends_with(" — " + want_text),
-					"§1: %s — %s's %s is not drawn whole" % [label, er["id"],
-						"sits-out sentence" if sat_out.has(String(er["name"])) else "rule"])
-				if l == null:
+				var says: bool = d != null and _cut_of(String(d.text), want_text) \
+					and String(t.tooltip_text).contains(want_text)
+				if sits and says:
+					sat_rows += 1
+				ok(says, "§1: %s — %s's %s is not on its tile, or not read whole on its hover (%s)" % [label, er["id"],
+					"sits-out sentence" if sat_out.has(String(er["name"])) else "rule",
+					"no tile" if t == null else String(d.text if d != null else "no words").left(60)])
+				if d == null:
 					continue
-				ok(l.get_theme_font_size("font_size") == 12,
-					"§1: %s — %s's rule is drawn at size %d, not 12 — the text was shrunk" % [
-						label, er["id"], l.get_theme_font_size("font_size")])
-				ok(_inside_scroll(l), "§1: %s — %s's rule is drawn outside the scroller, where it can push Close" % [
-					label, er["id"]])
-				if l.get_parent() is Control:
-					eng_h += (l.get_parent() as Control).size.y
+				tiles_all += 1
+				if String(d.text) != want_text.replace("\n", " "):
+					cut += 1
+				ok(d.get_theme_font_size("font_size") == 11,
+					"§1: %s — %s's rule is drawn at size %d, not 11 — the text was shrunk" % [
+						label, er["id"], d.get_theme_font_size("font_size")])
+				ok(_on_tile(t, d), "§1: %s — %s's rule runs outside its tile (%d lines drawn at %s in %s), or the tile is off the screen" % [
+					label, er["id"], d.get_line_count(), str(_drawn(d)), str(t.get_global_rect())])
+				var room := int(t.get_global_rect().end.y - _drawn(d).end.y)
+				if room < int(least_room[1]):
+					least_room = ["%s in %s (%d lines)" % [er["id"], label, d.get_line_count()], room]
+			cut_all += cut
+			# **BATCH LJ §2 — THE WINDOW HAS NO SCROLLER (INVERTED: HEAD asserted the pouch had one).** The scroller's
+			# job — the longest text cannot push Close away — is the tiles' now: a fixed slot per slot (an empty one a
+			# `hero_slot_empty` panel), the text cut to its tile and read whole on hover. So the window holds no
+			# scroller, its tiles are exactly the runes he holds, and an empty slot is drawn for every slot not worn.
 			var sc: ScrollContainer = _first_scroll(ov)
-			ok(sc != null and sc.get_child_count() == 1, "§1: %s — the pouch has no scroller" % label)
-			if sc != null and sc.get_child_count() == 1:
-				var content_h := (sc.get_child(0) as Control).get_combined_minimum_size().y
-				scroll_h = int(sc.size.y)
-				if content_h > sc.size.y + 0.5:
-					# BATCH IA §3 — A SIX WITH A CORE SLOT EMPTY MAY SCROLL, and only it among
-					# these: the panel already spans the screen (`POUCH_RECT`), so where its
-					# empty slots' rows push the list past the room it has, the longest
-					# genuinely cannot fit — GT §1's scroll, Close pinned (asserted above for
-					# every configuration). Every slot filled, nothing scrolls, as at HEAD.
-					if String(c[3]) == "six" and slots_n < cap:
-						scrolled_open.append("%s %d px" % [label, int(content_h)])
-					else:
-						scrolled.append(label)
-				var kind := String(c[3])
-				if ordinary == "" and eng_h > float(worst[kind][1]):
-					worst[kind] = [String(c[0]), int(eng_h), int(content_h)]
+			var tiles: Array = _with_meta(ov, "hero_tile")
+			var empties: Array = _with_meta(ov, "hero_slot_empty")
+			var want_empty: int = (cap - held.size()) + int(_run.rune_slots())
+			ok(sc == null and tiles.size() == held.size() + bagged.size() and empties.size() == want_empty,
+				"§1: %s — the hero window holds a scroller (%s), or %d tiles for %d runes, or %d empty slots for %d" % [
+					label, sc != null, tiles.size(), held.size() + bagged.size(), empties.size(), want_empty])
+			var faults: Array = _layout_faults(tiles + empties)
+			if not faults.is_empty():
+				scrolled.append("%s (%s)" % [label, faults[0]])
+			var kind := String(c[3])
+			if ordinary == "" and cut > int(worst[kind][1]):
+				worst[kind] = [String(c[0]), cut, held.size() + bagged.size()]
 			# THE PLAYER LEAVES, THROUGH THE BUTTON.
 			close.emit_signal("pressed")
 			await Gate.frames(self, 2)
 			var gone: bool = Gate.overlay(mp, 60) == null and int(mp._rune_panel_for) == -1
-			ok(gone, "§1: %s — pressing Close did not close the pouch" % label)
+			ok(gone, "§1: %s — pressing Close did not close the hero window" % label)
 			if gone:
 				closed += 1
-	ok(scrolled.is_empty(), "§1: the text scrolls for %d configurations, first %s — the pouch is not sized to its longest" % [
+	ok(scrolled.is_empty(), "§1: the tiles run off the screen or over each other for %d configurations, first %s — the window is not sized to its longest" % [
 		scrolled.size(), str(scrolled.slice(0, 3))])
-	print("    [record] a six with a core slot empty scrolls in %d of %d, Close pinned in each — %s" % [
-		scrolled_open.size(), 2 * cap * SEATS.size(), ", ".join(PackedStringArray(scrolled_open))])
+	print("    [record] nothing scrolls (BATCH LJ §2): %d rune tiles drawn over the walk, %d of them cut to their tile at a word and read whole on hover, Close pinned in each; the least room under a tile's words %d px — %s" % [
+		tiles_all, cut_all, int(least_room[1]), least_room[0]])
 	var ord_pick := "the ordinary rune each class's one-rune arm held, his class's longest by its authored desc length: %s" % str(
 		SEATS.map(func(k): return "%s=%s" % [k, String(Runes.config(_longest_ordinary(String(k))).get("name", "?"))]))
 	ok(seen == 2 * configs.size() and closed == 2 * configs.size(),
@@ -535,15 +668,19 @@ func _s1_the_pouch() -> void:
 	# the Beastmaster beside the Rune of the Sharpshooter, wherever both are slotted —
 	# one pair, and since IA four triples and the Hunter's six with two or three slotted
 	# (its first two slots) — in both pouches, counted off the walk (`want_sat`). Fewer
-	# is a tell gone missing; more is a tell drawn on an engine that pays.
+	# is a tell gone missing; more is a tell drawn on an engine that pays. (BATCH LJ §2:
+	# counted where the tile DREW it — its words and its hover — not where it was owed.)
 	ok(sat_rows == want_sat and want_sat >= 4,
 		"§1: %d engine rows drew the sits-out sentence — the Pack Bond pairing is slotted in %d" % [sat_rows, want_sat])
 	print("    Close at %s in all %d configurations; pressed shut in %d" % [str(pinned), seen, closed])
 	for kind2 in ["alone", "pair", "triple", "six"]:
-		print("    the longest %s: %s — its rules %d px, the list %d px in a %d px scroller" % [
-			kind2, worst[kind2][0], worst[kind2][1], worst[kind2][2], scroll_h])
+		print("    the most cut %s: %s — %d of its %d tiles cut their text to the tile, read whole on hover" % [
+			kind2, worst[kind2][0], worst[kind2][1], worst[kind2][2]])
 	# A TOGGLE RE-OPENS THE POUCH, AND CLOSE COMES BACK WHERE IT WAS — driven
 	# through the Unequip button on the longest pair, then Equip back.
+	# **BATCH LJ §2 — THE TILE IS THE TOGGLE.** There is no Equip or Unequip button: the worn tile is bound
+	# `_toggle_engine(idx, row, overlay)` and takes the rune off; the held tile is bound the same and puts it on
+	# (a held tile carries its Drop, a worn one none). Found by the binding, as HEAD's button was.
 	var hunt := SEATS.find("hunter")
 	var pair: Array = []
 	for rid in ["engine_beastmaster", "engine_sharpshooter"]:
@@ -557,7 +694,8 @@ func _s1_the_pouch() -> void:
 	# engine goes into the bag and its row moves below what he still has slotted, so
 	# the Equip that brings it back is on the bag's row, not on row 0: HEAD pressed
 	# row 0 twice, unslotting the Sharpshooter's too, and then read an empty list.
-	for want in ["Unequip", "Equip"]:
+	var bm_name := String(Runes.config("engine_beastmaster").get("name", ""))
+	for want in ["take off", "wear"]:
 		_close_overlays(mp)
 		await Gate.frames(self, 2)
 		mp._open_rune_panel(hunt)
@@ -569,23 +707,27 @@ func _s1_the_pouch() -> void:
 			if String((erows[ri]["rune"] as Dictionary).get("id", "")) == "engine_beastmaster":
 				at = ri
 		var tb: Button = Gate.bound_button(ov2, "_toggle_engine", [hunt, at, ov2]) if at >= 0 else null
-		ok(tb != null and String(tb.text) == want,
-			"§1: no %s button on the Rune of the Beastmaster's engine row (row %d)" % [want, at])
+		var worn_now: bool = at >= 0 and bool(erows[at]["worn"])
+		var drop_n: int = _with_meta(tb, "held_drop").size() if tb != null else -1
+		ok(tb != null and String(tb.get_meta("hero_tile", "")) == bm_name and worn_now == (want == "take off")
+				and drop_n == (0 if want == "take off" else 1),
+			"§1: no tile to %s the Rune of the Beastmaster on its engine row (row %d; worn %s, %d Drop)" % [
+				want, at, worn_now, drop_n])
 		if tb == null:
 			continue
 		tb.emit_signal("pressed")
 		await Gate.frames(self, 3)
 		var ov3: Node = Gate.overlay(mp, 60)
-		var close2: Button = _button(ov3, "Close") if ov3 != null else null
-		ok(close2 != null and close2.get_global_rect() == pinned,
-			"§1: after %s the re-opened pouch puts Close at %s" % [want,
+		var close2: Button = _meta_button(ov3, "hero_close") if ov3 != null else null
+		ok(close2 != null and close2.get_global_rect() == pinned and String(ov3.get_meta("tab", "")) == "runes",
+			"§1: after a click to %s it, the re-opened window puts Close at %s" % [want,
 				str(close2.get_global_rect()) if close2 != null else "nowhere"])
 		var slotted: bool = Runes.held_engines(_run.party[hunt]).has("pack")
 		# BATCH HR §1 — an unslotted engine stays on him, unworn (HK: into the bag).
 		var in_bag: bool = (_run.party[hunt]["engines"] as Array).any(func(r): return String((r as Dictionary).get("id", "")) == "engine_beastmaster" and not bool((r as Dictionary).get("equipped", false)))
-		ok(slotted == (want == "Equip") and in_bag == (want == "Unequip")
+		ok(slotted == (want == "wear") and in_bag == (want == "take off")
 				and Runes.held_engines(_run.party[hunt]).has("lethal_aim"),
-			"§1: %s did not move the engine's slot (slotted %s, held %s, the Sharpshooter's %s)" % [
+			"§1: a click to %s it did not move the engine's slot (slotted %s, held %s, the Sharpshooter's %s)" % [
 				want, slotted, in_bag, Runes.held_engines(_run.party[hunt]).has("lethal_aim")])
 	_close_overlays(mp)
 	_run.party[hunt]["engines"] = []
@@ -621,8 +763,16 @@ func _s1_the_pouch() -> void:
 # panel draws an empty core slot as a row, so with the holding full the list is longest
 # with none slotted — six cores held beside two ordinary runes — and the arm runs once a
 # slot count, none to `Run.ENGINE_SLOTS`, each with the same assertions.
+#
+# **BATCH LJ §2 — THE HERO WINDOW, AND NOTHING SCROLLS.** The full holding is drawn as tiles — three core slots, three
+# rune slots and the eight held, four a row (a ninth would page, `HW_HELD_PAGE`; eight is the cap, so none does) — so
+# the arms ask the same things of that: Close where it always is; every rune of his on its tile, at its size, inside it,
+# read whole on hover; no tile for a rune he may not wear; a tile button per rune and a Drop per held one; and the last
+# tile and its Drop wholly on the screen, no tile over another, an empty slot for every slot not worn.
 func _s1_a_bag_of_twenty(mp: Node, pinned: Rect2, slots_n: int) -> void:
 	var tall := []
+	var under_drop: Array = []
+	var held_tiles := 0
 	for key in SEATS:
 		var idx := SEATS.find(key)
 		var six := _six(key)
@@ -675,62 +825,84 @@ func _s1_a_bag_of_twenty(mp: Node, pinned: Rect2, slots_n: int) -> void:
 				and not others.is_empty(),
 			"§1: %s — his holding is not full (%d), or the bag holds no other class's rune (%d) for the stray arm to find" % [
 				label, _run.held_count(_run.party[idx]), others.size()])
+		# BATCH LJ §2 — THE HERO WINDOW'S RUNES TAB: Close by its meta, each rune by its tile (see the walk above).
 		var ov: Node = Gate.overlay(mp, 60)
-		var close: Button = _button(ov, "Close") if ov != null else null
+		var close: Button = _meta_button(ov, "hero_close") if ov != null else null
 		ok(close != null and close.get_global_rect() == pinned and not _inside_scroll(close),
 			"§1: %s — Close is not where it always is, outside the scroller (%s)" % [label,
 				str(close.get_global_rect()) if close != null else "none"])
 		var sat_out: Array = _run.sitting_out_rune_names(_run.party[idx])
 		var whole := 0
 		for er in slotted + worn + bagged:
-			var l: Label = _label_with(ov, String(er["name"]) + " — ") if ov != null else null
+			var t: Control = _tile_named(ov, String(er["name"])) if ov != null else null
 			var want_text: String = Runes.shown_desc(er)
 			if sat_out.has(String(er["name"])) and not bagged.has(er):
 				want_text = (_run.rune_sits_out_note(String(er["id"]), _run.held_engines(_run.party[idx]))
 					if Runes.is_engine_rune(String(er["id"])) else
 					_run.rune_sits_out_note(String(er["id"]), _run.held_engines(_run.party[idx]),
-						_run.worn_rune_ids(_run.party[idx]))).replace("\n", " ")
-			# BATCH IA §3 — no row says its state: its section does.
-			if l != null and String(l.text).ends_with(" — " + want_text) \
-					and l.get_theme_font_size("font_size") == 12 and _inside_scroll(l):
+						_run.worn_rune_ids(_run.party[idx])))
+			# BATCH IA §3 — no row says its state: its section does. BATCH LJ §2 — a tile: its words the rule, cut at a word
+			# to the tile, at the tile's one size, inside the tile and the screen, and the whole on its hover.
+			var d: Label = _tile_desc(t)
+			if d != null and _cut_of(String(d.text), want_text) and String(t.tooltip_text).contains(want_text) \
+					and d.get_theme_font_size("font_size") == 11 and _on_tile(t, d):
 				whole += 1
 		ok(whole == slotted.size() + worn.size() + bagged.size(),
-			"§1: %s — %d of %d rows drawn whole, at their size, in the scroller" % [
+			"§1: %s — %d of %d runes drawn on their tile, at its size, inside it, and read whole on hover" % [
 				label, whole, slotted.size() + worn.size() + bagged.size()])
-		var strays: Array = others.filter(func(o): return _label_with(ov, String(o["name"]) + " — ") != null) \
+		var strays: Array = others.filter(func(o): return _tile_named(ov, String(o["name"])) != null) \
 			if ov != null else []
-		ok(strays.is_empty(), "§1: %s — his pouch lists %d rune(s) he may not wear (%s)" % [
+		ok(strays.is_empty(), "§1: %s — his window lists %d rune(s) he may not wear (%s)" % [
 			label, strays.size(), str(strays.map(func(o): return o["id"]))])
-		var sc: ScrollContainer = _first_scroll(ov) if ov != null else null
-		var btns: Array = []
-		if sc != null:
-			Gate.buttons(sc, btns)
-		# HR §1 — a held row carries its toggle and its Drop: two buttons a row.
-		ok(sc != null and btns.size() == slotted.size() + worn.size() + 2 * bagged.size(),
-			"§1: %s — %d row buttons in the scroller for %d rows (%d of them held, each with a Drop)" % [label, btns.size(),
-				slotted.size() + worn.size() + bagged.size(), bagged.size()])
-		if sc != null and not btns.is_empty():
-			var last: Button = btns[btns.size() - 1]
-			var last_pick := "%s on the '%s' row, the last button the scroller draws" % [String(last.text), ", ".join(PackedStringArray(
-				last.get_parent().get_children().filter(func(ch): return ch is Label).map(
-					func(ch): return String((ch as Label).text).get_slice(" — ", 0))))]
-			sc.ensure_control_visible(last)
-			await Gate.frames(self, 2)
-			ok(sc.get_global_rect().encloses(last.get_global_rect()),
-				("§1: %s — the last row's %s cannot be scrolled wholly into view (%s in %s)" % [
-					label, String(last.text), str(last.get_global_rect()), str(sc.get_global_rect())]) + " — %s" % last_pick)
-			var content_h := (sc.get_child(0) as Control).get_combined_minimum_size().y
-			tall.append("%s (%d rows) %d px in %d" % [key, btns.size(), int(content_h), int(sc.size.y)])
+		# HR §1 — a held row carries its toggle and its Drop: two buttons a row. BATCH LJ §2 — the toggle is the tile (a
+		# Button, every rune of his, since the window is not read-only) and the Drop a button on the held tile (`held_drop`).
+		var tiles: Array = _with_meta(ov, "hero_tile") if ov != null else []
+		var tile_btns: Array = tiles.filter(func(x): return x is Button)
+		var drops: Array = _with_meta(ov, "held_drop").filter(func(x): return x is Button) if ov != null else []
+		ok(tile_btns.size() == slotted.size() + worn.size() + bagged.size() and drops.size() == bagged.size(),
+			"§1: %s — %d tile buttons in the window for %d runes, and %d Drops for the %d held" % [label, tile_btns.size(),
+				slotted.size() + worn.size() + bagged.size(), drops.size(), bagged.size()])
+		# THE LAST ROW'S BUTTON, WHOLLY IN VIEW — BATCH LJ §2: nothing scrolls, so the last tile the window draws, and its
+		# Drop, are wholly on the screen and the Drop inside its tile; no tile or empty slot runs off the screen or over
+		# another, and an empty slot is drawn for each slot not worn.
+		var empties: Array = _with_meta(ov, "hero_slot_empty") if ov != null else []
+		var want_empty: int = (int(_run.ENGINE_SLOTS) - slotted.size()) + (int(_run.rune_slots()) - worn.size())
+		var faults: Array = _layout_faults(tiles + empties)
+		if not tile_btns.is_empty():
+			var last: Button = tile_btns[tile_btns.size() - 1]
+			var last_drops: Array = _with_meta(last, "held_drop")
+			var last_drop: Control = last_drops[0] if not last_drops.is_empty() else null
+			var last_pick := "%s, the last tile the window draws" % String(last.get_meta("hero_tile", ""))
+			ok(SCREEN.encloses(last.get_global_rect()) and last_drop != null
+					and last.get_global_rect().encloses(last_drop.get_global_rect())
+					and faults.is_empty() and empties.size() == want_empty,
+				("§1: %s — the last tile, or its Drop, is not wholly on the screen (%s, Drop %s), or the tiles fault (%s), or %d empty slots for %d" % [
+					label, str(last.get_global_rect()), str(last_drop.get_global_rect()) if last_drop != null else "none",
+					str(faults.slice(0, 2)), empties.size(), want_empty]) + " — %s" % last_pick)
+			tall.append("%s (%d tiles) the last ends at %d of 720" % [key, tile_btns.size(), int(last.get_global_rect().end.y)])
+		# [record] — A HELD TILE'S WORDS AND ITS DROP: measured, not asserted (no gate asked it before LJ). Where the cut
+		# text's last line reaches under the Drop button, the button covers the end of the words.
+		for hb in drops:
+			var ht: Control = (hb as Node).get_parent()
+			held_tiles += 1
+			var hd: Label = _tile_desc(ht)
+			if hd != null and _last_line_rect(hd).intersects((hb as Control).get_global_rect()):
+				under_drop.append(String(ht.get_meta("hero_tile", "")))
+				if under_drop.size() == 1:
+					under_drop[0] += " — its %d lines' last at %s, `%s`, the Drop at %s" % [hd.get_line_count(),
+						str(_last_line_rect(hd)), String(hd.text).right(24), str((hb as Control).get_global_rect())]
 		if close != null:
 			close.emit_signal("pressed")
 			await Gate.frames(self, 2)
 			ok(Gate.overlay(mp, 60) == null and int(mp._rune_panel_for) == -1,
-				"§1: %s — pressing Close did not close the pouch" % label)
+				"§1: %s — pressing Close did not close the hero window" % label)
 		_run.party[idx]["engines"] = []
 		_run.party[idx]["runes"] = []
 		_run.rune_bag = []
-	print("    eight held beside three worn and %d of %d core slots filled — the list scrolls, Close stays: %s" % [
+	print("    eight held beside three worn and %d of %d core slots filled — nothing scrolls, Close stays: %s" % [
 		slots_n, int(_run.ENGINE_SLOTS), ", ".join(PackedStringArray(tall))])
+	print("    [record] %d of %d held tiles draw their words' last line under their Drop button%s" % [
+		under_drop.size(), held_tiles, "" if under_drop.is_empty() else ": " + ", ".join(PackedStringArray(under_drop))])
 
 
 # ── §2 — THE PEDDLER ────────────────────────────────────────────────────────
@@ -1172,33 +1344,43 @@ func _screens_say_why(pid: String, seat: int, rows: Array, undone: Array = []) -
 	var rune_name := String(Runes.config(Runes.engine_rune_id(pid))["name"])
 	# THE KIT PREVIEW — the read-only list of what he carries, which says a card sits out with its
 	# reason on the line itself. The hero sheet was this surface until IH §3 took the cards off it.
+	# **BATCH LJ §2 — THE KIT PREVIEW IS THE HERO WINDOW, READ-ONLY** (`_open_kit_preview`, z 90, meta `hero_window_ro`),
+	# opened on its Abilities tab. A carried card is ONE tile (meta `hero_tile`, its name): a card that sits out draws the
+	# sentence (`Run.sits_out_note`) as its words, cut at a word to the tile, and its hover IS the sentence, which names
+	# the rune that brings it back; a seated card draws its own text. "Not also as a card the fight will seat" is: one
+	# tile for the card, and that one the sentence's.
 	change_scene_to_file("res://scenes/map.tscn")
 	await Gate.frames(self, 8)
 	var kp: Node = current_scene.call("_open_kit_preview", seat)
 	await Gate.frames(self, 3)
-	var kp_labels: Array = []
-	_labels(kp, kp_labels)
+	ok(kp != null and kp.has_meta("hero_window_ro") and String(kp.get_meta("tab", "")) == "abilities",
+		"§3 %s: the kit preview is not the read-only hero window on its Abilities tab" % pid)
 	for card in rows:
-		var chip: Label = _label_with(kp, "%s — sits out" % card)
+		var named: Array = _tiles_named(kp, String(card))
+		var chip: Control = named[0] if not named.is_empty() else null
+		var d: Label = _tile_desc(chip)
 		var tip := String(chip.tooltip_text) if chip != null else ""
-		ok(chip != null and tip == _run.sits_out_note(String(card)) and tip.contains(rune_name),
+		var note := String(_run.sits_out_note(String(card)))
+		ok(chip != null and d != null and _cut_of(String(d.text), note) and tip == note and tip.contains(rune_name),
 			"§3 %s: the kit preview does not show %s sitting out with its reason (%s)" % [pid, card, tip])
 		# AND NOT ALSO AS A CARD THE FIGHT WILL SEAT: a seated line reads the name, or the name and
-		# its cost, with no "sits out".
-		var as_seated := kp_labels.filter(func(l):
-			var t := String((l as Label).text).strip_edges()
-			return t == String(card) or t.begins_with(String(card) + "  ("))
-		ok(as_seated.is_empty(), "§3 %s: the kit preview also shows %s as a seated card" % [pid, card])
-	# BATCH HF §7 — AN UNDONE ROW IS SHOWN SEATED, AND NOT AS SITTING OUT.
+		# its cost, with no "sits out". (BATCH LJ §2: a second tile of the card would be that line.)
+		ok(named.size() <= 1, "§3 %s: the kit preview also shows %s as a seated card" % [pid, card])
+	# BATCH HF §7 — AN UNDONE ROW IS SHOWN SEATED, AND NOT AS SITTING OUT. (BATCH LJ §2: its one tile draws its own text.)
 	for cardu in undone:
-		var as_seated_u := kp_labels.filter(func(l):
-			var t := String((l as Label).text).strip_edges()
-			return t == String(cardu) or t.begins_with(String(cardu) + "  ("))
-		ok(_label_with(kp, "%s — sits out" % cardu) == null and not as_seated_u.is_empty(),
+		var tu: Array = _tiles_named(kp, String(cardu))
+		var du: Label = _tile_desc(tu[0]) if tu.size() == 1 else null
+		var abu: Ability = Classes.pool_ability(String(cardu))
+		var own := Classes.resolve_values(abu.description) if abu != null else ""
+		ok(du != null and own != "" and _cut_of(String(du.text), own)
+				and String((tu[0] as Control).tooltip_text) != String(_run.sits_out_note(String(cardu))),
 			"§3 %s: the kit preview does not show %s as a seated card with the engine dropped" % [pid, cardu])
-	kp.queue_free()
+	if kp != null:
+		kp.queue_free()
 	await Gate.frames(self, 1)
 	# THE KIT PANEL ON THE MAP.
+	# **BATCH LJ §2 — THE HERO WINDOW, EDITABLE, ON ITS ABILITIES TAB** (`_open_loadout_panel`): a carried card's tile is a
+	# Button bound `_toggle_loadout(seat, card, overlay)` (a click benches it), found by that binding.
 	change_scene_to_file("res://scenes/map.tscn")
 	await Gate.frames(self, 8)
 	var mp: Node = current_scene
@@ -1210,15 +1392,22 @@ func _screens_say_why(pid: String, seat: int, rows: Array, undone: Array = []) -
 	# BATCH IF §3 — the Kit panel is sectioned and a carried card's row is its name under CARRIED, with no ✦
 	# (✦ names a rune): the needles read the row as it is drawn now.
 	for card2 in rows:
-		var l: Label = _label_with(ov, "%s — Sits out" % card2) if ov != null else null
-		ok(l != null and String(l.text).contains(rune_name),
+		var b: Button = Gate.bound_button(ov, "_toggle_loadout", [seat, String(card2), ov]) if ov != null else null
+		var d2: Label = _tile_desc(b)
+		var note2 := String(_run.sits_out_note(String(card2)))
+		ok(b != null and d2 != null and _cut_of(String(d2.text), note2) and String(b.tooltip_text).contains(note2)
+				and String(b.tooltip_text).contains(rune_name),
 			"§3 %s: the Kit panel does not say %s sits out, or which rune brings it back" % [pid, card2])
 	for cardu2 in undone:
 		# Carried and seated, the row reads its own text; sitting out, the sentence.
-		var lu: Label = _label_with(ov, "%s — " % cardu2) if ov != null else null
-		ok(lu != null and not String(lu.text).contains("Sits out"),
+		var bu: Button = Gate.bound_button(ov, "_toggle_loadout", [seat, String(cardu2), ov]) if ov != null else null
+		var du2: Label = _tile_desc(bu)
+		var abu2: Ability = Classes.pool_ability(String(cardu2))
+		var own2 := Classes.resolve_values(abu2.description) if abu2 != null else ""
+		ok(du2 != null and own2 != "" and _cut_of(String(du2.text), own2)
+				and not String(bu.tooltip_text).contains(String(_run.sits_out_note(String(cardu2)))),
 			"§3 %s: the Kit panel does not show %s carried and seated with the engine dropped — HF §7 undid its row (%s)" % [
-				pid, cardu2, String(lu.text) if lu != null else "no row"])
+				pid, cardu2, String(du2.text) if du2 != null else "no row"])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
 

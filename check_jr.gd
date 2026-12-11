@@ -115,13 +115,13 @@ const RARE_SPELLINGS := {"§N:N": ["§\\d+[a-z]?:\\d{2,}", 38], ":N:": ["(?<=[\\
 # A FENCED BLOCK IN A REPORT IS QUOTED OUTPUT (a grep's listing), kept as the tool printed it: the scan reads around it.
 # THE STATE's REPLACEMENTS, EACH A FILE, A FUNCTION (`` for a file-scope line) AND THE LINE IT QUOTES: each must stand there.
 # `Gate.fn_body` STRIPS COMMENTS, so a comment quoted inside a function is read at file scope ("" as its function).
+# RETIRED AT LJ §2, both halves gone together: `check_gx`'s two `_label_with` locates in `_s3_the_three_surfaces` and
+# `_s4b_the_panels_worst_case`, which find the rune's tile by its name since LJ, and the state's words for them (GY's item 3).
 const STATE_QUOTES := [
 	["check_ct_map.gd", "_process", "ok(lowest <= draft_top,", "ok(lowest <= draft_top,"],
 	["check_gp.gd", "", "because `hold_rune` slots an", "func _unslot_engines()"],
 	["check_gm.gd", "_s2_bound_cards", "ok(run.ability_slots_used(m_held) == run.ability_slots_used(m_drop) - freed", "ok(run.ability_slots_used(m_held) == run.ability_slots_used(m_drop) - freed"],
 	["check_gn.gd", "_s0_the_kit", "Classes.opening_kit(", "Classes.opening_kit"],
-	["check_gx.gd", "_s3_the_three_surfaces", "_label_with(ov, \"%s — %s\" % [rname, GT_HEAD])", "_s3_the_three_surfaces"],
-	["check_gx.gd", "_s4b_the_panels_worst_case", "_label_with(ov, \"%s — %s\" % [String(nm), GT_HEAD])", "_s4b_the_panels_worst_case"],
 	["test_batch_as.gd", "_live_boss", "if slot.get_child(0).tooltip_text.begins_with(boss.unit_name):", "if slot.get_child(0).tooltip_text.begins_with(boss.unit_name):"],
 	["check_ct_map.gd", "_process", "if n is Label and String(n.text).begins_with(\"THE DRAFT\"):", "if n is Label and String(n.text).begins_with(\"THE DRAFT\"):"],
 	["scripts/battle.gd", "_resolve", "if attacker.is_hero and attacker.has_engine(\"trapper\") \\", "if attacker.is_hero and attacker.has_engine(\"trapper\") \\"],

@@ -9,7 +9,9 @@
 #          unchanged, the name swept against every population the game holds, and
 #          a save holding either old name loading as today's
 #       b  the pouch's empty line, on the real screen, measured against the pouch,
-#          and not drawn for a hero who holds a core rune
+#          and not drawn for a hero who holds a core rune (BATCH LJ — the pouch is the
+#          hero window's Runes tab, which does not scroll: the line is measured
+#          against the empty core slot it is drawn in)
 #       c  and the confirmations took their markers off (Guard Change's row)
 #   §3  THE CENSUS — what a crest payload can write, each answer driven:
 #       a  the stat fields: the door, the population, a drive of each shape
@@ -447,14 +449,30 @@ func _s2b_the_empty_pouch() -> void:
 	var lbl: Label = _label_with(ov, POUCH_EMPTY) if ov != null else null
 	ok(lbl != null, "§2b: the Mage's pouch holds no core rune and does not say so in the ruled words")
 	ok(ov != null and not Gate.has_text(ov, "Core runes come with"), "§2b: the Mage's pouch still shows HL's line")
+	# BATCH LJ — THE POUCH IS THE HERO WINDOW's RUNES TAB, WHICH DOES NOT SCROLL: the ruled line is drawn in the first
+	# empty core slot (a Panel carrying `hero_slot_empty`), wrapped to the slot's width. The question is unmoved — does the
+	# line fit the room the pouch gives it — and the room is the slot now, not a scroller's width: measured, not counted.
+	var scrollers := 0
+	var walk: Array = [ov] if ov != null else []
+	while not walk.is_empty():
+		var wn: Node = walk.pop_back()
+		if wn is ScrollContainer:
+			scrollers += 1
+		for wk in wn.get_children():
+			walk.append(wk)
+	ok(ov != null and scrollers == 0, "§2b: the Runes tab draws %d scroller(s) — it pages, it does not scroll" % scrollers)
 	if lbl != null:
-		# MEASURED, NOT COUNTED: the label's own minimum width against the scroller
-		# it sits in, whose horizontal scroll is off.
-		var scroller: Control = lbl.get_parent().get_parent() as Control
-		var need := lbl.get_minimum_size().x
-		print("    the line needs %.0f px of the %.0f px the pouch's scroller gives it" % [need, scroller.size.x])
-		ok(scroller is ScrollContainer and need > 0.0 and need <= scroller.size.x,
-			"§2b: the line needs %.0f px against a %.0f px scroller" % [need, scroller.size.x])
+		var slot: Control = lbl.get_parent() as Control
+		var font: Font = lbl.get_theme_font("font")
+		var fs: int = lbl.get_theme_font_size("font_size")
+		var need: Vector2 = font.get_multiline_string_size(String(lbl.text), HORIZONTAL_ALIGNMENT_CENTER, lbl.size.x, fs)
+		var room: Rect2 = slot.get_global_rect() if slot != null else Rect2()
+		print("    the line needs %.0f x %.0f px, wrapped at %.0f, in the %.0f x %.0f px empty core slot it is drawn in" % [
+			need.x, need.y, lbl.size.x, room.size.x, room.size.y])
+		ok(slot != null and slot.has_meta("hero_slot_empty") and need.y > 0.0 and need.x <= lbl.size.x + 0.5
+				and need.y <= room.size.y and room.encloses(lbl.get_global_rect()),
+			"§2b: the line needs %.0f x %.0f px against its %.0f x %.0f px empty core slot (the label is drawn at %s, the slot at %s)" % [
+				need.x, need.y, room.size.x, room.size.y, str(lbl.get_global_rect()), str(room)])
 	# THE OTHER WAY: a hero who holds one is shown his core runes, and no empty line.
 	var ov2_ok := false
 	var closed := Gate.press(ov, ["Close"]) if ov != null else ""
@@ -466,7 +484,8 @@ func _s2b_the_empty_pouch() -> void:
 	if ov2 != null:
 		# BATCH IA §3 — RE-TUNED, THE QUESTION UNMOVED: the core runes' heading is the CORE
 		# section's head now (`CORE — n of 3 slots`), where it read *CORE RUNES — n of 2 …*.
-		ov2_ok = Gate.has_text(ov2, "CORE — 1 of") and _label_with(ov2, POUCH_EMPTY) == null
+		# BATCH LJ — the Runes tab's head: `CORE RUNES — n of 3 slots`.
+		ov2_ok = Gate.has_text(ov2, "CORE RUNES — 1 of") and _label_with(ov2, POUCH_EMPTY) == null
 	ok(ov2_ok, "§2b: the Warrior holds a core rune and his pouch showed the empty line, or no core-rune header")
 	mage["engines"] = dropped
 

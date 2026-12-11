@@ -2297,6 +2297,16 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 - **THE PEDDLER WAS THE SAME CAUSE ON A SECOND SURFACE**: offers laid at a fixed pitch whatever their text, so a long
   rule ran under the next hero's Buy button. One shape fixed both. `check_gt` §1 opens the pouch in every
   combination and presses Close in each; §2 buys every offer through its own button.
+- **SUPERSEDED AT LJ §2 (the designer's word, 11 December): THE RUNE PANEL IS THE HERO WINDOW's RUNES TAB, AND IT DOES NOT
+  SCROLL.** Its slots and its held runes are cards — discrete buttons, one click each — so HU §1's pager is their rule: the
+  held cards page at eight, the holding cap, so in play one page holds them, and nothing on the tab scrolls. IB §0.1's ruling
+  is kept below as its record; its reasoning held for a sectioned document of rows with buttons beside them, which the tab
+  no longer is.
+- **SUPERSEDED IN PART AT LJ §2: *SHRINK NOTHING* HOLDS EVERYWHERE BUT THE HERO WINDOW's TILES.** A rule on a rune's tile is
+  drawn at 11, the text standard's card size (the pouch drew it at 12), cut at a word to its tile, and read whole on the
+  tile's hover; `check_gt` §1 holds the cut and the hover, and `check_ia` §3a's legibility floor is 11 (12 until LJ). Its way
+  back is LJ's RULINGS OWED 3: each rule whole at 12 on a taller tile. The picks screen's tiles cut a card's text the same
+  way, whole in the box beside them, by the designer's sketch (*compact cards, the full text on hover*, LJ's RULINGS OWED 1).
 - **THE HERO'S RUNE PANEL SCROLLS, AND IT IS SANCTIONED (IB §0.1, the designer's; a pager was weighed and not taken).
   HU §1 GOVERNS A BAR OF PEERS UNDER TIME PRESSURE; THIS RULE GOVERNS A SECTIONED DOCUMENT READ BETWEEN FIGHTS.** A
   pager pages a set of equivalent choices — the ability bar, where one card is found inside a turn and a row offers no
@@ -2326,8 +2336,13 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 > **Three surfaces show the player what the game already knows, and each is bounded by what it must not become.** The
 > enemy's telegraph is a fight rule, in `docs/combat-rules.md`'s intent block.
 
+- **FROM A DRAFT THE PREVIEW IS THE HERO WINDOW, READ-ONLY (LJ §2, the designer's word, 11 December — the flat list's
+  *"one flat list"* is superseded there).** Each hero's row on the picks screen carries Kit, which opens his window over the
+  screen with nothing pressable (`_open_kit_preview`, meta `hero_window_ro`): the same two tabs the player moves things on,
+  so a draft and the card read one way; it frees only itself, so every choice staged under it stands. **The Peddler keeps
+  the flat list below**, walking all four, because the purse is the heroes' and the shop is not the map.
 - **THE KIT PREVIEW IS READ-ONLY, AN OVERLAY, AND ONE FLAT LIST** (`scripts/kit_preview.gd`). It opens
-  from every draft surface on the hero whose decision it is, and from the Peddler on the first hero, walking all four —
+  from the Peddler on the first hero (from every draft surface too, until LJ §2), walking all four —
   the purse is the party's. **A preview that can equip is the rune panel**, and one that loses the staged choice under
   it is worse than none: it frees only itself. It reads the doors the hero sheet read, in the words the sheet's rune block
   used until IH §3 took it off — the state column (GX's sentence on the hover of a rune that sits out), the `(core)`
@@ -2388,6 +2403,16 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 > What he WEARS is on its panel: his cards on the map's Kit panel, his runes on the Runes panel, behind a button of its
 > own.** It decides where a new thing is drawn before it is drawn.
 
+- **THE TWO PANELS ARE ONE WINDOW SINCE LJ §2 (the designer's word, 11 December: the rune and ability screens on the card
+  *"feel clunky and awkward"*; *"Build all three"*).** The card's door to it is **Loadout**, and its rune slots open the
+  Runes tab; Loadout opens the hero window
+  (`map_screen._open_hero_window`): his name, two tabs that count what each holds, Close. **Where a rule in this file says
+  *the Kit panel* it is that window's Abilities tab; *the rune panel*, *the Runes panel* or *the rune pouch*, its Runes tab; *the Runes
+  button* or *the Kit button*, the Loadout button; and *the kit preview* opened from a draft, the window opened
+  read-only** (`_open_kit_preview`, a `hero_window_ro` overlay) — the Peddler's preview is still `scripts/kit_preview.gd`.
+  `_open_loadout_panel` and `_open_rune_panel` open the window on a tab, so every door a rule names still resolves. **One
+  click is the act**: a held rune's card wears it, a worn one's takes it off, a full kind asks the swap chooser which worn
+  rune it replaces, and a carried card's benches it — the refusals, the swap and the two-press Drop are the panels', moved.
 - **WHAT LEFT THE SHEET AT IH §3, AND WHERE IT IS.** The ability chips → the Kit panel's rows, their hover moved with them,
   not copied (`Run.ability_hover`, read off `Run.hero_live_config` — the sheet's own prologue, moved — IH §5); the tag
   census → the Kit panel's; the rune block → the Runes panel; a worn core rune's rule that is not his lineage's own → the
@@ -2399,10 +2424,14 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 - **THE PASSIVE BLOCK IS THE CLASS PASSIVE AND THE LINEAGE's OWN ENGINE** (`Classes.engine_of_spec(spec)`) while its core
   rune is slotted, with no scroller. A hero awakened on his class's spine or a rule engine has no lineage, so his block
   is his class passive alone.
-- **THE CARD COUNTS, THE PANEL NAMES.** `Runes n/6` beside `Kit n/m` — his slotted core runes and his worn runes, of
-  both slot counts. Its doors: the button, always; the ✦ marker, while something waits; each rune slot. A core rune that
-  sits out marks the button — ○, amber, GX's sentence on its hover (HC §5's tell; confirmed at II §0.4). The button carries `runes_button`, so a
-  sweep of rune slots leaves it out (`check_gx` §3); `check_ih` §2–§5 drive the card, the sheet, the doors and the hover.
+- **THE CARD COUNTS, THE WINDOW NAMES.** **Since LJ §3 the card's foot is two buttons: *◆ Choose — n waiting* while a pick
+  is owed, and *Loadout* on every hero with a spec or awakened** — its hover counts his ability slots carried, his core runes and runes worn of both slot
+  counts and the runes he holds unworn, and each tab of the window counts its own (*Abilities x / y*, *Runes x / y*). Its
+  doors: Loadout; each rune slot chip (to the Runes tab). **HR §2's ✦ count is a line on the card now
+  (*✦ n held, not worn*), a word and not a door.** A core rune that sits out marks Loadout — ○, amber, GX's sentence on its
+  hover (HC §5's tell; confirmed at II §0.4). The button carries `loadout_button`, so a sweep of rune slots leaves it out
+  (`check_gx` §3); `check_ih` drives the card, the sheet, the doors and the hover. *Until LJ the foot was `Kit n/m` beside
+  `Runes n/6` (IH §2), with a badge row above them (◆ N kind) — the badges' count is Choose's now.*
 
 ## STANDING RULE — NOTHING ON A PLATE OR A CARD IS DRAWN OVER ANYTHING ELSE ON IT (Batch IH §0, the designer's)
 > **A portrait reserves its own column and the text begins where it ends. The one sanctioned overlap is a value drawn
@@ -3076,7 +3105,8 @@ was written. No meter is ungoverned. meter | what governs it | where the governo
 **`Classes.computed_block(ab, attack, resource)` IS THE ONLY BUILDER OF AN ABILITY'S NUMBERS FOR
 A STATIC SURFACE, AND EVERY STATIC SURFACE SHARES IT.** It emits damage (with school, Break damage and hit
 count), heal, cost, cooldown, initiative and **Perfect** — and, since KV, the recipe of each conjunction the card feeds. Its callers:
-- **The DRAFT CARD** (`map_screen._offer_card`) — passes `attack = 0`, so it prints the
+- **The DRAFT CARD** (`map_screen._pk_ability_row`; since LJ §1 a card shows the block's cost and cooldown and the picks
+  screen's detail box the whole of it, on hover) — passes `attack = 0`, so it prints the
   ability's **scaling percentage** ("Damage: 35% of Attack (Frost)   BD: 10").
 - **The ABILITY HOVER** (`Run.ability_hover` — the hero sheet's chip tooltip until IH §3, moved at IH §5 with
   the sheet's live prologue, `Run.hero_live_config`; the map's Kit panel rows and the kit preview read it) — passes
@@ -3113,7 +3143,8 @@ count), heal, cost, cooldown, initiative and **Perfect** — and, since KV, the 
   lines over three cards) — and **three of the four columns were already at or over that viewport
   before CK**. Nothing is clipped: it is a `ScrollContainer` with horizontal scrolling disabled
   and autowrap on. **The cost at CK was that the column ran ~1.5 viewports where it had run ~1**, so a
-  player saw about two cards at a time on the screen built for comparing three. **The font was
+  player saw about two cards at a time on the screen built for comparing three. *LJ §1 fixed the layout: no draft column stands; a card shows the block's cost
+  and cooldown, and the picks screen's detail box shows the block whole on hover, with nothing that scrolls.* **The font was
   NOT shrunk and the block was NOT truncated** — if this is to be fixed, fix the layout.
 - CJ's 44-character ceiling is a rule for *description* lines and
   never bound `perfect_text`, which carries no authored breaks and autowraps correctly.
@@ -4153,14 +4184,16 @@ the absence of a rule. `check_ez` §0 asserts the flat price as an EQUALITY over
     STATE**: no row prints a worn mark or *(held)*, because a list sectioned by state that also says the state on
     every row says one thing twice; and the panel counts what he holds once, in that section's head. The nameplate's
     ✦ count stays — the map's one glance at a holding, outside the panel. A rune moved by Equip, Unequip or Swap
-    re-opens the panel in its new section. **The crest's bag is sectioned the same way since IF §3** — THE CREST (its one
+    re-opens the panel in its new section. *Since LJ §2 the hero window's Runes tab holds them as cards under CORE RUNES,
+    RUNES and HELD, NOT WORN, an empty slot a card reading — empty —, and one click moves a rune.* **The crest's bag is sectioned the same way since IF §3** — THE CREST (its one
     slot, drawn when empty) then IN THE BAG (each rune once, a crest rune's Equip beside its Drop) — and so is the map's
-    Kit panel (STARTING KIT, ENABLERS, CARRIED, BENCHED — CORE until IG §3); `check_if` §3 drives both. **AN EMPTY
-    CORE SLOT IS A ROW, SO FEWER SLOTTED IS TALLER**: the panel is longest with every slot empty and the holding full,
-    and a hero holding his six with a slot empty can scroll — GT §1's scroll, Close pinned, RULED at IB §0.1 (GT §1's
-    block); `check_gt` §1 walks every slot count. **An empty slot's row reads *— empty —* (IB §0.3): a row does not
-    repeat its section's head**, which already says CORE and counts the slots; HN §2.6's line follows the slots only
-    where he holds no core rune, because it says where one comes from.
+    Kit panel (STARTING KIT, ENABLERS, CARRIED, BENCHED — CORE until IG §3; the Abilities tab since LJ §2, its ENABLERS
+    headed FROM CORE RUNES); `check_if` §3 drives both. **AN EMPTY
+    CORE SLOT IS A ROW, SO FEWER SLOTTED IS TALLER** (until LJ §2, whose slots are one row of cards): the panel is longest with every slot empty and the holding full,
+    and a hero holding his six with a slot empty could scroll — GT §1's scroll, Close pinned, RULED at IB §0.1 (GT §1's
+    block) until LJ §2 paged the held list instead; `check_gt` §1 walks every slot count. **An empty slot reads *— empty —*
+    (IB §0.3): a slot does not repeat its section's head**, which already says CORE and counts the slots; HN §2.6's line
+    stands in the first empty core slot only where he holds no core rune, because it says where one comes from.
 - **THE NAMEPLATE CARRIES THE COUNT OF RUNES HE HOLDS UNWORN, READ OFF THE HOLDING AT EVERY DRAW** (`Run.held_count`): it
   clears when nothing is waiting and never because a menu was opened — *a count that lies is worse than none*. The bag's
   row carries the crest's own count. **A drop is announced on the map naming the hero** (`Run.last_drop`, read once),
@@ -4703,12 +4736,24 @@ fact that they are.
 > earned. A HOLDING NEVER DOES: a rune held unworn is a standing choice, and HR's ✦ N already shows it.** A hero's draft
 > and his rune cache are one screen of his own, a section each only while it is owed, under one Confirm.
 
+- **EACH HERO DRAFTS ALONE IS SUPERSEDED AT LJ §1, AND SO IS THE CONFIRM THAT WAITED (the designer's word, 11 December:
+  drafting *"just feels like burden between fights that takes too long"*; *"Build all three"*).** The arrival opens **ONE
+  picks screen for every hero** (`map_screen._open_hero_draft`, z 62, meta `hero_draft` the hero it was opened for): a row
+  for each hero and each kind of pick he is owed — *new ability* (a draft's or a zone boss's offer), *upgrade*, *rune* — up to three compact
+  cards a row (`pick_row` meta `"<hero>:<kind>"`), five rows a page and a hero's rows never split, the whole text and the
+  computed block in a box beside them on hover. **One click picks; Done takes what was chosen (`_confirm_hero_draft`,
+  *Done — n of m chosen*) and every row left undecided stays owed**, while in an arrival a kind answered and still owed
+  (two earned at once, or one left from an arrival before) opens the screen again at once, as the walk before LJ did — so Later is gone, nothing holds the button, and the
+  card's *◆ Choose — n waiting* opens the screen on that hero's rows. **The number of picks is not moved** (balance waits).
+  The rules below stand for what each row asks; where they say *his screen* or *a section* they read *his rows* and *a
+  row*, the old screen's words are kept as its record, and the bullets that named its shape are amended in place.
+
 - **AN UNMADE PICK, NEVER AN UNEQUIPPED HOLDING — THE ONE PREDICATE THAT KEEPS A REMINDER FROM BECOMING A NAG.**
   `Run.pending_picks` reads the four pick counters and nothing else; a holding that opened a screen would open it at
   every arrival for the rest of the run.
-- **DISMISSING LOSES NOTHING, AND IT IS ONCE AN ARRIVAL.** Later leaves every pick on the screen owed, its offer stored
-  and its card marked — the border, `◆ N kind` and CHOOSE, never HR's ✦ — and nothing dismissed opens again until the party
-  next arrives. **A RETURN FROM A SCREEN THE PLAYER CHOSE TO OPEN IS NOT AN ARRIVAL (IC §0.3, the designer's)** — the
+- **DISMISSING LOSES NOTHING, AND IT IS ONCE AN ARRIVAL.** Done leaves every row not chosen owed (Later did, until LJ §1),
+  its offer stored and its card marked — the border and *◆ Choose — n waiting*, never HR's ✦ — and nothing left opens again
+  until the heroes next arrive, but beside a kind answered and still owed, whose screen shows every row still owed. **A RETURN FROM A SCREEN THE PLAYER CHOSE TO OPEN IS NOT AN ARRIVAL (IC §0.3, the designer's)** — the
   hero sheet and the talents today (`Run.map_reentry`, set as each returns), and any screen a later batch lets him open
   from the map: a pick pushed back at a player who left on purpose is the nag the predicate above forbids, and its card
   still holds it. **A load IS an arrival** — the one moment he needs telling what is outstanding; every other way into
@@ -4721,7 +4766,8 @@ fact that they are.
   NEW DOOR THAT AWARDS A PICK STAMPS IT, AND A NEW KIND OF PICK OWES THE WALK ITS SCREEN.** A pick with no stamp — an
   older save, a fixture — still opens, in the party's order. The stamp rides the member, which the save carries whole:
   no key an older build writes away, so no version (the VERSIONS bullet's principle).
-- **EACH HERO DRAFTS ALONE, AND THAT IS A LAYOUT.** The four columns were already four picks — each hero his own offer,
+- **EACH HERO DRAFTS ALONE, AND THAT IS A LAYOUT — SUPERSEDED AT LJ §1 (the bullet above): every hero's picks share one
+  screen, each still his own offer, pool, ledger and take.** The four columns were already four picks — each hero his own offer,
   pool, ledger and take — so a screen a hero moved no reward. **A section with nothing owed is absent, not empty**, and
   the elite's looter owes both at every elite. The rules stay `run_state.gd`'s; the screen is
   `map_screen._open_hero_draft`, its rune half `_take_rune_pick`.
@@ -4730,8 +4776,8 @@ fact that they are.
   zone boss's**, two labelled offers in one section, each a column and each saying its door (*from the elite*, *from an
   event*, *from the zone boss* — `Run.pick_source`, kept with the pick's serial): a draft and a boss's card are one kind of
   decision, and two sections would teach otherwise. **UPGRADES is its own** — it changes a card he holds — naming each
-  choice *card: upgrade*, its sentence and the figures it moves on that card. **RUNES is unchanged.** One Confirm commits
-  all four, in the order they are drawn. **The cap is counted across the two offers in that order** (`_bench_needed`): the
+  choice *card: upgrade*, its sentence and the figures it moves on that card. **RUNES is unchanged.** Done commits
+  each hero's chosen rows, in the order they are drawn (one Confirm committed all four until LJ §1). **The cap is counted across the two offers in that order** (`_bench_needed`): the
   draft's card takes a free slot first, and a card one offer benches is not offered to the other; a card in both offers is
   drawn in the second dead. **A section with nothing he can take now does not hold the Confirm** — it says why and stays
   owed, as the overlay's *Not yet* left it — **while what it holds can come back: an offer with NOTHING LEFT AT ALL IS
@@ -4740,26 +4786,29 @@ fact that they are.
   a card where none is possible for the rest of the run, is the lie the glyph rules exist to prevent. Measured before it
   was built (IE §5): an offer re-asked to nothing is written back empty and every later re-ask returns it unchanged — the
   zone boss's and the mini-boss's top up only for a candidate they drop — so neither refills; a boss offer HELD BACK for
-  an engine or the pet is not empty and stays owed (`map_screen._boss_spent`, `_upgrade_spent`; `check_ie` §5). **THE WIDEST SCREEN IS FOUR COLUMNS, 1,220 PX OF 1,280**, each column's text
-  in its own scroller with Godot's bar, the Confirm and Later outside every scroller (`check_id` §1b measures it).
+  an engine or the pet is not empty and stays owed (`map_screen._boss_spent`, `_upgrade_spent`; `check_ie` §5). **THE SCREEN IS ROWS, AND NOTHING ON IT SCROLLS (LJ §1)**: a row's three
+  cards, its actions and the detail box sit inside 1,280 px, the box's text 258 px at font 11 — the width the text standard's
+  44-character line was measured in — and Done and the pager outside the rows (`check_id` §1b measures it). *Until LJ it was
+  four columns, 1,220 px of 1,280, each scrolling.*
   · **THE WORDS (IC §0.2, ID §2, IE §0.4)**: the title is *THE DRAFT* whenever the draft is on the screen — the more
     specific door — and otherwise names what is, joined as the owed line joins: *THE ABILITY* (a zone boss's pick, which
     read THE DRAFT until IE), *THE UPGRADE*, *THE CACHE* — *THE ABILITY, THE UPGRADE AND THE CACHE* — **and never misnames
     its own screen**. **The title names the kinds on the screen, joined; the owed line enumerates them precisely** (IE
     §0.4, the designer's): the title is a header and the line the statement, which is not the duplication the glyph and
-    count rules forbid. The owed line is what he is owed as one sentence, then *Decide, then confirm.*; the counter counts
-    to four in words with no parenthesis — **four is its ceiling, one choice a kind** — and the Confirm says the title's noun.
+    count rules forbid. The owed line is what is owed as one sentence, then *One click picks a card; whatever you leave
+    waits on the map.* (*Decide, then confirm.* until LJ §1); Done counts the rows chosen of the rows that can be answered
+    now, in figures.
 - **◆ MEANS A DECISION WAITS. ↑ NAMES AN UPGRADE. ✦ NAMES A RUNE (IE §0.1, the designer's; ◆ from IC §0.4, ↑ from ID §0.1).
   ○ — A THING YOU WEAR IS PAYING NOTHING — IS THE FOURTH (II §0.4, the designer's). Four glyphs, four meanings (three until
   II), and nothing else uses them; a holding and a pick never share a glyph** — a mark exists so the player sees at a
   glance whether he owes something. **○ stands on the way in to the thing that wants attention, as ◆ does on a card**: the
-  map card's Runes button for a slotted core rune that sits out (HC §5's tell, there since IH §2) and a rune slot whose worn
+  map card's Loadout button for a slotted core rune that sits out (HC §5's tell, on the Runes button from IH §2 to LJ §3) and a rune slot whose worn
   rune sits out (GX §1's marker, older than the glyph rules); `check_id` §3a holds every ○ to those two and no line to two
   of the four.
   **↑ NAMES AN UPGRADE, WHEREVER ONE APPEARS (ID §0.1, the designer's)** — the map card's corner (↑N, IC §3), an upgraded
   ability's battle button and its row on the Kit panel (the hero sheet's chip until IH §3; IH §5 moved the chip's hover
   and its ↑ there), and the Blacksmith's offer, which is not a holding: one glyph for the thing, learned once. **Built at
-  ID §3, and asserted** (`check_id` §3a): in the game's code every ◆ is a pending pick's badge and ↑ is drawn on those
+  ID §3, and asserted** (`check_id` §3a): in the game's code every ◆ is a pending pick's mark (the card's Choose since LJ §3) and ↑ is drawn on those
   four surfaces and nowhere else; the class passive's ◆ chip is deleted (the chip bullet under
   *A CHIP SAYS WHAT PAYS NOW*), and a rare relic reads the word RARE on the shelf and in the picker. **✦ STAYS WHERE IT
   NAMES A RUNE** — the battle's rune chip (`RUNE_CHIP_TAG`) and a count of the runes a hero holds unworn (the nameplate's

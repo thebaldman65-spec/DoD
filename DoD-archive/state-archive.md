@@ -17,6 +17,34 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LJ — 2026-12-11, FROM `docs/state.md` AS LI LEFT IT (`17b668c`)
+
+*LI's six calls, which the designer kept on 11 December (*"Keep all six"*): LI's RULINGS OWED item 4; and what LJ's menus closed (*"Build all three"*): TO WATCH IN PLAY's arrival item, which play answered, and FOUND AT KV's column (`docs/reports/LJ.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LJ — *each word for word as it stood, with what closed it*
+
+*From LI's RULINGS OWED, item 4 — kept by the designer, 11 December, in conversation: *"Keep all six"* — every call stands as built:*
+4. **SIX CALLS THE DESIGNER's, EACH BUILT AS RECOMMENDED (LI §7)**: (a) a Berserk charge doubles one damaging blow of a card's
+   own, health and Break (**else** a second landing in `_special_landed`); (b) the target's cuts (KJ's item 3's Hunkered and guards'
+   recipes, the Hollow Crown's ward) lessen such a blow as they lessen an attack (**else** they skip `_special_raw`); (c) No
+   Quarter refuels on such a blow's Break (**else** kept to the strike loop and Guard Change's own copy); (d) such a blow
+   never rolls the crit, the miss, Block or parry, and rides no leech, on-crit rider, Umbral Sigil echo or Aegis Reversal
+   (**else** each moved to the door, one at a time); (e) Shared Hide is not re-pointed at the door (`CLAUDE.md`'s EZ block): it would hand the companion every
+   term, a figure (**else** re-pointed); (f) Profligate pays no card's own blow, as its rune's text says of a Killing Frost
+   (**else** paid, the rune re-scoped and its text the designer's to write).
+
+*From FOUND AT KV AND NOT FIXED — closed by LJ §1 (the designer's *Build all three*, 11 December): no draft column stands; a card's recipe lines are read in the picks screen's hover box, which does not scroll:*
+- **THE COLUMN GROWS**: a Chill card's figures gain two lines, a Burn or Cripple card's one (the draft column scrolls); since KX a Burn card's two, a Sunder card's one; since KY a Poison or a Mocked card's one, and Shrapnel Charge's and Stalking Horse's two; since KZ a Ruin or a Stun card's one, and Snare Trap's two.
+
+*From TO WATCH IN PLAY — answered by play — the designer's playtest after LI found the drafting a *burden between fights that takes too long* — and closed by LJ §1's build (the designer's *Build all three*, 11 December): one screen for every hero's picks, one Done, and `_arrival_dismissed` gone with Later; its relic half, which LJ did not touch, stays in TO WATCH IN PLAY as its own item:*
+- **THE ARRIVAL'S WEIGHT (IB §1; ID §1).** After an elite the four heroes' screens open one after another, and after a zone boss
+  the same four screens with the boss's offer in ABILITIES — one screen a hero, whatever he is owed. Whether that reads as a reminder
+  or as a queue to click through is play's to say — the walk's order and its dismissal are one function each
+  (`map_screen._arrival_next`, `_arrival_dismissed`). **And since KD, on the first map (or after an event's relic, or a
+  v16 save's load), the relic hand-out goes first** — one screen a held relic, with no Later (`_open_relic_handout`).
+
+---
+
 ## ARCHIVED AT LI — 2026-12-11, FROM `docs/state.md` AS LH LEFT IT (`39b68ff`)
 
 *LH's wording calls, which the designer kept on 10 December (*"wording choices are fine as is"*): LH's RULINGS OWED items 1 to 3; and what LI's shared door closed (*"fix special path"*): LH's item 4 as it stood, whose pairs half stays open in LH's block, LG's item 2 as it stood, whose Mana Shield half stays open in LG's, and FOUND AT GL's buff item; and, for room, three closed items LI's close-read named (FOUND AT JH's, JZ's and KE's) (`docs/reports/LI.md`).*

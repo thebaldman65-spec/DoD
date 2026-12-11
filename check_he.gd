@@ -35,6 +35,11 @@
 #       real screens, carry no band, and nothing in `Runes` builds one
 #   §7  THE PLAYER'S FILES
 #
+# **BATCH LJ §1 — ONE PICKS SCREEN FOR EVERY HERO, A ROW A HERO AND KIND, A CARD A TILE.** §4–§6 read
+# the hero's rows on it: a tile is found by its binding (`_stage_boss`, `_stage_draft`,
+# `_stage_draft_rune`, hero 0's), a cache's tile by the name it shows, and a row's held-back
+# sentence on the row's face or its hover — with a card offered, it stands in the space a held-back card leaves too.
+#
 # **BATCH HF OVERTURNED TWO OF THESE RULINGS AND ADDED ONE, AND EVERY ARM THEY
 # MOVED IS INVERTED HERE RATHER THAN DELETED** (CQ §3): Long Poison is un-gated
 # (HF §6: Snare Trap lays the Poison it reads), so its arms assert it offered,
@@ -227,6 +232,29 @@ func _button_texts(n: Node) -> Array:
 	var btns: Array = []
 	Gate.buttons(n, btns, false)
 	return btns.map(func(b): return String((b as Button).text))
+
+
+# BATCH LJ §1 — ONE PICKS SCREEN FOR EVERY HERO: the cards hero `idx`'s row offers, read off each tile's binding —
+# `method`'s second bound argument (`_stage_boss` / `_stage_draft` / `_stage_draft_rune`) — never off its words.
+func _offered(ov: Node, method: String, idx := 0) -> Array:
+	return Gate.hero_buttons(ov, method, idx).map(func(b): return String(Gate.bound_args(b, method)[1]))
+
+
+# BATCH LJ §1 — what those tiles SHOW: each tile's visible name is a child Label (its `tile_name` meta; the button's own
+# text is drawn clear), so a band that came back is read where the player would read it.
+func _offered_names(ov: Node, method: String, idx := 0) -> Array:
+	return Gate.hero_buttons(ov, method, idx).map(func(b):
+		var nm: Variant = (b as Button).get_meta("tile_name", null)
+		return String((nm as Label).text) if nm is Label else String((b as Button).text))
+
+
+# BATCH LJ §1 — the labels that SAY `needle` to a player, on their face or on their hover: a row's held-back sentence is
+# on its kind words' hover (and in each card's detail box) since LJ, and on its face in the space a held-back card leaves.
+func _said_with(n: Node, needle: String) -> Array:
+	var all: Array = []
+	_labels(n, all)
+	return all.filter(func(l): return String((l as Label).text).contains(needle) \
+		or String((l as Label).tooltip_text).contains(needle))
 
 
 func _close_overlays(mp: Node) -> void:
@@ -677,15 +705,17 @@ func _s4_the_zone_boss() -> void:
 		ok(ov != null, "§4 (%s): the hero's screen did not open with the zone boss's offer" % tag)
 		if ov == null:
 			continue
-		var has_btn: bool = _button_texts(ov).has("Lunge")
+		# BATCH LJ §1 — the row's cards by their binding (`_stage_boss`, hero 0), and the sentence on the row's face
+		# or its hover (`_said_with`): with a card offered the held-back words stand in its empty tile space too.
+		var has_btn: bool = _offered(ov, "_stage_boss").has("Lunge")
 		# BATCH HL §2: the rune's name wears "(core)", read off the data.
-		var says: Array = _labels_with(ov, "wait%s on the Rune of the Swordmaster (core) being equipped" % "s")
+		var says: Array = _said_with(ov, "wait%s on the Rune of the Swordmaster (core) being equipped" % "s")
 		ok(has_btn == slotted and (not says.is_empty()) == (not slotted),
 			"§4 (%s): the boss's offer %s Lunge button and %s the engine — %s" % [tag,
 				"draws a" if has_btn else "draws no", "names" if not says.is_empty() else "does not name",
 				"slotted, the card is offered and nothing is held back" if slotted
 				else "unslotted, the card is held back and the sentence names the rune that brings it back"])
-		ok(_button_texts(ov).has("Execute"), "§4 (%s): the boss's offer drew no button for Execute — the positive arm" % tag)
+		ok(_offered(ov, "_stage_boss").has("Execute"), "§4 (%s): the boss's offer drew no button for Execute — the positive arm" % tag)
 		print("    the boss's offer, %s: Lunge button %s, the sentence %s" % [tag, has_btn, not says.is_empty()])
 		_close_overlays(mp)
 		await Gate.frames(self, 2)
@@ -757,9 +787,11 @@ func _s5_the_draft() -> void:
 		ok(ov != null, "§5 (%s): the Warrior's draft screen did not open" % tag)
 		if ov == null:
 			continue
-		var texts: Array = _button_texts(ov)
+		# BATCH LJ §1 — the draft row's cards by their binding (`_stage_draft`, hero 0); the sentence on the row's face
+		# or its hover.
+		var texts: Array = _offered(ov, "_stage_draft")
 		var has_gc: bool = texts.has("Lunge")
-		var says: Array = _labels_with(ov, "on the Rune of the Swordmaster (core) being equipped")
+		var says: Array = _said_with(ov, "on the Rune of the Swordmaster (core) being equipped")
 		ok(has_gc == slotted and (not says.is_empty()) == (not slotted),
 			"§5 (%s): the column %s Lunge button and %s the engine — %s" % [tag,
 				"draws a" if has_gc else "draws no", "names" if not says.is_empty() else "does not name",
@@ -767,7 +799,7 @@ func _s5_the_draft() -> void:
 				else "unslotted, the card is held back and the sentence names the rune that brings it back"])
 		ok(texts.has("Cleave") and texts.has("Warcry"),
 			"§5 (%s): the column drew no button for Cleave or Warcry — the positive arm (%s)" % [tag, texts])
-		ok(_labels_with(ov, "no more to offer").is_empty(),
+		ok(_said_with(ov, "no more to offer").is_empty(),
 			"§5 (%s): a held card is read as a pool run dry" % tag)
 		print("    the draft column, %s: Lunge button %s, the sentence %s" % [tag, has_gc, not says.is_empty()])
 		_close_overlays(mp)
@@ -792,9 +824,9 @@ func _s5_the_draft() -> void:
 	mp2._open_hero_draft(0)   # BATCH IB §2 — the Warrior's own screen
 	await Gate.frames(self, 3)
 	var ov2: Node = Gate.overlay(mp2, 62)
-	var texts2: Array = _button_texts(ov2) if ov2 != null else []
+	var texts2: Array = _offered(ov2, "_stage_draft") if ov2 != null else []
 	ok(ov2 != null and not texts2.has("Cleave") and texts2.has("Rally")
-		and not _labels_with(ov2, "already knows").is_empty(),
+		and not _said_with(ov2, "already knows").is_empty(),
 		"§5: the second triple's column draws %s and does not say one card is known" % [texts2])
 	print("    a known card in a second queued triple: buttons %s" % [texts2.filter(func(t): return t in ["Cleave", "Rally", "Battle Trance"])])
 	_close_overlays(mp2)
@@ -846,9 +878,11 @@ func _s6_the_band() -> void:
 	await Gate.frames(self, 2)
 	mp._open_hero_draft(0)  # BATCH ID §1 — the CHOOSE door; the pick overlay is retired
 	await Gate.frames(self, 3)
-	# BATCH IB §2 — a cache's buttons are on the hero's own draft screen, its RUNES section.
+	# BATCH IB §2 — a cache's buttons are on the hero's own draft screen, its RUNES section. BATCH LJ §1 — on the one
+	# picks screen, the hero's rune row: its tiles found by their binding (`_stage_draft_rune`, hero 0), and read by
+	# the name each SHOWS (its child label; the button's own text is drawn clear).
 	var ov: Node = Gate.hero_draft(mp)
-	var texts: Array = _button_texts(ov) if ov != null else []
+	var texts: Array = _offered_names(ov, "_stage_draft_rune") if ov != null else []
 	ok(ov != null and texts.has("Long Watch") and texts.has("Last Word"),
 		"§6: a cache's buttons read %s — each should be the rune's name and nothing else" % [texts])
 	ok(texts.filter(func(t): return String(t).contains("[")).is_empty(),

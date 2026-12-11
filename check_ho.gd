@@ -525,6 +525,9 @@ func _s1c_the_peddler() -> void:
 
 # BATCH IB §1/§2 — A CACHE'S REAL SURFACE IS THE HERO'S OWN DRAFT SCREEN, put up as the
 # party arrives (its RUNES section); the card's CHOOSE opens the same screen.
+# BATCH LJ §1 — the one picks screen for every hero, his cache a row of it (`pick_row` "<seat>:rune"), opened on him;
+# its cards are found by what they are bound to (`_stage_draft_rune` with his seat and the rune's name), and its Done
+# commits the row chosen.
 func _open_cache(seat: int) -> Node:
 	var mp := await _to("res://scenes/map.tscn")
 	var hd: Node = Gate.hero_draft(mp)
@@ -571,8 +574,14 @@ func _s1d_the_cache() -> void:
 		("§1d: the Mage's cache shows a crest rune, or not the class rune left (%s)" % cls_name) + " — %s" % cls_pick)
 	ok(ov != null and not Gate.has_text(ov, "Tithe") and not Gate.has_text(ov, "Dirge"),
 		"§1d: the Mage's cache names a crest rune queued before the scope")
-	# The class rune chosen on the screen, then its Confirm — the pick is the Confirm (IB §2).
-	var took := Gate.press(ov, [cls_name]) if ov != null else ""
+	# The class rune chosen on the screen, then its Confirm — the pick is the Confirm (IB §2). BATCH LJ §1 — the card is
+	# the tile bound to `_stage_draft_rune` with the Mage's seat and the rune's name (its own text is drawn clear; the
+	# name the eye reads is its label), and the Confirm is the screen's Done.
+	var tile: Button = Gate.bound_button(ov, "_stage_draft_rune", [1, cls_name]) if ov != null else null
+	var took := ""
+	if tile != null:
+		took = String(tile.text)
+		tile.emit_signal("pressed")
 	await process_frame
 	var conf: Button = Gate.bound_button(Gate.hero_draft(current_scene), "_confirm_hero_draft", []) \
 		if Gate.hero_draft(current_scene) != null else null

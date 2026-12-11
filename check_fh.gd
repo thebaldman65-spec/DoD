@@ -12,6 +12,11 @@
 #   §7  A ZONE BOSS AWARD AT AN EXHAUSTED POOL — EA's fallback chain, seen paying
 #   §8  EVERY BUTTON ON EVERY SCREEN THE RUN OPENED, PRESSED
 #
+# **BATCH LJ — ONE PICKS SCREEN, ONE HERO WINDOW, A SLIMMER CARD.** §2's confirm is the picks screen's Done (bound
+# `_confirm_hero_draft`); §4's bench and carry are one click on a card's tile in the hero window's Abilities tab (bound
+# `_toggle_loadout`), where the Bench and Carry rows were; §9b's rune count left the card's face for the Loadout's hover
+# and the window's Runes tab title. Every one is found by its binding or its meta.
+#
 # **WHY THIS GATE EXISTS AND WHY IT IS NOT A SIM ARM.** The last four
 # player-visible defects were all found by a person playing and none by a
 # battery: retired runes in an elite cache, a duplicate equipped rune, a Peddler
@@ -251,7 +256,8 @@ func _press(n: Node, prefixes: Array) -> String:
 # A row is a Button and a Label side by side. Find the row whose Label names
 # `needle` and press its Button, which is how every list on these screens is
 # actually built: the control says what it DOES ("Bench", "Carry") and the text
-# beside it says what it does it TO.
+# beside it says what it does it TO. **BATCH LJ — the loadout's rows were its last such list and they are tiles
+# now (`_press_loadout_tile`, below §4), so this helper has no caller; it is kept for a list of that shape.**
 func _press_row(n: Node, needle: String, want: String) -> bool:
 	var stack: Array = [n]
 	while not stack.is_empty():
@@ -970,8 +976,14 @@ func _s2_the_draft() -> void:
 				benched if benched != "" else "none")
 			ok(benched != "", "§2: no `Bench …` button could be pressed")
 			await process_frame
+			# BATCH LJ §1 — THE CONFIRM IS THE ONE PICKS SCREEN's DONE, found by its binding (`_confirm_hero_draft`); it is
+			# always pressable, so the question is asked of its face — plain "Done" once every row is decided.
 			var ov5: Node = _overlay(s2, 62)
-			ok(ov5 != null and _press(ov5, ["Confirm the draft"]) != "",
+			var done5: Button = Gate.bound_button(ov5, "_confirm_hero_draft", []) if ov5 != null else null
+			var done5_text := String(done5.text) if done5 != null else ""
+			if done5 != null and done5_text == "Done":
+				done5.emit_signal("pressed")
+			ok(done5 != null and done5_text == "Done",
 				"§2: the confirm would not press with every column decided" + " — %s" % in_pick)
 			await process_frame
 			await process_frame
@@ -1375,7 +1387,9 @@ func _s4_bench_a_condition() -> void:
 		# **THE ROW'S BUTTON IS `Bench`, NOT THE ABILITY'S NAME.** The name is
 		# the Label beside it, so the row is found by its Label and the press
 		# lands on its sibling Button — which is what a player clicks.
-		if not _press_row(live_ov, hit, "Bench"):
+		# **BATCH LJ §2 — THE ROW IS A TILE NOW, AND THE TILE IS THE PRESS**: the hero window's Abilities tab draws a
+		# card a tile, bound `_toggle_loadout` to the hero and the card, and one click on a carried card's tile benches it.
+		if not _press_loadout_tile(live_ov, 0, hit):
 			note("the loadout panel drew no pressable Bench row for `%s`" % hit)
 			_dead_buttons.append("loadout row %s" % hit)
 			_run.unequip_earned_ability(hero, hit)
@@ -1404,7 +1418,10 @@ func _s4_bench_a_condition() -> void:
 	# AND BACK ON. The lever works in both directions or it is not a lever.
 	for b in benched:
 		var back_ov: Node = _overlay(s, 60)
-		if back_ov == null or not _press_row(back_ov, String(b), "Carry"):
+		# BATCH LJ §2 — and one click on a benched card's tile carries it again, the same binding.
+		if back_ov == null or not _press_loadout_tile(back_ov, 0, String(b)):
+			note("the loadout panel drew no pressable tile to carry `%s` again" % String(b))
+			_dead_buttons.append("loadout tile %s (carry)" % String(b))
 			_run.equip_earned_ability(hero, String(b))
 		await process_frame
 		await process_frame
@@ -1424,6 +1441,18 @@ func _s4_bench_a_condition() -> void:
 		"§4: the hero sheet still draws a `CARRIED BY TAG` census — it is the Kit panel's (IH §3)")
 	print("    %s pulled, %d cards benched and carried back, and the census followed both ways" % [
 		tag, benched.size()])
+
+
+# BATCH LJ §2 — a card's tile on the hero window's Abilities tab, found by its binding (`_toggle_loadout` with the
+# hero's index and the card's name), pressed as the mouse presses it. False when no live tile is bound so.
+func _press_loadout_tile(ov: Node, idx: int, card: String) -> bool:
+	for b in Gate.bound_buttons(ov, "_toggle_loadout"):
+		var a: Array = Gate.bound_args(b, "_toggle_loadout")
+		if a.size() >= 2 and int(a[0]) == idx and String(a[1]) == card and not (b as Button).disabled \
+				and not (b as Button).is_queued_for_deletion():
+			(b as Button).emit_signal("pressed")
+			return true
+	return false
 
 
 # The `CARRIED BY TAG` line's own middle, built exactly as `map_screen` builds
@@ -2289,17 +2318,35 @@ func _s9b_the_numbers() -> void:
 	ok(worn >= 1, "§9b: four grants left the hero wearing no rune — the line is read against nothing")
 	# BATCH IH §2 — the count is the map card's Runes button now (the sheet's rune line left it at
 	# IH §3): his slotted core runes and his worn runes, of both slot counts.
-	var face := "Runes %d/%d" % [worn + int(_run.engines_worn(m0)),
+	# **BATCH LJ §2–§3 — THE RUNES BUTTON IS GONE, AND THE COUNT IS THE HERO WINDOW's RUNES TAB**: the card's one door is
+	# its Loadout (bound `_open_loadout_panel` [0], meta `loadout_button`), whose hover says what he wears of each slot
+	# count, and the window it opens titles its Runes tab (meta `hero_tab` "runes") with the same count `Runes  n / m`.
+	var face := "Runes  %d / %d" % [worn + int(_run.engines_worn(m0)),
 		int(_run.ENGINE_SLOTS) + int(_run.rune_slots())]
+	var hover := "wears %d of %d core runes and %d of %d runes" % [int(_run.engines_worn(m0)), int(_run.ENGINE_SLOTS),
+		worn, int(_run.rune_slots())]
 	change_scene_to_file("res://scenes/map.tscn")
 	for _i in 4:
 		await process_frame
+	var loadout: Button = null
+	for b in Gate.bound_buttons(current_scene, "_open_loadout_panel"):
+		if (b as Button).has_meta("loadout_button") and int((b as Button).get_meta("loadout_button")) == 0:
+			loadout = b
+	ok(loadout != null and String(loadout.tooltip_text).contains(hover),
+		"§9b: the first card's Loadout does not say `%s` on its hover — the run's own count" % hover)
+	if loadout != null:
+		loadout.emit_signal("pressed")
+		await process_frame
 	var on_card := ""
-	for b in Gate.bound_buttons(current_scene, "_open_rune_panel"):
-		if (b as Button).has_meta("runes_button") and int((b as Button).get_meta("runes_button")) == 0:
-			on_card = String((b as Button).text)
-	ok(on_card.ends_with(face),
-		"§9b: the first card's Runes button reads '%s' — want `%s`, the run's own count" % [on_card, face])
+	var hw: Node = _overlay(current_scene, 60)
+	if hw != null:
+		var tabs: Array = []
+		_buttons(hw, tabs, false)
+		for tb in tabs:
+			if String((tb as Button).get_meta("hero_tab", "")) == "runes":
+				on_card = String((tb as Button).text)
+	ok(on_card == face,
+		"§9b: the first card's Loadout opens a Runes tab reading '%s' — want `%s`, the run's own count" % [on_card, face])
 	print("    gold, pouch, hero HP, the shop's refresh and the card's rune count all agree")
 
 

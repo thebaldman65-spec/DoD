@@ -95,6 +95,7 @@ const DEBUG_OUTLINE := Color(1.0, 0.35, 0.85)
 const PICKER_ID_BASE := 100
 
 # Which hero's pouch is open on the rune overlay, or -1.
+# (Since LJ §2: whose hero window is up on its Runes tab.)
 var _rune_panel_for := -1
 # BATCH HK §2 — whether the bag's own panel is open, and which bag rune's Drop is
 # armed there (by name, "" for none): a drop from the bag is for good, so it takes
@@ -107,6 +108,7 @@ var _held_drop_armed := ""
 # BATCH EG §2 — the same, for the loadout panel. Its own flag rather than a
 # shared one: the two overlays are opened from two buttons on the same card and
 # a shared guard would make one refuse to open because the other had been.
+# Since LJ §2 the two are the hero window's two tabs, and each flag names the hero whose window is up on it.
 var _loadout_panel_for := -1
 
 
@@ -731,33 +733,15 @@ const CARD_H := 152.0
 const CARD_X := 8.0
 const CARD_Y := 84.0
 const CARD_STEP := 158.0
-# BATCH HR §2 — the nameplate marker's width: "✦ 8" at font 13 with the button's
-# own margins, between the name and the upgrades badge.
-const NAMEPLATE_MARK_W := 44.0
 # BATCH IH §6 — the card's lines, each as tall as the line its text needs (measured at IH, Open Sans
 # SemiBold: font 14 → 20 px, font 11 → 16, font 8 → 12).
 const CARD_NAME_H := 20.0
 const CARD_HP_BAR_H := 16.0
 const CARD_RES_BAR_H := 12.0
-# The ✦ marker is a 26-px button at y 4 (font 13, its margins), so the bars start under its foot.
+# The bars start under the name's line (the ✦ marker's 26-px button at y 4 until LJ §3 moved the count to the row
+# under the rune slots; the rows did not move).
 const CARD_HP_Y := 31.0
 const CARD_RES_Y := 49.0
-# BATCH ID §4 — THE KIT BUTTON's WIDTH, and its place: the card's bottom-right, on the CHOOSE
-# row. It sat after the rune slots from EG, sized `CARD_W - 24 - 3 × 96` — below zero once the
-# slots were three, so it took its text's width from x 304 and ran 36 px past the card's 300
-# (FOUND AT IA). Measured at ID: *Kit 10/10*, the widest the ladder reaches, is 51 px at font 10
-# with the button's margins, and the rune row leaves 8 — the three slots keep their 92 px (GX §2's
-# marker needs them) — so it takes its own place, and CHOOSE and the core-rune line give it room.
-const KIT_BTN_W := 56.0
-# BATCH IH §2 — THE RUNES BUTTON's WIDTH, beside Kit on the same row: the room the core-rune line
-# gave up. Measured at IH at font 10 with the button's margins: *Runes 6/6* is 56 px — KIT_BTN_W —
-# and *○ Runes 6/6*, the face a core rune that sits out gives it, 65. It takes the wider, so the
-# face can change and the button cannot move.
-const RUNES_BTN_W := 65.0
-# The gap between Runes and Kit: at 4 the two dark faces read as one box on the real screen (IH §2).
-const ROW_BTN_GAP := 6.0
-
-
 func _draw_hero_cards() -> void:
 	for i in Run.party.size():
 		_draw_hero_card(i, Vector2(CARD_X, CARD_Y + i * CARD_STEP))
@@ -808,7 +792,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	add_child(panel)
 
 	# The whole card is the button that opens the talent tree — laid under
-	# the readouts so the rune slots and the badges can sit on top and take
+	# the readouts so the rune slots and the held count can sit on top and take
 	# their own clicks.
 	var open := Button.new()
 	open.position = at
@@ -848,33 +832,9 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	add_child(name_lbl)
 	name_lbl.position = at + Vector2(58, 5)
 	name_lbl.size = Vector2(CARD_W - 108, CARD_NAME_H)
-	# ══ BATCH HR §2 — THE NAMEPLATE SAYS A RUNE IS WAITING (ruled) ═══════════════
-	#
-	# **THE COUNT OF RUNES THIS HERO HOLDS AND DOES NOT WEAR**, on his nameplate, so
-	# a rune earned from a fight is visible on the map against the hero whose it is.
-	# **It is read off his holding at every draw (`Run.held_count`), never set by an
-	# event and never cleared by opening a menu**: it clears when nothing is waiting,
-	# because a count that lies is worse than none. It is its own button, which opens
-	# the panel where he equips them (`_open_rune_panel`); the card's press still
-	# opens the sheet everywhere else. It sits between the name and the upgrades
-	# badge, and the name gives up the room it takes only while it is shown.
+	# BATCH HR §2's count of runes he holds unworn is read here and drawn on the row under the rune slots (LJ §3), so
+	# the name keeps its whole width.
 	var waiting: int = Run.held_count(member)
-	if waiting > 0:
-		name_lbl.size = Vector2(CARD_W - 110 - NAMEPLATE_MARK_W, CARD_NAME_H)
-		var mark := Button.new()
-		mark.add_theme_font_size_override("font_size", 13)
-		mark.text = "✦ %d" % waiting
-		mark.flat = true
-		mark.position = at + Vector2(CARD_W - 52 - NAMEPLATE_MARK_W, 4)
-		mark.custom_minimum_size = Vector2(NAMEPLATE_MARK_W, 22)
-		mark.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-		mark.tooltip_text = "%d rune%s held, not worn. Click to equip\n%s from the %s's rune panel." % [
-			waiting, "" if waiting == 1 else "s", "it" if waiting == 1 else "them",
-			Run.nameplate(member)]
-		mark.set_meta("held_marker", waiting)
-		mark.pressed.connect(Music.click)
-		mark.pressed.connect(_open_rune_panel.bind(idx))
-		add_child(mark)
 	# BATCH IH §6 — A NAME LONGER THAN ITS BOX TAKES A SIZE DOWN (font 12, a 17-px line, inside the 20),
 	# so it is read whole rather than cut: *Warrior — Unawakened* beside a ✦ marker is 160 px at 14.
 	if name_lbl.get_theme_font("font").get_string_size(name_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x \
@@ -917,6 +877,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		slot_btn.position = at + Vector2(8 + sl * 96, 62)
 		slot_btn.custom_minimum_size = Vector2(92, 26)
 		slot_btn.add_theme_font_size_override("font_size", 10)
+		slot_btn.flat = true  # BATCH LJ §3 — a chip on the card, still the shortcut to the Runes tab
 		if rune.is_empty():
 			slot_btn.text = "— empty —"
 			# BATCH HR §1 — an unworn rune is held on the hero again (HK put it in
@@ -925,11 +886,11 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 			for rr in Run.rune_rows(member):
 				if not bool(rr["worn"]):
 					wearable_n += 1
-			slot_btn.tooltip_text = "An empty rune slot. Click to equip one\nof the runes he holds (%d)." % wearable_n
+			slot_btn.tooltip_text = "An empty rune slot. Click to open the runes\nhe holds (%d)." % wearable_n
 			slot_btn.add_theme_color_override("font_color", Color(0.45, 0.43, 0.48))
 		else:
 			slot_btn.text = String(rune["name"])
-			slot_btn.tooltip_text = "%s\n%s\n\nClick to manage %s's runes." % [
+			slot_btn.tooltip_text = "%s\n%s\n\nClick to open %s's runes." % [
 				rune["name"], Runes.shown_desc(rune), key.capitalize()]
 			slot_btn.add_theme_color_override("font_color",
 				Runes.RUNE_TINT)  # HE §4 — no scope band; one tint
@@ -949,7 +910,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 			# in the tooltip, which has the room.**
 			if sitting_runes.has(String(rune["name"])):
 				slot_btn.text = "○ %s" % String(rune["name"])
-				slot_btn.tooltip_text = "%s\n\n%s\n\nClick to manage %s's runes." % [
+				slot_btn.tooltip_text = "%s\n\n%s\n\nClick to open %s's runes." % [
 					rune["name"],
 					Run.rune_sits_out_note(String(rune.get("id", "")), Run.held_engines(member),
 						Run.worn_rune_ids(member)),
@@ -959,38 +920,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		slot_btn.pressed.connect(_open_rune_panel.bind(idx))
 		add_child(slot_btn)
 
-	# BATCH EG §2 — THE SWAP NEEDS A PLACE TO HAPPEN, AND THIS IS IT.
-	# It is on the MAP CARD and not on the party sheet for the reason the runes
-	# are: one writer — a loadout with two writers is the same defect as a rune
-	# with two. Since IH §3 the sheet shows neither the loadout nor the runes: the
-	# panel this button opens shows and moves the cards, and the Runes button
-	# beside it opens the panel that shows and moves the runes.
-	#
-	# It sits at the card's bottom-right, on the CHOOSE row (ID §4; it sat after the rune slots
-	# until then and ran past the card). It reads the ladder rather than a number, so it cannot
-	# drift from `ABILITY_SLOTS_BY_BOSS`.
 	var has_kit := spec != "" or bool(member.get("awakened", false))
-	# BATCH IH §2 — THE ROW HOLDS KIT AND RUNES AT ITS RIGHT, CHOOSE AT ITS LEFT; the core-rune line
-	# that stood where CHOOSE does when nothing is owed is gone (the designer's).
-	var row_w: float = CARD_W - 16 - ((KIT_BTN_W + ROW_BTN_GAP + RUNES_BTN_W + ROW_BTN_GAP) if has_kit else 0.0)
-	if has_kit:
-		var load_btn := Button.new()
-		load_btn.position = at + Vector2(CARD_W - 8 - KIT_BTN_W, 114)
-		load_btn.custom_minimum_size = Vector2(KIT_BTN_W, 30)
-		load_btn.add_theme_font_size_override("font_size", 10)
-		var held_n: int = Run.earned_ability_names(member).size()
-		var bench_n: int = Run.benched_ability_names(member).size()
-		load_btn.text = "Kit %d/%d" % [Run.ability_slots_used(member),
-			Run.ability_slot_cap()]
-		load_btn.tooltip_text = "%s carries %d of %d ability slots and holds %d earned card%s (%d benched).\nClick to swap them — benching costs nothing and a benched card is kept." % [
-			key.capitalize(), Run.ability_slots_used(member), Run.ability_slot_cap(),
-			held_n, "" if held_n == 1 else "s", bench_n]
-		load_btn.add_theme_color_override("font_color",
-			Color(0.95, 0.85, 0.4) if bench_n > 0 else Color(0.62, 0.6, 0.57))
-		load_btn.pressed.connect(Music.click)
-		load_btn.pressed.connect(_open_loadout_panel.bind(idx))
-		add_child(load_btn)
-		_runes_button(idx, member, at)
 
 	# Batch AQ §5C: the ability-upgrade count, sitting alongside the rune slots
 	# — runes already get exactly this treatment here and upgrades got nothing,
@@ -1020,20 +950,9 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		up_badge.position = Vector2(CARD_W - 48, 4)
 		up_badge.size = Vector2(40, 18)
 
-	# The badges: any owed pick, stated on the card rather than behind a
-	# click. BATCH BM removed the unspent-points badge with the purse.
-	var badges := PackedStringArray()
-	if owed_abs > 0:
-		badges.append("◆ %d ability" % owed_abs)
-	if owed_draft > 0:
-		badges.append("◆ %d draft" % owed_draft)
-	if owed_ups > 0:
-		badges.append("◆ %d upgrade" % owed_ups)
-	if owed_runes > 0:
-		badges.append("◆ %d rune" % owed_runes)
 	# BATCH LD — LASTING WOUNDS: a mark per wound on this row's right (`Run.WOUND_INFO`'s letters, the battle chip's),
-	# its hover naming each. A child of the card button that passes the press through, as the ↑ badge is; the badges
-	# give up its room while it shows (IH §6: nothing on a card drawn over anything else).
+	# its hover naming each. A child of the card button that passes the press through, as the ↑ badge is; the held
+	# count gives up its room while it shows (IH §6: nothing on a card drawn over anything else).
 	var wounds: Array = Run.wounds_of(member)
 	if not wounds.is_empty():
 		var tags := PackedStringArray()
@@ -1050,44 +969,53 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		open.add_child(wmark)
 		wmark.position = Vector2(CARD_W - 8 - WOUND_MARK_W, 92)
 		wmark.size = Vector2(WOUND_MARK_W, 18)
-	if not badges.is_empty():
-		var badge := Label.new()
-		badge.text = "  ".join(badges)
-		badge.add_theme_font_size_override("font_size", 12)
-		badge.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
-		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(badge)
-		badge.position = at + Vector2(8, 92)
-		# BATCH LD — the wound mark takes its room at the row's right, and badges too wide for what is left drop a size, as
-		# the name does — the font before the size (IA's label trap: a size set first is held to the face).
-		var badge_room: float = CARD_W - 16 - ((WOUND_MARK_W + 4) if not wounds.is_empty() else 0.0)
-		if not wounds.is_empty() and badge.get_theme_font("font").get_string_size(badge.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x \
-				> badge_room:
-			badge.add_theme_font_size_override("font_size", 10)
-		badge.size = Vector2(badge_room, 18)
+	# BATCH LJ §3 — THE HELD COUNT (HR §2's, read off his holding at every draw) on the row the pick badges held: the
+	# Choose button below says what is owed now, so the badges are gone, and the count is a word, not a door — Loadout
+	# is the door.
+	if waiting > 0:
+		var held_lbl := Label.new()
+		held_lbl.text = "✦ %d held, not worn" % waiting
+		held_lbl.add_theme_font_size_override("font_size", 12)
+		held_lbl.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
+		held_lbl.tooltip_text = "%d rune%s held, not worn. Wear %s from the %s's Loadout, on its Runes tab." % [
+			waiting, "" if waiting == 1 else "s", "it" if waiting == 1 else "them", Run.nameplate(member)]
+		held_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+		held_lbl.set_meta("held_marker", waiting)
+		add_child(held_lbl)
+		held_lbl.position = at + Vector2(8, 92)
+		held_lbl.size = Vector2(CARD_W - 16 - ((WOUND_MARK_W + 4) if not wounds.is_empty() else 0.0), 18)
 
-	# An owed pick opens the hero's own screen (ID §1: every kind is a section of it). It
-	# stays ON THE CARD in the sense that matters — the player never has to know which
-	# screen to visit — but the three choices need room to say what they are.
-	if owed_abs > 0 or owed_draft > 0 or owed_ups > 0 or owed_runes > 0:
+	# BATCH LJ §3 — THE CARD's TWO BUTTONS. **◆ Choose** when anything is owed — how many, on its face; it opens the one
+	# picks screen (LJ §1) on this hero's rows. **Loadout** on every hero with a spec or awakened — the hero window (LJ §2), on its Abilities tab — and it
+	# carries HC §5's tell the Runes button carried since IH §2: a slotted core rune that sits out marks its face (○),
+	# turns it amber and puts the sentence on its hover.
+	var owed_n := owed_abs + owed_draft + owed_ups + owed_runes
+	if owed_n > 0:
+		var owed_words := PackedStringArray()
+		if owed_draft + owed_abs > 0:
+			owed_words.append("%d new %s" % [owed_draft + owed_abs, "ability" if owed_draft + owed_abs == 1 else "abilities"])
+		if owed_ups > 0:
+			owed_words.append("%d ability %s" % [owed_ups, "upgrade" if owed_ups == 1 else "upgrades"])
+		if owed_runes > 0:
+			owed_words.append("%d rune%s from the cache" % [owed_runes, "" if owed_runes == 1 else "s"])
 		var pick_btn := Button.new()
-		pick_btn.text = "CHOOSE — %s" % ("ability" if owed_abs > 0
-			else ("draft" if owed_draft > 0
-			else ("upgrade" if owed_ups > 0 else "rune")))
+		# ◆ MEANS A DECISION WAITS (IC §0.4, the designer's): the badges' glyph, on the one door to the decision now.
+		pick_btn.text = "◆ Choose — %d waiting" % owed_n
+		pick_btn.tooltip_text = "Waiting: %s." % _joined(owed_words, "and")
 		pick_btn.position = at + Vector2(8, 114)
-		pick_btn.custom_minimum_size = Vector2(row_w, 30)
+		pick_btn.custom_minimum_size = Vector2(CARD_W - 16 - ((LOADOUT_BTN_W + ROW_BTN_GAP) if has_kit else 0.0), 30)
 		pick_btn.add_theme_font_size_override("font_size", 12)
 		pick_btn.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+		pick_btn.set_meta("choose_button", idx)
 		pick_btn.pressed.connect(Music.click)
 		pick_btn.pressed.connect(_open_hero_draft.bind(idx))
 		add_child(pick_btn)
-	# BATCH IH §2 — THE CORE-RUNE LINE STOOD HERE, NAMING HIS CORE RUNES AND POINTING AT THE SHEET,
-	# AND IT IS GONE WHOLE, the list and the hint both (the designer's). His core runes are counted
-	# on the Runes button beside Kit, and named on the panel it opens; a core rune that sits out
-	# marks that button (HC §5's tell, which this line carried).
+	if has_kit:
+		_loadout_button(idx, member, at)
 
 
 # ══ BATCH IH §2 — THE RUNES BUTTON, BESIDE KIT ═══════════════════════════════════════════════
+# **RETIRED AT LJ §3: the Loadout button below replaced it and ID §4's Kit. What follows is its record.**
 #
 # **`Runes n/6`, mirroring `Kit n/m`**: n the runes he wears — his slotted core runes and his worn
 # ordinary ones — and 6 the two slot counts the panel heads (CORE and WORN). The panel tells the two
@@ -1097,9 +1025,20 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 # the face (○), turns it amber and puts the sentence on its hover — the map's one place a core rune
 # that pays nothing is said without opening anything, which the core-rune line was until IH.
 # `runes_button` meta: `check_gx` §3 reads every other `_open_rune_panel` button as a rune slot.
-func _runes_button(idx: int, member: Dictionary, at: Vector2) -> Button:
-	var worn: int = Run.engines_worn(member) + Run.runes_worn(member)
-	var slots: int = Run.ENGINE_SLOTS + Run.rune_slots()
+
+
+# ══ BATCH LJ §3 — THE LOADOUT BUTTON (it replaced IH §2's Runes and ID §4's Kit) ══════════════════════════════
+#
+# **One door into the hero window (LJ §2)**, at the card's bottom-right on the Choose row. Its hover counts what the two
+# buttons counted — the ability slots carried, the core runes and runes worn, the runes held unworn — and **HC §5's
+# tell rides it**: a slotted core rune that sits out marks the face (○), turns it amber and puts the sentence on its
+# hover, the map's one place a core rune that pays nothing is said without opening anything.
+const LOADOUT_BTN_W := 96.0
+# The gap between Choose and Loadout: at 4 the two dark faces read as one box on the real screen (IH §2).
+const ROW_BTN_GAP := 6.0
+
+
+func _loadout_button(idx: int, member: Dictionary, at: Vector2) -> Button:
 	var held: Array = Runes.held_engines(member)
 	var sits: Array = Run.sitting_out_rune_names(member)
 	var note := ""
@@ -1109,22 +1048,20 @@ func _runes_button(idx: int, member: Dictionary, at: Vector2) -> Button:
 			note = Run.rune_sits_out_note(String(erd.get("id", "")), held)
 			break
 	var b := Button.new()
-	# THE FONT BEFORE ANY SIZE: a size set first is clamped to the face at the default font and kept
-	# (IA's label trap, met here at IH and caught by `check_id` §4c — it ran 85 px, under Kit).
-	b.add_theme_font_size_override("font_size", 10)
-	b.text = ("○ " if note != "" else "") + "Runes %d/%d" % [worn, slots]
-	b.position = at + Vector2(CARD_W - 8 - KIT_BTN_W - ROW_BTN_GAP - RUNES_BTN_W, 114)
-	b.custom_minimum_size = Vector2(RUNES_BTN_W, 30)
-	b.tooltip_text = "%s wears %d of %d core runes and %d of %d runes; %d held, not worn.\nClick to manage them." % [
-		Run.nameplate(member), Run.engines_worn(member), Run.ENGINE_SLOTS, Run.runes_worn(member),
-		Run.rune_slots(), Run.held_count(member)]
-	b.add_theme_color_override("font_color", Color(0.62, 0.6, 0.57))
+	b.add_theme_font_size_override("font_size", 12)
+	b.text = ("○ " if note != "" else "") + "Loadout"
+	b.position = at + Vector2(CARD_W - 8 - LOADOUT_BTN_W, 114)
+	b.custom_minimum_size = Vector2(LOADOUT_BTN_W, 30)
+	b.tooltip_text = "%s carries %d of %d ability slots, wears %d of %d core runes and %d of %d runes, and holds %d unworn.\nClick to see and change them." % [
+		Run.nameplate(member), Run.ability_slots_used(member), Run.ability_slot_cap(), Run.engines_worn(member),
+		Run.ENGINE_SLOTS, Run.runes_worn(member), Run.rune_slots(), Run.held_count(member)]
+	b.add_theme_color_override("font_color", Color(0.78, 0.76, 0.72))
 	if note != "":
 		b.tooltip_text += "\n\n%s" % note
 		b.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
-	b.set_meta("runes_button", idx)
+	b.set_meta("loadout_button", idx)
 	b.pressed.connect(Music.click)
-	b.pressed.connect(_open_rune_panel.bind(idx))
+	b.pressed.connect(_open_loadout_panel.bind(idx))
 	add_child(b)
 	return b
 
@@ -1170,6 +1107,7 @@ func _bar(at: Vector2, w: float, h: float, frac: float, fill: Color,
 # else (IC premise 4, re-read at ID before the deletion). What it used that stays: the bench step
 # (`_open_drop_overlay`), its choice buttons (`_pick_button`) and the two commit doors
 # (`_pick_ability`, `_pick_upgrade`), which the screen's one Confirm calls.
+# *Since LJ §1 both picks are rows of the one picks screen (`_open_hero_draft`), and its Done calls the two doors.*
 
 # One choice: its name on the button, its full text under it. **Since ID §1 the bench step is
 # its one caller** — the pick overlay that drew the boss's and the upgrade's choices with it is
@@ -1229,6 +1167,7 @@ func _pick_button(box: VBoxContainer, label: String, desc: String,
 # says whose bench it is — `"draft"` or `"ability"`, the boss's. **A card one offer benches is
 # not offered to the other** (`exclude`): one Confirm commits both, and a card benched once
 # cannot be benched again.
+# *Since LJ §1 the screen is the one picks screen and the Confirm its Done; the bench still stages.*
 func _open_drop_overlay(idx: int, kind: String, incoming: String,
 		on_drop := Callable(), exclude: Array = []) -> void:
 	if not on_drop.is_valid():
@@ -1297,6 +1236,7 @@ func _open_drop_overlay(idx: int, kind: String, incoming: String,
 # It returns "" when the card is taken, or why it was refused, as that door does. At the cap it
 # benches the card the screen staged and refuses without one — it no longer opens the bench step
 # itself, because the screen stages the bench before the Confirm can be pressed.
+# *Since LJ §1 the screen is the one picks screen and the Confirm its Done.*
 func _pick_ability(idx: int, pool_name: String, bench_name := "") -> String:
 	var member: Dictionary = Run.party[idx]
 	# BATCH FE §2 — RE-ASKED HERE TOO, AND THE OLD GUARD IS WHY.
@@ -1349,6 +1289,11 @@ func _pick_ability(idx: int, pool_name: String, bench_name := "") -> String:
 
 # ---------- BATCH IB §2: EACH HERO DRAFTS ALONE, ON HIS OWN SCREEN ----------
 #
+# **SUPERSEDED AT LJ §1, AND KEPT AS ITS RECORD** (the designer's *Build all three*, 11 December): one screen holds
+# every hero's owed picks, a row a hero and kind, with no Later, and Done takes what is chosen and leaves the rest owed
+# (`_open_hero_draft`'s header). What follows down to the arrival walk is IB's and ID's screen; the doors it names
+# are the one screen's still.
+#
 # **ONE SCREEN A HERO, AND ON IT EVERY CHOICE OF ONE OF THREE HE IS OWED FROM A FIGHT:
 # THE ABILITY THE DRAFT OFFERS AND THE RUNE THE CACHE HOLDS.** From BX to IA a draft
 # was one party screen of four columns and a rune cache this file's pick overlay; the
@@ -1395,42 +1340,6 @@ func _pick_ability(idx: int, pool_name: String, bench_name := "") -> String:
 # with nothing he can take now — a boss's offer every card of which waits on an engine — does
 # not hold the Confirm**: it says why and stays owed, as the pick overlay's *Not yet* left it.
 
-# BATCH HZ §1b — THE KIT PREVIEW (`scripts/kit_preview.gd`): read-only, over a draft, on the
-# hero whose decision it is. Opened from the hero's draft screen, never by walking: the screen
-# already knows its hero.
-const KIT_PREVIEW := "res://scripts/kit_preview.gd"
-
-
-# Added last and on top of whatever overlay is open; it frees only itself, so a staged
-# draft is exactly as it was when the preview closes.
-func _open_kit_preview(idx: int) -> Control:
-	var kp: Control = load(KIT_PREVIEW).new()
-	kp.setup(idx, false)
-	add_child(kp)
-	return kp
-
-
-# The button the hero's screen carries, found by its meta.
-func _kit_preview_button(idx: int, width: float) -> Button:
-	var b := Button.new()
-	b.text = "See the kit"
-	b.custom_minimum_size = Vector2(width, 22)
-	b.add_theme_font_size_override("font_size", 12)
-	b.set_meta("kit_preview", idx)
-	b.pressed.connect(Music.click)
-	b.pressed.connect(_open_kit_preview.bind(idx))
-	return b
-
-
-const DRAFT_COL_W := 296.0
-const DRAFT_COL_GAP := 12.0
-const DRAFT_COL_Y := 92.0
-# BATCH ID §1b — 548, where it was 540: the draft's offer with its bench step and Decline under
-# the section's head and the slot ledger measures 544 tall (`check_id` §1b re-measures it), and a
-# panel shorter than its content grows past what it declares. The Confirm is at y 652.
-const DRAFT_COL_H := 548.0
-
-
 # ══ BATCH IB §1 — WHAT A HERO CARRIES OUT OF A FIGHT OPENS ITSELF WHEN THE PARTY ARRIVES ══
 #
 # **THE DESIGNER'S WORDS: *any applicable draft screens should automatically appear
@@ -1439,6 +1348,8 @@ const DRAFT_COL_H := 548.0
 # rune cache waited behind a card's CHOOSE button, which is what read as *difficult to
 # determine*. **Every owed pick opens now, one after another, in the order it was earned**
 # (`Run.pending_picks`), then the pouch's swap offers and the full holdings, as before.
+# **SINCE LJ §1 THEY OPEN AS ONE SCREEN**, every hero's rows on it; its Done hands the walk each kind it answered that is
+# still owed, which opens the screen again, and a Done that hands it none ends the walk.
 #
 # **THE THREE RULES THE FEATURE OBEYS, EACH A LINE BELOW:**
 # - **AN UNMADE PICK, NEVER AN UNEQUIPPED HOLDING.** A rune held and not worn is a
@@ -1449,6 +1360,7 @@ const DRAFT_COL_H := 548.0
 #   screen owed, marked on the card, answered from its CHOOSE; and nothing dismissed opens
 #   again until the party arrives again — not when it comes back from the hero sheet
 #   (`Run.map_reentry`), and not when another screen closes.
+#   **Since LJ §1 there is no Later**: Done leaves every undecided row owed, counted on the card's Choose.
 # - **IT NEVER COVERS A CHOICE ALREADY MADE.** It runs from `_ready`, after the map has
 #   drawn and before any press can land, and every next step waits until no overlay is
 #   open (`_modal_open`): a step onto a node changes the scene, and a scene that is gone
@@ -1500,13 +1412,6 @@ func _arrival_next() -> void:
 		return
 	_arrival_live = false
 	_check_item_offers()
-
-
-# A screen closed without its picks answered: the rest of that hero's picks leave this
-# arrival with it — every kind is on his one screen — so it does not come straight back.
-func _arrival_dismissed(i: int) -> void:
-	_arrival_queue = _arrival_queue.filter(func(t): return int(t["hero"]) != i)
-	_arrival_next.call_deferred()
 
 
 # ── THE HERO'S DRAFT SCREEN ──────────────────────────────────────────────────────
@@ -1675,51 +1580,6 @@ func _answerable(idx: int) -> Array:
 	return out
 
 
-# The answerable sections not yet decided — the count the Confirm says.
-func _undecided(idx: int) -> int:
-	var n := 0
-	for which in _answerable(idx):
-		var done: bool = {"draft": _draft_decided(idx), "boss": _boss_decided(idx),
-			"upgrade": _upgrade_decided(idx), "rune": _rune_decided(idx)}[which]
-		if not done:
-			n += 1
-	return n
-
-
-# Every section he can answer decided — what the Confirm waits on.
-func _hero_draft_decided(idx: int) -> bool:
-	return _undecided(idx) == 0
-
-
-# ══ BATCH ID §2 — THE WORDS ══════════════════════════════════════════════════════════════
-#
-# **THE TITLE NAMES WHAT IS ON THE SCREEN AND NEVER MISNAMES IT** (IC §0.2, the designer's):
-# *THE DRAFT* whenever the draft is on it, and otherwise the picks it holds by their own nouns:
-# *THE ABILITY* for the zone boss's (IE §0.4; it read THE DRAFT until IE), *THE UPGRADE*, *THE
-# CACHE*, joined — *THE ABILITY, THE UPGRADE AND THE CACHE*. The Confirm says the same noun, so it
-# cannot misname it either.
-#
-# **BATCH IE §0.4 — THE ABILITY, THE FOURTH NOUN (the designer's).** A zone boss's ability alone read
-# THE DRAFT, and the screen's own section calls that pick *from the zone boss*. A draft on the screen
-# still takes THE DRAFT — the more specific door, and the two share ABILITIES; otherwise the title
-# names the kinds on the screen, joined the way the owed line joins them (`_joined`): *the title
-# names the kinds on the screen, joined; the owed line enumerates them precisely.*
-func _screen_name(idx: int) -> String:
-	var member: Dictionary = Run.party[idx]
-	if Run.pick_owed(member, "draft") > 0:
-		return "THE DRAFT"
-	var kinds := PackedStringArray()
-	if Run.pick_owed(member, "ability") > 0:
-		kinds.append("THE ABILITY")
-	if Run.pick_owed(member, "upgrade") > 0:
-		kinds.append("THE UPGRADE")
-	if Run.pick_owed(member, "rune") > 0:
-		kinds.append("THE CACHE")
-	if kinds.is_empty():
-		return "THE CACHE"
-	return _joined(kinds, "AND")
-
-
 # ID's joiner, one place: *A*, *A and B*, *A, B and C* — the title and the owed line both ask it.
 static func _joined(items: PackedStringArray, and_word: String) -> String:
 	if items.size() <= 1:
@@ -1727,209 +1587,571 @@ static func _joined(items: PackedStringArray, and_word: String) -> String:
 	return "%s %s %s" % [", ".join(items.slice(0, items.size() - 1)), and_word, items[items.size() - 1]]
 
 
-# **THE OWED LINE IS WHAT HE IS OWED, AS ONE SENTENCE, THEN ONE CONSTANT TAIL.** Each pick its
-# noun — *a new ability* (two when the draft and the boss are both owed), *an ability upgrade*,
-# *a rune from the cache* — joined as a sentence joins a list, never as a list: *Two new
-# abilities, an ability upgrade and a rune from the cache. Decide, then confirm.*
-const OWED_TAIL := "Decide, then confirm."
+# ══ BATCH LJ §1 — ONE PICKS SCREEN FOR EVERY HERO (the designer's *Build all three*, 11 Dec) ═══════════════
+#
+# **THE DESIGNER'S WORDS: *ability and rune drafting just feels like burden between fights that takes too long.***
+# Until LJ the map opened one hero's screen after another (ID §1's screen, IB §1's walk), each a column per kind of
+# full stat blocks in a scrolling frame, and its Confirm waited until EVERY section was decided. **One screen now holds
+# every hero's owed picks, one row a hero and kind**: a row's offer is up to three small cards (the name, the tag line, the
+# text cut to three lines (two under a tag line), the cost and cooldown), the whole of a card is read in the box at the right when the pointer
+# is over it, and one click stages it. **ONE Done commits every decided row of every hero and leaves the rest owed**
+# (`_confirm_hero_draft`): nothing has to be decided before anything else can be, and what is left waits on the map,
+# answered from the hero card's Choose or the next arrival; in an arrival, a kind answered and still owed opens again at
+# once. A screen whose rows outgrow it PAGES by whole heroes (HU §1: a list of cards
+# pages, it never scrolls). The staging is ID's and unchanged — `_draft_stage` by hero, nothing touching `Run` until
+# the Done — so every refusal, bench and spend reads as it did; only what draws it and what commits it moved.
+# **A COMMENT WRITTEN BEFORE LJ** calls this screen *the hero's screen*, a row a *section* and Done *the Confirm*: the
+# doors it names are this screen's, unchanged.
+const PK_BACK := Color(0.05, 0.045, 0.065, 1.0)
+const PK_KINDS := ["draft", "boss", "upgrade", "rune"]
+const PK_ROWS_PER_PAGE := 5
+const PK_ROWS_Y := 82.0
+const PK_ROW_H := 112.0
+const PK_LABEL_X := 16.0
+const PK_LABEL_W := 176.0
+const PK_TILES_X := 200.0
+const PK_TILE_W := 214.0
+const PK_TILE_H := 104.0
+const PK_TILE_GAP := 8.0
+const PK_ACT_X := 866.0
+const PK_ACT_W := 112.0
+# The detail box's text is 258 px at font 11 — the width and the size the text standard's 44-character line was measured
+# in (the draft card's label until LJ §1; `check_cl_width`), so a description read in full here breaks where it was
+# written to break.
+const PK_DETAIL_TEXT_W := 258.0
+const PK_DETAIL_RECT := Rect2(988, 82, PK_DETAIL_TEXT_W + 24, 552)
+const PK_DESC_LINES := 3
+const PK_COUNT_WORDS := ["a", "two", "three", "four", "five", "six", "seven", "eight"]
+var _picks_page := 0
+var _picks_detail_head: Label = null
+var _picks_detail_body: Label = null
 
 
-func _owed_line(idx: int) -> String:
-	var member: Dictionary = Run.party[idx]
+# Every row the screen holds: one a hero and kind he owes, in seat order, the kinds in ID's order. A kind owed whose
+# offer is empty is still a row (its note says why, and Let it go where the pick can be spent).
+func _picks_rows() -> Array:
+	var out: Array = []
+	for i in Run.party.size():
+		var m: Dictionary = Run.party[i]
+		for kind in PK_KINDS:
+			if Run.pick_owed(m, "ability" if kind == "boss" else String(kind)) > 0:
+				out.append({"hero": i, "kind": String(kind)})
+	return out
+
+
+# The rows laid on pages of at most PK_ROWS_PER_PAGE, never splitting a hero's rows across two (four kinds at most,
+# so a hero always fits one page).
+func _picks_pages() -> Array:
+	var pages: Array = []
+	var cur: Array = []
+	var rows := _picks_rows()
+	for i in Run.party.size():
+		var mine: Array = rows.filter(func(r): return int(r["hero"]) == i)
+		if mine.is_empty():
+			continue
+		if not cur.is_empty() and cur.size() + mine.size() > PK_ROWS_PER_PAGE:
+			pages.append(cur)
+			cur = []
+		cur.append_array(mine)
+	if not cur.is_empty():
+		pages.append(cur)
+	return pages
+
+
+# Whether a row's choice is made — the per-kind questions ID asked, one place.
+func _row_decided(idx: int, kind: String) -> bool:
+	match kind:
+		"draft":
+			return _draft_decided(idx)
+		"boss":
+			return _boss_decided(idx)
+		"upgrade":
+			return _upgrade_decided(idx)
+		"rune":
+			return _rune_decided(idx)
+	return false
+
+
+# **THE TITLE NAMES WHAT IS ON THE SCREEN** (IC §0.2, the designer's), over every hero now: *THE DRAFT* whenever a draft
+# is on it, otherwise the kinds on it joined — HEAD's one-hero rule (gone at LJ), asked of each hero and merged.
+func _screen_name_all() -> String:
+	var kinds := PackedStringArray()
+	for i in Run.party.size():
+		var m: Dictionary = Run.party[i]
+		if Run.pick_owed(m, "draft") > 0:
+			return "THE DRAFT"
+		if Run.pick_owed(m, "ability") > 0 and not kinds.has("THE ABILITY"):
+			kinds.append("THE ABILITY")
+	for i in Run.party.size():
+		if Run.pick_owed(Run.party[i], "upgrade") > 0 and not kinds.has("THE UPGRADE"):
+			kinds.append("THE UPGRADE")
+	for i in Run.party.size():
+		if Run.pick_owed(Run.party[i], "rune") > 0 and not kinds.has("THE CACHE"):
+			kinds.append("THE CACHE")
+	if kinds.is_empty():
+		return "THE CACHE"
+	return _joined(kinds, "AND")
+
+
+# The owed line over every hero: each kind its count and noun, joined as a sentence joins a list, then the tail.
+const OWED_TAIL := "One click picks a card; whatever you leave waits on the map."
+
+
+func _owed_line_all() -> String:
+	var abilities := 0
+	var upgrades := 0
+	var runes := 0
+	for r in _picks_rows():
+		match String(r["kind"]):
+			"draft", "boss":
+				abilities += 1
+			"upgrade":
+				upgrades += 1
+			"rune":
+				runes += 1
 	var items := PackedStringArray()
-	var abilities := int(Run.pick_owed(member, "draft") > 0) + int(Run.pick_owed(member, "ability") > 0)
-	if abilities == 2:
-		items.append("two new abilities")
-	elif abilities == 1:
-		items.append("a new ability")
-	if Run.pick_owed(member, "upgrade") > 0:
-		items.append("an ability upgrade")
-	if Run.pick_owed(member, "rune") > 0:
-		items.append("a rune from the cache")
+	if abilities > 0:
+		items.append("%s new %s" % [PK_COUNT_WORDS[clampi(abilities, 1, 8) - 1],
+			"ability" if abilities == 1 else "abilities"])
+	if upgrades > 0:
+		items.append("%s ability %s" % ["an" if upgrades == 1 else PK_COUNT_WORDS[clampi(upgrades, 1, 8) - 1],
+			"upgrade" if upgrades == 1 else "upgrades"])
+	if runes > 0:
+		items.append("%s from the cache" % ("a rune" if runes == 1 else "%s runes" % PK_COUNT_WORDS[clampi(runes, 1, 8) - 1]))
 	var said := _joined(items, "and")
 	if said == "":
 		return OWED_TAIL
 	return "%s. %s" % [said[0].to_upper() + said.substr(1), OWED_TAIL]
 
 
-# **THE COUNTER COUNTS TO FOUR, IN WORDS, WITH NO PARENTHESIS** (ID §0.5): one screen holds at
-# most one choice of each of the four kinds, so four is its ceiling by construction.
-const COUNT_WORDS := ["One", "Two", "Three", "Four"]
-
-
-func _confirm_text(idx: int) -> String:
-	if _answerable(idx).is_empty():
-		return "Nothing to choose yet"
-	var n := _undecided(idx)
-	if n == 0:
-		return "Confirm %s" % _screen_name(idx).to_lower()
-	return "%s choice%s still to make" % [COUNT_WORDS[clampi(n, 1, 4) - 1], "" if n == 1 else "s"]
+# The Done's words: how many of the screen's answerable rows are decided. A row with nothing to take now (an empty
+# offer that cannot be spent) is not counted — it can only wait.
+func _confirm_text(_idx := -1) -> String:
+	var total := 0
+	var done := 0
+	for r in _picks_rows():
+		var i := int(r["hero"])
+		var kind := String(r["kind"])
+		if not _answerable(i).has(kind):
+			continue
+		total += 1
+		if _row_decided(i, kind):
+			done += 1
+	if total == 0 or done == total:
+		return "Done"
+	return "Done — %d of %d chosen" % [done, total]
 
 
 func _open_hero_draft(idx: int) -> void:
 	if idx < 0 or idx >= Run.party.size():
 		return
 	var member: Dictionary = Run.party[idx]
-	var has_draft := Run.pick_owed(member, "draft") > 0
-	var has_boss := Run.pick_owed(member, "ability") > 0
-	var has_up := Run.pick_owed(member, "upgrade") > 0
-	var has_rune := Run.pick_owed(member, "rune") > 0
+	var owes := false
+	for kind in PK_KINDS:
+		if Run.pick_owed(member, "ability" if kind == "boss" else String(kind)) > 0:
+			owes = true
 	if _draft_overlay != null and is_instance_valid(_draft_overlay):
 		_draft_overlay.queue_free()
 	_draft_overlay = null
-	if not (has_draft or has_boss or has_up or has_rune):
+	if not owes:
 		_hero_draft_for = -1
 		return
 	_hero_draft_for = idx
+	var pages := _picks_pages()
+	_picks_page = 0
+	for p in pages.size():
+		if (pages[p] as Array).any(func(r): return int(r["hero"]) == idx):
+			_picks_page = p
+			break
+	_draw_picks()
+
+
+func _picks_turn(delta: int) -> void:
+	_picks_page += delta
+	_draw_picks()
+
+
+func _draw_picks() -> void:
+	var pages := _picks_pages()
+	if _draft_overlay != null and is_instance_valid(_draft_overlay):
+		_draft_overlay.queue_free()
+	_draft_overlay = null
+	if pages.is_empty():
+		_hero_draft_for = -1
+		return
+	_picks_page = clampi(_picks_page, 0, pages.size() - 1)
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.z_index = 62
-	overlay.set_meta("hero_draft", idx)
+	overlay.set_meta("hero_draft", _hero_draft_for)
 	add_child(overlay)
 	_draft_overlay = overlay
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.86)
-	overlay.add_child(dim)
-
+	var back := ColorRect.new()
+	back.size = Vector2(1280, 720)
+	back.color = PK_BACK
+	overlay.add_child(back)
 	var title := Label.new()
-	title.text = "%s — %s" % [_screen_name(idx), Run.nameplate(member)]
+	title.text = _screen_name_all()
 	title.add_theme_font_override("font", NAME_FONT)
-	title.add_theme_font_size_override("font_size", 36)
+	title.add_theme_font_size_override("font_size", 34)
 	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	title.position = Vector2(0, 16)
-	title.size = Vector2(1280, 44)
+	title.position = Vector2(0, 8)
+	title.size = Vector2(1280, 42)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(title)
 	var sub := Label.new()
-	sub.text = _owed_line(idx)
+	sub.text = _owed_line_all()
 	sub.add_theme_font_size_override("font_size", 13)
-	sub.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
-	sub.position = Vector2(0, 62)
+	sub.add_theme_color_override("font_color", Color(0.66, 0.63, 0.58))
+	sub.position = Vector2(0, 52)
 	sub.size = Vector2(1280, 18)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(sub)
-	# BATCH HZ §1b — what he already carries, beside the choice that adds to it. **IT OPENS
-	# ON HIM**: the screen is his, so the preview's walk across the four is never needed.
-	var kit := _kit_preview_button(idx, 180)
-	kit.position = Vector2(1080, 24)
-	overlay.add_child(kit)
-
-	# ONE COLUMN AN OFFER, LEFT TO RIGHT IN THE ORDER THE CONFIRM COMMITS THEM: the ABILITIES
-	# section's offers (the draft's, then the zone boss's), UPGRADES, RUNES — centred as a row.
-	var offers: Array = []
-	if has_draft:
-		offers.append("draft")
-	if has_boss:
-		offers.append("boss")
-	var cols: int = offers.size() + int(has_up) + int(has_rune)
-	var span: float = cols * DRAFT_COL_W + (cols - 1) * DRAFT_COL_GAP
-	var x: float = (1280.0 - span) * 0.5
-	if not offers.is_empty():
-		_abilities_section(overlay, idx, Vector2(x, DRAFT_COL_Y), offers)
-		x += offers.size() * (DRAFT_COL_W + DRAFT_COL_GAP)
-	if has_up:
-		_upgrade_section(overlay, idx, Vector2(x, DRAFT_COL_Y))
-		x += DRAFT_COL_W + DRAFT_COL_GAP
-	if has_rune:
-		_draft_rune_section(overlay, idx, Vector2(x, DRAFT_COL_Y))
-
-	var ready_to := _answerable(idx).size() > 0 and _undecided(idx) == 0
+	_picks_detail(overlay)
+	var page: Array = pages[_picks_page]
+	for r in page.size():
+		_picks_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
+	if pages.size() > 1:
+		var prev := Button.new()
+		prev.text = "◀"
+		prev.position = Vector2(16, 650)
+		prev.custom_minimum_size = Vector2(44, 40)
+		prev.disabled = _picks_page == 0
+		prev.pressed.connect(Music.click)
+		prev.pressed.connect(_picks_turn.bind(-1))
+		overlay.add_child(prev)
+		var marker := Label.new()
+		marker.text = "%d of %d" % [_picks_page + 1, pages.size()]
+		marker.add_theme_font_size_override("font_size", 14)
+		marker.position = Vector2(66, 660)
+		marker.size = Vector2(70, 20)
+		marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		overlay.add_child(marker)
+		var next := Button.new()
+		next.text = "▶"
+		next.position = Vector2(142, 650)
+		next.custom_minimum_size = Vector2(44, 40)
+		next.disabled = _picks_page >= pages.size() - 1
+		next.pressed.connect(Music.click)
+		next.pressed.connect(_picks_turn.bind(1))
+		overlay.add_child(next)
 	var confirm := Button.new()
-	confirm.text = _confirm_text(idx)
-	confirm.position = Vector2(490, 652)
+	confirm.text = _confirm_text()
+	confirm.position = Vector2(490, 650)
 	confirm.custom_minimum_size = Vector2(300, 44)
 	confirm.add_theme_font_size_override("font_size", 17)
-	confirm.disabled = not ready_to
-	if ready_to:
-		confirm.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	confirm.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	confirm.set_meta("picks_done", true)
 	confirm.pressed.connect(Music.click)
 	confirm.pressed.connect(_confirm_hero_draft)
 	overlay.add_child(confirm)
-
-	# NOTHING IS COMMITTED UNTIL CONFIRM, so leaving is safe and every pick stays owed —
-	# the card's badge and its CHOOSE button reopen this screen.
-	var later := Button.new()
-	later.text = "Later"
-	later.position = Vector2(1100, 652)
-	later.custom_minimum_size = Vector2(140, 44)
-	later.add_theme_font_size_override("font_size", 14)
-	later.pressed.connect(Music.click)
-	later.pressed.connect(_close_hero_draft)
-	overlay.add_child(later)
+	var hint := Label.new()
+	hint.text = "Done takes what you chose. Anything left waits on the hero's card."
+	hint.add_theme_font_size_override("font_size", 11)
+	hint.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
+	hint.position = Vector2(0, 698)
+	hint.size = Vector2(1280, 16)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	overlay.add_child(hint)
 
 
-# Where the offer `which` came from, in the words its section labels it with (ID §1): the zone
-# boss's always the zone boss; a draft the elite's spoils or an event's verb, by the record
-# `Run.award_draft_pick` keeps — and, where there is none (a pick from before ID), both doors.
-func _offer_source(idx: int, which: String) -> String:
-	if which == "boss":
-		return "from the zone boss"
-	var src := Run.pick_source(Run.party[idx], "draft")
-	if src == "elite":
-		return "from the elite"
-	if src == "event":
-		return "from an event"
-	return "from an elite or an event"
-
-
-# ══ THE ABILITIES SECTION — BX's column for each offer, one head over them all ═══════════════
-#
-# **ONE SECTION, ONE OR TWO OFFERS (ID §0.5).** The head and the slot ledger are the section's,
-# because the cap is one cap whichever offer fills it; under them each offer is BX's column, its
-# line saying where it came from, its cards, what it holds back and why, its bench step at the
-# cap, and — the draft's alone — Decline. The panel spans the offers' columns at the screen's one
-# pitch, so a hero owed both reads one section two columns wide.
-func _abilities_section(overlay: Control, idx: int, at: Vector2, offers: Array) -> void:
-	var member: Dictionary = Run.party[idx]
-	var n := offers.size()
-	var w: float = n * DRAFT_COL_W + (n - 1) * DRAFT_COL_GAP
-	var panel := PanelContainer.new()
-	panel.position = at
-	panel.custom_minimum_size = Vector2(w, DRAFT_COL_H)
-	panel.size = Vector2(w, DRAFT_COL_H)
-	panel.set_meta("section", "abilities")
+# The box at the right that reads a card in full: what the pointer is over, or the opening hint.
+func _picks_detail(overlay: Control) -> void:
+	var panel := Panel.new()
+	panel.position = PK_DETAIL_RECT.position
+	panel.size = PK_DETAIL_RECT.size
+	panel.clip_contents = true
+	panel.add_theme_stylebox_override("panel", _pk_box(Color(0.09, 0.08, 0.11), Color(0.26, 0.24, 0.3), 1))
+	panel.set_meta("picks_detail", true)
 	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	panel.add_child(box)
-
+	# Parented, then sized, then given its words (IH §6's three Godot facts).
 	var head := Label.new()
-	head.text = "ABILITIES"
-	head.add_theme_font_override("font", NAME_FONT)
-	head.add_theme_font_size_override("font_size", 22)
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.add_theme_font_size_override("font_size", 15)
 	head.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	head.custom_minimum_size = Vector2(w - 16, 26)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(head)
-	# The slot ledger, stated before the choice rather than discovered by it (BO §2's rule,
-	# the section's now): one cap, whichever offer fills it, and what taking will cost.
-	var used := Run.ability_slots_used(member)
-	var free: int = Run.ability_slot_cap() - used
-	var cost := ""
-	if free <= 0:
-		cost = "  —  taking one means benching one"
-	elif n == 2 and free == 1:
-		cost = "  —  taking both means benching one"
-	var slots := Label.new()
-	slots.text = "Ability slots %d of %d%s" % [used, Run.ability_slot_cap(), cost]
-	slots.add_theme_font_size_override("font_size", 11)
-	slots.add_theme_color_override("font_color",
-		Color(0.95, 0.6, 0.45) if cost != "" else Color(0.6, 0.58, 0.55))
-	slots.custom_minimum_size = Vector2(w - 16, 14)
-	slots.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(slots)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", int(DRAFT_COL_GAP + 16))
-	box.add_child(row)
-	for which in offers:
-		_ability_offer(row, idx, String(which))
+	panel.add_child(head)
+	head.position = Vector2(12, 10)
+	head.custom_minimum_size = Vector2(PK_DETAIL_TEXT_W, 0)
+	head.size = Vector2(PK_DETAIL_TEXT_W, 0)
+	head.text = "Read a card"
+	var body := Label.new()
+	body.position = Vector2(12, 40)
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_font_size_override("font_size", 11)
+	body.add_theme_color_override("font_color", Color(0.8, 0.77, 0.7))
+	panel.add_child(body)
+	body.custom_minimum_size = Vector2(PK_DETAIL_TEXT_W, 0)
+	body.size = Vector2(PK_DETAIL_TEXT_W, 0)
+	body.text = "Point at a card to read all of it here: its full text, its numbers, and anything the offer holds back."
+	_picks_detail_head = head
+	_picks_detail_body = body
 
 
-# ONE OFFER OF THE ABILITIES SECTION — BX's column: the draft's (`which` "draft") or the zone
-# boss's ("boss"), each through its own run door, each staged under its own keys.
-func _ability_offer(row: HBoxContainer, idx: int, which: String) -> void:
+func _picks_show(head: String, body: String) -> void:
+	if _picks_detail_head == null or not is_instance_valid(_picks_detail_head):
+		return
+	_picks_detail_head.text = head
+	_picks_detail_body.text = body
+	_picks_detail_body.position.y = _picks_detail_head.position.y + _picks_detail_head.get_minimum_size().y + 10
+
+
+func _pk_box(bg: Color, border: Color, width: int) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(width)
+	sb.set_corner_radius_all(6)
+	return sb
+
+
+# A text cut to `lines` lines of `width` at `size`, by whole words, with an ellipsis where it was cut.
+func _pk_clip(font: Font, text: String, width: float, size: int, lines: int) -> String:
+	var line_h: float = font.get_height(size)
+	var fits := func(t: String) -> bool:
+		return font.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, width, size).y <= line_h * lines + 0.5
+	var flat := text.replace("\n", " ")
+	if fits.call(flat):
+		return flat
+	var words := flat.split(" ")
+	var n := words.size()
+	while n > 1:
+		n -= 1
+		var t := " ".join(words.slice(0, n)) + "…"
+		if fits.call(t):
+			return t
+	return words[0] + "…"
+
+
+# One card of an offer: a button whose own text is the card's name (the top line), the tag line, the text cut to
+# PK_DESC_LINES, and a foot (cost and cooldown, or what holds it back). Its whole reads in the detail box on hover.
+func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc: String, foot: String,
+		chosen: bool, taken: String, on_press: Callable, head: String, detail: String,
+		name_color: Color) -> Button:
+	var b := Button.new()
+	# The button's own text is the old screen's — the name, ▸ when chosen — clipped and drawn clear: what a reader of the
+	# button finds is what it always found, and the name the eye reads is the label below, cut to the card.
+	b.text = ("▸ " if chosen else "") + name_text
+	b.clip_text = true
+	for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color",
+			"font_disabled_color"]:
+		b.add_theme_color_override(fc, Color(0, 0, 0, 0))
+	b.position = at
+	b.size = Vector2(PK_TILE_W, PK_TILE_H)
+	b.custom_minimum_size = Vector2(PK_TILE_W, PK_TILE_H)
+	var gold := Color(1.0, 0.9, 0.5)
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var sb := _pk_box(Color(0.16, 0.14, 0.09) if chosen else Color(0.11, 0.1, 0.13),
+			gold if chosen else (Color(0.5, 0.47, 0.56) if state == "hover" else Color(0.27, 0.25, 0.31)),
+			2 if chosen else 1)
+		sb.content_margin_left = 8
+		sb.content_margin_right = 8
+		# The button's own text is drawn clear, so its margins only have to leave the tile its declared height: a bottom
+		# margin that reached the foot added the text's line to it and grew every tile 3 px past PK_TILE_H.
+		sb.content_margin_top = 5
+		sb.content_margin_bottom = 0
+		if state == "focus":
+			sb.draw_center = false
+		b.add_theme_stylebox_override(state, sb)
+	b.disabled = taken != ""
+	b.set_meta("pick_tile", name_text)
+	b.set_meta("chosen", chosen)
+	b.pressed.connect(Music.click)
+	b.pressed.connect(on_press)
+	b.mouse_entered.connect(_picks_show.bind(head, detail))
+	parent.add_child(b)
+	var font: Font = b.get_theme_font("font", "Label")
+	# The name is a label of its own, cut to the card: a button's own text grows the button past its 214 px.
+	var nm := Label.new()
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", 13)
+	nm.add_theme_color_override("font_color", gold if chosen else name_color)
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(nm)
+	nm.text = ("▸ " if chosen else "") + name_text
+	nm.position = Vector2(8, 4)
+	nm.size = Vector2(PK_TILE_W - 16, 19)
+	b.set_meta("tile_name", nm)
+	var y := 25.0
+	if tag != "":
+		var t := Label.new()
+		t.text = _pk_clip(font, tag, PK_TILE_W - 16, 10, 1)
+		t.position = Vector2(8, y)
+		t.size = Vector2(PK_TILE_W - 16, 14)
+		t.add_theme_font_size_override("font_size", 10)
+		t.add_theme_color_override("font_color", Color(0.75, 0.62, 0.9) if chosen else Color(0.62, 0.55, 0.72))
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(t)
+		y += 15.0
+	var d := Label.new()
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.add_theme_font_size_override("font_size", 11)
+	d.add_theme_color_override("font_color", Color(0.82, 0.78, 0.68) if chosen else Color(0.66, 0.64, 0.6))
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(d)
+	# Parented, then sized, then given its words (IH §6), so its rect is the words' and not a character-wide column's.
+	d.custom_minimum_size = Vector2(PK_TILE_W - 16, 0)
+	d.position = Vector2(8, y)
+	d.size = Vector2(PK_TILE_W - 16, 0)
+	d.text = _pk_clip(font, desc, PK_TILE_W - 16, 11, PK_DESC_LINES if tag == "" else PK_DESC_LINES - 1)
+	var f := Label.new()
+	f.text = taken if taken != "" else _pk_clip(font, foot, PK_TILE_W - 16, 10, 1)
+	f.position = Vector2(8, PK_TILE_H - 19)
+	f.size = Vector2(PK_TILE_W - 16, 14)
+	f.add_theme_font_size_override("font_size", 10)
+	f.add_theme_color_override("font_color", Color(0.85, 0.6, 0.45) if taken != "" else Color(0.6, 0.62, 0.56))
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(f)
+	return b
+
+
+# A small button in a row's action column (Decline, Let it go, the bench step).
+func _pk_action(overlay: Control, at: Vector2, text: String, lit: bool, on_press: Callable, tall := false) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.position = at
+	b.custom_minimum_size = Vector2(PK_ACT_W, 40.0 if tall else 28.0)
+	b.size = b.custom_minimum_size
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", 11)
+	b.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5) if lit else Color(0.75, 0.72, 0.68))
+	b.pressed.connect(Music.click)
+	b.pressed.connect(on_press)
+	overlay.add_child(b)
+	return b
+
+
+# What a row says it came from, in the kind's own noun.
+func _pk_kind_words(idx: int, kind: String) -> String:
+	match kind:
+		"draft":
+			return "New ability · %s" % _offer_source(idx, "draft")
+		"boss":
+			return "New ability · %s" % _offer_source(idx, "boss")
+		"upgrade":
+			return "Upgrade · from the mini-boss"
+	return "Rune · from the cache"
+
+
+func _picks_row(overlay: Control, row: Dictionary, y: float) -> void:
+	var idx := int(row["hero"])
+	var kind := String(row["kind"])
+	var member: Dictionary = Run.party[idx]
+	var box := Panel.new()
+	box.position = Vector2(PK_LABEL_X, y)
+	box.size = Vector2(PK_LABEL_W, PK_TILE_H)
+	box.add_theme_stylebox_override("panel", _pk_box(Color(0.08, 0.075, 0.1), Color(0.22, 0.2, 0.26), 1))
+	box.set_meta("pick_row", "%d:%s" % [idx, kind])
+	overlay.add_child(box)
+	var portrait := TextureRect.new()
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture = Classes.class_icon(String(member["key"]), String(member.get("spec", "")))
+	portrait.position = Vector2(6, 6)
+	portrait.size = Vector2(28, 28)
+	portrait.modulate = Classes.HERO_TINTS[idx % Classes.HERO_TINTS.size()]
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(portrait)
+	var nm := Label.new()
+	nm.text = Run.nameplate(member)
+	nm.position = Vector2(40, 8)
+	nm.size = Vector2(PK_LABEL_W - 96, 20)
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", 14)
+	nm.add_theme_color_override("font_color", Color(0.92, 0.88, 0.78))
+	box.add_child(nm)
+	var kit := Button.new()
+	kit.text = "Kit"
+	kit.position = Vector2(PK_LABEL_W - 52, 6)
+	kit.custom_minimum_size = Vector2(46, 22)
+	kit.size = kit.custom_minimum_size
+	kit.add_theme_font_size_override("font_size", 11)
+	kit.tooltip_text = "Read the %s's abilities and runes. Nothing there changes while you choose." % Run.nameplate(member)
+	kit.set_meta("kit_preview", idx)
+	kit.pressed.connect(Music.click)
+	kit.pressed.connect(_open_kit_preview.bind(idx))
+	box.add_child(kit)
+	var from := Label.new()
+	from.text = _pk_kind_words(idx, kind)
+	from.position = Vector2(8, 40)
+	from.size = Vector2(PK_LABEL_W - 16, 16)
+	from.clip_text = true
+	from.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	from.add_theme_font_size_override("font_size", 11)
+	from.add_theme_color_override("font_color", Color(0.85, 0.75, 0.5))
+	box.add_child(from)
+	# An ability row states the slot ledger before the choice rather than letting the bench step discover it (BO §2's
+	# rule, the old ABILITIES section's line): one cap, whichever offer fills it, and what taking will cost while the
+	# row is undecided — once a pick is staged its state names what it benches.
+	var state_y := 60.0
+	if kind == "draft" or kind == "boss":
+		var used := Run.ability_slots_used(member)
+		var free: int = Run.ability_slot_cap() - used
+		var owed_rows := int(int(member.get("draft_picks_owed", 0)) > 0) + int(int(member.get("bm_picks_owed", 0)) > 0)
+		var cost := ""
+		if not _row_decided(idx, kind):
+			if free <= 0:
+				cost = "  —  taking one means benching one"
+			elif owed_rows == 2 and free == 1:
+				cost = "  —  taking both means benching one"
+		var slots := Label.new()
+		box.add_child(slots)
+		slots.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		slots.add_theme_font_size_override("font_size", 11)
+		slots.position = Vector2(8, 56)
+		slots.size = Vector2(PK_LABEL_W - 16, 14)
+		slots.add_theme_color_override("font_color",
+			Color(0.95, 0.6, 0.45) if (cost != "" or free <= 0) else Color(0.6, 0.58, 0.55))
+		slots.text = "Ability slots %d of %d%s" % [used, Run.ability_slot_cap(), cost]
+		state_y = 56.0 + (32.0 if cost != "" else 16.0)
+	var state := Label.new()
+	box.add_child(state)
+	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	state.add_theme_font_size_override("font_size", 11)
+	state.position = Vector2(8, state_y)
+	state.size = Vector2(PK_LABEL_W - 16, PK_TILE_H - 4 - state_y)
+	var notes := PackedStringArray()
+	match kind:
+		"draft", "boss":
+			notes = _pk_ability_row(overlay, idx, kind, y, state)
+		"upgrade":
+			notes = _pk_upgrade_row(overlay, idx, y, state)
+		"rune":
+			notes = _pk_rune_row(overlay, idx, y, state)
+	state.add_theme_color_override("font_color",
+		Color(0.6, 0.85, 0.6) if _row_decided(idx, kind) else Color(0.58, 0.56, 0.53))
+	if not notes.is_empty():
+		from.tooltip_text = "\n".join(notes)
+		from.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+# A row's note, in the tile spaces its offer leaves empty from `from_tile` on — the whole row when it offers nothing. A card
+# held back always leaves a space, so why it is held back is read on the row's face, not only on a card's hover; a note longer
+# than its space ends in an ellipsis, and the whole of it is on its own hover.
+func _pk_note(overlay: Control, y: float, text: String, from_tile := 0) -> void:
+	var lbl := Label.new()
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.clip_text = true
+	lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	lbl.tooltip_text = text
+	lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+	lbl.add_theme_font_size_override("font_size", 11)
+	lbl.add_theme_color_override("font_color", Color(0.7, 0.66, 0.6))
+	overlay.add_child(lbl)
+	# Parented, then sized, then given its words (IH §6), so its width holds and the text wraps inside its space.
+	lbl.position = Vector2(_pk_tile_x(from_tile) + 6, y + 6)
+	lbl.size = Vector2((3 - from_tile) * PK_TILE_W + (2 - from_tile) * PK_TILE_GAP - 16, PK_TILE_H - 12)
+	lbl.text = text
+
+
+func _pk_tile_x(k: int) -> float:
+	return PK_TILES_X + k * (PK_TILE_W + PK_TILE_GAP)
+
+
+# The ABILITIES kinds — the draft's offer (`draft`) and the zone boss's (`boss`) — as ID's `_ability_offer` built
+# them: the same offer, the same held-back counts, the same bench step, Decline and Let it go, the same state words.
+func _pk_ability_row(overlay: Control, idx: int, which: String, y: float, state: Label) -> PackedStringArray:
 	var member: Dictionary = Run.party[idx]
 	var st := _stage_of(idx)
 	var is_draft := which == "draft"
@@ -1937,71 +2159,16 @@ func _ability_offer(row: HBoxContainer, idx: int, which: String) -> void:
 	var staged_drop := String(st["drop" if is_draft else "bdrop"])
 	var declined := is_draft and bool(st["declined"])
 	var needs_bench := staged != "" and not declined and _bench_needed(idx, which)
-	# A card the OTHER offer has staged is drawn here but cannot be pressed: one Confirm takes
-	# both, and a card is taken once.
 	var other := ""
 	if is_draft:
 		other = String(st["bcard"]) if Run.pick_owed(member, "ability") > 0 else ""
 	elif Run.pick_owed(member, "draft") > 0 and not bool(st["declined"]):
 		other = String(st["card"])
 	var other_from := _offer_source(idx, "boss" if is_draft else "draft")
-
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
-	col.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 0)
-	col.set_meta("offer", which)
-	row.add_child(col)
-	var from := Label.new()
-	from.text = _offer_source(idx, which)
-	from.add_theme_font_size_override("font_size", 12)
-	from.add_theme_color_override("font_color", Color(0.78, 0.7, 0.5))
-	from.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 16)
-	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(from)
-
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 388)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	col.add_child(scroll)
-	var cards := VBoxContainer.new()
-	cards.add_theme_constant_override("separation", 2)
-	cards.custom_minimum_size = Vector2(DRAFT_COL_W - 34, 0)
-	scroll.add_child(cards)
-
-	# The class resource `ab.cost` is charged in, for the block below. Read off
-	# `hero_config` rather than carried on the member, which holds no resource
-	# NAME (only `mana`/`max_mana` numbers) — the hero card above does the same.
-	var res_name := String(Classes.hero_config(String(member["key"])).get(
-		"resource_name", "Mana"))
-	# **BATCH HE §3 — THROUGH `Run.draft_choice`, NOT OFF THE MEMBER.** The triple
-	# was rolled at the elite and rides the save; the pouch can unslot an engine
-	# before it is answered, and `take_draft_ability` re-asks the card gate at the
-	# pick. A card it would refuse is NOT drawn as a button here — FE's 604 dead
-	# buttons were a correct refusal that left the screen lying — and the column
-	# says what it holds back and which rune brings it back, below the cards.
-	#
-	# **BATCH ID §1 — AND THE ZONE BOSS'S THROUGH `Run.ability_choice`** (FE §2's door, the pick
-	# overlay's until ID), which re-asks what he owns and what the card gate withholds.
+	var res_name := String(Classes.hero_config(String(member["key"])).get("resource_name", "Mana"))
 	var queue: Array = member.get("draft_candidates" if is_draft else "bm_candidates", [])
 	var stored: Array = queue[0] if not queue.is_empty() else []
 	var offer: Array = Run.draft_choice(member) if is_draft else Run.ability_choice(member)
-	for card in offer:
-		var card_name := String(card)
-		_offer_card(cards, card_name, card_name == staged and not declined,
-			(_stage_draft if is_draft else _stage_boss).bind(idx, card_name), res_name,
-			"chosen %s" % other_from if card_name == other else "")
-
-	# BATCH HE §3 — WHAT THE COLUMN HOLDS BACK, SAID RATHER THAN HIDDEN, in the
-	# rune cache's and the zone boss's words: an engine to EQUIP, or the pet's
-	# dismisser to UNEQUIP. Held, not spent: the pick stays owed, the card stays
-	# stored, and `Later` leaves the screen so the pouch can put the engine back.
-	# **DECLINING STILL REFUSES THE WHOLE STORED OFFER** — the held-back cards with
-	# the rest, on the no-return rule — and the all-held line says so, because it
-	# is the one moment a player might decline to clear a column he cannot answer.
-	#
-	# **BATCH ID §1 — THE ZONE BOSS'S IN THE PICK OVERLAY'S WORDS** (HE §3's split, moved here
-	# with the offer): an engine to EQUIP, the pet's dismisser to UNEQUIP, each with its return
-	# clause when nothing is left to take.
 	var held_back: Array = Run.draft_choice_withheld(member) if is_draft \
 		else Run.ability_choice_withheld(member)
 	var slots_now: Array = Run.held_engines(member)
@@ -2012,107 +2179,71 @@ func _ability_offer(row: HBoxContainer, idx: int, which: String) -> void:
 		return not hb_owned.has(n) and e != "" and not slots_now.has(e))
 	var hb_pet: Array = held_back.filter(func(n):
 		return not hb_owned.has(n) and not hb_eng.has(n))
-	var hb_lines := PackedStringArray()
+	var notes := PackedStringArray()
 	if not hb_eng.is_empty():
-		hb_lines.append("The offer holds %d more that wait%s on %s being equipped.%s" % [
+		notes.append("The offer holds %d more that wait%s on %s being equipped.%s" % [
 			hb_eng.size(), "s" if hb_eng.size() == 1 else "",
 			Runes.cards_wait_on(hb_eng),
 			"\nEquip it and they return." if not is_draft and offer.is_empty() else ""])
 	if not hb_pet.is_empty():
-		hb_lines.append("The offer holds %d more that need%s a companion, which the %s dismisses.%s" % [
+		notes.append("The offer holds %d more that need%s a companion, which the %s dismisses.%s" % [
 			hb_pet.size(), "s" if hb_pet.size() == 1 else "",
 			Runes.dismisser_name(slots_now),
 			"\nUnequip it and they return." if not is_draft and offer.is_empty() else ""])
 	if not hb_owned.is_empty():
-		hb_lines.append("The offer holds %d this hero already knows." % hb_owned.size())
+		notes.append("The offer holds %d this hero already knows." % hb_owned.size())
 	if is_draft and offer.is_empty() and not held_back.is_empty():
-		hb_lines.append("Nothing in this offer can be taken now. Later keeps the pick owed; declining refuses the whole offer."
+		notes.append("Nothing in this offer can be taken now. Leaving it keeps the pick owed; declining refuses the whole offer."
 			if hb_owned.size() < held_back.size()
 			else "Nothing in this offer is new to this hero. Declining clears the pick.")
-	if not hb_lines.is_empty():
-		var hb := Label.new()
-		hb.text = "\n".join(hb_lines)
-		hb.add_theme_font_size_override("font_size", 11)
-		hb.add_theme_color_override("font_color", Color(0.72, 0.68, 0.62))
-		hb.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		hb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cards.add_child(hb)
-
-	# THE OFFER FILLS SHORT rather than padding with repeats (AP §3, unchanged),
-	# and it SAYS SO — a silently short column reads as a bug, and with the
-	# per-run ledger four columns can now go short at different rates.
-	# **BATCH HE §3 — READ OFF THE STORED TRIPLE, NOT THE LIVE LIST**: a card held
-	# back for an engine is not a pool that ran dry, and the line above names it.
-	# **ID §1 — THE ZONE BOSS'S FILLS SHORT ONLY WHEN BOTH ITS TIERS ARE SPENT** (`ability_choice`
-	# tops it up), so its line is drawn only when nothing at all is left to take or hold back.
 	var boss_spent := not is_draft and _boss_spent(idx)
 	if (is_draft and stored.size() < 3) or boss_spent:
-		var short := Label.new()
-		short.text = "Nothing further left to offer this run." if stored.is_empty() \
-				or not is_draft else "The pool holds no more to offer this run."
-		# BATCH IE §5 — AN EMPTY BOSS OFFER IS SPENT, in the cache's words (FM §3).
 		if boss_spent:
-			short.text = BOSS_SPENT_NOTE
-		short.add_theme_font_size_override("font_size", 11)
-		short.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
-		short.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		short.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cards.add_child(short)
-
-	# At the cap a staged card is not yet a decision: the column stays undecided
-	# until the replacement is named, and the button says which state it is in.
-	# **ID §1 — "AT THE CAP" IS `_bench_needed`'s**, counted across both offers in the Confirm's
-	# order, and the step lists no card the other offer benches.
+			notes.append(BOSS_SPENT_NOTE)
+		else:
+			notes.append("Nothing further left to offer this run." if stored.is_empty() \
+				else "The pool holds no more to offer this run.")
+	var tail := "" if notes.is_empty() else "\n\n" + "\n".join(notes)
+	for k in offer.size():
+		var card_name := String(offer[k])
+		var ab: Ability = Classes.pool_ability(card_name)
+		var desc := "" if ab == null else Classes.resolve_values(ab.description)
+		var block := "" if ab == null else Classes.computed_block(ab, 0, res_name)
+		var foot_bits := PackedStringArray()
+		for line in block.split("\n"):
+			if line.begins_with("Costs") or line.begins_with("Cooldown"):
+				foot_bits.append(line)
+		var tag := Classes.card_tag_line(card_name)
+		var taken := ("chosen %s" % other_from) if card_name == other else ""
+		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), card_name, tag, desc, " · ".join(foot_bits),
+			card_name == staged and not declined, taken,
+			(_stage_draft if is_draft else _stage_boss).bind(idx, card_name),
+			card_name, "\n\n".join(PackedStringArray([tag, desc, block].filter(func(s): return s != ""))) + tail,
+			Color(0.9, 0.87, 0.8))
+	if offer.is_empty():
+		_pk_note(overlay, y, "\n".join(notes) if not notes.is_empty() else "Nothing to take now.")
+	elif not notes.is_empty() and offer.size() < 3:
+		_pk_note(overlay, y, "\n".join(notes), offer.size())
+	var ay := y
 	if needs_bench:
-		var drop_btn := Button.new()
-		drop_btn.text = "benches %s  (change)" % staged_drop if staged_drop != "" \
-			else "Choose what %s replaces" % staged
-		drop_btn.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-		drop_btn.add_theme_font_size_override("font_size", 12)
-		drop_btn.add_theme_color_override("font_color",
-			Color(0.85, 0.82, 0.75) if staged_drop != "" else Color(0.95, 0.6, 0.45))
-		drop_btn.pressed.connect(Music.click)
-		# THE CALLABLE IS PASSED BARE. `Callable.bind` appends its arguments
-		# AFTER the call's, so `_stage_draft_drop.bind(idx).bind(name)` resolves
-		# to `_stage_draft_drop(name, idx)` — the arguments REVERSED, which is a
-		# type error at the moment a player clicks a drop and nowhere earlier.
-		# `_open_drop_overlay` already holds `idx` and binds both in signature
-		# order.
 		var other_bench := _bench_for(idx, "boss" if is_draft else "draft")
-		drop_btn.pressed.connect(_open_drop_overlay.bind(idx, "draft" if is_draft else "ability",
-			staged, _stage_draft_drop if is_draft else _stage_boss_drop,
-			[other_bench] if other_bench != "" else []))
-		col.add_child(drop_btn)
-
+		var bb := _pk_action(overlay, Vector2(PK_ACT_X, ay),
+			"benches %s  (change)" % staged_drop if staged_drop != "" else "Choose what %s replaces" % staged,
+			staged_drop != "", _open_drop_overlay.bind(idx, "draft" if is_draft else "ability",
+				staged, _stage_draft_drop if is_draft else _stage_boss_drop,
+				[other_bench] if other_bench != "" else []), true)
+		if staged_drop == "":
+			bb.add_theme_color_override("font_color", Color(0.95, 0.6, 0.45))
+		ay += 46
 	if boss_spent:
-		var let_b := Button.new()
-		let_b.text = ("▸ " if bool(st["bspent"]) else "") + "Let it go"
-		let_b.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-		let_b.add_theme_font_size_override("font_size", 12)
-		let_b.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if bool(st["bspent"]) else Color(0.7, 0.68, 0.65))
+		var let_b := _pk_action(overlay, Vector2(PK_ACT_X, ay),
+			("▸ " if bool(st["bspent"]) else "") + "Let it go", bool(st["bspent"]),
+			_stage_spend.bind(idx, "bspent"))
 		let_b.set_meta("let_go", "boss")
-		let_b.pressed.connect(Music.click)
-		let_b.pressed.connect(_stage_spend.bind(idx, "bspent"))
-		col.add_child(let_b)
-
+		ay += 34
 	if is_draft:
-		# DECLINING IS ALWAYS ALLOWED, PER HERO, INDEPENDENTLY. One hero taking a
-		# card does not commit the others, and a settled kit is a legitimate end
-		# state — being forced to churn would make a good build worse as the run
-		# goes on. It writes THAT hero's ledger and nobody else's.
-		var pass_btn := Button.new()
-		pass_btn.text = "▸ Declined" if declined else "Decline"
-		pass_btn.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-		pass_btn.add_theme_font_size_override("font_size", 12)
-		pass_btn.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if declined else Color(0.7, 0.68, 0.65))
-		pass_btn.pressed.connect(Music.click)
-		pass_btn.pressed.connect(_stage_draft_decline.bind(idx))
-		col.add_child(pass_btn)
-
-	var decided := _draft_decided(idx) if is_draft else _boss_decided(idx)
-	var state := Label.new()
+		_pk_action(overlay, Vector2(PK_ACT_X, ay), "▸ Declined" if declined else "Decline", declined,
+			_stage_draft_decline.bind(idx))
 	if declined:
 		state.text = "keeps the kit as it is"
 	elif boss_spent:
@@ -2127,223 +2258,222 @@ func _ability_offer(row: HBoxContainer, idx: int, which: String) -> void:
 		state.text = "takes %s, benching %s" % [staged, staged_drop]
 	else:
 		state.text = "takes %s" % staged
-	state.add_theme_font_size_override("font_size", 12)
-	state.add_theme_color_override("font_color",
-		Color(0.6, 0.85, 0.6) if decided else Color(0.55, 0.53, 0.5))
-	state.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 16)
-	state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(state)
+	return notes
 
 
-# ONE CARD OF AN OFFER, drawn the one way a card is drawn on this screen (BX's column): its
-# button, its tag line, its description and its computed block. `taken` names the other offer
-# that has staged the same card, and the button then cannot be pressed.
-func _offer_card(cards: VBoxContainer, card_name: String, chosen: bool, on_press: Callable,
-		res_name: String, taken: String) -> void:
-	var ab: Ability = Classes.pool_ability(card_name)
-	var b := Button.new()
-	b.text = ("▸ " if chosen else "") + card_name + ("  — %s" % taken if taken != "" else "")
-	b.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 28)
-	b.add_theme_font_size_override("font_size", 13)
-	b.add_theme_color_override("font_color",
-		Color(1.0, 0.9, 0.5) if chosen else Color(0.85, 0.82, 0.75))
-	if chosen:
-		b.modulate = Color(1.15, 1.1, 0.85)
-	b.disabled = taken != ""
-	b.pressed.connect(Music.click)
-	b.pressed.connect(on_press)
-	cards.add_child(b)
-	# BATCH EK §3 — THE ARCHETYPE TAG, ON THE SCREEN WHERE THE DECISION
-	# HAPPENS. One line, directly under the card's own button and ABOVE the
-	# description, because a tag is what the card is FOR and the sentence is
-	# what it does — the reader wants the direction before the detail.
-	#
-	# **IT IS ITS OWN LABEL RATHER THAN A PREFIX ON THE DESCRIPTION**, for
-	# CK §1's reason one layer down: an authored sentence and a derived
-	# vocabulary are different kinds of writing, and only one of them is
-	# text the designer wrote. Its own tint keeps them apart at a glance.
-	#
-	# **`Classes.card_tag_line` IS THE ONE BUILDER** — the Kit panel, the
-	# battle tooltip and the rune offer all render a different surface, and
-	# when one of them takes tags on it must not draw them a second way.
-	#
-	# LAYOUT, MEASURED: one 11px line a card, three cards a column, so
-	# **+42px against a 388px viewport** on a column CK already measured at
-	# 557–671px. It is a `ScrollContainer` with autowrap on and nothing is
-	# clipped; the cost is that the column runs a little further past one
-	# viewport than it already did. **The font was NOT shrunk and the
-	# computed block was NOT truncated** — see `docs/reports/EK.md` §3.
-	var tag_line := Classes.card_tag_line(card_name)
-	if tag_line != "":
-		var tags_lbl := Label.new()
-		tags_lbl.text = tag_line
-		tags_lbl.add_theme_font_size_override("font_size", 11)
-		tags_lbl.add_theme_color_override("font_color",
-			Color(0.85, 0.72, 0.95) if chosen else Color(0.62, 0.55, 0.72))
-		tags_lbl.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		tags_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cards.add_child(tags_lbl)
-	if ab != null and ab.description != "":
-		var text := Label.new()
-		# BATCH CL §1 — NO CTX ON PURPOSE. The map screen has no live hero to
-		# resolve against (the same reason `computed_block` prints a scaling
-		# percentage here and a range on the Kit panel's hover), so every token falls
-		# through to its bare percentage: no parenthetical, no placeholder,
-		# no dash. Resolving is still CALLED, because an unresolved token
-		# must never reach a label.
-		text.text = Classes.resolve_values(ab.description)
-		text.add_theme_font_size_override("font_size", 11)
-		text.add_theme_color_override("font_color",
-			Color(0.8, 0.76, 0.66) if chosen else Color(0.62, 0.6, 0.57))
-		text.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		cards.add_child(text)
-	# BATCH CK §1 — THE COMPUTED BLOCK. Damage, Break damage, cost,
-	# cooldown, initiative and PERFECT — and since KV the conjunctions the card
-	# feeds (`Classes.conjunction_lines`) — under the description, on the one
-	# screen whose whole purpose is comparing cards. It is a SECOND LABEL
-	# rather than more text in the first, in a cooler tint, because the
-	# authored sentence and the computed figures are different kinds of
-	# writing and only one of them is a card the designer wrote.
-	#
-	# THIS SURFACE IS ARITHMETIC-ALLOWED AND THE BENCH STEP IS NOT. `_pick_button`
-	# (the bench step's choices) renders `description` alone BY DESIGN, and since ID §1
-	# it is the one surface left that does: the zone boss's offer, which the pick
-	# overlay drew that way, is an offer of this section now and draws through this
-	# builder — a draft's card and a boss's are one kind of thing (§0.5), so they read
-	# one way. Do not "make them consistent" with the bench step.
-	if ab != null:
-		var block := Classes.computed_block(ab, 0, res_name)
-		if block != "":
-			var nums := Label.new()
-			nums.text = block
-			nums.add_theme_font_size_override("font_size", 11)
-			nums.add_theme_color_override("font_color",
-				Color(0.78, 0.78, 0.70) if chosen else Color(0.60, 0.62, 0.58))
-			nums.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-			nums.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			cards.add_child(nums)
-
-
-# ══ THE UPGRADES SECTION (ID §1a) ══════════════════════════════════════════════════════════
-#
-# **ITS OWN SECTION, BECAUSE AN UPGRADE CHANGES A CARD HE HOLDS RATHER THAN ADDING ONE**, and it
-# shows the two things that decision needs: WHICH CARD (each choice is named *card: upgrade*, as
-# the pick overlay named it) and WHAT IT DOES TO IT — the upgrade's own sentence, then the card's
-# figures that move, old → new (`Run.upgrade_preview`). The mini-boss's offer, re-asked at the
-# answer (`Run.upgrade_choice`, FE §2's door), staged by its id; no decline, as the overlay had
-# none. An offer with nothing in it says so and stays owed.
-func _upgrade_section(overlay: Control, idx: int, at: Vector2) -> void:
+# The UPGRADES kind, as ID's `_upgrade_section` built it.
+func _pk_upgrade_row(overlay: Control, idx: int, y: float, state: Label) -> PackedStringArray:
 	var member: Dictionary = Run.party[idx]
-	var staged := String(_stage_of(idx)["upgrade"])
-	var panel := PanelContainer.new()
-	panel.position = at
-	panel.custom_minimum_size = Vector2(DRAFT_COL_W, DRAFT_COL_H)
-	panel.size = Vector2(DRAFT_COL_W, DRAFT_COL_H)
-	panel.set_meta("section", "upgrades")
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	panel.add_child(box)
-	var head := Label.new()
-	head.text = "UPGRADES"
-	head.add_theme_font_override("font", NAME_FONT)
-	head.add_theme_font_size_override("font_size", 22)
-	head.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
-	head.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(head)
-	var from := Label.new()
-	from.text = "from the mini-boss"
-	from.add_theme_font_size_override("font_size", 12)
-	from.add_theme_color_override("font_color", Color(0.78, 0.7, 0.5))
-	from.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 16)
-	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(from)
-
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 388)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 2)
-	list.custom_minimum_size = Vector2(DRAFT_COL_W - 34, 0)
-	scroll.add_child(list)
-
+	var st := _stage_of(idx)
+	var staged := String(st["upgrade"])
 	var offer: Array = Run.upgrade_choice(member)
-	for i in offer.size():
-		var up: Dictionary = offer[i]
-		var uid := String(up.get("id", ""))
-		var chosen: bool = staged == uid
-		var b := Button.new()
-		b.text = ("▸ " if chosen else "") + "%s: %s" % [String(up.get("ability", "")),
-			Run.upgrade_name(uid)]
-		b.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 28)
-		b.add_theme_font_size_override("font_size", 13)
-		b.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if chosen else Color(0.85, 0.82, 0.75))
-		if chosen:
-			b.modulate = Color(1.15, 1.1, 0.85)
-		b.pressed.connect(Music.click)
-		b.pressed.connect(_stage_upgrade.bind(idx, uid))
-		list.add_child(b)
-		var what := Label.new()
-		what.text = Run.upgrade_desc(uid)
-		what.add_theme_font_size_override("font_size", 11)
-		what.add_theme_color_override("font_color",
-			Color(0.8, 0.76, 0.66) if chosen else Color(0.62, 0.6, 0.57))
-		what.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		list.add_child(what)
-		var moves := Run.upgrade_preview(member, up)
-		if moves != "":
-			var nums := Label.new()
-			nums.text = moves
-			nums.add_theme_font_size_override("font_size", 11)
-			nums.add_theme_color_override("font_color",
-				Color(0.78, 0.78, 0.70) if chosen else Color(0.60, 0.62, 0.58))
-			nums.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-			nums.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			list.add_child(nums)
-	if offer.is_empty():
-		var none := Label.new()
-		# BATCH IE §5 — an empty upgrade offer cannot refill, so it is spent (FM §3's words).
-		none.text = UPGRADE_SPENT_NOTE
-		none.add_theme_font_size_override("font_size", 11)
-		none.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
-		none.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		list.add_child(none)
-
 	var picked: Dictionary = {}
-	for up in offer:
-		if String((up as Dictionary).get("id", "")) == staged:
+	for k in offer.size():
+		var up: Dictionary = offer[k]
+		var uid := String(up.get("id", ""))
+		if staged == uid:
 			picked = up
-	var u_spent := bool(_stage_of(idx)["uspent"])
+		var name_text := "%s: %s" % [String(up.get("ability", "")), Run.upgrade_name(uid)]
+		var what := Run.upgrade_desc(uid)
+		var moves := Run.upgrade_preview(member, up)
+		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), name_text, "", what, moves.split("\n")[0] if moves != "" else "",
+			staged == uid, "", _stage_upgrade.bind(idx, uid), name_text,
+			what + ("\n\n" + moves if moves != "" else ""), Color(0.9, 0.87, 0.8))
+	var u_spent := bool(st["uspent"])
+	var notes := PackedStringArray()
 	if offer.is_empty():
-		var let_u := Button.new()
-		let_u.text = ("▸ " if u_spent else "") + "Let it go"
-		let_u.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-		let_u.add_theme_font_size_override("font_size", 12)
-		let_u.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if u_spent else Color(0.7, 0.68, 0.65))
+		notes.append(UPGRADE_SPENT_NOTE)
+		_pk_note(overlay, y, UPGRADE_SPENT_NOTE)
+		var let_u := _pk_action(overlay, Vector2(PK_ACT_X, y), ("▸ " if u_spent else "") + "Let it go", u_spent,
+			_stage_spend.bind(idx, "uspent"))
 		let_u.set_meta("let_go", "upgrade")
-		let_u.pressed.connect(Music.click)
-		let_u.pressed.connect(_stage_spend.bind(idx, "uspent"))
-		box.add_child(let_u)
-	var state := Label.new()
 	if offer.is_empty():
 		state.text = "lets the pick go" if u_spent else "— undecided —"
 	elif picked.is_empty():
 		state.text = "— undecided —"
 	else:
 		state.text = "takes %s: %s" % [String(picked.get("ability", "")), Run.upgrade_name(staged)]
-	state.add_theme_font_size_override("font_size", 12)
-	state.add_theme_color_override("font_color",
-		Color(0.6, 0.85, 0.6) if not picked.is_empty() or u_spent else Color(0.55, 0.53, 0.5))
-	state.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 16)
-	state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(state)
+	return notes
+
+
+# The RUNES kind — the cache's offer — as ID's `_draft_rune_section` built it.
+func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedStringArray:
+	var member: Dictionary = Run.party[idx]
+	var st := _stage_of(idx)
+	var rune_set := bool(st["rune_set"])
+	var staged := String(st["rune"])
+	var triple: Array = Run.rune_choice(member)
+	var withheld: Array = Run.rune_choice_withheld(member)
+	var wh_held: Array = Run.held_engines(member)
+	var wh_pet: Array = withheld.filter(func(c): return Runes.pet_holds_back(
+		String((c as Dictionary).get("id", "")), wh_held))
+	var wh_engine: Array = withheld.filter(func(c): return not Runes.pet_holds_back(
+		String((c as Dictionary).get("id", "")), wh_held))
+	var waits_on: String = Runes.waited_on(wh_engine.map(
+		func(c): return String((c as Dictionary).get("id", ""))))
+	var pet_line := "The cache holds %d more that need%s a companion, which the %s dismisses." % [
+		wh_pet.size(), "s" if wh_pet.size() == 1 else "", Runes.dismisser_name(wh_held)]
+	var notes := PackedStringArray()
+	if not triple.is_empty():
+		if not wh_engine.is_empty():
+			notes.append("The cache holds %d more that wait%s on %s being equipped." % [
+				wh_engine.size(), "s" if wh_engine.size() == 1 else "", waits_on])
+		if not wh_pet.is_empty():
+			notes.append(pet_line)
+	elif not withheld.is_empty():
+		if wh_engine.is_empty():
+			notes.append("The cache holds nothing this hero can take while the %s is equipped, which dismisses the companion they need.\nUnequip it and the cache's runes return; letting the pick go spends it." % \
+				Runes.dismisser_name(wh_held))
+		else:
+			notes.append("The cache holds nothing this hero can take while %s is not equipped.\nEquip it and the cache's runes return; letting the pick go spends it." % \
+				waits_on)
+			if not wh_pet.is_empty():
+				notes.append(pet_line)
+	else:
+		notes.append("The cache holds nothing this hero can take — %s.\nThe pick is spent rather than held: nothing can arrive to fill it." % \
+			Runes.empty_offer_reason(member, Run.party_rune_names()))
+	var tail := "" if notes.is_empty() else "\n\n" + "\n".join(notes)
+	for k in triple.size():
+		var rune: Dictionary = triple[k]
+		var nm := String(rune["name"])
+		var label := nm
+		if Runes.is_party_rune(rune):
+			label = "%s  (for %s)" % [nm, Run.rune_for_label(rune)]
+		var desc := Runes.shown_desc(rune)
+		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), label,
+			"Core rune" if String(rune.get("engine", "")) != "" else "", desc, "",
+			rune_set and staged == nm, "", _stage_draft_rune.bind(idx, nm), label, desc + tail, Runes.RUNE_TINT)
+	if triple.is_empty():
+		_pk_note(overlay, y, "\n".join(notes))
+		_pk_action(overlay, Vector2(PK_ACT_X, y), ("▸ " if rune_set else "") + "Let it go", rune_set,
+			_stage_draft_rune.bind(idx, ""))
+	elif not notes.is_empty() and triple.size() < 3:
+		_pk_note(overlay, y, "\n".join(notes), triple.size())
+	if not rune_set:
+		state.text = "— undecided —"
+	elif staged == "":
+		state.text = "lets the cache go"
+	else:
+		state.text = "takes %s" % staged
+	return notes
+
+
+# The screen shut with nothing committed, and the arrival's walk ended — every pick on it stays owed, marked on its
+# hero's card, answered from its Choose. No button calls it since LJ §1 took Later away (Done commits what is chosen);
+# the gates that leave the screen unanswered do.
+func _close_hero_draft() -> void:
+	_shut_hero_draft()
+	_arrival_queue.clear()
+	_arrival_next.call_deferred()
+
+
+func _shut_hero_draft() -> void:
+	if _draft_overlay != null and is_instance_valid(_draft_overlay):
+		_draft_overlay.queue_free()
+	_draft_overlay = null
+	_draft_stage.clear()
+	_hero_draft_for = -1
+	_picks_detail_head = null
+	_picks_detail_body = null
+
+
+# **THE DONE: EVERY DECIDED ROW OF EVERY HERO, IN SEAT ORDER; AN UNDECIDED ROW STAYS OWED.** Each hero's rows commit
+# through `_commit_hero_picks`, ID's confirm body asked of the decided kinds only, so the draft still commits before
+# the zone boss's ability, and that before the upgrade and the rune. **A KIND ANSWERED AND STILL OWED COMES STRAIGHT
+# BACK** (two of it earned, or one left from an arrival before): the arrival's walk opens the screen again for it, as
+# the walk before LJ opened a hero's screen for each pick he owed; a row left undecided never brings the screen back, a
+# commit the run refused brings it back once with that row undecided, and a screen a card's Choose opened outside an
+# arrival does not come back (`_arrival_next` waits on `_arrival_live`).
+func _confirm_hero_draft() -> void:
+	if _hero_draft_for < 0:
+		return
+	var said := PackedStringArray()
+	var pending := false
+	var again: Array = []
+	for i in Run.party.size():
+		var out := _commit_hero_picks(i)
+		said.append_array(out["said"])
+		pending = pending or bool(out["pending"])
+		for k in out["kinds"]:
+			again.append({"hero": i, "kind": "ability" if String(k) == "boss" else String(k)})
+	_shut_hero_draft()
+	Run.save_run()
+	_draw_screen()
+	if not said.is_empty():
+		_toast(" · ".join(said))
+	if pending:
+		_check_rune_drops()
+	_arrival_queue = again
+	_arrival_next.call_deferred()
+
+
+func _commit_hero_picks(idx: int) -> Dictionary:
+	var out := {"said": PackedStringArray(), "pending": false, "kinds": []}
+	if idx < 0 or idx >= Run.party.size() or not _draft_stage.has(idx):
+		return out
+	var member: Dictionary = Run.party[idx]
+	var st := _stage_of(idx)
+	var who := String(member["key"]).capitalize()
+	var can: Array = _answerable(idx).filter(func(k): return _row_decided(idx, String(k)))
+	if can.is_empty():
+		return out
+	out["kinds"] = can
+	var draft_bench := _bench_for(idx, "draft")
+	var boss_bench := _bench_for(idx, "boss")
+	var said := PackedStringArray()
+	if can.has("draft"):
+		if bool(st["declined"]):
+			Run.decline_draft(member)
+			said.append("%s keeps the kit as it is" % who)
+		else:
+			var card := String(st["card"])
+			var refused := Run.take_draft_ability(member, card, draft_bench)
+			said.append("%s: %s" % [who, refused] if refused != "" else "%s takes %s" % [who, card])
+	if can.has("boss") and bool(st["bspent"]) and _boss_spent(idx):
+		said.append(_spend_boss_pick(idx))
+	elif can.has("boss"):
+		var bcard := String(st["bcard"])
+		var refused_b := _pick_ability(idx, bcard, boss_bench)
+		if refused_b != "":
+			said.append("%s: %s" % [who, refused_b])
+		elif boss_bench != "":
+			said.append("%s carries %s instead of %s" % [who, bcard, boss_bench])
+		else:
+			said.append("%s learns %s" % [who, bcard])
+	if can.has("upgrade") and bool(st["uspent"]) and _upgrade_spent(idx):
+		said.append(_spend_upgrade_pick(idx))
+	elif can.has("upgrade"):
+		var live: Array = Run.upgrade_choice(member)
+		var at := -1
+		for i in live.size():
+			if String((live[i] as Dictionary).get("id", "")) == String(st["upgrade"]):
+				at = i
+		var up: Dictionary = live[at] if at >= 0 else {}
+		var refused_u := _pick_upgrade(idx, at)
+		said.append("%s: %s" % [who, refused_u] if refused_u != "" else "%s: %s is now %s" % [
+			who, String(up.get("ability", "")), Run.upgrade_name(String(up.get("id", "")))])
+	if can.has("rune"):
+		var took: Dictionary = _spend_rune_pick(idx) if String(st["rune"]) == "" \
+			else _take_rune_pick(idx, String(st["rune"]))
+		out["pending"] = String(took.get("landed", "")) == "pending"
+		if String(took.get("text", "")) != "":
+			said.append(String(took["text"]))
+	out["said"] = said
+	return out
+
+
+# Where the offer `which` came from, in the words its section labels it with (ID §1): the zone
+# boss's always the zone boss; a draft the elite's spoils or an event's verb, by the record
+# `Run.award_draft_pick` keeps — and, where there is none (a pick from before ID), both doors.
+func _offer_source(idx: int, which: String) -> String:
+	if which == "boss":
+		return "from the zone boss"
+	var src := Run.pick_source(Run.party[idx], "draft")
+	if src == "elite":
+		return "from the elite"
+	if src == "event":
+		return "from an event"
+	return "from an elite or an event"
 
 
 # Clicking the staged card again UNSTAGES it, so a section can be taken back to
@@ -2420,227 +2550,6 @@ func _stage_draft_rune(idx: int, rune_name: String) -> void:
 		st["rune_set"] = true
 		st["rune"] = rune_name
 	_open_hero_draft(idx)
-
-
-# THE RUNES SECTION — the rune cache's offer, re-asked at the answer (`Run.rune_choice`,
-# FD §1), and what it holds back for an engine or the pet said, in the overlay's words
-# it had from GV and HC until IB moved it here.
-func _draft_rune_section(overlay: Control, idx: int, at: Vector2) -> void:
-	var member: Dictionary = Run.party[idx]
-	var st := _stage_of(idx)
-	var rune_set := bool(st["rune_set"])
-	var staged := String(st["rune"])
-
-	var panel := PanelContainer.new()
-	panel.position = at
-	panel.custom_minimum_size = Vector2(DRAFT_COL_W, DRAFT_COL_H)
-	panel.size = Vector2(DRAFT_COL_W, DRAFT_COL_H)
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	panel.add_child(box)
-	var head := Label.new()
-	head.text = "RUNES"
-	head.add_theme_font_override("font", NAME_FONT)
-	head.add_theme_font_size_override("font_size", 22)
-	head.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	head.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(head)
-
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 388)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 2)
-	list.custom_minimum_size = Vector2(DRAFT_COL_W - 34, 0)
-	scroll.add_child(list)
-
-	var triple: Array = Run.rune_choice(member)
-	for i in triple.size():
-		var rune: Dictionary = triple[i]
-		var nm := String(rune["name"])
-		var chosen: bool = rune_set and staged == nm
-		# BATCH HE §4 — no scope band; HO §1 — a crest rune says whose it is.
-		var label := nm
-		if Runes.is_party_rune(rune):
-			label = "%s  (for %s)" % [nm, Run.rune_for_label(rune)]
-		var b := Button.new()
-		b.text = ("▸ " if chosen else "") + label
-		b.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 28)
-		b.add_theme_font_size_override("font_size", 13)
-		b.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if chosen else Runes.RUNE_TINT)
-		if chosen:
-			b.modulate = Color(1.15, 1.1, 0.85)
-		b.pressed.connect(Music.click)
-		b.pressed.connect(_stage_draft_rune.bind(idx, nm))
-		list.add_child(b)
-		var text := Label.new()
-		text.text = Runes.shown_desc(rune)
-		text.add_theme_font_size_override("font_size", 11)
-		text.add_theme_color_override("font_color",
-			Color(0.8, 0.76, 0.66) if chosen else Color(0.62, 0.6, 0.57))
-		text.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		list.add_child(text)
-
-	# BATCH GV / HC §5 — WHAT THE CACHE HOLDS BACK, SAID RATHER THAN HIDDEN: a rune that
-	# waits on an engine being equipped, or one that needs the companion the equipped
-	# dismisser sends away. Held, not spent: equipping (or unequipping) brings it back.
-	var withheld: Array = Run.rune_choice_withheld(member)
-	var wh_held: Array = Run.held_engines(member)
-	var wh_pet: Array = withheld.filter(func(c): return Runes.pet_holds_back(
-		String((c as Dictionary).get("id", "")), wh_held))
-	var wh_engine: Array = withheld.filter(func(c): return not Runes.pet_holds_back(
-		String((c as Dictionary).get("id", "")), wh_held))
-	var waits_on: String = Runes.waited_on(wh_engine.map(
-		func(c): return String((c as Dictionary).get("id", ""))))
-	var pet_line := "The cache holds %d more that need%s a companion, which the %s dismisses." % [
-		wh_pet.size(), "s" if wh_pet.size() == 1 else "", Runes.dismisser_name(wh_held)]
-	var notes := PackedStringArray()
-	if not triple.is_empty():
-		if not wh_engine.is_empty():
-			notes.append("The cache holds %d more that wait%s on %s being equipped." % [
-				wh_engine.size(), "s" if wh_engine.size() == 1 else "", waits_on])
-		if not wh_pet.is_empty():
-			notes.append(pet_line)
-	elif not withheld.is_empty():
-		# BATCH FM §3 / GV — A CACHE EMPTIED BY WHAT HE HAS EQUIPPED IS NOT "NOTHING CAN
-		# ARRIVE": the pouch's own button fills it, so it is said, and letting it go spends it.
-		if wh_engine.is_empty():
-			notes.append("The cache holds nothing this hero can take while the %s is equipped, which dismisses the companion they need.\nUnequip it and the cache's runes return; letting the pick go spends it." % \
-				Runes.dismisser_name(wh_held))
-		else:
-			notes.append("The cache holds nothing this hero can take while %s is not equipped.\nEquip it and the cache's runes return; letting the pick go spends it." % \
-				waits_on)
-			if not wh_pet.is_empty():
-				notes.append(pet_line)
-	else:
-		# BATCH FM §3 — A TRIPLE THAT REPAIRED TO NOTHING: the pick is spent rather than
-		# held, because nothing can arrive to fill it.
-		notes.append("The cache holds nothing this hero can take — %s.\nThe pick is spent rather than held: nothing can arrive to fill it." % \
-			Runes.empty_offer_reason(member, Run.party_rune_names()))
-	if not notes.is_empty():
-		var more := Label.new()
-		more.text = "\n".join(notes)
-		more.add_theme_font_size_override("font_size", 11)
-		more.add_theme_color_override("font_color", Color(0.72, 0.68, 0.62))
-		more.custom_minimum_size = Vector2(DRAFT_COL_W - 38, 0)
-		more.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		list.add_child(more)
-	if triple.is_empty():
-		var let_go := Button.new()
-		let_go.text = ("▸ " if rune_set else "") + "Let it go"
-		let_go.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 26)
-		let_go.add_theme_font_size_override("font_size", 12)
-		let_go.add_theme_color_override("font_color",
-			Color(1.0, 0.9, 0.5) if rune_set else Color(0.7, 0.68, 0.65))
-		let_go.pressed.connect(Music.click)
-		let_go.pressed.connect(_stage_draft_rune.bind(idx, ""))
-		box.add_child(let_go)
-
-	var state := Label.new()
-	if not rune_set:
-		state.text = "— undecided —"
-	elif staged == "":
-		state.text = "lets the cache go"
-	else:
-		state.text = "takes %s" % staged
-	state.add_theme_font_size_override("font_size", 12)
-	state.add_theme_color_override("font_color",
-		Color(0.6, 0.85, 0.6) if rune_set else Color(0.55, 0.53, 0.5))
-	state.custom_minimum_size = Vector2(DRAFT_COL_W - 16, 16)
-	state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(state)
-
-
-# LATER: nothing is committed, every pick on the screen stays owed and marked on his card, and
-# the arrival walk goes on without bringing this screen back on this arrival.
-func _close_hero_draft() -> void:
-	var idx := _hero_draft_for
-	_shut_hero_draft()
-	if idx >= 0:
-		_arrival_dismissed(idx)
-
-
-func _shut_hero_draft() -> void:
-	if _draft_overlay != null and is_instance_valid(_draft_overlay):
-		_draft_overlay.queue_free()
-	_draft_overlay = null
-	_draft_stage.erase(_hero_draft_for)
-	_hero_draft_for = -1
-
-
-# THE ONE COMMIT FOR HIS WHOLE DECISION. The ability resolves through the two doors BX's
-# screen called — `Run.take_draft_ability` and `Run.decline_draft` — and the rune through
-# the cache's own (`_take_rune_pick`, `_spend_rune_pick`), so the cap, the bench, the
-# no-return ledger and every re-asked offer are the run's rules and not this screen's.
-# It saves ONCE afterwards.
-#
-# **BATCH ID §1 — FOUR SECTIONS, COMMITTED IN THE ORDER THEY ARE DRAWN**: the draft, the zone
-# boss's ability (`_pick_ability`), the upgrade (`_pick_upgrade`), the rune. Each bench is read
-# BEFORE anything commits (`_bench_for`), because the draft's take moves the count the boss's
-# reads; a section he cannot answer now is skipped and stays owed.
-func _confirm_hero_draft() -> void:
-	var idx := _hero_draft_for
-	if idx < 0 or idx >= Run.party.size() or _answerable(idx).is_empty() \
-			or not _hero_draft_decided(idx):
-		return
-	var member: Dictionary = Run.party[idx]
-	var st := _stage_of(idx)
-	var who := String(member["key"]).capitalize()
-	var can: Array = _answerable(idx)
-	var draft_bench := _bench_for(idx, "draft")
-	var boss_bench := _bench_for(idx, "boss")
-	var said := PackedStringArray()
-	if can.has("draft"):
-		if bool(st["declined"]):
-			Run.decline_draft(member)
-			said.append("%s keeps the kit as it is" % who)
-		else:
-			var card := String(st["card"])
-			var refused := Run.take_draft_ability(member, card, draft_bench)
-			said.append("%s: %s" % [who, refused] if refused != "" else "%s takes %s" % [who, card])
-	if can.has("boss") and bool(st["bspent"]) and _boss_spent(idx):
-		said.append(_spend_boss_pick(idx))
-	elif can.has("boss"):
-		var bcard := String(st["bcard"])
-		var refused_b := _pick_ability(idx, bcard, boss_bench)
-		if refused_b != "":
-			said.append("%s: %s" % [who, refused_b])
-		elif boss_bench != "":
-			said.append("%s carries %s instead of %s" % [who, bcard, boss_bench])
-		else:
-			said.append("%s learns %s" % [who, bcard])
-	if can.has("upgrade") and bool(st["uspent"]) and _upgrade_spent(idx):
-		said.append(_spend_upgrade_pick(idx))
-	elif can.has("upgrade"):
-		var live: Array = Run.upgrade_choice(member)
-		var at := -1
-		for i in live.size():
-			if String((live[i] as Dictionary).get("id", "")) == String(st["upgrade"]):
-				at = i
-		var up: Dictionary = live[at] if at >= 0 else {}
-		var refused_u := _pick_upgrade(idx, at)
-		said.append("%s: %s" % [who, refused_u] if refused_u != "" else "%s: %s is now %s" % [
-			who, String(up.get("ability", "")), Run.upgrade_name(String(up.get("id", "")))])
-	var landed := ""
-	if can.has("rune"):
-		var took: Dictionary = _spend_rune_pick(idx) if String(st["rune"]) == "" \
-			else _take_rune_pick(idx, String(st["rune"]))
-		landed = String(took.get("landed", ""))
-		if String(took.get("text", "")) != "":
-			said.append(String(took["text"]))
-	_shut_hero_draft()
-	Run.save_run()
-	_draw_screen()
-	if not said.is_empty():
-		_toast(" · ".join(said))
-	if landed == "pending":
-		_check_rune_drops()
-	_arrival_next.call_deferred()
 
 
 # ══ BATCH FM §3 — SPENDING A PICK THAT HAS NOTHING TO SPEND ON ══════════════
@@ -2735,182 +2644,541 @@ func _pick_upgrade(idx: int, choice: int) -> String:
 
 # ---------- the rune pouch overlay ----------
 
-# ══ BATCH GT §1 — THE POUCH'S CLOSE BUTTON NEVER MOVES ══════════════════════
-#
-# **IT COULD TRAP THE PLAYER, AND PAIRS WERE THE WORST OF IT.** The panel was a
-# fixed stack from y 120 — title, the engine rows, a 380-pixel rune scroller —
-# with Close at its foot, the ONLY way out, and an engine row is as tall as its
-# rule. Measured on HEAD's layout with the pouch empty: Close was wholly below
-# the 720-pixel screen for four engines held alone, for all sixty pairs of one
-# class's engines, and for all four classes holding their six (y 1142 at worst).
-# **A hero can HOLD up to all six of his class's engine runes** — three slotted
-# since IA §2 (two until then), the rest kept — and this panel lists every one
-# with its rule.
-#
-# **THE FIX IS THE LAYOUT, AND NOTHING WAS SHRUNK OR CUT.** The panel is a fixed
-# rect inside the screen; everything whose height depends on text — the engine
-# rows, the notes, the rune rows — lives in ONE scroller that takes the room
-# between the title and Close; Close sits below the scroller, so no text can
-# push it. The panel is wider than it was, which is what let the longest
-# combination of GT's day, a class's six rules, fit with nothing scrolling (GQ's
-# rule for the class-selection cards: make room for the longest text rather than
-# cutting it). **Since IA §3 an empty core slot is a row**, so a class's six with
-# a slot empty can run past the room the screen allows — the panel already spans
-# it — and scrolls there, Close pinned, as a long pouch of ordinary runes always
-# did; with every slot filled it still fits (`check_gt` §1 walks every slot count).
+# The rune bag's panel (`_open_bag_panel`): a fixed rect inside the screen, its text in one scroller between the
+# title and Close, so no text can push Close off the screen. It was the hero's rune panel's rect too until LJ §2
+# replaced that panel with the hero window.
 const POUCH_RECT := Rect2(140, 24, 1000, 672)
 const POUCH_TEXT_W := 860
 # BATCH HR §1 — the Drop on a held row, whose width the row's label gives up.
 const HELD_DROP_W := 64
 
 
+# ══ BATCH LJ §2 — ONE HERO WINDOW, TWO TABS (the designer's *Build all three*, 11 Dec) ═══════════════════════
+#
+# **THE DESIGNER'S WORDS: *the rune and ability info screens on the character nameplate … just feel clunky and
+# awkward.*** Until LJ a hero's kit was three surfaces: the Kit panel (`Kit n/7`, the loadout), the rune panel (the ✦
+# mark, each rune slot and `Runes n/6` all opened it) and, from the draft, the read-only kit preview — three layouts,
+# three titles (*Berserker*, *Warrior — RUNES*, *Pyromancer 2 — the kit*) for one hero. **One window now, two tabs,
+# Abilities and Runes, under the hero's one name (`Run.nameplate`)**: every card and rune is a tile, its text cut to
+# what fits and read whole on hover; **a click on a tile is the move** — a worn rune comes off, a held one goes on
+# (the swap chooser where its slots are full), a carried card is benched and a benched one carried — and Drop, the
+# only move that loses anything, keeps its two presses. `_open_rune_panel` opens it on Runes and `_open_loadout_panel`
+# on Abilities, so every door and every action (`_toggle_rune`, `_toggle_engine`, `_drop_held`, `_do_swap`,
+# `_toggle_loadout`) is the one it was. **Opened from the picks screen it is READ-ONLY** (`_open_kit_preview`, z 90):
+# HZ §1's reason stands — a preview that could equip would lose the staged choice under it — so it draws the same
+# tiles with nothing pressable. IB §0.1's sectioned scroller and HZ §1's separate flat list are retired by the
+# designer's word; the shop's Peddler still opens `scripts/kit_preview.gd`.
+const HW_BACK := Color(0.05, 0.045, 0.065, 1.0)
+const HW_X := 40.0
+const HW_W := 1200.0
+const HW_BODY_Y := 92.0
+const HW_GAP := 12.0
+const HW_SLOT_H := 100.0
+const HW_HELD_COLS := 4
+const HW_HELD_H := 92.0
+const HW_HELD_PAGE := 8
+const HW_AB_COLS := 5
+const HW_AB_H := 58.0
+var _hero_window: Control = null
+var _hw_held_page := 0
+
+
 func _open_rune_panel(idx: int) -> void:
 	if _rune_panel_for == idx:
 		return
-	_rune_panel_for = idx
+	_open_hero_window(idx, "runes")
+
+
+func _open_loadout_panel(idx: int) -> void:
+	if _loadout_panel_for == idx:
+		return
+	_open_hero_window(idx, "abilities")
+
+
+# From the picks screen: the same window, read-only, above the screen it was opened from.
+func _open_kit_preview(idx: int) -> Control:
+	return _open_hero_window(idx, "abilities", true)
+
+
+func _close_hero_window() -> void:
+	if _hero_window != null and is_instance_valid(_hero_window):
+		_hero_window.queue_free()
+	_hero_window = null
+	_rune_panel_for = -1
+	_loadout_panel_for = -1
+
+
+func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
+	if idx < 0 or idx >= Run.party.size():
+		return null
+	if read_only:
+		for c in get_children():
+			if c is Control and (c as Control).has_meta("hero_window_ro"):
+				c.queue_free()
+	else:
+		_close_hero_window()
+		_rune_panel_for = idx if tab == "runes" else -1
+		_loadout_panel_for = idx if tab == "abilities" else -1
 	var member: Dictionary = Run.party[idx]
-	# BATCH HK §2 — THE ROWS ARE `Run`'s: what he wears and, since HR §1, what he
-	# holds unworn (the bag's rows until then), for his ordinary slots and his engine
-	# slots. The index a button carries is the row's, and the door it presses
-	# (`Run.toggle_rune`, `Run.toggle_engine`) reads the same rows, so the two cannot
-	# disagree.
-	var rows: Array = Run.rune_rows(member)
-	var erows: Array = Run.engine_rows(member)
-	# BATCH GX — read ONCE, off the same door the sheet and the slot buttons
-	# ask, so no surface can disagree with another about which rune is sitting
-	# out. It is re-read on every open, and the engine toggle below re-opens
-	# the panel, so unequipping an engine repaints its runes immediately.
-	var sitting_runes: Array = Run.sitting_out_rune_names(member)
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 60
+	overlay.z_index = 90 if read_only else 60
+	overlay.set_meta("hero_window", idx)
+	overlay.set_meta("tab", tab)
+	if read_only:
+		overlay.set_meta("hero_window_ro", idx)
+	else:
+		_hero_window = overlay
 	add_child(overlay)
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.78)
-	overlay.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.position = POUCH_RECT.position
-	panel.custom_minimum_size = POUCH_RECT.size
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	panel.add_child(box)
-
-	var equipped: int = Run.runes_worn(member)
-	var worn_engines: int = Run.engines_worn(member)
-	# ══ BATCH IA §3 — THE HERO'S RUNES IN THREE SECTIONS, THE DESIGNER'S ORDER ══════
-	#
-	# *All the runes from each class in one bag for that class. At the top, the core
-	# runes in their own section. Under that, the normal runes. Below that, all the
-	# held runes that are not equipped. Each section separated.* So: **CORE** — his
-	# core slots, every one drawn, an empty one too — **WORN** — his ordinary slots'
-	# runes — **HELD, NOT WORN** — every rune he holds and does not wear, core runes
-	# first. **THE SECTIONS ARE THE STATE**: a row carries no ✦ for worn and no
-	# *(held)* for held any more, because a list sectioned by state that also prints
-	# the state on every row says one thing twice; and the panel counts what he holds
-	# once, in that section's head (HR's line above the list said it until IA). The
-	# crest's bag is not here: a class's runes live on his panel and the bag holds
-	# the crest's (HR §1, not re-merged). The kit preview stays one flat list with its
-	# state column (HZ §1b): a read-only list is a different surface.
+	var back := ColorRect.new()
+	back.size = Vector2(1280, 720)
+	back.color = HW_BACK
+	overlay.add_child(back)
+	var portrait := TextureRect.new()
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture = Classes.class_icon(String(member["key"]), String(member.get("spec", "")))
+	portrait.position = Vector2(HW_X, 16)
+	portrait.size = Vector2(52, 52)
+	portrait.modulate = Classes.HERO_TINTS[idx % Classes.HERO_TINTS.size()]
+	overlay.add_child(portrait)
 	var title := Label.new()
-	title.text = "%s — RUNES" % String(member["key"]).capitalize()
+	title.text = Run.nameplate(member)
 	title.add_theme_font_override("font", NAME_FONT)
-	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-
-	# GT §1 — THE ONE SCROLLER. It fills whatever the title and Close leave, so
-	# its height is the panel's and never the text's; the three sections live in it.
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 8)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-
-	# ── CORE — every core slot drawn, filled or empty (GK's slots, three since IA §2) ──
-	#
-	# **THE CHARTER'S DROP AND SWAP HAPPEN HERE** (GK): a slotted core rune is
-	# unequipped into his holding, and unequipping every one is allowed — a hero with
-	# no core rune is a legal state. Its enabler leaves the next fight with it; the rune
-	# is kept, held on him unworn (HR §1). `Run.toggle_engine` owns the rule; this
-	# panel only draws it. **A core rune applies at the SPAWN, never here**: the battle
-	# reads the slotted set once, as a fight opens, and nothing in it writes a slot.
-	_pouch_head(list, "CORE — %d of %d slots" % [worn_engines, Run.ENGINE_SLOTS],
-		Color(0.95, 0.75, 0.45))
-	for ei in erows.size():
-		if bool(erows[ei]["worn"]):
-			_pouch_engine_row(list, idx, member, erows, ei, worn_engines, sitting_runes, overlay)
-	for _empty in maxi(Run.ENGINE_SLOTS - worn_engines, 0):
-		# AN EMPTY SLOT IS DRAWN AND SAYS SO IN THE MAP CARD'S OWN WORD for one — the
-		# slot is the thing shown; HN §2.6's line below says where a core rune comes from.
-		# **IB §0.3 (ruled): *— empty —*, not *— empty core slot —* — A ROW DOES NOT
-		# REPEAT ITS SECTION'S HEAD**, which already says CORE and counts the slots.
-		_pouch_note(list, "— empty —", Color(0.5, 0.48, 0.52), true)
-	if erows.is_empty():
-		# BATCH HN §2 — RULED BY THE DESIGNER: HL's line read as though a core rune
-		# arrives ATTACHED TO another rune — the confusion HL §1a closed — so the
-		# line says where one is found, and nothing about arriving with anything.
-		_pouch_note(list, "No core rune held. Core runes are found in play, alongside the others.",
-			Color(0.6, 0.57, 0.55), false)
-	list.add_child(HSeparator.new())
-
-	# ── WORN — his ordinary slots' runes ──
-	_pouch_head(list, "WORN — %d of %d slots" % [equipped, Run.rune_slots()],
-		Color(0.45, 0.9, 0.5))
-	if equipped == 0:
-		_pouch_note(list, "No rune worn.", Color(0.6, 0.57, 0.55), false)
-	for i in rows.size():
-		if bool(rows[i]["worn"]):
-			_pouch_rune_row(list, idx, member, rows, i, equipped, sitting_runes, overlay)
-	list.add_child(HSeparator.new())
-
-	# ── HELD, NOT WORN — every rune he holds and does not wear, core runes first ──
-	#
-	# BATCH HR §1 — WHAT HE HOLDS, AND HOW FULL IT IS: a rune he unequips stays with
-	# him, unworn, and a full holding is why an Unequip is refused. The count is this
-	# section's own, and the line under it says what the section is.
-	_pouch_head(list, "HELD, NOT WORN — %d of %d" % [Run.held_count(member), Run.HERO_HOLD_CAP],
-		Color(0.85, 0.6, 1.0))
-	_pouch_note(list, "A rune taken off stays with him; Drop lets one go for good.",
-		Color(0.72, 0.66, 0.8), false)
-	var any_held := false
-	for ei in erows.size():
-		if not bool(erows[ei]["worn"]):
-			any_held = true
-			_pouch_engine_row(list, idx, member, erows, ei, worn_engines, sitting_runes, overlay)
-	for i in rows.size():
-		if not bool(rows[i]["worn"]):
-			any_held = true
-			_pouch_rune_row(list, idx, member, rows, i, equipped, sitting_runes, overlay)
-	if not any_held:
-		_pouch_note(list, "Nothing held. A rune drops after every normal fight, and the Peddler sells them.",
-			Color(0.6, 0.57, 0.55), false)
-
-	# BELOW THE SCROLLER, NEVER INSIDE IT: the one control the player needs to
-	# leave is the one thing on this panel that no text can move.
+	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
+	title.position = Vector2(HW_X + 64, 10)
+	overlay.add_child(title)
+	var sub := Label.new()
+	sub.text = "%s · %d / %d health%s" % [String(member["key"]).capitalize(), int(member["hp"]),
+		int(member["max_hp"]), " · read only while you choose" if read_only else ""]
+	sub.add_theme_font_size_override("font_size", 12)
+	sub.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
+	sub.position = Vector2(HW_X + 66, 52)
+	overlay.add_child(sub)
+	var tabs := [["abilities", "Abilities  %d / %d" % [Run.ability_slots_used(member), Run.ability_slot_cap()]],
+		["runes", "Runes  %d / %d" % [Run.engines_worn(member) + Run.runes_worn(member),
+			Run.ENGINE_SLOTS + Run.rune_slots()]]]
+	for t in tabs.size():
+		var key := String(tabs[t][0])
+		var tb := Button.new()
+		tb.text = String(tabs[t][1])
+		tb.position = Vector2(700 + t * 184, 20)
+		tb.custom_minimum_size = Vector2(176, 40)
+		tb.add_theme_font_size_override("font_size", 15)
+		var on := key == tab
+		tb.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5) if on else Color(0.7, 0.68, 0.65))
+		tb.add_theme_stylebox_override("normal", _pk_box(Color(0.16, 0.14, 0.1) if on else Color(0.1, 0.09, 0.12),
+			Color(0.95, 0.85, 0.4) if on else Color(0.27, 0.25, 0.31), 2 if on else 1))
+		tb.set_meta("hero_tab", key)
+		tb.pressed.connect(Music.click)
+		if not on:
+			tb.pressed.connect(_hw_switch.bind(idx, key, read_only, overlay))
+		overlay.add_child(tb)
 	var close := Button.new()
 	close.text = "Close"
-	close.custom_minimum_size = Vector2(200, 38)
+	close.position = Vector2(1088, 20)
+	close.custom_minimum_size = Vector2(152, 40)
+	close.add_theme_font_size_override("font_size", 15)
+	close.set_meta("hero_close", true)
 	close.pressed.connect(Music.click)
-	close.pressed.connect(func():
-		_rune_panel_for = -1
-		overlay.queue_free())
-	box.add_child(close)
+	if read_only:
+		close.pressed.connect(overlay.queue_free)
+	else:
+		close.pressed.connect(_close_hero_window)
+	overlay.add_child(close)
+	var rule := ColorRect.new()
+	rule.position = Vector2(HW_X, 78)
+	rule.size = Vector2(HW_W, 1)
+	rule.color = Color(0.3, 0.28, 0.34)
+	overlay.add_child(rule)
+	if tab == "runes":
+		_hw_runes(overlay, idx, read_only)
+	else:
+		_hw_abilities(overlay, idx, read_only)
+	return overlay
 
 
-# BATCH IA §3 — a section's head: one line, centred, in the section's colour.
-func _pouch_head(list: VBoxContainer, text: String, color: Color) -> void:
+func _hw_switch(idx: int, tab: String, read_only: bool, overlay: Control) -> void:
+	_hw_held_page = 0
+	if read_only:
+		overlay.queue_free()
+	_open_hero_window(idx, tab, read_only)
+
+
+func _hw_head(overlay: Control, y: float, text: String, color: Color, note := "") -> void:
 	var head := Label.new()
 	head.text = text
-	head.add_theme_font_size_override("font_size", 15)
+	head.position = Vector2(HW_X, y)
+	head.add_theme_font_size_override("font_size", 14)
 	head.add_theme_color_override("font_color", color)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	list.add_child(head)
+	overlay.add_child(head)
+	if note != "":
+		var n := Label.new()
+		n.text = note
+		n.position = Vector2(HW_X + head.get_minimum_size().x + 14, y + 2)
+		n.add_theme_font_size_override("font_size", 11)
+		n.add_theme_color_override("font_color", Color(0.58, 0.56, 0.53))
+		overlay.add_child(n)
+
+
+# One tile of the window: a button when it can be pressed, a panel when it cannot (read-only, or a card that is
+# never benched); its own text the name, then the text cut to `lines`, and the whole on hover.
+func _hw_tile(overlay: Control, at: Vector2, size: Vector2, name_text: String, desc: String, lines: int,
+		name_color: Color, border: Color, tip: String, on_press: Callable, disabled_why := "") -> Control:
+	var pressable := on_press.is_valid()
+	var t: Control
+	if pressable:
+		var b := Button.new()
+		# Its own text is the name, clipped and drawn clear (the label below is what the eye reads), so a reader of the
+		# button finds the rune or the card by its name.
+		b.text = name_text
+		b.clip_text = true
+		for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color",
+				"font_disabled_color"]:
+			b.add_theme_color_override(fc, Color(0, 0, 0, 0))
+		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+			var sb := _pk_box(Color(0.11, 0.1, 0.13), border.lightened(0.25) if state == "hover" else border, 1)
+			sb.content_margin_left = 8
+			sb.content_margin_right = 8
+			sb.content_margin_top = 4
+			sb.content_margin_bottom = 0
+			if state == "focus":
+				sb.draw_center = false
+			b.add_theme_stylebox_override(state, sb)
+		b.disabled = disabled_why != ""
+		b.pressed.connect(Music.click)
+		b.pressed.connect(on_press)
+		t = b
+	else:
+		var p := Panel.new()
+		p.add_theme_stylebox_override("panel", _pk_box(Color(0.1, 0.09, 0.12), border, 1))
+		t = p
+	# The name is a label of its own, cut to the tile (a button's own text grows the button).
+	var nm := Label.new()
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", 13)
+	nm.add_theme_color_override("font_color", name_color.darkened(0.35) if disabled_why != "" else name_color)
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.add_child(nm)
+	nm.text = name_text
+	nm.position = Vector2(8, 4)
+	nm.size = Vector2(size.x - 16, 19)
+	t.position = at
+	t.size = size
+	t.custom_minimum_size = size
+	t.tooltip_text = tip if disabled_why == "" else "%s\n\n%s" % [tip, disabled_why]
+	t.mouse_filter = Control.MOUSE_FILTER_STOP if pressable else Control.MOUSE_FILTER_PASS
+	t.set_meta("hero_tile", name_text)
+	overlay.add_child(t)
+	if desc != "" and lines > 0:
+		var d := Label.new()
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.add_theme_font_size_override("font_size", 11)
+		d.add_theme_color_override("font_color", Color(0.68, 0.66, 0.62))
+		d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.add_child(d)
+		# Parented, then sized, then given its words (IH §6), so its rect is the words' and not a character-wide column's.
+		d.custom_minimum_size = Vector2(size.x - 16, 0)
+		d.position = Vector2(8, 24)
+		d.size = Vector2(size.x - 16, 0)
+		d.text = _pk_clip(t.get_theme_font("font", "Label"), desc, size.x - 16, 11, lines)
+	return t
+
+
+# ── THE RUNES TAB: the core slots, the rune slots, then what he holds unworn ──
+func _hw_runes(overlay: Control, idx: int, ro: bool) -> void:
+	var member: Dictionary = Run.party[idx]
+	var rows: Array = Run.rune_rows(member)
+	var erows: Array = Run.engine_rows(member)
+	var sitting: Array = Run.sitting_out_rune_names(member)
+	var worn_e: int = Run.engines_worn(member)
+	var worn_r: int = Run.runes_worn(member)
+	var y := HW_BODY_Y
+	_hw_head(overlay, y, "CORE RUNES — %d of %d slots" % [worn_e, Run.ENGINE_SLOTS], Color(0.95, 0.75, 0.45),
+		"" if ro else "Click a worn rune to take it off.")
+	y += 24
+	var worn_eidx: Array = []
+	for ei in erows.size():
+		if bool(erows[ei]["worn"]):
+			worn_eidx.append(ei)
+	_hw_slot_row(overlay, y, Run.ENGINE_SLOTS, worn_eidx.map(func(ei): return _hw_engine_tile_args(idx, member,
+		erows, int(ei), worn_e, sitting, overlay, ro)),
+		"No core rune held. Core runes are found in play, alongside the others." if erows.is_empty() else "")
+	y += HW_SLOT_H + 14
+	_hw_head(overlay, y, "RUNES — %d of %d slots" % [worn_r, Run.rune_slots()], Color(0.45, 0.9, 0.5))
+	y += 24
+	var worn_ridx: Array = []
+	for i in rows.size():
+		if bool(rows[i]["worn"]):
+			worn_ridx.append(i)
+	_hw_slot_row(overlay, y, Run.rune_slots(), worn_ridx.map(func(i): return _hw_rune_tile_args(idx, member,
+		rows, int(i), worn_r, sitting, overlay, ro)), "")
+	y += HW_SLOT_H + 14
+	var held: Array = []
+	for ei in erows.size():
+		if not bool(erows[ei]["worn"]):
+			held.append(_hw_engine_tile_args(idx, member, erows, ei, worn_e, sitting, overlay, ro))
+	for i in rows.size():
+		if not bool(rows[i]["worn"]):
+			held.append(_hw_rune_tile_args(idx, member, rows, i, worn_r, sitting, overlay, ro))
+	_hw_head(overlay, y, "HELD, NOT WORN — %d of %d" % [Run.held_count(member), Run.HERO_HOLD_CAP],
+		Color(0.85, 0.6, 1.0), "" if ro else "Click one to wear it. A rune taken off stays with the hero; Drop lets one go for good.")
+	y += 24
+	if held.is_empty():
+		var none := Label.new()
+		none.text = "Nothing held. A rune drops after every normal fight, and the Peddler sells them."
+		none.position = Vector2(HW_X, y + 6)
+		none.add_theme_font_size_override("font_size", 12)
+		none.add_theme_color_override("font_color", Color(0.6, 0.57, 0.55))
+		overlay.add_child(none)
+		return
+	var pages: int = int(ceil(float(held.size()) / HW_HELD_PAGE))
+	_hw_held_page = clampi(_hw_held_page, 0, pages - 1)
+	var w: float = (HW_W - (HW_HELD_COLS - 1) * HW_GAP) / HW_HELD_COLS
+	var first: int = _hw_held_page * HW_HELD_PAGE
+	for k in range(first, mini(first + HW_HELD_PAGE, held.size())):
+		var at := Vector2(HW_X + ((k - first) % HW_HELD_COLS) * (w + HW_GAP),
+			y + int((k - first) / HW_HELD_COLS) * (HW_HELD_H + 10))
+		_hw_rune_tile(overlay, at, Vector2(w, HW_HELD_H), held[k], 3)
+	if pages > 1:
+		var py := y + 2 * (HW_HELD_H + 10) + 2
+		var prev := Button.new()
+		prev.text = "◀"
+		prev.position = Vector2(HW_X, py)
+		prev.custom_minimum_size = Vector2(40, 30)
+		prev.disabled = _hw_held_page == 0
+		prev.pressed.connect(_hw_held_turn.bind(idx, -1, ro, overlay))
+		overlay.add_child(prev)
+		var mk := Label.new()
+		mk.text = "%d of %d" % [_hw_held_page + 1, pages]
+		mk.position = Vector2(HW_X + 48, py + 6)
+		overlay.add_child(mk)
+		var next := Button.new()
+		next.text = "▶"
+		next.position = Vector2(HW_X + 110, py)
+		next.custom_minimum_size = Vector2(40, 30)
+		next.disabled = _hw_held_page >= pages - 1
+		next.pressed.connect(_hw_held_turn.bind(idx, 1, ro, overlay))
+		overlay.add_child(next)
+
+
+func _hw_held_turn(idx: int, delta: int, ro: bool, overlay: Control) -> void:
+	_hw_held_page += delta
+	if ro:
+		overlay.queue_free()
+	else:
+		_close_hero_window()
+	_open_hero_window(idx, "runes", ro)
+
+
+# A slot row: `n` slots across, the worn tiles first, an empty slot after them.
+func _hw_slot_row(overlay: Control, y: float, n: int, worn: Array, none_note: String) -> void:
+	var w: float = (HW_W - (n - 1) * HW_GAP) / maxi(n, 1)
+	for s in n:
+		var at := Vector2(HW_X + s * (w + HW_GAP), y)
+		if s < worn.size():
+			_hw_rune_tile(overlay, at, Vector2(w, HW_SLOT_H), worn[s], 4)
+			continue
+		var empty := Panel.new()
+		empty.position = at
+		empty.size = Vector2(w, HW_SLOT_H)
+		var sb := _pk_box(Color(0.07, 0.065, 0.085), Color(0.22, 0.21, 0.25), 1)
+		empty.add_theme_stylebox_override("panel", sb)
+		empty.set_meta("hero_slot_empty", true)
+		overlay.add_child(empty)
+		# Parented, then wrapped and sized, then given its words (IH §6): sized first, a long note kept its one-line width
+		# and ran past the slot.
+		var lbl := Label.new()
+		empty.add_child(lbl)
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 12)
+		lbl.add_theme_color_override("font_color", Color(0.5, 0.48, 0.52))
+		lbl.position = Vector2(10, 0)
+		lbl.size = Vector2(w - 20, HW_SLOT_H)
+		lbl.text = none_note if none_note != "" and s == 0 else "— empty —"
+
+
+# What a rune's tile says and does — built apart from where it is laid, so a worn rune and a held one share it.
+func _hw_engine_tile_args(idx: int, member: Dictionary, erows: Array, ei: int, worn_e: int, sitting: Array,
+		overlay: Control, ro: bool) -> Dictionary:
+	var row: Dictionary = erows[ei]
+	var er: Dictionary = row["rune"]
+	var on: bool = bool(row["worn"])
+	var a := {"name": String(er["name"]), "desc": Runes.shown_desc(er), "color": Color(0.95, 0.75, 0.45) if on
+		else Color(0.78, 0.7, 0.6), "border": Color(0.5, 0.4, 0.25) if on else Color(0.3, 0.28, 0.32),
+		"press": Callable(), "why": "", "drop": Callable(), "drop_name": "", "armed": false}
+	# One that sits out says so in place of its rule, in amber, and on its hover (GX's sentence) — the row's own words, as
+	# the rune panel's row said them; the sits-out glyph stays on the way in (the map card's slot and Loadout), never on the thing itself.
+	var sits_note := ""
+	if on and sitting.has(String(er["name"])):
+		sits_note = Run.rune_sits_out_note(String(er.get("id", "")), Run.held_engines(member))
+		a["desc"] = sits_note.replace("\n", " ")
+		a["color"] = Color(0.85, 0.7, 0.45)
+	a["tip"] = "%s\n%s" % [String(er["name"]), Runes.shown_desc(er)] + ("\n\n%s" % sits_note if sits_note != "" else "")
+	if ro:
+		return a
+	if not on and worn_e >= Run.ENGINE_SLOTS:
+		a["press"] = _open_swap_chooser.bind(idx, "engines", ei, overlay)
+		a["tip"] += "\n\nEvery core slot is filled. Click to swap it for one slotted."
+	else:
+		a["press"] = _toggle_engine.bind(idx, ei, overlay)
+		a["why"] = Run.engine_toggle_refusal(member, ei)
+		a["tip"] += "\n\nClick to take it off." if on else "\n\nClick to wear it."
+	if not on:
+		a["drop"] = _drop_held.bind(idx, "engines", int(row["at"]), overlay)
+		a["drop_name"] = String(er["name"])
+	return a
+
+
+func _hw_rune_tile_args(idx: int, member: Dictionary, rows: Array, i: int, worn_r: int, sitting: Array,
+		overlay: Control, ro: bool) -> Dictionary:
+	var row: Dictionary = rows[i]
+	var rune: Dictionary = row["rune"]
+	var on: bool = bool(row["worn"])
+	var a := {"name": String(rune["name"]), "desc": Runes.shown_desc(rune),
+		"color": Color(0.45, 0.9, 0.5) if on else Runes.RUNE_TINT,
+		"border": Color(0.25, 0.45, 0.3) if on else Color(0.3, 0.28, 0.32),
+		"press": Callable(), "why": "", "drop": Callable(), "drop_name": "", "armed": false}
+	var sits_note := ""
+	if on and sitting.has(String(rune["name"])):
+		sits_note = Run.rune_sits_out_note(String(rune.get("id", "")), Run.held_engines(member),
+			Run.worn_rune_ids(member))
+		a["desc"] = sits_note.replace("\n", " ")
+		a["color"] = Color(0.85, 0.7, 0.45)
+	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + ("\n\n%s" % sits_note if sits_note != "" else "")
+	if ro:
+		return a
+	if not on and worn_r >= Run.rune_slots():
+		a["press"] = _open_swap_chooser.bind(idx, "runes", i, overlay)
+		a["tip"] += "\n\nEvery rune slot is filled. Click to swap it for one worn."
+	else:
+		a["press"] = _toggle_rune.bind(idx, i, overlay)
+		a["why"] = Run.rune_toggle_refusal(member, i)
+		a["tip"] += "\n\nClick to take it off." if on else "\n\nClick to wear it."
+	if not on:
+		a["drop"] = _drop_held.bind(idx, "runes", int(row["at"]), overlay)
+		a["drop_name"] = String(rune["name"])
+	return a
+
+
+func _hw_rune_tile(overlay: Control, at: Vector2, size: Vector2, a: Dictionary, lines: int) -> void:
+	var drop: Callable = a["drop"]
+	# A tile that carries Drop at its foot keeps its words a line clear of it; the whole reads on the hover.
+	var t := _hw_tile(overlay, at, size, String(a["name"]), String(a["desc"]), lines - 1 if drop.is_valid() else lines,
+		a["color"], a["border"], String(a["tip"]), a["press"], String(a["why"]))
+	if not drop.is_valid():
+		return
+	var nm := String(a["drop_name"])
+	var armed: bool = _held_drop_armed == nm
+	var db := Button.new()
+	db.text = "Sure?" if armed else "Drop"
+	db.position = Vector2(size.x - HELD_DROP_W - 6, size.y - 26)
+	db.custom_minimum_size = Vector2(HELD_DROP_W, 22)
+	db.add_theme_font_size_override("font_size", 11)
+	db.add_theme_color_override("font_color", Color(0.95, 0.75, 0.4) if armed else Color(0.78, 0.55, 0.5))
+	db.tooltip_text = "Drop %s for good.\n%s" % [nm, "Press again to confirm." if armed else "Press twice to drop it."]
+	db.set_meta("held_drop", nm)
+	db.pressed.connect(Music.click)
+	db.pressed.connect(drop)
+	t.add_child(db)
+
+
+# ── THE ABILITIES TAB: what is always carried, what is carried, what is benched ──
+func _hw_abilities(overlay: Control, idx: int, ro: bool) -> void:
+	var member: Dictionary = Run.party[idx]
+	var earned: Array = Run.earned_ability_names(member)
+	var carried: Array = Run.equipped_ability_names(member)
+	var sitting: Array = Run.sitting_out_names(member)
+	var live: Dictionary = Run.hero_live_config(member)
+	var enabler_names: Array = []
+	for pid in Runes.held_engines(member):
+		enabler_names.append_array(Classes.engine_enablers(String(pid)))
+	var kit_core: Array = []
+	var kit_enablers: Array = []
+	for pname in Run.opening_kit_names(member):
+		if enabler_names.has(String(pname)):
+			kit_enablers.append(String(pname))
+		else:
+			kit_core.append(String(pname))
+	var on_names: Array = earned.filter(func(n): return carried.has(n))
+	var off_names: Array = earned.filter(func(n): return not carried.has(n))
+	var y := HW_BODY_Y
+	var note := Label.new()
+	note.text = "%d of %d ability slots carried. Benching is free, and a benched card is kept for the rest of the run; the starting kit is always carried. Slots grow on every zone boss." % [
+		Run.ability_slots_used(member), Run.ability_slot_cap()]
+	note.position = Vector2(HW_X, y)
+	note.size = Vector2(HW_W, 18)
+	note.add_theme_font_size_override("font_size", 12)
+	note.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
+	overlay.add_child(note)
+	y += 20
+	var census: Dictionary = Classes.tag_census(Run.loadout_ability_names(member))
+	var held: Array = []
+	for tag in Classes.TAG_ORDER:
+		held.append("%s %d" % [String(tag), int(census[String(tag)])])
+	var tag_line := Label.new()
+	tag_line.text = "CARRIED BY TAG   %s        breadth %d of %d" % [
+		"   ".join(held), Classes.tag_breadth(Run.loadout_ability_names(member)), Classes.TAG_ORDER.size()]
+	tag_line.position = Vector2(HW_X, y)
+	tag_line.add_theme_font_size_override("font_size", 11)
+	tag_line.add_theme_color_override("font_color", Color(0.72, 0.68, 0.85))
+	overlay.add_child(tag_line)
+	y += 26
+	y = _hw_ab_section(overlay, idx, member, y, "STARTING KIT — always carried", Color(0.55, 0.62, 0.85),
+		kit_core, "kit", sitting, live, ro, "No card in the starting kit.", overlay)
+	y = _hw_ab_section(overlay, idx, member, y, "FROM CORE RUNES — carried while the rune is worn", Color(0.55, 0.62, 0.85),
+		kit_enablers, "kit", sitting, live, ro, "None: no slotted core rune brings a card.", overlay)
+	y = _hw_ab_section(overlay, idx, member, y, "CARRIED — %d%s" % [on_names.size(), "" if ro else "   (click to bench)"],
+		Color(0.45, 0.9, 0.5), on_names, "on", sitting, live, ro,
+		"Nothing earned yet. A card is drafted after an elite or at an event,\nand a zone boss pays a pick of up to three."
+			if earned.is_empty() else "Nothing carried. A benched card is carried again from below.", overlay)
+	_hw_ab_section(overlay, idx, member, y, "BENCHED — %d, kept for the run%s" % [off_names.size(),
+		"" if ro else "   (click to carry)"], Color(0.62, 0.6, 0.57), off_names, "off", sitting, live, ro,
+		"Nothing benched.", overlay)
+
+
+func _hw_ab_section(overlay: Control, idx: int, member: Dictionary, y: float, head: String, color: Color,
+		names: Array, kind: String, sitting: Array, live: Dictionary, ro: bool, none: String, parent: Control) -> float:
+	_hw_head(overlay, y, head, color)
+	y += 22
+	if names.is_empty():
+		var n := Label.new()
+		n.text = none
+		n.position = Vector2(HW_X, y)
+		n.add_theme_font_size_override("font_size", 12)
+		n.add_theme_color_override("font_color", Color(0.6, 0.57, 0.55))
+		overlay.add_child(n)
+		return y + n.get_minimum_size().y + 12
+	var w: float = (HW_W - (HW_AB_COLS - 1) * HW_GAP) / HW_AB_COLS
+	for k in names.size():
+		var aname := String(names[k])
+		var at := Vector2(HW_X + (k % HW_AB_COLS) * (w + HW_GAP), y + int(k / HW_AB_COLS) * (HW_AB_H + 8))
+		var ab: Ability = Classes.pool_ability(aname)
+		var desc := "" if ab == null else Classes.resolve_values(ab.description)
+		var color_n := Color(0.72, 0.78, 0.9)
+		var tip := Run.ability_hover(member, aname, live)
+		if kind == "on":
+			color_n = Color(0.45, 0.9, 0.5)
+		elif kind == "off":
+			color_n = Color(0.66, 0.64, 0.6)
+		var label := _upgraded_mark(member, aname, live) + aname
+		if kind == "on" and sitting.has(aname):
+			desc = Run.sits_out_note(aname, Run.held_engines(member)).replace("\n", " ")
+			color_n = Color(0.85, 0.7, 0.45)
+		var press := Callable()
+		var why := ""
+		if not ro and kind != "kit":
+			press = _toggle_loadout.bind(idx, aname, parent)
+			if kind == "off" and Run.ability_slots_full(member):
+				why = "Every slot is carried. Bench one first."
+			tip += "\n\nClick to bench it." if kind == "on" else "\n\nClick to carry it."
+		_hw_tile(overlay, at, Vector2(w, HW_AB_H), label, desc, 2, color_n, Color(0.27, 0.25, 0.31), tip, press, why)
+	var rows_n: int = int(ceil(float(names.size()) / HW_AB_COLS))
+	return y + rows_n * (HW_AB_H + 8) + 8
 
 
 # BATCH IA §3 — a line inside a section that is not a rune: an empty core slot, an
@@ -2926,114 +3194,6 @@ func _pouch_note(list: VBoxContainer, text: String, color: Color, slot_row: bool
 		note.custom_minimum_size = Vector2(0, 26)
 		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	list.add_child(note)
-
-
-# BATCH IA §3 — ONE CORE RUNE'S ROW, in CORE when it is slotted and in HELD, NOT WORN
-# when it is not. `ei` indexes `Run.engine_rows`, which the door it presses reads too.
-func _pouch_engine_row(list: VBoxContainer, idx: int, member: Dictionary, erows: Array,
-		ei: int, worn_engines: int, sitting_runes: Array, overlay: Control) -> void:
-	var erow_d: Dictionary = erows[ei]
-	var er: Dictionary = erow_d["rune"]
-	var erow := HBoxContainer.new()
-	erow.add_theme_constant_override("separation", 10)
-	list.add_child(erow)
-	var e_on: bool = bool(erow_d["worn"])
-	var e_bag: bool = not e_on  # HR §1 — held unworn on him (HK: in the bag)
-	var etoggle := Button.new()
-	etoggle.custom_minimum_size = Vector2(84, 26)
-	etoggle.add_theme_font_size_override("font_size", 11)
-	etoggle.pressed.connect(Music.click)
-	if e_bag and worn_engines >= Run.ENGINE_SLOTS:
-		# BATCH HK §2 — EVERY CORE SLOT FULL: a held core rune goes on in place of one.
-		etoggle.text = "Swap"
-		etoggle.tooltip_text = "Every core slot is filled. Swap this\ncore rune for one he has slotted."
-		etoggle.pressed.connect(_open_swap_chooser.bind(idx, "engines", ei, overlay))
-	else:
-		etoggle.text = "Unequip" if e_on else "Equip"
-		# BATCH HB §4 — THE REFUSAL IS `Run.engine_toggle_refusal`'s, and it has
-		# three causes: every core slot full (GK), unequipping the rune that
-		# dismisses the pet into a kit with no slot free to take it back, and
-		# (HK) unequipping into a full holding. The button is disabled on any and
-		# says which, so the refusal is never a silent no-op.
-		var e_why: String = Run.engine_toggle_refusal(member, ei)
-		etoggle.disabled = e_why != ""
-		if e_why != "":
-			etoggle.tooltip_text = e_why
-		etoggle.pressed.connect(_toggle_engine.bind(idx, ei, overlay))
-	erow.add_child(etoggle)
-	if e_bag:
-		erow.add_child(_held_drop_button(idx, "engines", int(erow_d["at"]), er, overlay))
-	var elbl := Label.new()
-	elbl.text = "%s — %s" % [er["name"], Runes.shown_desc(er)]
-	elbl.add_theme_font_size_override("font_size", 12)
-	elbl.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45) if e_on
-		else Color(0.62, 0.6, 0.57))
-	# BATCH HC §5 — A SLOTTED CORE RUNE THAT SITS OUT SAYS SO HERE, IN THE ORDINARY
-	# ROWS' OWN SHAPE (GX's tell, ruled): the sentence in place of the rule and
-	# the same amber, off the same door. It is the Rune of the Beastmaster beside
-	# the Rune of the Sharpshooter, and this panel is where either is unslotted.
-	if e_on and sitting_runes.has(String(er["name"])):
-		elbl.text = "%s — %s" % [er["name"],
-			Run.rune_sits_out_note(String(er.get("id", "")),
-				Run.held_engines(member)).replace("\n", " ")]
-		elbl.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
-	# HR §1 — a held row's Drop takes its width out of the label, so the row stays
-	# inside the panel.
-	elbl.custom_minimum_size = Vector2(POUCH_TEXT_W - (HELD_DROP_W + 10 if e_bag else 0), 20)
-	elbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	erow.add_child(elbl)
-
-
-# BATCH IA §3 — ONE ORDINARY RUNE'S ROW, in WORN or in HELD, NOT WORN. `i` indexes
-# `Run.rune_rows`, which the door it presses reads too.
-func _pouch_rune_row(list: VBoxContainer, idx: int, member: Dictionary, rows: Array,
-		i: int, equipped: int, sitting_runes: Array, overlay: Control) -> void:
-	var row_d: Dictionary = rows[i]
-	var rune: Dictionary = row_d["rune"]
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	list.add_child(row)
-	var is_on: bool = bool(row_d["worn"])
-	var in_bag: bool = not is_on  # HR §1 — held unworn on him (HK: in the bag)
-	var toggle := Button.new()
-	toggle.custom_minimum_size = Vector2(84, 26)
-	toggle.add_theme_font_size_override("font_size", 11)
-	toggle.pressed.connect(Music.click)
-	if in_bag and equipped >= Run.rune_slots():
-		# BATCH HK §2 — EVERY SLOT FULL: a held rune goes on in place of one,
-		# which works on a full holding too, because one rune moves each way.
-		toggle.text = "Swap"
-		toggle.tooltip_text = "Every rune slot is filled. Swap this rune\nfor one he wears."
-		toggle.pressed.connect(_open_swap_chooser.bind(idx, "runes", i, overlay))
-	else:
-		toggle.text = "Unequip" if is_on else "Equip"
-		var why: String = Run.rune_toggle_refusal(member, i)
-		toggle.disabled = why != ""
-		if why != "":
-			toggle.tooltip_text = why
-		toggle.pressed.connect(_toggle_rune.bind(idx, i, overlay))
-	row.add_child(toggle)
-	if in_bag:
-		row.add_child(_held_drop_button(idx, "runes", int(row_d["at"]), rune, overlay))
-	var lbl := Label.new()
-	lbl.text = "%s — %s" % [rune["name"], Runes.shown_desc(rune)]
-	lbl.add_theme_font_size_override("font_size", 12)
-	lbl.add_theme_color_override("font_color", Color(0.45, 0.9, 0.5) if is_on
-		else Runes.RUNE_TINT)  # HE §4 — no scope band; one tint
-	# BATCH GX — WORN, AND SITTING OUT. The row says so in place of the
-	# rune's own text, because this is the panel where the engine it waits
-	# on is re-slotted and where the slot it holds can be freed; the
-	# sentence is the hero sheet's, one door. **GT §3's Kit panel, one
-	# layer up** — same placement, same amber, same flattening, because a
-	# second shape for the same idea is a second thing to keep in step.
-	if is_on and sitting_runes.has(String(rune["name"])):
-		lbl.text = "%s — %s" % [rune["name"],
-			Run.rune_sits_out_note(String(rune.get("id", "")),
-				Run.held_engines(member), Run.worn_rune_ids(member)).replace("\n", " ")]
-		lbl.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
-	lbl.custom_minimum_size = Vector2(POUCH_TEXT_W - (HELD_DROP_W + 10 if in_bag else 0), 20)
-	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	row.add_child(lbl)
 
 
 # BATCH GK — drop or swap one engine rune. The rule is `Run.toggle_engine`'s; a
@@ -3060,29 +3220,6 @@ func _toggle_rune(idx: int, rune_idx: int, overlay: Control) -> void:
 	_rune_panel_for = -1
 	_draw_screen()
 	_open_rune_panel(idx)
-
-
-# ══ BATCH HR §1 — A RUNE HE HOLDS CAN BE LET GO FROM HIS OWN PANEL ═══════════════
-#
-# **THE BAG'S DROP, MOVED TO WHERE THE RUNE IS NOW**: two presses, keyed by the
-# rune's name, and the rune is gone for good. Without it a full holding could only
-# be emptied at the Peddler. `key`/`at` name the rune on his list; `Run`'s door
-# takes the index of `held_rows`, which is the same rune.
-func _held_drop_button(idx: int, key: String, at: int, rune: Dictionary,
-		overlay: Control) -> Button:
-	var nm := String(rune.get("name", ""))
-	var armed: bool = _held_drop_armed == nm
-	var db := Button.new()
-	db.text = "Sure?" if armed else "Drop"
-	db.custom_minimum_size = Vector2(HELD_DROP_W, 26)
-	db.add_theme_font_size_override("font_size", 11)
-	db.add_theme_color_override("font_color", Color(0.95, 0.75, 0.4) if armed
-		else Color(0.78, 0.55, 0.5))
-	db.tooltip_text = "Drop %s for good.\n%s" % [nm,
-		"Press again to confirm." if armed else "Press twice to drop it."]
-	db.pressed.connect(Music.click)
-	db.pressed.connect(_drop_held.bind(idx, key, at, overlay))
-	return db
 
 
 func _drop_held(idx: int, key: String, at: int, overlay: Control) -> void:
@@ -3196,248 +3333,6 @@ func _do_swap(idx: int, kind: String, bag_row: int, worn_row: int, overlay: Cont
 		_open_bag_panel()
 	else:
 		_open_rune_panel(idx)
-
-
-# ---------- BATCH EG §2: THE LOADOUT PANEL ----------
-#
-# THE RUNE POUCH'S SHAPE, DELIBERATELY. Same overlay, same row layout, same
-# toggle-and-redraw. What differs is what the cap counts (`ability_slots_used`
-# reads the PROTECTED CORE as well as the loadout, so the number on the title
-# is not the row count) and that the protected core is LISTED AND CANNOT BE
-# TOGGLED — a hero who could not see his own core would read the panel as
-# "three of ten used" with nothing to account for the missing seven.
-#
-# IT WRITES THROUGH `Run.equip_earned_ability` / `Run.unequip_earned_ability`
-# AND OWNS NEITHER RULE. The cap, the refusal of a protected name and the fact
-# that neither door touches the no-return ledger are all `run_state.gd`'s, on
-# the draft screen's own precedent.
-func _open_loadout_panel(idx: int) -> void:
-	if _loadout_panel_for == idx:
-		return
-	_loadout_panel_for = idx
-	var member: Dictionary = Run.party[idx]
-	var spec := String(member.get("spec", ""))
-	var earned: Array = Run.earned_ability_names(member)
-	var carried: Array = Run.equipped_ability_names(member)
-	var sitting: Array = Run.sitting_out_names(member)
-	var overlay := Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 60
-	add_child(overlay)
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.78)
-	overlay.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(300, 110)
-	panel.custom_minimum_size = Vector2(680, 500)
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	panel.add_child(box)
-
-	var title := Label.new()
-	title.text = "%s — ABILITY SLOTS (%d of %d carried)" % [
-		String(member["key"]).capitalize(), Run.ability_slots_used(member),
-		Run.ability_slot_cap()]
-	title.add_theme_font_override("font", NAME_FONT)
-	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-
-	var note := Label.new()
-	note.text = "Benching costs nothing and a benched card is KEPT for the rest of the run.\nThe starting kit can never be benched. Slots grow on every zone boss."
-	note.add_theme_font_size_override("font_size", 12)
-	note.add_theme_color_override("font_color", Color(0.6, 0.58, 0.55))
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(note)
-
-	# ── BATCH ES §4 — THE TAG CENSUS, ON THE SCREEN WHERE THE SWAP HAPPENS ──
-	#
-	# **A SILENT THRESHOLD IS A STAT NOBODY KNOWS THEY HAVE.** A rune reading
-	# "hold 2+ of a tag" is only a decision if the player can see the count, see
-	# it move, and see which card moved it — so the census sits on THIS panel (and
-	# since IH §3 only here: the sheet shows what the hero is), because this is the
-	# one screen where the number is under the player's hand. `_toggle_loadout` re-opens the panel after every
-	# bench and carry, so the line is redrawn from the live loadout each time and
-	# cannot go stale: there is no cached count here to invalidate.
-	#
-	# It reads `Run.loadout_ability_names` through `Classes.tag_census` — the
-	# same door a rune asks through (`Runes.loadout_tag_census`) — so the number
-	# on the screen and the number a clause reads can never be two numbers.
-	# **THE CORE IS IN IT**, because the core is carried; that is why the row
-	# already reads non-zero before anything is drafted, and it is the baseline
-	# a threshold has to be authored against.
-	var census: Dictionary = Classes.tag_census(Run.loadout_ability_names(member))
-	var held: Array = []
-	for tag in Classes.TAG_ORDER:
-		held.append("%s %d" % [String(tag), int(census[String(tag)])])
-	var tag_line := Label.new()
-	tag_line.text = "CARRIED BY TAG   %s        breadth %d of %d" % [
-		"   ".join(held), Classes.tag_breadth(Run.loadout_ability_names(member)),
-		Classes.TAG_ORDER.size()]
-	tag_line.add_theme_font_size_override("font_size", 12)
-	tag_line.add_theme_color_override("font_color", Color(0.72, 0.68, 0.85))
-	tag_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(tag_line)
-
-	# ── BATCH FN — THE `RUNE CONDITIONS` LINE STOOD HERE AND IT IS GONE ──────
-	#
-	# **EZ §0 drew a second line under the census, because this is the screen
-	# where the bench lever is under the player's hand**: the census counts the
-	# whole bar and both tags, while the two rune conditions counted the DRAFTED
-	# half and the PRIMARY tag only. **FN retired both conditions**, so the line
-	# now answers a question no rune asks.
-	#
-	# **THE BENCH LEVER ITSELF IS UNTOUCHED** — `_toggle_loadout` still re-opens
-	# this panel after every bench and every carry, and the census above is
-	# still rebuilt from the live member on each swap. What went is the second
-	# line, not the immediacy. `check_fn` §3 asserts the pair on this panel.
-
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(650, 380)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var rows := VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 5)
-	rows.custom_minimum_size = Vector2(630, 0)
-	scroll.add_child(rows)
-
-	# ══ BATCH IF §3 — THE KIT IN FOUR SECTIONS, IA §3's SHAPE (IE's ruling 4, the designer's) ══
-	#
-	# **THE SECTIONS ARE THE STATE**, as on the rune panel: STARTING KIT (CORE until IG §3) — the
-	# protected kit, never benched — ENABLERS — what his core runes bring, outside the slot count — CARRIED and
-	# BENCHED, each with the head saying what every row under it is. So a carried card's row
-	# no longer leads with ✦ (✦ names a rune, never a card), and a kit row no longer carries
-	# CORE or ENABLER in a column of its own: a list sectioned by state that also prints the
-	# state on every row says one thing twice. Every section is drawn, an empty one with the
-	# line that says so (IA's emptiest state). The protected core is read off
-	# `Run.opening_kit_names` — names, not `core_slots`, which counts slots — and an enabler
-	# travels with its engine (GK).
-	# BATCH IH §5 — THE HOVER THE HERO SHEET's CHIPS CARRIED, MOVED HERE: every ability row reads
-	# `Run.ability_hover` off one live config built once for the panel (the sheet's own prologue,
-	# moved to `Run.hero_live_config`), and wears ↑ when an upgrade landed on it (ID's glyph, which
-	# the sheet's chip wore). A section's head or note is not an ability and carries no hover.
-	var live: Dictionary = Run.hero_live_config(member)
-	var enabler_names: Array = []
-	for pid in Runes.held_engines(member):
-		enabler_names.append_array(Classes.engine_enablers(String(pid)))
-	var kit_core: Array = []
-	var kit_enablers: Array = []
-	for pname in Run.opening_kit_names(member):
-		if enabler_names.has(String(pname)):
-			kit_enablers.append(String(pname))
-		else:
-			kit_core.append(String(pname))
-	var on_names: Array = earned.filter(func(n): return carried.has(n))
-	var off_names: Array = earned.filter(func(n): return not carried.has(n))
-	# BATCH IG §3 — STARTING KIT, NEVER CORE (IF's ruling 4, the designer's): CORE names a core rune on the
-	# rune panel and the kit preview, and one word may not name two kinds of thing on two
-	# panels. Not the bare KIT: the map card's own button counts this panel's starting cards AND its carried
-	# ones as the kit (`Kit n/m`), so KIT here would name the whole and one part of it.
-	_pouch_head(rows, "STARTING KIT — never benched", Color(0.55, 0.62, 0.85))
-	for pname in kit_core:
-		_loadout_kit_row(rows, member, String(pname), live)
-	if kit_core.is_empty():
-		_pouch_note(rows, "No card in the starting kit.", Color(0.6, 0.57, 0.55), false)
-	rows.add_child(HSeparator.new())
-	_pouch_head(rows, "ENABLERS — brought by a core rune", Color(0.55, 0.62, 0.85))
-	for pname in kit_enablers:
-		_loadout_kit_row(rows, member, String(pname), live)
-	if kit_enablers.is_empty():
-		_pouch_note(rows, "None: no slotted core rune brings a card.", Color(0.6, 0.57, 0.55), false)
-	rows.add_child(HSeparator.new())
-	_pouch_head(rows, "CARRIED — %d" % on_names.size(), Color(0.45, 0.9, 0.5))
-	for aname in on_names:
-		_loadout_earned_row(rows, idx, member, String(aname), true, sitting, overlay, live)
-	if on_names.is_empty():
-		_pouch_note(rows, "Nothing earned yet. A card is drafted after an elite or at an event,\nand a zone boss pays a pick of up to three."
-			if earned.is_empty() else "Nothing carried. A benched card is carried again from below.",
-			Color(0.6, 0.57, 0.55), false)
-	rows.add_child(HSeparator.new())
-	_pouch_head(rows, "BENCHED — %d, kept for the run" % off_names.size(), Color(0.62, 0.6, 0.57))
-	for aname in off_names:
-		_loadout_earned_row(rows, idx, member, String(aname), false, sitting, overlay, live)
-	if off_names.is_empty():
-		_pouch_note(rows, "Nothing benched.", Color(0.6, 0.57, 0.55), false)
-
-	var close := Button.new()
-	close.text = "Close"
-	close.custom_minimum_size = Vector2(200, 38)
-	close.pressed.connect(Music.click)
-	close.pressed.connect(func():
-		_loadout_panel_for = -1
-		overlay.queue_free())
-	box.add_child(close)
-
-
-# BATCH IF §3 — a kit card's row in CORE or ENABLERS: its name, behind a blank where an
-# earned row's button stands, so every name in the panel starts in one column.
-func _loadout_kit_row(rows: VBoxContainer, member: Dictionary, pname: String,
-		live: Dictionary) -> void:
-	var prow := HBoxContainer.new()
-	prow.add_theme_constant_override("separation", 10)
-	rows.add_child(prow)
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(84, 26)
-	prow.add_child(gap)
-	var plbl := Label.new()
-	plbl.text = _upgraded_mark(member, pname, live) + pname
-	_hover(plbl, Run.ability_hover(member, pname, live))
-	plbl.add_theme_font_size_override("font_size", 12)
-	plbl.add_theme_color_override("font_color", Color(0.72, 0.78, 0.9))
-	plbl.custom_minimum_size = Vector2(520, 20)
-	prow.add_child(plbl)
-
-
-# BATCH IF §3 — an earned card's row in CARRIED or BENCHED: Bench or Carry, then its name
-# and its text. The section says which; the row does not say it again.
-func _loadout_earned_row(rows: VBoxContainer, idx: int, member: Dictionary, aname: String,
-		is_on: bool, sitting: Array, overlay: Control, live: Dictionary = {}) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	rows.add_child(row)
-	var toggle := Button.new()
-	toggle.text = "Bench" if is_on else "Carry"
-	toggle.custom_minimum_size = Vector2(84, 26)
-	toggle.add_theme_font_size_override("font_size", 11)
-	# A benched card cannot be carried while the slots are full. The
-	# refusal is the DISABLED button plus its reason, never a silent no-op.
-	toggle.disabled = not is_on and Run.ability_slots_full(member)
-	if toggle.disabled:
-		toggle.tooltip_text = "Every slot is carried. Bench one first."
-	toggle.pressed.connect(Music.click)
-	toggle.pressed.connect(_toggle_loadout.bind(idx, aname, overlay))
-	row.add_child(toggle)
-	var lbl := Label.new()
-	var ab: Ability = Classes.pool_ability(aname)
-	lbl.text = "%s%s%s" % [_upgraded_mark(member, aname, live), aname,
-		"" if ab == null or ab.description == "" else " — %s" % Classes.resolve_values(ab.description)]
-	lbl.add_theme_font_size_override("font_size", 12)
-	lbl.add_theme_color_override("font_color",
-		Color(0.45, 0.9, 0.5) if is_on else Color(0.62, 0.6, 0.57))
-	# BATCH GT §3 — CARRIED, AND SITTING OUT. The row says so in place of
-	# the card's own text, because this is the panel where the slot it
-	# still holds can be freed; the sentence is `Run.sits_out_note`'s, one door.
-	if is_on and sitting.has(aname):
-		lbl.text = "%s — %s" % [aname, Run.sits_out_note(aname,
-			Run.held_engines(member)).replace("\n", " ")]
-		lbl.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
-	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl.custom_minimum_size = Vector2(520, 20)
-	_hover(lbl, Run.ability_hover(member, aname, live))
-	row.add_child(lbl)
-
-
-# BATCH IH §5 — a row's hover, on the Label that names the card: a Label ignores the mouse by
-# default and a tooltip on one that ignores it is never shown; it PASSES rather than stops, so
-# the wheel still reaches the panel's scroller over a row.
-func _hover(lbl: Label, tip: String) -> void:
-	if tip == "":
-		return
-	lbl.tooltip_text = tip
-	lbl.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 # BATCH IH §5 — ↑ when an upgrade LANDED on the card (`Run.ability_landed`), as the sheet's chip

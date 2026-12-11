@@ -6,7 +6,8 @@
 #   §2  EVERY OFFER SITE SAYS SO — the Peddler, the elite cache, the bargain and
 #       the event verb, each driven at a FULL pool and at an EXHAUSTED one
 #   §3  THE CACHE'S RE-ASK AT AN EXHAUSTED POOL — the stranded pick, and the
-#       door that spends it
+#       door that spends it (BATCH LJ — asked of the one picks screen's rune row,
+#       whose Done stands where the Confirm and Later stood)
 #   §4  A SHORT TRIPLE IS OFFERED RATHER THAN DISCARDED
 #
 # **WHY THIS BATCH EARNS A GATE.** It encodes a RULING — the generated stat
@@ -548,7 +549,11 @@ func _s3_the_re_ask() -> void:
 		"§3: the pick did not open on arrival, on the hero's own screen")
 	if overlay == null:
 		return
-	ok(_has_text(overlay, "RUNE"), "§3: the screen that opened is not the rune pick")
+	# BATCH LJ §1 — the one picks screen: his cache is a row (`pick_row` "1:rune"), the row's words *Rune · from the cache*
+	# (the RUNES section's head until LJ), and it is his only row.
+	var rows_up: Array = overlay.get_children().filter(func(c): return c.has_meta("pick_row")).map(func(c): return String(c.get_meta("pick_row")))
+	ok(rows_up == ["%d:rune" % idx] and _has_text(overlay, "Rune · from the cache"),
+		"§3: the screen that opened is not the rune pick (%s)" % [rows_up])
 	# **THE HEADING OVER NOTHING IS THE DEFECT.** Before FM §3 this overlay drew
 	# `"… — RUNE, choose one"` and a single `Not yet` button, and the pick could
 	# never be answered.
@@ -564,7 +569,7 @@ func _s3_the_re_ask() -> void:
 	await process_frame
 	var conf: Button = Gate.bound_button(Gate.hero_draft(map), "_confirm_hero_draft", []) \
 		if Gate.hero_draft(map) != null else null
-	ok(conf != null, "§3: letting the cache go left the screen with no Confirm to press")
+	ok(conf != null, "§3: letting the cache go left the screen with no Done to press")
 	if conf != null:
 		conf.emit_signal("pressed")
 	for _j in 3:
@@ -597,7 +602,7 @@ func _s3_the_re_ask() -> void:
 	map.call("_open_hero_draft", other)
 	await process_frame
 	ok(_live_children(map) > b3, "§3: the control overlay opened nothing")
-	var ov2: Node = map.get_child(map.get_child_count() - 1)
+	var ov2: Node = Gate.hero_draft(map) if Gate.hero_draft(map) != null else map.get_child(map.get_child_count() - 1)
 	ok(_buttons_named(ov2, "Let it go") == 0,
 		"§3: a hero with runes left was offered the `Let it go` door — it is not scoped to the empty case")
 	ok(not _has_text(ov2, "The cache holds nothing this hero can take"),
@@ -609,8 +614,11 @@ func _s3_the_re_ask() -> void:
 	# nor an empty-state door, so the count stays exact over the whole overlay.
 	# **BATCH IB §2 — ON THE HERO'S OWN SCREEN**, the buttons beside the runes are the kit
 	# preview's, the Confirm and Later (the overlay's `Not yet` was its one way out).
-	ok(_count_buttons(ov2) == c2.size() + 3,
-		"§3: the control screen drew %d buttons against %d runes on offer plus the kit preview, the Confirm and Later"
+	# **BATCH LJ §1 — ON THE ONE PICKS SCREEN**, the buttons beside the rune cards are the row's Kit and the screen's
+	# Done: Later is retired (Done leaves an undecided row owed), and one row draws no pager. Still exact.
+	ok(_count_buttons(ov2) == c2.size() + 2 and Gate.bound_buttons(ov2, "_confirm_hero_draft").size() == 1
+			and _buttons_named(ov2, "Kit") == 1,
+		"§3: the control screen drew %d buttons against %d runes on offer plus the row's Kit and Done"
 			% [_count_buttons(ov2), c2.size()])
 
 

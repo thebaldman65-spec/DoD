@@ -1340,7 +1340,10 @@ func _s2c_the_cache() -> void:
 # pick not spent by opening it; equipped — three buttons, and the one pressed is the one
 # handed over. **IB §6a — EVERY PRESS BY ITS BINDING**: a rune is `_stage_draft_rune`, the
 # screen's Confirm `_confirm_hero_draft` and its Later `_close_hero_draft`; the texts are read
-# only where the arm is about what the screen SAYS.
+# only where the arm is about what the screen SAYS. **BATCH LJ §1 — LATER IS RETIRED**: the one
+# picks screen's Done (`_confirm_hero_draft`, always live) commits the decided rows and leaves an
+# undecided row owed, so the pick is KEPT by Done pressed with the row undecided, and SPENT by the
+# row's *Let it go* (`_stage_draft_rune` with no rune named) and Done.
 func _s2c_the_screen(rolled: Array) -> void:
 	_fresh_meta()
 	_run.sim_run = true
@@ -1379,13 +1382,18 @@ func _s2c_the_screen(rolled: Array) -> void:
 			"§2c: the screen does not say the runes wait on the Rune of the Occultist")
 		ok(not Gate.has_text(ov, "nothing can arrive to fill it"),
 			"§2c: the screen says nothing can arrive, and equipping the engine would fill it")
+		var keep: Array = Gate.bound_buttons(ov, "_confirm_hero_draft")
 		ok(Gate.bound_button(ov, "_stage_draft_rune", [2, ""]) != null
-				and Gate.bound_buttons(ov, "_close_hero_draft").size() == 1,
+				and keep.size() == 1 and String((keep[0] as Button).text) == "Done — 0 of 1 chosen",
 			"§2c: the screen offers %s — the pick can be neither spent nor kept" % [btn_texts])
 		print("    the screen, unequipped: %s" % [btn_texts])
-		(Gate.bound_buttons(ov, "_close_hero_draft")[0] as Button).emit_signal("pressed")
-		await Gate.frames(self, 2)
-	ok(int(m.get("rune_picks_owed", 0)) == 1, "§2c: closing the screen spent the pick")
+		# KEPT: Done with the row undecided (Later until LJ §1).
+		if not keep.is_empty():
+			(keep[0] as Button).emit_signal("pressed")
+			await Gate.frames(self, 2)
+	ok(Gate.hero_draft(screen) == null and int(m.get("rune_picks_owed", 0)) == 1
+			and ((m.get("rune_candidates", []) as Array).size() == 1),
+		"§2c: closing the screen spent the pick")
 	# EQUIPPED AGAIN: the three are buttons, and the pressed one is handed over.
 	(m["engines"][0] as Dictionary)["equipped"] = true
 	screen.call("_open_hero_draft", 2)  # BATCH ID §1 — the CHOOSE door; the pick overlay is retired
@@ -1424,8 +1432,27 @@ func _s2c_the_screen(rolled: Array) -> void:
 	var pressed_name := ""
 	if ov3 != null:
 		# BATCH HL §2: the rune's name wears "(core)", read off the data.
-		ok(Gate.has_text(ov3, "1 more that waits on the Rune of the Berserker (core) being equipped"),
-			"§2c: a part-row cache does not say what else it holds")
+		# BATCH LJ §1 — the one picks screen says what an offer holds back where a card is read: in the detail panel
+		# (meta `picks_detail`) as a card of the row is pointed at, and on the hover of the row's kind line (*Rune · from
+		# the cache*) — no longer a line drawn under the cards. Both are asked.
+		var held_back_line := "1 more that waits on the Rune of the Berserker (core) being equipped"
+		var on_row := false
+		for row3 in ov3.get_children():
+			if (row3 as Node).has_meta("pick_row") and String(row3.get_meta("pick_row")) == "0:rune":
+				for lb3 in row3.get_children():
+					if lb3 is Label and String((lb3 as Label).text) == "Rune · from the cache" \
+							and String((lb3 as Label).tooltip_text).contains(held_back_line):
+						on_row = true
+		var in_detail := false
+		var pointed: Array = Gate.bound_buttons(ov3, "_stage_draft_rune").filter(
+			func(b0): return String(Gate.bound_args(b0, "_stage_draft_rune")[1]) != "")
+		if not pointed.is_empty():
+			(pointed[0] as Button).emit_signal("mouse_entered")
+			await process_frame
+			for d3 in ov3.get_children():
+				if (d3 as Node).has_meta("picks_detail") and Gate.has_text(d3, held_back_line):
+					in_detail = true
+		ok(on_row and in_detail, "§2c: a part-row cache does not say what else it holds")
 		# The rune buttons in the order the screen draws them, by their binding; an empty
 		# cache's *Let it go* is the same binding with no rune named, so it is left out.
 		var rune_btns: Array = []

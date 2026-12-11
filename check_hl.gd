@@ -25,6 +25,12 @@
 #   §6  A CONDITION ON WHO IS IN THE PARTY — five keys, each driven both ways over
 #       a fixture crest rune never written to the file, two Warriors among them
 #
+# **BATCH LJ RE-POINTED §1a's CONFIRM AND §1c's MAP AND PANEL, THE QUESTIONS UNMOVED**: the draft is a row of
+# the one picks screen and its confirm the screen's Done (§1, always pressable — "Done" once every row is
+# decided); the map's count of what a hero holds is a label on his card ("✦ n held, not worn", no longer a
+# door), his Loadout is the door, and the panel is the hero window's Runes tab, where one click on a held
+# rune's tile wears it (§2–§3; there is no Equip button).
+#
 # **EVERY NEGATIVE ANCHOR HAS ITS POSITIVE ARM** (the brief's rule): an absence is
 # asked beside the arm that shows the window held something, and a population
 # prints how many it checked, so a walk over nothing reads red.
@@ -295,9 +301,16 @@ func _s1a_one_pick_one_card() -> void:
 		if stage != null:
 			stage.emit_signal("pressed")
 			await Gate.frames(self, 2)
-		var conf := Gate.press(Gate.overlay(current_scene, 62), ["Confirm the draft"])
+		# BATCH LJ §1 — THE CONFIRM IS THE PICKS SCREEN's DONE (bound `_confirm_hero_draft`, always pressable):
+		# with the one row decided it reads plain "Done", and its press commits the card and shuts the screen.
+		var done_btn: Button = Gate.bound_button(Gate.overlay(current_scene, 62), "_confirm_hero_draft", []) \
+			if Gate.overlay(current_scene, 62) != null else null
+		var conf := String(done_btn.text) if done_btn != null else ""
+		if done_btn != null:
+			done_btn.emit_signal("pressed")
 		await Gate.frames(self, 3)
-		ok(conf == "Confirm the draft", "§1a: the draft would not confirm (%s)" % [es2])
+		ok(conf == "Done" and Gate.hero_draft(current_scene) == null,
+			"§1a: the draft would not confirm (%s)" % [es2])
 		var gained: Array = _kit_read(mage).filter(func(n): return not before2.has(n))
 		ok(gained == ["Fireball"], "§1a: drafting Fireball under %s handed over %s" % [es2, gained])
 		# And the fight: the Mage's bar gains exactly the card.
@@ -508,34 +521,63 @@ func _s1c_the_purchase() -> void:
 	# answered it with the bag's row; the marker answers it against the hero.
 	ok(_hr_unworn(_run.party[for_idx]).has(nm), "§1c: the rune bought is not held by its hero — gold spent, nothing received — %s" % buy_pick)
 	var mp := await _to_map()
-	var marker: Button = null
-	var mb: Array = []
-	Gate.buttons(mp, mb, false)
-	for b in mb:
-		for c in (b as Button).pressed.get_connections():
-			var cb: Callable = c["callable"]
-			if (b as Button).has_meta("held_marker") and cb.get_method() == "_open_rune_panel" \
-					and cb.get_bound_arguments() == [for_idx]:
-				marker = b
-	ok(marker != null and String(marker.text) == "✦ %d" % _run.held_count(_run.party[for_idx]),
+	# BATCH LJ §3 — THE HELD COUNT IS A LABEL ON THE CARD NOW, NOT A DOOR: "✦ n held, not worn" (meta `held_marker`),
+	# drawn inside the hero's own card — the card found by its binding (`_open_hero` [seat]) — and the door to his runes
+	# is the card's Loadout (bound `_open_loadout_panel` [seat]), whose window's Runes tab holds the rune.
+	var card: Button = Gate.bound_button(mp, "_open_hero", [for_idx])
+	var card_rect := Rect2(card.position, card.size) if card != null else Rect2()
+	var marker: Control = null
+	var markers := 0
+	var stack: Array = [mp]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is Control and (cur as Control).has_meta("held_marker") and not cur.is_queued_for_deletion():
+			markers += 1
+			if card != null and card_rect.has_point((cur as Control).position):
+				marker = cur
+		for kid in cur.get_children():
+			stack.append(kid)
+	print("    CHECKED %d held markers on the map for the one in the %s's card" % [markers,
+		String((_run.party[for_idx] as Dictionary).get("key", "?"))])
+	ok(marker != null and marker is Label
+			and String((marker as Label).text) == "✦ %d held, not worn" % _run.held_count(_run.party[for_idx])
+			and int(marker.get_meta("held_marker")) == _run.held_count(_run.party[for_idx]),
 		"§1c: the hero's nameplate does not count the rune bought — %s" % buy_pick)
-	mp.call("_open_rune_panel", for_idx)
-	await process_frame
+	var loadout: Button = Gate.bound_button(mp, "_open_loadout_panel", [for_idx])
+	ok(loadout != null, "§1c: the hero's card drew no Loadout to open his runes from — %s" % buy_pick)
+	if loadout != null:
+		loadout.emit_signal("pressed")
+		await process_frame
+	var hw: Node = Gate.overlay(current_scene, 60)
+	var runes_tab: Button = null
+	if hw != null:
+		var tabs: Array = []
+		Gate.buttons(hw, tabs, false)
+		for tb in tabs:
+			if String((tb as Button).get_meta("hero_tab", "")) == "runes":
+				runes_tab = tb
+	if runes_tab != null:
+		runes_tab.emit_signal("pressed")
+		await process_frame
 	var ov: Node = Gate.overlay(current_scene, 60)
+	ok(ov != null and String(ov.get_meta("tab", "")) == "runes",
+		"§1c: the Loadout's window did not turn to its Runes tab — %s" % buy_pick)
 	var m: Dictionary = _run.party[for_idx]
 	var rows: Array = _run.rune_rows(m)
 	var row := -1
 	for ri in rows.size():
 		if not bool(rows[ri]["worn"]) and String((rows[ri]["rune"] as Dictionary).get("name", "")) == nm:
 			row = ri
+	# BATCH LJ §2 — NO EQUIP BUTTON: one click on the held rune's tile (bound `_toggle_rune` to its row, showing it) wears it.
 	var eq: Button = Gate.bound_button(ov, "_toggle_rune", [for_idx, row, ov]) if ov != null else null
-	ok(eq != null and String(eq.text) == "Equip", "§1c: the hero's panel drew no Equip for the rune bought — %s" % buy_pick)
+	ok(eq != null and String(eq.get_meta("hero_tile", "")) == nm,
+		"§1c: the hero's Runes tab drew no tile that wears the rune bought in one click — %s" % buy_pick)
 	if eq != null:
 		eq.emit_signal("pressed")
 		await Gate.frames(self, 3)
 	ok(_names(m.get("runes", []).filter(func(r): return bool((r as Dictionary).get("equipped", false)))).has(nm)
 			and not _hr_unworn(m).has(nm),
-		"§1c: Equip did not put the rune bought on the hero — %s" % buy_pick)
+		"§1c: the tile's click did not put the rune bought on the hero — %s" % buy_pick)
 
 
 # ── §1d — THE STANCES CAN BE CHANGED ────────────────────────────────────────

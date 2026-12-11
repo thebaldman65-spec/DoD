@@ -23,6 +23,9 @@
 #       and the burn pays nothing; Abundance under Consecration, the shield's
 #       growth a turn, measured and printed; and (§4b) the other three of GX's
 #       four surfaces drawn — the pouch, the map's rune slot and the hero sheet
+#       (BATCH LJ — the pouch is the hero window's Runes tab and the kit preview the
+#       read-only window's: each rune a tile, the sentence in place of its rule and on
+#       its hover, no ○ inside the window)
 #   §5  MARK OF THE HUNT AND VENOM COATING AT EVERY DOOR — the zone boss's roll
 #       and its answer, the seat, and what a Hunter with a pet and no Pack Bond
 #       receives from the mark, driven
@@ -47,6 +50,8 @@ const ROLL_SEED := 20260922
 const DMG_SEED := 5150
 const SCRATCH_PROFILE := "user://hf_profile.json"
 const SCRATCH_RELICS := "user://hf_relics.json"
+# BATCH LJ §2 — the hero window's amber for a rune that sits out (its name label's colour).
+const AMBER := Color(0.85, 0.7, 0.45)
 
 # THE FIFTEEN AS THE DESIGNER AUTHORED THEM (HF §1-§4): id -> [class, name,
 # shape, text]. The ruling's population, carried here so a rune that moved with
@@ -303,6 +308,47 @@ func _close_overlays(mp: Node) -> void:
 	for c in mp.get_children():
 		if c is Control and (c as Control).z_index >= 60 and not c.is_queued_for_deletion():
 			c.queue_free()
+	mp.set("_rune_panel_for", -1)
+	mp.set("_loadout_panel_for", -1)
+
+
+# BATCH LJ §2 — the hero window's tiles: every Control it draws with the `hero_tile` meta (its value the name), and a
+# tile's own labels — the name, then the text cut to the tile — in the order the window adds them.
+func _tiles(ov: Node) -> Array:
+	var out: Array = []
+	if ov == null:
+		return out
+	for c in ov.get_children():
+		if c is Control and (c as Control).has_meta("hero_tile") and not c.is_queued_for_deletion():
+			out.append(c)
+	return out
+
+
+func _tile_labels(t: Node) -> Array:
+	return t.get_children().filter(func(k): return k is Label)
+
+
+func _tile_desc(t: Node) -> String:
+	var tl: Array = _tile_labels(t)
+	return String((tl[1] as Label).text) if tl.size() > 1 else ""
+
+
+# A tile's text shows `want`: whole, or cut at a word with the ellipsis the window's clip adds.
+func _shows(text: String, want: String) -> bool:
+	var w := want.replace("\n", " ")
+	if text == w:
+		return true
+	return text.ends_with("…") and text.length() > 12 and w.begins_with(text.trim_suffix("…"))
+
+
+# The read-only window the map holds on `tab` (BATCH LJ §2: `hero_window_ro`, z 90).
+func _ro_window(mp: Node, tab: String) -> Node:
+	var found: Node = null
+	for c in mp.get_children():
+		if c is Control and (c as Control).has_meta("hero_window_ro") and not c.is_queued_for_deletion() \
+				and String((c as Control).get_meta("tab", "")) == tab:
+			found = c
+	return found
 
 
 # ── §0 — THE DATA ────────────────────────────────────────────────────────────
@@ -1216,6 +1262,10 @@ func _s4_the_pairings() -> void:
 # is marked (`○` on the map's slot, the sentence in its tooltip, in the pouch row
 # and on the sheet's row and state column) and the vow beside it is not; worn
 # alone, it is drawn bare — the positive arm on the same frame.
+# **BATCH LJ — THE POUCH AND THE KIT PREVIEW ARE THE HERO WINDOW NOW**: the pouch row is
+# the Runes tab's tile (the sentence in place of its rule, the name amber, the sentence on
+# its hover), the kit preview's line the read-only window's Runes tab tile, opened by its
+# own tab; the ○ stays on the way in (the map's slot) and the window draws none.
 
 func _s4b_the_screens() -> void:
 	print("\n§4b — the pouch, the map's rune slot and the hero sheet, worn with the vow and alone")
@@ -1261,48 +1311,66 @@ func _s4b_the_screens() -> void:
 		ok(not cut or (vw_face != null and String(vw_face.text) == vw),
 			"§4b (%s): the vow's own slot reads `%s` — the vow pays, and is never the one that sits out" % [
 				arm[0], String(vw_face.text) if vw_face != null else "no slot"])
-		# THE POUCH.
+		# THE POUCH — BATCH LJ §2: the hero window's Runes tab, each rune a tile (`hero_tile` meta, its name).
 		mp._open_rune_panel(seat)
 		await Gate.frames(self, 3)
 		var ov: Node = Gate.overlay(mp, 60)
-		ok(ov != null, "§4b (%s): the pouch did not open" % arm[0])
-		if ov != null:
-			var pl: Array = []
-			_labels(ov, pl)
-			# BATCH IA §3 — RE-TUNED, THE QUESTION UNMOVED: a worn row carries no ✦ any more —
-			# the WORN section says it is worn — so the row is the rune's name and then its rule,
-			# or the one sentence in its place.
-			var told: Array = pl.filter(func(l): return String((l as Label).text) == "%s — %s" % [bg, note.replace("\n", " ")])
-			var own: Array = pl.filter(func(l): return String((l as Label).text) == "%s — %s" % [bg, Runes.shown_desc(Runes.build("burning_ground"))])
-			ok((told.size() == 1 and own.is_empty()) if cut else (told.is_empty() and own.size() == 1),
-				"§4b (%s): the pouch row %s — it should %s" % [arm[0],
-					"says it sits out" if not told.is_empty() else "shows the rune's own rule" if not own.is_empty() else "is missing",
-					"say it sits out, in the one sentence" if cut else "show the rune's own rule"])
-			var vw_row: Array = pl.filter(func(l): return String((l as Label).text) == "%s — %s" % [vw, Runes.shown_desc(Runes.build("vow_of_silence"))])
-			ok(not cut or vw_row.size() == 1, "§4b (%s): the vow's pouch row does not show its own rule" % arm[0])
+		var on_tab: bool = ov != null and (ov as Control).has_meta("hero_window") and String((ov as Control).get_meta("tab", "")) == "runes"
+		ok(on_tab, "§4b (%s): the hero window did not open on its Runes tab" % arm[0])
+		if on_tab:
+			var bg_t: Array = _tiles(ov).filter(func(t): return String((t as Control).get_meta("hero_tile")) == bg)
+			var vw_t: Array = _tiles(ov).filter(func(t): return String((t as Control).get_meta("hero_tile")) == vw)
+			var bg_rule := Runes.shown_desc(Runes.build("burning_ground"))
+			var told := false
+			var own := false
+			if bg_t.size() == 1:
+				var t0: Control = bg_t[0]
+				var tl0: Array = _tile_labels(t0)
+				var want_c: Color = AMBER.darkened(0.35) if t0 is Button and (t0 as Button).disabled else AMBER
+				var amber: bool = tl0.size() > 0 and (tl0[0] as Label).get_theme_color("font_color").is_equal_approx(want_c)
+				var hangs: bool = String(t0.tooltip_text).contains("\n\n" + note)
+				told = _tile_desc(t0).begins_with("Sits out") and _shows(_tile_desc(t0), note) and hangs and amber
+				own = _shows(_tile_desc(t0), bg_rule) and not hangs and not amber
+			ok(told if cut else own,
+				"§4b (%s): the Runes tab's Burning Ground tile %s — it should %s" % [arm[0],
+					"says it sits out" if told else "shows the rune's own rule" if own else "is missing or mixed (%d tiles)" % bg_t.size(),
+					"say it sits out, in the one sentence, amber, the sentence on its hover" if cut else "show the rune's own rule"])
+			var vw_own: bool = vw_t.size() == 1 and _shows(_tile_desc(vw_t[0]), Runes.shown_desc(Runes.build("vow_of_silence"))) \
+				and not String((vw_t[0] as Control).tooltip_text).contains("Sits out")
+			ok(not cut or vw_own, "§4b (%s): the vow's Runes tab tile does not show its own rule" % arm[0])
+			var glyph: Array = Gate.texts(ov).filter(func(x): return String(x).contains("○"))
+			ok(glyph.is_empty(), "§4b (%s): the hero window marks a rune with ○ — the glyph is the way in's, never the rune's: %s" % [arm[0], glyph])
 		_close_overlays(mp)
 		await Gate.frames(self, 2)
-		# THE KIT PREVIEW — the hero sheet's rune block until IH §3: the line carries the state
-		# itself, and the sentence hangs on the line that says it sits out.
+		# THE KIT PREVIEW — the hero sheet's rune block until IH §3; BATCH LJ §2: the read-only hero window, opened on
+		# Abilities, its own Runes tab pressed: the tile carries the state itself, and the sentence hangs on the tile
+		# that says it sits out.
 		var kp: Node = mp.call("_open_kit_preview", seat)
 		await Gate.frames(self, 2)
-		var sl: Array = []
-		_labels(kp, sl)
-		var bg_row: Array = sl.filter(func(l): return String((l as Label).text).contains("%s — " % bg))
-		var states: Array = sl.filter(func(l): return String((l as Label).text).strip_edges().begins_with("sits out"))
-		ok(bg_row.size() == 1, "§4b (%s): the kit preview draws %d lines for Burning Ground" % [arm[0], bg_row.size()])
+		var rt: Button = Gate.bound_button(kp, "_hw_switch", [seat, "runes", true, kp]) if kp != null else null
+		# The press frees the window it sits in, the tab with it: whether there was one is read before it.
+		var had_tab := rt != null
+		if had_tab:
+			rt.emit_signal("pressed")
+			await Gate.frames(self, 2)
+		var kr: Node = _ro_window(mp, "runes")
+		ok(had_tab and kr != null, "§4b (%s): the read-only window's Runes tab did not open from its own tab" % arm[0])
+		var bg_row: Array = _tiles(kr).filter(func(t): return String((t as Control).get_meta("hero_tile")) == bg)
+		var states: Array = _tiles(kr).filter(func(t): return _tile_desc(t).begins_with("Sits out"))
+		ok(bg_row.size() == 1, "§4b (%s): the read-only window's Runes tab draws %d tiles for Burning Ground" % [arm[0], bg_row.size()])
 		if bg_row.size() == 1:
-			ok(String((bg_row[0] as Label).tooltip_text) == (note if cut else ""),
-				"§4b (%s): the kit preview's Burning Ground line %s the sentence" % [arm[0],
+			var tip := String((bg_row[0] as Control).tooltip_text)
+			ok(tip.ends_with("\n\n" + note) == cut and (cut or not tip.contains("Sits out")),
+				"§4b (%s): the read-only window's Burning Ground tile %s the sentence" % [arm[0],
 					"does not hang" if cut else "hangs"])
-			ok(String((bg_row[0] as Label).text).contains(Runes.shown_desc(Runes.build("burning_ground"))),
-				"§4b (%s): the kit preview dropped Burning Ground's own rule" % arm[0])
-		ok(states.size() == (1 if cut else 0) and (not cut or String((states[0] as Label).tooltip_text) == note),
-			"§4b (%s): the kit preview reads `sits out` %d times — %s" % [arm[0], states.size(),
+			ok(tip.contains(Runes.shown_desc(Runes.build("burning_ground"))),
+				"§4b (%s): the read-only window dropped Burning Ground's own rule from its hover" % arm[0])
+		ok(states.size() == (1 if cut else 0) and (not cut or (bg_row.size() == 1 and states[0] == bg_row[0] and String((states[0] as Control).tooltip_text).ends_with("\n\n" + note))),
+			"§4b (%s): the read-only window reads `Sits out` on %d tiles — %s" % [arm[0], states.size(),
 				"once, for Burning Ground, with the sentence" if cut else "never"])
-		print("    %s: slot `%s`, pouch %s, kit preview `sits out` x%d" % [arm[0],
+		print("    %s: slot `%s`, Runes tab tile %s, read-only window `Sits out` x%d" % [arm[0],
 			face_text, "says it" if cut else "its rule", states.size()])
-		kp.queue_free()
+		_close_overlays(mp)
 		await Gate.frames(self, 1)
 		change_scene_to_file("res://scenes/map.tscn")
 		await Gate.frames(self, 4)

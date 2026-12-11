@@ -61,12 +61,18 @@ func _process(_d: float) -> void:
 		3:
 			var before: int = _tally(map_scene)["all"]
 			# BATCH ID §1 — the upgrade owed opens the hero's own screen (its UPGRADES section);
-			# the pick overlay that drew it until ID is retired.
+			# the pick overlay that drew it until ID is retired. BATCH LJ — it is the ONE picks
+			# screen now, every hero's owed rows on it (`_open_hero_draft`, opened for hero 0).
 			map_scene._open_hero_draft(0)
-			print("  the hero's screen added %d nodes" % (int(_tally(map_scene)["all"]) - before))
+			print("  the picks screen added %d nodes" % (int(_tally(map_scene)["all"]) - before))
+			# BATCH LJ — the rune pouch is the hero window's Runes tab: `_open_rune_panel` opens it there.
 			map_scene._open_rune_panel(1)
-			print("  rune pouch opened without error")
-			# **BATCH EG §2 — THE LOADOUT PANEL, DRAWN NOWHERE ELSE.** It is the
+			var hw: Node = map_scene.get("_hero_window")
+			print("  hero window opened without error on its '%s' tab" % (
+				String(hw.get_meta("tab", "")) if hw != null else "(none)"))
+			# **BATCH EG §2 — THE LOADOUT PANEL, DRAWN NOWHERE ELSE.** (BATCH LJ — it is the hero
+			# window's Abilities tab now; `_open_loadout_panel` opens it there, a tile a card, and
+			# the toggle below is the door a tile is bound to.) It is the
 			# rune pouch's shape, so it inherits the rune pouch's hazard: a
 			# Callable that does not bind and a row that overflows both fail at
 			# DRAW time, where no source-level check can see them. Hero 1 is
@@ -123,9 +129,10 @@ func _process(_d: float) -> void:
 			map_scene._toggle_loadout(1, String(lpool[0]))
 			_close()
 			# BATCH BX §2 — THE DRAFT SCREEN, which like the lattice is only ever
-			# EXECUTED here; **SINCE IB §2 IT IS EACH HERO'S OWN** (ruled: each class
-			# drafts separately), so it is drawn four times, once a hero, and a section
-			# that overflows or a Callable that does not bind fails at DRAW time, where
+			# EXECUTED here; **SINCE IB §2 IT WAS EACH HERO'S OWN**, drawn four times, once a
+			# hero. **BATCH LJ — IT IS ONE SCREEN FOR EVERY HERO AGAIN, A ROW A HERO AND KIND,
+			# PAGED BY WHOLE HEROES**, so it is drawn once and every page of it is turned, and
+			# a row that overflows or a Callable that does not bind fails at DRAW time, where
 			# no source-level check can see it.
 			# ONE HERO AT THE CAP, so his section renders its DROP step. That
 			# button and the modal it opens are drawn nowhere else, and a
@@ -143,7 +150,7 @@ func _process(_d: float) -> void:
 			var d_before: int = _tally(map_scene)["all"]
 			map_scene._open_hero_draft(0)
 			var d_after: Dictionary = _tally(map_scene)
-			print("  the Warrior's draft screen added %d nodes, %d Buttons; %d picks owed" % [
+			print("  the picks screen, opened for the Warrior, added %d nodes, %d Buttons; %d picks owed" % [
 				int(d_after["all"]) - d_before, int(d_after["btn"]), Run.owed_draft_picks()])
 			# **BATCH EK §3 — THE TAG LINE, DRIVEN RATHER THAN ASSERTED.** A
 			# vocabulary that renders on NOTHING passes every static check in
@@ -151,20 +158,26 @@ func _process(_d: float) -> void:
 			# behaviour was inert. This walks the drawn tree for Labels whose
 			# text is a live tag line and requires one PER OFFERED CARD, so a
 			# renderer that stops being called says so here and nowhere else —
-			# **on each hero's own screen since IB §2**, read off the screen up.
+			# **on each hero's own screen from IB §2 to LJ; on the ONE picks screen since
+			# BATCH LJ, every page of it turned (`_picks_turn`)**, each page read off the
+			# screen up — so a card on a page the screen cannot reach is a card short.
 			var ek_offered := 0
 			var ek_drawn: Array = []
 			for i3 in Run.party.size():
-				map_scene._open_hero_draft(i3)
 				var ekq: Array = Run.party[i3].get("draft_candidates", [])
 				if not ekq.is_empty():
 					ek_offered += (ekq[0] as Array).size()
+			map_scene._open_hero_draft(0)
+			var ek_pages: int = (map_scene._picks_pages() as Array).size()
+			for pg in ek_pages:
+				if pg > 0:
+					map_scene._picks_turn(1)
 				var up: Node = map_scene.get("_draft_overlay")
 				if up != null:
 					ek_drawn.append_array(_tag_labels(up))
 			var ek_ok: bool = ek_drawn.size() == ek_offered and ek_offered > 0
-			print("  EK tag lines drawn: %d for %d offered cards (%s)" % [
-				ek_drawn.size(), ek_offered, "OK" if ek_ok else "MISMATCH"])
+			print("  EK tag lines drawn: %d for %d offered cards over %d page(s) (%s)" % [
+				ek_drawn.size(), ek_offered, ek_pages, "OK" if ek_ok else "MISMATCH"])
 			print("  EK first tag line: '%s'" % (
 				String(ek_drawn[0]) if not ek_drawn.is_empty() else ""))
 			# **AND IT IS AN ASSERTION, NOT A REPORT.** This target carries no
@@ -188,10 +201,16 @@ func _process(_d: float) -> void:
 			map_scene._stage_draft_drop(0,
 				String((Run.party[0]["bm_abilities"] as Array)[0]))
 			print("  ...decided AFTER: %s" % str(map_scene._draft_decided(0)))
-			for i4 in Run.party.size():
-				map_scene._open_hero_draft(i4)
-				map_scene._confirm_hero_draft()
-			print("  confirmed, a hero at a time; picks still owed: %d" % Run.owed_draft_picks())
+			# BATCH LJ — ONE Done commits every hero's decided rows and leaves the undecided ones
+			# owed: the four drafts are staged and go; the four upgrades (owed since case 2, never
+			# staged) stay.
+			map_scene._open_hero_draft(0)
+			map_scene._confirm_hero_draft()
+			var ups_owed := 0
+			for m5 in Run.party:
+				ups_owed += Run.pick_owed(m5, "upgrade")
+			print("  confirmed with one Done; draft picks still owed: %d, upgrade picks left owed: %d" % [
+				Run.owed_draft_picks(), ups_owed])
 			_close()
 			if _ek_tags_ok:
 				print("check_map_screen: OK")

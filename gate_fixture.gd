@@ -824,10 +824,26 @@ static func pick_choices(ov: Node) -> Array:
 	return out
 
 
-# The hero's draft screen the map has up, or null; its hero is its `hero_draft` meta.
+# The picks screen the map has up, or null; the hero it was opened for is its `hero_draft` meta. **BATCH LJ §1 — ONE
+# SCREEN FOR EVERY HERO**: the screen draws every hero's owed picks as rows, so a helper that answers "the hero's screen"
+# answers that hero's rows — the buttons bound with his index (`hero_buttons`) — and its Done commits what was chosen and
+# leaves every other row owed, which the walker's next step answers through that hero's Choose.
 static func hero_draft(screen: Node) -> Node:
 	var ov: Node = overlay(screen, 62)
 	return ov if ov != null and ov.has_meta("hero_draft") else null
+
+
+# The ENABLED buttons of `ov` bound to `method` whose first bound argument is hero `idx`, in the order they are drawn —
+# one hero's rows on the one picks screen (LJ §1).
+static func hero_buttons(ov: Node, method: String, idx: int) -> Array:
+	var out: Array = []
+	if ov == null:
+		return out
+	for b in bound_buttons(ov, method):
+		var a: Array = bound_args(b, method)
+		if not a.is_empty() and int(a[0]) == idx:
+			out.append(b)
+	return out
 
 
 # A hero's draft screen answered the way a player answers it, through its own buttons:
@@ -847,36 +863,36 @@ static func answer_hero_draft(tree: SceneTree, screen: Node, take_card: bool) ->
 	var out := {"hero": idx, "card": "", "bench": "", "declined": false, "boss": "",
 		"boss_bench": "", "upgrade": "", "rune": "", "let_go": false, "confirmed": false,
 		"boss_let_go": false, "upgrade_let_go": false}
-	var dec: Array = bound_buttons(ov, "_stage_draft_decline")
+	var dec: Array = hero_buttons(ov, "_stage_draft_decline", idx)
 	var shape := PackedStringArray()
 	if not dec.is_empty():
 		shape.append("draft")
-	if _has_offer(ov, "boss"):
+	if _has_offer(ov, "boss", idx):
 		shape.append("boss")
-	if _has_section(ov, "upgrades"):
+	if _has_section(ov, "upgrades", idx):
 		shape.append("upgrade")
-	if not bound_buttons(ov, "_stage_draft_rune").is_empty():
+	if not hero_buttons(ov, "_stage_draft_rune", idx).is_empty():
 		shape.append("rune")
 	_census("screens")
 	_census(" + ".join(shape) if not shape.is_empty() else "nothing to take")
 	if not dec.is_empty():
-		var cards: Array = bound_buttons(ov, "_stage_draft")
+		var cards: Array = hero_buttons(ov, "_stage_draft", idx)
 		if take_card and not cards.is_empty():
 			out["card"] = String(bound_args(cards[0], "_stage_draft")[1])
 			(cards[0] as Button).emit_signal("pressed")
 			await frames(tree, 1)
-			out["bench"] = await _bench(tree, screen, "draft")
+			out["bench"] = await _bench(tree, screen, "draft", idx)
 		else:
 			out["declined"] = true
 			(dec[0] as Button).emit_signal("pressed")
 			await frames(tree, 1)
-	var bu: Dictionary = await answer_boss_and_upgrade(tree, screen)
+	var bu: Dictionary = await answer_boss_and_upgrade(tree, screen, idx)
 	out["boss"] = bu["boss"]
 	out["boss_bench"] = bu["boss_bench"]
 	out["upgrade"] = bu["upgrade"]
 	out["boss_let_go"] = bu["boss_let_go"]
 	out["upgrade_let_go"] = bu["upgrade_let_go"]
-	var runes: Array = bound_buttons(hero_draft(screen), "_stage_draft_rune")
+	var runes: Array = hero_buttons(hero_draft(screen), "_stage_draft_rune", idx)
 	if not runes.is_empty():
 		out["rune"] = String(bound_args(runes[0], "_stage_draft_rune")[1])
 		out["let_go"] = String(out["rune"]) == ""
@@ -915,23 +931,26 @@ static func clear_picks(party: Array, idx: int) -> void:
 # calls it, and so does `check_fh`, whose own draft half reads each card's tag line — one answer
 # to these two, not two. **BATCH IE §5 — AN EMPTY OFFER IS SPENT**: where a section has no card
 # and draws its *Let it go* (`_stage_spend`), that is pressed, as an empty cache's is. Returns
-# {boss, boss_bench, upgrade, boss_let_go, upgrade_let_go}.
-static func answer_boss_and_upgrade(tree: SceneTree, screen: Node) -> Dictionary:
+# {boss, boss_bench, upgrade, boss_let_go, upgrade_let_go}. Since LJ §1 they are hero `idx`'s rows on the one screen
+# (the hero it was opened for when `idx` is -1).
+static func answer_boss_and_upgrade(tree: SceneTree, screen: Node, idx := -1) -> Dictionary:
 	var out := {"boss": "", "boss_bench": "", "upgrade": "", "boss_let_go": false, "upgrade_let_go": false}
-	var bcards: Array = bound_buttons(hero_draft(screen), "_stage_boss")
+	if idx < 0 and hero_draft(screen) != null:
+		idx = int(hero_draft(screen).get_meta("hero_draft"))
+	var bcards: Array = hero_buttons(hero_draft(screen), "_stage_boss", idx)
 	if not bcards.is_empty():
 		out["boss"] = String(bound_args(bcards[0], "_stage_boss")[1])
 		(bcards[0] as Button).emit_signal("pressed")
 		await frames(tree, 1)
-		out["boss_bench"] = await _bench(tree, screen, "ability")
-	var ups: Array = bound_buttons(hero_draft(screen), "_stage_upgrade")
+		out["boss_bench"] = await _bench(tree, screen, "ability", idx)
+	var ups: Array = hero_buttons(hero_draft(screen), "_stage_upgrade", idx)
 	if not ups.is_empty():
 		out["upgrade"] = String(bound_args(ups[0], "_stage_upgrade")[1])
 		(ups[0] as Button).emit_signal("pressed")
 		await frames(tree, 1)
 	# Each press redraws the screen, so each spend is looked up on the screen as it stands.
 	for which in ["bspent", "uspent"]:
-		for sp in bound_buttons(hero_draft(screen), "_stage_spend"):
+		for sp in hero_buttons(hero_draft(screen), "_stage_spend", idx):
 			if String(bound_args(sp, "_stage_spend")[1]) != which:
 				continue
 			(sp as Button).emit_signal("pressed")
@@ -942,10 +961,10 @@ static func answer_boss_and_upgrade(tree: SceneTree, screen: Node) -> Dictionary
 	return out
 
 
-# The bench step of the offer `kind` ("draft" or "ability", the boss's) where the screen asks
-# one: pressed, and its first card benched. Returns the card benched, or "".
-static func _bench(tree: SceneTree, screen: Node, kind: String) -> String:
-	for step in bound_buttons(hero_draft(screen), "_open_drop_overlay"):
+# The bench step of hero `idx`'s offer `kind` ("draft" or "ability", the boss's) where the screen
+# asks one: pressed, and its first card benched. Returns the card benched, or "".
+static func _bench(tree: SceneTree, screen: Node, kind: String, idx: int) -> String:
+	for step in hero_buttons(hero_draft(screen), "_open_drop_overlay", idx):
 		if String(bound_args(step, "_open_drop_overlay")[1]) != kind:
 			continue
 		(step as Button).emit_signal("pressed")
@@ -960,14 +979,19 @@ static func _bench(tree: SceneTree, screen: Node, kind: String) -> String:
 	return ""
 
 
-# Whether the hero's screen draws the ABILITIES offer `which` ("draft" / "boss") or the section
-# `name` ("upgrades"), by the metas the game sets on them — never by their words.
-static func _has_offer(ov: Node, which: String) -> bool:
-	return _first_with_meta(ov, "offer", which) != null
+# Whether the picks screen draws hero `idx` a row of the ABILITIES offer `which` ("draft" / "boss") or of the section
+# `name` ("upgrades"), by the `pick_row` meta the game sets on each row ("<hero>:<kind>", LJ §1) — never by their words.
+# `idx` -1 is the hero the screen was opened for.
+static func _has_offer(ov: Node, which: String, idx := -1) -> bool:
+	if idx < 0 and ov != null and ov.has_meta("hero_draft"):
+		idx = int(ov.get_meta("hero_draft"))
+	return _first_with_meta(ov, "pick_row", "%d:%s" % [idx, which]) != null
 
 
-static func _has_section(ov: Node, name: String) -> bool:
-	return _first_with_meta(ov, "section", name) != null
+static func _has_section(ov: Node, name: String, idx := -1) -> bool:
+	if idx < 0 and ov != null and ov.has_meta("hero_draft"):
+		idx = int(ov.get_meta("hero_draft"))
+	return _first_with_meta(ov, "pick_row", "%d:%s" % [idx, "upgrade" if name == "upgrades" else name]) != null
 
 
 static func _first_with_meta(n: Node, key: String, value: String) -> Node:

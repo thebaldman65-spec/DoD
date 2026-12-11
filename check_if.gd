@@ -18,10 +18,15 @@
 #       doubling it and Downwind carrying it (the status door), a chilled body made a Rupture.
 #   §3a THE LOADOUT PANEL IN FOUR SECTIONS — CORE, ENABLERS, CARRIED, BENCHED: every row in the section its state
 #       names, no ✦ on a card, no state word in a row; Bench moves a card down; the emptiest panel's notes.
+#       BATCH LJ — the panel is the hero window's Abilities tab: its heads STARTING KIT, FROM CORE RUNES (ENABLERS
+#       until LJ), CARRIED and BENCHED, each a band of its own; a card is a tile, a click on a carried one benches it
+#       and on a benched one carries it (no Bench or Carry button).
 #   §3b THE CREST PANEL SPLIT — THE CREST (the worn crest rune, its slot drawn when empty) and IN THE BAG (every
 #       rune the bag holds, a crest rune with Equip or Swap beside its Drop): each rune once, no ✦, no *(in the
 #       bag)*; Equip moves it up; the emptiest panel.
 #   §3c NO PANEL STATES A ROW'S STATE TWICE: the rune panel (IA), the loadout panel and the crest panel, swept.
+#       BATCH LJ — the first two are the hero window's Runes and Abilities tabs (CORE RUNES, RUNES, HELD, NOT WORN;
+#       STARTING KIT, FROM CORE RUNES, CARRIED, BENCHED), read tile by tile; IG §3's word rule kept.
 #   §4  THE CRACKED HOURGLASS REACHES EVERY MANA HERO: through the real victory door, the Hunter recovers as the
 #       Mage and the Cleric do, the Warrior's Rage is not touched, and a bar above the member's cap is not cut.
 #   §9  The player's files, and the player's own readout folder, are as this gate found them.
@@ -261,7 +266,97 @@ func _sequence(ov: Node) -> Array:
 	return out
 
 
-# The rows between a head (by its prefix) and the next separator, each as [label, buttons].
+# BATCH LJ §2 — THE HERO WINDOW READ IN ORDER, as `_sequence` reads a scroller: its body only (below its header,
+# from `HW_BODY_Y`), a label its text, a tile (`hero_tile` meta) `row:` + EVERY label it holds joined by ` ¦ ` (its
+# name, then its text cut to the tile) and `|` + the texts of the buttons it carries, and an empty slot
+# (`hero_slot_empty` meta) its line. The window draws no separator: a section ends at the next head (`_head_word`),
+# and the bands are asserted apart by where they are drawn (`_bands_apart`).
+func _window_sequence(ov: Node) -> Array:
+	var out: Array = []
+	if ov == null or not (ov as Control).has_meta("hero_window"):
+		return out
+	var body_y: float = float(ov.get_parent().HW_BODY_Y)
+	for c in ov.get_children():
+		if c.is_queued_for_deletion() or not (c is Control) or (c as Control).position.y < body_y:
+			continue
+		if (c as Control).has_meta("hero_tile"):
+			var labels: Array = []
+			var btns: Array = []
+			for k in c.get_children():
+				if k is Label:
+					labels.append(String((k as Label).text))
+				elif k is Button:
+					btns.append(String((k as Button).text))
+			out.append("row:%s|%s" % [" ¦ ".join(PackedStringArray(labels)), ",".join(PackedStringArray(btns))])
+		elif (c as Control).has_meta("hero_slot_empty"):
+			for k in c.get_children():
+				if k is Label:
+					out.append(String((k as Label).text))
+		elif c is Label:
+			out.append(String((c as Label).text))
+	return out
+
+
+# A panel read in order: the hero window by its tiles, the bag's panel by its scroller.
+func _panel_sequence(ov: Node) -> Array:
+	if ov != null and (ov as Control).has_meta("hero_window"):
+		return _window_sequence(ov)
+	return _sequence(ov)
+
+
+# A head's word — the capitals before ` —` (IG §3's test, §3c's walk) — or "" for a line that is not a head.
+func _head_word(t: String) -> String:
+	var word := t.get_slice(" —", 0).strip_edges()
+	if word == word.to_upper() and word.length() >= 3 and word.to_lower() != word:
+		return word
+	return ""
+
+
+# The heads named by `prefixes` stand top to bottom in that order, and every tile drawn after a head (in the order
+# the window adds them) lies below it and wholly above the next: no section's band runs into another's.
+func _bands_apart(ov: Node, prefixes: Array) -> bool:
+	if ov == null:
+		return false
+	var ys: Array = []
+	for p in prefixes:
+		var y := -1.0
+		for c in ov.get_children():
+			if c is Label and not c.is_queued_for_deletion() and String((c as Label).text).begins_with(String(p)):
+				y = (c as Label).position.y
+		if y < 0.0 or (not ys.is_empty() and y <= float(ys[-1])):
+			return false
+		ys.append(y)
+	var at := -1
+	var tiles := 0
+	for c in ov.get_children():
+		if c.is_queued_for_deletion():
+			continue
+		if c is Label:
+			for k in prefixes.size():
+				if String((c as Label).text).begins_with(String(prefixes[k])):
+					at = k
+		elif at >= 0 and c is Control and (c as Control).has_meta("hero_tile"):
+			var top: float = (c as Control).position.y
+			var foot: float = top + (c as Control).size.y
+			if top <= float(ys[at]) or (at + 1 < ys.size() and foot > float(ys[at + 1])):
+				return false
+			tiles += 1
+	return tiles > 0
+
+
+# The tile named `name` in the window (its `hero_tile` meta), or null.
+func _tile(ov: Node, name: String) -> Control:
+	if ov == null:
+		return null
+	for c in ov.get_children():
+		if c is Control and (c as Control).has_meta("hero_tile") and not c.is_queued_for_deletion() \
+				and String((c as Control).get_meta("hero_tile")) == name:
+			return c
+	return null
+
+
+# The rows between a head (by its prefix) and the next separator, each as [label, buttons]. BATCH LJ §2 — or the next
+# head, where the window draws no separator.
 func _section(seq: Array, head_prefix: String) -> Dictionary:
 	var rows: Array = []
 	var notes: Array = []
@@ -273,7 +368,7 @@ func _section(seq: Array, head_prefix: String) -> Dictionary:
 			inside = true
 			found = true
 			continue
-		if inside and s == "<sep>":
+		if inside and (s == "<sep>" or (not s.begins_with("row:") and _head_word(s) != "")):
 			break
 		if inside and s.begins_with("row:"):
 			var body := s.substr(4)
@@ -296,7 +391,7 @@ func _labels(n: Node) -> Array:
 
 
 func _row_names(sec: Dictionary) -> Array:
-	return (sec["rows"] as Array).map(func(r): return String(r[0]).get_slice(" — ", 0).get_slice("  (", 0))
+	return (sec["rows"] as Array).map(func(r): return String(r[0]).get_slice(" ¦ ", 0).get_slice(" — ", 0).get_slice("  (", 0))
 
 
 func _close_overlays(mp: Node) -> void:
@@ -304,6 +399,7 @@ func _close_overlays(mp: Node) -> void:
 		if c is Control and (c as Control).z_index == 60:
 			c.queue_free()
 	mp.set("_loadout_panel_for", -1)
+	mp.set("_rune_panel_for", -1)
 	mp.set("_bag_panel_open", false)
 
 
@@ -676,7 +772,7 @@ func _s2_smoulder() -> void:
 # ── §3a — THE LOADOUT PANEL ───────────────────────────────────────────────────────
 
 func _s3a_the_loadout_panel() -> void:
-	print("\n§3a — the loadout panel: STARTING KIT, ENABLERS, CARRIED, BENCHED — the sections are the state")
+	print("\n§3a — the loadout panel (the hero window's Abilities tab): STARTING KIT, FROM CORE RUNES, CARRIED, BENCHED — the sections are the state")
 	_fresh_meta()
 	_new_run()
 	# The Mage holds his class's first engine; a card that sits out without the Cryomancer's engine is carried too.
@@ -708,16 +804,23 @@ func _s3a_the_loadout_panel() -> void:
 	await Gate.frames(self, 2)
 	mp.call("_open_loadout_panel", seat)
 	await Gate.frames(self, 3)
-	var seq := _sequence(Gate.overlay(mp, 60))
+	# BATCH LJ §2 — THE PANEL IS THE HERO WINDOW's ABILITIES TAB: four heads, each over a band of its own (the window
+	# draws no separator, so the bands are read where they are drawn), and the heads' words pinned as the player reads them.
+	var ov0: Node = Gate.overlay(mp, 60)
+	var seq := _window_sequence(ov0)
+	var prefixes := ["STARTING KIT —", "FROM CORE RUNES —", "CARRIED —", "BENCHED —"]
 	var heads: Array = []
 	for e5 in seq:
 		var t5 := String(e5)
-		# BATCH IG §3 — the kit's head is STARTING KIT (IF's ruling 4): CORE names a core rune.
-		if t5.begins_with("STARTING KIT —") or t5.begins_with("ENABLERS —") or t5.begins_with("CARRIED —") or t5.begins_with("BENCHED —"):
-			heads.append(t5.get_slice(" —", 0))
-	print("    heads %s, separators %d" % [heads, seq.count("<sep>")])
-	ok(heads == ["STARTING KIT", "ENABLERS", "CARRIED", "BENCHED"] and seq.count("<sep>") == 3,
-		"§3a: the panel's sections are not STARTING KIT, ENABLERS, CARRIED and BENCHED in that order, each separated: %s" % [seq])
+		for p5 in prefixes:
+			if t5.begins_with(String(p5)):
+				heads.append(t5)
+	var want_heads := ["STARTING KIT — always carried", "FROM CORE RUNES — carried while the rune is worn",
+		"CARRIED — 2   (click to bench)", "BENCHED — 1, kept for the run   (click to carry)"]
+	var apart := _bands_apart(ov0, prefixes)
+	print("    heads %s, bands apart %s" % [heads, apart])
+	ok(ov0 != null and String((ov0 as Control).get_meta("tab", "")) == "abilities" and heads == want_heads and apart,
+		"§3a: the Abilities tab's sections are not STARTING KIT, FROM CORE RUNES, CARRIED and BENCHED in that order, each in a band of its own: %s" % [seq])
 	var enablers: Array = []
 	for pid in held:
 		enablers.append_array(Classes.engine_enablers(String(pid)))
@@ -725,33 +828,41 @@ func _s3a_the_loadout_panel() -> void:
 	var core_want: Array = kit.filter(func(n): return not enablers.has(n))
 	var en_want: Array = kit.filter(func(n): return enablers.has(n))
 	var core := _section(seq, "STARTING KIT —")
-	var ens := _section(seq, "ENABLERS —")
+	var ens := _section(seq, "FROM CORE RUNES —")
 	var carried := _section(seq, "CARRIED —")
 	var benched := _section(seq, "BENCHED —")
 	ok(_row_names(core) == core_want and _row_names(ens) == en_want,
-		"§3a: STARTING KIT holds %s and ENABLERS %s — want the kit %s and its enablers %s" % [_row_names(core), _row_names(ens), core_want, en_want])
+		"§3a: STARTING KIT holds %s and FROM CORE RUNES %s — want the kit %s and its enablers %s" % [_row_names(core), _row_names(ens), core_want, en_want])
 	ok(_row_names(carried) == [on, sit] and _row_names(benched) == [off],
 		("§3a: CARRIED holds %s and BENCHED %s — want [%s, %s] and [%s]" % [_row_names(carried), _row_names(benched), on, sit, off]) + " — %s" % card_pick)
-	var bench_btns: Array = (carried["rows"] as Array).map(func(r): return String(r[1]))
-	var carry_btns: Array = (benched["rows"] as Array).map(func(r): return String(r[1]))
-	ok(bench_btns == ["Bench", "Bench"] and carry_btns == ["Carry"],
-		("§3a: a carried row does not offer Bench, or a benched one Carry (%s, %s)" % [bench_btns, carry_btns]) + " — %s" % card_pick)
-	var sit_row: Array = (carried["rows"] as Array).filter(func(r): return String(r[0]).begins_with(sit + " — "))
-	ok(sit_row.size() == 1 and String(sit_row[0][0]).contains("Sits out"),
+	# BATCH LJ §2 — A CLICK ON THE TILE IS THE MOVE (no Bench or Carry button): a carried tile is bound `_toggle_loadout`
+	# and its hover ends "Click to bench it.", a benched one the same and "Click to carry it."; a kit tile is not pressed.
+	var click := func(nm: String, tail: String) -> bool:
+		var t: Control = _tile(ov0, nm)
+		return t is Button and Gate.bound_args(t as Button, "_toggle_loadout") == [seat, nm, ov0] \
+			and String(t.tooltip_text).ends_with("\n\n" + tail)
+	var bench_btns: Array = _row_names(carried).map(func(n): return click.call(String(n), "Click to bench it."))
+	var carry_btns: Array = _row_names(benched).map(func(n): return click.call(String(n), "Click to carry it."))
+	var kit_pressed: Array = (_row_names(core) + _row_names(ens)).filter(func(n): return _tile(ov0, String(n)) is BaseButton)
+	ok(bench_btns == [true, true] and carry_btns == [true] and kit_pressed.is_empty(),
+		("§3a: a carried tile is not a click that benches it, or a benched one a click that carries it, or a kit tile is pressed (%s, %s, %s)" % [bench_btns, carry_btns, kit_pressed]) + " — %s" % card_pick)
+	var sit_row: Array = (carried["rows"] as Array).filter(func(r): return String(r[0]).get_slice(" ¦ ", 0) == sit)
+	ok(sit_row.size() == 1 and String(sit_row[0][0]).get_slice(" ¦ ", 1).begins_with("Sits out"),
 		("§3a: the card that sits out does not say so under CARRIED: %s" % [sit_row]) + " — %s" % card_pick)
 	var marked: Array = []
 	for r4 in (core["rows"] as Array) + (ens["rows"] as Array) + (carried["rows"] as Array) + (benched["rows"] as Array):
 		var t := String(r4[0])
-		if t.contains(STAR) or t.begins_with("CORE") or t.begins_with("STARTING KIT") or t.begins_with("ENABLER") or t.contains("(carried)") or t.contains("(benched)"):
+		if t.contains(STAR) or t.begins_with("CORE") or t.begins_with("FROM CORE") or t.begins_with("STARTING KIT") or t.begins_with("ENABLER") or t.contains("(carried)") or t.contains("(benched)"):
 			marked.append(t)
+	print("    CHECKED %d tiles for a state word" % ((core["rows"] as Array).size() + (ens["rows"] as Array).size() + (carried["rows"] as Array).size() + (benched["rows"] as Array).size()))
 	ok(marked.is_empty(), ("§3a: a row states its state again beside its section's head: %s" % [marked]) + " — %s" % card_pick)
-	# BENCH MOVES IT DOWN, read off the panel the press re-opens.
-	var btn: Button = Gate.bound_button(mp, "_toggle_loadout", [seat, on, Gate.overlay(mp, 60)])
-	ok(btn != null and btn.text == "Bench", "§3a: the carried card's Bench is not bound to `_toggle_loadout`" + " — %s" % card_pick)
+	# BENCH MOVES IT DOWN, read off the panel the press re-opens — BATCH LJ §2: the press is the carried tile's own.
+	var btn: Button = Gate.bound_button(mp, "_toggle_loadout", [seat, on, ov0])
+	ok(btn != null and btn.has_meta("hero_tile") and btn.text == on, "§3a: the carried card's tile is not bound to `_toggle_loadout`" + " — %s" % card_pick)
 	if btn != null:
 		btn.emit_signal("pressed")
 		await Gate.frames(self, 3)
-		var seq2 := _sequence(Gate.overlay(mp, 60))
+		var seq2 := _window_sequence(Gate.overlay(mp, 60))
 		ok(_row_names(_section(seq2, "BENCHED —")).has(on) and not _row_names(_section(seq2, "CARRIED —")).has(on),
 			("§3a: Bench did not move %s from CARRIED to BENCHED: %s" % [on, seq2]) + " — %s" % card_pick)
 	_close_overlays(mp)
@@ -760,7 +871,7 @@ func _s3a_the_loadout_panel() -> void:
 	var bare := 3
 	mp.call("_open_loadout_panel", bare)
 	await Gate.frames(self, 3)
-	var seq3 := _sequence(Gate.overlay(mp, 60))
+	var seq3 := _window_sequence(Gate.overlay(mp, 60))
 	var c3 := _section(seq3, "CARRIED —")
 	var b3 := _section(seq3, "BENCHED —")
 	ok(bool(c3["found"]) and bool(b3["found"]) and (c3["rows"] as Array).is_empty() and (b3["rows"] as Array).is_empty()
@@ -874,7 +985,8 @@ func _s3c_no_row_twice() -> void:
 		_run.hold_ability(m, String(earned[1]), false)
 	var mp: Node = await _to_map()
 	var words := [STAR, "(held)", "(in the bag)", "(carried)", "(benched)", "(worn)"]
-	var heads := ["CORE", "STARTING KIT", "ENABLER", "WORN", "HELD", "CARRIED", "BENCHED", "THE CREST", "IN THE BAG"]
+	# BATCH LJ — and the window's new heads: FROM CORE (RUNES) and RUNES.
+	var heads := ["CORE", "FROM CORE", "RUNES", "STARTING KIT", "ENABLER", "WORN", "HELD", "CARRIED", "BENCHED", "THE CREST", "IN THE BAG"]
 	var swept := 0
 	var twice: Array = []
 	# BATCH IG §3 — ONE WORD, ONE KIND OF THING, ON EVERY PANEL (IF's ruling 4, the designer's). Each panel's section
@@ -883,6 +995,7 @@ func _s3c_no_row_twice() -> void:
 	# heads a section of core runes and nothing else, and every *core* the Kit panel prints names a core rune.
 	var head_kinds := {}
 	var kit_core_words: Array = []
+	var core_rows: Array = []
 	for which in ["_open_rune_panel", "_open_loadout_panel", "_open_bag_panel"]:
 		_close_overlays(mp)
 		await Gate.frames(self, 2)
@@ -893,7 +1006,11 @@ func _s3c_no_row_twice() -> void:
 		await Gate.frames(self, 3)
 		var kind := "card" if which == "_open_loadout_panel" else "rune"
 		var ov := Gate.overlay(mp, 60)
-		for e0 in _sequence(ov):
+		# BATCH LJ §2 — the rune and loadout panels are the hero window's two tabs, read tile by tile.
+		var pseq := _panel_sequence(ov)
+		if which == "_open_rune_panel":
+			core_rows = _row_names(_section(pseq, "CORE RUNES —"))
+		for e0 in pseq:
 			var t0 := String(e0)
 			if t0 == "<sep>" or t0.begins_with("row:"):
 				continue
@@ -910,7 +1027,7 @@ func _s3c_no_row_twice() -> void:
 					if not lt.substr(at, 9).begins_with("core rune"):
 						kit_core_words.append(String((lb as Label).text).left(70))
 					at = lt.find("core", at + 4)
-		for e in _sequence(ov):
+		for e in pseq:
 			if not String(e).begins_with("row:"):
 				continue
 			swept += 1
@@ -936,9 +1053,13 @@ func _s3c_no_row_twice() -> void:
 	print("    CHECKED %d head words across the three panels: %s" % [head_kinds.size(), str(head_kinds.keys())])
 	ok(head_kinds.size() >= 6, "§3c: the head walk read %d head words — the panels were not drawn" % head_kinds.size())
 	ok(two_kinds.is_empty(), "§3c: one head word names a rune on one panel and a card on another: %s" % [two_kinds])
-	ok(head_kinds.has("CORE") and (head_kinds["CORE"] as Dictionary).keys() == ["rune:_open_rune_panel"],
-		"§3c: CORE does not head the rune panel's core runes alone: %s" % [head_kinds.get("CORE", {})])
-	ok(kit_core_words.is_empty(), "§3c: the Kit panel prints *core* for something that is not a core rune: %s" % [kit_core_words])
+	# BATCH LJ §2 — CORE's head is CORE RUNES now: it stands on the Runes tab alone, over his core runes alone (each
+	# a rune of his `engines`), and no panel heads a section with the bare word CORE.
+	var engine_names: Array = (m.get("engines", []) as Array).map(func(r): return String((r as Dictionary).get("name", "")))
+	ok(head_kinds.has("CORE RUNES") and (head_kinds["CORE RUNES"] as Dictionary).keys() == ["rune:_open_rune_panel"]
+			and not core_rows.is_empty() and core_rows.all(func(n): return engine_names.has(n)) and not head_kinds.has("CORE"),
+		"§3c: CORE RUNES does not head the Runes tab's core runes alone: %s over %s (his core runes %s)" % [head_kinds.get("CORE RUNES", {}), core_rows, engine_names])
+	ok(kit_core_words.is_empty(), "§3c: the Abilities tab prints *core* for something that is not a core rune: %s" % [kit_core_words])
 
 
 # ── §4 — THE CRACKED HOURGLASS ────────────────────────────────────────────────────

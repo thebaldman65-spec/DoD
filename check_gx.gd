@@ -12,6 +12,15 @@ extends SceneTree
 # same tell one layer up, in GT's own words, on the three surfaces that show a
 # HELD rune.
 #
+# **BATCH LJ — THE SURFACES MOVED, THE QUESTION DID NOT.** The pouch is the hero
+# window's Runes tab (`_open_rune_panel` opens it there): a worn rune is a tile
+# whose text is its rule, or GX's sentence in its place, and whose hover holds the
+# whole of both. The kit preview opened from a draft is the same window READ-ONLY
+# (`_open_kit_preview`, meta `hero_window_ro`): a worn rune is a tile under the
+# RUNES head, which is its state. The card's ✦ count is a Label now (`held_marker`,
+# `✦ n held, not worn`), not a door, and the Runes button is gone — the card's foot
+# button is Loadout (`loadout_button`), bound to `_open_loadout_panel`.
+#
 # **WHAT THIS GATE IS NOT ABOUT.** No rune is retuned, re-authored or retired;
 # the payload is still applied at the spawn and every read site still refuses
 # for want of the engine exactly as GV left it. §6 asserts that, because a tell
@@ -226,8 +235,42 @@ func _first_scroll(n: Node) -> ScrollContainer:
 	return null
 
 
+# BATCH LJ — and the read-only window (z 90) the draft's kit preview opens.
+# BATCH LJ §2 — the lowest edge the window draws: every visible Control of it (its back,
+# full-screen, aside), so the reading is where its content ends on the 720-px screen.
+var _foot_who := ""
+
+
+# What a control DRAWS: its rect, or for a label the lines of its text within it. A tile's text
+# label given its words before its width has a rect far taller than the lines it draws
+# (nothing is drawn there and it takes no click); the reading is the text, not the rect.
+func _drawn_rect(c: Control) -> Rect2:
+	var r := c.get_global_rect()
+	if c is Label:
+		r.size.y = minf(r.size.y, (c as Label).get_minimum_size().y)
+	return r
+
+
+func _drawn_bottom(ov: Node) -> float:
+	var foot := 0.0
+	_foot_who = ""
+	var stack: Array = [] if ov == null else Array(ov.get_children())
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Control and not n.is_queued_for_deletion() and (n as Control).is_visible_in_tree() \
+				and not (n is ColorRect and (n as Control).size.y >= 720.0):
+			var e := _drawn_rect(n as Control).end.y
+			if e > foot:
+				foot = e
+				_foot_who = "%s '%s' at %s" % [n.get_class(), String(n.get("text")) if n.get("text") != null else "",
+					str(_drawn_rect(n as Control))]
+		for c in n.get_children():
+			stack.append(c)
+	return foot
+
+
 func _close_overlays(mp: Node) -> void:
-	for z in [60]:
+	for z in [60, 90]:
 		var ov: Node = Gate.overlay(mp, z)
 		while ov != null:
 			ov.free()
@@ -251,12 +294,18 @@ func _close_overlays(mp: Node) -> void:
 # the marker drawn — and three with it in (HR's recon, 42 lines). The marker carries
 # the `held_marker` meta; it is left out here and asked for by itself (`_held_marker`),
 # so the slot count stays the slot count and the marker's own arm stands beside it.
+#
+# **BATCH LJ — THE MARKER IS A LABEL AND THE RUNES BUTTON IS GONE.** Neither is a button
+# bound to `_open_rune_panel` any more; the card's foot button is Loadout, bound to
+# `_open_loadout_panel`. The exclusion is kept, re-pointed at the foot button, so a door
+# on the card that someday opens the Runes tab is not read as a slot; the slot count
+# (`rune_slots()` buttons, below) is what proves the sweep found the slots and no more.
 func _slot_buttons(mp: Node, seat: int) -> Array:
 	var all: Array = []
 	_buttons(mp, all)
 	var out: Array = []
 	for b in all:
-		if (b as Button).has_meta("held_marker") or (b as Button).has_meta("runes_button"):
+		if (b as Button).has_meta("held_marker") or (b as Button).has_meta("loadout_button"):
 			continue
 		for c in (b as Button).pressed.get_connections():
 			var cb: Callable = c["callable"]
@@ -266,19 +315,77 @@ func _slot_buttons(mp: Node, seat: int) -> Array:
 	return out
 
 
-# The nameplate's marker for one seat — the button carrying `held_marker` that opens
-# that seat's rune panel — or null when none is drawn.
-func _held_marker(mp: Node, seat: int) -> Button:
-	var all: Array = []
-	_buttons(mp, all)
-	for b in all:
-		if not (b as Button).has_meta("held_marker"):
-			continue
-		for c in (b as Button).pressed.get_connections():
-			var cb: Callable = c["callable"]
-			if cb.get_method() == "_open_rune_panel" and cb.get_bound_arguments() == [seat]:
-				return b
+# The card's held count for one seat — or null when none is drawn. **BATCH LJ §3: a
+# LABEL now** (`held_marker`, its meta the count), on the row under the rune slots, and
+# not a door; it is found by its meta and by the seat its card tags it with (`hero_card`,
+# IH §6), never by its words. A Button carrying the meta would be the door LJ took away,
+# so the walk reads every Control and the caller asks which kind it found.
+func _held_marker(mp: Node, seat: int) -> Control:
+	var stack: Array = [mp]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Control and not n.is_queued_for_deletion() and (n as Control).has_meta("held_marker") \
+				and int((n as Control).get_meta("hero_card", -1)) == seat:
+			return n
+		for c in n.get_children():
+			stack.append(c)
 	return null
+
+
+# ── BATCH LJ §2 — THE HERO WINDOW's TILES ──────────────────────────────────
+# A rune on the Runes tab is a tile (a Button, or a Panel when read-only) carrying
+# `hero_tile` = its name; its first label is the name, the label under it the text —
+# the rule, or GX's sentence in its place — cut to the tile by whole words with an
+# ellipsis where it was cut; its hover is the whole of both.
+func _tile(ov: Node, name: String) -> Control:
+	var stack: Array = [ov]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == null or n.is_queued_for_deletion():
+			continue
+		if n is Control and (n as Control).has_meta("hero_tile") and String((n as Control).get_meta("hero_tile")) == name:
+			return n
+		for c in n.get_children():
+			stack.append(c)
+	return null
+
+
+func _tile_desc(t: Node) -> Label:
+	if t == null:
+		return null
+	for c in t.get_children():
+		if c is Label and (c as Label).position.y > 10.0:
+			return c
+	return null
+
+
+# Is `shown` the text `full`, flattened — whole, or cut by whole words with an ellipsis?
+func _cut_of(shown: String, full: String) -> bool:
+	var flat := full.replace("\n", " ")
+	if shown == flat:
+		return true
+	return shown.ends_with("…") and shown.length() > 1 and flat.begins_with(shown.trim_suffix("…"))
+
+
+# The section head a node of the window is drawn under — the last of the three heads
+# (`CORE RUNES — `, `RUNES — `, `HELD, NOT WORN — `) whose top is at or above it.
+func _section_of(ov: Node, t: Control) -> String:
+	var best := ""
+	var best_y := -1.0
+	if ov == null or t == null:
+		return best
+	var ty := t.get_global_rect().position.y
+	for c in ov.get_children():
+		if not (c is Label):
+			continue
+		var tx := String((c as Label).text)
+		for h in ["CORE RUNES — ", "RUNES — ", "HELD, NOT WORN — "]:
+			if tx.begins_with(String(h)):
+				var hy := (c as Label).get_global_rect().position.y
+				if hy <= ty and hy > best_y:
+					best_y = hy
+					best = String(h).trim_suffix(" — ")
+	return best
 
 
 func _engine_rune_name(rune_id: String) -> String:
@@ -422,6 +529,7 @@ func _s3_the_three_surfaces() -> void:
 	var slot_quiet := 0
 	var marker_out := 0
 	var marker_in := 0
+	var cut_tells := 0
 	# EVERY ONE OF THE THIRTY-FIVE, ON THE POUCH AND ON THE MAP'S SLOT, IN BOTH
 	# ARMS. The pouch is the surface the brief names as the one that matters.
 	for rid in _gated:
@@ -442,11 +550,13 @@ func _s3_the_three_surfaces() -> void:
 				"§3 %s (%s): %d rune slot buttons — %d expected" % [
 					rid, arm, slots.size(), _run.rune_slots()])
 			# HR §2 — THE PAIRED POSITIVE: with the engine out its rune is held unworn,
-			# so the nameplate counts one; with it in, nothing waits and no marker draws.
-			var mk: Button = _held_marker(mp, seat)
+			# so the card counts one; with it in, nothing waits and no marker draws.
+			# BATCH LJ §3 — the count is a Label reading `✦ 1 held, not worn`, not a door.
+			var mk: Control = _held_marker(mp, seat)
 			if engine_in and mk == null:
 				marker_in += 1
-			elif not engine_in and mk != null and String(mk.text) == "✦ 1":
+			elif not engine_in and mk is Label and int(mk.get_meta("held_marker")) == 1 \
+					and String((mk as Label).text) == "✦ 1 held, not worn":
 				marker_out += 1
 			var face: Button = null
 			for b in slots:
@@ -478,35 +588,51 @@ func _s3_the_three_surfaces() -> void:
 					var tip := String(face.tooltip_text)
 					ok(tip.contains(note) and tip.contains(ername),
 						"§3 %s (%s): the slot's tooltip does not carry the sentence and the engine rune" % [rid, arm])
-			# THE POUCH.
+			# THE POUCH — BATCH LJ §2: the hero window's Runes tab, where `_open_rune_panel` opens it.
 			mp._open_rune_panel(seat)
 			await Gate.frames(self, 3)
 			var ov: Node = Gate.overlay(mp, 60)
-			ok(ov != null, "§3 %s (%s): the pouch did not open" % [rid, arm])
+			ok(ov != null and String(ov.get_meta("tab", "")) == "runes",
+				"§3 %s (%s): the pouch (the hero window's Runes tab) did not open" % [rid, arm])
 			if ov == null:
 				continue
 			# BATCH IA §3 — RE-TUNED, THE QUESTION UNMOVED: the pouch's rows carry no ✦ any
 			# more — the WORN section says what is worn — so a row is the rune's name and then
 			# its rule, or GX's sentence in its place. The hero sheet's row lost its ✦ too, at IE §4.
-			var told: Label = _label_with(ov, "%s — %s" % [rname, GT_HEAD])
-			var ordinary: Label = _label_with(ov, "%s — %s" % [
-				rname, Runes.shown_desc(Runes.build(rid))])
+			# BATCH LJ §2 — RE-POINTED, THE QUESTION UNMOVED: the row is the rune's TILE under the
+			# RUNES head; its name is its first label, and the label under it is its rule, or GX's
+			# sentence in its place (flattened, cut to the tile by whole words); the hover holds both whole.
+			var tile: Control = _tile(ov, rname)
+			var desc: Label = _tile_desc(tile)
+			var shown := String(desc.text) if desc != null else ""
+			var tip := String(tile.tooltip_text) if tile != null else ""
+			var own_rule := Runes.shown_desc(Runes.build(rid))
+			var told := shown.begins_with(GT_HEAD)
+			var ordinary := desc != null and _cut_of(shown, own_rule)
+			ok(tile != null and _section_of(ov, tile) == "RUNES",
+				"§3 %s (%s): the Runes tab draws no tile for %s under its RUNES head (%s)" % [
+					rid, arm, rname, _section_of(ov, tile)])
 			if engine_in:
-				ok(told == null and ordinary != null,
+				ok(not told and ordinary and not tip.contains(GT_HEAD),
 					"§3 %s (%s): the pouch does not show the rune's own rule" % [rid, arm])
-				if told == null and ordinary != null:
+				if not told and ordinary and not tip.contains(GT_HEAD):
 					pouch_quiet += 1
 			else:
-				ok(told != null and ordinary == null,
+				ok(told and not ordinary,
 					"§3 %s (%s): the pouch row does not say the rune is sitting out" % [rid, arm])
-				if told != null:
+				if told:
 					pouch_said += 1
-					ok(String(told.text).contains(ername),
+					ok(shown.contains(ername),
 						"§3 %s: the pouch row does not name the engine rune that brings it back" % rid)
-					ok(String(told.text) == "%s — %s" % [rname, note.replace("\n", " ")],
-						"§3 %s: the pouch row is not the one sentence, flattened" % rid)
-					ok(not String(told.text).contains("\n"),
+					ok(_cut_of(shown, note),
+						"§3 %s: the pouch row is not the one sentence, flattened (whole, or cut where the tile ends): `%s`" % [rid, shown])
+					ok(not shown.contains("\n"),
 						"§3 %s: the pouch row carries a raw line break" % rid)
+					# AND THE HOVER HOLDS THE WHOLE SENTENCE, line breaks and all, and the rune's own rule.
+					ok(tip.contains(note) and tip.contains(own_rule),
+						"§3 %s: the tile's hover does not carry the whole sentence and the rune's own rule" % rid)
+					if shown != note.replace("\n", " "):
+						cut_tells += 1
 			_close_overlays(mp)
 			await Gate.frames(self, 1)
 	ok(pouch_said == _gated.size() and pouch_quiet == _gated.size(),
@@ -516,8 +642,10 @@ func _s3_the_three_surfaces() -> void:
 		"§3: the map's slot marked %d of the gated with the engine out and left %d of them bare with it in" % [
 			slot_said, slot_quiet])
 	ok(marker_out == _gated.size() and marker_in == _gated.size(),
-		"§3: the nameplate counted the held engine rune (✦ 1) for %d of the gated with the engine out, and drew no marker for %d of them with it in — of %d" % [
+		"§3: the card counted the held engine rune (a `✦ 1 held, not worn` label) for %d of the gated with the engine out, and drew no marker for %d of them with it in — of %d" % [
 			marker_out, marker_in, _gated.size()])
+	print("    the Runes tab said it for %d of %d with the engine out (%d of them cut where the tile ends, whole on the hover); the card's count read `✦ 1 held, not worn` for %d" % [
+		pouch_said, _gated.size(), cut_tells, marker_out])
 	# THE UNGATED CONTROL, ON THE SAME SURFACES AND THE SAME FRAME: a rune with
 	# no engine to wait on is never marked, whatever the hero's slots hold.
 	var cr: Dictionary = Runes.build(CONTROL_RUNE)
@@ -534,9 +662,14 @@ func _s3_the_three_surfaces() -> void:
 	mp._open_rune_panel(seat)
 	await Gate.frames(self, 3)
 	var cov: Node = Gate.overlay(mp, 60)
-	ok(cov != null and _label_with(cov, "%s — %s" % [cname, Runes.shown_desc(cr)]) != null,
+	# BATCH LJ §2 — its tile on the Runes tab: the rule under the name, and on the hover.
+	var ctile: Control = _tile(cov, cname) if cov != null else null
+	var cdesc: Label = _tile_desc(ctile)
+	ok(ctile != null and cdesc != null and _cut_of(String(cdesc.text), Runes.shown_desc(cr))
+			and String(ctile.tooltip_text).contains(Runes.shown_desc(cr)),
 		"§3: the ungated control does not show its own rule in the pouch")
-	ok(cov != null and _label_with(cov, GT_HEAD) == null,
+	ok(cov != null and _label_with(cov, GT_HEAD) == null and ctile != null
+			and not String(ctile.tooltip_text).contains(GT_HEAD),
 		"§3: the ungated control is told it sits out")
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
@@ -557,9 +690,12 @@ func _s3_the_three_surfaces() -> void:
 	mp._open_rune_panel(seat)
 	await Gate.frames(self, 3)
 	var uov: Node = Gate.overlay(mp, 60)
-	ok(uov != null and _label_with(uov, GT_HEAD) == null,
+	# BATCH LJ §2 — held, it is a tile under HELD, NOT WORN; no tile and no hover says it sits out.
+	var utile: Control = _tile(uov, String(unworn["name"])) if uov != null else null
+	ok(uov != null and _label_with(uov, GT_HEAD) == null and utile != null
+			and not String(utile.tooltip_text).contains(GT_HEAD),
 		"§3: an unequipped gated rune is told it sits out — %s" % unworn_s)
-	ok(uov != null and _label_with(uov, String(unworn["name"]) + " — ") != null,
+	ok(utile != null and _section_of(uov, utile) == "HELD, NOT WORN",
 		"§3: the unequipped gated rune is not drawn in the pouch at all — %s" % unworn_s)
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
@@ -571,6 +707,11 @@ func _s3_the_three_surfaces() -> void:
 # sits out, with GX's sentence, and stays quiet while it pays. The hero sheet's rune block was that
 # list until IH §3; the kit preview carries the state on the line itself, so a line's state and its
 # reason are one line, and its sentence hangs on that line.
+# BATCH LJ §2 — RE-POINTED, THE QUESTION UNMOVED: from a draft the kit preview is the hero window
+# READ-ONLY (`_open_kit_preview`, `hero_window_ro`). Its Runes tab draws the worn rune as a tile under
+# the RUNES head (its state), with nothing pressable; the tile's text is the rule, or GX's sentence in
+# its place, and the hover is the rule with the sentence under it. (The Peddler's flat list,
+# `scripts/kit_preview.gd`, is not a draft surface, and `check_ia` §3g reads it.)
 func _s3b_the_kit_preview(seat: int) -> void:
 	var per_engine := {}
 	for rid in _gated:
@@ -590,33 +731,56 @@ func _s3b_the_kit_preview(seat: int) -> void:
 			_dress(seat, rid2, engine_in)
 			change_scene_to_file("res://scenes/map.tscn")
 			await Gate.frames(self, 6)
-			var kp: Node = current_scene.call("_open_kit_preview", seat)
+			var mp: Node = current_scene
+			# BATCH LJ §2 — FROM A DRAFT THE PREVIEW IS THE HERO WINDOW, READ-ONLY: it opens on
+			# Abilities, and its Runes tab is one press of the tab the player presses.
+			var kp0: Node = mp.call("_open_kit_preview", seat)
 			await Gate.frames(self, 2)
+			var tab: Button = null
+			var tbs: Array = []
+			if kp0 != null:
+				_buttons(kp0, tbs)
+			for tb in tbs:
+				if String((tb as Button).get_meta("hero_tab", "")) == "runes":
+					tab = tb
+			if tab != null:
+				tab.emit_signal("pressed")
+				await Gate.frames(self, 2)
+			var kp: Node = null
+			for c in mp.get_children():
+				if c is Control and not c.is_queued_for_deletion() and (c as Control).has_meta("hero_window_ro") \
+						and int((c as Control).get_meta("hero_window_ro")) == seat and String(c.get_meta("tab", "")) == "runes":
+					kp = c
 			var arm := "engine in" if engine_in else "engine out"
-			var row: Label = _label_with(kp, "%s — " % rname)
-			var line := String(row.text).strip_edges() if row != null else ""
-			ok(row != null and (line.begins_with("WORN") or line.begins_with("sits out")) and line.contains(rname),
-				("§3 %s (%s): the kit preview does not draw the worn rune's line, its state first" % [rid2, arm]) + " — %s" % per_s)
+			var row: Control = _tile(kp, rname) if kp != null else null
+			var desc: Label = _tile_desc(row)
+			var line := String(desc.text) if desc != null else ""
+			# THE STATE FIRST — the tile's state is the head it is drawn under, RUNES (worn); and a read-only
+			# tile is a Panel, nothing pressable.
+			ok(row != null and desc != null and _section_of(kp, row) == "RUNES" and not (row is BaseButton),
+				("§3 %s (%s): the kit preview (the read-only window's Runes tab) does not draw the worn rune's tile under RUNES, unpressable" % [rid2, arm]) + " — %s" % per_s)
 			if row == null:
-				kp.queue_free()
+				_close_overlays(mp)
 				continue
-			var sits := line.begins_with("sits out")
+			var sits := line.begins_with(GT_HEAD)
+			var tip := String(row.tooltip_text)
+			var own_rule := Runes.shown_desc(Runes.build(rid2))
 			if engine_in:
 				ok(not sits, ("§3 %s (%s): the kit preview says a paying rune sits out" % [rid2, arm]) + " — %s" % per_s)
-				ok(String(row.tooltip_text) == "",
-					("§3 %s (%s): the kit preview hangs a sits-out note on a paying rune" % [rid2, arm]) + " — %s" % per_s)
+				ok(tip == "%s\n%s" % [rname, own_rule] and _cut_of(line, own_rule),
+					("§3 %s (%s): the kit preview hangs a sits-out note on a paying rune, or does not show its rule" % [rid2, arm]) + " — %s" % per_s)
 				if not sits:
 					quiet += 1
 			else:
-				ok(sits, ("§3 %s (%s): the kit preview's line does not read `sits out`" % [rid2, arm]) + " — %s" % per_s)
-				ok(String(row.tooltip_text) == note and note.contains(ername),
-					("§3 %s (%s): the kit preview's line does not carry the sentence naming %s" % [rid2, arm, ername]) + " — %s" % per_s)
-				# THE LINE STILL SHOWS THE RUNE'S OWN RULE — the list is read to study a loadout.
-				ok(String(row.text).contains(Runes.shown_desc(Runes.build(rid2))),
+				ok(sits, ("§3 %s (%s): the kit preview's tile does not say it sits out" % [rid2, arm]) + " — %s" % per_s)
+				ok(tip.ends_with("\n\n" + note) and note.contains(ername) and _cut_of(line, note),
+					("§3 %s (%s): the kit preview's tile does not carry the sentence naming %s" % [rid2, arm, ername]) + " — %s" % per_s)
+				# THE HOVER STILL SHOWS THE RUNE'S OWN RULE — the list is read to study a loadout.
+				ok(tip.begins_with("%s\n%s" % [rname, own_rule]),
 					("§3 %s: the kit preview dropped the rune's own rule" % rid2) + " — %s" % per_s)
 				if sits:
 					said += 1
-			kp.queue_free()
+			_close_overlays(mp)
 			await Gate.frames(self, 1)
 	ok(said == 12 and quiet == 12,
 		("§3: the kit preview said it for %d of 12 engines and stayed quiet for %d of 12" % [said, quiet]) + " — %s" % per_s)
@@ -788,12 +952,11 @@ func _s4_the_pouch_with_six_held() -> void:
 			"§4 (%s): Close is not wholly on the 1280 x 720 screen (%s) — %s" % [arm, str(cr), pick_s])
 		ok(cr == pinned, "§4 (%s): Close moved to %s from %s — %s" % [arm, str(cr), str(pinned), pick_s])
 		ok(not _inside_scroll(close), "§4 (%s): Close is inside a scroller — %s" % [arm, pick_s])
+		# BATCH LJ §2 — THE RUNES TAB DOES NOT SCROLL (held runes page, eight a page), so the
+		# reading is how far down the 720-px screen the window draws, and the scroller it had is absent.
+		ok(_first_scroll(ov) == null, "§4 (%s): the Runes tab draws a scroller — it pages, it does not scroll — %s" % [arm, pick_s])
+		rows[arm] = [_drawn_bottom(ov), 720.0]
 		# AND THE PLAYER LEAVES THROUGH IT.
-		var sc: ScrollContainer = _first_scroll(ov)
-		var content_h := 0.0
-		if sc != null and sc.get_child_count() == 1:
-			content_h = (sc.get_child(0) as Control).get_combined_minimum_size().y
-		rows[arm] = [content_h, sc.size.y if sc != null else 0.0]
 		close.emit_signal("pressed")
 		await Gate.frames(self, 2)
 		ok(Gate.overlay(mp, 60) == null and int(mp._rune_panel_for) == -1,
@@ -802,11 +965,11 @@ func _s4_the_pouch_with_six_held() -> void:
 	# height is a reading, and pinning it would red on any later layout change.
 	for a2 in ["engine in", "engine out"]:
 		if rows.has(a2):
-			print("    six held, %s: the list measures %.0f px in a %.0f px scroller%s" % [
+			print("    six held, %s: the Runes tab draws down to y %.0f of the %.0f-px screen%s" % [
 				a2, rows[a2][0], rows[a2][1],
-				"" if float(rows[a2][0]) <= float(rows[a2][1]) else " — it scrolls"])
+				"" if float(rows[a2][0]) <= float(rows[a2][1]) else " — past its foot"])
 	if rows.has("engine in") and rows.has("engine out"):
-		print("    the two rows sitting out add %.0f px to the list" % [
+		print("    the two runes sitting out move the window's foot %.0f px (a tile's text is cut to the tile; the hover holds the rest)" % [
 			float(rows["engine out"][0]) - float(rows["engine in"][0])])
 	print("    Close at %s in both arms" % str(pinned))
 	await _s4b_the_panels_worst_case(mp, seat, gated_two, others, pinned)
@@ -881,25 +1044,36 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	ok(not _inside_scroll(close), "§4 (worst case): Close is inside a scroller — %s" % pick_s)
 	# THE TELL IS DRAWN, WHOLE, INSIDE THE SCROLLER — the paired positive, so
 	# "Close is fine" cannot be satisfied by a panel that drew no tell at all.
+	# BATCH LJ §2 — RE-POINTED: the tell is the worn tile's text (GX's sentence in place of the rule),
+	# drawn wholly on the screen the window does not scroll, at the size every other tile's text is
+	# drawn at — the first ungated filler's worn tile is the yardstick — and whole on the tile's hover.
+	var yard: Label = _tile_desc(_tile(ov, String(Runes.config(String(others[0])).get("name", "")))) if not others.is_empty() else null
+	var yard_size: int = yard.get_theme_font_size("font_size") if yard != null else -1
+	var screen := Rect2(0, 0, 1280, 720)
+	var sitting_ids := {}
+	for rw in runes:
+		sitting_ids[String((rw as Dictionary).get("name", ""))] = String((rw as Dictionary).get("id", ""))
 	var told := 0
 	for nm in sitting:
-		var l: Label = _label_with(ov, "%s — %s" % [String(nm), GT_HEAD])
-		ok(l != null, "§4 (worst case): %s is not told it sits out" % nm)
-		if l == null:
+		var t: Control = _tile(ov, String(nm))
+		var l: Label = _tile_desc(t)
+		ok(l != null and String(l.text).begins_with(GT_HEAD), "§4 (worst case): %s is not told it sits out" % nm)
+		if l == null or not String(l.text).begins_with(GT_HEAD):
 			continue
-		ok(_inside_scroll(l), "§4 (worst case): %s's tell is drawn outside the scroller" % nm)
-		ok(l.get_theme_font_size("font_size") == 12,
-			"§4 (worst case): %s's tell is drawn at size %d, not 12 — the text was shrunk" % [
-				nm, l.get_theme_font_size("font_size")])
+		ok(screen.encloses(t.get_global_rect()) and screen.encloses(_drawn_rect(l))
+				and String(t.tooltip_text).contains(_run.rune_sits_out_note(String(sitting_ids.get(nm, "")))),
+			"§4 (worst case): %s's tell is drawn off the 1280 x 720 screen, or its hover lacks the whole sentence (tile %s, text %s)" % [
+				nm, str(t.get_global_rect()), str(_drawn_rect(l))])
+		ok(yard_size > 0 and l.get_theme_font_size("font_size") == yard_size,
+			"§4 (worst case): %s's tell is drawn at size %d, not the %d every other rune's text is — the text was shrunk" % [
+				nm, l.get_theme_font_size("font_size"), yard_size])
 		told += 1
 	ok(told == 2, "§4 (worst case): %d of 2 tells drawn — %s" % [told, pick_s])
-	var sc: ScrollContainer = _first_scroll(ov)
-	var content_h := 0.0
-	if sc != null and sc.get_child_count() == 1:
-		content_h = (sc.get_child(0) as Control).get_combined_minimum_size().y
-	print("    the panel's worst case — six engine rules and six runes, two sitting out: the list measures %.0f px in a %.0f px scroller%s" % [
-		content_h, sc.size.y if sc != null else 0.0,
-		"" if sc != null and content_h <= sc.size.y else " — it scrolls, as a long pouch always did"])
+	# BATCH LJ §2 — no scroller to measure: how far down the screen the window draws.
+	var foot := _drawn_bottom(ov)
+	ok(_first_scroll(ov) == null and foot <= 720.0,
+		"§4 (worst case): the Runes tab scrolls, or draws past the 720-px screen (to y %.0f, %s) — %s" % [foot, _foot_who, pick_s])
+	print("    the panel's worst case — six engine rules and six runes, two sitting out: the Runes tab draws down to y %.0f of 720, no scroller" % foot)
 	print("    Close at %s on the worst case too" % str(cr))
 	close.emit_signal("pressed")
 	await Gate.frames(self, 2)

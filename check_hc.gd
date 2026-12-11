@@ -21,10 +21,14 @@
 #       Aim leaves the slots
 #   §6  PACK BOND BESIDE LETHAL AIM SITS OUT, VISIBLY — the predicate in both
 #       orders and not with either out; the pairing still offered; GX's sentence,
-#       word for word, on the pouch's engine row, the map card's Runes button and its
-#       hover (the card's engine line until IH §2), the kit preview's line (the hero
-#       sheet's state column until IH §3) and the battle log's roll call — and
-#       none of it with Lethal Aim out
+#       word for word, on the hero window's Runes tile, the map card's Loadout button
+#       and its hover, the read-only window's Runes tab and the battle log's roll
+#       call — and none of it with Lethal Aim out. BATCH LJ — the surfaces moved: the
+#       pouch's engine row is the Runes tab's tile (amber, its rule replaced by the
+#       sentence, the sentence on its hover, no ○ in the window); the card's Runes
+#       button (the engine line until IH §2) is Loadout (`○ Loadout`, amber); the kit
+#       preview's line (the sheet's state column until IH §3) is the read-only
+#       window, opened from a draft, on its own Runes tab
 #   §7  THE PLAYER'S FILES
 #
 # **EVERY NEGATIVE ANCHOR HAS ITS POSITIVE ARM**, the brief's rule: a door that
@@ -144,6 +148,39 @@ func _labels_with(n: Node, needle: String) -> Array:
 	var all: Array = []
 	_labels(n, all)
 	return all.filter(func(l): return String((l as Label).text).contains(needle))
+
+
+# BATCH LJ §2 — the hero window's tiles: every Control it draws with the `hero_tile` meta (its value the name), and the
+# tile's own two labels — the name, then the text cut to the tile — read in the order the window adds them.
+func _tiles(ov: Node) -> Array:
+	var out: Array = []
+	if ov == null:
+		return out
+	for c in ov.get_children():
+		if c is Control and (c as Control).has_meta("hero_tile") and not c.is_queued_for_deletion():
+			out.append(c)
+	return out
+
+
+func _tile_labels(t: Node) -> Array:
+	return t.get_children().filter(func(k): return k is Label)
+
+
+# A tile's text shows `want`: whole, or cut at a word with the ellipsis the window's clip adds.
+func _shows(text: String, want: String) -> bool:
+	if text == want:
+		return true
+	return text.ends_with("…") and text.length() > 12 and want.begins_with(text.trim_suffix("…"))
+
+
+# The read-only window the map holds on `tab` (BATCH LJ §2: `hero_window_ro`, z 90).
+func _ro_window(mp: Node, tab: String) -> Node:
+	var found: Node = null
+	for c in mp.get_children():
+		if c is Control and (c as Control).has_meta("hero_window_ro") and not c.is_queued_for_deletion() \
+				and String((c as Control).get_meta("tab", "")) == tab:
+			found = c
+	return found
 
 
 # A party of four seated on the map with nothing slotted, and the Hunter's seat
@@ -449,58 +486,98 @@ func _s6_pack_beside_lethal() -> void:
 		change_scene_to_file("res://scenes/map.tscn")
 		await Gate.frames(self, 6)
 		var mp: Node = current_scene
-		# THE MAP CARD's RUNES BUTTON — BATCH IH §2: the card's engine line is gone, and HC §5's tell
-		# rides the button beside Kit that opens his rune panel: the ○ in its face, the amber, and
-		# the sentence on its hover (below).
+		# THE MAP CARD's LOADOUT BUTTON — BATCH LJ §3: IH §2's Runes button is gone, and HC §5's tell rides the
+		# card's one door into the hero window, Loadout (`loadout_button` meta, bound `_open_loadout_panel`): the
+		# ○ in its face, the amber, and the sentence on its hover (below).
 		var seen := {"card": "none", "row": "none"}
 		var line: Button = null
-		for b0 in Gate.bound_buttons(mp, "_open_rune_panel"):
-			if (b0 as Button).has_meta("runes_button") and int((b0 as Button).get_meta("runes_button")) == 3:
+		for b0 in Gate.bound_buttons(mp, "_open_loadout_panel"):
+			if (b0 as Button).has_meta("loadout_button") and int((b0 as Button).get_meta("loadout_button")) == 3 \
+					and Gate.bound_args(b0, "_open_loadout_panel") == [3]:
 				line = b0
-		ok(line != null, "§6 (%s): the Hunter's card drew no Runes button" % tag)
+		ok(line != null, "§6 (%s): the Hunter's card drew no Loadout button" % tag)
 		if line != null:
-			var marked: bool = String(line.text).begins_with("○ ")
+			var marked: bool = String(line.text) == "○ Loadout"
+			var plain: bool = String(line.text) == "Loadout"
 			var amber: bool = line.get_theme_color("font_color").is_equal_approx(AMBER)
-			ok(marked == lethal_in and amber == lethal_in,
-				"§6 (%s): the card's Runes button reads '%s' (marked %s, amber %s)" % [tag, line.text, marked, amber])
-			seen["card"] = "marked, amber" if marked and amber else ("plain" if not marked and not amber else "mixed")
-		# ITS HOVER.
+			ok((marked if lethal_in else plain) and amber == lethal_in,
+				"§6 (%s): the card's Loadout button reads '%s' (marked %s, amber %s)" % [tag, line.text, marked, amber])
+			seen["card"] = "marked, amber" if marked and amber else ("plain" if plain and not amber else "mixed")
+		# ITS HOVER — and the one hover that carries it is Loadout's.
 		var hover := 0
 		var btns: Array = []
 		Gate.buttons(mp, btns, false)
 		for b in btns:
 			if String((b as Button).tooltip_text).ends_with(note):
 				hover += 1
-		ok(hover == (1 if lethal_in else 0), "§6 (%s): %d card hovers carry the sentence" % [tag, hover])
-		# THE POUCH'S ENGINE ROW.
+		ok(hover == (1 if lethal_in else 0) and (not lethal_in or (line != null and String(line.tooltip_text).ends_with("\n\n" + note))),
+			"§6 (%s): %d card hovers carry the sentence" % [tag, hover])
+		# THE RUNES TAB's TILE — BATCH LJ §2: the pouch's engine row until LJ. The tile is the rune's (`hero_tile` meta,
+		# its name), its rule replaced by the sentence and its name amber when it sits out, the sentence on its hover;
+		# the ○ marks the way in (the card's slot, Loadout), never the thing, so the window draws none.
 		mp._open_rune_panel(3)
 		await Gate.frames(self, 2)
 		var ov: Node = Gate.overlay(mp, 60)
-		var row: Label = null
-		if ov != null:
-			for l2 in _labels_with(ov, bm_name + " — "):
-				row = l2
-		ok(row != null, "§6 (%s): the pouch drew no row for the Rune of the Beastmaster" % tag)
+		var row: Control = null
+		var on_tab := ov != null and (ov as Control).has_meta("hero_window") and String((ov as Control).get_meta("tab", "")) == "runes"
+		if on_tab:
+			for t0 in _tiles(ov):
+				if String((t0 as Control).get_meta("hero_tile")) == bm_name:
+					row = t0
+		ok(row != null, "§6 (%s): the Runes tab drew no tile for the Rune of the Beastmaster" % tag)
 		if row != null:
-			var says: bool = String(row.text).ends_with(" — " + note.replace("\n", " "))
-			var amber2: bool = row.get_theme_color("font_color").is_equal_approx(AMBER)
-			ok(says == lethal_in and amber2 == lethal_in,
-				"§6 (%s): the pouch row reads '%s' (the sentence %s, amber %s)" % [tag, row.text, says, amber2])
-			seen["row"] = "the sentence, amber" if says and amber2 else ("the rule" if not says and not amber2 else "mixed")
+			var tl: Array = _tile_labels(row)
+			var desc: String = String((tl[1] as Label).text) if tl.size() > 1 else ""
+			var rule := ""
+			for e0 in _run.party[3]["engines"]:
+				if String((e0 as Dictionary).get("name", "")) == bm_name:
+					rule = Runes.shown_desc(e0)
+			var says: bool = desc.begins_with("Sits out") and _shows(desc, note.replace("\n", " "))
+			var own: bool = rule != "" and _shows(desc, rule.replace("\n", " "))
+			var hangs: bool = String(row.tooltip_text).contains("\n\n" + note)
+			var want_c: Color = AMBER.darkened(0.35) if row is Button and (row as Button).disabled else AMBER
+			var amber2: bool = tl.size() > 0 and (tl[0] as Label).get_theme_color("font_color").is_equal_approx(want_c)
+			ok((says and hangs and amber2) if lethal_in else (own and not says and not hangs and not amber2),
+				"§6 (%s): the Runes tab's tile reads '%s' (the sentence %s, on its hover %s, amber %s)" % [tag, desc, says, hangs, amber2])
+			seen["row"] = "the sentence, amber" if says and hangs and amber2 else ("the rule" if own and not hangs and not amber2 else "mixed")
+		var glyph: Array = Gate.texts(ov).filter(func(x): return String(x).contains("○")) if on_tab else []
+		ok(on_tab and glyph.is_empty(), "§6 (%s): the hero window marks a rune with ○ — the glyph is the way in's, never the rune's: %s" % [tag, glyph])
 		if ov != null:
 			ov.queue_free()
+		mp.set("_rune_panel_for", -1)
 		await Gate.frames(self, 2)
-		# THE KIT PREVIEW's STATE — the hero sheet's state column until IH §3: the line says it
-		# sits out, and the sentence hangs on that line.
+		# THE READ-ONLY WINDOW — BATCH LJ §2: the kit preview's line until LJ (the hero sheet's state column until IH
+		# §3). Opened from a draft it is the hero window, read-only, on Abilities; its own Runes tab draws the tile that
+		# says it sits out, with the sentence on its hover, and nothing in it is pressed.
 		var kp: Node = mp.call("_open_kit_preview", 3)
 		await Gate.frames(self, 2)
+		ok(kp != null and (kp as Control).has_meta("hero_window_ro") and String((kp as Control).get_meta("tab", "")) == "abilities",
+			"§6 (%s): the kit preview is not the read-only hero window on its Abilities tab" % tag)
+		var rt: Button = Gate.bound_button(kp, "_hw_switch", [3, "runes", true, kp]) if kp != null else null
+		# The press frees the window it sits in, the tab with it: whether there was one is read before it.
+		var had_tab := rt != null
+		if had_tab:
+			rt.emit_signal("pressed")
+			await Gate.frames(self, 2)
+		var kr: Node = _ro_window(mp, "runes")
+		ok(had_tab and kr != null, "§6 (%s): the read-only window's Runes tab did not open from its own tab" % tag)
 		var state_n := 0
-		for l3 in _labels_with(kp, "sits out"):
-			if String((l3 as Label).text).strip_edges().begins_with("sits out " + bm_name) \
-					and String((l3 as Label).tooltip_text) == note:
+		var pressable: Array = []
+		for t3 in _tiles(kr):
+			var tl3: Array = _tile_labels(t3)
+			if t3 is Button:
+				pressable.append(String((t3 as Control).get_meta("hero_tile")))
+			if String((t3 as Control).get_meta("hero_tile")) == bm_name and tl3.size() > 1 \
+					and String((tl3[1] as Label).text).begins_with("Sits out") \
+					and (tl3[0] as Label).get_theme_color("font_color").is_equal_approx(AMBER) \
+					and String((t3 as Control).tooltip_text).ends_with("\n\n" + note):
 				state_n += 1
-		ok(state_n == (1 if lethal_in else 0), "§6 (%s): the kit preview says `sits out` with the sentence %d times" % [tag, state_n])
-		kp.queue_free()
+		ok(state_n == (1 if lethal_in else 0), "§6 (%s): the read-only window's Runes tab says it sits out, with the sentence, %d times" % [tag, state_n])
+		ok(kr != null and not _tiles(kr).is_empty() and pressable.is_empty(),
+			"§6 (%s): the read-only window draws a tile that can be pressed: %s" % [tag, pressable])
+		for c3 in mp.get_children():
+			if c3 is Control and (c3 as Control).has_meta("hero_window_ro"):
+				c3.queue_free()
 		await Gate.frames(self, 1)
 		_run.active = false
 		# THE BATTLE LOG'S ROLL CALL.
@@ -522,7 +599,7 @@ func _s6_pack_beside_lethal() -> void:
 			if String(rc).ends_with(want_tail):
 				called += 1
 		ok(called == (1 if lethal_in else 0), "§6 (%s): the roll call said it %d times" % [tag, called])
-		print("    %s: card's Runes button %s, hover %d, pouch row %s, kit preview %d, roll call %d" % [tag,
+		print("    %s: card's Loadout button %s, hover %d, Runes tab tile %s, read-only Runes tab %d, roll call %d" % [tag,
 			seen["card"], hover, seen["row"], state_n, called])
 		await _clear(s)
 

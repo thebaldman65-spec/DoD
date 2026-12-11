@@ -623,8 +623,10 @@ const REPAIRS := [
 	["lit:scripts/map_screen.gd:_maybe_show_framing", "always the safer deal. Ruin's mini-boss fights unpaid. Winning any fight", "survivable. Clearing any encounter"],
 	["lit:scripts/map_screen.gd:_maybe_show_framing", "every zone boss a talent point for each class", ""],
 	["lit:scripts/map_screen.gd:_node_tooltip", "It is the %s.", ""],
-	["lit:scripts/map_screen.gd:_open_rune_panel", "A rune drops after every normal fight,", "A rune drops after every fight,"],
-	["lit:scripts/map_screen.gd:_open_loadout_panel", "a pick of up to three.", "a pick of three."],
+	# BATCH LJ §2 — RE-KEYED, THE CLAUSES UNMOVED: the rune panel and the loadout panel are the hero window's two tabs, and
+	# each repaired sentence is that tab's builder's now (the Runes tab's empty holding, the Abilities tab's empty CARRIED).
+	["lit:scripts/map_screen.gd:_hw_runes", "A rune drops after every normal fight,", "A rune drops after every fight,"],
+	["lit:scripts/map_screen.gd:_hw_abilities", "a pick of up to three.", "a pick of three."],
 	["lit:scripts/party_screen.gd:_passive_desc_live", "missing and every %s Rage spent, up to +%s%%.", ""],
 	["lit:scripts/party_screen.gd:_draw_detail", "damage blocked, of any type.", "physical damage blocked."],
 	["lit:scripts/party_screen.gd:_draw_detail", "awakens on taking a core rune.", "awakens after your first victory."],

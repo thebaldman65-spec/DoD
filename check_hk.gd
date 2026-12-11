@@ -34,6 +34,12 @@
 # at the site. The bag's own arms (§2h, §4) ask it of a crest rune. `check_hr` drives
 # what is HR's alone.
 #
+# **BATCH LJ §2 RE-POINTED §2d, §2e AND §7's PANEL TO THE HERO WINDOW's RUNES TAB**: there is no
+# Equip, Unequip or Swap button — one click on a rune's tile is the move (bound `_toggle_rune`, or
+# `_open_swap_chooser` for a held rune when every slot is full), and a refusal is a disabled tile
+# with its sentence on the hover. **And BATCH LJ §1's one picks screen** is what §7's road answers
+# through the fixture's helper, a hero's rows at a time, pressing the next owed hero's Choose.
+#
 # **EVERY NEGATIVE ANCHOR HAS ITS POSITIVE ARM** (the brief's rule): a refusal is
 # asked where it must pass on the same state, an absence beside the arm that shows
 # the window held something, so a door wired shut, or a walk over nothing, reads
@@ -505,7 +511,9 @@ func _s2_the_bag() -> void:
 	ok(_run.pending_rune_drops.is_empty() and not _held().has(second) and held_after == held_total,
 		"§2c: leaving the drop behind kept it, or took a rune from a hero" + " — %s" % second_pick)
 	# (d) A WORN RUNE DOES NOT COUNT: equip three of his held runes through the panel's
-	# own button, and five more fit before he holds eight.
+	# own button, and five more fit before he holds eight. **BATCH LJ §2 — THE PANEL IS THE HERO
+	# WINDOW's RUNES TAB AND THE EQUIP IS GONE: one click on the held rune's tile wears it** — the
+	# tile bound `_toggle_rune` to his row, showing that rune (its `hero_tile` meta).
 	_clear_bag()
 	_new_run()
 	var w: Dictionary = _run.party[0]
@@ -519,7 +527,9 @@ func _s2_the_bag() -> void:
 		var rows: Array = _run.rune_rows(w)
 		var bi := _row_held(rows)
 		var eq: Button = Gate.bound_button(ov, "_toggle_rune", [0, bi, ov]) if ov != null else null
-		ok(eq != null and String(eq.text) == "Equip", "§2d: the panel drew no Equip for a held rune (%s)" % [k])
+		var bi_name := String((rows[bi]["rune"] as Dictionary).get("name", "")) if bi >= 0 else ""
+		ok(eq != null and String(eq.get_meta("hero_tile", "")) == bi_name,
+			"§2d: the Runes tab drew no tile that wears a held rune in one click (%s)" % [k])
 		if eq != null:
 			eq.emit_signal("pressed")
 		await Gate.frames(self, 2)
@@ -529,7 +539,10 @@ func _s2_the_bag() -> void:
 	_fill_holding(w, int(_run.HERO_HOLD_CAP))
 	ok(_run.held_count(w) == int(_run.HERO_HOLD_CAP) and _run.pending_rune_drops.is_empty(),
 		"§2d: with three worn he took %d before a wait — a worn rune is counted against his eight" % _run.held_count(w))
-	# (e) FULL HOLDING, FULL SLOTS: Unequip refused and saying why, Swap goes through.
+	# (e) FULL HOLDING, FULL SLOTS: Unequip refused and saying why, Swap goes through. **BATCH LJ §2 —
+	# THERE IS NO UNEQUIP AND NO SWAP BUTTON**: the worn rune's tile is the take-off (bound `_toggle_rune`),
+	# refused as a DISABLED tile with the refusal on its hover after its own words; and with every slot
+	# full a held rune's tile is bound `_open_swap_chooser`, so one click on it opens the chooser.
 	mp = await _to_map()
 	mp.call("_open_rune_panel", 0)
 	await process_frame
@@ -547,15 +560,19 @@ func _s2_the_bag() -> void:
 			var cb: Callable = c["callable"]
 			if cb.get_method() == "_toggle_rune" and cb.get_bound_arguments() == [0, worn_i, ov2]:
 				worn_btn = b
-	ok(worn_btn != null and worn_btn.disabled and String(worn_btn.tooltip_text) == String(_run.held_full_note()),
-		"§2e: a full holding did not refuse the Unequip with its sentence")
+	ok(worn_btn != null and worn_btn.disabled
+			and String(worn_btn.tooltip_text).ends_with("\n\n" + String(_run.held_full_note())),
+		"§2e: a full holding did not refuse the worn rune's tile with its sentence on the tile's hover")
 	ok(_run.rune_toggle_refusal(w, worn_i) == String(_run.held_full_note()) and not _run.toggle_rune(w, worn_i),
 		"§2e: the door let a worn rune into a full holding")
 	var swap_btn: Button = null
-	for b in all2:
-		if String((b as Button).text) == "Swap" and not (b as Button).disabled:
+	var swap_btns: Array = Gate.bound_buttons(ov2, "_open_swap_chooser") if ov2 != null else []
+	for b in swap_btns:
+		var sa: Array = Gate.bound_args(b, "_open_swap_chooser")
+		if swap_btn == null and sa.size() >= 2 and int(sa[0]) == 0 and String(sa[1]) == "runes":
 			swap_btn = b
-	ok(swap_btn != null, "§2e: with every slot full, no held rune offered a Swap")
+	print("    CHECKED %d held tiles bound to the swap chooser with every rune slot full" % swap_btns.size())
+	ok(swap_btn != null, "§2e: with every slot full, no held rune's tile opened the swap chooser")
 	if swap_btn != null:
 		swap_btn.emit_signal("pressed")
 		await process_frame
@@ -1136,6 +1153,17 @@ var _equipped := 0
 var _unequipped := 0
 var _held_max := 0
 var _road_dead: Array = []
+var _equip_gave_up := false
+var _unequip_gave_up := false
+
+
+# BATCH LJ §2 — the hero window shut through its own Close, found by its binding.
+func _road_close_window() -> void:
+	var hw: Node = Gate.overlay(current_scene, 60)
+	var close: Button = Gate.bound_button(hw, "_close_hero_window", []) if hw != null else null
+	if close != null:
+		close.emit_signal("pressed")
+		await process_frame
 
 
 func _most_held() -> int:
@@ -1169,27 +1197,33 @@ func _road_step_map(s: Node) -> String:
 			await _road_answer_pick(s, idx)
 			return "pick"
 	# EQUIP ONE HE HOLDS, AND PUT ONE BACK, through the Warrior's own panel (HR §1: his
-	# holding, where HK's road equipped from the bag).
+	# holding, where HK's road equipped from the bag). **BATCH LJ §2 — THROUGH HIS HERO WINDOW's
+	# RUNES TAB, ONE CLICK A TILE**: the held rune's tile (bound `_toggle_rune` to his row, showing
+	# that rune) wears it, the worn rune's tile takes it off, and the window's Close (bound
+	# `_close_hero_window`) shuts it. A tab that draws no such tile is recorded and the road stops
+	# asking it, where HEAD's walk asked it again at every step until its step budget ran out.
 	var w: Dictionary = _run.party[0]
-	if _equipped < 2 and _run.runes_worn(w) < int(_run.rune_slots()):
-		var bi := _row_held(_run.rune_rows(w))
+	if _equipped < 2 and not _equip_gave_up and _run.runes_worn(w) < int(_run.rune_slots()):
+		var w_rows0: Array = _run.rune_rows(w)
+		var bi := _row_held(w_rows0)
 		if bi >= 0:
 			s.call("_open_rune_panel", 0)
 			await process_frame
 			var ov: Node = Gate.overlay(current_scene, 60)
 			var eq: Button = Gate.bound_button(ov, "_toggle_rune", [0, bi, ov]) if ov != null else null
-			if eq != null and String(eq.text) == "Equip":
+			if eq != null and String(eq.get_meta("hero_tile", "")) == String((w_rows0[bi]["rune"] as Dictionary).get("name", "")):
 				var worn0: int = _run.runes_worn(w)
 				eq.emit_signal("pressed")
 				await Gate.frames(self, 2)
 				if _run.runes_worn(w) == worn0 + 1:
 					_equipped += 1
-			var ov2: Node = Gate.overlay(current_scene, 60)
-			if ov2 != null:
-				Gate.press(ov2, ["Close"])
-				await process_frame
+			else:
+				_equip_gave_up = true
+				_road_dead.append("the Warrior's Runes tab drew no tile that wears his held rune")
+			await _road_close_window()
 			return "equip"
-	if _equipped >= 2 and _unequipped == 0 and not _run.holding_full(w) and _run.runes_worn(w) > 0:
+	if _equipped >= 2 and _unequipped == 0 and not _unequip_gave_up and not _run.holding_full(w) \
+			and _run.runes_worn(w) > 0:
 		s.call("_open_rune_panel", 0)
 		await process_frame
 		var ov3: Node = Gate.overlay(current_scene, 60)
@@ -1199,16 +1233,16 @@ func _road_step_map(s: Node) -> String:
 			if bool(w_rows[i]["worn"]) and wr < 0:
 				wr = i
 		var un: Button = Gate.bound_button(ov3, "_toggle_rune", [0, wr, ov3]) if ov3 != null else null
-		if un != null and String(un.text) == "Unequip":
+		if un != null and String(un.get_meta("hero_tile", "")) == String((w_rows[wr]["rune"] as Dictionary).get("name", "")):
 			var held0: int = _run.held_count(w)
 			un.emit_signal("pressed")
 			await Gate.frames(self, 2)
 			if _run.held_count(w) == held0 + 1:
 				_unequipped += 1
-		var ov4: Node = Gate.overlay(current_scene, 60)
-		if ov4 != null:
-			Gate.press(ov4, ["Close"])
-			await process_frame
+		else:
+			_unequip_gave_up = true
+			_road_dead.append("the Warrior's Runes tab drew no tile that takes his worn rune off")
+		await _road_close_window()
 		return "unequip"
 	var reach: Array = _run.reachable()
 	if reach.is_empty():

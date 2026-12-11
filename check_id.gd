@@ -10,26 +10,42 @@
 #       draft's none; none free asks both, and the boss's bench offers no card the draft's benches. A card
 #       in both offers is drawn in the other dead. A boss offer every card of which waits on an engine
 #       says so, does not hold the Confirm, and stays owed.
+#       **BATCH LJ — ONE PICKS SCREEN FOR EVERY HERO.** A section is a ROW now (meta `pick_row`, "<hero>:<kind>"),
+#       labelled with its kind and door (*New ability · from the elite*, *Upgrade · from the mini-boss*, *Rune · from
+#       the cache*); a card is a tile whose whole — its text and its computed block — reads in the detail box on
+#       hover; the Confirm is the Done, always pressable, and there is no Later: the Done with nothing chosen is what
+#       leaves a pick owed.
 #   §1b THE LONGEST SCREEN, MEASURED: a hero owing all four at the cap with both bench steps, and one, two
 #       and three sections, with and without a bench — every panel inside the screen and above the Confirm,
 #       at the size it declares; every scroller draws Godot's bar exactly when its text outgrows it; the
 #       Confirm and Later outside every scroller. The emptiest: an upgrade with nothing left to offer.
+#       **BATCH LJ — RE-MEASURED ON THE ROWS**: everything the screen draws inside its 1280 × 720, every tile at the
+#       size it declares, at most three a row; nothing scrolls; the Done and the pager below the rows and over none;
+#       the detail box's text 258 px at font 11, every card hovered read whole inside it — and the longest of all,
+#       every hero owing all four at the cap, PAGED: five rows a page at most, a hero's rows never split.
 #   §1c THE WALKERS' ONE HELPER (`Gate.answer_hero_draft`) AT THE LONGEST AND THE EMPTIEST: four sections at
 #       the cap, taken and declined, every section answered and both benches pressed; an empty cache let
-#       go; a boss offer held back whole, not confirmed — and its census, by shape.
+#       go; a boss offer held back whole, not confirmed — and its census, by shape. BATCH LJ — the Done is always
+#       pressable, so the held-back screen is CONFIRMED with nothing pressed on its offer, and stays owed.
 #   §2  THE WORDS: the title names what is on the screen and never misnames it, for every combination of
 #       the four; the owed line is one sentence and one constant tail; the counter counts to four in words
 #       with no parenthesis; the Confirm says the title's noun; ABILITIES, UPGRADES and RUNES are the heads.
+#       BATCH LJ — the title is the kinds alone (no hero: the screen is every hero's); the tail is *One click picks a
+#       card; whatever you leave waits on the map.*; the counter is the Done's *Done — n of m chosen*, *Done* once
+#       every row is decided (it names no noun, so it cannot misname one); the rows' kind words stand where the heads did.
 #   §3a THE GLYPH SWEEP, KEPT: every ◆ and ↑ in the game's scripts and data, counted by file; in the
 #       game's code (comments stripped) every ◆ is a pending pick's badge and ↑ is drawn at the four upgrade
 #       surfaces and nowhere else; no data file carries either. **AND ○, THE FOURTH (II §0.4, the
 #       designer's): ◆ a decision waits · ↑ an upgrade · ✦ a rune · ○ a thing you wear is paying nothing** —
 #       every ○ in the game's code is the map card's Runes button (HC §5's tell, on it since IH §2) or a
 #       rune slot's face for a worn rune that sits out (GX §1's marker, older than the glyph rules); no line
-#       carries two of the four, and no data file carries ○.
+#       carries two of the four, and no data file carries ○. BATCH LJ §3 — ◆ is the card's Choose button (the one
+#       door to the decision; the badges are gone), ✦'s map count is the label *✦ n held, not worn*, and HC §5's ○
+#       rides the Loadout button, which replaced Kit and Runes.
 #   §3b EACH SURFACE APART: a held upgrade reads ↑ on the battle button, the hero sheet's chip, the
 #       Blacksmith's offer and the map card's corner; a pick reads ◆ and nothing else; a held rune ✦; none
-#       of the three where another is meant; the room each surface gives the glyph, measured.
+#       of the three where another is meant; the room each surface gives the glyph, measured. BATCH LJ — the Kit
+#       panel's row is the hero window's ability tile (its hover names the upgrade); the pick's ◆ is the Choose.
 #   §3c THE CLASS PASSIVE's CHIP IS GONE AND THE PASSIVE IS READ ON THE HERO SHEET; A RARE RELIC READS RARE
 #       on the shelf and in the picker, the picker's widest row measured against its button.
 #   §4a THE VOW's CHIP SAYS WHAT IT SILENCES — his ground's reflect, the Ruin draught, Suffering's heal —
@@ -38,7 +54,9 @@
 #   §4b MIRRORBOUND's CARD AGAINST ITS CODE: a quarter, the floor of 1 on an attack that deals nothing, both
 #       sides — each read off the line and driven on a real board.
 #   §4c THE MAP CARD's KIT BUTTON IS INSIDE ITS CARD, at its widest face, and clear of CHOOSE and of the Runes
-#       button beside it (IH §2 — the core-rune line that stood there is gone).
+#       button beside it (IH §2 — the core-rune line that stood there is gone). BATCH LJ §3 — Kit and Runes are one
+#       Loadout button, widest as *○ Loadout*; the card's other way to his runes is its three rune slots, held inside
+#       the card and clear of Loadout and Choose; the Runes button is asserted GONE (inverted: nothing replaced it).
 #   §9  The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** Whether the sections read well is a playtest question; this
@@ -231,13 +249,50 @@ func _label_at_y(n: Node, y: int) -> String:
 	return ""
 
 
-# The title, the owed line and the Confirm's face of the hero's screen up now.
+# The title, the owed line and the Confirm's face of the hero's screen up now. BATCH LJ §1 — the one picks screen's
+# own labels at its top: the title at y 8, the owed line at y 52, each read only when exactly one of the screen's own
+# children stands there (a row's hero name sits at y 8 inside its row's box, never on the screen itself).
 func _title(mp: Node) -> String:
-	return _label_at_y(Gate.hero_draft(mp), 16)
+	return _own_label_at_y(Gate.hero_draft(mp), 8)
 
 
 func _owed_line(mp: Node) -> String:
-	return _label_at_y(Gate.hero_draft(mp), 62)
+	return _own_label_at_y(Gate.hero_draft(mp), 52)
+
+
+func _own_label_at_y(n: Node, y: int) -> String:
+	if n == null:
+		return ""
+	var at: Array = n.get_children().filter(func(c): return (c is Label and not c.is_queued_for_deletion()
+		and int((c as Label).position.y) == y))
+	return String((at[0] as Label).text) if at.size() == 1 else ""
+
+
+# BATCH LJ §1 — every Button of `n`, disabled ones too, whose press is bound to one of `methods`.
+func _bound_any(n: Node, methods: Array) -> Array:
+	var out: Array = []
+	for b in _all(n, "Button"):
+		for c in (b as Button).pressed.get_connections():
+			if methods.has((c["callable"] as Callable).get_method()):
+				out.append(b)
+				break
+	return out
+
+
+# BATCH LJ §1 — the picks screen's detail box (meta `picks_detail`): [panel, head label, body label], or [].
+func _detail(hd: Node) -> Array:
+	var ps: Array = _with_meta(hd, "picks_detail") if hd != null else []
+	if ps.size() != 1:
+		return []
+	var ls: Array = (ps[0] as Node).get_children().filter(func(c): return c is Label)
+	return [ps[0], ls[0], ls[1]] if ls.size() == 2 else []
+
+
+# BATCH LJ §3 — the engine rune `pid` slotted.
+func _eng(pid: String) -> Dictionary:
+	var r: Dictionary = Runes.build(Runes.engine_rune_id(pid))
+	r["equipped"] = true
+	return r
 
 
 func _confirm(mp: Node) -> Button:
@@ -313,8 +368,7 @@ func _s1a_the_overlay_is_gone() -> void:
 	# own section and nothing else up.
 	ok(Array(_run.PICK_KINDS) == ["draft", "rune", "ability", "upgrade"],
 		"§1a: the pick kinds are %s — a fifth kind owes the screen a section" % [_run.PICK_KINDS])
-	var want := {"draft": ["offer", "draft"], "boss": ["offer", "boss"], "upgrade": ["section", "upgrades"],
-		"rune": ["rune", ""]}
+	# BATCH LJ §1 — each kind is the hero's ROW (meta `pick_row` "<hero>:<kind>"), and his screen holds that row alone.
 	for k in KINDS:
 		_new_run()
 		var m: Dictionary = _run.party[2]
@@ -322,20 +376,21 @@ func _s1a_the_overlay_is_gone() -> void:
 		var mp := await _to_map()
 		var hd: Node = Gate.hero_draft(mp)
 		var others: Array = _modals(mp).filter(func(c): return c != hd)
-		var has_it := false
-		if String(want[k][0]) == "rune":
-			has_it = not Gate.bound_buttons(hd, "_stage_draft_rune").is_empty()
-		elif hd != null:
-			has_it = _metas(hd, String(want[k][0])).has(String(want[k][1]))
+		var rows: Array = _metas(hd, "pick_row") if hd != null else []
+		var has_it: bool = rows == ["2:%s" % k]
 		ok(hd != null and int(hd.get_meta("hero_draft")) == 2 and has_it and others.is_empty(),
 			"§1a (%s): the arrival did not open the Cleric's screen with its section alone (screen %s, section %s, other overlays %d)" % [
 				k, hd != null, has_it, others.size()])
-		# Later leaves it owed; the card's CHOOSE — bound to the screen, not to an overlay — reopens it.
+		# BATCH LJ §1 — THERE IS NO LATER: the screen's one way out is its Done (meta `picks_done`), always pressable, and
+		# pressed with nothing chosen it commits nothing — the pick stays owed and the screen shuts. The card's CHOOSE —
+		# bound to the screen, not to an overlay — reopens it.
 		var before := _owed(m)
-		_press(hd, "_close_hero_draft")
+		var done: Button = _confirm(mp)
+		var done_ok: bool = done != null and done.has_meta("picks_done") and not done.disabled
+		_press(hd, "_confirm_hero_draft")
 		await Gate.frames(self, 2)
-		ok(Gate.hero_draft(mp) == null and _owed(m) == before,
-			"§1a (%s): Later did not leave the pick owed and the screen shut (owed %s, was %s)" % [k, _owed(m), before])
+		ok(done_ok and Gate.hero_draft(mp) == null and _owed(m) == before,
+			"§1a (%s): Done with nothing chosen did not leave the pick owed and the screen shut (owed %s, was %s)" % [k, _owed(m), before])
 		var choose: Button = Gate.bound_button(mp, "_open_hero_draft", [2])
 		ok(choose != null and Gate.bound_button(mp, "_open_hero_draft", [0]) == null,
 			"§1a (%s): the Cleric's card carries no CHOOSE bound to his screen, or another card does" % k)
@@ -345,11 +400,11 @@ func _s1a_the_overlay_is_gone() -> void:
 		ok(Gate.hero_draft(mp) != null and _modals(mp).size() == 1,
 			"§1a (%s): the CHOOSE did not reopen his screen alone" % k)
 		mp.call("_shut_hero_draft")
-	print("    four kinds, four screens, no other overlay; Later keeps each, CHOOSE reopens each")
+	print("    four kinds, four screens, no other overlay; Done with nothing chosen keeps each, CHOOSE reopens each")
 
 
 func _s1a_the_sections() -> void:
-	print("\n§1a — the sections: ABILITIES holds both offers, each labelled; UPGRADES names the card and what it does")
+	print("\n§1a — the sections (rows since LJ): both offers, each labelled with its door; the upgrade names the card and what it does")
 	# AN ELITE'S DRAFT, AN EVENT'S DRAFT, A FIXTURE'S (no record): each labelled by its door.
 	for src in [["draft", "from the elite"], ["event", "from an event"], ["none", "from an elite or an event"]]:
 		_new_run()
@@ -361,7 +416,8 @@ func _s1a_the_sections() -> void:
 			_owe(m, [src[0]])
 		var mp := await _to_map()
 		var hd: Node = Gate.hero_draft(mp)
-		ok(hd != null and _texts(hd).has(String(src[1])),
+		# BATCH LJ §1 — the door is named in the row's kind words, *New ability · <door>*.
+		ok(hd != null and _texts(hd).has("New ability · %s" % src[1]),
 			"§1a: a %s draft is not labelled '%s' (%s)" % [src[0], src[1], _texts(hd) if hd != null else "no screen"])
 		if hd != null:
 			mp.call("_shut_hero_draft")
@@ -371,11 +427,13 @@ func _s1a_the_sections() -> void:
 	_owe(m2, ["draft", "boss", "upgrade", "rune"])
 	var mp2 := await _to_map()
 	var hd2: Node = Gate.hero_draft(mp2)
-	var sections: Array = _metas(hd2, "section")
-	var offers: Array = _metas(hd2, "offer")
-	ok(sections.count("abilities") == 1 and sections.count("upgrades") == 1 and offers == ["draft", "boss"],
-		"§1a: four owed did not draw one ABILITIES section with the draft's and the boss's offers and one UPGRADES (sections %s, offers %s)" % [sections, offers])
-	ok(_texts(hd2).has("from the elite") and _texts(hd2).has("from the zone boss") and _texts(hd2).has("from the mini-boss"),
+	# BATCH LJ §1 — ONE ROW A KIND, IN ID's ORDER: the draft's offer and the zone boss's are two rows of his, then the
+	# upgrade's, then the cache's — each labelled with its kind and its door.
+	var rows2: Array = _metas(hd2, "pick_row")
+	ok(rows2 == ["1:draft", "1:boss", "1:upgrade", "1:rune"],
+		"§1a: four owed did not draw the hero four rows — the draft's, the zone boss's, the upgrade's and the cache's, in that order (rows %s)" % [rows2])
+	ok(_texts(hd2).has("New ability · from the elite") and _texts(hd2).has("New ability · from the zone boss")
+			and _texts(hd2).has("Upgrade · from the mini-boss") and _texts(hd2).has("Rune · from the cache"),
 		"§1a: an offer is not labelled with its door")
 	# The boss's cards draw through the draft's renderer: each live card is a button bound to `_stage_boss`,
 	# and its computed block is drawn under it as the draft's is.
@@ -383,11 +441,25 @@ func _s1a_the_sections() -> void:
 	var boss_btns: Array = Gate.bound_buttons(hd2, "_stage_boss").map(func(b): return String(Gate.bound_args(b, "_stage_boss")[1]))
 	ok(not live_b.is_empty() and boss_btns == live_b,
 		"§1a: the boss's offer drew %s where its live list is %s" % [boss_btns, live_b])
-	var block0 := Classes.computed_block(Classes.pool_ability(String(live_b[0])), 0,
-		String(Classes.hero_config(String(m2["key"])).get("resource_name", "Mana"))) if not live_b.is_empty() else "?"
-	ok(_texts(hd2).has(block0), "§1a: the boss's first card is not drawn with its computed block, as a draft's card is")
+	# BATCH LJ §1 — A TILE SHOWS ITS TEXT CUT AND ITS FOOT; THE WHOLE CARD, ITS COMPUTED BLOCK WITH IT, READS IN THE DETAIL
+	# BOX when the pointer is over it — the boss's first card's as the draft's first card's.
+	var res2 := String(Classes.hero_config(String(m2["key"])).get("resource_name", "Mana"))
+	var block_read: Array = []
+	for meth in ["_stage_draft", "_stage_boss"]:
+		var t0: Array = Gate.hero_buttons(hd2, meth, 1)
+		var d0: Array = _detail(hd2)
+		if t0.is_empty() or d0.is_empty():
+			block_read.append([meth, "no tile or no detail box"])
+			continue
+		var nm0 := String(Gate.bound_args(t0[0], meth)[1])
+		var blk0 := Classes.computed_block(Classes.pool_ability(nm0), 0, res2)
+		(t0[0] as Button).emit_signal("mouse_entered")
+		block_read.append([nm0, String((d0[1] as Label).text) == nm0 and String((d0[2] as Label).text).contains(blk0)])
+	ok(block_read.size() == 2 and block_read.all(func(r): return typeof(r[1]) == TYPE_BOOL and bool(r[1])),
+		"§1a: the boss's first card is not drawn with its computed block, as a draft's card is (%s)" % [block_read])
 	mp2.call("_shut_hero_draft")
 	# UPGRADES: each choice names the card and the upgrade, says what the upgrade does, and what it does to THIS card.
+	# (BATCH LJ — the upgrade's row: each tile's name is *card: upgrade*, its text the upgrade's, its foot the move.)
 	_new_run()
 	var m3: Dictionary = {}
 	var card := ""
@@ -447,6 +519,10 @@ func _s1a_the_cap_across_offers() -> void:
 	_fill(m, 1)
 	_owe(m, ["draft", "boss"])
 	var mp := await _to_map()
+	# BATCH LJ §1 — THE LEDGER STATES THE COST BEFORE THE CHOICE: each undecided ability row reads it (once a card is
+	# staged, that row's state names what it benches), so it is read here, both rows undecided — on both.
+	var ledger := "Ability slots %d of %d  —  taking both means benching one" % [_run.ability_slots_used(m), _run.ability_slot_cap()]
+	var ledger_n: int = _texts(Gate.hero_draft(mp)).count(ledger)
 	_press(Gate.hero_draft(mp), "_stage_draft")
 	await Gate.frames(self, 1)
 	ok(Gate.bound_buttons(Gate.hero_draft(mp), "_open_drop_overlay").is_empty(),
@@ -456,8 +532,7 @@ func _s1a_the_cap_across_offers() -> void:
 	var steps: Array = Gate.bound_buttons(Gate.hero_draft(mp), "_open_drop_overlay")
 	ok(steps.size() == 1 and String(Gate.bound_args(steps[0], "_open_drop_overlay")[1]) == "ability",
 		"§1a: with one slot free and the draft's card staged, the boss's card does not ask the bench")
-	ok(_texts(Gate.hero_draft(mp)).has("Ability slots %d of %d  —  taking both means benching one" % [
-		_run.ability_slots_used(m), _run.ability_slot_cap()]), "§1a: the ledger does not say taking both costs a bench")
+	ok(ledger_n == 2, "§1a: the ledger does not say taking both costs a bench")
 	_press(Gate.hero_draft(mp), "_stage_draft_decline")
 	await Gate.frames(self, 1)
 	ok(Gate.bound_buttons(Gate.hero_draft(mp), "_open_drop_overlay").is_empty() \
@@ -553,7 +628,8 @@ func _s1a_held_back_and_shared() -> void:
 			says_wait = true
 	ok(says_wait and _texts(hd).has("nothing to take now — the pick stays owed"),
 		"§1a: the held-back offer does not say what it waits on and that the pick stays owed (%s)" % [_texts(hd)])
-	ok(_confirm(mp) != null and _confirm(mp).disabled and _confirm(mp).text == "Nothing to choose yet",
+	# BATCH LJ §1 — the Done, never disabled: nothing on the screen can be answered, so it counts nothing and reads "Done".
+	ok(_confirm(mp) != null and not _confirm(mp).disabled and _confirm(mp).text == "Done",
 		"§1a: a screen with nothing to take shows '%s'" % (_confirm(mp).text if _confirm(mp) != null else "no Confirm"))
 	mp.call("_shut_hero_draft")
 	# BESIDE A DRAFT: the draft confirms, the boss's pick stays owed and stored.
@@ -562,7 +638,7 @@ func _s1a_held_back_and_shared() -> void:
 	_press(Gate.hero_draft(mp2), "_stage_draft")
 	await Gate.frames(self, 1)
 	var c2: Button = _confirm(mp2)
-	ok(c2 != null and not c2.disabled and c2.text == "Confirm the draft",
+	ok(c2 != null and not c2.disabled and c2.text == "Done",
 		"§1a: the draft decided beside a held-back boss offer did not light the Confirm ('%s')" % (c2.text if c2 != null else ""))
 	if c2 != null:
 		c2.emit_signal("pressed")
@@ -582,9 +658,11 @@ func _s1a_held_back_and_shared() -> void:
 	ok(shared, "§1a: the premise — %s in both live offers" % x)
 	mp3.call("_stage_draft", 0, x)
 	await Gate.frames(self, 1)
+	# BATCH LJ §1 — the boss's tile for it is drawn disabled, its foot saying where it was chosen.
 	var dead := false
-	for b in _all(Gate.hero_draft(mp3), "Button"):
-		if (b as Button).disabled and String((b as Button).text) == "%s  — chosen from the elite" % x:
+	for b in _bound_any(Gate.hero_draft(mp3), ["_stage_boss"]):
+		if (b as Button).disabled and Gate.bound_args(b, "_stage_boss") == [0, x] \
+				and _all(b, "Label").any(func(l): return String((l as Label).text) == "chosen from the elite"):
 			dead = true
 	ok(dead and Gate.bound_button(Gate.hero_draft(mp3), "_stage_boss", [0, x]) == null,
 		"§1a: the boss's copy of %s is pressable while the draft's is staged" % x)
@@ -596,36 +674,111 @@ func _s1a_held_back_and_shared() -> void:
 
 # ── §1b — THE LONGEST SCREEN, MEASURED ──────────────────────────────────────────────────────
 
+# BATCH LJ §1 — RE-MEASURED ON THE ROWS. The four-column screen's panels and scrollers are gone; what is measured is what
+# the one picks screen draws: every control of it inside 1280 × 720 (`inside`); every tile (meta `pick_tile`) at the size
+# it declares (`grew`) and at most three a row (`widest_row`, by the tiles' top edge); the rows' parts — each row's box
+# (meta `pick_row`), its tiles and its action buttons — spanning `span` px and ending at `lowest`; the Done and the pager
+# below every row part and over none (`clear`); no scroller at all (`scrollers`); and the detail box's body text
+# (`detail`) 258 px at font 11, with every tile hovered in turn and the tallest card's text read whole inside the box
+# (`tallest`, `fits`). A Label is read by the text it draws, not by its box: a Label's box is clamped up to its text's
+# minimum and is never shrunk after, so a tile's description — sized before it wraps — keeps a box hundreds of px tall
+# while it draws its three lines; what it draws ends at its minimum height at its own width, less its style's foot.
+# Every tile measured on every screen is counted into `_tiles_measured`, and one that is not drawn at the size it
+# declares into `_tiles_grown`, for the one verdict after the last screen.
+var _tiles_measured := 0
+var _tiles_grown: Array = []
+
+
+func _drawn_rect(c: Control) -> Rect2:
+	var r := c.get_global_rect()
+	if c is Label:
+		var lb: Label = c
+		var sb: StyleBox = lb.get_theme_stylebox("normal")
+		var drawn: float = lb.get_minimum_size().y - (sb.get_margin(SIDE_BOTTOM) if sb != null else 0.0)
+		r = Rect2(r.position, Vector2(r.size.x, minf(r.size.y, drawn)))
+	return r
+
+
 func _measure(mp: Node, label: String) -> Dictionary:
 	var hd: Node = Gate.hero_draft(mp)
-	var out := {"label": label, "panels": 0, "inside": true, "grew": false, "bars_ok": true, "span": 0.0,
-		"lowest": 0.0, "scrollers": []}
+	var out := {"label": label, "rows": 0, "tiles": 0, "tile_rows": 0, "widest_row": 0, "inside": hd != null, "grew": false,
+		"span": 0.0, "lowest": 0.0, "scrollers": 0, "clear": hd != null, "detail": "", "tallest": 0.0, "box": 0.0,
+		"fits": hd != null, "astray": []}
+	if hd == null:
+		return out
+	for c in _all(hd, "Control"):
+		if c == hd or not (c as Control).is_visible_in_tree():
+			continue
+		var r := _drawn_rect(c)
+		if r.position.x < -0.5 or r.end.x > 1280.5 or r.position.y < -0.5 or r.end.y > 720.5:
+			out["inside"] = false
+			(out["astray"] as Array).append("off-screen %s '%s' drawn %s (box %s)" % [c.get_class(), String(c.get("text")).left(24), r,
+				(c as Control).get_global_rect()])
+	var parts: Array = _with_meta(hd, "pick_row") + _with_meta(hd, "pick_tile") \
+		+ _bound_any(hd, ["_open_drop_overlay", "_stage_spend", "_stage_draft_decline", "_stage_draft_rune"])
 	var lo := 1280.0
 	var hi := 0.0
-	for p in _all(hd, "PanelContainer"):
-		var pc: PanelContainer = p
-		var r := pc.get_global_rect()
-		out["panels"] += 1
-		lo = minf(lo, r.position.x)
-		hi = maxf(hi, r.end.x)
-		out["lowest"] = maxf(float(out["lowest"]), r.end.y)
-		if r.position.x < 0 or r.end.x > 1280 or r.position.y < 0 or r.end.y > 652:
-			out["inside"] = false
-		if absf(pc.size.y - pc.custom_minimum_size.y) > 0.5:
-			out["grew"] = true
+	for p in parts:
+		var r2 := (p as Control).get_global_rect()
+		lo = minf(lo, r2.position.x)
+		hi = maxf(hi, r2.end.x)
+		out["lowest"] = maxf(float(out["lowest"]), r2.end.y)
 	out["span"] = hi - lo
-	for sc in _all(hd, "ScrollContainer"):
-		var s: ScrollContainer = sc
-		var content: float = (s.get_child(0) as Control).get_combined_minimum_size().y
-		var bar: bool = s.get_v_scroll_bar().visible
-		(out["scrollers"] as Array).append([int(round(content)), int(s.size.y), bar])
-		if bar != (content > s.size.y + 0.5):
-			out["bars_ok"] = false
+	out["rows"] = _with_meta(hd, "pick_row").size()
+	var per_y := {}
+	for t in _with_meta(hd, "pick_tile"):
+		var tc: Control = t
+		out["tiles"] += 1
+		_tiles_measured += 1
+		if not tc.size.is_equal_approx(tc.custom_minimum_size):
+			out["grew"] = true
+			_tiles_grown.append("'%s' drawn %s of %s declared (its minimum %s)" % [String(tc.get_meta("pick_tile")), tc.size,
+				tc.custom_minimum_size, tc.get_combined_minimum_size()])
+		var ky := int(round(tc.get_global_rect().position.y))
+		per_y[ky] = int(per_y.get(ky, 0)) + 1
+	out["tile_rows"] = per_y.size()
+	for ky2 in per_y:
+		out["widest_row"] = maxi(int(out["widest_row"]), int(per_y[ky2]))
+	out["scrollers"] = _all(hd, "ScrollContainer").size()
+	for b in _bound_any(hd, ["_confirm_hero_draft", "_picks_turn"]):
+		var rb := (b as Control).get_global_rect()
+		if rb.position.y < float(out["lowest"]):
+			out["clear"] = false
+			(out["astray"] as Array).append("'%s' above the rows' foot %s" % [String((b as Button).text), rb])
+		for p2 in parts:
+			if rb.intersects((p2 as Control).get_global_rect()):
+				out["clear"] = false
+				(out["astray"] as Array).append("'%s' over a row part %s" % [String((b as Button).text), rb])
+	var d: Array = _detail(hd)
+	if d.is_empty():
+		out["detail"] = "no detail box"
+		out["fits"] = false
+		return out
+	var body: Label = d[2]
+	out["detail"] = "%d px at font %d" % [int(round(body.size.x)), body.get_theme_font_size("font_size")]
+	out["box"] = (d[0] as Control).size.y
+	for t2 in _with_meta(hd, "pick_tile"):
+		(t2 as Button).emit_signal("mouse_entered")
+		var foot: float = body.position.y + body.get_minimum_size().y
+		out["tallest"] = maxf(float(out["tallest"]), foot)
+		if foot > (d[0] as Control).size.y + 0.5:
+			out["fits"] = false
 	return out
 
 
+# The verdicts every measured screen owes (`_measure`'s keys), said once for the nine single-hero cases and the pages.
+func _measured_ok(r: Dictionary) -> void:
+	ok(bool(r["inside"]) and bool(r["clear"]),
+		"§1b (%s): a part of the screen runs off its 1280 × 720, or a row runs under the Done or the pager (lowest %.0f): %s" % [
+			r["label"], r["lowest"], (r["astray"] as Array).slice(0, 6)])
+	ok(int(r["scrollers"]) == 0, "§1b (%s): the screen scrolls — %d scroller(s); its rows page, they never scroll" % [r["label"], r["scrollers"]])
+	ok(int(r["tiles"]) > 0 and bool(r["fits"]) and String(r["detail"]) == "258 px at font 11",
+		"§1b (%s): the detail box's text is not 258 px at font 11, or a card hovered runs past the box (%s, tallest %.0f of %.0f)" % [
+			r["label"], r["detail"], r["tallest"], r["box"]])
+
+
 func _s1b_the_longest() -> void:
-	print("\n§1b — the longest screen: four sections at the cap with both benches; one to four sections, with and without a bench")
+	print("\n§1b — the longest screen: four rows at the cap with both benches; one to four rows, with and without a bench; every hero at the cap, paged")
 	# One to four kinds, with and without a bench: an ability offer at the cap draws its bench step once
 	# its card is staged, so "with a bench" stages every ability offer on the screen.
 	var cases := [["one: an upgrade", ["upgrade"], false], ["one: the draft", ["draft"], false],
@@ -653,21 +806,92 @@ func _s1b_the_longest() -> void:
 				"§1b (%s): the premise — a bench step drawn for each of the %d offers staged" % [c[0], staged])
 		var r := _measure(mp, String(c[0]))
 		rows.append(r)
-		ok(bool(r["inside"]) and not bool(r["grew"]),
-			"§1b (%s): a panel runs off the screen or past the Confirm, or outgrew what it declares (lowest %.0f)" % [c[0], r["lowest"]])
-		ok(bool(r["bars_ok"]), "§1b (%s): a scroller's bar does not show exactly when its text outgrows it: %s" % [c[0], r["scrollers"]])
-		for meth in ["_confirm_hero_draft", "_close_hero_draft"]:
+		_measured_ok(r)
+		# BATCH LJ §1 — there is no Later: the Done is the one way out of the screen (the pager, where there is one, below).
+		for meth in ["_confirm_hero_draft"]:
 			var bs: Array = Gate.bound_buttons(Gate.hero_draft(mp), meth)
 			var b: Button = bs[0] if not bs.is_empty() else _confirm(mp)
 			ok(b != null and not _in_scroller(b), "§1b (%s): %s is missing or inside a scroller" % [c[0], meth])
 		mp.call("_shut_hero_draft")
 		await Gate.frames(self, 1)
+	# THE LONGEST OF ALL — BATCH LJ §1: EVERY HERO OWING ALL FOUR AT THE CAP, BOTH BENCHES. Sixteen rows outgrow a page, so
+	# the screen PAGES (`_picks_turn`): at most five rows a page and a hero's rows never split across two, so four pages of
+	# four. Every page is measured as above, the pager is pressed through to the last, and every row is met once.
+	_new_run()
+	for pm in _run.party:
+		_fill(pm, 0)
+		_owe(pm, KINDS)
+	var mpp := await _to_map()
+	for i in _run.party.size():
+		var dc: Array = _run.draft_choice(_run.party[i])
+		var bc: Array = _run.ability_choice(_run.party[i]).filter(func(n): return dc.is_empty() or String(n) != String(dc[0]))
+		if not dc.is_empty():
+			mpp.call("_stage_draft", i, String(dc[0]))
+		if not bc.is_empty():
+			mpp.call("_stage_boss", i, String(bc[0]))
+	await Gate.frames(self, 2)
+	# A stage redraws the screen on the staged hero's page; back to the first page by its own ◀ before the walk.
+	for guard0 in 8:
+		var back_btn: Array = Gate.bound_buttons(Gate.hero_draft(mpp), "_picks_turn").filter(
+			func(pb): return Gate.bound_args(pb, "_picks_turn") == [-1])
+		if back_btn.is_empty():
+			break
+		(back_btn[0] as Button).emit_signal("pressed")
+		await Gate.frames(self, 2)
+	var met: Array = []
+	var page_rows: Array = []
+	var page_heroes: Array = []
+	for guard in 8:
+		var hdp: Node = Gate.hero_draft(mpp)
+		if hdp == null:
+			break
+		var here: Array = _metas(hdp, "pick_row")
+		met.append_array(here)
+		page_rows.append(here.size())
+		var hs := {}
+		for rr in here:
+			hs[String(rr).get_slice(":", 0)] = true
+		page_heroes.append(hs.keys())
+		var rp := _measure(mpp, "every hero at the cap, page %d" % page_rows.size())
+		rows.append(rp)
+		_measured_ok(rp)
+		ok(int(rp["widest_row"]) <= 3 and int(rp["tile_rows"]) == here.size(),
+			"§1b (%s): a row drew no tile, or more than three (%d rows of tiles for %d rows, widest %d)" % [
+				rp["label"], rp["tile_rows"], here.size(), rp["widest_row"]])
+		var pager: Array = _bound_any(hdp, ["_picks_turn"])
+		ok(pager.size() == 2 and not pager.any(func(pb): return _in_scroller(pb)),
+			"§1b (%s): %s is missing or inside a scroller" % [rp["label"], "_picks_turn"])
+		var fwd: Array = Gate.bound_buttons(hdp, "_picks_turn").filter(func(pb): return Gate.bound_args(pb, "_picks_turn") == [1])
+		if fwd.is_empty():
+			break
+		(fwd[0] as Button).emit_signal("pressed")
+		await Gate.frames(self, 2)
+	var want_rows: Array = []
+	for i in _run.party.size():
+		for k in KINDS:
+			want_rows.append("%d:%s" % [i, k])
+	var heroes_seen: Array = []
+	for ph in page_heroes:
+		heroes_seen.append_array(ph)
+	ok(met == want_rows and page_rows.size() == 4 and page_rows.all(func(n): return int(n) <= 5)
+			and heroes_seen.size() == _run.party.size(),
+		"§1b: sixteen rows did not page by whole heroes, at most five a page, each row met once (pages %s, heroes a page %s, rows met %s)" % [
+			page_rows, page_heroes, met])
+	mpp.call("_shut_hero_draft")
+	await Gate.frames(self, 1)
+	# EVERY TILE ON EVERY SCREEN MEASURED IS DRAWN AT THE 214 × 104 IT DECLARES — one verdict, so one cause reds once.
+	print("    CHECKED %d tiles on %d screens for the size each declares: %d drawn otherwise" % [_tiles_measured, rows.size(), _tiles_grown.size()])
+	ok(_tiles_measured > 0 and _tiles_grown.is_empty(),
+		"§1b: a tile outgrew what it declares — %d of %d tiles on %d screens, e.g. %s" % [_tiles_grown.size(), _tiles_measured,
+			rows.size(), _tiles_grown.slice(0, 3)])
 	for r2 in rows:
-		print("    %-32s %d panels, %4.0f px wide, lowest y %3.0f; scrollers [content, viewport, bar] %s" % [
-			r2["label"], r2["panels"], r2["span"], r2["lowest"], r2["scrollers"]])
-	var four: Dictionary = rows[rows.size() - 1]
-	ok(int(four["panels"]) == 3 and float(four["span"]) <= 1280.0 and (four["scrollers"] as Array).size() == 4,
-		"§1b: the longest screen is not three sections, four columns, inside 1280 px (%s)" % [four])
+		print("    %-36s %d rows, %2d tiles (widest row %d), %4.0f px wide, lowest y %3.0f; scrollers %d; detail %s, tallest card %3.0f of %3.0f" % [
+			r2["label"], r2["rows"], r2["tiles"], r2["widest_row"], r2["span"], r2["lowest"], r2["scrollers"], r2["detail"],
+			r2["tallest"], r2["box"]])
+	var four: Dictionary = rows[cases.size() - 1]
+	ok(String(four["label"]) == "four at the cap, both benches" and int(four["rows"]) == 4 and int(four["tile_rows"]) == 4
+			and int(four["widest_row"]) <= 3 and float(four["span"]) <= 1280.0 and int(four["scrollers"]) == 0,
+		"§1b: the longest screen is not four rows of at most three tiles, inside 1280 px, with nothing scrolling (%s)" % [four])
 	# THE EMPTIEST: an upgrade with nothing left — every id he could be offered already his.
 	_new_run()
 	var e: Dictionary = _run.party[0]
@@ -683,9 +907,10 @@ func _s1b_the_longest() -> void:
 	# RE-POINTED BY BATCH IE §5 (ruled at IE §0.3): an offer with nothing left at all cannot refill, so it
 	# is SPENT, in the cache's words, rather than left owed — the screen says so and offers Let it go;
 	# the Confirm waits on that one decision. `check_ie` §5 drives the spend to the card.
+	# BATCH LJ §1 — the Done waits on that decision by counting it ("Done — 0 of 1 chosen"), never by refusing to press.
 	ok(tx.has(mpe.get("UPGRADE_SPENT_NOTE")) and not tx.has("nothing to take now — the pick stays owed")
 			and Gate.bound_buttons(Gate.hero_draft(mpe), "_stage_spend").size() == 1
-			and _confirm(mpe) != null and _confirm(mpe).disabled and _confirm(mpe).text == "One choice still to make",
+			and _confirm(mpe) != null and not _confirm(mpe).disabled and _confirm(mpe).text == "Done — 0 of 1 chosen",
 		"§1b: the emptiest screen does not say its pick is spent and offer Let it go (%s)" % [tx])
 	mpe.call("_shut_hero_draft")
 
@@ -715,7 +940,8 @@ func _s1c_the_helper() -> void:
 	var b: Dictionary = await Gate.answer_hero_draft(self, mpr, true)
 	ok(bool(b["confirmed"]) and bool(b["let_go"]) and _run.pick_owed(r, "rune") == 0,
 		"§1c: the helper did not let an empty cache go: %s" % [b])
-	# A BOSS OFFER HELD BACK WHOLE: the helper presses nothing there, and says it could not confirm.
+	# A BOSS OFFER HELD BACK WHOLE: the helper presses nothing there, and says it could not confirm. BATCH LJ §1 — the
+	# Done is always pressable, so the helper presses it: nothing on the offer is pressed and the pick stays owed and stored.
 	_new_run()
 	var h: Dictionary = _run.party[2]
 	h["bm_candidates"] = [Classes.draft_pool("cleric").filter(func(n): return Classes.engine_read(String(n)) != "").slice(0, 3)]
@@ -724,15 +950,16 @@ func _s1c_the_helper() -> void:
 		(e as Dictionary)["equipped"] = false
 	var mph := await _to_map()
 	var c: Dictionary = await Gate.answer_hero_draft(self, mph, true)
-	ok(not bool(c["confirmed"]) and String(c["boss"]) == "" and _run.pick_owed(h, "ability") == 1,
-		"§1c: the helper pressed something on a screen with nothing to take: %s" % [c])
+	ok(bool(c["confirmed"]) and String(c["boss"]) == "" and String(c["boss_bench"]) == "" and not bool(c["boss_let_go"])
+			and _run.pick_owed(h, "ability") == 1 and (h["bm_candidates"] as Array).size() == 1 and Gate.hero_draft(mph) == null,
+		"§1c: the helper pressed something on a screen with nothing to take, or its Done did not leave the pick owed: %s" % [c])
 	mph.call("_shut_hero_draft")
 	var cen: Dictionary = Gate.draft_census
 	print("    the helper's census, by shape: %s" % [cen])
 	ok(int(cen.get("draft + boss + upgrade + rune", 0)) == 2 and int(cen.get("at the cap, both offers benched", 0)) == 1
 			and int(cen.get("at the cap, a card benched", 0)) == 2 and int(cen.get("rune", 0)) == 1
 			and int(cen.get("an empty cache let go", 0)) == 1 and int(cen.get("boss", 0)) == 1
-			and int(cen.get("NOT CONFIRMED", 0)) == 1 and int(cen.get("screens", 0)) == 4,
+			and not cen.has("NOT CONFIRMED") and int(cen.get("screens", 0)) == 4,
 		"§1c: the helper's census did not count the longest, the emptiest and the held-back by shape: %s" % [cen])
 	Gate.draft_census = {}
 
@@ -763,7 +990,8 @@ func _s2_the_words() -> void:
 				tn.append(kn[1])
 		var want_title: String = "THE DRAFT" if kinds.has("draft") else (String(tn[0]) if tn.size() == 1
 			else "%s AND %s" % [", ".join(tn.slice(0, tn.size() - 1)), tn[tn.size() - 1]])
-		ok(t == "%s — %s" % [want_title, who], "§2 %s: the title reads '%s'" % [kinds, t])
+		# BATCH LJ §1 — the one picks screen's title is the kinds alone: the screen is every hero's, so it names no hero.
+		ok(t == want_title and not t.contains(who), "§2 %s: the title reads '%s'" % [kinds, t])
 		seen_titles[want_title] = true
 		# The owed line: what he is owed, as one sentence, then the one tail.
 		var items: Array = []
@@ -777,14 +1005,15 @@ func _s2_the_words() -> void:
 		if kinds.has("rune"):
 			items.append(nouns["rune"])
 		var said: String = items[0] if items.size() == 1 else "%s and %s" % [", ".join(items.slice(0, items.size() - 1)), items[items.size() - 1]]
-		var want_line := "%s. Decide, then confirm." % (said.substr(0, 1).to_upper() + said.substr(1))
+		# BATCH LJ §1 — THE TAIL IS NEW: one click picks a card, and whatever is left waits on the map.
+		var want_line := "%s. One click picks a card; whatever you leave waits on the map." % (said.substr(0, 1).to_upper() + said.substr(1))
 		ok(line == want_line and not line.contains("\n") and line.count(".") == 2,
 			"§2 %s: the owed line reads '%s', not one sentence and the tail ('%s')" % [kinds, line, want_line])
-		# The counter: words to four, no parenthesis; then the Confirm says the title's noun.
+		# The counter: words to four, no parenthesis; then the Confirm says the title's noun. BATCH LJ §1 — the counter is
+		# the Done's own face, "Done — n of m chosen", and the Done is pressable whatever it counts.
 		var n := kinds.size()
-		var words := ["One", "Two", "Three", "Four"]
 		var cf: Button = _confirm(mp)
-		ok(cf != null and cf.disabled and cf.text == "%s choice%s still to make" % [words[n - 1], "" if n == 1 else "s"]
+		ok(cf != null and not cf.disabled and cf.text == "Done — 0 of %d chosen" % n
 				and not cf.text.contains("(") and not cf.text.contains(")"),
 			"§2 %s: the counter reads '%s'" % [kinds, cf.text if cf != null else ""])
 		var a: Dictionary = await Gate.answer_hero_draft(self, mp, true)
@@ -799,11 +1028,15 @@ func _s2_the_words() -> void:
 	for meth in ["_stage_draft", "_stage_boss", "_stage_upgrade", "_stage_draft_rune"]:
 		_press(Gate.hero_draft(mp2), meth)
 		await Gate.frames(self, 1)
+	# BATCH LJ §1 — every row decided, the Done drops its counter: "Done", no noun, so it names nothing it could misname.
 	var cf2: Button = _confirm(mp2)
-	ok(cf2 != null and not cf2.disabled and cf2.text == "Confirm the draft", "§2: the decided Confirm reads '%s'" % (cf2.text if cf2 != null else ""))
+	ok(cf2 != null and not cf2.disabled and cf2.text == "Done", "§2: the decided Confirm reads '%s'" % (cf2.text if cf2 != null else ""))
+	# BATCH LJ §1 — THE HEADS ARE GONE WITH THE SECTIONS; each row names its kind where they stood — New ability, Upgrade,
+	# Rune — beside its door.
 	var heads: Array = _texts(Gate.hero_draft(mp2))
-	ok(heads.has("ABILITIES") and heads.has("UPGRADES") and heads.has("RUNES"),
-		"§2: the section heads are not ABILITIES, UPGRADES and RUNES")
+	ok(heads.has("New ability · from the elite") and heads.has("New ability · from the zone boss")
+			and heads.has("Upgrade · from the mini-boss") and heads.has("Rune · from the cache"),
+		"§2: the rows do not name their kinds — New ability, Upgrade, Rune — where the heads ABILITIES, UPGRADES and RUNES stood")
 	mp2.call("_shut_hero_draft")
 	# THE UPGRADE AND THE CACHE: the Confirm says that noun, never the draft's.
 	_new_run()
@@ -814,7 +1047,8 @@ func _s2_the_words() -> void:
 	await Gate.frames(self, 1)
 	_press(Gate.hero_draft(mp3), "_stage_draft_rune")
 	await Gate.frames(self, 1)
-	ok(_confirm(mp3) != null and _confirm(mp3).text == "Confirm the upgrade and the cache",
+	# BATCH LJ §1 — the Done names no noun, so it never says the draft's: decided, it reads "Done".
+	ok(_confirm(mp3) != null and _confirm(mp3).text == "Done",
 		"§2: an upgrade-and-cache screen's Confirm reads '%s'" % (_confirm(mp3).text if _confirm(mp3) != null else ""))
 	mp3.call("_shut_hero_draft")
 	# THE HOUSE WORD FOR AN UPGRADE IS THE GAME's OWN: the victory card and the corner's tooltip say it.
@@ -869,13 +1103,16 @@ func _s3a_the_sweep() -> void:
 	print("    per script [◆, ↑] including comments: %s" % [census])
 	print("    in code, comments stripped — ◆: %d line(s), ↑: %d line(s); data files carrying either: %s" % [
 		code_diamonds.size(), code_arrows.size(), data_hits])
-	# EVERY ◆ LEFT IN THE GAME's CODE IS A PENDING PICK's BADGE — one line for each of the four kinds.
+	# EVERY ◆ LEFT IN THE GAME's CODE IS A PENDING PICK's BADGE — one line for each of the four kinds. BATCH LJ §3 — THE
+	# FOUR BADGES ARE GONE WITH THE FOUR KINDS' SEPARATE DOORS: ◆ is the face of the card's one door to the decision, its
+	# Choose button, counting what waits — one line, and nothing else in the game's code draws it.
 	var stray: Array = code_diamonds.filter(func(l):
-		return not RegEx.create_from_string("^map_screen\\.gd: badges\\.append\\(\"◆ %d (ability|draft|upgrade|rune)\" % owed_[a-z]+\\)$").search(String(l)))
-	ok(code_diamonds.size() == 4 and stray.is_empty(), "§3a: ◆ is drawn for something that is not a pick's badge: %s" % [stray if not stray.is_empty() else code_diamonds])
+		return not RegEx.create_from_string("^map_screen\\.gd: pick_btn\\.text = \"◆ Choose — %d waiting\" % owed_n$").search(String(l)))
+	ok(code_diamonds.size() == 1 and stray.is_empty(), "§3a: ◆ is drawn for something that is not the card's Choose: %s" % [stray if not stray.is_empty() else code_diamonds])
 	# ↑ IS DRAWN AT THE FOUR UPGRADE SURFACES AND NOWHERE ELSE (a fifth line is the preview's arrow, →, not ↑):
 	# the battle button, the Blacksmith's offer, and on the map the card's corner and — since IH §5, where the
-	# hero sheet's chip carried it until IH §3 — the Kit panel's row.
+	# hero sheet's chip carried it until IH §3 — the Kit panel's row. BATCH LJ §2 — the Kit panel is the hero window's
+	# Abilities tab, and its tile's name reads the mark through `_upgraded_mark`, the same one line of map_screen.gd.
 	var where := {"battle.gd": 0, "blacksmith_screen.gd": 0, "map_screen.gd": 0}
 	var want_where := {"battle.gd": 1, "blacksmith_screen.gd": 1, "map_screen.gd": 2}
 	var other: Array = []
@@ -896,7 +1133,7 @@ func _s3a_the_sweep() -> void:
 	var star_lines := {
 		"rune mark — the battle's rune chip": "^battle\\.gd: const RUNE_CHIP_TAG := \"✦\"$",
 		"rune count — the kit preview's prose": "^kit_preview\\.gd: _line\\(\"   ✦ %d held, not worn",
-		"rune count — the nameplate": "^map_screen\\.gd: mark\\.text = \"✦ %d\" % waiting$",
+		"rune count — the card's held label": "^map_screen\\.gd: held_lbl\\.text = \"✦ %d held, not worn\" % waiting$",
 		"rune count — the bag's crest runes": "^map_screen\\.gd: \"  ✦ %d\" % crest_waiting if crest_waiting > 0",
 	}
 	var met := {}
@@ -916,8 +1153,9 @@ func _s3a_the_sweep() -> void:
 	# BATCH II §0.4 — ○ IS THE FOURTH GLYPH: A THING YOU WEAR IS PAYING NOTHING. It marks the way in to the thing that
 	# wants attention, as ◆ does a card — the Runes button for a slotted core rune that sits out (HC §5's tell, moved
 	# onto it at IH §2), and the card's rune slot for a worn rune that sits out (GX §1's marker) — and nothing else.
+	# BATCH LJ §3 — the Runes button and the Kit button are one Loadout button, and HC §5's tell rides it.
 	var circle_lines := {
-		"the Runes button — a core rune he wears pays nothing": "^map_screen\\.gd: b\\.text = \\(\"○ \" if note != \"\" else \"\"\\) \\+ \"Runes %d/%d\" % \\[worn, slots\\]$",
+		"the Loadout button — a core rune he wears pays nothing": "^map_screen\\.gd: b\\.text = \\(\"○ \" if note != \"\" else \"\"\\) \\+ \"Loadout\"$",
 		"a rune slot — a rune he wears pays nothing": "^map_screen\\.gd: slot_btn\\.text = \"○ %s\" % String\\(rune\\[\"name\"\\]\\)$",
 	}
 	var met_c := {}
@@ -941,7 +1179,7 @@ func _s3a_the_sweep() -> void:
 # ── §3b — EACH SURFACE APART ────────────────────────────────────────────────────────────────
 
 func _s3b_each_surface() -> void:
-	print("\n§3b — a held upgrade reads ↑ on the button, the Kit panel's row, the Blacksmith and the corner; a pick ◆; a held rune ✦")
+	print("\n§3b — a held upgrade reads ↑ on the button, the hero window's tile, the Blacksmith and the corner; a pick ◆; a held rune ✦")
 	# THE BATTLE BUTTON: the Cleric's basic carries Honed; his other buttons carry nothing.
 	var s: Node = await _board(["warden", "pyromancer", "inquisitor", "mystic"],
 		{2: {"upgrades": [{"ability": "Smite", "id": "up_damage"}]}})
@@ -974,7 +1212,9 @@ func _s3b_each_surface() -> void:
 	await _clear(s)
 	# THE KIT PANEL's ROW — BATCH IH §5: the hero sheet's chip carried ↑ until IH §3 took the cards off
 	# the sheet; the row that names the card on the Kit panel carries it now, and its hover names the
-	# upgrade that landed, as the battle button's does.
+	# upgrade that landed, as the battle button's does. BATCH LJ §2 — the Kit panel is the hero window's Abilities tab: the
+	# card is a tile (meta `hero_tile`) whose name reads ↑ Smite, and the hover is the tile's, its last line of names
+	# (`Run.ability_hover`) naming the upgrade.
 	_new_run()
 	_run.party[2]["upgrades"] = [{"ability": "Smite", "id": "up_damage"}]
 	change_scene_to_file("res://scenes/map.tscn")
@@ -987,10 +1227,15 @@ func _s3b_each_surface() -> void:
 	var chip: Array = kit.filter(func(t): return String(t).begins_with(ARROW + " Smite"))
 	ok(chip.size() == 1 and not kit.any(func(t): return String(t).contains(DIAMOND)),
 		"§3b: the Kit panel's row does not read ↑ Smite, or the panel draws ◆: %s" % [chip])
+	var hovered := 0
 	for l in kit_labels:
 		if String((l as Label).text).begins_with(ARROW + " Smite"):
-			ok(String((l as Label).tooltip_text).ends_with(String(_run.upgrade_name("up_damage"))),
-				"§3b: the Kit panel's ↑ Smite row does not name its upgrade on its hover: '%s'" % (l as Label).tooltip_text)
+			var tile: Control = (l as Label).get_parent() as Control
+			var tip: String = String(tile.tooltip_text) if tile != null and tile.has_meta("hero_tile") else ""
+			hovered += 1
+			ok(tip.split("\n").has(String(_run.upgrade_name("up_damage"))),
+				"§3b: the Kit panel's ↑ Smite row does not name its upgrade on its hover: '%s'" % tip)
+	ok(hovered == 1, "§3b: CHECKED %d of 1 ↑ Smite tile's hover" % hovered)
 	# THE BLACKSMITH's OFFER.
 	_new_run()
 	change_scene_to_file("res://scenes/blacksmith.tscn")
@@ -1020,8 +1265,15 @@ func _s3b_each_surface() -> void:
 	var mark: Array = all.filter(func(t): return String(t).begins_with("✦ "))
 	var mixed: Array = all.filter(func(t):
 		return int(String(t).contains(ARROW)) + int(String(t).contains(DIAMOND)) + int(String(t).contains("✦")) > 1)
-	ok(corner == [ARROW + "2"] and badge == [DIAMOND + " 1 upgrade"] and mark == ["✦ 1"] and mixed.is_empty(),
-		"§3b: the map reads corner %s, badge %s, mark %s (mixed %s) — want ↑2, ◆ 1 upgrade and ✦ 1, each alone" % [corner, badge, mark, mixed])
+	# BATCH LJ §3 — the pick's ◆ is the Mage's Choose button, its hover naming the kind; the held rune's ✦ is the
+	# Hunter's label, its words on its face.
+	var ch: Array = _all(mp, "Button").filter(func(b): return ((b as Button).has_meta("choose_button")
+		and Gate.bound_args(b, "_open_hero_draft") == [1]))
+	var ch_tip: String = String((ch[0] as Button).tooltip_text) if ch.size() == 1 else ""
+	ok(corner == [ARROW + "2"] and badge == [DIAMOND + " Choose — 1 waiting"] and ch_tip.contains("1 ability upgrade")
+			and mark == ["✦ 1 held, not worn"] and mixed.is_empty(),
+		"§3b: the map reads corner %s, badge %s, mark %s (mixed %s) — want ↑2, ◆ Choose — 1 waiting naming 1 ability upgrade on its hover ('%s'), and ✦ 1 held, not worn, each alone" % [
+			corner, badge, mark, mixed, ch_tip])
 	print("    the map: %s, %s, %s; the corner's 40 px holds ↑12 (IC §3a measured it)" % [corner, badge, mark])
 
 
@@ -1224,42 +1476,54 @@ func _s4b_mirrorbound() -> void:
 
 
 # ── §4c — THE KIT BUTTON IS INSIDE ITS CARD ──────────────────────────────────────────────────
+# BATCH LJ §3 — KIT AND RUNES ARE ONE LOADOUT BUTTON (meta `loadout_button`, bound `_open_loadout_panel`), at the card's
+# bottom-right on the Choose row. Its widest face is "○ Loadout" — HC §5's tell, a slotted core rune that sits out (the
+# Hunter wearing the pack's and Lethal Aim's, `check_hc` §4's arm) — and every card owes a pick so every card draws its
+# Choose beside it. The card's three rune slots (bound `_open_rune_panel`) are its other door to his runes, and they
+# stand inside the card, clear of both. The Runes button is GONE with nothing in its place: that arm is INVERTED.
 
 func _s4c_the_kit_button() -> void:
-	print("\n§4c — the map card's Kit button inside its card, at its widest face")
+	print("\n§4c — the map card's Loadout button inside its card, at its widest face, beside Choose and under the rune slots")
 	_new_run()
 	_run.zone_bosses_cleared = 3
 	var m: Dictionary = _run.party[0]
 	_fill(m, 0)
-	_owe(_run.party[1], ["upgrade"])
+	for pm in _run.party:
+		_owe(pm, ["upgrade"])
+	_run.party[3]["engines"] = [_eng("pack"), _eng("lethal_aim")]
 	var mp := await _to_map()
 	if Gate.hero_draft(mp) != null:
 		mp.call("_close_hero_draft")
 		await Gate.frames(self, 2)
 	var faces: Array = []
+	var slots_met := 0
 	for i in _run.party.size():
 		var card := Rect2(Vector2(8.0, 84.0 + i * 158.0), Vector2(300.0, 152.0))
 		var kit: Button = Gate.bound_button(mp, "_open_loadout_panel", [i])
-		ok(kit != null, "§4c: card %d draws no Kit button" % i)
+		ok(kit != null and kit.has_meta("loadout_button") and int(kit.get_meta("loadout_button")) == i,
+			"§4c: card %d draws no Loadout button" % i)
 		if kit == null:
 			continue
 		faces.append(kit.text)
-		ok(card.encloses(kit.get_global_rect()), "§4c: card %d's Kit button %s runs past its card %s" % [i, kit.get_global_rect(), card])
+		ok(card.encloses(kit.get_global_rect()), "§4c: card %d's Loadout button %s runs past its card %s" % [i, kit.get_global_rect(), card])
 		var choose: Button = Gate.bound_button(mp, "_open_hero_draft", [i])
-		if choose != null:
-			ok(not choose.get_global_rect().intersects(kit.get_global_rect()), "§4c: card %d's CHOOSE lies over its Kit button" % i)
-		# BATCH IH §2 — the Runes button took the core-rune line's room on this row: inside the card, and
-		# over neither Kit nor CHOOSE.
-		var rb: Button = null
-		for b in Gate.bound_buttons(mp, "_open_rune_panel"):
-			if (b as Button).has_meta("runes_button") and int((b as Button).get_meta("runes_button")) == i:
-				rb = b
-		ok(rb != null and card.encloses(rb.get_global_rect()) and not rb.get_global_rect().intersects(kit.get_global_rect())
-				and (choose == null or not rb.get_global_rect().intersects(choose.get_global_rect())),
-			"§4c: card %d's Runes button runs past its card or lies over Kit or CHOOSE (%s)" % [i,
-				rb.get_global_rect() if rb != null else "none"])
-	ok(faces.has("Kit 10/10"), "§4c: the premise — a card at its widest face, Kit 10/10 (%s)" % [faces])
-	print("    the Kit faces %s, each inside its card" % [faces])
+		ok(choose != null and card.encloses(choose.get_global_rect()) and not choose.get_global_rect().intersects(kit.get_global_rect()),
+			"§4c: card %d's CHOOSE is missing, runs past its card, or lies over its Loadout button (%s)" % [i,
+				choose.get_global_rect() if choose != null else "none"])
+		# The card's rune slots: three, inside the card, over neither Loadout nor CHOOSE.
+		var slots: Array = _bound_any(mp, ["_open_rune_panel"]).filter(func(b): return Gate.bound_args(b, "_open_rune_panel") == [i])
+		slots_met += slots.size()
+		var bad: Array = slots.filter(func(b): return (not card.encloses((b as Button).get_global_rect())
+			or (b as Button).get_global_rect().intersects(kit.get_global_rect())
+			or (choose != null and (b as Button).get_global_rect().intersects(choose.get_global_rect()))))
+		ok(slots.size() == _run.rune_slots() and bad.is_empty(),
+			"§4c: card %d's rune slots are not %d inside its card, clear of Loadout and CHOOSE (%d drawn, astray %s)" % [i,
+				_run.rune_slots(), slots.size(), bad.map(func(b): return (b as Button).get_global_rect())])
+	# INVERTED (BATCH LJ §3): the Runes button IH §2 put on this row is gone, and no control replaced it under its meta.
+	var runes_btns: Array = _all(mp, "Control").filter(func(c): return (c as Control).has_meta("runes_button"))
+	ok(runes_btns.is_empty(), "§4c: a Runes button still stands on a card, which the Loadout button replaced (%d)" % runes_btns.size())
+	ok(faces.has("○ Loadout"), "§4c: the premise — a card at its widest face, ○ Loadout (%s)" % [faces])
+	print("    the Loadout faces %s, each inside its card; %d rune slots met" % [faces, slots_met])
 	_run.zone_bosses_cleared = 0
 
 

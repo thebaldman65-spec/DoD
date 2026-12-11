@@ -28,7 +28,11 @@
 # · THE SCREEN RESOLVES AS ONE ACTION. "The cards landed" is trivially true of a
 #   per-column commit, so the discriminating assertion is taken BEFORE the
 #   confirm: with all four columns chosen, NOTHING on any member has moved —
-#   no ability learned, no pick spent, no ledger written.
+#   no ability learned, no pick spent, no ledger written. BATCH LJ — ONE PICKS
+#   SCREEN FOR EVERY HERO: its one Done commits every hero's DECIDED row and
+#   leaves every undecided row owed, so §2 asserts exactly that — three decided
+#   heroes committed, the fourth (unstaged) still owed — where it asserted each
+#   hero's own Confirm committing his alone.
 # · A HERO AT CAP MUST DROP FIRST. "It refused" is trivially true of a version
 #   that refuses everything, so the same column is asserted UNDECIDED with a
 #   card staged and DECIDED the moment a drop is named — and the run-state door
@@ -551,8 +555,11 @@ func _screen_source() -> void:
 	ok(ba.contains("if Run.sim_run:"),
 		"§2: ...never in a sim")
 	var ohd := _body(map, "func _open_hero_draft(")
-	# BATCH ID §1 — four kinds to ask now, the screen's four sections.
-	ok(ohd.contains("if not (has_draft or has_boss or has_up or has_rune):"),
+	# BATCH ID §1 — four kinds to ask now, the screen's four sections. BATCH LJ §1 — RE-POINTED, THE QUESTION UNMOVED:
+	# the one picks screen asks whether the hero owes ANY of the four kinds (`Run.pick_owed`, the boss's kind read as
+	# `ability`) and draws nothing — its overlay freed, its hero cleared — when he owes none.
+	ok(ohd.contains("if Run.pick_owed(member, \"ability\" if kind == \"boss\" else String(kind)) > 0:")
+			and ohd.contains("if not owes:\n\t\t_hero_draft_for = -1\n\t\treturn"),
 		"§2: ...and never with nothing to offer")
 	var an := _body(map, "func _arrival_next(")
 	ok(an.contains("_open_hero_draft(i)"),
@@ -574,7 +581,9 @@ func _live_one_action() -> void:
 	# and fails this one: with all four heroes' cards chosen, NOTHING on any member may
 	# have moved yet. **BATCH IB §2 — EACH HERO DRAFTS ALONE (ruled), so the one action
 	# is the HERO's**: his screen opens on him, his Confirm commits his decision, and it
-	# commits nobody else's.
+	# commits nobody else's. **BATCH LJ §1 — ONE SCREEN, ONE DONE**: the screen holds every
+	# hero's rows and its Done commits every DECIDED row, so the one action is the Done's
+	# and what it may not commit is an UNDECIDED row (below).
 	var run := _party(["berserker", "cryomancer", "occultist", "mystic"])
 	for m in run.party:
 		run.award_draft_pick(m)
@@ -615,19 +624,29 @@ func _live_one_action() -> void:
 	map.call("_stage_draft_decline", 2)
 	ok(map.call("_draft_decided", 2), "§2: a declined section is decided")
 
-	# HIS CONFIRM COMMITS HIS DECISION AND NOBODY ELSE'S.
+	# BATCH LJ §1 — RE-POINTED, THE QUESTION UNMOVED: WHAT THE ONE ACTION COMMITS IS WHAT WAS DECIDED, AND NOTHING
+	# ELSE. Until LJ each hero's own Confirm committed his decision and nobody else's; the one picks screen's Done
+	# commits every hero's DECIDED row and leaves every undecided row owed. So hero 3 is taken back to undecided (his
+	# staged card clicked again) and the Done is pressed from hero 0's screen: heroes 0, 1 and 2 — two takes and a
+	# decline — commit, and hero 3 is still owed, his offer untouched. A Done that committed only the hero it was opened
+	# for, or that took an undecided row, fails it.
+	map.call("_stage_draft", 3, staged[3])
+	ok(not map.call("_draft_decided", 3), "§2: hero 3 taken back to undecided before the Done")
 	map.call("_open_hero_draft", 0)
 	map.call("_confirm_hero_draft")
 	await process_frame
-	var others_owed := 0
-	for i in [1, 2, 3]:
-		others_owed += int(run.party[i].get("draft_picks_owed", 0))
-	ok(int(run.party[0].get("draft_picks_owed", 0)) == 0 and others_owed == 3,
-		"§2: hero 0's Confirm did not commit hero 0's decision alone (%d of the others still owed)" % others_owed)
-	for i in [1, 2, 3]:
-		map.call("_open_hero_draft", i)
-		map.call("_confirm_hero_draft")
-		await process_frame
+	var decided_owed := 0
+	for i in [0, 1, 2]:
+		decided_owed += int(run.party[i].get("draft_picks_owed", 0))
+	ok(decided_owed == 0 and int(run.party[3].get("draft_picks_owed", 0)) == 1
+			and (run.party[3]["bm_abilities"] as Array).is_empty() and run.draft_refused(run.party[3]).is_empty(),
+		"§2: the Done did not commit every decided hero's pick and leave the undecided hero's owed (%d of the three decided still owed, hero 3 owes %d)" % [
+			decided_owed, int(run.party[3].get("draft_picks_owed", 0))])
+	# His row waits on the map; his Choose opens the screen again, and the Done takes what he decides there.
+	map.call("_open_hero_draft", 3)
+	map.call("_stage_draft", 3, staged[3])
+	map.call("_confirm_hero_draft")
+	await process_frame
 	for i in run.party.size():
 		ok(int(run.party[i].get("draft_picks_owed", 0)) == 0,
 			"§2: hero %d's pick is spent by his own confirmation" % i)

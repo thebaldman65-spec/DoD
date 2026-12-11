@@ -4,6 +4,35 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## One picks screen, one hero window, a slimmer card (Batch LJ) — 2026-12-11
+
+**Why the picks became one screen.** The designer played and found that drafting *"just feels like burden between fights that
+takes too long"*. The cost was the shape, not the number of picks: four screens one after another, each locked until every section
+was decided, each a wall of figures in narrow scrolling columns. One screen with a row a hero and kind of pick, compact cards and the
+whole text one point away makes the same decisions in one pass. How many picks a fight gives is a balance question, and
+balance waits until the core systems are in, so it did not move.
+
+**Why Done never waits.** A pick left undecided costs nothing to keep: its offer is stored, its hero's card is marked,
+and it opens again at the next arrival. A Confirm that refused until every section was decided made the player answer
+everything to leave; Done takes what was chosen and leaves the rest owed, which is the rule Later already kept, on the
+one button.
+
+**Why one window with two tabs.** Four doors on a card (Kit, Runes, the ✦ marker, each rune slot), and See the kit on
+the draft screen, led to three surfaces that each named the hero a different way. One window under the hero's name, cards and runes as its two
+tabs and one click to wear or bench, is one place to learn. The rune chips on the card stay a shortcut to its Runes tab.
+
+**Why the full text moved into a box.** A row of compact cards compares at a glance, and the whole sentence and the
+computed figures are one point away, in a box whose text is 258 px wide at font 11 — the width the text standard's
+44-character line was measured in — so nothing is cut and every card still shows its numbers on the screen whose purpose
+is comparing cards.
+
+**Why a rune's rule is cut on its tile.** A tile is a card to click, and the panel it replaced drew every rule whole at 12
+in a column that scrolled. Cut at a word at the text standard's card size, 11, with the whole on the tile's hover, every
+rune fits a tile and the window never scrolls; drawing them whole again means taller tiles (LJ's RULINGS OWED 3).
+
+**Why the held runes page instead of scrolling.** The window's runes are cards, discrete buttons, and a list of buttons
+pages (HU §1). At eight to a page, the holding cap, one page holds them.
+
 ## The special path fixed (Batch LI) — 2026-12-10
 
 **Why one shared door rather than the bonuses copied into each card.** The general damage terms were written inline in

@@ -432,6 +432,11 @@ func _test_owed_badges() -> void:
 	# check counts the CHOOSE buttons and then opens one and counts the offers
 	# inside it. Counting only the button would be the test quietly giving up
 	# on the half that matters.
+	# **BATCH LJ §1/§3 — RE-POINTED, THE QUESTION UNMOVED.** The card's door is *◆ Choose — n waiting* (meta
+	# `choose_button`) and it opens the ONE picks screen, where every owed hero's zone-boss offer is a row: the
+	# row's words say *from the zone boss*, its tiles are bound `_stage_boss` with the hero's index, and the count
+	# the badge line said is the Choose's hover (*Waiting: 1 new ability.*). Found by what each is bound or marked
+	# with, so a relabel does not move the check.
 	var map_scene: Node = load("res://scenes/map.tscn").instantiate()
 	root.add_child(map_scene)
 	for _i in 6:
@@ -442,7 +447,7 @@ func _test_owed_badges() -> void:
 		var n: Node = walk.pop_back()
 		for c in n.get_children():
 			walk.append(c)
-		if n is Button and String(n.get("text")).contains("CHOOSE — ability"):
+		if n is Button and n.has_meta("choose_button") and String(n.get("text")).begins_with("◆ Choose — "):
 			choose_buttons += 1
 	ok(choose_buttons == 2,
 		"both owed heroes show a CHOOSE button ON their card (got %d)" % choose_buttons)
@@ -460,10 +465,14 @@ func _test_owed_badges() -> void:
 		var n2: Node = walk.pop_back()
 		for c2 in n2.get_children():
 			walk.append(c2)
-		if n2 is Label and String(n2.get("text")) == "from the zone boss":
+		if n2 is Label and String(n2.get("text")).ends_with("from the zone boss"):
 			heading_found = true
 		if n2 is Button and names.has(String(n2.get("text"))):
-			offer_buttons += 1
+			for cn in (n2 as Button).pressed.get_connections():
+				var cb: Callable = cn["callable"]
+				if cb.get_method() == "_stage_boss" and not cb.get_bound_arguments().is_empty() \
+						and int(cb.get_bound_arguments()[0]) == 0:
+					offer_buttons += 1
 	ok(heading_found, "the screen names the pick (the zone boss's offer)")
 	ok(offer_buttons == names.size(),
 		"...and offers all %d candidates (got %d)" % [names.size(), offer_buttons])
@@ -474,7 +483,7 @@ func _test_owed_badges() -> void:
 		var n3: Node = walk.pop_back()
 		for c in n3.get_children():
 			walk.append(c)
-		if n3 is Label and String(n3.get("text")).contains("1 ability"):
+		if n3 is Button and n3.has_meta("choose_button") and String(n3.get("tooltip_text")).contains("1 new ability"):
 			badges += 1
 	ok(badges == 2, "...and both cards badge it (got %d)" % badges)
 	map_scene.free()

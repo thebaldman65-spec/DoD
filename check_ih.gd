@@ -12,14 +12,23 @@
 #   §2  THE CARD: no core-rune line on any card; a Runes button beside Kit on every card reading `Runes n/6`, inside the
 #       card, clear of Kit and CHOOSE; it opens that hero's rune panel and no other's; Close leaves the card as it was;
 #       a hero wearing nothing reads `Runes 0/6` and his panel draws its three sections, empty (the negative arm).
+#       BATCH LJ §3 — the Runes and Kit buttons are ONE door, Loadout (on the Choose row, right of Choose): its hover
+#       counts what he wears (`wears n of 3 core runes and n of 3 runes`); it opens HIS hero window, whose Runes tab is
+#       titled `Runes  x / y` (the count the button's face carried); Close leaves the card as it was; a hero wearing
+#       nothing reads 0 and his Runes tab draws its three sections, each empty.
 #   §3  THE SHEET: the blurb, every live stat, the class passive and the talent tree; no ability row, no tag census and
 #       no rune row anywhere on it (the negative arm) — each drawn on its own panel (the positive arm); the passive
 #       block holds the class passive and the lineage's own engine, no other core rune's rule, and no scroller.
 #   §4  THE RUNES PANEL's DOORS: the button always, the ✦ marker while something is held, the slot buttons; the longest
 #       panel — three cores, three runes, a full held list — draws every row once.
+#       BATCH LJ §3 — the button is Loadout; the ✦ count is a LABEL (`held_marker`, `✦ n held, not worn`), a glance and
+#       not a door; the slots still open the Runes tab; the longest Runes tab draws every rune as one tile.
 #   §5  THE KIT PANEL's HOVER: every ability row carries the moved builder's tooltip, string for string the kit
 #       preview's for the same card; a card that sits out says so; a row that is not an ability carries none; the
 #       builder is one (`Run.ability_hover`) and the sheet carries no copy.
+#       BATCH LJ §2 — the Kit panel is the hero window's Abilities tab and a row is a tile (`hero_tile`): its hover is the
+#       builder's, and a tile that can be pressed adds the click line (`Click to bench it.` / `Click to carry it.`); the
+#       kit preview from a draft is the same window read-only, whose hover is the builder's alone.
 #   §6  NOTHING ON A PLATE OR A CARD IS DRAWN OVER ANYTHING ELSE: every plate and card the census names, walked over
 #       every class, lineage, enemy kind and plate state — no two drawn rects intersect but a value inside its own bar,
 #       contained top and bottom; no drawn rect runs past its container. Controlled both ways.
@@ -252,15 +261,90 @@ func _close_overlays(mp: Node) -> void:
 	mp.set("_bag_panel_open", false)
 
 
-func _runes_button(mp: Node, idx: int) -> Button:
-	for b in Gate.bound_buttons(mp, "_open_rune_panel"):
-		if (b as Button).has_meta("runes_button") and int((b as Button).get_meta("runes_button")) == idx:
+# BATCH LJ §3 — THE CARD's ONE DOOR IS LOADOUT: the Runes button (`runes_button`) and the Kit button are gone, and
+# Loadout (`loadout_button`, bound `_open_loadout_panel(idx)`) opens the hero window on its Abilities tab. Found by its
+# meta and its binding, never by its words (its face is `Loadout`, or `○ Loadout` while a slotted core rune sits out).
+func _loadout(mp: Node, idx: int) -> Button:
+	for b in Gate.bound_buttons(mp, "_open_loadout_panel"):
+		if (b as Button).has_meta("loadout_button") and int((b as Button).get_meta("loadout_button")) == idx \
+				and Gate.bound_args(b, "_open_loadout_panel") == [idx]:
 			return b
 	return null
 
 
 func _kit_button(mp: Node, idx: int) -> Button:
 	return Gate.bound_button(mp, "_open_loadout_panel", [idx])
+
+
+# What the Loadout button's hover says he wears — the count the Runes button's face carried until LJ §3.
+func _wears(m: Dictionary) -> String:
+	return "wears %d of %d core runes and %d of %d runes" % [int(_run.engines_worn(m)), int(_run.ENGINE_SLOTS),
+		int(_run.runes_worn(m)), int(_run.rune_slots())]
+
+
+# The hero window's tab button for `key` ("abilities" / "runes"), or null.
+func _tab(ov: Node, key: String) -> Button:
+	if ov == null:
+		return null
+	var btns: Array = []
+	Gate.buttons(ov, btns, false)
+	for b in btns:
+		if String((b as Button).get_meta("hero_tab", "")) == key:
+			return b
+	return null
+
+
+# What the Runes tab's title must read: every rune he wears of every slot he has (LJ §2's `Runes  x / y`).
+func _runes_tab_want(m: Dictionary) -> String:
+	return "Runes  %d / %d" % [int(_run.engines_worn(m)) + int(_run.runes_worn(m)),
+		int(_run.ENGINE_SLOTS) + int(_run.rune_slots())]
+
+
+# Every held count the map draws — a Label since LJ §3 (`held_marker`, the count its meta), tagged with its card (`hero_card`).
+func _held_markers(mp: Node) -> Array:
+	var out: Array = []
+	var stack: Array = [mp]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == null or n.is_queued_for_deletion():
+			continue
+		if n is Control and (n as Control).has_meta("held_marker"):
+			out.append(n)
+		for c in n.get_children():
+			stack.append(c)
+	return out
+
+
+# The window's tiles (`hero_tile`), in reading order.
+func _tiles(ov: Node) -> Array:
+	var out: Array = []
+	var stack: Array = [ov] if ov != null else []
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == null or n.is_queued_for_deletion():
+			continue
+		if n is Control and (n as Control).has_meta("hero_tile"):
+			out.append(n)
+		for c in n.get_children():
+			stack.append(c)
+	out.sort_custom(_reads_before)
+	return out
+
+
+func _reads_before(a: Control, b: Control) -> bool:
+	var pa := a.get_global_rect().position
+	var pb := b.get_global_rect().position
+	return pa.y < pb.y or (pa.y == pb.y and pa.x < pb.x)
+
+
+# A tile's text: the label under its name (the name is its first label, at y 4).
+func _tile_desc(t: Node) -> Label:
+	if t == null:
+		return null
+	for c in t.get_children():
+		if c is Label and (c as Label).position.y > 10.0:
+			return c
+	return null
 
 
 func _card_rect(idx: int) -> Rect2:
@@ -502,7 +586,7 @@ func _s0d_sanctity() -> void:
 # ── §2 — THE CARD: THE LINE GOES, THE BUTTON ARRIVES ─────────────────────────────────────────────
 
 func _s2_the_card() -> void:
-	print("\n§2 — every card: no core-rune line; Runes n/6 beside Kit, inside the card; its own panel; Close")
+	print("\n§2 — every card: no core-rune line; Loadout counts what he wears, inside the card; his own window, its Runes tab `Runes  x / y`; Close")
 	_fresh_meta()
 	_new_run()
 	# Hero 3 wears an ordinary rune too, so a count of two kinds is read.
@@ -516,66 +600,115 @@ func _s2_the_card() -> void:
 			break
 	if rid != "":
 		m3["runes"] = [_rune(rid, true)]
+	# BATCH LJ §3 — hero 2 owes a rune pick, so his card draws ◆ Choose beside Loadout and the row arm below reads both.
+	_run.party[2]["rune_picks_owed"] = 1
 	var mp: Node = await _to_map()
 	var lines: Array = _labels(mp).filter(func(l): return (String((l as Label).text).begins_with("core runes:")
 		or String((l as Label).text).contains("click the card for the sheet")))
 	ok(lines.is_empty(), "§2: a card still draws the core-rune line: %s" % [lines.map(func(l): return l.text)])
+	# BATCH LJ §3 — RE-POINTED, THE QUESTION UNMOVED: the card says what he wears, inside the card, and its door opens his
+	# window and no other's. The Runes button is gone; the card's door to the window is Loadout, whose hover counts what he wears, and
+	# the window it opens titles its Runes tab `Runes  x / y` — the count the button's face carried (`Runes n/6`).
 	for i in _run.party.size():
 		var m: Dictionary = _run.party[i]
-		var b := _runes_button(mp, i)
+		var b := _loadout(mp, i)
 		var kit := _kit_button(mp, i)
-		var want := "Runes %d/%d" % [int(_run.engines_worn(m)) + int(_run.runes_worn(m)),
-			int(_run.ENGINE_SLOTS) + int(_run.rune_slots())]
-		ok(b != null and String(b.text).ends_with(want), "§2: card %d's Runes button reads '%s' — want `%s`" % [
-			i, b.text if b != null else "none", want])
-		if b == null or kit == null:
+		ok(b != null and kit == b and String(b.tooltip_text).contains(_wears(m)),
+			"§2: card %d's Loadout button does not count what he wears on its hover ('%s') — want `%s`" % [
+				i, b.tooltip_text if b != null else "none", _wears(m)])
+		if b == null:
 			continue
 		var card := _card_rect(i)
 		var br := b.get_global_rect()
-		var kr := kit.get_global_rect()
-		ok(card.encloses(br) and not br.intersects(kr) and absf(br.position.y - kr.position.y) < 0.5
-				and br.end.x <= kr.position.x and b.get_combined_minimum_size().x <= br.size.x + 0.5,
-			"§2: card %d's Runes button %s is not inside its card on Kit's row, left of Kit %s, its face inside it" % [i, br, kr])
-		# ITS PANEL, AND NO OTHER HERO's.
+		var choose: Button = Gate.bound_button(mp, "_open_hero_draft", [i])
+		var cr: Rect2 = choose.get_global_rect() if choose != null else Rect2()
+		ok(card.encloses(br) and absf(br.position.y - (card.position.y + 114.0)) < 0.5
+				and (choose == null or (not br.intersects(cr) and cr.end.x <= br.position.x))
+				and b.get_combined_minimum_size().x <= br.size.x + 0.5,
+			"§2: card %d's Loadout button %s is not inside its card on the Choose row, right of Choose %s, its face inside it" % [i, br, cr])
+		print("    card %d: Loadout `%s` at %s%s; its hover counts `%s`" % [i, b.text, br,
+			(", ◆ Choose at %s" % cr) if choose != null else "", _wears(m)])
+		if i == 2:
+			ok(choose != null, "§2: card 2 owes a rune pick and draws no ◆ Choose beside Loadout — the row arm read one button")
+		# ITS WINDOW, AND NO OTHER HERO's.
 		b.emit_signal("pressed")
 		await Gate.frames(self, 2)
 		var ov: Node = Gate.overlay(mp, 60)
 		var title := ""
 		for l in _labels(ov):
-			if String((l as Label).text).ends_with("— RUNES"):
+			if String((l as Label).text) == String(_run.nameplate(m)):
 				title = String((l as Label).text)
-		ok(ov != null and int(mp.get("_rune_panel_for")) == i
-				and title == "%s — RUNES" % String(m["key"]).capitalize(),
-			"§2: card %d's Runes button opened '%s' (panel for %d)" % [i, title, int(mp.get("_rune_panel_for"))])
+		ok(ov != null and int(ov.get_meta("hero_window", -1)) == i and int(mp.get("_loadout_panel_for")) == i
+				and title == String(_run.nameplate(m)),
+			"§2: card %d's Loadout button opened '%s' (window for %d, loadout for %d)" % [
+				i, title, int(ov.get_meta("hero_window", -1)) if ov != null else -1, int(mp.get("_loadout_panel_for"))])
+		var rt := _tab(ov, "runes")
+		var want := _runes_tab_want(m)
+		ok(rt != null and String(rt.text) == want,
+			"§2: card %d's Runes button reads '%s' — want `%s` — the Runes tab of the window its Loadout opens (LJ §2)" % [
+				i, rt.text if rt != null else "none", want])
+		# THE RUNES TAB IS ONE PRESS AWAY, AND IT IS HIS.
+		if rt != null:
+			rt.emit_signal("pressed")
+			await Gate.frames(self, 2)
+		ov = Gate.overlay(mp, 60)
+		ok(ov != null and String(ov.get_meta("tab", "")) == "runes" and int(ov.get_meta("hero_window", -1)) == i
+				and int(mp.get("_rune_panel_for")) == i,
+			"§2: card %d's window did not turn to his Runes tab (rune panel for %d)" % [i, int(mp.get("_rune_panel_for"))])
 		# CLOSE RETURNS TO THE MAP, THE CARD AS IT WAS.
 		var face_before := String(b.text)
-		var pressed_close := Gate.press(ov, ["Close"]) if ov != null else ""
+		var tip_before := String(b.tooltip_text)
+		# Close found by its meta (`hero_close`), never by its word, and pressed as the player presses it.
+		var pressed_close := ""
+		var cbtns: Array = []
+		if ov != null:
+			Gate.buttons(ov, cbtns, false)
+		for cb in cbtns:
+			if (cb as Button).has_meta("hero_close") and pressed_close == "":
+				pressed_close = String((cb as Button).text)
+				(cb as Button).emit_signal("pressed")
 		await Gate.frames(self, 2)
-		var b2 := _runes_button(mp, i)
+		var b2 := _loadout(mp, i)
 		ok(pressed_close == "Close" and Gate.overlay(mp, 60) == null and int(mp.get("_rune_panel_for")) == -1
-				and b2 != null and String(b2.text) == face_before,
-			"§2: card %d's panel did not close back to the card as it was (%s, overlay %s, '%s')" % [
+				and int(mp.get("_loadout_panel_for")) == -1
+				and b2 != null and String(b2.text) == face_before and String(b2.tooltip_text) == tip_before,
+			"§2: card %d's window did not close back to the card as it was (%s, overlay %s, '%s')" % [
 				i, pressed_close, Gate.overlay(mp, 60) != null, b2.text if b2 != null else "none"])
-	# THE NEGATIVE ARM — a hero wearing nothing reads 0 of 6, and his panel draws its three sections empty.
+	_run.party[2]["rune_picks_owed"] = 0
+	# THE NEGATIVE ARM — a hero wearing nothing reads 0 of 6, and his Runes tab draws its three sections empty.
 	_run.party[1]["engines"] = []
 	_run.party[1]["runes"] = []
 	mp = await _to_map()
-	var b0 := _runes_button(mp, 1)
-	ok(b0 != null and String(b0.text) == "Runes 0/6", "§2: a hero wearing nothing reads '%s' — want `Runes 0/6`" % (
-		b0.text if b0 != null else "none"))
+	var b0 := _loadout(mp, 1)
+	ok(b0 != null and String(b0.tooltip_text).contains(_wears(_run.party[1])),
+		"§2: a hero wearing nothing reads '%s' on his Loadout hover — want `%s`" % [
+			b0.tooltip_text if b0 != null else "none", _wears(_run.party[1])])
 	if b0 != null:
 		b0.emit_signal("pressed")
 		await Gate.frames(self, 2)
+		var rt0 := _tab(Gate.overlay(mp, 60), "runes")
+		ok(rt0 != null and String(rt0.text) == "Runes  0 / 6",
+			"§2: a hero wearing nothing reads '%s' — want `Runes  0 / 6`" % (rt0.text if rt0 != null else "none"))
+		if rt0 != null:
+			rt0.emit_signal("pressed")
+			await Gate.frames(self, 2)
 		var ov0: Node = Gate.overlay(mp, 60)
 		var tx: Array = _texts(ov0) if ov0 != null else []
-		var heads: Array = tx.filter(func(t): return (String(t).begins_with("CORE — ") or String(t).begins_with("WORN — ")
+		var heads: Array = tx.filter(func(t): return (String(t).begins_with("CORE RUNES — ") or String(t).begins_with("RUNES — ")
 			or String(t).begins_with("HELD, NOT WORN — ")))
 		heads.sort()
-		var want_heads := ["CORE — 0 of 3 slots", "HELD, NOT WORN — 0 of %d" % int(_run.HERO_HOLD_CAP), "WORN — 0 of 3 slots"]
-		ok(heads == want_heads
-				and tx.filter(func(t): return String(t) == "— empty —").size() == 3 and tx.has("No rune worn.")
+		var want_heads := ["CORE RUNES — 0 of 3 slots", "HELD, NOT WORN — 0 of %d" % int(_run.HERO_HOLD_CAP), "RUNES — 0 of 3 slots"]
+		var empties := 0
+		var stack0: Array = [ov0] if ov0 != null else []
+		while not stack0.is_empty():
+			var n0: Node = stack0.pop_back()
+			if n0 is Control and (n0 as Control).has_meta("hero_slot_empty"):
+				empties += 1
+			for k0 in n0.get_children():
+				stack0.append(k0)
+		ok(heads == want_heads and empties == int(_run.ENGINE_SLOTS) + int(_run.rune_slots()) and _tiles(ov0).is_empty()
 				and tx.any(func(t): return String(t).begins_with("Nothing held.")),
-			"§2: the empty hero's panel does not draw its three sections, each empty: %s" % [tx.slice(0, 12)])
+			"§2: the empty hero's panel does not draw its three sections, each empty: %s (%d empty slots)" % [heads, empties])
 		_close_overlays(mp)
 		await Gate.frames(self, 2)
 
@@ -685,14 +818,14 @@ func _s3_the_sheet() -> void:
 # ── §4 — THE RUNES PANEL, BEHIND ITS BUTTON ──────────────────────────────────────────────────────
 
 func _s4_the_doors() -> void:
-	print("\n§4 — the doors: the button always, ✦ while something waits, the slots; the longest panel draws every rune once")
+	print("\n§4 — the doors: Loadout always, the ✦ count while something waits, the slots; the longest Runes tab draws every rune once")
 	_fresh_meta()
 	_new_run()
 	var mp: Node = await _to_map()
-	# Nothing held: the button is there and the ✦ marker is not (the negative arm of the glance).
-	var marks: Array = Gate.bound_buttons(mp, "_open_rune_panel").filter(func(b): return (b as Button).has_meta("held_marker"))
-	ok(_runes_button(mp, 0) != null and marks.is_empty(),
-		"§4: with nothing held the card has no Runes button, or draws the ✦ marker (%d)" % marks.size())
+	# Nothing held: the door is there and the ✦ count is not (the negative arm of the glance).
+	var marks: Array = _held_markers(mp)
+	ok(_loadout(mp, 0) != null and marks.is_empty(),
+		"§4: with nothing held the card has no Loadout button, or draws the ✦ count (%d)" % marks.size())
 	# THE LONGEST CASE: three cores slotted, three runes worn and a full held list.
 	var m: Dictionary = _run.party[3]
 	var engs: Array = []
@@ -712,40 +845,54 @@ func _s4_the_doors() -> void:
 	m["runes"] = ords
 	var held := int(_run.held_count(m))
 	mp = await _to_map()
-	var mark: Array = Gate.bound_buttons(mp, "_open_rune_panel").filter(func(b):
-		return ((b as Button).has_meta("held_marker") and Gate.bound_args(b, "_open_rune_panel") == [3]))
+	# BATCH LJ §3 — THE ✦ COUNT IS A LABEL ON HIS CARD, NOT A DOOR: one while something waits, reading the count.
+	var mark: Array = _held_markers(mp).filter(func(c): return int((c as Control).get_meta("hero_card", -1)) == 3)
 	var faces4: Array = []
-	for bb in Gate.bound_buttons(mp, "_open_rune_panel"):
-		faces4.append("%s%s%s" % [(bb as Button).text, Gate.bound_args(bb, "_open_rune_panel"), " M" if (bb as Button).has_meta("held_marker") else ""])
+	for mc in _held_markers(mp):
+		faces4.append("%s '%s'[card %d, meta %d]" % [(mc as Node).get_class(), String(mc.get("text")),
+			int((mc as Control).get_meta("hero_card", -1)), int((mc as Control).get_meta("held_marker"))])
 	ok(held > 0 and mark.size() == 1, "§4: %d held and %d ✦ markers on the Hunter's card — want one while something waits %s" % [held, mark.size(), faces4])
+	ok(mark.size() == 1 and mark[0] is Label and int((mark[0] as Control).get_meta("held_marker")) == held
+			and String((mark[0] as Label).text) == "✦ %d held, not worn" % held,
+		"§4: the Hunter's ✦ count is not a label reading `✦ %d held, not worn` — a glance, not a door: %s" % [held, faces4])
 	var slots: Array = Gate.bound_buttons(mp, "_open_rune_panel").filter(func(b):
 		return (Gate.bound_args(b, "_open_rune_panel") == [3] and not (b as Button).has_meta("held_marker")
-			and not (b as Button).has_meta("runes_button")))
+			and not (b as Button).has_meta("loadout_button")))
 	ok(slots.size() == int(_run.rune_slots()), "§4: the Hunter's card draws %d rune slots that open his panel" % slots.size())
-	var b := _runes_button(mp, 3)
-	ok(b != null and String(b.text).ends_with("Runes 6/6"), "§4: the longest hero's Runes button reads '%s'" % (b.text if b != null else "none"))
+	var b := _loadout(mp, 3)
+	ok(b != null and String(b.tooltip_text).contains(_wears(m) + ", and holds %d unworn" % held),
+		"§4: the longest hero's Loadout hover reads '%s' — want `%s, and holds %d unworn`" % [
+			b.tooltip_text if b != null else "none", _wears(m), held])
 	if b == null:
 		return
 	b.emit_signal("pressed")
 	await Gate.frames(self, 2)
+	var rt := _tab(Gate.overlay(mp, 60), "runes")
+	ok(rt != null and String(rt.text) == "Runes  6 / 6", "§4: the longest hero's Runes tab reads '%s'" % (rt.text if rt != null else "none"))
+	if rt != null:
+		rt.emit_signal("pressed")
+		await Gate.frames(self, 2)
 	var ov: Node = Gate.overlay(mp, 60)
-	var tx: Array = _texts(ov) if ov != null else []
 	var all_names: Array = []
 	for r2 in engs + ords:
 		all_names.append(String((r2 as Dictionary).get("name", "")))
-	var counts: Array = all_names.map(func(n): return tx.filter(func(t): return String(t).begins_with(String(n) + " — ")).size())
-	print("    the longest panel: %d core runes, %d runes, %d held — %d rows" % [engs.size(), ords.size(), held, all_names.size()])
-	ok(counts.all(func(c): return int(c) == 1), "§4: a rune of the longest panel is not drawn exactly once: %s" % [counts])
+	# BATCH LJ §2 — a rune is a tile (`hero_tile` = its name); every one is drawn once, on one page (eight held a page).
+	var tl: Array = _tiles(ov)
+	var counts: Array = all_names.map(func(n): return tl.filter(func(t): return String((t as Control).get_meta("hero_tile")) == String(n)).size())
+	print("    the longest Runes tab: %d core runes, %d runes, %d held — %d tiles for %d runes (CHECKED %d of %d)" % [
+		engs.size(), ords.size(), held, tl.size(), all_names.size(), counts.filter(func(c): return int(c) == 1).size(), all_names.size()])
+	ok(not all_names.is_empty() and counts.all(func(c): return int(c) == 1) and tl.size() == all_names.size(),
+		"§4: a rune of the longest panel is not drawn exactly once: %s (%d tiles)" % [counts, tl.size()])
 	# CORE and WORN read apart on the real screen: their heads are their own colours (IA §3).
 	var core_c := Color.BLACK
 	var worn_c := Color.BLACK
 	for l in _labels(ov):
-		if String((l as Label).text).begins_with("CORE — "):
+		if String((l as Label).text).begins_with("CORE RUNES — "):
 			core_c = (l as Label).get_theme_color("font_color")
-		elif String((l as Label).text).begins_with("WORN — "):
+		elif String((l as Label).text).begins_with("RUNES — "):
 			worn_c = (l as Label).get_theme_color("font_color")
 	ok(core_c != Color.BLACK and worn_c != Color.BLACK and not core_c.is_equal_approx(worn_c),
-		"§4: the panel's CORE and WORN heads are not two colours (%s, %s)" % [core_c, worn_c])
+		"§4: the Runes tab's CORE RUNES and RUNES heads are not two colours (%s, %s)" % [core_c, worn_c])
 	_close_overlays(mp)
 	await Gate.frames(self, 1)
 
@@ -786,65 +933,79 @@ func _s5_the_hover() -> void:
 	await Gate.frames(self, 2)
 	var ov: Node = Gate.overlay(mp, 60)
 	var live: Dictionary = _run.hero_live_config(m)
+	# BATCH LJ §2 — THE KIT PANEL IS THE WINDOW's ABILITIES TAB, AND A ROW IS A TILE: its hover is the builder's, and a
+	# tile that can be pressed (a carried or benched card) adds the one click line — and, refused, the refusal under it.
 	var rows := 0
 	var wrong: Array = []
 	var bare: Array = []
 	var heads_tipped: Array = []
-	for l in _labels(ov):
-		var lbl: Label = l
-		var in_row := lbl.get_parent() is HBoxContainer
-		if not in_row:
-			if String(lbl.tooltip_text) != "":
-				heads_tipped.append(lbl.text)
-			continue
-		var nm2 := String(lbl.text).trim_prefix("↑ ").get_slice(" — ", 0)
+	var tips := {}
+	var tile_set: Array = _tiles(ov)
+	for t in tile_set:
+		var tc: Control = t
+		var nm2 := String(tc.get_meta("hero_tile")).trim_prefix("↑ ")
 		rows += 1
 		var want: String = _run.ability_hover(m, nm2, live)
-		if String(lbl.tooltip_text) == "":
+		if tc is BaseButton:
+			want += "\n\nClick to bench it." if _run.equipped_ability_names(m).has(nm2) else "\n\nClick to carry it."
+			if (tc as BaseButton).disabled:
+				want += "\n\nEvery slot is carried. Bench one first."
+		if String(tc.tooltip_text) == "":
 			bare.append(nm2)
-		elif String(lbl.tooltip_text) != want:
+		elif String(tc.tooltip_text) != want:
 			wrong.append(nm2)
-	print("    %d ability rows, each with its hover" % rows)
+		tips[nm2] = String(tc.tooltip_text)
+	# THE NEGATIVE ARM — nothing that is not a tile (a head, a note, the census line, a tab) carries a hover.
+	var stack5: Array = [ov] if ov != null else []
+	while not stack5.is_empty():
+		var n5: Node = stack5.pop_back()
+		if n5 is Control and not (n5 as Control).has_meta("hero_tile") and String((n5 as Control).tooltip_text) != "" \
+				and not tile_set.any(func(tt): return (tt as Node).is_ancestor_of(n5)):
+			heads_tipped.append(String(n5.get("text")) if n5.get("text") != null else n5.get_class())
+		for k5 in n5.get_children():
+			stack5.append(k5)
+	print("    %d ability tiles, each with its hover" % rows)
 	ok(rows >= 6 and bare.is_empty() and wrong.is_empty(),
-		"§5: a Kit-panel ability row carries no hover %s, or not the moved builder's %s (%d rows)" % [bare, wrong, rows])
-	# THE NEGATIVE ARM — a row that is not an ability (a section's head, a note) carries none.
+		"§5: a Kit-panel ability row carries no hover %s, or not the moved builder's %s (%d rows) — the Abilities tab's tiles (LJ §2)" % [bare, wrong, rows])
 	ok(heads_tipped.is_empty(), "§5: a line that is not an ability carries a hover: %s" % [heads_tipped])
 	# THE LONGEST TEXT, WHOLE, AND ITS UPGRADE NAMED; THE BENCHED ONE READ SEATED.
-	var lrow: Label = null
-	var brow: Label = null
-	for l2 in _labels(ov):
-		var t := String((l2 as Label).text)
-		if t == "↑ " + longest or t.begins_with("↑ " + longest + " — "):
-			lrow = l2
-		if extra.size() > 0 and t.begins_with(String(extra[0]) + " — "):
-			brow = l2
+	var lrow: Control = null
+	var brow: Control = null
+	for t2 in tile_set:
+		var tn := String((t2 as Control).get_meta("hero_tile"))
+		if tn == "↑ " + longest:
+			lrow = t2
+		if extra.size() > 0 and tn == String(extra[0]):
+			brow = t2
 	var vctx := Classes.value_ctx_from_config(live["cfg"], m)
 	ok(lrow != null and String(lrow.tooltip_text).begins_with(Classes.resolve_values(
 			Classes.spec_pool_ability(String(m.get("spec", "")), longest).description, vctx))
-			and String(lrow.tooltip_text).ends_with(String(_run.upgrade_name("up_damage"))),
+			and String(lrow.tooltip_text).trim_suffix("\n\nClick to bench it.").ends_with(String(_run.upgrade_name("up_damage"))),
 		"§5: the longest text's row is not ↑ %s with the whole description and its upgrade on its hover" % longest)
 	ok(brow != null and String(brow.tooltip_text) != "" and String(brow.tooltip_text).contains("Damage")
 			== (Classes.pool_ability(String(extra[0])).damage > 0) if extra.size() > 0 else true,
 		"§5: the benched card's row carries no hover, or not its numbers seated" + " — %s" % extra_pick)
-	# STRING FOR STRING THE KIT PREVIEW's, for every card both list.
+	# STRING FOR STRING THE KIT PREVIEW's, for every card both list — BATCH LJ §2: from a draft the preview is the same
+	# window READ-ONLY, whose tiles carry the builder's hover with no click line (nothing there is pressable).
 	_close_overlays(mp)
 	await Gate.frames(self, 1)
 	var kp: Node = mp.call("_open_kit_preview", seat)
 	await Gate.frames(self, 2)
 	var same := 0
 	var differ: Array = []
-	for l3 in _labels(kp):
-		var t3 := String((l3 as Label).text).strip_edges()
-		if String((l3 as Label).tooltip_text) == "" or t3.contains(" — sits out") or t3.begins_with("Benched"):
+	for t3 in _tiles(kp):
+		var nm3 := String((t3 as Control).get_meta("hero_tile")).trim_prefix("↑ ")
+		if not tips.has(nm3):
 			continue
-		var nm3 := t3.get_slice("  (", 0)
-		if not _run.loadout_ability_names(m).has(nm3):
-			continue
-		if String((l3 as Label).tooltip_text) == _run.ability_hover(m, nm3, live):
+		var panel_tip := String(tips[nm3]).trim_suffix("\n\nEvery slot is carried. Bench one first.") \
+			.trim_suffix("\n\nClick to bench it.").trim_suffix("\n\nClick to carry it.")
+		if not (t3 is BaseButton) and String((t3 as Control).tooltip_text) == panel_tip \
+				and panel_tip == _run.ability_hover(m, nm3, live):
 			same += 1
 		else:
 			differ.append(nm3)
 	ok(same >= 5 and differ.is_empty(), "§5: the kit preview's hover differs from the Kit panel's for %s (%d the same)" % [differ, same])
+	print("    the kit preview (read-only) carried the panel's hover, click line aside, for %d of %d tiles" % [same, _tiles(kp).size()])
 	kp.queue_free()
 	await Gate.frames(self, 1)
 	# A CARD THAT SITS OUT SAYS SO: Mark of the Hunt carried with the companion's engine gone.
@@ -861,12 +1022,14 @@ func _s5_the_hover() -> void:
 		mp = await _to_map()
 		mp.call("_open_loadout_panel", 3)
 		await Gate.frames(self, 2)
-		var sorow: Label = null
-		for l4 in _labels(Gate.overlay(mp, 60)):
-			if String((l4 as Label).text).begins_with(so_card + " — "):
-				sorow = l4
+		var sorow: Control = null
+		for t4 in _tiles(Gate.overlay(mp, 60)):
+			if String((t4 as Control).get_meta("hero_tile")).trim_prefix("↑ ") == so_card:
+				sorow = t4
 		var note: String = _run.sits_out_note(so_card, [])
-		ok(sorow != null and String(sorow.tooltip_text) == note and String(sorow.text).contains("Sits out"),
+		var sodesc: Label = _tile_desc(sorow)
+		ok(sorow != null and String(sorow.tooltip_text) == note + "\n\nClick to bench it." and sodesc != null
+				and String(sodesc.text).contains("Sits out"),
 			"§5: %s, sitting out, does not say so on its row and its hover" % so_card)
 		_close_overlays(mp)
 	else:

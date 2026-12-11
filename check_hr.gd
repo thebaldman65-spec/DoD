@@ -15,6 +15,10 @@
 #   §2  On the real map: a real normal fight won, its drop on the right nameplate at
 #       the right count, the panel opened from the marker, the rune equipped, the
 #       marker gone — and a crest drop moves the bag's marker and no hero's.
+#       BATCH LJ — the marker is a word now, not a door: a Label (`held_marker`)
+#       reading `✦ n held, not worn` on the holder's card alone, whose hover names
+#       the door (the card's Loadout, then the window's Runes tab), and the rune is
+#       worn by a click on its tile there.
 #   §3  No Peddler and no Smith in the run's first `SHOP_GATE_NODES` columns, every
 #       zone still dealt its full count, the later zones ungated, and the real map
 #       screen's first columns drawn without either.
@@ -185,24 +189,65 @@ func _is_battle(s: Node) -> bool:
 	return s != null and s.get("battle_over") is bool
 
 
+# Every control of `screen` carrying `meta` — a button (the bag's marker) or, since BATCH LJ §3, a label (a hero's).
 func _marker(screen: Node, meta: String) -> Array:
 	var out: Array = []
-	var btns: Array = []
-	Gate.buttons(screen, btns, false)
-	for b in btns:
-		if (b as Button).has_meta(meta) and not (b as Button).is_queued_for_deletion():
-			out.append(b)
+	var stack: Array = [screen]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == null or n.is_queued_for_deletion():
+			continue
+		if n is Control and (n as Control).has_meta(meta):
+			out.append(n)
+		for k in n.get_children():
+			stack.append(k)
 	return out
 
 
-# The nameplate marker drawn for hero `idx`: the marker whose press opens his panel.
-func _hero_marker(screen: Node, idx: int) -> Button:
-	for b in _marker(screen, "held_marker"):
-		for c in (b as Button).pressed.get_connections():
-			var cb: Callable = c["callable"]
-			if cb.get_method() == "_open_rune_panel" and cb.get_bound_arguments() == [idx]:
-				return b
+# The nameplate marker drawn for hero `idx`. BATCH LJ §3 — it is a label, not a door, so it is found by where it is
+# drawn: the `held_marker` that stands on the card the button bound `_open_hero` [idx] covers.
+func _hero_marker(screen: Node, idx: int) -> Control:
+	var card: Button = Gate.bound_button(screen, "_open_hero", [idx])
+	if card == null:
+		return null
+	var rect := Rect2(card.position, card.size)
+	for m in _marker(screen, "held_marker"):
+		if rect.has_point((m as Control).position):
+			return m
 	return null
+
+
+# BATCH LJ §2 — the door the marker's hover names: the card's Loadout (`loadout_button` meta, bound
+# `_open_loadout_panel` [idx]), then the window's own Runes tab (`hero_tab` meta, bound `_hw_switch`). The window
+# it leaves open on Runes comes back, or null.
+func _open_runes_tab(idx: int) -> Node:
+	var lb: Button = Gate.bound_button(current_scene, "_open_loadout_panel", [idx])
+	if lb == null or not lb.has_meta("loadout_button") or int(lb.get_meta("loadout_button")) != idx:
+		return null
+	lb.emit_signal("pressed")
+	await process_frame
+	var ab: Node = Gate.overlay(current_scene, 60)
+	if ab == null or String((ab as Control).get_meta("tab", "")) != "abilities":
+		return null
+	var tb: Button = Gate.bound_button(ab, "_hw_switch", [idx, "runes", false, ab])
+	if tb == null or String(tb.get_meta("hero_tab", "")) != "runes":
+		return null
+	tb.emit_signal("pressed")
+	await process_frame
+	var ov: Node = Gate.overlay(current_scene, 60)
+	if ov == null or String((ov as Control).get_meta("tab", "")) != "runes":
+		return null
+	return ov
+
+
+# The window's Close (`hero_close` meta), pressed by its binding's meta rather than its word.
+func _close_window(ov: Node) -> void:
+	var btns: Array = []
+	Gate.buttons(ov, btns, false)
+	for b in btns:
+		if (b as Button).has_meta("hero_close"):
+			(b as Button).emit_signal("pressed")
+			return
 
 
 # ── §0 — HQ'S RULINGS ───────────────────────────────────────────────────────
@@ -606,7 +651,9 @@ func _s1f_the_surfaces() -> void:
 	# BATCH IA §3 — RE-TUNED, THE QUESTION UNMOVED: what he holds is the HELD, NOT WORN
 	# section now — its head counts it (`HELD, NOT WORN — 2 of 8`, where HR's line read
 	# `: 2 of 8`) and the two held rows stand in it, with no `(held)` on a row: the
-	# section says it once.
+	# section says it once. BATCH LJ §2 — the panel is the hero window's Runes tab and a
+	# held rune is a tile (`hero_tile` meta, its name) carrying its own Drop (`held_drop`),
+	# which only a held tile carries.
 	var held_rows := 0
 	if ov != null:
 		var in_held := false
@@ -614,8 +661,13 @@ func _s1f_the_surfaces() -> void:
 			if String(t).begins_with("HELD, NOT WORN — "):
 				in_held = true
 		for id2 in _class_ids("mage", false).slice(0, 2):
-			if Gate.has_text(ov, "%s — " % Runes.build(String(id2))["name"]):
-				held_rows += 1
+			var nm2 := String(Runes.build(String(id2))["name"])
+			for t2 in ov.get_children():
+				if not (t2 is Control and (t2 as Control).has_meta("hero_tile") and String((t2 as Control).get_meta("hero_tile")) == nm2):
+					continue
+				if t2.get_children().any(func(k): return k is Button and (k as Button).has_meta("held_drop") and String((k as Button).get_meta("held_drop")) == nm2):
+					held_rows += 1
+		print("    CHECKED 2 held runes on the Mage's Runes tab: %d drawn as held tiles" % held_rows)
 		ok(in_held, "§1f: the Mage's panel draws no HELD, NOT WORN section")
 		ok(not Gate.has_text(ov, "(held)"), "§1f: a row of the Mage's panel still prints `(held)` beside the section that says it")
 	ok(ov != null and Gate.has_text(ov, "HELD, NOT WORN — 2 of %d" % int(_run.HERO_HOLD_CAP)) and held_rows == 2,
@@ -702,27 +754,27 @@ func _s2_the_nameplate() -> void:
 	s = current_scene
 	ok(Gate.scene_name(self) == "Map", "§2: the card did not lead back to the map (%s)" % Gate.scene_name(self))
 	ok(Gate.has_text(s, "%s drops for the %s" % [nm, plate]), ("§2: the map's toast does not name the drop and the %s" % plate) + " — %s" % drop_pick)
-	var mk: Button = _hero_marker(s, hi)
-	ok(mk != null and String(mk.text) == "✦ 1" and int(mk.get_meta("held_marker")) == 1,
-		("§2: the %s's nameplate does not mark one rune waiting (%s)" % [plate, mk.text if mk != null else "<no marker>"]) + " — %s" % drop_pick)
+	var mk: Control = _hero_marker(s, hi)
+	ok(mk != null and mk is Label and String((mk as Label).text) == "✦ 1 held, not worn" and int(mk.get_meta("held_marker")) == 1,
+		("§2: the %s's nameplate does not mark one rune waiting (%s)" % [plate, (mk as Label).text if mk is Label else "<no marker>"]) + " — %s" % drop_pick)
 	ok(_marker(s, "held_marker").size() == 1, ("§2: ...and %d nameplates are marked — want only his" % _marker(s, "held_marker").size()) + " — %s" % drop_pick)
 	bag_m = _marker(s, "crest_marker")
 	ok(bag_m.size() == 1 and int((bag_m[0] as Button).get_meta("crest_marker")) == crest_n, "§2: a hero's drop moved the bag's marker")
+	# BATCH LJ §3 — THE MARKER IS A WORD, NOT A DOOR (inverted: no replacement press exists on it): it is a label, and
+	# its hover names the door — the card's Loadout, then the window's Runes tab — which is what is pressed below.
+	ok(mk == null or (not (mk is BaseButton) and String(mk.tooltip_text) == "1 rune held, not worn. Wear it from the %s's Loadout, on its Runes tab." % plate),
+		("§2: the %s's marker is a button, or its hover does not name the door (%s)" % [plate, String(mk.tooltip_text) if mk != null else "<no marker>"]) + " — %s" % drop_pick)
 	# OPENING THE PANEL DOES NOT CLEAR IT: the count is the holding's, not a flag.
-	mk.emit_signal("pressed")
-	await process_frame
-	var ov: Node = Gate.overlay(current_scene, 60)
-	ok(ov != null and Gate.has_text(ov, nm), ("§2: the marker did not open the %s's rune panel on the drop" % plate) + " — %s" % drop_pick)
-	Gate.press(ov, ["Close"])
+	var ov: Node = await _open_runes_tab(hi)
+	ok(ov != null and Gate.has_text(ov, nm), ("§2: the marker's door (Loadout, then its Runes tab) did not open the %s's runes on the drop" % plate) + " — %s" % drop_pick)
+	_close_window(ov)
 	await Gate.frames(self, 2)
 	s.call("_draw_screen")
 	await process_frame
 	mk = _hero_marker(current_scene, hi)
-	ok(mk != null and String(mk.text) == "✦ 1", "§2: opening and closing the panel cleared the marker with the rune still waiting" + " — %s" % drop_pick)
-	# EQUIP IT FROM THE PANEL, THROUGH ITS OWN BUTTON.
-	mk.emit_signal("pressed")
-	await process_frame
-	ov = Gate.overlay(current_scene, 60)
+	ok(mk is Label and String((mk as Label).text) == "✦ 1 held, not worn", "§2: opening and closing the panel cleared the marker with the rune still waiting" + " — %s" % drop_pick)
+	# EQUIP IT FROM THE PANEL, THROUGH ITS OWN BUTTON — BATCH LJ §2: the held rune's tile, one click.
+	ov = await _open_runes_tab(hi)
 	var rows: Array = _run.rune_rows(_run.party[hi])
 	var ri := -1
 	for i in rows.size():
@@ -736,7 +788,8 @@ func _s2_the_nameplate() -> void:
 			if String((rows[i]["rune"] as Dictionary).get("name", "")) == nm:
 				ri = i
 	var eq: Button = Gate.bound_button(ov, method, [hi, ri, ov]) if ov != null else null
-	ok(eq != null and String(eq.text) == "Equip", "§2: the panel has no Equip for %s" % nm)
+	ok(eq != null and eq.has_meta("hero_tile") and String(eq.get_meta("hero_tile")) == nm and String(eq.text) == nm,
+		"§2: the Runes tab's tile for %s is not a click that wears it" % nm)
 	if eq != null:
 		eq.emit_signal("pressed")
 		await Gate.frames(self, 3)
@@ -745,7 +798,7 @@ func _s2_the_nameplate() -> void:
 		("§2: with nothing waiting the %s's marker is still drawn" % plate) + " — %s" % drop_pick)
 	var ov2: Node = Gate.overlay(current_scene, 60)
 	if ov2 != null:
-		Gate.press(ov2, ["Close"])
+		_close_window(ov2)
 		await process_frame
 	# THE COUNT IS THE COUNT: three held read three.
 	var other: int = (hi + 1) % int(_run.party.size())
@@ -754,8 +807,8 @@ func _s2_the_nameplate() -> void:
 		_run.hold_rune(_run.party[other], Runes.build(String(id)))
 	current_scene.call("_draw_screen")
 	await process_frame
-	var mk3: Button = _hero_marker(current_scene, other)
-	ok(mk3 != null and String(mk3.text) == "✦ 3", "§2: three held runes read %s on the nameplate" % (mk3.text if mk3 != null else "<no marker>"))
+	var mk3: Control = _hero_marker(current_scene, other)
+	ok(mk3 is Label and String((mk3 as Label).text) == "✦ 3 held, not worn", "§2: three held runes read %s on the nameplate" % ((mk3 as Label).text if mk3 is Label else "<no marker>"))
 	# (b) A CREST DROP MOVES THE BAG'S MARKER, AND NO HERO'S.
 	_new_run()
 	var marks0 := {}
@@ -781,10 +834,13 @@ func _s2_the_nameplate() -> void:
 	var cm: Array = _marker(current_scene, "crest_marker")
 	ok(cm.size() == 1 and int((cm[0] as Button).get_meta("crest_marker")) == 1, "§2b: the bag's marker does not read the crest drop" + " — %s" % crest_pick)
 	var moved := PackedStringArray()
+	var read_n := {}
 	for i in _run.party.size():
-		var mki: Button = _hero_marker(current_scene, i)
+		var mki: Control = _hero_marker(current_scene, i)
+		read_n[i] = int(mki.get_meta("held_marker")) if mki != null else -1
 		if mki == null or int(mki.get_meta("held_marker")) != int(marks0[i]):
 			moved.append(String(_run.party[i]["key"]))
+	print("    CHECKED %d of %d nameplates against their holdings: held %s, marked %s" % [read_n.size(), _run.party.size(), marks0, read_n])
 	ok(moved.is_empty(), ("§2b: a crest drop moved the nameplate marker of %s" % [moved]) + " — %s" % crest_pick)
 	ok(Gate.has_text(current_scene, "%s drops for the crest" % cnm), "§2b: the map's toast does not say the drop is the crest's" + " — %s" % crest_pick)
 	OS.set_environment("DOD_AUTOPLAY", "")

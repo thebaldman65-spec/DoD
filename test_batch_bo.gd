@@ -877,7 +877,11 @@ func _sources() -> void:
 	# **BATCH ID §1 — RE-POINTED, THE QUESTION UNMOVED.** The boss's pick is an offer of the hero's
 	# screen now (the pick overlay is retired): at the cap its card opens the same drop step the
 	# draft's does — one bench step, two offers — and its commit door refuses a take with no bench.
-	ok(map.contains("drop_btn.pressed.connect(_open_drop_overlay.bind(idx, \"draft\" if is_draft else \"ability\",")
+	# BATCH LJ §1 — RE-POINTED, THE QUESTION UNMOVED: the bench step is a row's action button on the one picks screen
+	# now (`_pk_action`), so the pin is the ONE binding both ability rows share — counted, so a second drop step drawn
+	# for the boss's row apart from the draft's reds — and the commit door's refusal, unmoved.
+	ok(map.count("_open_drop_overlay.bind(") == 1
+			and map.contains("_open_drop_overlay.bind(idx, \"draft\" if is_draft else \"ability\",")
 			and map.contains("if Run.ability_slots_full(member):\n\t\tif bench_name == \"\":\n\t\t\treturn \"the kit is full — name an ability to bench\""),
 		"§3: a boss pick at the cap opens the same drop step")
 	# ONE DOOR PER QUESTION, so a rule cannot be applied in one path and

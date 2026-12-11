@@ -336,9 +336,17 @@ func _s2_the_idiom_population() -> void:
 	# **BATCH ID §1 — RE-POINTED, THE QUESTION UNMOVED.** The pick overlay is retired; the zone
 	# boss's offer is an offer of the hero's ABILITIES section, drawn by the draft's own builder,
 	# and its list is still the one `ability_choice` hands over.
+	# **BATCH LJ §1 — RE-POINTED, THE QUESTION UNMOVED.** The hero's ABILITIES section is gone: the zone boss's offer is a
+	# ROW of the one picks screen (`_pk_ability_row`, which draws the draft's row too), its cards are tiles, and each tile
+	# is a button bound to `_stage_boss` with the card it was handed. So the second arm is asked of that one function's
+	# body: its tiles are laid by walking `offer` — the list `ability_choice` handed over — and each binds the card it
+	# read off that list.
 	ok(m.contains("var offer: Array = Run.draft_choice(member) if is_draft else Run.ability_choice(member)"),
 		"§2: the zone boss's offer no longer takes its list from `ability_choice`")
-	ok(m.contains("for card in offer:"),
+	var pk_row := Gate.block(m, m.find("func _pk_ability_row("))
+	ok(pk_row.contains("var offer: Array = Run.draft_choice(member) if is_draft else Run.ability_choice(member)")
+			and pk_row.contains("for k in offer.size():\n\t\tvar card_name := String(offer[k])")
+			and pk_row.contains("(_stage_draft if is_draft else _stage_boss).bind(idx, card_name)"),
 		"§2: the zone boss's offer no longer draws its buttons from the list `ability_choice` handed over")
 	# AND THE OLD GUARD IS GONE RATHER THAN SITTING BESIDE THE NEW ONE.
 	ok(not m.contains('or pool_name in member.get("bm_abilities", []):'),

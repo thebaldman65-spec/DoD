@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-10 (Batch LI &mdash; a card's own rule paid in full)</b></p>
+<p align="right"><b>Last updated: 2026-12-11 (Batch LJ &mdash; one picks screen, one hero window, a slimmer card)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -441,30 +441,39 @@ is seventeen columns wide, and its last node is the <b>END BOSS</b>, whose toolt
 "The END BOSS. Nothing goes around it. It is always the Hollow Crown, and the road ends here."
 <br><b>The cards sit on the LEFT EDGE, stacked</b>, so the right two thirds belong
 to the map. Each carries portrait, spec name, HP bar with numbers, resource bar, <b>three rune
-slots</b> (filled or empty — click one to open that hero's rune panel, in three sections, each
-separated: his <b>core slots</b>, every one drawn and an empty one marked so; the runes he
-<b>wears</b>; and every rune he <b>holds and does not wear</b>, core runes first &mdash; each with Equip or
-Unequip, a Drop that asks twice on a rune he holds, and a Swap when every slot of its kind is full; a
-row carries no mark of its state, because its section says it), a <b>&#10022;N marker on his nameplate</b> counting the runes he holds and does
-not wear &mdash; it opens the same panel, and it is drawn only while he holds one, so it goes the
-moment the last is equipped, sold or dropped, and opening the panel does not clear it &mdash; a <b>Runes n/6</b> button
-beside his <b>Kit</b> button at the card's foot, counting the runes he wears (his core runes and his ordinary ones) of his six
-slots, which opens the same panel; a core rune that pays nothing marks it with &#9675; in amber and its hover says why &mdash; an <b>&#8593;N
-ability-upgrade count</b> in its top corner (hidden at zero; hovering it lists them as "Overpower — Honed", one
-per line — it takes no click of its own); <b>clicking a card
-opens that hero's talent tree and full sheet</b>. <b>Every pick a hero is owed opens by itself
-when the heroes arrive at the map</b> &mdash; after a fight, an event, a shop or a load, never on a return
-from the hero sheet &mdash; a held relic still owed first, its hand-out one relic at a time (Relics, below); then
-one after another, in the order the picks were earned: <b>every pick a hero is owed
-is a section of his own screen</b> &mdash; a draft and a zone boss's ability, a mini-boss's upgrade, a rune
-cache &mdash; then a full pouch's offer and a full holding's panel. Each choice shows its full description under
-it rather than behind a hover. <b>Later</b> leaves every pick on the screen owed: the card keeps a
-<b>&#9670; N</b> badge naming it and a <b>CHOOSE</b> button that opens the screen again, and it opens by itself
-again the next time the heroes arrive. A rune held and not worn never opens anything
-&mdash; the &#10022;N marker shows it. A hero carrying a lasting wound shows a mark for each on the right of that row (Gh, Bh, Lg, Cn), its hover naming them (&sect;3e).
+chips</b> naming the runes worn in his rune slots, or "&mdash; empty &mdash;" (a worn rune that pays nothing is marked &#9675;,
+the reason on its hover; clicking a chip opens his Loadout on its Runes tab), a line counting the runes he holds and
+does not wear (<b>&#10022; N held, not worn</b>, drawn only while he holds one, so it goes the moment the last is worn,
+sold or dropped), and at the card's foot <b>&#9670; Choose &mdash; N waiting</b> while any pick is owed (its hover
+names them) beside <b>Loadout</b> &mdash; its hover counts his ability slots carried, his core runes and runes worn of
+their slots and the runes he holds unworn; a core rune that pays nothing marks it with &#9675; in amber and its hover
+says why &mdash; and an <b>&#8593;N ability-upgrade count</b> in its top corner (hidden at zero; hovering it lists them
+as "Overpower — Honed", one per line — it takes no click of its own); <b>clicking a card opens that hero's talent tree
+and full sheet</b>.
+<br><b>Loadout opens the hero's window</b>, one window with two tabs, each counting what it holds: <b>Abilities</b>
+(his ability slots carried of their cap) and <b>Runes</b> (his runes worn of his six slots). <b>The Runes tab</b> lays
+out his three <b>core slots</b> and his three <b>rune slots</b> as cards, every one drawn and an empty one marked so,
+and under them every rune he <b>holds and does not wear</b>, core runes first, each a card with its rule. <b>One click
+wears or takes off a rune</b>: a worn one comes off and stays with him, a held one goes on, and when every slot of its
+kind is full the click asks which worn rune it replaces. A held rune carries a <b>Drop</b> that asks twice before the
+rune is gone for good. A card carries no mark of its state, because its section says it. <b>The Abilities tab</b>
+shows his cards in four sections: <b>STARTING KIT</b> (always carried), <b>FROM CORE RUNES</b> (the cards his core runes
+bring, outside the slot count), <b>CARRIED</b> and <b>BENCHED</b>; one click benches a carried card or carries a benched
+one, and a card's hover holds its whole text and numbers.
+<br><b>Every pick a hero is owed opens by itself when the heroes arrive at the map</b> &mdash; after a fight, an event,
+a shop or a load, never on a return from the hero sheet &mdash; a held relic still owed first, its hand-out one relic
+at a time (Relics, below); then <b>one picks screen for every hero</b>: a row for each hero and each kind of pick he is owed &mdash;
+a new ability from a draft or a zone boss, a mini-boss's upgrade, a rune cache &mdash; each row up to three compact cards
+(the start of its text, and an ability's cost), and pointing at a card shows the whole of it in the box beside the rows.
+<b>One click picks a card</b>, and <b>Done</b> takes what was chosen; where the screen opened by itself, a hero owed a
+second pick of a kind he just answered sees it again at once; whatever is left stays owed, his card keeps
+<b>&#9670; Choose</b> until it is answered, and it opens by itself again the next time the heroes arrive. Then a full
+pouch's offer and a full holding's panel. A rune held and not worn never opens anything &mdash; the &#10022; line shows
+it. A hero carrying a lasting wound shows a mark for each on the right of that line (Gh, Bh, Lg, Cn), its hover naming
+them (&sect;3e).
 <br><b>Under the pouch sits the rune bag's row</b>: the bag's count out of six, a <b>&#10022;N
 marker</b> counting the crest runes waiting in it, a drop waiting on it if one is, and the Crest's
-rune or "&mdash; empty &mdash;". Either opens the bag, in two sections, separated, as the rune panel is:
+rune or "&mdash; empty &mdash;". Either opens the bag, in two sections, separated:
 <b>THE CREST</b> &mdash; its one slot, the crest rune it wears with Unequip, or "&mdash; empty &mdash;" &mdash;
 and <b>IN THE BAG</b>, every rune the bag holds once, a crest rune with Equip (Swap while the Crest is
 filled) beside the Drop that asks twice before the rune is gone for good; a row carries no mark of its
@@ -498,7 +507,7 @@ A step is any node, a merchant, a blacksmith or an event as much as a fight; a f
 <p><b>A fall can outlast its fight.</b> A hero still down when a fight is won takes one lasting wound, drawn at random: Deep Gash (10% less maximum health), Broken Hand (10% less Attack), Lame Leg (10% less Speed) or Concussion (20% less maximum Mana or Rage); a hero carries at most 3, and the Peddler treats the oldest wound of the hero carrying the most for 50 gold.
 Each wound weakens one thing until it is treated: a <b>Deep Gash</b> the hero's maximum health, a <b>Broken Hand</b> the hero's Attack (the figure most of the hero's blows are reckoned from), a <b>Lame Leg</b> the hero's Speed (every turn comes later) and a <b>Concussion</b> the hero's own bar &mdash; a Mana hero opens a fight with less because the bar holds less, and a Warrior's Rage tops out lower; the Sharpshooter's Focus is untouched. The same wound can be drawn again and counts again: two Lame Legs are twice the cut. A hero raised inside the fight (a Revive Potion, Resurrection, Rise Again) or kept from falling (Rite of Return) is standing when it is won and takes none; a hero who falls carrying the limit already takes no more, and still gets back up at the floor (&sect;3c). Companions take none.</p>
 <p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. A hero's wounds ride that hero's entry in the run save.</p>
-<p><b>They show</b> as a chip on the hero in a fight, one for each kind carried (Gh, Bh, Lg, Cn), its hover naming the wound, its cut and its count; and as a mark on the map card for each wound, on the right of the badge row, its hover listing them and the ways back. The victory card names who took which wound, and a zone boss's card who was treated.</p>
+<p><b>They show</b> as a chip on the hero in a fight, one for each kind carried (Gh, Bh, Lg, Cn), its hover naming the wound, its cut and its count; and as a mark on the map card for each wound, on the right of the held-count line, its hover listing them and the ways back. The victory card names who took which wound, and a zone boss's card who was treated.</p>
 
 <h2>4. Combat System</h2>
 <h3>4.1 Initiative timeline</h3>
@@ -1125,7 +1134,7 @@ the turn the Stun takes. A companion takes no turn of its own, so a Seize on one
 ingredient joins one conjunction</b>: a Chill already inside a Rupture does not join a Seize, and where one Chill lands on a body
 carrying both a Burn and a Cripple, the Rupture forms. A Chill left alone when its Rupture ends joins a standing Cripple only
 when a Chill or a Cripple next lands. <b>Every draft card that feeds a conjunction names it, with its recipe</b> (the
-ability draft, 6b); the hero's Kit panel and the kit preview show the same line on the card's hover.</p>
+ability draft, 6b); the Abilities tab of the hero's Loadout shows the same line on the card's hover.</p>
 <p><b>Marrowfire's own half is armor taken, a step at a time</b>: at the start of each turn of the hero who made it &mdash;
 the one whose Sunder or Burn completed it &mdash; the Sunder inside deepens one step, so the body loses Sunder's own share of its
 armor again, until none is left; where no hero who made it stands, it deepens on its bearer's own turn instead, after its Burn
@@ -1440,17 +1449,17 @@ not compete with the three ordinary rune slots. The others are found in play &md
 normal fight, an elite's cache or a bargain &mdash; mixed in with everything else, and only ever his
 class's; <b>the Peddler never sells one</b>, and an event hands one over only once every ordinary rune
 he could be given is held already. One taken from a cache or an event is held unworn by the hero, as a
-dropped one is, and is slotted from his rune panel: taking it adds no ability to his kit until he
+dropped one is, and is worn from the Runes tab of his Loadout: taking it adds no ability to his kit until he
 slots it.</li>
-<li><b>Drop and swap, to nothing.</b> The hero's rune pouch on the map equips and unequips engine
-runes. An unequipped engine rune stays with the hero, unworn, one of his eight, and its engine is out
+<li><b>Drop and swap, to nothing.</b> The Runes tab of the hero's Loadout on the map equips and unequips
+engine runes. An unequipped engine rune stays with the hero, unworn, one of his eight, and its engine is out
 of the next fight; with every engine slot full, one he holds can be swapped for one slotted. <b>A hero with no
 engine is a legal state</b>: his class basic and class kit, the abilities he has drafted and his
 runes still fight, and nothing an engine grants is there. A card he has drafted or earned is never
 lost when an engine is dropped. <b>A drop changes the next fight, never the one in
-progress.</b> The pouch is one list that scrolls, in three sections &mdash; <b>CORE</b> (his engine slots, an empty one drawn
-too), <b>WORN</b> (his ordinary slots) and <b>HELD, NOT WORN</b> (engine runes first) &mdash; each engine rune with its engine's rule; its
-<b>Close</b> button sits below that list, where no rule's length can move it.</li>
+progress.</b> His runes are his Loadout's Runes tab, under three heads &mdash; <b>CORE RUNES</b> (his engine slots, an empty one
+drawn too), <b>RUNES</b> (his ordinary slots) and <b>HELD, NOT WORN</b> (engine runes first, eight to a page) &mdash; each engine rune a
+tile with its engine's rule, cut to the tile and whole on its hover; nothing scrolls, so no rule's length can move its <b>Close</b>.</li>
 <li><b>A card that cannot be cast without its engine sits out while the engine is gone.</b> Seventeen
 drafted or earned cards are refused on every board by a hero who does not hold their engine, and
 while none of his slotted engines is theirs they sit out of every fight and come back the moment it
@@ -1465,8 +1474,8 @@ companion, and its hunter's half is Pack Bond's, which sits out beside the Rune 
 Pack Bond, a Hunter with a companion fights with it, and its companion's half pays.
 <b>A card that sits out is kept, still
 carried and still counted in the ability slots</b>; benching it on the map frees the slot. The map's
-Kit panel says which rune brings it back, on its row and on its hover, and the kit preview shows it greyed as
-&ldquo;sits out&rdquo;. A card that opens without any engine &mdash; Battle Poise and Counter Time on a stance swap,
+Loadout's Abilities tab says which rune brings it back, on its card, in amber, and on its hover, and the
+Peddler's kit preview shows it greyed as &ldquo;sits out&rdquo;. A card that opens without any engine &mdash; Battle Poise and Counter Time on a stance swap,
 Kill Command and the companion cards on the companion every Hunter but the Sharpshooter summons
 &mdash; always fights.</li>
 <li><b>A rune that reads an engine is offered only while that engine is equipped.</b> Forty-two of
@@ -1495,9 +1504,10 @@ overlay says the rune needs a companion that the Sharpshooter's rune dismisses. 
 left to offer, the Peddler, the cache, the bargain and the event name the engine rune that is not
 equipped as the reason. <b>A rune already bought is never taken away, and everything that shows it says it is
 sitting out</b> &mdash; it stays in its slot, is still worn, and pays nothing until the engine is equipped again.
-Four places say so, each naming the engine rune that brings it back: the rune pouch, whose row shows the reason in
-place of the rune's own rule; the map's rune slot, which marks the slot and gives the reason on hover; the kit
-preview, which reads &ldquo;sits out&rdquo; in the column that says whether a rune is worn, with the reason on its hover; and the combat log's
+Four places say so, each naming the engine rune that brings it back: the Runes tab of his Loadout (and the same tab
+read-only from a draft), whose tile, amber, shows the reason in place of the rune's own rule; the map's rune slot, which marks
+the slot and gives the reason on hover; the Peddler's kit preview, which reads &ldquo;sits out&rdquo; in the column that says
+whether a rune is worn, with the reason on its hover; and the combat log's
 opening roll call, as the fight starts. <b>Unequipping the rune frees the slot, and nothing does it for him</b>.
 <b>A rune another rune he wears cancels sits out the same way</b>: <b>Burning Ground beside Vow of Silence</b>,
 which forbids every point of damage he deals, when all Burning Ground does is deal damage. Both are offered and
@@ -1505,8 +1515,8 @@ both can be worn together; the four places say Burning Ground sits out while the
 the ground does not burn.
 <b>An engine rune can sit out the same way</b>: the Rune of the Beastmaster (core) slotted beside the Rune of the
 Sharpshooter has no companion and so no bond to deepen, and the same four places say it sits out, in the same
-words &mdash; the pouch's engine row, the map card's Runes button (marked &#9675; in amber, the reason on its hover),
-the kit preview and the roll call. The pairing is allowed and is the player's to make, and <b>nothing of the
+words &mdash; its card on the Loadout's Runes tab, the map card's Loadout button (marked &#9675; in amber, the reason
+on its hover), the Peddler's kit preview and the roll call. The pairing is allowed and is the player's to make, and <b>nothing of the
 Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunter's half it pays, sits out there too.</li>
 <li><b>The enabler travels.</b> An engine's enablers — the abilities it cannot work without, the
 "needs" column of the table in §6b — come with the rune to any hero of the class who holds it, in
@@ -1665,16 +1675,16 @@ show fewer than three. And because three are drawn from eight, <b>a hero can fin
 the upgrade their build wanted.</b> That is the variety working, not a fault.</p>
 <p><b>Upgrades apply at battle spawn, after talents and runes.</b> The order matters: a
 payload can <i>set</i> an ability's field rather than add to it, so an upgrade applied first
-would be silently overwritten. Upgrades go last and always win. The hero sheet and the Kit panel's hover assemble
+would be silently overwritten. Upgrades go last and always win. The hero sheet and the Loadout's card hover assemble
 the kit the same way, so the numbers they show are the numbers in the fight.</p>
 <p><b>Where you can see them.</b> <b>&#8593; names an upgrade wherever one appears.</b> An ability carrying any
-upgrade wears a gold <b>&#8593;</b> on its label &mdash; on its battle action button <i>and</i> on its row in the map's
-Kit panel &mdash; and hovering either ends with a line naming the upgrades ("Honed · Swift"). Names
+upgrade wears a gold <b>&#8593;</b> on its label &mdash; on its battle action button <i>and</i> on its card in the
+Abilities tab of the map's Loadout &mdash; and hovering either ends with a line naming the upgrades ("Honed · Swift"). Names
 only: the magnitudes are already in the numbers above, which reflect the upgrade. Outside a
 fight, each map hero card carries an <b>&#8593;N</b> count in its top corner whose hover
 lists them one per line, and the Blacksmith's counter marks each upgrade it sells with the same <b>&#8593;</b>.
 The <b>&#9670;</b> marks only a pick still to make, and nothing else in the game draws it; <b>&#9675;</b> marks only
-a thing a hero wears that is paying nothing &mdash; on his card's Runes button and on a rune slot. A run awards three
+a thing a hero wears that is paying nothing &mdash; on his card's Loadout button and on a rune slot. A run awards three
 upgrades to every hero, twelve across the four.</p>
 <p><b>The SPEC pool</b> is what the lineage's zone bosses offer; sixteen cards across the twelve pools are also on a shelf of their class's draft pool. The
 "Opens with" column is what the spec's engine rune brings beyond the class basic and class kit
@@ -1757,56 +1767,54 @@ than padding with repeats</b> — the same rule ability upgrades already follow.
 <p><b>THE MERCHANT DOES NOT SELL ONE.</b> <b>A draft pick is earned and never bought.</b></p>
 
 <p><b>The hero's draft screen.</b> An elite victory offers a draft to <b>every living hero</b>, and
-<b>each hero drafts alone, on one screen of his own</b>: the screens open by themselves when the heroes
-reach the map, one hero after another. Each hero draws <b>their own three cards</b> from their class's
+<b>every hero's owed picks share one screen</b>, which opens by itself when the heroes
+reach the map. Each hero draws <b>their own three cards</b> from their class's
 one pool — a Pyromancer is never shown a Warden card, and is shown the Cryomancer's and the Arcanist's —
-less what the engine gate keeps from him. <b>The elite's rune cache goes to one of them, and he answers
-it on the same screen</b>, and so is <b>every other pick he is owed</b>: a screen shows an <b>ABILITIES</b>
-section for a draft <i>and</i> for a zone boss's ability &mdash; two offers side by side in one section, each saying
-where it came from (<i>from the elite</i>, <i>from an event</i>, <i>from the zone boss</i>) &mdash; an
-<b>UPGRADES</b> section for a mini-boss's upgrade, naming each choice <i>card: upgrade</i> with what the upgrade
-does and the figures it moves on that card (<i>Damage: 35% &rarr; 53%</i>), and a <b>RUNES</b> section for a
-cache, each only when it is owed, so a bargain's rune comes alone. Its title names what is on it &mdash;
-<b>THE DRAFT</b> whenever the draft is on it, and otherwise the kinds it holds, joined &mdash; <b>THE ABILITY</b>
-(a zone boss's), <b>THE UPGRADE</b> and <b>THE CACHE</b>, as in <b>THE ABILITY, THE UPGRADE AND THE CACHE</b> &mdash;
-and the line under it says what he is owed in one sentence, then <i>Decide, then confirm.</i>
-The widest screen, all four owed, is four columns side by side, each scrolling with a visible bar where its
-text runs long. A hero who
+less what the engine gate keeps from him. <b>The elite's rune cache goes to one of them, and it is answered
+on the same screen</b>, as is <b>every pick any hero is owed</b>: the screen gives each hero a row for each kind he is owed
+&mdash; a <b>new ability</b> for a draft and for a zone boss's ability, each saying where it came from
+(<i>from the elite</i>, <i>from an event</i>, <i>from the zone boss</i>), an <b>upgrade</b> for a mini-boss's, naming each choice
+<i>card: upgrade</i> with what the upgrade does and the figures it moves on that card (<i>Damage: 35% &rarr; 53%</i>),
+and a <b>rune</b> for a cache &mdash; each only while it is owed, so a bargain's rune comes alone. Its title names what
+is on it &mdash; <b>THE DRAFT</b> whenever a draft is on it, and otherwise the kinds it holds, joined &mdash;
+<b>THE ABILITY</b> (a zone boss's), <b>THE UPGRADE</b> and <b>THE CACHE</b>, as in
+<b>THE ABILITY, THE UPGRADE AND THE CACHE</b> &mdash; and the line under it says what is owed in one sentence, then <i>One click picks a card; whatever you
+leave waits on the map.</i> Five rows fit a page and more turn pages, a hero's rows never split across two. A hero who
 <b>fell</b> during the fight is back on their feet before the screen opens (every won battle returns the
 fallen at 20% of maximum), so they draft like anyone else. A hero whose pool has nothing left
 to show is simply not offered one.</p>
 <ul>
-<li><b>Every hero's screen carries See the kit</b>, and it opens on that hero: a <b>read-only preview</b> of that hero's carried cards and runes &mdash; his opening kit, the
-cards he carries (each card's hover the Kit panel's), what sits out and what is benched, and his runes with their
-state &mdash; core, worn, held or sits out &mdash; over the screen. It changes nothing, and closing it leaves the choice exactly as it was.</li>
+<li><b>Every hero's row carries Kit</b>, and it opens that hero's Loadout <b>read-only</b> over the screen &mdash;
+his cards and his runes as its two tabs show them, what sits out and what is benched. It changes nothing, and closing it
+leaves the choices exactly as they were.</li>
 <li><b>Declining is per hero and always allowed.</b> One hero taking a card does not commit the
 others, and a settled kit is a legitimate end state.</li>
 <li><b>A card held back is not a button.</b> The cards are drawn when the elite falls and chosen later,
 and a hero can unequip an engine in between. A card that reads an engine he has not equipped at the moment
 he chooses &mdash; or needs a companion the Rune of the Sharpshooter (core) has dismissed &mdash; stays in his offer
-but is not shown as a card to take: the section says how many it holds and which rune brings them back, and
+but is not shown as a card to take: the row says how many it holds and which rune brings them back, and
 equipping that rune returns them. A card he has already taken from an earlier offer is not shown again
-either. <b>Declining still refuses the whole offer</b>, held cards with it, and the section says so.</li>
+either. <b>Declining still refuses the whole offer</b>, held cards with it, and the row says so.</li>
 <li><b>A declined card does not come back that run</b>, for <i>that hero</i>. The
 no-return ledger is <b>per hero</b>: refusing a card for the Pyromancer never hides it from
 anyone else. <b>Benching one is not declining it</b> — a benched card is kept.</li>
 <li><b>The slot cap holds per hero.</b> A hero already at the cap must name what the
-incoming card replaces before his ABILITIES section counts as decided. The named ability is
+incoming card replaces before his new-ability row counts as decided. The named ability is
 <b>benched, not lost</b>. With both a draft's card and a zone boss's card chosen, the draft's takes a free slot
 first and the boss's then names what it replaces if none is left; a card one names is not offered to the other,
 and a card in both offers can be taken from only one.</li>
 <li><b>A zone boss's ability is never declined</b> &mdash; the award always pays &mdash; but an offer whose every card
-waits on a core rune he has unequipped says so and stays owed, and does not hold up the rest of his screen.
+waits on a core rune he has unequipped says so and stays owed, and holds up nothing else.
 <b>An offer with nothing left in it at all</b> &mdash; every card it held already his, and nothing left to draw, or a
 mini-boss's upgrades all taken with none left that fits a card he holds &mdash; cannot fill again, so it is
-<b>spent</b>: the section says so and offers <b>Let it go</b>, as an empty rune cache does, and the pick and its
+<b>spent</b>: the row says so and offers <b>Let it go</b>, as an empty rune cache does, and the pick and its
 mark leave his card.</li>
-<li><b>A hero's screen resolves as one action.</b> Every section is chosen, then the screen is confirmed — so
-any can be reconsidered until then; the Confirm counts what is still to choose (<i>Two choices still to
-make</i>). <b>Later</b> commits nothing: every pick stays owed on his card and opens again the next time the
-heroes reach the map.</li>
-<li><b>EVERY CARD SHOWS ITS NUMBERS, NOT JUST ITS DESCRIPTION.</b> Under each card's sentence
-sit its <b>damage</b> (as a share of Attack, with its school), its <b>Break damage</b>, its
+<li><b>The screen resolves as one action.</b> Any choice can be changed until <b>Done</b>, which counts what is
+chosen (<i>Done &mdash; 3 of 9 chosen</i>) and takes it; every row left undecided stays owed on its hero's card and
+opens again the next time the heroes reach the map, or at once beside a kind just answered and still owed.</li>
+<li><b>EVERY CARD SHOWS ITS NUMBERS, NOT JUST ITS DESCRIPTION.</b> A card shows its tags, the start of its sentence
+and its cost and cooldown; pointing at it shows the whole of it in the box beside the rows &mdash; its sentence, then
+its <b>damage</b> (as a share of Attack, with its school), its <b>Break damage</b>, its
 <b>hit count</b> where it strikes more than once, its <b>heal</b>, its <b>cost</b>, its
 <b>cooldown</b>, its <b>initiative cost</b>, its <b>Perfect bonus</b> and, for a card that feeds a conjunction, <b>its
 recipe</b> (<i>Conjunction: Rupture (Burn + Chilled)</i>, one line for each it can feed) &mdash; a card that lays a Burn, a
@@ -1820,7 +1828,7 @@ is that engine's, not a card's, and names no card. The draft screen and
 the glossary are the two surfaces
 <a href="text-standard.html">the text standard</a> allows arithmetic on, and this is the screen
 whose whole purpose is comparing cards — many damaging abilities never state their
-damage in prose. A zone boss's cards show the same. <b>The bench step on
+damage in prose. A zone boss's cards show the same. <b>The bench step from
 the same screen deliberately does NOT do this</b>: it is read in the same breath as a fight, so the
 no-arithmetic tier binds it, and it shows the description alone.</li>
 </ul>
@@ -1839,16 +1847,16 @@ to break an engine. <b>The core counts against the cap and an engine's enablers 
 sit outside the slot count. The class kit fills <b>3</b> slots and nothing else a hero opens with
 fills one, so <b>every hero opens at 3 of 7</b> &mdash; <b>and a Sharpshooter at 2</b>, because his
 engine dismisses the pet and Summon Companion's slot is his for a drafted card. <b>Unequipping the
-Rune of the Sharpshooter (core) puts the card back in his kit</b>, so the rune pouch refuses it while every
-slot is full and says so: bench a card first.</p>
+Rune of the Sharpshooter (core) puts the card back in his kit</b>, so the Runes tab refuses it while every
+slot is full, its tile dark and the reason on its hover: bench a card first.</p>
 <p><b>What a hero HOLDS and what a hero CARRIES are two different things.</b> Every card a hero
 takes is kept for the rest of the run. What the cap limits is how many of them are
 <b>carried</b> into a fight — the rest sit on the bench, and <b>swapping between them costs
 nothing</b> and can be done at any time from the hero card on the map. A pick is a loadout
-decision, not a commitment. <b>The card's Kit button opens his loadout in four sections</b>, separated, as
-the rune panel is: <b>STARTING KIT</b> (the kit he opened with, never benched), <b>ENABLERS</b> (the cards his core
-runes bring, outside the slot count), <b>CARRIED</b> (each with Bench) and <b>BENCHED</b> (each with Carry);
-a row carries no mark of its state, because its section says it, and an empty section says so.</p>
+decision, not a commitment. <b>The Abilities tab of his Loadout shows it in four sections</b>: <b>STARTING
+KIT</b> (the kit he opened with, never benched), <b>FROM CORE RUNES</b> (the cards his core runes bring, outside the slot
+count), <b>CARRIED</b> and <b>BENCHED</b>; one click benches a carried card or carries a benched one, a card carries no
+mark of its state, because its section says it, and an empty section says so.</p>
 <p><b>At the cap, an offer becomes take-one-and-bench-one:</b> pick the incoming ability, then
 name which of your carried abilities it replaces. The named one goes to the bench and can be
 brought back whenever you like. <b>Declining is always allowed</b>, at any
@@ -2200,8 +2208,8 @@ the Hunt, Reacquire, Blood Debt, Vendetta, Covenant of Ash and Arcane Echo lead 
 Snare Line and Feint carry it second.</p>
 <p><b>NO RUNE READS A TAG. THE TAGS ARE A VOCABULARY THE PLAYER READS, AND NOTHING BRANCHES ON
 ONE.</b> No ability, talent, relic or rune reads a tag count; the draft card shows the words and
-the loadout panel counts them, and that is the whole of it. <b>The count is shown to the player on the
-loadout panel</b>, where the swap happens, recomputed from the live loadout on every draw, so it moves the
+the Loadout's Abilities tab counts them, and that is the whole of it. <b>The count is shown to the player on the
+Abilities tab</b>, where the swap happens, recomputed from the live loadout on every draw, so it moves the
 instant a card is benched. <code>check_ek</code> &sect;3 sweeps every script in the repo and asserts the set
 of files naming a tag is exactly three &mdash; two that define the tables and one that displays them.</p>
 <p><b>THE READING MACHINERY IS THERE AND READS NOTHING.</b> A rune CAN ask how many
@@ -3494,7 +3502,7 @@ hero's rune that carries a condition, <b>Pay a Lethal Hit out of Your Resource P
 quarter's health while the Rage bar holds any), and <b>Vow of Silence</b> on a Cleric who holds something it
 silences &mdash; it names each: his own ground's reflect (for anybody standing on it), the Ruin his blows would
 drink off a Ruined enemy, Suffering's heal &mdash; with the vow's heal figure; it is in effect while his ground is
-laid or a Ruined enemy stands. A rune that always pays is read in the hero's numbers and on his Runes panel, not in the row. <b>Hovering a plate (or a body while targeting) shows the unit's resist card</b> — what
+laid or a Ruined enemy stands. A rune that always pays is read in the hero's numbers and on the Runes tab of his Loadout, not in the row. <b>Hovering a plate (or a body while targeting) shows the unit's resist card</b> — what
 it resists and what it is vulnerable to — so counterplay is never hidden information; an enemy's card opens with its name and <b>its tier in parentheses</b>
 &mdash; <i>Orc Raider (Tier 1)</i>, <i>(Elite)</i> or <i>(Boss)</i>. <b>Hovering an
 enemy's intent line shows what it is about to do</b> (§4.9); the line is set larger than the plate's figures, and bold (11; a long one 10).
@@ -3613,18 +3621,18 @@ scaling — the class passive and his lineage's own engine while its core rune i
 own engine shows the class passive alone), and the class's talent tree:
 three tiers of nine, READ-ONLY, with every node the hero wears lit and each node's text on its
 tooltip. Talents are bought between runs on the build screen. <b>The sheet shows what the hero is; what he
-wears is on the map</b>: his cards on the <b>Kit panel</b> (each ability row's hover shows real numbers AND the
+wears is on the map</b>: his cards on the <b>Abilities tab of his Loadout</b> (each card's hover shows real numbers AND the
 "% of Attack" scaling; a card carrying an <b>ability upgrade</b> wears a gold <b>&#8593;</b> and names its upgrades
-on the last line of its hover) and his runes on the <b>Runes panel</b>. Owed ability, upgrade and rune
-picks are resolved on the map card, not here.</li>
+on the last line of its hover) and his runes on its <b>Runes tab</b>. Owed ability, upgrade and rune
+picks are resolved on the picks screen, not here.</li>
 <li><b>Class selection screen:</b> shows the CLASS PASSIVE in a line under the title (it rides
 along on every engine the class can take); the three engine runes dealt, each card its rune's name,
 its engine's text and &mdash; for a rune whose engine has enablers &mdash; the abilities it adds, by name
 (&ldquo;Also opens with:&rdquo;); and once, below the
 cards, the class basic and class kit with their damage and "% Atk" scaling at the class's own Attack.
 The draft screen stays clean — no passive text there.</li>
-<li><b>Shop (The Wandering Peddler):</b> <b>See the heroes' kits</b> beside Leave opens the same
-read-only preview the draft does, on the first hero, and walks all four (Previous / Next) &mdash; the
+<li><b>Shop (The Wandering Peddler):</b> <b>See the heroes' kits</b> beside Leave opens a
+read-only preview of the heroes' kits, on the first hero, and walks all four (Previous / Next) &mdash; the
 purse is shared by all four. Consumables column + one rune offer per hero (150g, never a
 core rune, held by the hero it is for &mdash; a crest rune into the bag; a Buy greyed while that holding
 is full, and its row says whose) + <b>SELL A RUNE NOBODY WEARS</b> below the supplies, one row per rune

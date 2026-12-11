@@ -21,7 +21,9 @@
 #     and says nothing about the one the player presses — so the map screen is
 #     instantiated, a poisoned triple is queued, the hero's draft screen is OPENED
 #     (the rune cache's since IB §2) and its rendered button labels are read, and
-#     the pick is taken through the screen's own rune button and Confirm.
+#     the pick is taken through the screen's own rune button and Confirm. BATCH LJ —
+#     the screen is the one picks screen: the cache is the hero's row, its runes
+#     tiles found by binding and read by the name each shows; the Confirm is Done.
 #   §2 DECAYS SILENTLY IN ONE DIRECTION ONLY. Nothing gates on BREAK today, so
 #     the demotion is free today; the day a rune is authored against a BREAK
 #     threshold it can never be met, and the assertion that says so is here.
@@ -343,7 +345,9 @@ func _s1_the_offer_sites() -> void:
 # `Run.rune_choice`; this drives `map_screen`, which is where the defect was
 # reported. The overlay's own buttons are read for their labels — a repair that
 # fixed the handler and not the render would show a retired rune and hand over
-# a different one, which is worse than the fault it replaces.
+# a different one, which is worse than the fault it replaces. BATCH LJ — the
+# cache is a row of the one picks screen: its tiles are found by their binding
+# (`_stage_draft_rune(idx, name)`) and read by the name each one shows.
 func _s1e_the_live_screen() -> void:
 	print("\n§1e — the pick overlay, driven on the real map screen")
 	var run: Node = root.get_node("/root/Run")
@@ -392,13 +396,30 @@ func _s1e_the_live_screen() -> void:
 	# name. The exact match read a crest candidate as no button at all, and the two
 	# absence arms below could not have seen one; the count arm holds the locator to
 	# every button the overlay was handed.
+	# **BATCH LJ §1 — THE ROW's TILES, FOUND BY WHAT THEY DO, READ BY WHAT THE PLAYER SEES.** The cache is a row of the
+	# one picks screen now: each rune is a tile, a button bound `_stage_draft_rune(idx, name)`, whose own text is drawn
+	# clear and whose visible name is a label on it (the tile's `tile_name`). So the locator is every tile of THIS hero's
+	# row by its binding — whatever it shows, so a worn or retired rune's tile is still found — and what it reads is
+	# the visible name, held to being a rune's (the count arm) and to the name the tile hands the handler (a render that
+	# showed one rune and handed over another is the fault this arm was written for). `labels` above is the screen's
+	# whole button text, its count printed beside the read.
 	var offered: Array = []
-	for l in labels:
-		var s := String(l).get_slice("  (for ", 0)
+	var shown_vs_bound: Array = []
+	var tiles: Array = Gate.hero_buttons(Gate.hero_draft(screen), "_stage_draft_rune", 3)
+	for t in tiles:
+		var seen := ""
+		if (t as Button).has_meta("tile_name") and (t as Button).get_meta("tile_name") is Label:
+			seen = String(((t as Button).get_meta("tile_name") as Label).text).trim_prefix("▸ ")
+		var s := seen.get_slice("  (for ", 0)
 		if rune_names.has(s):
 			offered.append(s)
+		var bound := String(Gate.bound_args(t, "_stage_draft_rune")[1])
+		if s != bound:
+			shown_vs_bound.append([s, bound])
 	ok(not offered.is_empty(),
 		"§1e: the hero's screen drew NO rune buttons — the drive read nothing")
+	ok(shown_vs_bound.is_empty() and not tiles.is_empty(),
+		"§1e: a rune tile shows one name and hands the handler another (shown, bound): %s" % [shown_vs_bound])
 	var handed: Array = (run.rune_choice(member) as Array).map(func(r): return String(r["name"]))
 	ok(offered.size() == handed.size(),
 		"§1e: the screen was handed %s and the drive read %s — a button the locator cannot read" % [handed, offered])
@@ -406,13 +427,15 @@ func _s1e_the_live_screen() -> void:
 		"§1e: the screen OFFERED a rune the hero is wearing — %s" % [offered])
 	ok(not offered.has("Rune of the Deep Sight"),
 		"§1e: the screen OFFERED a retired rune — %s" % [offered])
-	print("    the screen drew: %s" % [offered])
+	print("    the screen drew: %s (%d tiles bound `_stage_draft_rune` for the Hunter, %d buttons on the screen)" % [
+		offered, tiles.size(), labels.size()])
 
 	# AND THE PICK ITSELF, THROUGH THE REAL SCREEN. BATCH IB §2 — the rune cache is the
 	# hero's own draft screen: the rune is its button there, found by its binding
 	# (`_stage_draft_rune`), and the pick is the screen's Confirm (`_confirm_hero_draft`),
-	# which takes the rune through `_take_rune_pick` — the handler `_pick_rune` was.
-	var rb: Array = Gate.bound_buttons(Gate.hero_draft(screen), "_stage_draft_rune")
+	# which takes the rune through `_take_rune_pick` — the handler `_pick_rune` was. BATCH LJ §1 —
+	# the Confirm is the one picks screen's Done, and the tile pressed is the Hunter's own (`hero_buttons`).
+	var rb: Array = Gate.hero_buttons(Gate.hero_draft(screen), "_stage_draft_rune", 3)
 	ok(not rb.is_empty(), "§1e: the hero's draft screen drew no rune button to press")
 	if not rb.is_empty():
 		(rb[0] as Button).emit_signal("pressed")
