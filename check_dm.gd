@@ -96,8 +96,9 @@ const STRUCTURE := {
 		"if u.has_status(\"bulwark\"):\n\t\t\tvar bw_amt := maxi(int(round(u.max_hp * 0.10)), 1)",
 	"Consecrated Ground — the Faith kindle, refused a SECOND time by `_gain_faith`":
 		"if devout == null or u.dead or u.is_companion or not u.is_hero:",
+	# LI: in `_blow_lead` (the shared door), which `_companion_hit` never calls.
 	"Divine Wrath — the damage term, in the hero strike loop `_companion_hit` never enters":
-		"if attacker.has_status(\"wrath\"):\n\t\t\t\traw *= 1.15",
+		"if attacker.has_status(\"wrath\"):\n\t\traw *= 1.15",
 	"Battle Shout — the damage term, the same loop and the same reason":
 		"raw *= 1.0 + attacker.status_power(\"battle_shout\") / 100.0",
 	"Sacred Resolve — the strike split gates AGAIN on is_hero and not is_companion":

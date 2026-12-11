@@ -31,13 +31,13 @@
 #       pass condition asserted; Last Rites turned off by a dump, allowed and not refused.
 #   §3  THE TOAST NAMES THE PET — a core rune that dismisses the pet, taken after class selection, says
 #       which card leaves the kit, off the data; an ordinary core rune's toast does not.
-#   §4  THE HOVER's BAND PAYS WHAT THE BLOW PAYS (Batch LG) — a card's blow reads Resonance, Surge and Empower in
-#       `_resolve`'s strike loop alone (a companion's own strike reads Surge and Empower under the Shared Hide rune, and
-#       has no hover card), and a card that resolves with its `special` never reaches it, so `_damage_line` multiplies them
-#       onto a card with no `special` and leaves a card with one at its own band (an enemy's wind-up, resolved as a copy
-#       without its `special`, reaches the loop, and no enemy holds the three today). Two probe cards made through `Ability.make`, the same
-#       figures and differing only in `special`, on an Arcanist who gains Resonance and takes Surge and Empower through
-#       their doors. Negative arm: bare, the two print one band.
+#   §4  THE HOVER's BAND PAYS WHAT THE BLOW PAYS (Batch LG; re-pointed at LI) — a card's blow reads Resonance, Surge and
+#       Empower in the shared door (`_blow_lead`, `_blow_spends`), which the strike loop and, since LI, a card's own blow
+#       (`_special_raw`) both call (a companion's own strike reads Surge and Empower under the Shared Hide rune, and has no
+#       hover card), so `_damage_line` multiplies them onto every card (an enemy's wind-up, resolved as a copy without its
+#       `special`, reaches the loop, and no enemy holds the three today). Two probe cards made through `Ability.make`, the
+#       same figures and differing only in `special`, on an Arcanist who gains Resonance and takes Surge and Empower through
+#       their doors: both bands move, and alike. Negative arm: bare, the two print one band.
 #   §9  The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** A tooltip is read off the control the engine would show it
@@ -120,7 +120,7 @@ func _initialize() -> void:
 # `special`, so two cards that differ in `special` alone isolate the one condition the line asks. Mana Shield's handler name is
 # borrowed for the second because any non-empty `special` routes a cast to `_resolve_special`; neither probe is ever cast.
 func _s4_the_special_band() -> void:
-	print("\n§4 — the hover's band: a strike-loop card's moves with Resonance, Surge and Empower; a card with a special keeps its own")
+	print("\n§4 — the hover's band: a strike-loop card's and, since LI, a card with a special's move alike with Resonance, Surge and Empower")
 	var scene: Node = await _board(["warden", "arcanist", "inquisitor", "mystic"], {})
 	var mage := _hero(scene, "mage")
 	ok(mage != null and String(mage.second_resource_name) == "Resonance",
@@ -138,14 +138,14 @@ func _s4_the_special_band() -> void:
 	var p1 := String(_call(scene, "_damage_line", [mage, plain], "<no damage line>"))
 	var s1 := String(_call(scene, "_damage_line", [mage, spec], "<no damage line>"))
 	ok(p1 != p0, "§4: Resonance %d moves the strike-loop card's band: %s → %s" % [mage.second_resource, p0, p1])
-	ok(s1 == s0, "§4: Resonance leaves the special card's band alone: %s → %s" % [s0, s1])
+	ok(s1 != s0 and s1 == p1, "§4: Resonance moves the special card's band as the strike-loop card's: %s → %s" % [s0, s1])
 	scene.call("_apply_status", mage, "surge", 3)
 	scene.call("_apply_status", mage, "empower", 3)
 	var p2 := String(_call(scene, "_damage_line", [mage, plain], "<no damage line>"))
 	var s2 := String(_call(scene, "_damage_line", [mage, spec], "<no damage line>"))
 	ok(mage.has_status("surge") and mage.has_status("empower") and p2 != p1,
 		"§4: Surge and Empower move the strike-loop card's band: %s → %s" % [p1, p2])
-	ok(s2 == s0, "§4: Surge and Empower leave the special card's band alone: %s → %s" % [s0, s2])
+	ok(s2 != s1 and s2 == p2, "§4: Surge and Empower move the special card's band as the strike-loop card's: %s → %s" % [s1, s2])
 	print("  bare %s | strike loop %s | special %s" % [p0, p2, s2])
 	await _clear(scene)
 

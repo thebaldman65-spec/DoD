@@ -1552,7 +1552,7 @@ static func class_kit_ability(display_name: String) -> Ability:
 # them carry a `special`, so a field-level reading of this corpus produces
 # almost nothing. The read site of a card is its arm in
 # `battle._resolve_special`, PLUS every block keyed on its `display_name` in
-# the hero strike loop (**58 abilities carry one, and Blood Debt's whole
+# the hero strike loop or the door pieces it calls (since LI) (**58 abilities carry one, and Blood Debt's whole
 # payload is one of them**), PLUS the card-specific helpers those call, PLUS —
 # for a setup card that resolves nothing at cast — **whatever reads the status
 # it lays**. Aegis Wall applies `aegis_wall` and does nothing else; its healing

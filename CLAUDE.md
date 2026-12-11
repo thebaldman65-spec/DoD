@@ -911,8 +911,9 @@ those are a PROFILE rather than constants.**
   `u.stance` DIRECTLY and deliberately NOT through `_stance_satisfies` — that helper is for
   ABILITY gates, so a Feigned Guard does not conjure a defensive check.
 - **TWO NARROWINGS OF "every qualifying incoming attack":** a **counter** raises no bar (a free
-  swing drawn by the hero's own action), and an attack carrying a **`special`** raises none (it
-  never reaches the ordinary strike loop, which is the only place the mitigation is applied).
+  swing drawn by the hero's own action), and an attack carrying a **`special`** raises none
+  (`_defensive_brace` refuses it before a bar is drawn; the mitigation a Perfect brace pays sits in the shared door,
+  which a strike and, since LI, a hero card's own blow both pass).
 - **PACING IS THE KNOWN RISK AND IT IS UNCAPPED ON PURPOSE FOR THE FIRST PASS** — a cap is a
   retreat available afterwards, and it is a designer's call.
 ## NEVER `preload` A SCRIPT THAT NAMES AN AUTOLOAD (STANDING, SET AT BATCH CT — AND IT COST A GATE)
@@ -2682,8 +2683,10 @@ the block left out, spend what they were paid.
   does not use his own kit (`check_gn` §4 drives the picks and a live stretch).
 - **ELEMENTAL WEAKNESS IS MAGIC BURST'S, AND IT IS A RESISTANCE, NOT A MULTIPLIER.** It lowers the victim's
   resistance to every school but physical by `ELEM_WEAK_PCT` points for `ELEM_WEAK_TURNS`, through one door,
-  `_apply_elem_weak`, which never writes a standing weakness down. **Its read site is the strike loop's alone**, like
-  Exposed's: a card that computes its own damage, a tick and a trap do not see it (`docs/reports/GN.md` §2). **It
+  `_apply_elem_weak`, which never writes a standing weakness down. **Its read site is the shared door's** (`_blow_resist`),
+  as Exposed's is (`_blow_ward`): a strike sees it and, since LI, so does a hero card's own blow (the arms that call
+  `_special_raw`); a tick, a trap and a side blow (Arcane Arrows' fork, Arcane Echo's repeat) do not
+  (`docs/reports/GN.md` §2). **It
   stays ELEMENT-BLIND by construction**: the read asks whether the blow is physical and nothing else.
 
 ## STANDING RULE — EVERY HUNTER HAS A PET, AND ONLY THE SHARPSHOOTER DISMISSES IT (Batch HB, ruled by the designer)
@@ -4056,7 +4059,11 @@ removal would have destroyed the one thing the word is on the card for.
 written INLINE inside `_resolve`'s strike loop**, interleaved with reads of `ab` (the
 Ability), of `strike_target`, of `grade` and of local state built forty lines earlier. **There is
 no function to call and no expression to reuse.** Extracting one is a refactor of `_resolve`
-itself, and EZ's own charter forbids moving an ability, a magnitude or a constant.
+itself, and EZ's own charter forbids moving an ability, a magnitude or a constant. **SINCE LI THE BLOCK's GENERAL
+TERMS ARE FUNCTIONS** — the shared door, `_blow_lead` to `_blow_ward`; Freezing Advance, which nothing writes, stays in the loop — which the
+strike loop and a hero card's own blow call; the paragraph above was true when EZ ruled. **A CARD THAT DEALS ITS OWN BLOW PASSES THE DOOR** —
+`_special_raw` before its resistance and armor, `_special_bd` on its Break, `_special_landed` after `take_hit` — and
+`check_li` §2 reds on an arm that lands a damage figure without it; the companion's blow still calls none of it (below).
 
 - **THE POPULATION THAT SHIPPED IS ONE THIS FUNCTION CAN BE COMPLETE OVER: the buffs the companion
   is ALREADY WEARING and has never read.** That is DK's measurement made actionable — Empower
@@ -4071,7 +4078,9 @@ itself, and EZ's own charter forbids moving an ability, a magnitude or a constan
 - **THE STALE-LIST TRAP IS REAL AND IS NOT AVOIDED HERE — IT IS NAMED.** `_shared_hide_mult` is
   ONE function and the list is in one place, which is the most that can be done short of the
   refactor. **A batch that extracts the hero block into a callable is the one that can honour the
-  ruling**, and it should re-point this rune at it rather than growing the list.
+  ruling**, and it should re-point this rune at it rather than growing the list. **LI extracted it and did not
+  re-point the rune**: the door would hand the companion every term it carries, a figure for the designer, so the re-point
+  is LI's NEEDS A RULING and the list stands until it is ruled.
 - **AND EVERY SENTENCE ABOVE DESCRIBED A MULTIPLIER THAT RETURNED 1.0000 UNTIL BATCH GW §1.**
   `Talents.apply_payload` writes `rune_shared_hide` onto the HUNTER, as it writes every rune field
   onto the hero who wears it, and `_shared_hide_mult` reads it off the COMPANION — which
@@ -5317,7 +5326,7 @@ Chilled.** The difference is not size and it is not confidence:
   through the frost battle modifier, which stamps a summoned companion deliberately.
 · **NARROW, AND NAMED.** `_companion_hit` reads those two statuses — and, when its hunter holds the Shared Hide rune, the
   buffs that rune names — and nothing else. **Of the hero
-  strike loop's 84 multiplier terms, 76 of the misses are unreachable BY SHAPE** — the function
+  strike loop's 84 multiplier terms (their general terms the shared door's since LI), 76 of the misses are unreachable BY SHAPE** — the function
   takes a float and not an `Ability`, a companion holds no engine, and every
   talent-rank field on one is always zero. **A GENERAL WIDENING WOULD HANG VISIBLE CHIPS ON A
   COMPANION THAT CHANGE NOTHING, WHICH IS WORSE THAN THE NARROW MISS BECAUSE IT READS AS WORKING.**
@@ -5402,7 +5411,8 @@ third and it is the only one the player ever sees.
 - **A TAG IS DERIVED FROM THE READ SITE, NEVER FROM THE NAME OR THE DESCRIPTION**, and on this
   corpus a field-level reading produces almost nothing: **`heal` was 0 on all 149 draft cards** at GN and
   119 of them carried a `special`. The read site of a card is its arm in `_resolve_special`, **plus
-  every block keyed on its `display_name` in the hero strike loop** (58 abilities carry one, and
+  every block keyed on its `display_name` in the hero strike loop or in the door pieces it calls (`_blow_lead` and its
+  kin, since LI)** (58 abilities carry one, and
   Blood Debt's whole payload is one of them), plus the card-specific helpers those call, **plus
   whatever reads the status a setup card lays** — Aegis Wall applies `aegis_wall` and nothing else,
   and its healing is in the BLOCK handler.

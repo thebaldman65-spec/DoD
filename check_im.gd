@@ -473,7 +473,7 @@ func _s2_strike_texts() -> void:
 			print("    %-11s %-44s %3.0f px at 14 (the shelf's 320); its draft tooltip is one line" % [id, text, w14])
 	# BOTH FIELDS ARE READ IN THE STRIKE LOOP ALONE — the reach the word now names — and the relic hook lands in
 	# `dmg_bonus` at the spawn, which is the field the strike loop reads.
-	var res_body := _body("scripts/battle.gd", "_resolve")
+	var res_body := _body("scripts/battle.gd", "_blow_guard") + _body("scripts/battle.gd", "_blow_ward")  # LI: the shared door
 	var b_src := _src("scripts/battle.gd")
 	var reads := {"attacker.dmg_bonus": 0, "strike_target.dmg_taken_bonus": 0}
 	for k in reads:

@@ -17,6 +17,74 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LI — 2026-12-11, FROM `docs/state.md` AS LH LEFT IT (`39b68ff`)
+
+*LH's wording calls, which the designer kept on 10 December (*"wording choices are fine as is"*): LH's RULINGS OWED items 1 to 3; and what LI's shared door closed (*"fix special path"*): LH's item 4 as it stood, whose pairs half stays open in LH's block, LG's item 2 as it stood, whose Mana Shield half stays open in LG's, and FOUND AT GL's buff item; and, for room, three closed items LI's close-read named (FOUND AT JH's, JZ's and KE's) (`docs/reports/LI.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LI — *each word for word as it stood, with what closed it*
+
+*From LH's RULINGS OWED, item 1 — kept by the designer, 10 December, in conversation: *"wording choices are fine as is"* (the rune and engine texts stand as LH wrote them):*
+1. **THE RUNE AND ENGINE TEXTS (LH §1)**: 58 rune texts, 15 engine texts and the text of 5 rule engines, to the
+   review's D7 (its §8), its replies' rune and engine rows and LE §3f and §4, in the cards' words (LG §1: *Break damage*,
+   *maximum health*, *% of Attack*, *Bleed buildup*, *stance*, *affliction*, *Loyalty*, *held*, the status *Mocked*), keywords
+   capitalised, the hero named in place of a pronoun, reasons and advice cut. Each changed claim was read at its code line
+   (each row's source in `edits/texts_lh.json`, LH's work folder). **Else**: any row back to HEAD's words, one at a time, with the pins LH §3 moved for that row.
+
+*From LH's RULINGS OWED, item 2 — kept by the designer, 10 December, in conversation: *"wording choices are fine as is"* (the ES block's bullet stands):*
+2. **THE ES RULE's GRANT (LH §1)**: `CLAUDE.md`'s ES block says a batch never re-authors a rune; the designer asked for this
+   rewording by name, so LH recorded it there as one bullet and moved no magnitude, which is the block's own test. **Else**:
+   the bullet struck and every rune text back to HEAD's.
+
+*From LH's RULINGS OWED, item 3 — kept by the designer, 10 December, in conversation: *"wording choices are fine as is"* — every call stands:*
+3. **WORDING CALLS, THE DESIGNER's TO REVERSE (LH §1)**: *Mocked* for the Warrior's taunt (Goading Roar);
+   *the hero furthest from full* for the lowest share of health (Tithe, Medic; *the other enemy furthest from full* on Long
+   Watch); *damage from attacks* for a cut only the
+   strike loop reads (Bracing Line); *points* and *upside* for a stance's summed bonus (Whetstone); *affliction* for a
+   harmful effect on an enemy (Trapper, Medic), and *harmful effect* kept for what a hero sheds (Medic); *Loyalty* for the
+   companion's meter, and *is lost* for what happens to it when the companion falls; *critical hit* and *critical chance* for *crit*; *acts
+   immediately*, Last Word's words, for Slaughterhouse's *free action*; Seasoned Fighter's signs as *10% more taken* and
+   *10% less dealt*; *a span from the start of one of the Warrior's turns to the start of the next* for Momentum's window;
+   *up to N times* for Sanctity's cap; *a fielded companion* and *no Ghostpack strike or splash* for what Volley counts;
+   *the Chilled cap or past it* for Killing Cold's *maximum Chill*; *used up or runs out* for Nexus Ward ending
+   (Detonating Ward); *heal* for Ruin's *lifesteal* (Standing Mark); and four clauses cut as restatement or flavour (Open Vein's *it fills sooner, never deeper*,
+   Deepening Hex's *whatever the threshold is*, Heavy Bolts' *patience turns into force*, Glass Prison's *cells*). Eight texts
+   were tightened to fit the rune pouch and the Peddler unscrolled (`check_gt`), each keeping its fixes: Mercy, Sanctity,
+   Arbiter, Volley and four ordinary runes (Blood Debt, Ember Leap, Common Foe, Second Winter). One figure the review asked
+   for is now stated with the token that already holds it: Runaway Resonance's build, *1 Resonance* a cast
+   (`Battle.RESONANCE_PER_CAST`). **Else**, one at a time: HEAD's words where LH changed them.
+
+*From LH's RULINGS OWED, item 4 — its special-path half closed by LI's build (the designer's *fix special path*, 10 December): the door the words describe; its pairs half restated in LH's block:*
+4. **THE SPECIAL PATH AND THE PAIRS, NOT WRITTEN INTO A TEXT (LH §5)**: a rune or engine bonus that a card running its own
+   code never receives (the review's D2, LE's ruling 4) keeps its rule in the words, and each is named in LH §5, not
+   narrowed; a pair of runes that undo each other (D3) gets no sentence. **Else**: each text narrowed to the exception once
+   the designer rules D2 the other way.
+
+*From LG's RULINGS OWED, item 2 — its hover half closed by LI's build (the designer's *fix special path*, 10 December): the guard went with the shared door; its Mana Shield half restated in LG's block:*
+2. **MANA SHIELD AND THE HOVER (LG §2)**: Mana Shield's card and status icon say the Mage regains Mana equal to half
+   the health damage of each hit; `_damage_line` multiplies Resonance, Surge and Empower only onto a card
+   with no `special`, the cards whose blow reads them (`check_hz` §4; an enemy's wind-up, resolved as a copy without its
+   `special`, aside — LG's report, FOUND AT LG). Each old line was false. **Else**: the
+   hover's guard removed, which its comment says is due the day a shared door pays the three on the special path (the review's
+   D2); or Mana Shield made to do what its old words said, a design change — the Arcanist's Conversion talent already takes
+   damage off a hit and pays it as Mana (`unit.gd`'s `take_hit`). Berserk's *weapon hits* were kept by the designer (10 December) and are
+   archived at LH.
+
+*From FOUND AT KE AND NOT FIXED — a reading said so it is not taken for a defect; it asks nothing — archived at LI for room (LI's close-read):*
+- **A BLOW ON THE ROOTED WARDEN CARRIES A SHARE OF WHAT LANDED**: Crossfire's rake, the Umbral Sigil's echo and Arcane Arrows' fork are shares of the strike's figure, which is cut, so each reaches the escort at half — the landed-figure rule's reading, said so it is not taken for a defect.
+
+*From FOUND AT JZ AND NOT FIXED — a correction of an audit row whose ruling's own words were right; it asks nothing — archived at LI for room (LI's close-read):*
+- **JY's AUDIT ROW PLAY-1 SAYS THE FOURTH CHILL FREEZES THE ENEMY; IT HOLDS IT**, and only a HELD enemy misses its DoT pass — a Frozen, Stunned or Broken one still takes it, the lost-turn branches sitting below `_dot_pass`. The ruling's own words (*holds the enemy*) were right. And `docs/combat-rules.md` holds no conjunction block, though JZ's own recon brief supposed one; the rule is `CLAUDE.md`'s.
+
+*From FOUND AT JH AND NOT FIXED — closed at JH, which built it (`check_jh` §1h drives it); it records a payload's change of meaning and asks nothing — archived at LI for room (LI's close-read):*
+- **A SAVE WEARING JG's COMMUNION IS REBUILT AT THE LOAD DOOR** (JH §1, IS §2b's door, driven by `check_jh` §1h): its payload names `stat.rune_core_strike` and `condition.heroes_hold_core`, paths today's definition does not, so `Run._rebuild_stale_payloads` rebuilds it from today's and the map says so. **Its card is rebuilt with it since JH**: the door replaced the payload and kept the saved words, so a JG save would have paid the re-key while its panel read JG's card (the new-text reader's finding; `check_jh` §1h drives both). No save version moved. **A payload field changed what it means**, as the rule asks a batch to record: the flag is gone, and `dmg_bonus` carries the figure.
+
+*From FOUND AT GL AND NOT FIXED — closed by LI's build (the designer's *fix special path*, 10 December): the four are read in the shared door (Warcry and Hunter's Mark in `_blow_guard`, Zeal in `_blow_lead`, Exhortation in `_blow_exhort`), which a card's own blow calls through `_special_raw`:*
+- **A PARTY DAMAGE BUFF PAYS ON ORDINARY STRIKES ONLY.** Warcry, Exhortation, Blessing of Zeal and Hunter's Mark are
+  read in the strike path (`battle.gd` `_resolve`: `if attacker.has_status("warcry"):`, `if attacker.status_power("exhorted") > 0 and ab.damage > 0 \`, `if attacker.has_status("zeal"):`, `raw *= _party_mark_mult(strike_target)`); a card resolving in its own `special` handler
+  reads none of them. True of all four; recorded once.
+
+---
+
 ## ARCHIVED AT LH — 2026-12-10, FROM `docs/state.md` AS LG LEFT IT (`7d7a1a1`)
 
 *LG's wording calls, which the designer kept on 10 December (*"Keep them all"*): LG's RULINGS OWED items 1, 3 and 4, and item 2 as it stood, whose Berserk half the designer kept and whose Mana Shield and hover halves stay open in LG's block (`docs/reports/LH.md`).*

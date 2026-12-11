@@ -594,8 +594,8 @@ func _s1_raise(s: Node, spends: bool) -> void:
 # figure, no more, so a reserve set aside for it is what it pays.
 func _s1_rally(s: Node, spends: bool) -> void:
 	print("\n§1 — Rally: the warband's blows land harder, and no heal is reached")
-	var strike := Gate.fn_body("scripts/battle.gd", "_resolve", _cache)
-	ok(strike.contains("if attacker.has_status(\"warband_rally\"):\n\t\t\t\traw *= 1.0 + MALICE_RALLY_PCT\n"), "§1: Rally is not read in the strike loop")
+	var strike := Gate.fn_body("scripts/battle.gd", "_blow_lead", _cache)  # LI: the shared door's first piece, the strike loop's call
+	ok(strike.contains("if attacker.has_status(\"warband_rally\"):\n\t\traw *= 1.0 + MALICE_RALLY_PCT\n"), "§1: Rally is not read in the strike loop")
 	var near: Array = []
 	for fn in ["_warband_heal_figure", "_warband_heal", "_malice_price", "_malice_hurt", "_spend_price"]:
 		if Gate.fn_body("scripts/battle.gd", fn, _cache).contains("warband_rally") or Gate.fn_body("scripts/battle.gd", fn, _cache).contains("MALICE_RALLY_PCT"):

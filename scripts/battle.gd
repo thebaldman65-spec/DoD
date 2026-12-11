@@ -845,6 +845,9 @@ var _volley_state: Dictionary = {}
 # bank was ruled to the block, the parry and a barrier's absorb). Set and cleared
 # in the strike loop, nowhere else.
 var _redoubt_victim: BattleUnit = null
+# LI — the cast a `special` is resolving, read by its blows at the shared door (`_special_raw` and its kin); {}
+# between casts and on a warband spend, which lands no blow.
+var _special_cast: Dictionary = {}
 # Re-entry locks, Downwind's shape: the Medic's mend and the Arbiter's heal each
 # run inside a door they could otherwise re-enter.
 var _field_kit_mending := false
@@ -8488,20 +8491,17 @@ func _on_popup_ability(popup: PopupPanel, ab: Ability) -> void:
 # telegraph prints it as the band it is, never as what the blow will deal.
 func _damage_line(u: BattleUnit, ab: Ability) -> String:
 	var buff_mult := 1.0
-	# BATCH LG — THE HOVER PAYS WHAT THE BLOW PAYS. A card's blow reads these three multipliers in `_resolve`'s strike loop
-	# alone, and a card that resolves with its `special` goes through `_resolve_special` and never reaches that loop
-	# (`_resolve`'s `if ab.special != "":` branch). A companion's own strike reads Surge and Empower too, under the Shared
-	# Hide rune (`_shared_hide_mult`); a companion has no hover card. So on such a card the hover multiplied a figure the
-	# blow is never paid; it shows the card's own band. An enemy's wind-up and Corpse Explosion resolve as copies without
-	# their `special` and do reach the loop; no enemy holds Resonance, Surge or Empower today, so their band is the one they
-	# deal. The day a shared door pays the three on the special path too, this guard goes.
-	if ab.special == "":
-		if u.second_resource_name == "Resonance":
-			buff_mult *= _resonance_dmg_mult(u)
-		if u.has_status("surge"):
-			buff_mult *= 1.2
-		if u.has_status("empower"):
-			buff_mult *= 1.25
+	# BATCH LG — THE HOVER PAYS WHAT THE BLOW PAYS, and since LI every card's blow reads these three: they are the
+	# shared door's (`_blow_lead`, `_blow_spends`), which the strike loop and a `special`'s blow (`_special_raw`) both
+	# call, so the guard LG kept for the special path went with LI. A companion's own strike reads Surge and Empower
+	# too, under the Shared Hide rune (`_shared_hide_mult`); a companion has no hover card. An enemy's wind-up and
+	# Corpse Explosion resolve as copies through the loop; no enemy holds Resonance, Surge or Empower today.
+	if u.second_resource_name == "Resonance":
+		buff_mult *= _resonance_dmg_mult(u)
+	if u.has_status("surge"):
+		buff_mult *= 1.2
+	if u.has_status("empower"):
+		buff_mult *= 1.25
 	# Live numbers: the ability's % of this unit's current Attack — and BOIL OVER's is the
 	# bar it would pour out now, flat (JN §0.2), off the same door its strike reads.
 	var base_hit := Classes.rage_dump_damage(u.resource) if Classes.is_rage_dump(ab) else float(ab.damage) * 0.01 * u.attack
@@ -11431,11 +11431,10 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	if hf_spell and attacker.rune_clarity > 0.0 \
 			and cz_res_before >= attacker.max_resource:
 		hf_clarity_mult = 1.0 + attacker.rune_clarity
-		# BATCH IK §5 — THE LINE SAYS STRIKE, AND ONLY A SPELL THAT STRIKES PRINTS IT: the multiplier
-		# is read in the strike loop alone, which a spell carrying a `special` or a heal never
-		# reaches (`_resolve`'s own branch below), so a Killing Frost at full Mana is paid nothing
-		# and is told nothing.
-		if ab.special == "" and ab.heal <= 0:
+		# BATCH IK §5 — THE LINE SAYS STRIKE, AND ONLY A SPELL THAT STRIKES PRINTS IT HERE: a spell
+		# carrying a `special` is paid at its first blow and told there (`_special_raw`, LI), so a
+		# handler that lands no blow prints nothing, and a heal is paid nothing and told nothing.
+		if (ab.special == "" or Ability.STRIKES_FIRST.has(ab.special)) and ab.heal <= 0:
 			_log("   → Rune: Clarity — %s casts at full Mana; its strikes land %d%% harder" % [
 				attacker.unit_name, int(round(attacker.rune_clarity * 100.0))], "#8fc8e0")
 	var hf_profligate_mult := 1.0
@@ -11664,8 +11663,19 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 		attacker.refresh_bars()
 
 	var grade_tag := {"perfect": " [PERFECT]", "good": "", "fail": " [Sloppy]"}[grade] as String
-	if ab.special != "":
+	if ab.special != "" and not Ability.STRIKES_FIRST.has(ab.special):
+		# LI — THE SPECIAL PATH's CAST: what the strike branch holds as locals, a `special`'s blow reads
+		# at the shared door (`_special_raw`, `_special_bd`); put back after, so a nested cast keeps its own.
+		# PROFLIGATE STAYS OUT: its rune's own text says a Killing Frost *is paid nothing*, and a rune's text
+		# is the designer's (`CLAUDE.md`'s ES block), so a card's own blow is not paid it (LI's sixth call).
+		var sc_was: Dictionary = _special_cast
+		_special_cast = {"is_counter": is_counter, "def_perfect": def_perfect,
+			"clarity": hf_clarity_mult, "profligate": 1.0,
+			"exhort": -1.0, "opening": -1.0, "blows": 0, "doubled": false}
 		await _resolve_special(attacker, ab, target, grade, dmg_mult)
+		if not is_counter and int(_special_cast["blows"]) > 0:
+			_blow_resonance(attacker, ab, false, 0, is_perfect)
+		_special_cast = sc_was
 	elif ab.heal > 0:
 		var amount := int(ab.heal * dmg_mult)
 		_sfx("heal", -8.0)
@@ -11875,39 +11885,10 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 		# count on the very hit that earned it — the ordering trap AG fixed for
 		# Detonation and AR for Pressure Cooker, arriving through a third door.
 		var crit_mass_trips := 0
-		# BATCH BQ — EXHORTATION IS SPENT ONCE PER CAST, NOT ONCE PER STRIKE,
-		# and it is read HERE, above the loop, for exactly that reason: "their
-		# NEXT ATTACK deals 25% more damage" means the cast, so Magic Missiles'
-		# three bolts are one attack. The share is the status's power, so the
-		# chip and the arithmetic read one number, and the status is spent the
-		# moment the cast commits — a COUNTER never spends it, because a free
-		# swing is not the swing they were called on to take.
-		var exhort_mult := 1.0
-		if attacker.status_power("exhorted") > 0 and ab.damage > 0 \
-				and not is_counter:
-			exhort_mult = 1.0 + 0.01 * attacker.status_power("exhorted")
-			_log("   → Exhortation: %s's attack lands %d%% harder (spent)" % [
-				attacker.unit_name, attacker.status_power("exhorted")], "#e8c860")
-			_stamp_exhort_chip(attacker, 0)
-		# BATCH GO — OPENING, ON EXHORTATION'S MODEL ONE BLOCK UP: "his first
-		# attack" is the CAST, so a volley's three arrows are one opening, and it is
-		# spent the moment the cast commits past the miss roll — a single-target
-		# attack that missed never reaches this line and keeps it armed. A counter
-		# never spends it. A handler that computes its own damage (`ab.damage == 0`)
-		# does not reach it either; that coverage is Exposed's and Exhortation's,
-		# and `docs/reports/GO.md` names it.
-		var opening_mult := 1.0
-		if attacker.opening_armed and attacker.rune_pounce > 0.0 \
-				and ab.damage > 0 and not is_counter:
-			opening_mult = 1.0 + 0.01 * Classes.OPENING_BONUS_PCT
-			attacker.opening_armed = false
-			attacker.opening_quiet = 0
-			attacker.opening_struck = false
-			attacker.refresh_bars()
-			_refresh_rune_chips()
-			attacker.float_text("POUNCE", Color(0.75, 0.95, 0.55))
-			_log("   → Rune: Pounce — %s's attack lands %d%% harder (spent)" % [
-				attacker.unit_name, Classes.OPENING_BONUS_PCT], "#b8e070")
+		# LI — the cast's two spends are the shared door's (`_blow_exhort`, `_blow_opening`): spent once a
+		# cast, here for a strike and at the first blow for a `special` (`_special_raw`).
+		var exhort_mult := _blow_exhort(attacker, ab, is_counter)
+		var opening_mult := _blow_opening(attacker, ab, is_counter)
 		# **BATCH FK — THE BOUND IS LIVE NOW, AND THE RUNE OF THE BUTCHER'S BILL
 		# IS THE ONLY THING THAT MOVES IT MID-CAST.** `for hit_i in total_hits`
 		# evaluates the range ONCE, so a strike added from inside the body — the
@@ -12791,80 +12772,9 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 							attacker.refresh_bars()
 							_log("   → Rune: Critical Mass — +%d%% damage, +%d Mana" % [
 								20 * attacker.critical_mass_ranks, cm_mana], "#b0a8e0")
-			# RUNAWAY RESONANCE, CLAUSE 2 (attacker side): the COMPOUNDING
-			# damage curve. Conduit and Singularity move its step; nothing caps
-			# it. See BattleUnit.resonance_curve for the arithmetic.
-			if attacker.second_resource_name == "Resonance":
-				raw *= _resonance_dmg_mult(attacker)
-			# BATCH EZ §3 — AMBUSH. Called Volley's damage scales with the Focus
-			# he is HOLDING, at the meter's own rate: `FOCUS_STEP` per point, so
-			# a full conversion point of Focus is +50% on the volley and the
-			# rune invents no rate of its own. **THE RATE IS BORROWED RATHER
-			# THAN CHOSEN**, which is what keeps it honest if the meter is ever
-			# re-priced.
-			#
-			# **THE CARD'S SECOND CLAUSE WAS ALREADY TRUE AND IS NOT BUILT
-			# TWICE.** "and does not clear it" is `_focus_safe`'s existing
-			# guarantee — Called Volley is named in it by hand, and every AoE
-			# has been Focus-safe since AZ. See `docs/reports/EZ.md` §3d.
-			if attacker.rune_ambush > 0 \
-					and ab.display_name == "Called Volley":
-				raw *= 1.0 + BattleUnit.FOCUS_STEP \
-					* float(maxi(attacker.second_resource, 0))
-			if attacker.has_status("surge"):
-				raw *= 1.2
-			if attacker.has_status("wrath"):
-				raw *= 1.15
-			# Blessing of Zeal: kindled allies strike harder.
-			if attacker.has_status("zeal"):
-				raw *= 1.15
-			# BATCH JK §1 — RALLY: a body of the warband under its Rally strikes `MALICE_RALLY_PCT` harder. Its one read, here in the
-			# strike loop beside Divine Wrath and Zeal: a warband heal's figure is a share of the body healed and never passes
-			# this line, so the pool's one-for-one and the reserve stand.
-			if attacker.has_status("warband_rally"):
-				raw *= 1.0 + MALICE_RALLY_PCT
-			# BATCH KL — BLOOD TRIBUTE, the Bloodcaller's passive: each fallen ally of its warband, `BLOOD_TRIBUTE_PCT` more (its Break
-			# rides `pr_mult`, at `_resolve`'s head), said in the log and over the body as it pays.
-			if not attacker.is_hero and _kl_has_passive(attacker, "blood_tribute"):
-				var kl_bt := _kl_fallen(attacker)
-				if kl_bt > 0:
-					raw *= 1.0 + BLOOD_TRIBUTE_PCT * kl_bt
-					_kl_fired(attacker, "Blood Tribute", "%s strikes %d%% harder, %d of its warband fallen" % [attacker.unit_name,
-						int(round(BLOOD_TRIBUTE_PCT * 100 * kl_bt)), kl_bt])
-			# BATCH KJ — THE REWORK's OUTGOING READS, beside Rally: a Flank move, a Doomed hero, a body in its Fury, and the
-			# recipe's combo (`_kj_out_mult`).
-			if not attacker.is_hero and strike_target.is_hero:
-				raw *= _kj_out_mult(attacker, strike_target, ab)
-			# Conviction: each Faith stack sharpens the blade — +1.5% a stack,
-			# raised to +3% by Apostle and +4.5% by both it and Fervor (the
-			# multiplier is a SUM, Batch BI §1) — while the Devout stands. It
-			# reads the DEVOUT's capstone and the CARRIER's Faith: the bonus
-			# lands on whoever holds it.
-			# BATCH BI §1 — ONE OF THE TWO SITES THAT READ THE PEAK RATHER THAN
-			# THE CURRENT COUNT. `faith_peak` is the highest Faith this attacker
-			# has held THIS BATTLE, so a release stops erasing the held benefit
-			# it just spent. See `_faith_stack_mult` and unit.gd's field.
-			if attacker.is_hero and _faith_paid_peak(attacker) > 0:
-				var fd_dv := _living_devout()
-				if fd_dv != null:
-					raw *= 1.0 + 0.01 * FAITH_DAMAGE_PCT \
-						* _faith_stack_mult(fd_dv, attacker) * _faith_paid_peak(attacker)
-			# (Dark Infusion's branch stood here until Batch BJ §1: the AX
-			# re-author retired the node, `infusion_ranks` kept no writer and
-			# carried no vault marker, so field and branch are deleted — the
-			# BA rule, not the AR vault pattern.)
-			# THE PER-STACK TERMS ON ARCANE CANNON AND MAGI'S WRATH ARE GONE
-			# (Batch AT §2), AND THIS IS THE TRAP THE BATCH EXISTS AROUND: the
-			# passive compounds now, so an ability-side "+x% per stack" would
-			# multiply a curve by a slope and SQUARE the escalation. Cannon
-			# keeps BD = 5 x stacks (Break is a different axis, see the
-			# pressure block) and its 15% recoil; Wrath keeps 2.5 x stacks.
-			# DO NOT re-add a per-stack damage term to either one.
-			#
-			# Volatility: the Cannon alone now, and it is a bigger bill as well
-			# as a bigger blow — the recoil SET lands in the recoil block.
-			if attacker.volatility_ranks > 0 and ab.display_name == "Arcane Cannon":
-				raw *= 1.0 + 0.01 * attacker.volatility_ranks
+			# LI — THE BLOW's GENERAL TERMS ARE THE SHARED DOOR's (`_blow_lead` and the four calls below, the
+			# functions after `_resolve`): a `special`'s blow is paid the same lines at `_special_raw`.
+			raw = _blow_lead(attacker, ab, strike_target, raw)
 			# Suppressing Fire: every Barrage bolt bites harder than the last.
 			# ADDITIVE — the counter is percentage POINTS of Attack per bolt.
 			if ab.display_name == "Arcane Barrage" and attacker.suppressing_ranks > 0 \
@@ -13112,170 +13022,12 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 						cdg_held, cdg], "#e0a050")
 				else:
 					_log("   → Coup de Grâce: %d Focus spent" % cdg, "#e0a050")
-			# Bonecracker: the broken are already lost. ADDITIVE — the counter is
-			# percentage POINTS, so the node's 40 and the two runes' 12 apiece
-			# each pay their advertised number alone and stacked.
-			if strike_target.broken \
-					and attacker.bonecracker_ranks + attacker.rune_bonecracker_ranks > 0:
-				raw *= 1.0 + 0.01 * (attacker.bonecracker_ranks
-					+ attacker.rune_bonecracker_ranks)
-			# Exposed Nerve's SECOND clause: he finishes what he opened. The
-			# universal Exposed multiplier is target-side and applies to everyone;
-			# this is his alone, so it is attacker-side, and the one counter both
-			# gates the crit rider and carries this magnitude.
-			if attacker.exposed_nerve > 0 and strike_target.has_status("exposed"):
-				raw *= 1.0 + 0.01 * attacker.exposed_nerve
-			# TRAPPER (Survivalist): breadth of control IS the damage — +8% per
-			# DIFFERENT status on the target. Force of Nature raises the rate and
-			# lends it to the WHOLE party (ADDITIVE since Batch BA: the counter
-			# holds the percentage, 20).
-			#
-			# THIS IS THE ONE CEILING IN THE GAME THAT IS CORRECT AND STAYS.
-			# Overburn, Loyalty, Focus, Resonance and Ruin all had theirs removed;
-			# breadth is bounded by how many distinct debuffs EXIST, which is a
-			# design constant rather than a dial, so there is nothing to remove.
-			if attacker.is_hero and not attacker.is_companion:
-				var sv_n := _status_count(strike_target)
-				if sv_n > 0:
-					var fn_h := _living_hero_with("force_of_nature")
-					if fn_h != null:
-						raw *= 1.0 + 0.01 * fn_h.force_of_nature * sv_n
-					elif attacker.has_engine("trapper"):
-						raw *= 1.0 + 0.08 * sv_n
-				# THE INSTRUMENT BATCH BA IS ABOUT (§0): the average count of
-				# distinct statuses on a target when a Survivalist strikes it.
-				# That count IS his damage multiplier, so it is the only figure
-				# that says whether the Venom carriers actually landed. Banked at
-				# the site that READS it, and only for him.
-				if sim and attacker.has_engine("trapper") \
-						and not strike_target.is_hero:
-					_stat("breadth_strikes")
-					_stat("breadth_sum", sv_n)
-					if sv_n > int(sim_stats.get("breadth_max", 0.0)):
-						sim_stats["breadth_max"] = float(sv_n)
-					# BJ §3a: a strike into three-plus open wounds — the
-					# window Vulture pays in — is the Survivalist's
-					# signature moment, node learned or not.
-					if sv_n >= 3:
-						_sig("trapper")
-				# Vulture: three open wounds is a feast. ADDITIVE (60).
-				if attacker.vulture + attacker.rune_vulture > 0 and sv_n >= 3:
-					raw *= 1.0 + 0.01 * (attacker.vulture + attacker.rune_vulture)
-			# Necrosis: the poisoned rot for everyone's blades (enemies only).
-			# ADDITIVE — the counter is percentage POINTS (35).
-			if not strike_target.is_hero and strike_target.has_status("poison"):
-				var nec_h := _living_hero_with("necrosis")
-				if nec_h != null:
-					raw *= 1.0 + 0.01 * nec_h.necrosis
+			raw = _blow_marks(attacker, strike_target, raw)
 			# Overpower: exploits instability — +0.5 damage per point of Break.
 			if ab.display_name == "Overpower":
 				raw += 0.5 * strike_target.pressure
-			if attacker.has_status("empower"):
-				raw *= 1.25
-			# BATCH BQ — EXHORTATION. The multiplier was read and SPENT once,
-			# above the strike loop, so a multi-hit ability is ONE attack rather
-			# than three — which is what the card says and what a per-strike
-			# consumption would quietly make false.
-			raw *= exhort_mult
-			# BATCH GO — Pounce's opening (the Skirmisher's until KB), read and spent above the loop
-			# for Exhortation's reason.
-			raw *= opening_mult
-			# BATCH HF — CLARITY AND PROFLIGATE, both decided at the spend line
-			# above the loop (a spell is a cast with a Mana price; Clarity's "at
-			# full Mana" is the bar BEFORE that price came off) and read here per
-			# strike, so a volley's every missile carries them. They compose: a
-			# Profligate Mage full enough to cast a spell at full Mana gets both.
-			raw *= hf_clarity_mult * hf_profligate_mult
-			# BATCH HF — GRUDGE: +40% against the last enemy whose blow reached
-			# him, -20% against every other. **WITH NO GRUDGE THERE IS NO PENALTY**
-			# (the brief's ruling): until an enemy's blow reaches him, and again
-			# once that enemy falls, `grudge_foe` is null and neither term applies.
-			# The foe is set at the blow-met line below, the door Opening and
-			# Momentum already read "an enemy struck him" off.
-			if attacker.is_hero and attacker.grudge_foe != null:
-				if not is_instance_valid(attacker.grudge_foe) or attacker.grudge_foe.dead:
-					attacker.grudge_foe = null
-				elif strike_target == attacker.grudge_foe:
-					raw *= 1.0 + attacker.rune_grudge_struck
-				else:
-					raw *= 1.0 + attacker.rune_grudge_rest
-			# Overburn: the Pyromancer feeds on every TURN of fire still
-			# standing on the enemy team, capped at +40% (see _overburn_mult).
-			raw *= _overburn_mult(attacker, inferno_turns)
-			# ASH LUNG (Inferno row 7 — BATCH BS §3), the DEALT half. It paid a
-			# flat 15% while the drain outran his regen; there is no drain, so it
-			# reads the BOARD instead — 4% per burning enemy, both ways,
-			# UNCAPPED. The TAKEN half is the mirror of this line in the
-			# strike-target block below, and the two must move together: a node
-			# that scaled only one way would be half a node.
-			if attacker.ash_lung_pct > 0:
-				var al_n := _burning_foe_count()
-				if al_n > 0:
-					raw *= 1.0 + 0.01 * attacker.ash_lung_pct * al_n
-			# Seeding Embers: a burning death fuels the next swing.
-			if attacker.has_status("seeding"):
-				raw *= 1.0 + attacker.status_power("seeding") / 100.0
-			# Scorched Earth: enemies wrapped in flame swing 5%/rank softer.
-			if not attacker.is_hero and attacker.has_status("burn"):
-				var sc_r := _max_hero_rank("scorched_ranks")
-				if sc_r > 0:
-					raw *= 1.0 - 0.05 * sc_r
-			if attacker.has_status("cripple"):
-				raw *= 0.75
-			# BATCH HF — GOADING ROAR: an enemy his taunt holds deals 25% less
-			# damage while the taunt lasts and he stands (since KN a Blood in the Water body's too, which the
-			# taunt does not pull: the cut has always read the taunt, never the pull). The taunt is `mocked`, and its power
-			# is the hero it binds to (100 and up is a companion's roar, never his),
-			# so the bind is read the way the enemy's own target pick reads it; a
-			# taunt on a fallen Warrior binds nobody and cuts nothing. It sits at
-			# Cripple's line, which is where this game says an enemy "deals less",
-			# and it books what it spared to him, as Chilled's cut books to its own.
-			if not attacker.is_hero and attacker.has_status("mocked"):
-				var gr_i := attacker.status_power("mocked")
-				if gr_i >= 0 and gr_i < heroes.size() and not heroes[gr_i].dead \
-						and heroes[gr_i].rune_goading_roar > 0.0:
-					var gr_was := raw
-					raw *= 1.0 - heroes[gr_i].rune_goading_roar
-					if strike_target.is_hero:
-						_prev(heroes[gr_i], gr_was - raw)
-			# BATCH CT §5: the Cursed Visage's hex. MULTIPLICATIVE with Cripple
-			# rather than replacing it — they are separate statuses from separate
-			# sources and both are on the board at once often enough (the Visage
-			# hits everything; Cripple is aimed), so stacking is the only reading
-			# that does not make one of them silently free.
-			if attacker.has_status("hexed"):
-				raw *= 0.85
-			# Chilled x3: frozen muscles swing 15% softer. Hungering Cold
-			# (talent) deepens the malus per stack.
-			var atk_chill := attacker.status_stacks("chilled")
-			var pv_chill := raw
-			if atk_chill >= 3:
-				raw *= 0.85
-			if atk_chill > 0:
-				raw *= 1.0 - 0.01 * _max_hero_rank("hungering_ranks",
-					"rune_hungering_ranks") * atk_chill
-			if not attacker.is_hero and strike_target.is_hero and pv_chill > raw:
-				_prev(_living_hero_passive("permafrost"), pv_chill - raw)
-			# Frost Ward — NO NODE AND NO RUNE writes this (Batch AS): kept and
-			# gated rather than deleted, the AR vault pattern.
-			if not attacker.is_hero and atk_chill > 0 \
-					and strike_target.frost_ward_ranks > 0:
-				var pv_was := raw
-				raw *= 1.0 - 0.04 * strike_target.frost_ward_ranks
-				_prev(strike_target, pv_was - raw)
-			# Blood Frenzy v2: +2% (plus Unstoppable) per 5% missing, never
-			# below the ratcheting floor (half this battle's peak bonus) —
-			# the unit-side helper ratchets and returns in one motion.
-			if attacker.has_engine("bloodrage"):
-				raw *= 1.0 + attacker.frenzy_bonus()
-			# BATCH CI — UNSLAKED lives INSIDE the helper above (`frenzy_bonus`, unit.gd)
-			# rather than out here, which is what makes this site — and every other site
-			# that reads the bonus — answer it for free. A card that branched HERE would
-			# have been true of one read of the passive and false of all the others.
-			# **BATCH HZ §2 TOOK BOIL OVER'S PER-POINT TERM OUT**: the card is a Rage dump,
-			# priced at the raw-damage line off the bar it poured out, and the multiplier
-			# one line above reaches it as it reaches every strike — with the dump's own
-			# spend already booked to the band at the price line.
+			raw = _blow_spends(attacker, strike_target, raw, exhort_mult, opening_mult,
+					hf_clarity_mult, hf_profligate_mult, inferno_turns)
 			# BATCH BM §2 — DEBT OF IRON, the SPEND half. Crushing Blow is
 			# the one button he swings, so the bank pays out through it and
 			# empties. Read before the multipliers below so the bank is a
@@ -13288,607 +13040,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 					_log("   → Talent: Debt of Iron — %d banked points come due" % \
 						spent, "#b0a8e0")
 				attacker.iron_bank = 0
-			# ---- BATCH BM §2: three row-8 damage reads, one line each ----
-			# BLOODWAKE (Berserker, Warpath row 8): the lane fills the tank for
-			# seven rows and nothing has ever paid for HOLDING it. Now it does,
-			# which is the lane's first real argument against spending.
-			if attacker.bloodwake > 0 and attacker.resource > 0:
-				raw *= 1.0 + 0.01 * floor(
-					attacker.resource / float(attacker.bloodwake))
-			# SEA OF FLAME (Pyromancer, Kindling row 8): pays for HOW MUCH of
-			# the field is lit rather than for lighting it.
-			if attacker.sea_of_flame > 0 and ab.dmg_type == "fire":
-				var lit := 0
-				for e in enemies:
-					if not e.dead and e.has_status("burn"):
-						lit += 1
-				raw *= 1.0 + 0.01 * attacker.sea_of_flame * lit
-			# CONTINUOUS AIM (Sharpshooter, Precision row 8): the conversion
-			# point stops being a threshold — every point of Focus pays,
-			# whether it is above or below the split.
-			if attacker.continuous_aim > 0 and attacker.second_resource > 0:
-				raw *= 1.0 + 0.001 * attacker.continuous_aim \
-					* attacker.second_resource
-			# Enraged (talent): stacks from dropping below half HP.
-			if attacker.enraged_stacks > 0 and attacker.enraged_ranks > 0:
-				raw *= 1.0 + 0.12 * attacker.enraged_ranks * attacker.enraged_stacks
-			# Battle Shout: fury fed by the enemy party's open wounds (at cast).
-			if attacker.has_status("battle_shout"):
-				raw *= 1.0 + attacker.status_power("battle_shout") / 100.0
-			# BATCH BR — WARCRY RIDES THE SAME READ, one line below the ability it
-			# is priced against. ONE implementation of "this unit deals N% more
-			# damage", read off the status's power, so the chip and the
-			# arithmetic cannot disagree — and so the class card and the spec
-			# card compose additively rather than one silently winning.
-			if attacker.has_status("warcry"):
-				raw *= 1.0 + attacker.status_power("warcry") / 100.0
-			# BATCH DS — BRING IT DOWN rides the same read, for the same reason
-			# and one line below it. The number was snapshot off the deepest
-			# bond's Loyalty at the cast and stamped on every hero, so this line
-			# does not know or care that a beast is what paid for it — which is
-			# what lets an 8-of-8 companion engine pay the OTHER THREE HEROES
-			# without a single one of them reading Loyalty.
-			if attacker.has_status("bring_it_down"):
-				raw *= 1.0 + attacker.status_power("bring_it_down") / 100.0
-			# BATCH DR §4 — WHEELING CUT's DEFENSIVE arrival, the other half of
-			# the same principle: he lands AGGRESSIVE, so that branch hands him
-			# offence. Same block as Warcry, so it composes with every other
-			# multiplier here exactly as a player would expect and needs no read
-			# site of its own.
-			if attacker.has_status("wheeling_edge"):
-				raw *= 1.0 + WHEELING_EDGE_PCT / 100.0
-			# BATCH CB — RESONANT FIELD (Arcanist draft, tranche 3) RIDES THE SAME
-			# READ, and it is the FOURTH user of the one implementation of "this
-			# unit deals N% more damage" — so it composes ADDITIVELY with Battle
-			# Shout, Warcry and Reckless Abandon rather than one of them silently
-			# winning.
-			#
-			# IT IS THE ONE OF THE FOUR THAT READS ITS NUMBER OFF SOMEBODY ELSE,
-			# AND IT READS IT LIVE. The status deliberately carries NO power (Null
-			# Field's rule): the share is HALF the Arcanist's CURRENT Resonance
-			# bonus, resolved through the `src_name` the field stamped, so a field
-			# opened at 4 stacks really does deepen as he keeps casting. Stamping
-			# the value at cast time would freeze it and delete the whole axis —
-			# and it would read exactly like the card working.
-			#
-			# THE ARCANIST HIMSELF IS NEVER IN THIS BRANCH: the cast excludes him
-			# from the status, because he already deals the FULL bonus and handing
-			# him half of it again would turn a card sold on SHARING the curve into
-			# a self-multiplier on it.
-			if attacker.has_status("resonant_field"):
-				var rf_src := _resonant_field_source(attacker)
-				if rf_src != null:
-					raw *= 1.0 + rf_src.resonance_dmg_bonus() * RESONANT_FIELD_SHARE
-			# BATCH BW — RECKLESS ABANDON RIDES THE SAME READ, two lines below
-			# the two cards it is priced against. THE THIRD USER of the one
-			# implementation of "this unit deals N% more damage" — the power is
-			# fixed at the cast (it is a record of Rage actually SPENT, not a
-			# live read of a bar he has since refilled), so it belongs here
-			# rather than anywhere that recomputes.
-			if attacker.has_status("reckless_abandon"):
-				raw *= 1.0 + attacker.status_power("reckless_abandon") / 100.0
-			# BATCH CH — LAST HOWL RIDES THE SAME READ, and it is the FIFTH
-			# user of the one implementation of "this unit deals N% more damage",
-			# so it composes ADDITIVELY with the four above rather than one of
-			# them silently winning.
-			#
-			# IT IS THE ONE OF THE FIVE THAT READS A FIELD RATHER THAN A STATUS
-			# POWER, AND THAT IS FORCED BY WHAT IT IS: the buff ACCUMULATES across
-			# every companion that falls, so its value is written after the status
-			# is applied and often several times over. A status power is a number
-			# stamped once at the cast; this is a running total, which is why
-			# `last_howl_dmg` is a SECOND field rather than a second meaning loaded
-			# onto the arming one (AW's two-magnitudes-two-fields rule).
-			#
-			# IT IS A STRIKE-DAMAGE BUFF ON THE HUNTER, NOT ON THE PACK: a beast's
-			# blows go through `_companion_hit`, which never reads this block, so
-			# the companions are correctly untouched. The card says strike damage
-			# and means his.
-			if attacker.last_howl_dmg > 0:
-				raw *= 1.0 + attacker.last_howl_dmg / 100.0
-			# Blood Price: strength bought with his own blood.
-			if attacker.has_status("blood_price"):
-				raw *= 1.25
-			# Scent of Blood: every bleedout this battle feeds the fury.
-			if attacker.scent_ranks > 0 and attacker.bleedouts_this_battle > 0:
-				raw *= 1.0 + 0.10 * attacker.scent_ranks * attacker.bleedouts_this_battle
-			# Deathwish: nothing left to lose below 35% health.
-			if attacker.deathwish_ranks > 0 and attacker.hp < attacker.max_hp * 0.35:
-				raw *= 1.0 + 0.25 * attacker.deathwish_ranks
-			# Undying Rage: the refusal burns while he rides below a quarter.
-			if attacker.undying_rage > 0 and not attacker.undying_rage_used \
-					and attacker.hp < attacker.max_hp * 0.25:
-				raw *= 1.5
-			# Grudge: the damage the Warden does keep is aimed at whoever
-			# he is holding — +25%/rank against targets HIS taunt binds.
-			# The Rune of Grudges keeps its own advertised +6% in a SEPARATE
-			# term (Batch AL): it used to add a rank to this counter, and
-			# re-pricing the node from 6% to 25% would have quadrupled the
-			# rune's number without anyone touching the rune.
-			var grudge_cut := 0.25 * attacker.grudge_ranks \
-				+ attacker.rune_grudge_bonus
-			if grudge_cut > 0.0 and strike_target.has_status("mocked") \
-					and strike_target.status_power("mocked") == heroes.find(attacker):
-				raw *= 1.0 + grudge_cut
-				_log("   → Talent: Grudge — +%d%% against his taunted mark" % \
-					int(round(grudge_cut * 100.0)), "#b0a8e0")
-			# Rune of the Reaper (rune_execute_bonus, its only read site):
-			# wounded prey — targets below 35% health — takes extra.
-			if attacker.rune_execute_bonus > 0.0 \
-					and strike_target.hp < strike_target.max_hp * 0.35:
-				raw *= 1.0 + attacker.rune_execute_bonus
-				_log("   → Rune: the Reaper takes the wounded (+%d%%)" % int(round(
-					attacker.rune_execute_bonus * 100)), "#b0a8e0")
-			# Seasoned Fighter: the chosen stance decides the blade's weight —
-			# Aggressive presses (talent-deepened), Defensive pulls the cut.
-			if attacker.has_engine("seasoned"):
-				# BATCH CI — FORMLESS AND DISCIPLINE BOTH LAND ON THE PASSIVE'S OWN
-				# READ SITE rather than at a third site of their own, so neither can
-				# drift from the thing it is quoting. FORMLESS holds BOTH stances'
-				# upsides and NEITHER downside, so it REPLACES the branch; its recoil
-				# is the exact pair of downsides it refused. DISCIPLINE deepens
-				# whichever UPSIDE he is actually receiving — never a downside, which
-				# is what "strengthens that stance's effect" means — and it composes
-				# ADDITIVELY with the node that already deepens the same term.
-				var sf_disc := 0.01 * _discipline_bonus(attacker)
-				if attacker.has_status("formless"):
-					raw *= FORMLESS_DEALT + sf_disc
-				elif attacker.has_status("formless_recoil"):
-					raw *= FORMLESS_RECOIL_DEALT
-				elif attacker.stance == "aggressive":
-					# BATCH FK — TWO RUNES LAND ON THIS LINE AND NEITHER ADDS A
-					# SITE. **THE WHETSTONE** multiplies the idle
-					# `rune_seasoned_off_bonus` by the turns he has held the
-					# guard: at zero turns the term reads EXACTLY what a flat
-					# writer would give, so re-pointing that field costs nothing
-					# to anything that ever wrote it flat. **THE NAKED BLADE**
-					# doubles the STANCE's own upside and leaves the talent terms
-					# alone — it is written as a delta from 1.0 rather than as a
-					# second literal so the doubling and the base cannot drift.
-					# BATCH HL §3 — the upside is `SEASONED_AGG_DEALT`, 0.30 by
-					# ruling (0.15 until HL).
-					var sf_off := BattleUnit.SEASONED_AGG_DEALT \
-						* (2.0 if attacker.rune_naked_blade > 0 else 1.0)
-					raw *= 1.0 + sf_off + attacker.seasoned_off_bonus \
-						+ attacker.rune_seasoned_off_bonus \
-							* (1 + attacker.whetstone_turns) + sf_disc
-				else:
-					# The defensive DOWNSIDE, a bare literal with no bonus term
-					# — and the Naked Blade doubles it anyway, which is the
-					# whole TRADEOFF. Written as a delta for the reason above.
-					raw *= 1.0 - 0.10 * (2.0 if attacker.rune_naked_blade > 0 else 1.0)
-			# Overwhelm: every wound on the target is leverage (+8%/rank per
-			# debuff — the curated DEBUFF_IDS count, Broken excluded).
-			if attacker.overwhelm_ranks > 0:
-				var ow_n := _status_count(strike_target)
-				if ow_n > 0:
-					var ow_pct := 8 * attacker.overwhelm_ranks * ow_n
-					raw *= 1.0 + 0.01 * ow_pct
-					_log("   → Talent: Overwhelm — +%d%% (%d debuffs)" % [
-						ow_pct, ow_n], "#b0a8e0")
-			# Pivot: the pivot's momentum rides the next cut.
-			if attacker.has_status("tempo"):
-				raw *= 1.0 + attacker.status_power("tempo") / 100.0
-			# Punishment: the narrow, big half of the Broken window — all of
-			# it through Overpower.
-			if strike_target.broken and attacker.punishment_ranks > 0 \
-					and ab.display_name == "Overpower":
-				raw *= 1.0 + 0.60 * attacker.punishment_ranks
-				_log("   → Talent: Punishment — Overpower +%d%% vs Broken" % (
-					60 * attacker.punishment_ranks), "#b0a8e0")
-			# Off Balance: the broad half — the whole kit, but smaller. The
-			# two stopped being an exclusive pair in Batch AK (different
-			# rows), so with Punishment ALSO taken this widens what counts
-			# as a window instead of stacking a second number onto Broken:
-			# Exposed and Crippled targets pay out too.
-			if attacker.off_balance_ranks > 0:
-				var ob_word := ""
-				if strike_target.broken:
-					ob_word = "Broken"
-				elif attacker.off_balance_wide > 0:
-					if strike_target.has_status("exposed"):
-						ob_word = "Exposed"
-					elif strike_target.has_status("cripple"):
-						ob_word = "Crippled"
-				if ob_word != "":
-					raw *= 1.0 + 0.20 * attacker.off_balance_ranks
-					_log("   → Talent: Off Balance — +%d%% vs %s" % [
-						20 * attacker.off_balance_ranks, ob_word], "#b0a8e0")
-			# Pack Bond (Canis): the hunter runs down wounded prey — +15%
-			# damage per enemy under 35% health, scaled by the bond tier.
-			if attacker.is_hero and attacker.has_engine("pack"):
-				var bm_canis := _bond_mult(attacker, "canis")
-				if bm_canis > 0.0:
-					var bm_wounded := enemies.filter(func(en): return not en.dead and en.hp < en.max_hp * 0.35).size()
-					if bm_wounded > 0:
-						raw *= 1.0 + 0.15 * bm_canis * bm_wounded
-				# The hunt's other fires: Primal Surge, Vengeance, the lone
-				# hunter's focus, and the marked prey.
-				if attacker.has_status("primal_surge"):
-					raw *= 1.10
-				if attacker.has_status("vengeance"):
-					raw *= 1.0 + 0.01 * attacker.vengeance_dmg
-				if attacker.lone_hunter > 0 and _beasts(attacker).is_empty():
-					raw *= 1.0 + 0.01 * attacker.lone_hunter_dmg
-				if strike_target.has_status("hunt_mark") \
-						and strike_target.status_power("hunt_mark") == heroes.find(attacker):
-					raw *= 1.25
-			# BATCH BR — HUNTER'S MARK. THE PARTY-WIDE ONE, and it sits OUTSIDE
-			# the `passive_id == "pack"` block above on purpose: the Beastmaster's
-			# `hunt_mark` stamps the marking hunter's index and pays HIM and his
-			# beast alone, and this mark carries no owner at all — EVERY hero and
-			# EVERY beast reads it, which is the entire distinction between the
-			# two cards.
-			#
-			# IT IS `_party_mark_mult` RATHER THAN A LITERAL BECAUSE A BEAST DOES
-			# NOT COME THROUGH HERE. `_companion_hit` is its own damage path and
-			# calls the same function — checked at the site rather than assumed
-			# from `comp.is_hero`, which is true of a companion and would have
-			# made "every beast reads it" look covered while it was not.
-			if attacker.is_hero:
-				raw *= _party_mark_mult(strike_target)
-				# BATCH GO — QUARRY, beside the Hunter's Mark and for its reason: an
-				# ownerless read of the mark on the target, called from
-				# `_companion_hit` too, so a beast's blow is paid as a hero's is.
-				raw *= _quarry_mult(strike_target)
-			# BATCH FT — CHANNEL'S PAYOUT SITS IN THIS SUM AND NOWHERE ELSE.
-			# `dmg_bonus` is the ONE general damage multiplier in the game and
-			# this is its one read site, so a class core paying "spell damage"
-			# has exactly one honest place to land. `channel_bonus` returns 0.0
-			# for every hero in the game today (`channel_active` is false for
-			# all of them and nothing sets it) and takes `ab.dmg_type` only so
-			# the *not physical* ruling has somewhere to live — the BUILD half
-			# in `note_resource_spent` still cannot see the ability at all.
-			# BATCH GO — SAVAGE ASSAULT'S PAYOUT JOINS THE SAME SUM, for Channel's
-			# reason: "a percentage of damage dealt" has one honest place to land.
-			# It is ADDED to the other terms, so it compounds with none of them. A crest rune that pays damage writes
-			# `dmg_bonus` itself (Dirge, Dead Air, Communion since JH §1), so it lands here with no term of its own.
-			raw *= 1.0 + attacker.dmg_bonus + attacker.channel_bonus(ab.dmg_type) \
-				+ attacker.reaver_bonus() \
-				+ float(attacker.type_dmg_bonus.get(ab.dmg_type, 0.0))
-			# RUNAWAY RESONANCE, CLAUSE 2 (target side): the same compounding
-			# curve at half the step, and NOTHING SOFTENS IT — Arcane Ward is
-			# gone and Singularity no longer caps it. That is the whole bargain:
-			# at five stacks he is WEAKER than he used to be, and by twelve he
-			# has roughly doubled while taking +59%.
-			if strike_target.second_resource_name == "Resonance":
-				raw *= _resonance_taken_mult(strike_target)
-				# BATCH BO §5 — NULL FIELD, and it reads the CURRENT stack
-				# count at the moment of the hit rather than a number stamped
-				# at cast time. That is the ability's whole axis: worthless at
-				# 2 stacks, enormous at 12, and it deepens for as long as he
-				# keeps casting while it holds. The floor at 5% of the incoming
-				# hit is a guard, not a magnitude — twenty stacks would
-				# otherwise cross zero and start healing him, which is exactly
-				# the trap BOND_MITIGATION_MAX exists for on the other side of
-				# the file.
-				if strike_target.has_status("null_field"):
-					var nf_cut := minf(NULL_FIELD_PCT_PER_STACK * strike_target.second_resource, 0.95)
-					var nf_saved := raw * nf_cut
-					raw -= nf_saved
-					_prev(strike_target, nf_saved)
-			# Savage Presence (Ursus): the bear stands between the hunter and
-			# harm — 10% less damage taken, scaled by the bond curve. THE
-			# CLAMP IS LOAD-BEARING under Batch AY's uncapped Loyalty: without
-			# it the multiplier crosses zero and enemy attacks start HEALING
-			# him (see BOND_MITIGATION_MAX).
-			if strike_target.is_hero and strike_target.has_engine("pack"):
-				var sp_ursus := _bond_mult(strike_target, "ursus")
-				if sp_ursus > 0.0:
-					var pv_was := raw
-					raw *= 1.0 - minf(SAVAGE_MITIGATION_STEP * sp_ursus,
-						BOND_MITIGATION_MAX)
-					_prev(strike_target, pv_was - raw)
-			# BATCH BP — EYE OF THE STORM. He took the whole field onto himself,
-			# and the more of it he took the better he weathers it: 8% off per
-			# enemy ACTUALLY taunted, stamped as the status's power at cast. It
-			# reads the number TAUNTED rather than the number alive, so an enemy
-			# that shrugged the taunt never pays him for cover it did not give —
-			# and it is bounded by MAX_FIELD (six bodies) rather than by a cap of
-			# its own, which is why nothing here can go stale when the field does.
-			if strike_target.has_status("eye_storm"):
-				var es_was := raw
-				raw *= 1.0 - minf(
-					strike_target.status_power("eye_storm") / 100.0, 0.95)
-				if strike_target.is_hero:
-					_prev(strike_target, es_was - raw)
-			# BATCH BQ — UNBURDEN's tail. A flat cut (UNBURDEN_CUT) while it holds, booked to
-			# the prevented ledger like every other instrumented mitigation and
-			# CREDITED TO THE CLERIC WHO CAST IT rather than to the ally wearing
-			# it — Batch W's rule (a barrier's absorbs credit its caster, an
-			# Interpose charge credits the granting Warden). `_apply_status`
-			# stamps `src_name` at the cast, so the credit survives the caster
-			# dying and needs no second bookkeeping.
-			if strike_target.has_status("unburdened"):
-				var ub_was := raw
-				raw *= 1.0 - UNBURDEN_CUT
-				if strike_target.is_hero:
-					_prev(String(strike_target.get_status("unburdened").get(
-						"src_name", "")), ub_was - raw)
-			# ---------- BATCH BS §3: THE INFERNO LANE, WHICH IS DEFENCE NOW ----------
-			# Four of the eight nodes land here, in row order, and they are FOUR
-			# DIFFERENT KINDS of mitigation on purpose — flat, retaliatory,
-			# scaling-with-the-board, and converting. Each books to `_prev` like
-			# every other instrumented reduction, and each is credited to HIM,
-			# because every one of them is his own fire keeping him alive.
-			# EMBER SHROUD (row 1): flat, on from turn one, gated on ANY enemy
-			# burning — the lane's opening statement and the only one of the four
-			# that does not scale.
-			if strike_target.ember_shroud > 0 and _burning_foe_count() > 0:
-				var es_was := raw
-				raw *= 1.0 - 0.01 * strike_target.ember_shroud
-				if strike_target.is_hero:
-					_prev(strike_target, es_was - raw)
-			# IMMOLATE (row 4): the re-specced ability's mitigation half. Its
-			# retaliation half — whoever strikes him is set Burning — is in the
-			# post-strike block, and the two point the same way: the blow is
-			# softened AND the attacker walks away alight.
-			if strike_target.has_status("immolate"):
-				var im_was := raw
-				raw *= 1.0 - IMMOLATE_CUT
-				if strike_target.is_hero:
-					_prev(strike_target, im_was - raw)
-			# ASH LUNG (row 7), the TAKEN half — the mirror of the dealt half in
-			# the attacker block above. Uncapped, 4% a burning enemy.
-			if strike_target.ash_lung_pct > 0:
-				var alt_n := _burning_foe_count()
-				if alt_n > 0:
-					var alt_was := raw
-					raw *= maxf(1.0 - 0.01 * strike_target.ash_lung_pct * alt_n, 0.0)
-					if strike_target.is_hero:
-						_prev(strike_target, alt_was - raw)
-			# FORGE BODY (row 8): the row-8 shape BM specified — it READS the
-			# accumulated quantity the lane spent seven rows building (burn TURNS
-			# on the field, not burning bodies) and CONVERTS it into offence.
-			# THE DIFFERENCE BETWEEN THE TWO QUANTITIES IS THE NODE: four enemies
-			# at four turns each is 16, and Firestorm alone puts 12-16 on the
-			# board in one cast, so the 50% cap needs about fifty burn-turns and
-			# will rarely be reached.
-			if strike_target.forge_body_pct > 0:
-				var fb_turns := _total_burn_turns()
-				if fb_turns > 0:
-					var fb_was := raw
-					raw *= 1.0 - minf(
-						0.01 * strike_target.forge_body_pct * fb_turns,
-						FORGE_BODY_CAP)
-					var fb_stopped := fb_was - raw
-					if strike_target.is_hero:
-						_prev(strike_target, fb_stopped)
-						_forge_body_throw(strike_target, fb_stopped)
-			# BATCH BR — IRONCLAD's damage half (the ability, renamed from Iron
-			# Will at CK §2 — the WARDEN TALENT of that name is a different
-			# mitigation, forty lines below). A flat 15% while it holds,
-			# booked to the prevented ledger like every other instrumented
-			# mitigation and credited to HIM, because it is his own card on
-			# himself. The status-refusal half lives in `_apply_status` and the
-			# Break half in `unit.take_hit`; three sites, one status, and each
-			# says where the other two are.
-			if strike_target.has_status("ironclad"):
-				var iw_was := raw
-				raw *= 1.0 - IRONCLAD_CUT_PCT / 100.0
-				if strike_target.is_hero:
-					_prev(strike_target, iw_was - raw)
-			# BATCH DR §4 — WHEELING CUT's AGGRESSIVE arrival. He lands in the
-			# DEFENSIVE guard, so the branch hands him defence: BP's
-			# arriving-stance principle, read at the same site every other
-			# instrumented mitigation is and booked to the prevented ledger the
-			# same way. It stacks MULTIPLICATIVELY with SEASONED FIGHTER's own
-			# Defensive cut rather than adding into it — two separate windows,
-			# and the passive's read site is untouched.
-			if strike_target.has_status("wheeling_guard"):
-				var wg_was := raw
-				raw *= 1.0 - WHEELING_GUARD_PCT / 100.0
-				if strike_target.is_hero:
-					_prev(strike_target, wg_was - raw)
-			# BATCH BT — HOARFROST ARMOR's mitigation half. Its RETALIATION half
-			# — whoever strikes him gains 2 stacks of Chilled — is in the
-			# post-strike block beside Immolate's ignite, and the two point the
-			# same way: the blow is softened AND the attacker walks away colder.
-			# Booked to the prevented ledger and credited to HIM, like every
-			# other instrumented mitigation, because it is his own card on
-			# himself.
-			if strike_target.has_status("rimeguard"):
-				var hf_was := raw
-				raw *= 1.0 - HOARFROST_CUT
-				if strike_target.is_hero:
-					_prev(strike_target, hf_was - raw)
-			# BATCH DS — DUG IN (Sharpshooter draft). THE CUT IS READ LIVE OFF
-			# THE FOCUS STANDING AT THIS BLOW, which is the entire card: it is
-			# not a number the cast chose, it is the meter he has actually
-			# built, so it rises as he commits to one mark and FALLS TO NOTHING
-			# the moment a switch clears it. The spec's existing cost made real
-			# rather than a second one bolted on.
-			#
-			# `second_resource` IS THE FOCUS METER and it is read through the
-			# same guard every other Focus reader uses — the resource NAME —
-			# so a non-Sharpshooter who somehow wore the chip cuts nothing
-			# rather than reading a foreign meter as Focus.
-			if strike_target.has_status("dug_in") \
-					and strike_target.second_resource_name == "Focus":
-				var di_pct: int = mini(
-					strike_target.second_resource / DUG_IN_DIVISOR,
-					strike_target.status_power("dug_in"))
-				if di_pct > 0:
-					var di_was := raw
-					raw *= 1.0 - di_pct / 100.0
-					if strike_target.is_hero:
-						_prev(strike_target, di_was - raw)
-			# BATCH DS — THICK HIDE (Survivalist draft). Read off the DIFFERENT
-			# afflictions standing on WHOEVER IS SWINGING, through the same
-			# `_status_count` the Trapper's own breadth uses — the first card in
-			# the game that reads that measurement on the way IN. STALKING HORSE
-			# is what fills it: that card puts a different affliction on every
-			# attacker in turn, so the two compound by construction.
-			#
-			# THE RATE RIDES THE STATUS AND THE CAP IS THE CONSTANT, which is
-			# the mirror of Dug In directly above — there the perfect raises the
-			# ceiling, here it reaches the same ceiling on a narrower board.
-			if strike_target.has_status("thick_hide") and attacker != null:
-				var th_pct: int = mini(
-					_status_count(attacker) * strike_target.status_power("thick_hide"),
-					THICK_HIDE_CAP)
-				if th_pct > 0:
-					var th_was := raw
-					raw *= 1.0 - th_pct / 100.0
-					if strike_target.is_hero:
-						_prev(strike_target, th_was - raw)
-			# Stabilized: grounded resonance blunts incoming blows.
-			if strike_target.has_status("stabilized"):
-				var pv_was := raw
-				raw *= 1.0 - strike_target.status_power("stabilized") / 100.0
-				if strike_target.is_hero:
-					_prev(strike_target, pv_was - raw)
-			# Consecrated Ground: holy footing blunts the blow.
-			if strike_target.has_status("cons_ground"):
-				var pv_was := raw
-				raw *= 0.85
-				if strike_target.is_hero:
-					_devout_prev(_living_devout(), pv_was - raw, "ground")
-			# Conviction: each Faith stack turns the blade — 2% a stack, raised
-			# to 4% by Apostle and 6% by both it and Fervor (the multiplier is
-			# a SUM, Batch BI §1) — while the Devout stands. It still books to
-			# HIM (`_devout_prev`), which is why the capstone can raise his
-			# prevented/battle without moving his `d+h+p%` share much: the
-			# damage half lands on his allies and raises the denominator instead.
-			# BATCH BI §1 — THE SECOND SITE THAT READS THE PEAK. Same rule as the
-			# damage term above: `faith_peak` never falls inside a battle, so the
-			# mitigation a release paid for survives the release.
-			if strike_target.is_hero and _faith_paid_peak(strike_target) > 0:
-				var fp_dv := _living_devout()
-				if fp_dv != null:
-					var pv_was := raw
-					raw *= 1.0 - 0.01 * FAITH_MITIGATION_PCT \
-						* _faith_stack_mult(fp_dv, strike_target) * _faith_paid_peak(strike_target)
-					_devout_prev(fp_dv, pv_was - raw, "stacks")
-			# Iron Will: adversity hardens the Warden — 12%/rank less damage
-			# taken per debuff on him (the chip tracks the live total; the
-			# floor is a sanity clamp for absurd debuff piles).
-			if strike_target.iron_will_ranks > 0:
-				var iw_n := strike_target.count_debuffs()
-				if iw_n > 0:
-					var iw_pct := 12 * strike_target.iron_will_ranks * iw_n
-					var pv_was := raw
-					raw *= maxf(1.0 - 0.01 * iw_pct, 0.1)
-					_prev(strike_target, pv_was - raw)
-					_log("   → Talent: Iron Will — -%d%% (%d debuffs)" % [
-						int(round(100.0 * (pv_was - raw) / pv_was)) if pv_was > 0.0 else iw_pct,
-						iw_n], "#b0a8e0")
-			# Shared Vigil (WARDEN, Banner row 6): the line holds while he
-			# stands tall — allies take less while he is above half health.
-			# NAME COLLISION, FLAGGED NOT SILENT: Batch AV gave the Holy
-			# Cleric a Vigil row-5 node of the SAME NAME and the opposite
-			# trigger (below, holy_vigil_pct). They are separate counters on
-			# separate specs and stack cleanly; only the label is shared, and
-			# renaming one is the designer's call, not the batch's.
-			# The Rune of the Standard carries its own advertised 3% in a
-			# SEPARATE term (Batch AL, same reason as Grudge above), so the
-			# search cannot use _living_hero_with — that helper reads its
-			# field as an int, and a rune-only Warden would be invisible to
-			# it. Scanned here so EITHER half finds him.
-			if strike_target.is_hero and not strike_target.is_companion:
-				var sv_w: BattleUnit = null
-				for sv_h in heroes:
-					if not sv_h.dead and not sv_h.is_companion \
-							and (sv_h.shared_vigil_ranks > 0
-							or sv_h.rune_vigil_bonus > 0.0):
-						sv_w = sv_h
-						break
-				if sv_w != null and sv_w != strike_target \
-						and sv_w.hp > sv_w.max_hp * 0.5:
-					var sv_cut := 0.12 * sv_w.shared_vigil_ranks \
-						+ sv_w.rune_vigil_bonus
-					var pv_was := raw
-					raw *= 1.0 - sv_cut
-					_prev(sv_w, pv_was - raw)
-					_log("   → Talent: Shared Vigil — %s is covered (-%d%%)" % [
-						strike_target.unit_name,
-						int(round(sv_cut * 100.0))], "#b0a8e0")
-			# BATCH EZ §2 — BRACING LINE. The party is paid off the Warden's
-			# PITY METER, and the level is 32 — four consecutive unblocked
-			# attacks. The meter climbs 8% a miss to a +40% cap so it sits on
-			# exactly one of 0, 8, 16, 24, 32 or 40, and 32 is chosen so the
-			# pity meter pays out when the pity is real: a level of 24 would be
-			# on in most fights and would read as a flat party buff rather than
-			# as a reward for a Warden genuinely failing to block.
-			#
-			# **IT SCANS RATHER THAN CALLING `_living_hero_with`**, for the
-			# Standard's exact reason one block up: that helper reads its field
-			# as an int off a NAMED counter, and this rune's holder is found by
-			# a rune field plus a live meter, which no single counter carries.
-			#
-			# **IT PAIRS WITH THE STANDING WALL AND THAT IS THE BUILD.** With
-			# the wall held a block HALVES the climb instead of clearing it, so
-			# a meter that has reached 32 rarely falls back below it — the pair
-			# compounds, deliberately, and `docs/reports/EZ.md` §2b measures how
-			# often the level holds with and without.
-			if strike_target.is_hero and not strike_target.is_companion:
-				var bl_w: BattleUnit = null
-				for bl_h in heroes:
-					if not bl_h.dead and not bl_h.is_companion \
-							and bl_h.rune_bracing_line > 0 \
-							and bl_h.has_engine("heavy_plating") \
-							and int(round(bl_h.plating_bonus * 100.0)) >= BRACING_LINE_LEVEL:
-						bl_w = bl_h
-						break
-				if bl_w != null and bl_w != strike_target:
-					var pv_was := raw
-					raw *= 1.0 - 0.01 * bl_w.rune_bracing_line
-					_prev(bl_w, pv_was - raw)
-					_log("   → Bracing Line: %s braces behind the wall (-%d%%)" % [
-						strike_target.unit_name, bl_w.rune_bracing_line], "#8c9cc8")
-			# HOUR OF NEED (HOLY, Vigil row 5, Batch AV; RENAMED FROM SHARED
-			# VIGIL BY BATCH AW §9 — the Warden above had the name first and
-			# his trigger fits it, so hers moved. Label only: the counter
-			# `holy_vigil_pct` and this read site are unchanged): the party
-			# closes ranks while ANYONE is at death's door — the mirror image
-			# of the Warden's above. Deliberately NOT gated on the Cleric's own
-			# health: she is the one keeping the party out of the window it
-			# reads. The struck hero counts as "any hero", so a lone
-			# survivor below the line still gets it.
-			if strike_target.is_hero and not strike_target.is_companion:
-				var hv_c := _living_hero_with("holy_vigil_pct")
-				if hv_c != null and _any_hero_below(HOLY_VIGIL_AT):
-					var pv_was := raw
-					raw *= 1.0 - 0.01 * hv_c.holy_vigil_pct
-					_prev(hv_c, pv_was - raw)
-					_log("   → Talent: Hour of Need — the heroes close ranks around %s (-%d%%)" % [
-						strike_target.unit_name, hv_c.holy_vigil_pct], "#b0a8e0")
-			# BATCH BM §2 — COMMUNION OF MERCY (Holy, Mercy row 8). Mercy
-			# HELD has only ever paid HER (Heavenly Aura's healing-done
-			# term); this converts it into party mitigation, which the meter
-			# could never buy. It reads the CURRENT stack count on purpose:
-			# unlike Faith, Mercy has no antagonism to worry about — nothing
-			# in the lane pays for spending it down.
-			if strike_target.is_hero and not strike_target.is_companion:
-				var ma_c := _living_hero_with("mercy_aegis")
-				if ma_c != null and ma_c.second_resource > 0:
-					var ma_was := raw
-					raw *= maxf(1.0 - 0.01 * ma_c.mercy_aegis
-						* ma_c.second_resource, 0.25)
-					_prev(ma_c, ma_was - raw)
-			# Ruin: the Old Gods' mark cracks the target open (+2%/stack;
-			# Deeper Hex widens every crack to 5%).
-			#
-			# LEFT UNCAPPED DELIBERATELY (Batch AX §1). Against stacks that no
-			# longer clear this is a multiplier on a number with no ceiling —
-			# at twenty stacks Deeper Hex is +100% damage taken — and that IS
-			# the intended payoff of a long boss fight. It is the first thing
-			# to check if a boss row comes back absurd.
-			if not strike_target.is_hero and strike_target.has_status("ruin"):
-				var ruin_occ := _living_occultist()
-				if ruin_occ != null:
-					raw *= 1.0 + 0.01 * (2 + ruin_occ.deep_hex_step
-						+ ruin_occ.rune_deep_hex_step) \
-						* strike_target.status_stacks("ruin")
-			# Shielded: the Hollow Crown's Regalia, its ward on itself.
-			if strike_target.has_status("shielded"):
-				raw *= 0.75
-			# BATCH LB — Stand Together: the heroes' Resolve bought it, beside the Regalia's figure.
-			if strike_target.has_status("stand_together"):
-				raw *= 1.0 - RESOLVE_STAND_CUT
-			# BATCH KJ — THE REWORK's INCOMING CUTS, beside Shielded: a Hunkered body, and the recipe's guards (`_kj_in_mult`).
-			if attacker.is_hero and not strike_target.is_hero:
-				raw *= _kj_in_mult(strike_target)
+			raw = _blow_guard(attacker, ab, strike_target, raw, ab.dmg_type)
 			# BATCH KE §1 — ROOTBOUND, ASKED ONCE A STRIKE ABOVE ITS FIGURE (IC §1b): while another body of its warband stands, the
 			# blow is cut here, beside Shielded, so every reader below — the credit, `total_dealt`, the float, the line — reads what
 			# lands; `rootbound_precut` (set at the door call) keeps the door from cutting it twice.
@@ -13898,179 +13050,11 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 				raw *= 1.0 - rb_cut
 				_log("   → Rootbound: %s's warband stands (-%d%%)" % [strike_target.unit_name,
 					int(round(rb_cut * 100.0))], "#8cc870")
-			if strike_target.has_status("exposed"):
-				raw *= 1.15
-			# High Guard: hardened stance after a parry.
-			if strike_target.has_status("high_guard"):
-				var pv_was := raw
-				raw *= 0.60
-				if strike_target.is_hero:
-					_prev(strike_target, pv_was - raw)
-			# Guardian's Roar: the bear weathers the storm.
-			if strike_target.has_status("roar"):
-				var pv_was := raw
-				raw *= 0.75
-				if strike_target.is_hero:
-					_prev(strike_target, pv_was - raw)
-			# Reckless Fury raises this, Measured Rage lowers it. THE ONE read
-			# site for measured_cancels_reckless: taking both nodes has to
-			# land on exactly zero, not on the sum of one node's -20% and the
-			# other's +15%, so the flag zeroes the term outright rather than
-			# adding a third number to it.
-			# (The guard here used to be `> 0.0`, which silently ate every
-			# negative value — Measured Rage has been inert since Batch AI
-			# gave it a payload of its own. Fixed in the batch that
-			# re-authors the node.)
-			var dtb := strike_target.dmg_taken_bonus
-			if strike_target.measured_cancels_reckless > 0:
-				dtb = 0.0
-			if dtb != 0.0:
-				var dtb_was := raw
-				raw *= 1.0 + dtb
-				if raw < dtb_was and strike_target.is_hero:
-					_prev(strike_target, dtb_was - raw)
-			# BATCH BW — BERSERK's half of the trade, beside `dmg_taken_bonus`
-			# because it is the same kind of term, and NOT folded into it for
-			# two reasons. First, `dmg_taken_bonus` is a permanent stat field
-			# talents and runes write and this is a 3-turn status. Second, and
-			# load-bearing: MEASURED RAGE ZEROES `dtb` OUTRIGHT, and that node
-			# cancels RECKLESS FURY specifically — letting it also delete a
-			# drafted card's drawback would delete the card, since the 30% IS
-			# the payoff (it drives him into Blood Frenzy's band). Two effects
-			# sharing one field is how one of them silently stops existing.
-			if strike_target.has_status("berserk_risk"):
-				raw *= 1.0 + strike_target.status_power("berserk_risk") / 100.0
-			# BATCH BW — VENDETTA. The cut is the WARDEN'S and it applies only
-			# to the enemy he swore it on, so it is read off the ATTACKER's mark
-			# rather than off anything on him: the status sits on the enemy,
-			# carries the Warden's name, and pays only when that enemy is the
-			# one swinging. A second Warden's duel therefore cannot shelter the
-			# first, and the same enemy hitting anybody else pays nothing —
-			# which is moot while the taunt holds and correct the moment
-			# something (a Cleansing Rite, a Dispel) takes the taunt off.
-			if attacker.has_status("vendetta") and strike_target.is_hero:
-				var vd_st: Dictionary = attacker.get_status("vendetta")
-				if String(vd_st.get("src_name", "")) == strike_target.unit_name:
-					var vd_was := raw
-					raw *= 1.0 - 0.01 * maxi(attacker.status_power("vendetta"), 0)
-					_prev(strike_target, vd_was - raw)
-			# Seasoned Fighter: the guard decides what gets through — Defensive
-			# turns blows aside (talent-deepened), Aggressive leaves openings.
-			# BATCH CI — SPITE. **MITIGATION, NOT HEALING, AND THAT IS THE WHOLE
-			# CARD (§1).** Every other answer to a Berserker being low is a heal,
-			# and a heal here would fight his own passive: it would take back the
-			# missing health Blood Frenzy is paying him for, so the card would
-			# cancel itself. This keeps him exactly where he is and makes the band
-			# survivable — and it GROWS as he drops, which is the only defensive
-			# term in the game that rewards being nearly dead.
-			#
-			# IT READS MISSING HEALTH LIVE, in the same 5% steps the passive
-			# itself counts in, so the two can never disagree about which band he
-			# is standing in. The CAP is carried on the status power (30, or 40 on
-			# a perfect) rather than as a constant here, because the perfect moves
-			# it and a stamped-at-cast reading is what the Alms pattern exists to
-			# get right.
-			if strike_target.has_status("spite"):
-				var sp_missing := int((1.0 - strike_target.hp
-					/ float(strike_target.max_hp)) * 100.0 / SPITE_STEP_PCT)
-				var sp_cap := maxi(strike_target.status_power("spite"), 0)
-				var sp_cut := mini(sp_missing * SPITE_PER_5_MISSING, sp_cap)
-				if sp_cut > 0:
-					var sp_was := raw
-					raw *= 1.0 - 0.01 * sp_cut
-					_prev(strike_target, sp_was - raw)
-			if strike_target.has_engine("seasoned"):
-				var pv_was := raw
-				# BATCH CI — the mirror of the offence site above. The `maxf` floors
-				# are new and they guard the term THIS batch adds: Discipline caps at
-				# 15 points and `seasoned_def_bonus` is a talent on top of it, so a
-				# deeply built Swordmaster could otherwise drive the multiplier
-				# through zero and turn incoming damage into healing — the sign flip
-				# `heal_amount`'s own clamp exists to refuse one door along.
-				var sf_disc := 0.01 * _discipline_bonus(strike_target)
-				if strike_target.has_status("formless"):
-					raw *= maxf(FORMLESS_TAKEN - sf_disc, 0.0)
-				elif strike_target.has_status("formless_recoil"):
-					raw *= FORMLESS_RECOIL_TAKEN
-				elif strike_target.stance == "aggressive":
-					# The aggressive DOWNSIDE, the second of the two bare
-					# literals, doubled by the Naked Blade for its TRADEOFF.
-					raw *= 1.0 + 0.10 * (2.0 if strike_target.rune_naked_blade > 0 else 1.0)
-				else:
-					# ...and the other UPSIDE doubled with them. The `maxf`
-					# floor is CI's and it matters more now, not less: the
-					# doubled 0.15 is 0.30 before a single talent term is added.
-					var sf_def := 0.15 * (2.0 if strike_target.rune_naked_blade > 0 else 1.0)
-					raw *= maxf(1.0 - sf_def - strike_target.seasoned_def_bonus
-						- strike_target.rune_seasoned_def_bonus - sf_disc, 0.0)
-				if raw < pv_was:
-					_prev(strike_target, pv_was - raw)
-			# BATCH HL §3 — MERCY IS HELD AS WELL AS SPENT: every stack the Holy holds
-			# takes `MERCY_TAKEN_PER_STACK` off a blow that reaches her (ruled, 5%).
-			# Among the DEFENDER's own terms, beside the stance's, and read off the
-			# bar the engine installs — so no engine, no term. **THE BAR IS CAPPED AT
-			# FIVE** (`second_max`, `5 + mercy_cap_bonus`, which nothing writes), so
-			# the term tops out at 25%; the floor below is for a cap that grows.
-			if strike_target.has_engine("mercy") and strike_target.second_resource_name == "Mercy" \
-					and strike_target.second_resource > 0:
-				var mc_was := raw
-				raw *= maxf(1.0 - MERCY_TAKEN_PER_STACK * strike_target.second_resource, 0.0)
-				_prev(strike_target, mc_was - raw)
-			# BATCH CM §2 — THE BRACE, HALF ONE OF TWO. It sits among the DEFENDER's
-			# own terms, below Vendetta and Seasoned Fighter, and it is applied to
-			# `raw` for the same reason the offensive bar's `dmg_mult` is: THE CHECK
-			# DOES NOT TOUCH THE BLOCK OR PARRY ROLLS. Those resolved hundreds of
-			# lines above and have already written themselves into this number — the
-			# brace multiplies what LANDS, exactly as the offensive bar does not
-			# touch miss, parry or crit.
-			#
-			# `_has_defensive_check` IS ASKED AGAIN RATHER THAN CACHED, because an
-			# area or scatter attack chose this victim inside the loop, after the bar
-			# was pressed. One press covers the ATTACK; whether it pays is decided
-			# per strike_target, so a brace can never mitigate a blow landing on
-			# somebody who does not qualify.
-			if def_perfect and _has_defensive_check(strike_target):
-				var db_was := raw
-				raw *= DEF_PERFECT_DMG
-				_prev(strike_target, db_was - raw)
-			# Molten Core: burning attackers bite softer on the Pyromancer.
-			if strike_target.molten_ranks > 0 and attacker.has_status("burn"):
-				var pv_was := raw
-				raw *= 1.0 - 0.02 * strike_target.molten_ranks
-				_prev(strike_target, pv_was - raw)
-			# GLACIAL HOLD, CLAUSE 3 — THE WINDOW. A held enemy takes +15%
-			# damage from a hero's strike, read HERE in the strike loop and nowhere
-			# else — a companion's blow, a tick, a trap and a card that computes its
-			# own damage never see it (HT §3: this said ALL sources; the glossary had
-			# it right) — and +30% with Killing Frost. This is the
-			# clause that makes his denial a party resource: everyone wants to
-			# pile onto the target he is holding.
-			if _is_held(strike_target):
-				raw *= _hold_window_mult()
-			# Hypothermia (talent): the cold opens wounds wider. ADDITIVE — the
-			# counter is percentage POINTS per stack.
-			if not strike_target.is_hero and strike_target.has_status("chilled"):
-				raw *= 1.0 + 0.01 * _max_hero_rank("hypothermia_ranks",
-					"rune_hypothermia_ranks") \
-					* strike_target.status_stacks("chilled")
+			raw = _blow_ward(attacker, strike_target, raw, def_perfect)
 			if debug_prints and attacker.second_resource_name == "Resonance":
 				print("[DBG] %s attacks @%d stacks: base %d -> raw %.1f" % [
 					attacker.unit_name, attacker.second_resource, ab.damage, raw])
-			var resist := float(strike_target.resists.get(ab.dmg_type, 0.0))
-			# Avatar of Flame: the Pyromancer's fire ignores fire RESISTANCE
-			# (weaknesses — negative resists — still count in full).
-			if ab.dmg_type == "fire" and attacker.avatar_flame > 0 and resist > 0.0:
-				resist = 0.0
-			# Rune of the White Flame (rune_resist_pierce, its ONLY read site):
-			# a POSITIVE resistance is thinned by this fraction. Weaknesses are
-			# untouched — the rune never shrinks a vulnerability.
-			if attacker.rune_resist_pierce > 0.0 and resist > 0.0:
-				resist = maxf(resist * (1.0 - attacker.rune_resist_pierce), 0.0)
-				_log("   → Rune: the flame bites through resistance (-%d%% of it)" % \
-					int(round(attacker.rune_resist_pierce * 100)), "#b0a8e0")
-			# Elemental Weakness: Crushing Blow strips non-physical resists.
-			if ab.dmg_type != "physical" and strike_target.has_status("elem_weak"):
-				resist -= strike_target.status_power("elem_weak") / 100.0
+			var resist := _blow_resist(attacker, strike_target, ab.dmg_type)
 			# BATCH CB — UNMAKING IGNORES RESISTANCE OUTRIGHT, AND THIS IS THE
 			# FIRST OF ITS TWO DOORS. §1 asked whether a combined
 			# resistance-and-armor bypass already existed, on the strength of
@@ -14095,39 +13079,22 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			if resist != 0.0:
 				resist_cut = int(round(raw * resist))
 				raw *= 1.0 - resist
-			# Armor Penetration: each % negates a % of the target's armor.
-			# Crushing Blows (talent): pen scales with the enemy party's bleed.
-			var pen := ab.armor_pierce + attacker.pierce_bonus
-			if attacker.crushing_blows_ranks > 0:
-				var party_bleed := 0
-				for foe in enemies:
-					if not foe.dead:
-						party_bleed += foe.bleed_buildup
-				pen += 0.09 * int(party_bleed / float(_crushing_step(attacker)))
-			var effective_armor := strike_target.effective_armor() \
-				* (1.0 - clampf(pen, 0.0, 1.0))
+			var effective_armor := _blow_armor(attacker, ab, strike_target)
 			if is_perfect and ab.display_name == "Arcane Rift":
 				effective_armor = 0.0
-			# Held Breath's promised shot and Through and Through ignore armor
-			# entirely; a One Shot execution punches through everything.
-			# BATCH BP — PRECISION STRIKE'S DEFENSIVE BRANCH joins them, and it
-			# BYPASSES rather than PENETRATES on purpose: `pen` above is a
-			# fraction OF the target's armor, so a percentage clause would be
-			# "+50% of zero" against every unarmoured enemy in the game — a
-			# clause that silently does nothing, which is the exact dud AP §3's
-			# eligibility rule exists to prevent.
+			# Held Breath's promised shot ignores armor entirely; a One Shot execution
+			# punches through everything. Through and Through and the Open Guard (Precision
+			# Strike's Defensive branch) are `_blow_armor`'s, where a `special`'s blow reads them too.
 			# BATCH CB — UNMAKING JOINS THEM, AND IT IS THE SECOND OF ITS TWO
-			# DOORS. The resistance half is thirty lines above; nothing in this
+			# DOORS. The resistance half is just above; nothing in this
 			# file has ever crossed both, so an ability whose text promises
 			# "resistances AND armor are ignored" has to be written at two
 			# sites — which is the answer to §1's question and the reason it
 			# was worth asking. IT BYPASSES RATHER THAN PENETRATES for BP's
-			# reason directly above: `pen` is a fraction OF the target's armor,
+			# reason, at `_blow_armor`: `pen` is a fraction OF the target's armor,
 			# so a percentage clause reads "+100% of zero" against every
 			# unarmoured enemy and silently does nothing.
-			if attacker.through_and_through > 0 \
-					or attacker.has_status("held_breath") or one_shot_exec \
-					or attacker.has_status("open_guard") \
+			if attacker.has_status("held_breath") or one_shot_exec \
 					or ab.display_name == "Unmaking":
 				effective_armor = 0.0
 			# The universal floor of 1 yields to Untouchable's absolute parry.
@@ -14237,70 +13204,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			if det_target_burned and attacker.pressure_cooker > 0:
 				pr += 25
 				_log("   → Talent: Pressure Cooker — +25 BD", "#b0a8e0")
-			# BATCH CH — FAULT LINE. THE FIRST AND ONLY BREAK LEVER THE HUNTER
-			# CLASS HAS, in twelve specs' worth of kit.
-			#
-			# IT READS `focus_convert()` AND NEVER A LITERAL 100. DEEP FOCUS MOVES
-			# THE SPLIT POINT DOWN (floor 1), so a card watching a hardcoded
-			# hundred would silently stop agreeing with the passive in exactly the
-			# build that paid for the node — Vespers learned the same lesson
-			# against `mercy_threshold`, and the mis-write reads as the card merely
-			# being weak rather than as a bug.
-			#
-			# IT IS ADDED WHERE IT IS AMPLIFIABLE, on purpose: it sits ABOVE Broken
-			# Will and the Breaker runes, so every existing multiplier on Break
-			# answers it — and so does the OCCULTIST's BREAKING DARKNESS, which is
-			# the cross-roster reach §2 sells the card on.
-			#
-			# STRICTLY ABOVE THE LINE, not at it: the conversion point is where
-			# crit CHANCE stops paying and MULTIPLIER starts, so "above" is the half
-			# of his own meter this card exists to read. A PARRIED blow pays
-			# nothing, which is the rule the whole block above already follows.
-			if attacker.has_status("fault_line") \
-					and attacker.second_resource_name == "Focus" \
-					and attacker.second_resource > attacker.focus_convert() \
-					and ab.damage > 0 and not parried:
-				var fl_add: int = maxi(attacker.status_power("fault_line"), 0)
-				if fl_add > 0:
-					pr += fl_add
-					_log("   → Fault Line: %d Focus stands above the line — +%d BD" % [
-						attacker.second_resource, fl_add], "#e0a050")
-			# Broken Will: the Occultist grinds stability down harder.
-			if attacker.broken_will_ranks + attacker.rune_broken_will_ranks > 0:
-				pr = int(round(pr * (1.0 + 0.01 * (attacker.broken_will_ranks
-					+ attacker.rune_broken_will_ranks))))
-			# Breaker runes (rune_bd_bonus, its only read site): every blow
-			# lands heavier on the meter.
-			#
-			# **BATCH HE §1 — BARED PLATE'S SHARE IS ITS OWN FIELD, READ HERE AND
-			# ASKING HEAVY PLATING (ruled).** It rode `rune_bd_bonus` until HE, a
-			# field three RETIRED runes also write — so gating the field would have
-			# withheld theirs from a saved run that still holds one. Summed into
-			# the same multiplier at the same line, so with the engine slotted the
-			# arithmetic is byte for byte what it was; without it Bared Plate sits
-			# out (GX) and pays nothing, as its price at the Block roll does not
-			# charge (GW §3).
-			var bd_rune: float = attacker.rune_bd_bonus
-			if attacker.rune_bared_plate_bd > 0.0 \
-					and attacker.has_engine("heavy_plating"):
-				bd_rune += attacker.rune_bared_plate_bd
-			if bd_rune > 0.0 and pr > 0:
-				pr = int(round(pr * (1.0 + bd_rune)))
-				_log("   → Rune: +%d%% Break damage" % int(round(
-					bd_rune * 100)), "#b0a8e0")
-			# BATCH CM §2 — THE BRACE, HALF TWO OF TWO. LAST of everything that
-			# moves `pr`, so it reduces the Break damage that is actually about to
-			# land rather than a figure the attacker's amplifiers then raise back.
-			# Multiplication makes the order arithmetically irrelevant; the position
-			# is for the reader.
-			#
-			# IT IS BOOKED THROUGH `_prev_bd` because BF §1's rule is that every line
-			# which lowers Break says so, and until that batch exactly one of them
-			# did. A defence that measures zero is a defence nobody can tune.
-			if def_perfect and pr > 0 and _has_defensive_check(strike_target):
-				var bb_was := pr
-				pr = int(round(pr * DEF_PERFECT_BD))
-				_prev_bd(strike_target, float(bb_was - pr), "def_check")
+			pr = _blow_bd(attacker, ab, strike_target, pr, parried, def_perfect)
 			_stat("attacks")
 			_stat("attack_landed")
 			if is_crit:
@@ -14474,69 +13378,10 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 			# BATCH KE §1 — the blow was cut above (`rb_cut`): the door passes it once uncut.
 			strike_target.rootbound_precut = rb_cut > 0.0
 			var result: Dictionary = strike_target.take_hit(final, pr)
-			# BATCH EZ §2 — THE LONG WATCH. His Break damage carries to a
-			# SECOND enemy, and it carries as `take_hit(0, bd)` — the house
-			# idiom for Break with no damage (Guard Change's 15 and Sunder
-			# Guard's 40 both land this way), so Overpressure's overflow and the
-			# Break announcement behave exactly as they do everywhere else.
-			#
-			# **ONE ENEMY, NOT THE LINE**, which is the rune's own word: the
-			# lowest-health living foe other than the one struck, so the carry
-			# is aimed rather than random and two Wardens cannot disagree about
-			# where it lands. **AND IT DOES NOT RE-ENTER THIS BRANCH** — it is a
-			# `take_hit` on another body, not a second strike, so it cannot
-			# chain.
-			if attacker.rune_long_watch > 0 and attacker.is_hero \
-					and not strike_target.is_hero and pr > 0:
-				var lw_pool := enemies.filter(
-					func(e): return _pickable(e) and e != strike_target)
-				if not lw_pool.is_empty():
-					var lw_t: BattleUnit = _lowest_hp(lw_pool)
-					var lw_res: Dictionary = lw_t.take_hit(0, pr)
-					_stat_bd(attacker, pr)
-					lw_t.float_text("+%d BD" % int(lw_res["bd"]),
-						Color(0.8, 0.35, 1.0))
-					_log("   → Long Watch: the guard reaches %s too (+%d Break damage)" % [
-						lw_t.unit_name, int(lw_res["bd"])], "#8c9cc8")
-					if lw_res["broke"]:
-						_stat("breaks_on_enemies")
-						_sfx("break", -3.0)
-						_message("%s BREAKS!" % lw_t.unit_name)
-						_log("!! %s BREAKS (Long Watch)" % lw_t.unit_name, "#c070e0")
+			_blow_spill(attacker, strike_target, pr)
 			if attacker.is_hero and not strike_target.is_hero and pr > 0:
 				_stat_bd(attacker, pr)
-				# BLOOD COMMUNION (Occultist, Leech row 8): THE PARTY DRINKS
-				# FROM SOMETHING OTHER THAN HIS MARKS. Break is the currency
-				# Broken Will and Entropy spend the Ruin lane building, and it
-				# has never fed anybody. Keyed on the OCCULTIST rather than on
-				# the attacker, because the node is his and the Break is the
-				# party's — but only his own Break pays, which is what makes
-				# it a Leech-lane node rather than a party aura.
-				#
-				# BATCH HO §3a — AND THE CREST'S SHARE, SUMMED HERE. Tithe writes
-				# `rune_blood_communion` on every hero (EM's charter: a rune never
-				# writes the node's own counter), so each hero's Break pays, and the
-				# guard sums the pair for the reason every re-keyed guard does. A
-				# PAYOUT SUMS: a hero wearing the node and the crest pays both shares.
-				var bc_pct: int = attacker.blood_communion + attacker.rune_blood_communion
-				# BATCH IR §1d — IT PAYS ONLY FOR BREAK THAT LANDED. `pr` is the Break the
-				# blow carried; what the meter took is `result.bd`, and on an enemy three doors
-				# take it all — a Broken body, the Deadened bargain, and a blow so small its
-				# Constitution (or Muffled) rounds it to nothing. Gated on `pr` alone, the share
-				# of a zero fell to the floor of 1 below and an attack that landed no Break
-				# healed 1. The floor stays for a blow that lands any.
-				var bc_bd := int(result.get("bd", pr))
-				if bc_pct > 0 and bc_bd > 0:
-					var bc_pool := heroes.filter(
-						func(h): return not h.dead and not h.is_companion)
-					if not bc_pool.is_empty():
-						var bc_t := _lowest_hp(bc_pool)
-						var bc_amt := maxi(int(round(
-							bc_bd * bc_pct / 100.0)), 1)
-						var bc_got: int = bc_t.heal_amount(bc_amt, bc_t != attacker)
-						if bc_got > 0:
-							bc_t.float_text("+%d" % bc_got, Color(0.7, 0.4, 0.9))
-							_stat_heal(attacker, bc_got, bc_t)
+				_blow_communion(attacker, result, pr)
 			if not sim and not result.died:
 				strike_target.hit_react((strike_target.position - attacker.position).normalized())
 			# Overpower: a blow into an already-Broken guard holds the wound
@@ -14843,21 +13688,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 						for _dc_i in attacker.deep_chill_ranks:
 							if not strike_target.dead:
 								_apply_status(strike_target, "chilled", 3, 0, 0, attacker)
-					# Wrath of the Old Gods: the Occultist's debuffs mark Ruin.
-					if attacker.has_engine("old_gods") and not strike_target.is_hero \
-							and BattleUnit.DEBUFF_IDS.has(ab.applies_status["id"]):
-						# BATCH EZ §1 — SPLIT TONGUE. The curse is spoken to the
-						# whole line now (`aoe`, set on the Ability by the rune's
-						# own payload), so this branch runs once PER ENEMY — and
-						# the mark each one takes is REDUCED, which is the half
-						# the rune's own text names. **ONE IS FORCED RATHER THAN
-						# CHOSEN**: the base mark is `_old_gods_mark()`'s 2, and
-						# the only integer below 2 that is not "nothing" is 1.
-						if attacker.rune_split_tongue > 0 \
-								and ab.display_name == "Hex of Ruin":
-							_gain_ruin(strike_target, 1)
-						else:
-							_gain_ruin(strike_target, _old_gods_mark())
+					_blow_old_gods(attacker, ab, strike_target, ab.applies_status["id"])
 					# BATCH EZ §1 — OPEN WOUND. Shadowrend marks EVERY enemy,
 					# not the one it struck. **It runs beside the Wrath branch
 					# rather than inside it** because the mark it lays on the
@@ -15428,29 +14259,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 				await _resolve(strike_target, strike_target.abilities[0], attacker, "good", true)
 				_dmg_frame(attacker, ab.display_name)
 			if result.broke:
-				_stat("breaks_on_heroes" if strike_target.is_hero else "breaks_on_enemies")
-				_sfx("break", -3.0)
-				_message("%s BREAKS!" % strike_target.unit_name)
-				_log("!! %s BREAKS" % strike_target.unit_name, "#c070e0")
-				await _break_impact()
-				_shake()
-				await _wait(0.5)
-				# No Quarter: the Break refunds the Rage that opened it —
-				# fuel for the Overpower he wants to spend in the window.
-				if attacker.no_quarter_ranks > 0 and attacker.is_hero \
-						and not attacker.dead and not strike_target.is_hero:
-					var nq_gain := 45 * attacker.no_quarter_ranks
-					attacker.resource = mini(attacker.resource + nq_gain,
-						attacker.max_resource)
-					attacker.refresh_bars()
-					# BATCH FX — THE POOL IS NAMED, NOT ASSUMED. The node is
-					# in a tree every class buys, and the refill has always
-					# landed in `resource`, so a Mage paid Mana while the text
-					# said Rage.
-					attacker.float_text("+%d %s" % [nq_gain, attacker.resource_name],
-						Color(1.0, 0.5, 0.4))
-					_log("   → Talent: Breaking an Enemy Refuels You — the Break grants %s +%d %s" % [
-						attacker.unit_name, nq_gain, attacker.resource_name], "#b0a8e0")
+				await _blow_broke(attacker, strike_target)
 			if result.died:
 				_stat("hero_deaths" if strike_target.is_hero else "enemy_deaths")
 				_sfx("death", -4.0)
@@ -16293,85 +15102,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 		# Resonance builds only on the Mage's own casts — parry counters don't
 		# count (they made the Mage "start" battles with a stack).
 		if not is_counter:
-			# Charged Bolts (talent): there is no ceiling to sit at any more, so
-			# it pays for the stacks he is HOLDING — 5% of max Mana per 4 stacks
-			# (Batch AT). Checked BEFORE this cast's gain lands, so the number is
-			# what he was carrying when he pressed the button.
-			if attacker.second_resource_name == "Resonance" \
-					and attacker.charged_bolts_ranks > 0 \
-					and attacker.second_resource >= 4:
-				var cb_mana := maxi(int(round(attacker.max_resource * 0.01
-					* attacker.charged_bolts_ranks
-					* float(attacker.second_resource / 4))), 1)
-				attacker.resource = mini(attacker.resource + cb_mana,
-					attacker.max_resource)
-				attacker.float_text("+%d Mana" % cb_mana, Color(0.5, 0.7, 1.0))
-				_log("   → Talent: Charged Bolts — %s recovers %d Mana" % [
-					attacker.unit_name, cb_mana], "#b0a8e0")
-			# THE BUILD RATE, and every Resonance-lane node that moves it. Base
-			# is 1 per damaging cast, 2 on a crit; Attunement raises the crit
-			# figure, Harmonics the free basic, Resonant Core the first cast of
-			# each turn, Cascade every cast once he is 10 deep, and Critical
-			# Mass pays out its third-crit trips HERE rather than mid-loop.
-			#
-			# CRIT BUILDING IS ADDITIVE AND THIS IS ITS ONLY READ SITE (Batch
-			# AU §4): base 2, Attunement +1 = 3, Singularity +2 = 5 with both.
-			# NOT the higher of the two, and never summed at a second site.
-			# BATCH FK — THE RUNE OF THE OVERFLOW joins the crit term ADDITIVELY,
-			# which is this block's general rule (base 2, Attunement +1,
-			# Singularity +2) rather than an exception it would have to carve
-			# out. A crit builds three instead of two; with both nodes it builds
-			# six, and the card says "instead of two" because that is the base
-			# it moves.
-			var res_gain := (2 + attacker.rune_overflow + attacker.attunement_crit
-				+ attacker.singularity_crit_build) if any_crit else RESONANCE_PER_CAST
-			if ab.display_name == "Arcane Explosion" and attacker.harmonics_ranks > 0:
-				res_gain += attacker.harmonics_ranks
-			if attacker.resonant_core_ranks + attacker.rune_resonant_core_ranks > 0 \
-					and not attacker.res_cast_this_turn:
-				res_gain += attacker.resonant_core_ranks + attacker.rune_resonant_core_ranks
-			# CASCADE — the Resonance lane's thesis: the curve gets steeper the
-			# higher it already is.
-			if attacker.cascade_stacks > 0 and attacker.second_resource >= 10:
-				res_gain += attacker.cascade_stacks
-			if crit_mass_trips > 0 and attacker.critical_mass_stacks > 0:
-				res_gain += crit_mass_trips * attacker.critical_mass_stacks
-				_log("   → Talent: Critical Mass — the third crit detonates into Resonance",
-					"#b0a8e0")
-			# BATCH BO §5 — KINDLED MIND banks more than the base. ADDITIVE, like
-			# every other term in this block: its own grant on the base, so an
-			# ordinary cast reads exactly what the card promises and a CRIT
-			# still reads more, which is the general rule of the meter rather
-			# than an exception this ability would have to carve out.
-			if ab.display_name == "Kindled Mind":
-				res_gain += KINDLED_MIND_PERFECT_RESONANCE if is_perfect else KINDLED_MIND_RESONANCE
-			# BATCH IK §3b — REALITY FRACTURE's PERFECT BANKS THE ENGINE's GRANT A SECOND TIME. The
-			# Resonance a damaging cast builds — the `else 1` that opens this block, which every grade
-			# of every card is paid — is banked once more on this card's Perfect, so an Arcanist who
-			# Perfects it banks two where any other grade banks one. No new figure: the 1 is the
-			# engine's own, written again here, and nothing above it moved. A hero without the
-			# meter banks nothing, as his base cast does (`_gain_resonance` refuses him).
-			if ab.display_name == "Reality Fracture" and is_perfect:
-				res_gain += 1
-			if attacker.second_resource_name == "Resonance":
-				attacker.res_cast_this_turn = true
-			# BATCH FK — THE RUNE OF THE OVERTONE, and it is a DOUBLING of the
-			# whole term rather than a flat add: "every third cast builds
-			# double" has to compose with the crit that lands on it, or the
-			# rune would be worth less on the casts it is most likely to matter
-			# on. The counter is advanced at `_resolve`'s cost line — the one
-			# place every cast in the game passes — and is read here, so a cast
-			# that builds nothing still advances the count. That is the honest
-			# reading of "every third CAST" and it is what makes the rune
-			# predictable enough to play around.
-			if attacker.rune_overtone > 0 \
-					and attacker.second_resource_name == "Resonance" \
-					and attacker.overtone_casts % attacker.rune_overtone == 0:
-				res_gain *= 2
-				_log("   → Rune: the Overtone — every %d%s cast rings double (%d)" % [
-					attacker.rune_overtone, "rd" if attacker.rune_overtone == 3 \
-						else "th", res_gain], "#b0a8e0")
-			_gain_resonance(attacker, res_gain)
+			_blow_resonance(attacker, ab, any_crit, crit_mass_trips, is_perfect)
 		# Rampage: a kill lets it surge onward — an immediate free recast on
 		# another enemy. Batch AJ put a CAP on it: once per turn, or twice if
 		# the capstone landed on an already-earned Rampage. It used to chain
@@ -16390,6 +15121,10 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 				await _wait(0.5)
 				await _resolve(attacker, _free_copy(ab), next_target, "good", true)
 				_dmg_frame(attacker, ab.display_name)
+		# LI — A CARD THAT STRIKES FIRST (`Ability.STRIKES_FIRST`) reaches its own handler here, once its
+		# blow has landed on every enemy it names: the handler lays what follows the strike.
+		if Ability.STRIKES_FIRST.has(ab.special):
+			await _resolve_special(attacker, ab, target, grade, dmg_mult)
 	# BATCH KB — VOLLEY's CLEAN VOLLEY, PAID ONCE THE WHOLE CAST HAS RESOLVED (the companion's blow included): a target
 	# that took two or more arrows and every one of them landed takes the last one's share again. Then the state of the
 	# cast this one sits inside, if any, comes back.
@@ -16475,6 +15210,1468 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 		# shape — one place deciding one thing, read from several.
 		attacker.next_time += attacker.momentum_delay_mult() \
 			* eff_delay * 100.0 / attacker.effective_speed()
+
+
+# ---------- THE SHARED BLOW (Batch LI) — one door for the general terms a blow is paid ----------
+#
+# A card that carries a `special` is resolved by its own arm in `_resolve_special` and never reaches the strike loop
+# below `_resolve`'s divert, so until LI it was paid almost none of the general terms a strike is: the party buffs, the engines'
+# and the runes' damage, the target's marks and its mitigation, the resist and armor piercers, the Break amplifiers and the
+# hooks a landed blow runs (a few arms held their own copy of one). **These functions ARE those terms, moved out of the
+# strike loop with their comments, each line the same statement at its function's indent, and the strike loop calls each
+# where its lines stood** — so a strike runs what it ran, in the order it ran it, and a `special`'s blow (`_special_raw`,
+# `_special_bd`, `_special_landed`) runs the same lines. Four edits move no strike: the card's school (`dmg_type`) and a
+# status's id are passed in, *deals a blow* is `_blow_deals`, and the one armor-bypass `if` is split (the general bypasses
+# here, the card-keyed ones in the loop). Freezing Advance alone stays in the loop, among the card lines
+# beside Icy Veins: nothing writes it. A second copy for the special path would be two answers to one question.
+# **The pieces break at the strike loop's CARD lines that add to or re-set `raw`** (Suppressing Fire to Coup de
+# Grâce, Overpower, Debt of Iron): a multiplier moved across one of those would move a strike's figure, so they stay in the
+# loop between the calls. A card-keyed multiplier inside a run of general lines moved with its run; it names its card and
+# is inert on any other. **Not the door, by design: the crit roll, the miss, Block and parry, the defensive bar and Held
+# Breath** — a `special` resolved in its own arm still never crits, misses or is parried (a card that strikes first,
+# `Ability.STRIKES_FIRST`, does) — and the strike's own on-hit packages beyond the hooks
+# below (`docs/reports/LI.md` names them).
+
+# Does this card deal a blow: a strike's own damage, or a `special` resolving damage or Break (`Ability.DAMAGE_SPECIALS`).
+func _blow_deals(ab: Ability) -> bool:
+	return ab.damage > 0 or Ability.DAMAGE_SPECIALS.has(ab.special)
+
+
+func _blow_exhort(attacker: BattleUnit, ab: Ability, is_counter: bool) -> float:
+	# BATCH BQ — EXHORTATION IS SPENT ONCE PER CAST, NOT ONCE PER STRIKE,
+	# and it is read HERE, above the loop, for exactly that reason: "their
+	# NEXT ATTACK deals 25% more damage" means the cast, so Magic Missiles'
+	# three bolts are one attack. The share is the status's power, so the
+	# chip and the arithmetic read one number, and the status is spent the
+	# moment the cast commits — a COUNTER never spends it, because a free
+	# swing is not the swing they were called on to take.
+	var exhort_mult := 1.0
+	if attacker.status_power("exhorted") > 0 and _blow_deals(ab) \
+			and not is_counter:
+		exhort_mult = 1.0 + 0.01 * attacker.status_power("exhorted")
+		_log("   → Exhortation: %s's attack lands %d%% harder (spent)" % [
+			attacker.unit_name, attacker.status_power("exhorted")], "#e8c860")
+		_stamp_exhort_chip(attacker, 0)
+	return exhort_mult
+
+
+func _blow_opening(attacker: BattleUnit, ab: Ability, is_counter: bool) -> float:
+	# BATCH GO — OPENING, ON EXHORTATION'S MODEL ONE BLOCK UP: "his first
+	# attack" is the CAST, so a volley's three arrows are one opening, and it is
+	# spent the moment the cast commits past the miss roll — a single-target
+	# attack that missed never reaches this line and keeps it armed. A counter
+	# never spends it. A `special`'s blow spends it too, at its first blow, as a
+	# strike spends it once a cast (`_special_raw`, LI).
+	var opening_mult := 1.0
+	if attacker.opening_armed and attacker.rune_pounce > 0.0 \
+			and _blow_deals(ab) and not is_counter:
+		opening_mult = 1.0 + 0.01 * Classes.OPENING_BONUS_PCT
+		attacker.opening_armed = false
+		attacker.opening_quiet = 0
+		attacker.opening_struck = false
+		attacker.refresh_bars()
+		_refresh_rune_chips()
+		attacker.float_text("POUNCE", Color(0.75, 0.95, 0.55))
+		_log("   → Rune: Pounce — %s's attack lands %d%% harder (spent)" % [
+			attacker.unit_name, Classes.OPENING_BONUS_PCT], "#b8e070")
+	return opening_mult
+
+
+# The first run of the blow's terms: the Resonance curve to Conviction (the strike loop's, above its card block).
+func _blow_lead(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, raw: float) -> float:
+	# RUNAWAY RESONANCE, CLAUSE 2 (attacker side): the COMPOUNDING
+	# damage curve. Conduit and Singularity move its step; nothing caps
+	# it. See BattleUnit.resonance_curve for the arithmetic.
+	if attacker.second_resource_name == "Resonance":
+		raw *= _resonance_dmg_mult(attacker)
+	# BATCH EZ §3 — AMBUSH. Called Volley's damage scales with the Focus
+	# he is HOLDING, at the meter's own rate: `FOCUS_STEP` per point, so
+	# a full conversion point of Focus is +50% on the volley and the
+	# rune invents no rate of its own. **THE RATE IS BORROWED RATHER
+	# THAN CHOSEN**, which is what keeps it honest if the meter is ever
+	# re-priced.
+	#
+	# **THE CARD'S SECOND CLAUSE WAS ALREADY TRUE AND IS NOT BUILT
+	# TWICE.** "and does not clear it" is `_focus_safe`'s existing
+	# guarantee — Called Volley is named in it by hand, and every AoE
+	# has been Focus-safe since AZ. See `docs/reports/EZ.md` §3d.
+	if attacker.rune_ambush > 0 \
+			and ab.display_name == "Called Volley":
+		raw *= 1.0 + BattleUnit.FOCUS_STEP \
+			* float(maxi(attacker.second_resource, 0))
+	if attacker.has_status("surge"):
+		raw *= 1.2
+	if attacker.has_status("wrath"):
+		raw *= 1.15
+	# Blessing of Zeal: kindled allies strike harder.
+	if attacker.has_status("zeal"):
+		raw *= 1.15
+	# BATCH JK §1 — RALLY: a body of the warband under its Rally strikes `MALICE_RALLY_PCT` harder. Its one read, here in the
+	# shared door's first multiplying piece beside Divine Wrath and Zeal (the strike loop calls it, and since LI a card's own blow): a
+	# warband heal's figure is a share of the body healed and never passes this line, so the pool's one-for-one and the
+	# reserve stand.
+	if attacker.has_status("warband_rally"):
+		raw *= 1.0 + MALICE_RALLY_PCT
+	# BATCH KL — BLOOD TRIBUTE, the Bloodcaller's passive: each fallen ally of its warband, `BLOOD_TRIBUTE_PCT` more (its Break
+	# rides `pr_mult`, at `_resolve`'s head), said in the log and over the body as it pays.
+	if not attacker.is_hero and _kl_has_passive(attacker, "blood_tribute"):
+		var kl_bt := _kl_fallen(attacker)
+		if kl_bt > 0:
+			raw *= 1.0 + BLOOD_TRIBUTE_PCT * kl_bt
+			_kl_fired(attacker, "Blood Tribute", "%s strikes %d%% harder, %d of its warband fallen" % [attacker.unit_name,
+				int(round(BLOOD_TRIBUTE_PCT * 100 * kl_bt)), kl_bt])
+	# BATCH KJ — THE REWORK's OUTGOING READS, beside Rally: a Flank move, a Doomed hero, a body in its Fury, and the
+	# recipe's combo (`_kj_out_mult`).
+	if not attacker.is_hero and strike_target.is_hero:
+		raw *= _kj_out_mult(attacker, strike_target, ab)
+	# Conviction: each Faith stack sharpens the blade — +1.5% a stack,
+	# raised to +3% by Apostle and +4.5% by both it and Fervor (the
+	# multiplier is a SUM, Batch BI §1) — while the Devout stands. It
+	# reads the DEVOUT's capstone and the CARRIER's Faith: the bonus
+	# lands on whoever holds it.
+	# BATCH BI §1 — ONE OF THE TWO SITES THAT READ THE PEAK RATHER THAN
+	# THE CURRENT COUNT. `faith_peak` is the highest Faith this attacker
+	# has held THIS BATTLE, so a release stops erasing the held benefit
+	# it just spent. See `_faith_stack_mult` and unit.gd's field.
+	if attacker.is_hero and _faith_paid_peak(attacker) > 0:
+		var fd_dv := _living_devout()
+		if fd_dv != null:
+			raw *= 1.0 + 0.01 * FAITH_DAMAGE_PCT \
+				* _faith_stack_mult(fd_dv, attacker) * _faith_paid_peak(attacker)
+	# (Dark Infusion's branch stood here until Batch BJ §1: the AX
+	# re-author retired the node, `infusion_ranks` kept no writer and
+	# carried no vault marker, so field and branch are deleted — the
+	# BA rule, not the AR vault pattern.)
+	# THE PER-STACK TERMS ON ARCANE CANNON AND MAGI'S WRATH ARE GONE
+	# (Batch AT §2), AND THIS IS THE TRAP THE BATCH EXISTS AROUND: the
+	# passive compounds now, so an ability-side "+x% per stack" would
+	# multiply a curve by a slope and SQUARE the escalation. Cannon
+	# keeps BD = 5 x stacks (Break is a different axis, see the
+	# pressure block) and its 15% recoil; Wrath keeps 2.5 x stacks.
+	# DO NOT re-add a per-stack damage term to either one.
+	#
+	# Volatility: the Cannon alone now, and it is a bigger bill as well
+	# as a bigger blow — the recoil SET lands in the recoil block.
+	if attacker.volatility_ranks > 0 and ab.display_name == "Arcane Cannon":
+		raw *= 1.0 + 0.01 * attacker.volatility_ranks
+	return raw
+
+
+# The target's marks: Bonecracker to Necrosis (the strike loop's, between its card block and Overpower).
+func _blow_marks(attacker: BattleUnit, strike_target: BattleUnit, raw: float) -> float:
+	# Bonecracker: the broken are already lost. ADDITIVE — the counter is
+	# percentage POINTS, so the node's 40 and the two runes' 12 apiece
+	# each pay their advertised number alone and stacked.
+	if strike_target.broken \
+			and attacker.bonecracker_ranks + attacker.rune_bonecracker_ranks > 0:
+		raw *= 1.0 + 0.01 * (attacker.bonecracker_ranks
+			+ attacker.rune_bonecracker_ranks)
+	# Exposed Nerve's SECOND clause: he finishes what he opened. The
+	# universal Exposed multiplier is target-side and applies to everyone;
+	# this is his alone, so it is attacker-side, and the one counter both
+	# gates the crit rider and carries this magnitude.
+	if attacker.exposed_nerve > 0 and strike_target.has_status("exposed"):
+		raw *= 1.0 + 0.01 * attacker.exposed_nerve
+	# TRAPPER (Survivalist): breadth of control IS the damage — +8% per
+	# DIFFERENT status on the target. Force of Nature raises the rate and
+	# lends it to the WHOLE party (ADDITIVE since Batch BA: the counter
+	# holds the percentage, 20).
+	#
+	# THIS IS THE ONE CEILING IN THE GAME THAT IS CORRECT AND STAYS.
+	# Overburn, Loyalty, Focus, Resonance and Ruin all had theirs removed;
+	# breadth is bounded by how many distinct debuffs EXIST, which is a
+	# design constant rather than a dial, so there is nothing to remove.
+	if attacker.is_hero and not attacker.is_companion:
+		var sv_n := _status_count(strike_target)
+		if sv_n > 0:
+			var fn_h := _living_hero_with("force_of_nature")
+			if fn_h != null:
+				raw *= 1.0 + 0.01 * fn_h.force_of_nature * sv_n
+			elif attacker.has_engine("trapper"):
+				raw *= 1.0 + 0.08 * sv_n
+		# THE INSTRUMENT BATCH BA IS ABOUT (§0): the average count of
+		# distinct statuses on a target when a Survivalist strikes it.
+		# That count IS his damage multiplier, so it is the only figure
+		# that says whether the Venom carriers actually landed. Banked at
+		# the site that READS it, and only for him.
+		if sim and attacker.has_engine("trapper") \
+				and not strike_target.is_hero:
+			_stat("breadth_strikes")
+			_stat("breadth_sum", sv_n)
+			if sv_n > int(sim_stats.get("breadth_max", 0.0)):
+				sim_stats["breadth_max"] = float(sv_n)
+			# BJ §3a: a strike into three-plus open wounds — the
+			# window Vulture pays in — is the Survivalist's
+			# signature moment, node learned or not.
+			if sv_n >= 3:
+				_sig("trapper")
+		# Vulture: three open wounds is a feast. ADDITIVE (60).
+		if attacker.vulture + attacker.rune_vulture > 0 and sv_n >= 3:
+			raw *= 1.0 + 0.01 * (attacker.vulture + attacker.rune_vulture)
+	# Necrosis: the poisoned rot for everyone's blades (enemies only).
+	# ADDITIVE — the counter is percentage POINTS (35).
+	if not strike_target.is_hero and strike_target.has_status("poison"):
+		var nec_h := _living_hero_with("necrosis")
+		if nec_h != null:
+			raw *= 1.0 + 0.01 * nec_h.necrosis
+	return raw
+
+
+# The cast's spends and the attacker's engines: Empower to Blood Frenzy (between Overpower and Debt of Iron).
+func _blow_spends(attacker: BattleUnit, strike_target: BattleUnit, raw: float, exhort_mult: float,
+		opening_mult: float, hf_clarity_mult: float, hf_profligate_mult: float, inferno_turns: int) -> float:
+	if attacker.has_status("empower"):
+		raw *= 1.25
+	# BATCH BQ — EXHORTATION. The multiplier was read and SPENT once,
+	# above the strike loop, so a multi-hit ability is ONE attack rather
+	# than three — which is what the card says and what a per-strike
+	# consumption would quietly make false.
+	raw *= exhort_mult
+	# BATCH GO — Pounce's opening (the Skirmisher's until KB), read and spent above the loop
+	# for Exhortation's reason.
+	raw *= opening_mult
+	# BATCH HF — CLARITY AND PROFLIGATE, both decided at the spend line
+	# above the loop (a spell is a cast with a Mana price; Clarity's "at
+	# full Mana" is the bar BEFORE that price came off) and read here per
+	# strike, so a volley's every missile carries them. They compose: a
+	# Profligate Mage full enough to cast a spell at full Mana gets both.
+	raw *= hf_clarity_mult * hf_profligate_mult
+	# BATCH HF — GRUDGE: +40% against the last enemy whose blow reached
+	# him, -20% against every other. **WITH NO GRUDGE THERE IS NO PENALTY**
+	# (the brief's ruling): until an enemy's blow reaches him, and again
+	# once that enemy falls, `grudge_foe` is null and neither term applies.
+	# The foe is set at the blow-met line below, the door Opening and
+	# Momentum already read "an enemy struck him" off.
+	if attacker.is_hero and attacker.grudge_foe != null:
+		if not is_instance_valid(attacker.grudge_foe) or attacker.grudge_foe.dead:
+			attacker.grudge_foe = null
+		elif strike_target == attacker.grudge_foe:
+			raw *= 1.0 + attacker.rune_grudge_struck
+		else:
+			raw *= 1.0 + attacker.rune_grudge_rest
+	# Overburn: the Pyromancer feeds on every TURN of fire still
+	# standing on the enemy team, capped at +40% (see _overburn_mult).
+	raw *= _overburn_mult(attacker, inferno_turns)
+	# ASH LUNG (Inferno row 7 — BATCH BS §3), the DEALT half. It paid a
+	# flat 15% while the drain outran his regen; there is no drain, so it
+	# reads the BOARD instead — 4% per burning enemy, both ways,
+	# UNCAPPED. The TAKEN half is the mirror of this line in the
+	# strike-target block below, and the two must move together: a node
+	# that scaled only one way would be half a node.
+	if attacker.ash_lung_pct > 0:
+		var al_n := _burning_foe_count()
+		if al_n > 0:
+			raw *= 1.0 + 0.01 * attacker.ash_lung_pct * al_n
+	# Seeding Embers: a burning death fuels the next swing.
+	if attacker.has_status("seeding"):
+		raw *= 1.0 + attacker.status_power("seeding") / 100.0
+	# Scorched Earth: enemies wrapped in flame swing 5%/rank softer.
+	if not attacker.is_hero and attacker.has_status("burn"):
+		var sc_r := _max_hero_rank("scorched_ranks")
+		if sc_r > 0:
+			raw *= 1.0 - 0.05 * sc_r
+	if attacker.has_status("cripple"):
+		raw *= 0.75
+	# BATCH HF — GOADING ROAR: an enemy his taunt holds deals 25% less
+	# damage while the taunt lasts and he stands (since KN a Blood in the Water body's too, which the
+	# taunt does not pull: the cut has always read the taunt, never the pull). The taunt is `mocked`, and its power
+	# is the hero it binds to (100 and up is a companion's roar, never his),
+	# so the bind is read the way the enemy's own target pick reads it; a
+	# taunt on a fallen Warrior binds nobody and cuts nothing. It sits at
+	# Cripple's line, which is where this game says an enemy "deals less",
+	# and it books what it spared to him, as Chilled's cut books to its own.
+	if not attacker.is_hero and attacker.has_status("mocked"):
+		var gr_i := attacker.status_power("mocked")
+		if gr_i >= 0 and gr_i < heroes.size() and not heroes[gr_i].dead \
+				and heroes[gr_i].rune_goading_roar > 0.0:
+			var gr_was := raw
+			raw *= 1.0 - heroes[gr_i].rune_goading_roar
+			if strike_target.is_hero:
+				_prev(heroes[gr_i], gr_was - raw)
+	# BATCH CT §5: the Cursed Visage's hex. MULTIPLICATIVE with Cripple
+	# rather than replacing it — they are separate statuses from separate
+	# sources and both are on the board at once often enough (the Visage
+	# hits everything; Cripple is aimed), so stacking is the only reading
+	# that does not make one of them silently free.
+	if attacker.has_status("hexed"):
+		raw *= 0.85
+	# Chilled x3: frozen muscles swing 15% softer. Hungering Cold
+	# (talent) deepens the malus per stack.
+	var atk_chill := attacker.status_stacks("chilled")
+	var pv_chill := raw
+	if atk_chill >= 3:
+		raw *= 0.85
+	if atk_chill > 0:
+		raw *= 1.0 - 0.01 * _max_hero_rank("hungering_ranks",
+			"rune_hungering_ranks") * atk_chill
+	if not attacker.is_hero and strike_target.is_hero and pv_chill > raw:
+		_prev(_living_hero_passive("permafrost"), pv_chill - raw)
+	# Frost Ward — NO NODE AND NO RUNE writes this (Batch AS): kept and
+	# gated rather than deleted, the AR vault pattern.
+	if not attacker.is_hero and atk_chill > 0 \
+			and strike_target.frost_ward_ranks > 0:
+		var pv_was := raw
+		raw *= 1.0 - 0.04 * strike_target.frost_ward_ranks
+		_prev(strike_target, pv_was - raw)
+	# Blood Frenzy v2: +2% (plus Unstoppable) per 5% missing, never
+	# below the ratcheting floor (half this battle's peak bonus) —
+	# the unit-side helper ratchets and returns in one motion.
+	if attacker.has_engine("bloodrage"):
+		raw *= 1.0 + attacker.frenzy_bonus()
+	# BATCH CI — UNSLAKED lives INSIDE the helper above (`frenzy_bonus`, unit.gd)
+	# rather than out here, which is what makes this site — and every other site
+	# that reads the bonus — answer it for free. A card that branched HERE would
+	# have been true of one read of the passive and false of all the others.
+	# **BATCH HZ §2 TOOK BOIL OVER'S PER-POINT TERM OUT**: the card is a Rage dump,
+	# priced at the raw-damage line off the bar it poured out, and the multiplier
+	# one line above reaches it as it reaches every strike — with the dump's own
+	# spend already booked to the band at the price line.
+	return raw
+
+
+# The buffs, the stance and the marks, then the target's mitigation: Bloodwake to the rework's incoming cuts (between
+# Debt of Iron and Rootbound, which an arm cuts at `_rootbound_precut`).
+func _blow_guard(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, raw: float,
+		dmg_type: String) -> float:
+	# ---- BATCH BM §2: three row-8 damage reads, one line each ----
+	# BLOODWAKE (Berserker, Warpath row 8): the lane fills the tank for
+	# seven rows and nothing has ever paid for HOLDING it. Now it does,
+	# which is the lane's first real argument against spending.
+	if attacker.bloodwake > 0 and attacker.resource > 0:
+		raw *= 1.0 + 0.01 * floor(
+			attacker.resource / float(attacker.bloodwake))
+	# SEA OF FLAME (Pyromancer, Kindling row 8): pays for HOW MUCH of
+	# the field is lit rather than for lighting it.
+	if attacker.sea_of_flame > 0 and dmg_type == "fire":
+		var lit := 0
+		for e in enemies:
+			if not e.dead and e.has_status("burn"):
+				lit += 1
+		raw *= 1.0 + 0.01 * attacker.sea_of_flame * lit
+	# CONTINUOUS AIM (Sharpshooter, Precision row 8): the conversion
+	# point stops being a threshold — every point of Focus pays,
+	# whether it is above or below the split.
+	if attacker.continuous_aim > 0 and attacker.second_resource > 0:
+		raw *= 1.0 + 0.001 * attacker.continuous_aim \
+			* attacker.second_resource
+	# Enraged (talent): stacks from dropping below half HP.
+	if attacker.enraged_stacks > 0 and attacker.enraged_ranks > 0:
+		raw *= 1.0 + 0.12 * attacker.enraged_ranks * attacker.enraged_stacks
+	# Battle Shout: fury fed by the enemy party's open wounds (at cast).
+	if attacker.has_status("battle_shout"):
+		raw *= 1.0 + attacker.status_power("battle_shout") / 100.0
+	# BATCH BR — WARCRY RIDES THE SAME READ, one line below the ability it
+	# is priced against. ONE implementation of "this unit deals N% more
+	# damage", read off the status's power, so the chip and the
+	# arithmetic cannot disagree — and so the class card and the spec
+	# card compose additively rather than one silently winning.
+	if attacker.has_status("warcry"):
+		raw *= 1.0 + attacker.status_power("warcry") / 100.0
+	# BATCH DS — BRING IT DOWN rides the same read, for the same reason
+	# and one line below it. The number was snapshot off the deepest
+	# bond's Loyalty at the cast and stamped on every hero, so this line
+	# does not know or care that a beast is what paid for it — which is
+	# what lets an 8-of-8 companion engine pay the OTHER THREE HEROES
+	# without a single one of them reading Loyalty.
+	if attacker.has_status("bring_it_down"):
+		raw *= 1.0 + attacker.status_power("bring_it_down") / 100.0
+	# BATCH DR §4 — WHEELING CUT's DEFENSIVE arrival, the other half of
+	# the same principle: he lands AGGRESSIVE, so that branch hands him
+	# offence. Same block as Warcry, so it composes with every other
+	# multiplier here exactly as a player would expect and needs no read
+	# site of its own.
+	if attacker.has_status("wheeling_edge"):
+		raw *= 1.0 + WHEELING_EDGE_PCT / 100.0
+	# BATCH CB — RESONANT FIELD (Arcanist draft, tranche 3) RIDES THE SAME
+	# READ, and it is the FOURTH user of the one implementation of "this
+	# unit deals N% more damage" — so it composes ADDITIVELY with Battle
+	# Shout, Warcry and Reckless Abandon rather than one of them silently
+	# winning.
+	#
+	# IT IS THE ONE OF THE FOUR THAT READS ITS NUMBER OFF SOMEBODY ELSE,
+	# AND IT READS IT LIVE. The status deliberately carries NO power (Null
+	# Field's rule): the share is HALF the Arcanist's CURRENT Resonance
+	# bonus, resolved through the `src_name` the field stamped, so a field
+	# opened at 4 stacks really does deepen as he keeps casting. Stamping
+	# the value at cast time would freeze it and delete the whole axis —
+	# and it would read exactly like the card working.
+	#
+	# THE ARCANIST HIMSELF IS NEVER IN THIS BRANCH: the cast excludes him
+	# from the status, because he already deals the FULL bonus and handing
+	# him half of it again would turn a card sold on SHARING the curve into
+	# a self-multiplier on it.
+	if attacker.has_status("resonant_field"):
+		var rf_src := _resonant_field_source(attacker)
+		if rf_src != null:
+			raw *= 1.0 + rf_src.resonance_dmg_bonus() * RESONANT_FIELD_SHARE
+	# BATCH BW — RECKLESS ABANDON RIDES THE SAME READ, two lines below
+	# the two cards it is priced against. THE THIRD USER of the one
+	# implementation of "this unit deals N% more damage" — the power is
+	# fixed at the cast (it is a record of Rage actually SPENT, not a
+	# live read of a bar he has since refilled), so it belongs here
+	# rather than anywhere that recomputes.
+	if attacker.has_status("reckless_abandon"):
+		raw *= 1.0 + attacker.status_power("reckless_abandon") / 100.0
+	# BATCH CH — LAST HOWL RIDES THE SAME READ, and it is the FIFTH
+	# user of the one implementation of "this unit deals N% more damage",
+	# so it composes ADDITIVELY with the four above rather than one of
+	# them silently winning.
+	#
+	# IT IS THE ONE OF THE FIVE THAT READS A FIELD RATHER THAN A STATUS
+	# POWER, AND THAT IS FORCED BY WHAT IT IS: the buff ACCUMULATES across
+	# every companion that falls, so its value is written after the status
+	# is applied and often several times over. A status power is a number
+	# stamped once at the cast; this is a running total, which is why
+	# `last_howl_dmg` is a SECOND field rather than a second meaning loaded
+	# onto the arming one (AW's two-magnitudes-two-fields rule).
+	#
+	# IT IS A STRIKE-DAMAGE BUFF ON THE HUNTER, NOT ON THE PACK: a beast's
+	# blows go through `_companion_hit`, which never reads this block, so
+	# the companions are correctly untouched. The card says strike damage
+	# and means his.
+	if attacker.last_howl_dmg > 0:
+		raw *= 1.0 + attacker.last_howl_dmg / 100.0
+	# Blood Price: strength bought with his own blood.
+	if attacker.has_status("blood_price"):
+		raw *= 1.25
+	# Scent of Blood: every bleedout this battle feeds the fury.
+	if attacker.scent_ranks > 0 and attacker.bleedouts_this_battle > 0:
+		raw *= 1.0 + 0.10 * attacker.scent_ranks * attacker.bleedouts_this_battle
+	# Deathwish: nothing left to lose below 35% health.
+	if attacker.deathwish_ranks > 0 and attacker.hp < attacker.max_hp * 0.35:
+		raw *= 1.0 + 0.25 * attacker.deathwish_ranks
+	# Undying Rage: the refusal burns while he rides below a quarter.
+	if attacker.undying_rage > 0 and not attacker.undying_rage_used \
+			and attacker.hp < attacker.max_hp * 0.25:
+		raw *= 1.5
+	# Grudge: the damage the Warden does keep is aimed at whoever
+	# he is holding — +25%/rank against targets HIS taunt binds.
+	# The Rune of Grudges keeps its own advertised +6% in a SEPARATE
+	# term (Batch AL): it used to add a rank to this counter, and
+	# re-pricing the node from 6% to 25% would have quadrupled the
+	# rune's number without anyone touching the rune.
+	var grudge_cut := 0.25 * attacker.grudge_ranks \
+		+ attacker.rune_grudge_bonus
+	if grudge_cut > 0.0 and strike_target.has_status("mocked") \
+			and strike_target.status_power("mocked") == heroes.find(attacker):
+		raw *= 1.0 + grudge_cut
+		_log("   → Talent: Grudge — +%d%% against his taunted mark" % \
+			int(round(grudge_cut * 100.0)), "#b0a8e0")
+	# Rune of the Reaper (rune_execute_bonus, its only read site):
+	# wounded prey — targets below 35% health — takes extra.
+	if attacker.rune_execute_bonus > 0.0 \
+			and strike_target.hp < strike_target.max_hp * 0.35:
+		raw *= 1.0 + attacker.rune_execute_bonus
+		_log("   → Rune: the Reaper takes the wounded (+%d%%)" % int(round(
+			attacker.rune_execute_bonus * 100)), "#b0a8e0")
+	# Seasoned Fighter: the chosen stance decides the blade's weight —
+	# Aggressive presses (talent-deepened), Defensive pulls the cut.
+	if attacker.has_engine("seasoned"):
+		# BATCH CI — FORMLESS AND DISCIPLINE BOTH LAND ON THE PASSIVE'S OWN
+		# READ SITE rather than at a third site of their own, so neither can
+		# drift from the thing it is quoting. FORMLESS holds BOTH stances'
+		# upsides and NEITHER downside, so it REPLACES the branch; its recoil
+		# is the exact pair of downsides it refused. DISCIPLINE deepens
+		# whichever UPSIDE he is actually receiving — never a downside, which
+		# is what "strengthens that stance's effect" means — and it composes
+		# ADDITIVELY with the node that already deepens the same term.
+		var sf_disc := 0.01 * _discipline_bonus(attacker)
+		if attacker.has_status("formless"):
+			raw *= FORMLESS_DEALT + sf_disc
+		elif attacker.has_status("formless_recoil"):
+			raw *= FORMLESS_RECOIL_DEALT
+		elif attacker.stance == "aggressive":
+			# BATCH FK — TWO RUNES LAND ON THIS LINE AND NEITHER ADDS A
+			# SITE. **THE WHETSTONE** multiplies the idle
+			# `rune_seasoned_off_bonus` by the turns he has held the
+			# guard: at zero turns the term reads EXACTLY what a flat
+			# writer would give, so re-pointing that field costs nothing
+			# to anything that ever wrote it flat. **THE NAKED BLADE**
+			# doubles the STANCE's own upside and leaves the talent terms
+			# alone — it is written as a delta from 1.0 rather than as a
+			# second literal so the doubling and the base cannot drift.
+			# BATCH HL §3 — the upside is `SEASONED_AGG_DEALT`, 0.30 by
+			# ruling (0.15 until HL).
+			var sf_off := BattleUnit.SEASONED_AGG_DEALT \
+				* (2.0 if attacker.rune_naked_blade > 0 else 1.0)
+			raw *= 1.0 + sf_off + attacker.seasoned_off_bonus \
+				+ attacker.rune_seasoned_off_bonus \
+					* (1 + attacker.whetstone_turns) + sf_disc
+		else:
+			# The defensive DOWNSIDE, a bare literal with no bonus term
+			# — and the Naked Blade doubles it anyway, which is the
+			# whole TRADEOFF. Written as a delta for the reason above.
+			raw *= 1.0 - 0.10 * (2.0 if attacker.rune_naked_blade > 0 else 1.0)
+	# Overwhelm: every wound on the target is leverage (+8%/rank per
+	# debuff — the curated DEBUFF_IDS count, Broken excluded).
+	if attacker.overwhelm_ranks > 0:
+		var ow_n := _status_count(strike_target)
+		if ow_n > 0:
+			var ow_pct := 8 * attacker.overwhelm_ranks * ow_n
+			raw *= 1.0 + 0.01 * ow_pct
+			_log("   → Talent: Overwhelm — +%d%% (%d debuffs)" % [
+				ow_pct, ow_n], "#b0a8e0")
+	# Pivot: the pivot's momentum rides the next cut.
+	if attacker.has_status("tempo"):
+		raw *= 1.0 + attacker.status_power("tempo") / 100.0
+	# Punishment: the narrow, big half of the Broken window — all of
+	# it through Overpower.
+	if strike_target.broken and attacker.punishment_ranks > 0 \
+			and ab.display_name == "Overpower":
+		raw *= 1.0 + 0.60 * attacker.punishment_ranks
+		_log("   → Talent: Punishment — Overpower +%d%% vs Broken" % (
+			60 * attacker.punishment_ranks), "#b0a8e0")
+	# Off Balance: the broad half — the whole kit, but smaller. The
+	# two stopped being an exclusive pair in Batch AK (different
+	# rows), so with Punishment ALSO taken this widens what counts
+	# as a window instead of stacking a second number onto Broken:
+	# Exposed and Crippled targets pay out too.
+	if attacker.off_balance_ranks > 0:
+		var ob_word := ""
+		if strike_target.broken:
+			ob_word = "Broken"
+		elif attacker.off_balance_wide > 0:
+			if strike_target.has_status("exposed"):
+				ob_word = "Exposed"
+			elif strike_target.has_status("cripple"):
+				ob_word = "Crippled"
+		if ob_word != "":
+			raw *= 1.0 + 0.20 * attacker.off_balance_ranks
+			_log("   → Talent: Off Balance — +%d%% vs %s" % [
+				20 * attacker.off_balance_ranks, ob_word], "#b0a8e0")
+	# Pack Bond (Canis): the hunter runs down wounded prey — +15%
+	# damage per enemy under 35% health, scaled by the bond tier.
+	if attacker.is_hero and attacker.has_engine("pack"):
+		var bm_canis := _bond_mult(attacker, "canis")
+		if bm_canis > 0.0:
+			var bm_wounded := enemies.filter(func(en): return not en.dead and en.hp < en.max_hp * 0.35).size()
+			if bm_wounded > 0:
+				raw *= 1.0 + 0.15 * bm_canis * bm_wounded
+		# The hunt's other fires: Primal Surge, Vengeance, the lone
+		# hunter's focus, and the marked prey.
+		if attacker.has_status("primal_surge"):
+			raw *= 1.10
+		if attacker.has_status("vengeance"):
+			raw *= 1.0 + 0.01 * attacker.vengeance_dmg
+		if attacker.lone_hunter > 0 and _beasts(attacker).is_empty():
+			raw *= 1.0 + 0.01 * attacker.lone_hunter_dmg
+		if strike_target.has_status("hunt_mark") \
+				and strike_target.status_power("hunt_mark") == heroes.find(attacker):
+			raw *= 1.25
+	# BATCH BR — HUNTER'S MARK. THE PARTY-WIDE ONE, and it sits OUTSIDE
+	# the `passive_id == "pack"` block above on purpose: the Beastmaster's
+	# `hunt_mark` stamps the marking hunter's index and pays HIM and his
+	# beast alone, and this mark carries no owner at all — EVERY hero and
+	# EVERY beast reads it, which is the entire distinction between the
+	# two cards.
+	#
+	# IT IS `_party_mark_mult` RATHER THAN A LITERAL BECAUSE A BEAST DOES
+	# NOT COME THROUGH HERE. `_companion_hit` is its own damage path and
+	# calls the same function — checked at the site rather than assumed
+	# from `comp.is_hero`, which is true of a companion and would have
+	# made "every beast reads it" look covered while it was not.
+	if attacker.is_hero:
+		raw *= _party_mark_mult(strike_target)
+		# BATCH GO — QUARRY, beside the Hunter's Mark and for its reason: an
+		# ownerless read of the mark on the target, called from
+		# `_companion_hit` too, so a beast's blow is paid as a hero's is.
+		raw *= _quarry_mult(strike_target)
+	# BATCH FT — CHANNEL'S PAYOUT SITS IN THIS SUM AND NOWHERE ELSE.
+	# `dmg_bonus` is the ONE general damage multiplier in the game and
+	# this is its one read site, so a class core paying "spell damage"
+	# has exactly one honest place to land. `channel_bonus` returns 0.0
+	# for every hero in the game today (`channel_active` is false for
+	# all of them and nothing sets it) and takes `dmg_type` only so
+	# the *not physical* ruling has somewhere to live — the BUILD half
+	# in `note_resource_spent` still cannot see the ability at all.
+	# BATCH GO — SAVAGE ASSAULT'S PAYOUT JOINS THE SAME SUM, for Channel's
+	# reason: "a percentage of damage dealt" has one honest place to land.
+	# It is ADDED to the other terms, so it compounds with none of them. A crest rune that pays damage writes
+	# `dmg_bonus` itself (Dirge, Dead Air, Communion since JH §1), so it lands here with no term of its own.
+	raw *= 1.0 + attacker.dmg_bonus + attacker.channel_bonus(dmg_type) \
+		+ attacker.reaver_bonus() \
+		+ float(attacker.type_dmg_bonus.get(dmg_type, 0.0))
+	# RUNAWAY RESONANCE, CLAUSE 2 (target side): the same compounding
+	# curve at half the step, and NOTHING SOFTENS IT — Arcane Ward is
+	# gone and Singularity no longer caps it. That is the whole bargain:
+	# at five stacks he is WEAKER than he used to be, and by twelve he
+	# has roughly doubled while taking +59%.
+	if strike_target.second_resource_name == "Resonance":
+		raw *= _resonance_taken_mult(strike_target)
+		# BATCH BO §5 — NULL FIELD, and it reads the CURRENT stack
+		# count at the moment of the hit rather than a number stamped
+		# at cast time. That is the ability's whole axis: worthless at
+		# 2 stacks, enormous at 12, and it deepens for as long as he
+		# keeps casting while it holds. The floor at 5% of the incoming
+		# hit is a guard, not a magnitude — twenty stacks would
+		# otherwise cross zero and start healing him, which is exactly
+		# the trap BOND_MITIGATION_MAX exists for on the other side of
+		# the file.
+		if strike_target.has_status("null_field"):
+			var nf_cut := minf(NULL_FIELD_PCT_PER_STACK * strike_target.second_resource, 0.95)
+			var nf_saved := raw * nf_cut
+			raw -= nf_saved
+			_prev(strike_target, nf_saved)
+	# Savage Presence (Ursus): the bear stands between the hunter and
+	# harm — 10% less damage taken, scaled by the bond curve. THE
+	# CLAMP IS LOAD-BEARING under Batch AY's uncapped Loyalty: without
+	# it the multiplier crosses zero and enemy attacks start HEALING
+	# him (see BOND_MITIGATION_MAX).
+	if strike_target.is_hero and strike_target.has_engine("pack"):
+		var sp_ursus := _bond_mult(strike_target, "ursus")
+		if sp_ursus > 0.0:
+			var pv_was := raw
+			raw *= 1.0 - minf(SAVAGE_MITIGATION_STEP * sp_ursus,
+				BOND_MITIGATION_MAX)
+			_prev(strike_target, pv_was - raw)
+	# BATCH BP — EYE OF THE STORM. He took the whole field onto himself,
+	# and the more of it he took the better he weathers it: 8% off per
+	# enemy ACTUALLY taunted, stamped as the status's power at cast. It
+	# reads the number TAUNTED rather than the number alive, so an enemy
+	# that shrugged the taunt never pays him for cover it did not give —
+	# and it is bounded by MAX_FIELD (six bodies) rather than by a cap of
+	# its own, which is why nothing here can go stale when the field does.
+	if strike_target.has_status("eye_storm"):
+		var es_was := raw
+		raw *= 1.0 - minf(
+			strike_target.status_power("eye_storm") / 100.0, 0.95)
+		if strike_target.is_hero:
+			_prev(strike_target, es_was - raw)
+	# BATCH BQ — UNBURDEN's tail. A flat cut (UNBURDEN_CUT) while it holds, booked to
+	# the prevented ledger like every other instrumented mitigation and
+	# CREDITED TO THE CLERIC WHO CAST IT rather than to the ally wearing
+	# it — Batch W's rule (a barrier's absorbs credit its caster, an
+	# Interpose charge credits the granting Warden). `_apply_status`
+	# stamps `src_name` at the cast, so the credit survives the caster
+	# dying and needs no second bookkeeping.
+	if strike_target.has_status("unburdened"):
+		var ub_was := raw
+		raw *= 1.0 - UNBURDEN_CUT
+		if strike_target.is_hero:
+			_prev(String(strike_target.get_status("unburdened").get(
+				"src_name", "")), ub_was - raw)
+	# ---------- BATCH BS §3: THE INFERNO LANE, WHICH IS DEFENCE NOW ----------
+	# Four of the eight nodes land here, in row order, and they are FOUR
+	# DIFFERENT KINDS of mitigation on purpose — flat, retaliatory,
+	# scaling-with-the-board, and converting. Each books to `_prev` like
+	# every other instrumented reduction, and each is credited to HIM,
+	# because every one of them is his own fire keeping him alive.
+	# EMBER SHROUD (row 1): flat, on from turn one, gated on ANY enemy
+	# burning — the lane's opening statement and the only one of the four
+	# that does not scale.
+	if strike_target.ember_shroud > 0 and _burning_foe_count() > 0:
+		var es_was := raw
+		raw *= 1.0 - 0.01 * strike_target.ember_shroud
+		if strike_target.is_hero:
+			_prev(strike_target, es_was - raw)
+	# IMMOLATE (row 4): the re-specced ability's mitigation half. Its
+	# retaliation half — whoever strikes him is set Burning — is in the
+	# post-strike block, and the two point the same way: the blow is
+	# softened AND the attacker walks away alight.
+	if strike_target.has_status("immolate"):
+		var im_was := raw
+		raw *= 1.0 - IMMOLATE_CUT
+		if strike_target.is_hero:
+			_prev(strike_target, im_was - raw)
+	# ASH LUNG (row 7), the TAKEN half — the mirror of the dealt half in
+	# the attacker block above. Uncapped, 4% a burning enemy.
+	if strike_target.ash_lung_pct > 0:
+		var alt_n := _burning_foe_count()
+		if alt_n > 0:
+			var alt_was := raw
+			raw *= maxf(1.0 - 0.01 * strike_target.ash_lung_pct * alt_n, 0.0)
+			if strike_target.is_hero:
+				_prev(strike_target, alt_was - raw)
+	# FORGE BODY (row 8): the row-8 shape BM specified — it READS the
+	# accumulated quantity the lane spent seven rows building (burn TURNS
+	# on the field, not burning bodies) and CONVERTS it into offence.
+	# THE DIFFERENCE BETWEEN THE TWO QUANTITIES IS THE NODE: four enemies
+	# at four turns each is 16, and Firestorm alone puts 12-16 on the
+	# board in one cast, so the 50% cap needs about fifty burn-turns and
+	# will rarely be reached.
+	if strike_target.forge_body_pct > 0:
+		var fb_turns := _total_burn_turns()
+		if fb_turns > 0:
+			var fb_was := raw
+			raw *= 1.0 - minf(
+				0.01 * strike_target.forge_body_pct * fb_turns,
+				FORGE_BODY_CAP)
+			var fb_stopped := fb_was - raw
+			if strike_target.is_hero:
+				_prev(strike_target, fb_stopped)
+				_forge_body_throw(strike_target, fb_stopped)
+	# BATCH BR — IRONCLAD's damage half (the ability, renamed from Iron
+	# Will at CK §2 — the WARDEN TALENT of that name is a different
+	# mitigation, forty lines below). A flat 15% while it holds,
+	# booked to the prevented ledger like every other instrumented
+	# mitigation and credited to HIM, because it is his own card on
+	# himself. The status-refusal half lives in `_apply_status` and the
+	# Break half in `unit.take_hit`; three sites, one status, and each
+	# says where the other two are.
+	if strike_target.has_status("ironclad"):
+		var iw_was := raw
+		raw *= 1.0 - IRONCLAD_CUT_PCT / 100.0
+		if strike_target.is_hero:
+			_prev(strike_target, iw_was - raw)
+	# BATCH DR §4 — WHEELING CUT's AGGRESSIVE arrival. He lands in the
+	# DEFENSIVE guard, so the branch hands him defence: BP's
+	# arriving-stance principle, read at the same site every other
+	# instrumented mitigation is and booked to the prevented ledger the
+	# same way. It stacks MULTIPLICATIVELY with SEASONED FIGHTER's own
+	# Defensive cut rather than adding into it — two separate windows,
+	# and the passive's read site is untouched.
+	if strike_target.has_status("wheeling_guard"):
+		var wg_was := raw
+		raw *= 1.0 - WHEELING_GUARD_PCT / 100.0
+		if strike_target.is_hero:
+			_prev(strike_target, wg_was - raw)
+	# BATCH BT — HOARFROST ARMOR's mitigation half. Its RETALIATION half
+	# — whoever strikes him gains 2 stacks of Chilled — is in the
+	# post-strike block beside Immolate's ignite, and the two point the
+	# same way: the blow is softened AND the attacker walks away colder.
+	# Booked to the prevented ledger and credited to HIM, like every
+	# other instrumented mitigation, because it is his own card on
+	# himself.
+	if strike_target.has_status("rimeguard"):
+		var hf_was := raw
+		raw *= 1.0 - HOARFROST_CUT
+		if strike_target.is_hero:
+			_prev(strike_target, hf_was - raw)
+	# BATCH DS — DUG IN (Sharpshooter draft). THE CUT IS READ LIVE OFF
+	# THE FOCUS STANDING AT THIS BLOW, which is the entire card: it is
+	# not a number the cast chose, it is the meter he has actually
+	# built, so it rises as he commits to one mark and FALLS TO NOTHING
+	# the moment a switch clears it. The spec's existing cost made real
+	# rather than a second one bolted on.
+	#
+	# `second_resource` IS THE FOCUS METER and it is read through the
+	# same guard every other Focus reader uses — the resource NAME —
+	# so a non-Sharpshooter who somehow wore the chip cuts nothing
+	# rather than reading a foreign meter as Focus.
+	if strike_target.has_status("dug_in") \
+			and strike_target.second_resource_name == "Focus":
+		var di_pct: int = mini(
+			strike_target.second_resource / DUG_IN_DIVISOR,
+			strike_target.status_power("dug_in"))
+		if di_pct > 0:
+			var di_was := raw
+			raw *= 1.0 - di_pct / 100.0
+			if strike_target.is_hero:
+				_prev(strike_target, di_was - raw)
+	# BATCH DS — THICK HIDE (Survivalist draft). Read off the DIFFERENT
+	# afflictions standing on WHOEVER IS SWINGING, through the same
+	# `_status_count` the Trapper's own breadth uses — the first card in
+	# the game that reads that measurement on the way IN. STALKING HORSE
+	# is what fills it: that card puts a different affliction on every
+	# attacker in turn, so the two compound by construction.
+	#
+	# THE RATE RIDES THE STATUS AND THE CAP IS THE CONSTANT, which is
+	# the mirror of Dug In directly above — there the perfect raises the
+	# ceiling, here it reaches the same ceiling on a narrower board.
+	if strike_target.has_status("thick_hide") and attacker != null:
+		var th_pct: int = mini(
+			_status_count(attacker) * strike_target.status_power("thick_hide"),
+			THICK_HIDE_CAP)
+		if th_pct > 0:
+			var th_was := raw
+			raw *= 1.0 - th_pct / 100.0
+			if strike_target.is_hero:
+				_prev(strike_target, th_was - raw)
+	# Stabilized: grounded resonance blunts incoming blows.
+	if strike_target.has_status("stabilized"):
+		var pv_was := raw
+		raw *= 1.0 - strike_target.status_power("stabilized") / 100.0
+		if strike_target.is_hero:
+			_prev(strike_target, pv_was - raw)
+	# Consecrated Ground: holy footing blunts the blow.
+	if strike_target.has_status("cons_ground"):
+		var pv_was := raw
+		raw *= 0.85
+		if strike_target.is_hero:
+			_devout_prev(_living_devout(), pv_was - raw, "ground")
+	# Conviction: each Faith stack turns the blade — 2% a stack, raised
+	# to 4% by Apostle and 6% by both it and Fervor (the multiplier is
+	# a SUM, Batch BI §1) — while the Devout stands. It still books to
+	# HIM (`_devout_prev`), which is why the capstone can raise his
+	# prevented/battle without moving his `d+h+p%` share much: the
+	# damage half lands on his allies and raises the denominator instead.
+	# BATCH BI §1 — THE SECOND SITE THAT READS THE PEAK. Same rule as the
+	# damage term above: `faith_peak` never falls inside a battle, so the
+	# mitigation a release paid for survives the release.
+	if strike_target.is_hero and _faith_paid_peak(strike_target) > 0:
+		var fp_dv := _living_devout()
+		if fp_dv != null:
+			var pv_was := raw
+			raw *= 1.0 - 0.01 * FAITH_MITIGATION_PCT \
+				* _faith_stack_mult(fp_dv, strike_target) * _faith_paid_peak(strike_target)
+			_devout_prev(fp_dv, pv_was - raw, "stacks")
+	# Iron Will: adversity hardens the Warden — 12%/rank less damage
+	# taken per debuff on him (the chip tracks the live total; the
+	# floor is a sanity clamp for absurd debuff piles).
+	if strike_target.iron_will_ranks > 0:
+		var iw_n := strike_target.count_debuffs()
+		if iw_n > 0:
+			var iw_pct := 12 * strike_target.iron_will_ranks * iw_n
+			var pv_was := raw
+			raw *= maxf(1.0 - 0.01 * iw_pct, 0.1)
+			_prev(strike_target, pv_was - raw)
+			_log("   → Talent: Iron Will — -%d%% (%d debuffs)" % [
+				int(round(100.0 * (pv_was - raw) / pv_was)) if pv_was > 0.0 else iw_pct,
+				iw_n], "#b0a8e0")
+	# Shared Vigil (WARDEN, Banner row 6): the line holds while he
+	# stands tall — allies take less while he is above half health.
+	# NAME COLLISION, FLAGGED NOT SILENT: Batch AV gave the Holy
+	# Cleric a Vigil row-5 node of the SAME NAME and the opposite
+	# trigger (below, holy_vigil_pct). They are separate counters on
+	# separate specs and stack cleanly; only the label is shared, and
+	# renaming one is the designer's call, not the batch's.
+	# The Rune of the Standard carries its own advertised 3% in a
+	# SEPARATE term (Batch AL, same reason as Grudge above), so the
+	# search cannot use _living_hero_with — that helper reads its
+	# field as an int, and a rune-only Warden would be invisible to
+	# it. Scanned here so EITHER half finds him.
+	if strike_target.is_hero and not strike_target.is_companion:
+		var sv_w: BattleUnit = null
+		for sv_h in heroes:
+			if not sv_h.dead and not sv_h.is_companion \
+					and (sv_h.shared_vigil_ranks > 0
+					or sv_h.rune_vigil_bonus > 0.0):
+				sv_w = sv_h
+				break
+		if sv_w != null and sv_w != strike_target \
+				and sv_w.hp > sv_w.max_hp * 0.5:
+			var sv_cut := 0.12 * sv_w.shared_vigil_ranks \
+				+ sv_w.rune_vigil_bonus
+			var pv_was := raw
+			raw *= 1.0 - sv_cut
+			_prev(sv_w, pv_was - raw)
+			_log("   → Talent: Shared Vigil — %s is covered (-%d%%)" % [
+				strike_target.unit_name,
+				int(round(sv_cut * 100.0))], "#b0a8e0")
+	# BATCH EZ §2 — BRACING LINE. The party is paid off the Warden's
+	# PITY METER, and the level is 32 — four consecutive unblocked
+	# attacks. The meter climbs 8% a miss to a +40% cap so it sits on
+	# exactly one of 0, 8, 16, 24, 32 or 40, and 32 is chosen so the
+	# pity meter pays out when the pity is real: a level of 24 would be
+	# on in most fights and would read as a flat party buff rather than
+	# as a reward for a Warden genuinely failing to block.
+	#
+	# **IT SCANS RATHER THAN CALLING `_living_hero_with`**, for the
+	# Standard's exact reason one block up: that helper reads its field
+	# as an int off a NAMED counter, and this rune's holder is found by
+	# a rune field plus a live meter, which no single counter carries.
+	#
+	# **IT PAIRS WITH THE STANDING WALL AND THAT IS THE BUILD.** With
+	# the wall held a block HALVES the climb instead of clearing it, so
+	# a meter that has reached 32 rarely falls back below it — the pair
+	# compounds, deliberately, and `docs/reports/EZ.md` §2b measures how
+	# often the level holds with and without.
+	if strike_target.is_hero and not strike_target.is_companion:
+		var bl_w: BattleUnit = null
+		for bl_h in heroes:
+			if not bl_h.dead and not bl_h.is_companion \
+					and bl_h.rune_bracing_line > 0 \
+					and bl_h.has_engine("heavy_plating") \
+					and int(round(bl_h.plating_bonus * 100.0)) >= BRACING_LINE_LEVEL:
+				bl_w = bl_h
+				break
+		if bl_w != null and bl_w != strike_target:
+			var pv_was := raw
+			raw *= 1.0 - 0.01 * bl_w.rune_bracing_line
+			_prev(bl_w, pv_was - raw)
+			_log("   → Bracing Line: %s braces behind the wall (-%d%%)" % [
+				strike_target.unit_name, bl_w.rune_bracing_line], "#8c9cc8")
+	# HOUR OF NEED (HOLY, Vigil row 5, Batch AV; RENAMED FROM SHARED
+	# VIGIL BY BATCH AW §9 — the Warden above had the name first and
+	# his trigger fits it, so hers moved. Label only: the counter
+	# `holy_vigil_pct` and this read site are unchanged): the party
+	# closes ranks while ANYONE is at death's door — the mirror image
+	# of the Warden's above. Deliberately NOT gated on the Cleric's own
+	# health: she is the one keeping the party out of the window it
+	# reads. The struck hero counts as "any hero", so a lone
+	# survivor below the line still gets it.
+	if strike_target.is_hero and not strike_target.is_companion:
+		var hv_c := _living_hero_with("holy_vigil_pct")
+		if hv_c != null and _any_hero_below(HOLY_VIGIL_AT):
+			var pv_was := raw
+			raw *= 1.0 - 0.01 * hv_c.holy_vigil_pct
+			_prev(hv_c, pv_was - raw)
+			_log("   → Talent: Hour of Need — the heroes close ranks around %s (-%d%%)" % [
+				strike_target.unit_name, hv_c.holy_vigil_pct], "#b0a8e0")
+	# BATCH BM §2 — COMMUNION OF MERCY (Holy, Mercy row 8). Mercy
+	# HELD has only ever paid HER (Heavenly Aura's healing-done
+	# term); this converts it into party mitigation, which the meter
+	# could never buy. It reads the CURRENT stack count on purpose:
+	# unlike Faith, Mercy has no antagonism to worry about — nothing
+	# in the lane pays for spending it down.
+	if strike_target.is_hero and not strike_target.is_companion:
+		var ma_c := _living_hero_with("mercy_aegis")
+		if ma_c != null and ma_c.second_resource > 0:
+			var ma_was := raw
+			raw *= maxf(1.0 - 0.01 * ma_c.mercy_aegis
+				* ma_c.second_resource, 0.25)
+			_prev(ma_c, ma_was - raw)
+	# Ruin: the Old Gods' mark cracks the target open (+2%/stack;
+	# Deeper Hex widens every crack to 5%).
+	#
+	# LEFT UNCAPPED DELIBERATELY (Batch AX §1). Against stacks that no
+	# longer clear this is a multiplier on a number with no ceiling —
+	# at twenty stacks Deeper Hex is +100% damage taken — and that IS
+	# the intended payoff of a long boss fight. It is the first thing
+	# to check if a boss row comes back absurd.
+	if not strike_target.is_hero and strike_target.has_status("ruin"):
+		var ruin_occ := _living_occultist()
+		if ruin_occ != null:
+			raw *= 1.0 + 0.01 * (2 + ruin_occ.deep_hex_step
+				+ ruin_occ.rune_deep_hex_step) \
+				* strike_target.status_stacks("ruin")
+	# Shielded: the Hollow Crown's Regalia, its ward on itself.
+	if strike_target.has_status("shielded"):
+		raw *= 0.75
+	# BATCH LB — Stand Together: the heroes' Resolve bought it, beside the Regalia's figure.
+	if strike_target.has_status("stand_together"):
+		raw *= 1.0 - RESOLVE_STAND_CUT
+	# BATCH KJ — THE REWORK's INCOMING CUTS, beside Shielded: a Hunkered body, and the recipe's guards (`_kj_in_mult`).
+	if attacker.is_hero and not strike_target.is_hero:
+		raw *= _kj_in_mult(strike_target)
+	return raw
+
+
+# The rest of the target's side: Exposed to Hypothermia (below Rootbound).
+func _blow_ward(attacker: BattleUnit, strike_target: BattleUnit, raw: float, def_perfect: bool) -> float:
+	if strike_target.has_status("exposed"):
+		raw *= 1.15
+	# High Guard: hardened stance after a parry.
+	if strike_target.has_status("high_guard"):
+		var pv_was := raw
+		raw *= 0.60
+		if strike_target.is_hero:
+			_prev(strike_target, pv_was - raw)
+	# Guardian's Roar: the bear weathers the storm.
+	if strike_target.has_status("roar"):
+		var pv_was := raw
+		raw *= 0.75
+		if strike_target.is_hero:
+			_prev(strike_target, pv_was - raw)
+	# Reckless Fury raises this, Measured Rage lowers it. THE ONE read
+	# site for measured_cancels_reckless: taking both nodes has to
+	# land on exactly zero, not on the sum of one node's -20% and the
+	# other's +15%, so the flag zeroes the term outright rather than
+	# adding a third number to it.
+	# (The guard here used to be `> 0.0`, which silently ate every
+	# negative value — Measured Rage has been inert since Batch AI
+	# gave it a payload of its own. Fixed in the batch that
+	# re-authors the node.)
+	var dtb := strike_target.dmg_taken_bonus
+	if strike_target.measured_cancels_reckless > 0:
+		dtb = 0.0
+	if dtb != 0.0:
+		var dtb_was := raw
+		raw *= 1.0 + dtb
+		if raw < dtb_was and strike_target.is_hero:
+			_prev(strike_target, dtb_was - raw)
+	# BATCH BW — BERSERK's half of the trade, beside `dmg_taken_bonus`
+	# because it is the same kind of term, and NOT folded into it for
+	# two reasons. First, `dmg_taken_bonus` is a permanent stat field
+	# talents and runes write and this is a 3-turn status. Second, and
+	# load-bearing: MEASURED RAGE ZEROES `dtb` OUTRIGHT, and that node
+	# cancels RECKLESS FURY specifically — letting it also delete a
+	# drafted card's drawback would delete the card, since the 30% IS
+	# the payoff (it drives him into Blood Frenzy's band). Two effects
+	# sharing one field is how one of them silently stops existing.
+	if strike_target.has_status("berserk_risk"):
+		raw *= 1.0 + strike_target.status_power("berserk_risk") / 100.0
+	# BATCH BW — VENDETTA. The cut is the WARDEN'S and it applies only
+	# to the enemy he swore it on, so it is read off the ATTACKER's mark
+	# rather than off anything on him: the status sits on the enemy,
+	# carries the Warden's name, and pays only when that enemy is the
+	# one swinging. A second Warden's duel therefore cannot shelter the
+	# first, and the same enemy hitting anybody else pays nothing —
+	# which is moot while the taunt holds and correct the moment
+	# something (a Cleansing Rite, a Dispel) takes the taunt off.
+	if attacker.has_status("vendetta") and strike_target.is_hero:
+		var vd_st: Dictionary = attacker.get_status("vendetta")
+		if String(vd_st.get("src_name", "")) == strike_target.unit_name:
+			var vd_was := raw
+			raw *= 1.0 - 0.01 * maxi(attacker.status_power("vendetta"), 0)
+			_prev(strike_target, vd_was - raw)
+	# Seasoned Fighter: the guard decides what gets through — Defensive
+	# turns blows aside (talent-deepened), Aggressive leaves openings.
+	# BATCH CI — SPITE. **MITIGATION, NOT HEALING, AND THAT IS THE WHOLE
+	# CARD (§1).** Every other answer to a Berserker being low is a heal,
+	# and a heal here would fight his own passive: it would take back the
+	# missing health Blood Frenzy is paying him for, so the card would
+	# cancel itself. This keeps him exactly where he is and makes the band
+	# survivable — and it GROWS as he drops, which is the only defensive
+	# term in the game that rewards being nearly dead.
+	#
+	# IT READS MISSING HEALTH LIVE, in the same 5% steps the passive
+	# itself counts in, so the two can never disagree about which band he
+	# is standing in. The CAP is carried on the status power (30, or 40 on
+	# a perfect) rather than as a constant here, because the perfect moves
+	# it and a stamped-at-cast reading is what the Alms pattern exists to
+	# get right.
+	if strike_target.has_status("spite"):
+		var sp_missing := int((1.0 - strike_target.hp
+			/ float(strike_target.max_hp)) * 100.0 / SPITE_STEP_PCT)
+		var sp_cap := maxi(strike_target.status_power("spite"), 0)
+		var sp_cut := mini(sp_missing * SPITE_PER_5_MISSING, sp_cap)
+		if sp_cut > 0:
+			var sp_was := raw
+			raw *= 1.0 - 0.01 * sp_cut
+			_prev(strike_target, sp_was - raw)
+	if strike_target.has_engine("seasoned"):
+		var pv_was := raw
+		# BATCH CI — the mirror of the offence site above. The `maxf` floors
+		# are new and they guard the term THIS batch adds: Discipline caps at
+		# 15 points and `seasoned_def_bonus` is a talent on top of it, so a
+		# deeply built Swordmaster could otherwise drive the multiplier
+		# through zero and turn incoming damage into healing — the sign flip
+		# `heal_amount`'s own clamp exists to refuse one door along.
+		var sf_disc := 0.01 * _discipline_bonus(strike_target)
+		if strike_target.has_status("formless"):
+			raw *= maxf(FORMLESS_TAKEN - sf_disc, 0.0)
+		elif strike_target.has_status("formless_recoil"):
+			raw *= FORMLESS_RECOIL_TAKEN
+		elif strike_target.stance == "aggressive":
+			# The aggressive DOWNSIDE, the second of the two bare
+			# literals, doubled by the Naked Blade for its TRADEOFF.
+			raw *= 1.0 + 0.10 * (2.0 if strike_target.rune_naked_blade > 0 else 1.0)
+		else:
+			# ...and the other UPSIDE doubled with them. The `maxf`
+			# floor is CI's and it matters more now, not less: the
+			# doubled 0.15 is 0.30 before a single talent term is added.
+			var sf_def := 0.15 * (2.0 if strike_target.rune_naked_blade > 0 else 1.0)
+			raw *= maxf(1.0 - sf_def - strike_target.seasoned_def_bonus
+				- strike_target.rune_seasoned_def_bonus - sf_disc, 0.0)
+		if raw < pv_was:
+			_prev(strike_target, pv_was - raw)
+	# BATCH HL §3 — MERCY IS HELD AS WELL AS SPENT: every stack the Holy holds
+	# takes `MERCY_TAKEN_PER_STACK` off a blow that reaches her (ruled, 5%).
+	# Among the DEFENDER's own terms, beside the stance's, and read off the
+	# bar the engine installs — so no engine, no term. **THE BAR IS CAPPED AT
+	# FIVE** (`second_max`, `5 + mercy_cap_bonus`, which nothing writes), so
+	# the term tops out at 25%; the floor below is for a cap that grows.
+	if strike_target.has_engine("mercy") and strike_target.second_resource_name == "Mercy" \
+			and strike_target.second_resource > 0:
+		var mc_was := raw
+		raw *= maxf(1.0 - MERCY_TAKEN_PER_STACK * strike_target.second_resource, 0.0)
+		_prev(strike_target, mc_was - raw)
+	# BATCH CM §2 — THE BRACE, HALF ONE OF TWO. It sits among the DEFENDER's
+	# own terms, below Vendetta and Seasoned Fighter, and it is applied to
+	# `raw` for the same reason the offensive bar's `dmg_mult` is: THE CHECK
+	# DOES NOT TOUCH THE BLOCK OR PARRY ROLLS. Those resolved hundreds of
+	# lines above and have already written themselves into this number — the
+	# brace multiplies what LANDS, exactly as the offensive bar does not
+	# touch miss, parry or crit.
+	#
+	# `_has_defensive_check` IS ASKED AGAIN RATHER THAN CACHED, because an
+	# area or scatter attack chose this victim inside the loop, after the bar
+	# was pressed. One press covers the ATTACK; whether it pays is decided
+	# per strike_target, so a brace can never mitigate a blow landing on
+	# somebody who does not qualify.
+	if def_perfect and _has_defensive_check(strike_target):
+		var db_was := raw
+		raw *= DEF_PERFECT_DMG
+		_prev(strike_target, db_was - raw)
+	# Molten Core: burning attackers bite softer on the Pyromancer.
+	if strike_target.molten_ranks > 0 and attacker.has_status("burn"):
+		var pv_was := raw
+		raw *= 1.0 - 0.02 * strike_target.molten_ranks
+		_prev(strike_target, pv_was - raw)
+	# GLACIAL HOLD, CLAUSE 3 — THE WINDOW. A held enemy takes +15%
+	# damage from a hero's strike, read HERE in the shared door (the strike
+	# loop's, and since LI a card's own blow) and nowhere else — a companion's
+	# blow, a tick and a trap never see it (HT §3: this said ALL sources; the
+	# glossary had it right) — and +30% with Killing Frost. This is the
+	# clause that makes his denial a party resource: everyone wants to
+	# pile onto the target he is holding.
+	if _is_held(strike_target):
+		raw *= _hold_window_mult()
+	# Hypothermia (talent): the cold opens wounds wider. ADDITIVE — the
+	# counter is percentage POINTS per stack.
+	if not strike_target.is_hero and strike_target.has_status("chilled"):
+		raw *= 1.0 + 0.01 * _max_hero_rank("hypothermia_ranks",
+			"rune_hypothermia_ranks") \
+			* strike_target.status_stacks("chilled")
+	return raw
+
+
+# The resistance a blow of this school meets, after the piercers. An arm passes the school it reads.
+func _blow_resist(attacker: BattleUnit, strike_target: BattleUnit, dmg_type: String) -> float:
+	var resist := float(strike_target.resists.get(dmg_type, 0.0))
+	# Avatar of Flame: the Pyromancer's fire ignores fire RESISTANCE
+	# (weaknesses — negative resists — still count in full).
+	if dmg_type == "fire" and attacker.avatar_flame > 0 and resist > 0.0:
+		resist = 0.0
+	# Rune of the White Flame (rune_resist_pierce, its ONLY read site):
+	# a POSITIVE resistance is thinned by this fraction. Weaknesses are
+	# untouched — the rune never shrinks a vulnerability.
+	if attacker.rune_resist_pierce > 0.0 and resist > 0.0:
+		resist = maxf(resist * (1.0 - attacker.rune_resist_pierce), 0.0)
+		_log("   → Rune: the flame bites through resistance (-%d%% of it)" % \
+			int(round(attacker.rune_resist_pierce * 100)), "#b0a8e0")
+	# Elemental Weakness: Crushing Blow strips non-physical resists.
+	if dmg_type != "physical" and strike_target.has_status("elem_weak"):
+		resist -= strike_target.status_power("elem_weak") / 100.0
+	return resist
+
+
+# The armor a blow meets, after the penetration and the two bypasses the attacker carries (Through and Through,
+# and the Open Guard Precision Strike's Defensive branch lays).
+func _blow_armor(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit) -> float:
+	# Armor Penetration: each % negates a % of the target's armor.
+	# Crushing Blows (talent): pen scales with the enemy party's bleed.
+	var pen := ab.armor_pierce + attacker.pierce_bonus
+	if attacker.crushing_blows_ranks > 0:
+		var party_bleed := 0
+		for foe in enemies:
+			if not foe.dead:
+				party_bleed += foe.bleed_buildup
+		pen += 0.09 * int(party_bleed / float(_crushing_step(attacker)))
+	var effective_armor := strike_target.effective_armor() \
+		* (1.0 - clampf(pen, 0.0, 1.0))
+	# Through and Through ignores armor entirely, as Held Breath's promised shot and a One Shot execution
+	# do at the strike loop's own zero.
+	# BATCH BP — PRECISION STRIKE'S DEFENSIVE BRANCH joins them, and it
+	# BYPASSES rather than PENETRATES on purpose: `pen` above is a
+	# fraction OF the target's armor, so a percentage clause would be
+	# "+50% of zero" against every unarmoured enemy in the game — a
+	# clause that silently does nothing, which is the exact dud AP §3's
+	# eligibility rule exists to prevent.
+	if attacker.through_and_through > 0 \
+			or attacker.has_status("open_guard"):
+		effective_armor = 0.0
+	return effective_armor
+
+
+# The general Break terms, after the card's own: Fault Line, Broken Will and the Breaker runes, the brace.
+func _blow_bd(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, pr: int, parried: bool,
+		def_perfect: bool) -> int:
+	# BATCH CH — FAULT LINE. THE FIRST AND ONLY BREAK LEVER THE HUNTER
+	# CLASS HAS, in twelve specs' worth of kit.
+	#
+	# IT READS `focus_convert()` AND NEVER A LITERAL 100. DEEP FOCUS MOVES
+	# THE SPLIT POINT DOWN (floor 1), so a card watching a hardcoded
+	# hundred would silently stop agreeing with the passive in exactly the
+	# build that paid for the node — Vespers learned the same lesson
+	# against `mercy_threshold`, and the mis-write reads as the card merely
+	# being weak rather than as a bug.
+	#
+	# IT IS ADDED WHERE IT IS AMPLIFIABLE, on purpose: it sits ABOVE Broken
+	# Will and the Breaker runes, so every existing multiplier on Break
+	# answers it — and so does the OCCULTIST's BREAKING DARKNESS, which is
+	# the cross-roster reach §2 sells the card on.
+	#
+	# STRICTLY ABOVE THE LINE, not at it: the conversion point is where
+	# crit CHANCE stops paying and MULTIPLIER starts, so "above" is the half
+	# of his own meter this card exists to read. A PARRIED blow pays
+	# nothing, which is the rule the whole block above already follows.
+	if attacker.has_status("fault_line") \
+			and attacker.second_resource_name == "Focus" \
+			and attacker.second_resource > attacker.focus_convert() \
+			and _blow_deals(ab) and not parried:
+		var fl_add: int = maxi(attacker.status_power("fault_line"), 0)
+		if fl_add > 0:
+			pr += fl_add
+			_log("   → Fault Line: %d Focus stands above the line — +%d BD" % [
+				attacker.second_resource, fl_add], "#e0a050")
+	# Broken Will: the Occultist grinds stability down harder.
+	if attacker.broken_will_ranks + attacker.rune_broken_will_ranks > 0:
+		pr = int(round(pr * (1.0 + 0.01 * (attacker.broken_will_ranks
+			+ attacker.rune_broken_will_ranks))))
+	# Breaker runes (rune_bd_bonus, its only read site): every blow
+	# lands heavier on the meter.
+	#
+	# **BATCH HE §1 — BARED PLATE'S SHARE IS ITS OWN FIELD, READ HERE AND
+	# ASKING HEAVY PLATING (ruled).** It rode `rune_bd_bonus` until HE, a
+	# field three RETIRED runes also write — so gating the field would have
+	# withheld theirs from a saved run that still holds one. Summed into
+	# the same multiplier at the same line, so with the engine slotted the
+	# arithmetic is byte for byte what it was; without it Bared Plate sits
+	# out (GX) and pays nothing, as its price at the Block roll does not
+	# charge (GW §3).
+	var bd_rune: float = attacker.rune_bd_bonus
+	if attacker.rune_bared_plate_bd > 0.0 \
+			and attacker.has_engine("heavy_plating"):
+		bd_rune += attacker.rune_bared_plate_bd
+	if bd_rune > 0.0 and pr > 0:
+		pr = int(round(pr * (1.0 + bd_rune)))
+		_log("   → Rune: +%d%% Break damage" % int(round(
+			bd_rune * 100)), "#b0a8e0")
+	# BATCH CM §2 — THE BRACE, HALF TWO OF TWO. LAST of everything that
+	# moves `pr`, so it reduces the Break damage that is actually about to
+	# land rather than a figure the attacker's amplifiers then raise back.
+	# Multiplication makes the order arithmetically irrelevant; the position
+	# is for the reader.
+	#
+	# IT IS BOOKED THROUGH `_prev_bd` because BF §1's rule is that every line
+	# which lowers Break says so, and until that batch exactly one of them
+	# did. A defence that measures zero is a defence nobody can tune.
+	if def_perfect and pr > 0 and _has_defensive_check(strike_target):
+		var bb_was := pr
+		pr = int(round(pr * DEF_PERFECT_BD))
+		_prev_bd(strike_target, float(bb_was - pr), "def_check")
+	return pr
+
+
+# The Long Watch's spill, once the blow has landed.
+func _blow_spill(attacker: BattleUnit, strike_target: BattleUnit, pr: int) -> void:
+	# BATCH EZ §2 — THE LONG WATCH. His Break damage carries to a
+	# SECOND enemy, and it carries as `take_hit(0, bd)` — the house
+	# idiom for Break with no damage (Guard Change's 15 and Sunder
+	# Guard's 40 both land this way), so Overpressure's overflow and the
+	# Break announcement behave exactly as they do everywhere else.
+	#
+	# **ONE ENEMY, NOT THE LINE**, which is the rune's own word: the
+	# lowest-health living foe other than the one struck, so the carry
+	# is aimed rather than random and two Wardens cannot disagree about
+	# where it lands. **AND IT DOES NOT RE-ENTER THIS BRANCH** — it is a
+	# `take_hit` on another body, not a second strike, so it cannot
+	# chain.
+	if attacker.rune_long_watch > 0 and attacker.is_hero \
+			and not strike_target.is_hero and pr > 0:
+		var lw_pool := enemies.filter(
+			func(e): return _pickable(e) and e != strike_target)
+		if not lw_pool.is_empty():
+			var lw_t: BattleUnit = _lowest_hp(lw_pool)
+			var lw_res: Dictionary = lw_t.take_hit(0, pr)
+			_stat_bd(attacker, pr)
+			lw_t.float_text("+%d BD" % int(lw_res["bd"]),
+				Color(0.8, 0.35, 1.0))
+			_log("   → Long Watch: the guard reaches %s too (+%d Break damage)" % [
+				lw_t.unit_name, int(lw_res["bd"])], "#8c9cc8")
+			if lw_res["broke"]:
+				_stat("breaks_on_enemies")
+				_sfx("break", -3.0)
+				_message("%s BREAKS!" % lw_t.unit_name)
+				_log("!! %s BREAKS (Long Watch)" % lw_t.unit_name, "#c070e0")
+
+
+# Blood Communion, off the Break a hero's blow dealt an enemy (the caller books `_stat_bd` and asks the sides).
+func _blow_communion(attacker: BattleUnit, result: Dictionary, pr: int) -> void:
+	# BLOOD COMMUNION (Occultist, Leech row 8): THE PARTY DRINKS
+	# FROM SOMETHING OTHER THAN HIS MARKS. Break is the currency
+	# Broken Will and Entropy spend the Ruin lane building, and it
+	# has never fed anybody. Keyed on the OCCULTIST rather than on
+	# the attacker, because the node is his and the Break is the
+	# party's — but only his own Break pays, which is what makes
+	# it a Leech-lane node rather than a party aura.
+	#
+	# BATCH HO §3a — AND THE CREST'S SHARE, SUMMED HERE. Tithe writes
+	# `rune_blood_communion` on every hero (EM's charter: a rune never
+	# writes the node's own counter), so each hero's Break pays, and the
+	# guard sums the pair for the reason every re-keyed guard does. A
+	# PAYOUT SUMS: a hero wearing the node and the crest pays both shares.
+	var bc_pct: int = attacker.blood_communion + attacker.rune_blood_communion
+	# BATCH IR §1d — IT PAYS ONLY FOR BREAK THAT LANDED. `pr` is the Break the
+	# blow carried; what the meter took is `result.bd`, and on an enemy three doors
+	# take it all — a Broken body, the Deadened bargain, and a blow so small its
+	# Constitution (or Muffled) rounds it to nothing. Gated on `pr` alone, the share
+	# of a zero fell to the floor of 1 below and an attack that landed no Break
+	# healed 1. The floor stays for a blow that lands any.
+	var bc_bd := int(result.get("bd", pr))
+	if bc_pct > 0 and bc_bd > 0:
+		var bc_pool := heroes.filter(
+			func(h): return not h.dead and not h.is_companion)
+		if not bc_pool.is_empty():
+			var bc_t := _lowest_hp(bc_pool)
+			var bc_amt := maxi(int(round(
+				bc_bd * bc_pct / 100.0)), 1)
+			var bc_got: int = bc_t.heal_amount(bc_amt, bc_t != attacker)
+			if bc_got > 0:
+				bc_t.float_text("+%d" % bc_got, Color(0.7, 0.4, 0.9))
+				_stat_heal(attacker, bc_got, bc_t)
+
+
+# The Break moment, once a blow has broken its target: the tally, the impact, No Quarter's refuel.
+func _blow_broke(attacker: BattleUnit, strike_target: BattleUnit) -> void:
+	_stat("breaks_on_heroes" if strike_target.is_hero else "breaks_on_enemies")
+	_sfx("break", -3.0)
+	_message("%s BREAKS!" % strike_target.unit_name)
+	_log("!! %s BREAKS" % strike_target.unit_name, "#c070e0")
+	await _break_impact()
+	_shake()
+	await _wait(0.5)
+	# No Quarter: the Break refunds the Rage that opened it —
+	# fuel for the Overpower he wants to spend in the window.
+	if attacker.no_quarter_ranks > 0 and attacker.is_hero \
+			and not attacker.dead and not strike_target.is_hero:
+		var nq_gain := 45 * attacker.no_quarter_ranks
+		attacker.resource = mini(attacker.resource + nq_gain,
+			attacker.max_resource)
+		attacker.refresh_bars()
+		# BATCH FX — THE POOL IS NAMED, NOT ASSUMED. The node is
+		# in a tree every class buys, and the refill has always
+		# landed in `resource`, so a Mage paid Mana while the text
+		# said Rage.
+		attacker.float_text("+%d %s" % [nq_gain, attacker.resource_name],
+			Color(1.0, 0.5, 0.4))
+		_log("   → Talent: Breaking an Enemy Refuels You — the Break grants %s +%d %s" % [
+			attacker.unit_name, nq_gain, attacker.resource_name], "#b0a8e0")
+
+
+# The Old Gods' Ruin on a debuff this attacker laid — a strike's rider and the four Occultist cards that lay one.
+func _blow_old_gods(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, status_id: String) -> void:
+	# Wrath of the Old Gods: the Occultist's debuffs mark Ruin.
+	if attacker.has_engine("old_gods") and not strike_target.is_hero \
+			and BattleUnit.DEBUFF_IDS.has(status_id):
+		# BATCH EZ §1 — SPLIT TONGUE. The curse is spoken to the
+		# whole line now (`aoe`, set on the Ability by the rune's
+		# own payload), so this branch runs once PER ENEMY — and
+		# the mark each one takes is REDUCED, which is the half
+		# the rune's own text names. **ONE IS FORCED RATHER THAN
+		# CHOSEN**: the base mark is `_old_gods_mark()`'s 2, and
+		# the only integer below 2 that is not "nothing" is 1.
+		if attacker.rune_split_tongue > 0 \
+				and ab.display_name == "Hex of Ruin":
+			_gain_ruin(strike_target, 1)
+		else:
+			_gain_ruin(strike_target, _old_gods_mark())
+
+
+# Resonance built once a cast: every strike, and a `special` that landed a blow (Runaway Resonance's *damaging casts*).
+func _blow_resonance(attacker: BattleUnit, ab: Ability, any_crit: bool, crit_mass_trips: int,
+		is_perfect: bool) -> void:
+	# Charged Bolts (talent): there is no ceiling to sit at any more, so
+	# it pays for the stacks he is HOLDING — 5% of max Mana per 4 stacks
+	# (Batch AT). Checked BEFORE this cast's gain lands, so the number is
+	# what he was carrying when he pressed the button.
+	if attacker.second_resource_name == "Resonance" \
+			and attacker.charged_bolts_ranks > 0 \
+			and attacker.second_resource >= 4:
+		var cb_mana := maxi(int(round(attacker.max_resource * 0.01
+			* attacker.charged_bolts_ranks
+			* float(attacker.second_resource / 4))), 1)
+		attacker.resource = mini(attacker.resource + cb_mana,
+			attacker.max_resource)
+		attacker.float_text("+%d Mana" % cb_mana, Color(0.5, 0.7, 1.0))
+		_log("   → Talent: Charged Bolts — %s recovers %d Mana" % [
+			attacker.unit_name, cb_mana], "#b0a8e0")
+	# THE BUILD RATE, and every Resonance-lane node that moves it. Base
+	# is 1 per damaging cast, 2 on a crit; Attunement raises the crit
+	# figure, Harmonics the free basic, Resonant Core the first cast of
+	# each turn, Cascade every cast once he is 10 deep, and Critical
+	# Mass pays out its third-crit trips HERE rather than mid-loop.
+	#
+	# CRIT BUILDING IS ADDITIVE AND THIS IS ITS ONLY READ SITE (Batch
+	# AU §4): base 2, Attunement +1 = 3, Singularity +2 = 5 with both.
+	# NOT the higher of the two, and never summed at a second site.
+	# BATCH FK — THE RUNE OF THE OVERFLOW joins the crit term ADDITIVELY,
+	# which is this block's general rule (base 2, Attunement +1,
+	# Singularity +2) rather than an exception it would have to carve
+	# out. A crit builds three instead of two; with both nodes it builds
+	# six, and the card says "instead of two" because that is the base
+	# it moves.
+	var res_gain := (2 + attacker.rune_overflow + attacker.attunement_crit
+		+ attacker.singularity_crit_build) if any_crit else RESONANCE_PER_CAST
+	if ab.display_name == "Arcane Explosion" and attacker.harmonics_ranks > 0:
+		res_gain += attacker.harmonics_ranks
+	if attacker.resonant_core_ranks + attacker.rune_resonant_core_ranks > 0 \
+			and not attacker.res_cast_this_turn:
+		res_gain += attacker.resonant_core_ranks + attacker.rune_resonant_core_ranks
+	# CASCADE — the Resonance lane's thesis: the curve gets steeper the
+	# higher it already is.
+	if attacker.cascade_stacks > 0 and attacker.second_resource >= 10:
+		res_gain += attacker.cascade_stacks
+	if crit_mass_trips > 0 and attacker.critical_mass_stacks > 0:
+		res_gain += crit_mass_trips * attacker.critical_mass_stacks
+		_log("   → Talent: Critical Mass — the third crit detonates into Resonance",
+			"#b0a8e0")
+	# BATCH BO §5 — KINDLED MIND banks more than the base. ADDITIVE, like
+	# every other term in this block: its own grant on the base, so an
+	# ordinary cast reads exactly what the card promises and a CRIT
+	# still reads more, which is the general rule of the meter rather
+	# than an exception this ability would have to carve out.
+	if ab.display_name == "Kindled Mind":
+		res_gain += KINDLED_MIND_PERFECT_RESONANCE if is_perfect else KINDLED_MIND_RESONANCE
+	# BATCH IK §3b — REALITY FRACTURE's PERFECT BANKS THE ENGINE's GRANT A SECOND TIME. The
+	# Resonance a damaging cast builds — the `else 1` that opens this block, which every grade
+	# of every card is paid — is banked once more on this card's Perfect, so an Arcanist who
+	# Perfects it banks two where any other grade banks one. No new figure: the 1 is the
+	# engine's own, written again here, and nothing above it moved. A hero without the
+	# meter banks nothing, as his base cast does (`_gain_resonance` refuses him).
+	if ab.display_name == "Reality Fracture" and is_perfect:
+		res_gain += 1
+	if attacker.second_resource_name == "Resonance":
+		attacker.res_cast_this_turn = true
+	# BATCH FK — THE RUNE OF THE OVERTONE, and it is a DOUBLING of the
+	# whole term rather than a flat add: "every third cast builds
+	# double" has to compose with the crit that lands on it, or the
+	# rune would be worth less on the casts it is most likely to matter
+	# on. The counter is advanced at `_resolve`'s cost line — the one
+	# place every cast in the game passes — and is read here, so a cast
+	# that builds nothing still advances the count. That is the honest
+	# reading of "every third CAST" and it is what makes the rune
+	# predictable enough to play around.
+	if attacker.rune_overtone > 0 \
+			and attacker.second_resource_name == "Resonance" \
+			and attacker.overtone_casts % attacker.rune_overtone == 0:
+		res_gain *= 2
+		_log("   → Rune: the Overtone — every %d%s cast rings double (%d)" % [
+			attacker.rune_overtone, "rd" if attacker.rune_overtone == 3 \
+				else "th", res_gain], "#b0a8e0")
+	_gain_resonance(attacker, res_gain)
+
+
+# ---- the special path's three calls: what a `special`'s blow is paid, at the doors above ----
+# `_special_cast` is the cast `_resolve` hands its arm (set at the divert, put back after it). Exhortation and Pounce are
+# spent once a cast, at its first blow, as a strike spends them once a cast; Berserk doubles a damaging blow and its
+# Break, one charge a blow (an arm that lays Break alone, Breaking Darkness or Guard Change, is never doubled). `inferno_turns` is the fire an arm read before it spent any (Overburn's count); `dmg_type`
+# the type the arm deals, when its card names another (Harvest).
+func _special_raw(attacker: BattleUnit, ab: Ability, t: BattleUnit, raw: float,
+		inferno_turns: int = -1, dmg_type: String = "") -> float:
+	if raw <= 0.0 or t == null or _special_cast.is_empty():
+		return raw
+	var sc: Dictionary = _special_cast
+	if inferno_turns < 0:
+		inferno_turns = _total_burn_turns()
+	if dmg_type == "":
+		dmg_type = ab.dmg_type
+	if float(sc["exhort"]) < 0.0:
+		sc["exhort"] = _blow_exhort(attacker, ab, sc["is_counter"])
+		sc["opening"] = _blow_opening(attacker, ab, sc["is_counter"])
+		if float(sc["clarity"]) > 1.0:
+			_log("   → Rune: Clarity — %s casts at full Mana; its blows land %d%% harder" % [
+				attacker.unit_name, int(round(attacker.rune_clarity * 100.0))], "#8fc8e0")
+	sc["doubled"] = false
+	if attacker.berserk_strikes > 0 and not sc["is_counter"]:
+		attacker.berserk_strikes -= 1
+		_stamp_berserk_chip(attacker)
+		sc["doubled"] = true
+		raw *= 2.0
+		_log("Berserk: the blow lands TWICE (%d left)" % attacker.berserk_strikes, "#e05050")
+	raw = _blow_lead(attacker, ab, t, raw)
+	raw = _blow_marks(attacker, t, raw)
+	raw = _blow_spends(attacker, t, raw, sc["exhort"], sc["opening"], sc["clarity"],
+		sc["profligate"], inferno_turns)
+	raw = _blow_guard(attacker, ab, t, raw, dmg_type)
+	raw = _blow_ward(attacker, t, raw, sc["def_perfect"])
+	sc["blows"] = int(sc["blows"]) + 1
+	return raw
+
+
+func _special_bd(attacker: BattleUnit, ab: Ability, t: BattleUnit, pr: int) -> int:
+	if pr <= 0 or t == null or _special_cast.is_empty():
+		return pr
+	var sc: Dictionary = _special_cast
+	if bool(sc["doubled"]):
+		pr *= 2
+		sc["doubled"] = false
+	pr = _blow_bd(attacker, ab, t, pr, false, sc["def_perfect"])
+	sc["blows"] = int(sc["blows"]) + 1
+	return pr
+
+
+func _special_landed(attacker: BattleUnit, ab: Ability, t: BattleUnit, result: Dictionary,
+		pr: int) -> void:
+	if t == null:
+		return
+	_blow_spill(attacker, t, pr)
+	# Blood Communion and Tithe (`_blow_communion`) stay the strike loop's: their read site waits on the talent's own
+	# batch (`CLAUDE.md`, JG §1.3, the designer's), so a card's own blow does not widen it.
+	if bool(result.get("broke", false)):
+		await _blow_broke(attacker, t)
 
 
 # ---------- GLACIAL HOLD (Batch AS §1) — the Cryomancer's spine ----------
@@ -22889,6 +23086,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			_sfx("break", -6.0, 1.2)
 			for e in enemies.filter(func(en): return _pickable(en)):
 				_apply_status(e, "hysteria", -1, 0, 0, attacker)
+				_blow_old_gods(attacker, ab, e, "hysteria")
 			_message("%s unleashes MASS HYSTERIA!" % attacker.unit_name)
 			_log("%s: Mass Hysteria — the warband turns on itself next turn" % \
 				attacker.unit_name, "#c070e0")
@@ -23039,7 +23237,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# two abilities cannot drift about what "consuming Burn" means.
 			# What differs is that this one HITS FIRST and only then skims,
 			# which is why it carries base damage where Wildfire carries none.
-			var cf_inferno := _overburn_mult(attacker, _total_burn_turns())
+			# LI — Overburn is the shared door's now (`_blow_spends`): the fire standing before any is skimmed.
+			var cf_burn := _total_burn_turns()
 			var cf_take := CINDERFALL_PERFECT_TAKE if is_perfect else CINDERFALL_TAKE
 			var cf_binfo: Array = STATUS_INFO["burn"]
 			var cf_total := 0
@@ -23050,13 +23249,12 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					continue
 				# The wide hit: 20% of Attack on everything standing.
 				var cf_raw := 0.01 * ab.damage * attacker.attack * mult \
-					* cf_inferno * randf_range(0.9, 1.1)
-				var cf_res := float(foe.resists.get("fire", 0.0))
-				if attacker.avatar_flame > 0:
-					cf_res = 0.0
+					* randf_range(0.9, 1.1)
+				cf_raw = _special_raw(attacker, ab, foe, cf_raw, cf_burn)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				var cf_res := _blow_resist(attacker, foe, "fire")
 				cf_raw *= 1.0 - cf_res
 				var cf_final := maxi(int(round(cf_raw
-					* (1.0 - foe.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, foe)))), 1)
 				# The skim: 2 turns of Burn torn out for that much AGAIN.
 				var cf_st: Dictionary = foe.get_status("burn")
 				var cf_left: int = maxi(int(cf_st.get("turns", 0)), 0)
@@ -23070,9 +23268,11 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					cf_final *= CINDERFALL_SKIM_MULT
 					cf_turns += cf_spent
 				cf_final = _rootbound_precut(foe, cf_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var cf_hit: Dictionary = foe.take_hit(cf_final, ab.pressure)
+				var cf_pr := _special_bd(attacker, ab, foe, ab.pressure)
+				var cf_hit: Dictionary = foe.take_hit(cf_final, cf_pr)
 				_stat("dmg_hero_" + attacker.unit_name, cf_final)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, cf_pr)
+				await _special_landed(attacker, ab, foe, cf_hit, cf_pr)
 				cf_total += cf_final
 				foe.float_text("%d Cinderfall" % cf_final, Color(1.0, 0.5, 0.25))
 				if cf_hit.died:
@@ -23135,12 +23335,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				var wt_step := WINTERS_TOLL_PERFECT_PCT if is_perfect else ab.damage
 				var wt_raw := 0.01 * wt_step * maxi(held.hold_turns, 1) \
 					* attacker.attack * mult * randf_range(0.9, 1.1)
-				wt_raw *= 1.0 - float(held.resists.get("frost", 0.0))
+				wt_raw = _special_raw(attacker, ab, held, wt_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				wt_raw *= 1.0 - _blow_resist(attacker, held, "frost")
 				var wt_final := maxi(int(round(wt_raw
-					* (1.0 - held.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, held)))), 1)
 				wt_final = _rootbound_precut(held, wt_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var wt_res: Dictionary = held.take_hit(wt_final, ab.pressure)
+				var wt_pr := _special_bd(attacker, ab, held, ab.pressure)
+				var wt_res: Dictionary = held.take_hit(wt_final, wt_pr)
 				_stat("dmg_hero_" + attacker.unit_name, wt_final)
+				await _special_landed(attacker, ab, held, wt_res, wt_pr)
 				held.float_text("%d Winter's Toll" % wt_final, Color(0.65, 0.88, 1.0))
 				_log("%s: Winter's Toll — %s has been held %d turn%s and pays %d; the ice holds" % [
 					attacker.unit_name, held.unit_name, held.hold_turns,
@@ -23307,12 +23510,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					attacker.unit_name, "#e0a050")
 				var th_raw := 0.01 * ab.damage * attacker.attack * mult \
 					* randf_range(0.9, 1.1)
+				th_raw = _special_raw(attacker, ab, target, th_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
 				var th_final := maxi(int(round(th_raw
-					* (1.0 - target.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 				th_final = _rootbound_precut(target, th_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var th_hit: Dictionary = target.take_hit(th_final, ab.pressure)
+				var th_pr := _special_bd(attacker, ab, target, ab.pressure)
+				var th_hit: Dictionary = target.take_hit(th_final, th_pr)
 				_stat("dmg_hero_" + attacker.unit_name, th_final)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, th_pr)
+				await _special_landed(attacker, ab, target, th_hit, th_pr)
 				target.float_text("%d" % th_final, Color(0.95, 0.85, 0.5))
 				if th_hit.died:
 					_stat("enemy_deaths")
@@ -23523,23 +23729,20 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				if not target.dead:
 					var gr_raw := 0.01 * gr_step * (gr_had / GUT_RIP_STEP) \
 						* attacker.attack * mult * randf_range(0.9, 1.1)
+					gr_raw = _special_raw(attacker, ab, target, gr_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
 					var gr_final := maxi(int(round(gr_raw
-						* (1.0 - target.effective_armor()))), 1) if gr_had > 0 else 0
+						* (1.0 - _blow_armor(attacker, ab, target)))), 1) if gr_had > 0 else 0
 					gr_final = _rootbound_precut(target, gr_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-					var gr_res: Dictionary = target.take_hit(gr_final, ab.pressure)
+					var gr_pr := _special_bd(attacker, ab, target, ab.pressure)
+					var gr_res: Dictionary = target.take_hit(gr_final, gr_pr)
 					if gr_final > 0:
 						_stat("dmg_hero_" + attacker.unit_name, gr_final)
 						target.float_text("%d Gut Rip" % gr_final,
 							Color(0.9, 0.25, 0.3))
-					_stat_bd(attacker, ab.pressure)
+					_stat_bd(attacker, gr_pr)
 					_log("   → Gut Rip: %d buildup consumed, %d damage and %d BD" % [
 						gr_had, gr_final, int(gr_res["bd"])], "#e07070")
-					if gr_res["broke"]:
-						_stat("breaks_on_enemies")
-						_sfx("break", -3.0)
-						_message("%s BREAKS!" % target.unit_name)
-						_log("!! %s BREAKS" % target.unit_name, "#c070e0")
-						await _break_impact()
+					await _special_landed(attacker, ab, target, gr_res, gr_pr)
 					if gr_res.died:
 						_stat("enemy_deaths")
 						_sfx("death", -4.0)
@@ -23675,22 +23878,18 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 						break
 					var ps_raw := 0.01 * ps_pct * attacker.attack * mult \
 						* randf_range(0.9, 1.1)
-					# The bypass reads the status the same way every other attack
-					# does, so the Defensive branch's own cut proves the clause.
-					var ps_armor := 0.0 if attacker.has_status("open_guard") \
-						else target.effective_armor()
+					ps_raw = _special_raw(attacker, ab, target, ps_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+					# The bypass is the shared armor door's (`_blow_armor`), the one every strike
+					# reads, so the Defensive branch's own cut proves the clause.
+					var ps_armor := _blow_armor(attacker, ab, target)
 					var ps_final := maxi(int(round(ps_raw * (1.0 - ps_armor))), 1)
 					ps_final = _rootbound_precut(target, ps_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-					var ps_res: Dictionary = target.take_hit(ps_final, ps_bd)
+					var ps_pr := _special_bd(attacker, ab, target, ps_bd)
+					var ps_res: Dictionary = target.take_hit(ps_final, ps_pr)
 					_stat("dmg_hero_" + attacker.unit_name, ps_final)
-					_stat_bd(attacker, ps_bd)
+					_stat_bd(attacker, ps_pr)
 					target.float_text("%d" % ps_final, Color(0.65, 0.88, 1.0))
-					if ps_res["broke"]:
-						_stat("breaks_on_enemies")
-						_sfx("break", -3.0)
-						_message("%s BREAKS!" % target.unit_name)
-						_log("!! %s BREAKS" % target.unit_name, "#c070e0")
-						await _break_impact()
+					await _special_landed(attacker, ab, target, ps_res, ps_pr)
 					if ps_res.died:
 						_stat("enemy_deaths")
 						_sfx("death", -4.0)
@@ -23718,20 +23917,17 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					var ft_pct := FEINT_PERFECT_PCT if is_perfect else FEINT_STRIKE_PCT
 					var ft_raw := 0.01 * ft_pct * attacker.attack * mult \
 						* randf_range(0.9, 1.1)
+					ft_raw = _special_raw(attacker, ab, target, ft_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
 					var ft_final := maxi(int(round(ft_raw
-						* (1.0 - target.effective_armor()))), 1)
+						* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 					ft_final = _rootbound_precut(target, ft_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-					var ft_res: Dictionary = target.take_hit(ft_final, FEINT_BD)
+					var ft_pr := _special_bd(attacker, ab, target, FEINT_BD)
+					var ft_res: Dictionary = target.take_hit(ft_final, ft_pr)
 					_stat("dmg_hero_" + attacker.unit_name, ft_final)
-					_stat_bd(attacker, FEINT_BD)
+					_stat_bd(attacker, ft_pr)
 					target.float_text("%d" % ft_final, Color(0.65, 0.88, 1.0))
 					_message("%s sells an opening!" % attacker.unit_name)
-					if ft_res["broke"]:
-						_stat("breaks_on_enemies")
-						_sfx("break", -3.0)
-						_message("%s BREAKS!" % target.unit_name)
-						_log("!! %s BREAKS" % target.unit_name, "#c070e0")
-						await _break_impact()
+					await _special_landed(attacker, ab, target, ft_res, ft_pr)
 					if ft_res.died:
 						_stat("enemy_deaths")
 						_sfx("death", -4.0)
@@ -23883,35 +24079,32 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# silently stop feeding the card — the class of bug that fails no
 			# test and reads as the ability merely being weak.
 			#
-			# The damage is dealt DIRECTLY rather than through the attack
-			# pipeline because it is not a percentage of Attack: routing a
-			# health-scaled blow through `raw` would multiply it by every
-			# Attack-side term in the game. Armor still applies, and the Break
-			# rides `ab.pressure` so it books through the ordinary ledger.
+			# The base is the arm's own because it is not a percentage of Attack:
+			# no Attack term ever touches it. Since LI the blow is paid the
+			# shared door's terms (`_special_raw`), which multiply what lands and
+			# add no Attack. Armor applies, and the Break rides `ab.pressure`
+			# through the shared Break terms and the ordinary ledger.
 			if target != null and not target.dead:
 				var ss_pct := SHIELD_SLAM_PERFECT_PCT if is_perfect \
 					else SHIELD_SLAM_PCT
 				var ss_raw := attacker.max_hp * ss_pct * mult \
 					* randf_range(0.9, 1.1)
+				ss_raw = _special_raw(attacker, ab, target, ss_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
 				var ss_final := maxi(int(round(ss_raw
-					* (1.0 - target.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 				ss_final = _rootbound_precut(target, ss_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var ss_res: Dictionary = target.take_hit(ss_final, ab.pressure)
+				var ss_pr := _special_bd(attacker, ab, target, ab.pressure)
+				var ss_res: Dictionary = target.take_hit(ss_final, ss_pr)
 				_stat("dmg_hero_" + attacker.unit_name, ss_final)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, ss_pr)
 				target.float_text("%d" % ss_final, Color(0.75, 0.82, 0.95))
 				_sfx("break", -5.0, 0.8)
 				_message("%s puts the shield through them!" % attacker.unit_name)
 				_log("%s: Shield Slam — %d damage (%d%% of his %d maximum health) and %d BD%s" % [
 					attacker.unit_name, ss_final, int(round(ss_pct * 100.0)),
-					attacker.max_hp, ab.pressure,
+					attacker.max_hp, ss_pr,
 					" [PERFECT]" if is_perfect else ""], "#8c9cc8")
-				if ss_res["broke"]:
-					_stat("breaks_on_enemies")
-					_sfx("break", -3.0)
-					_message("%s BREAKS!" % target.unit_name)
-					_log("!! %s BREAKS" % target.unit_name, "#c070e0")
-					await _break_impact()
+				await _special_landed(attacker, ab, target, ss_res, ss_pr)
 				if ss_res.died:
 					_stat("enemy_deaths")
 					_sfx("death", -4.0)
@@ -24165,7 +24358,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 		"wheeling_cut":
 			# AXIS: the blade goes round, and the guard decides what he comes up
 			# holding. **THE SWEEP ITSELF IS NOT HERE** — the card carries `aoe`
-			# with real `damage` and `pressure`, so the strike pipeline has
+			# with real `damage` and `pressure` and is `Ability.STRIKES_FIRST`'s,
+			# so `_resolve` runs the strike pipeline before this handler and it has
 			# already hit every enemy by the time this runs, with the crit, the
 			# armour read, the variance roll, Overwhelm, Off Balance and
 			# Whetstone all applied. This handler only GRANTS and FLIPS, which
@@ -24832,14 +25026,17 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					continue
 				var kf_raw := 0.01 * ab.damage * attacker.attack * mult \
 					* randf_range(0.9, 1.1)
-				var kf_res := float(foe.resists.get("frost", 0.0))
+				kf_raw = _special_raw(attacker, ab, foe, kf_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				var kf_res := _blow_resist(attacker, foe, "frost")
 				kf_raw *= 1.0 - kf_res
 				var kf_final := maxi(int(round(kf_raw
-					* (1.0 - foe.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, foe)))), 1)
 				kf_final = _rootbound_precut(foe, kf_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var kf_hit: Dictionary = foe.take_hit(kf_final, ab.pressure)
+				var kf_pr := _special_bd(attacker, ab, foe, ab.pressure)
+				var kf_hit: Dictionary = foe.take_hit(kf_final, kf_pr)
 				_stat("dmg_hero_" + attacker.unit_name, kf_final)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, kf_pr)
+				await _special_landed(attacker, ab, foe, kf_hit, kf_pr)
 				kf_total += kf_final
 				kf_n += 1
 				foe.float_text("%d Killing Frost" % kf_final,
@@ -24998,7 +25195,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# since: THIS cast is not paid for the turns it is about to destroy,
 			# and every later one is correctly paid for what is left.
 			if target != null and not target.dead:
-				var pw_inferno := _overburn_mult(attacker, _total_burn_turns())
+				# LI — Overburn is the shared door's now (`_blow_spends`): the fire standing before this one is taken.
+				var pw_burn := _total_burn_turns()
 				var pw_st: Dictionary = target.get_status("burn")
 				var pw_turns: int = maxi(int(pw_st.get("turns", 0)), 0)
 				target.remove_status("burn")
@@ -25011,16 +25209,17 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 						break
 					var pw_mark: BattleUnit = pw_pool.pick_random()
 					var pw_raw := 0.01 * pw_pct * attacker.attack * mult \
-						* pw_inferno * randf_range(0.9, 1.1)
-					var pw_res := float(pw_mark.resists.get("fire", 0.0))
-					if attacker.avatar_flame > 0 and pw_res > 0.0:
-						pw_res = 0.0
+						* randf_range(0.9, 1.1)
+					pw_raw = _special_raw(attacker, ab, pw_mark, pw_raw, pw_burn)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+					var pw_res := _blow_resist(attacker, pw_mark, "fire")
 					pw_raw *= 1.0 - pw_res
 					var pw_final := maxi(int(round(pw_raw
-						* (1.0 - pw_mark.effective_armor()))), 1)
+						* (1.0 - _blow_armor(attacker, ab, pw_mark)))), 1)
 					pw_final = _rootbound_precut(pw_mark, pw_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-					var pw_hit: Dictionary = pw_mark.take_hit(pw_final, ab.pressure)
+					var pw_pr := _special_bd(attacker, ab, pw_mark, ab.pressure)
+					var pw_hit: Dictionary = pw_mark.take_hit(pw_final, pw_pr)
 					_stat("dmg_hero_" + attacker.unit_name, pw_final)
+					await _special_landed(attacker, ab, pw_mark, pw_hit, pw_pr)
 					pw_total += pw_final
 					pw_mark.float_text("%d Pyre Wake" % pw_final,
 						Color(1.0, 0.55, 0.25))
@@ -25460,12 +25659,14 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				# not amplify itself. The mark is what the party's NEXT blows
 				# read; a self-amplifying opener would make the headline number
 				# depend on the order of two lines in this function.
-				var an_hit: Dictionary = target.take_hit(0, ab.pressure)
-				_stat_bd(attacker, ab.pressure)
+				var an_pr := _special_bd(attacker, ab, target, ab.pressure)
+				var an_hit: Dictionary = target.take_hit(0, an_pr)
+				_stat_bd(attacker, an_pr)
 				target.float_text("+%d BD" % an_hit.get("bd", 0),
 					Color(0.80, 0.35, 0.70))
 				_apply_status(target, "breaking_darkness", an_turns,
 					BREAKING_DARKNESS_BD_PCT, 0, attacker)
+				_blow_old_gods(attacker, ab, target, "breaking_darkness")
 				_sfx("break", -8.0, 0.7)
 				_message("%s breaks the dark over %s" % [attacker.unit_name,
 					target.unit_name])
@@ -25473,11 +25674,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					attacker.unit_name, target.unit_name, an_hit.get("bd", 0),
 					BREAKING_DARKNESS_BD_PCT, _laid_words(target, an_turns),
 					" [PERFECT]" if is_perfect else ""], "#a050b0")
-				if an_hit.broke:
-					_sfx("break", -4.0)
-					_message("%s BREAKS!" % target.unit_name)
-					_log("!! %s BREAKS (Breaking Darkness)" % target.unit_name,
-						"#c070e0")
+				await _special_landed(attacker, ab, target, an_hit, an_pr)
 		"requiem":
 			var rq_stacks: int = 0 if target == null else target.status_stacks("ruin")
 			if target == null or target.dead or rq_stacks <= 0:
@@ -25500,15 +25697,18 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				target.weight_of_ruin = 0
 				var rq_raw := rq_per * rq_stacks * attacker.attack * mult \
 					* randf_range(0.9, 1.1)
-				rq_raw *= 1.0 - float(target.resists.get("shadow", 0.0))
+				rq_raw = _special_raw(attacker, ab, target, rq_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				rq_raw *= 1.0 - _blow_resist(attacker, target, "shadow")
 				var rq_final := maxi(int(round(rq_raw
-					* (1.0 - target.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 				# BATCH IC §2 — what lands is what is booked, floated and printed; the mending is
 				# paid off the stacks sung out, not off the blow, so it is untouched.
 				var rq_land := _landed(target, rq_final)
-				var rq_hit: Dictionary = target.take_hit(rq_final, ab.pressure)
+				var rq_pr := _special_bd(attacker, ab, target, ab.pressure)
+				var rq_hit: Dictionary = target.take_hit(rq_final, rq_pr)
 				_stat("dmg_hero_" + attacker.unit_name, rq_land)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, rq_pr)
+				await _special_landed(attacker, ab, target, rq_hit, rq_pr)
 				if rq_land > 0:
 					target.float_text("%d" % rq_land, Color(0.75, 0.45, 0.85))
 				var rq_share := maxi(int(round(attacker.max_hp * REQUIEM_HEAL_PCT
@@ -25557,6 +25757,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 				# for what it was worth when it was named.
 				_apply_status(target, "penance", pn_turns,
 					int(round(PENANCE_MIRROR * 100.0)), 0, attacker)
+				_blow_old_gods(attacker, ab, target, "penance")
 				_sfx("break", -9.0, 0.6)
 				_message("%s sets %s to penance" % [attacker.unit_name,
 					target.unit_name])
@@ -25732,13 +25933,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 						continue
 					var cu_raw := cu_pct * attacker.attack * cu_n \
 						* randf_range(0.9, 1.1)
-					cu_raw *= 1.0 - float(cu_e.resists.get("nature", 0.0))
+					cu_raw = _special_raw(attacker, ab, cu_e, cu_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+					cu_raw *= 1.0 - _blow_resist(attacker, cu_e, "nature")
 					var cu_final: int = maxi(int(round(cu_raw \
-						* (1.0 - cu_e.effective_armor()))), 1)
+						* (1.0 - _blow_armor(attacker, ab, cu_e)))), 1)
 					cu_final = _rootbound_precut(cu_e, cu_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
 					var cu_res: Dictionary = cu_e.take_hit(cu_final, 0)
 					cu_e.float_text("%d Cull" % cu_final, Color(0.45, 0.8, 0.3))
 					_stat("dmg_hero_" + attacker.unit_name, cu_final)
+					await _special_landed(attacker, ab, cu_e, cu_res, 0)
 					if cu_res.died:
 						_stat("enemy_deaths")
 						_sfx("death", -4.0)
@@ -25969,12 +26172,14 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					var hv_pct := 0.12 + HARVEST_ALLY_BONUS * (
 						float(hv_ally) / float(hv_n) if hv_n > 0 else 0.0)
 					var hv_raw := hv_pct * attacker.attack * hv_n * randf_range(0.9, 1.1)
-					hv_raw *= 1.0 - float(target.resists.get("nature", 0.0))
+					hv_raw = _special_raw(attacker, ab, target, hv_raw, -1, "nature")  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+					hv_raw *= 1.0 - _blow_resist(attacker, target, "nature")
 					var hv_final := maxi(int(round(hv_raw \
-						* (1.0 - target.effective_armor()))), 1)
+						* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 					hv_final = _rootbound_precut(target, hv_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
 					var hv_res: Dictionary = target.take_hit(hv_final, 0)
 					target.float_text("%d Harvest" % hv_final, Color(0.45, 0.8, 0.3))
+					await _special_landed(attacker, ab, target, hv_res, 0)
 					var hv_heal: int = attacker.heal_amount(
 						int(hv_final * (1.5 if is_perfect else 1.0)))
 					attacker.float_text("+%d" % hv_heal, Color(0.4, 0.9, 0.45))
@@ -26382,27 +26587,15 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					gc_marks = [gc_mark]
 			var gc_bd_txt := ""
 			for gc_hit in gc_marks:
-				var gc_res: Dictionary = gc_hit.take_hit(0, gc_bd)
-				_stat_bd(attacker, gc_bd)
+				var gc_pr := _special_bd(attacker, ab, gc_hit, gc_bd)
+				var gc_res: Dictionary = gc_hit.take_hit(0, gc_pr)
+				_stat_bd(attacker, gc_pr)
 				gc_hit.float_text("+%d BD" % int(gc_res["bd"]), Color(0.8, 0.35, 1.0))
 				gc_bd_txt += "%s %d BD to %s" % [";" if gc_bd_txt == "" else ",",
 					int(gc_res["bd"]), gc_hit.unit_name]
-				if gc_res["broke"]:
-					_stat("breaks_on_enemies")
-					_sfx("break", -3.0)
-					_message("%s BREAKS!" % gc_hit.unit_name)
-					_log("!! %s BREAKS" % gc_hit.unit_name, "#c070e0")
-					await _break_impact()
-					# No Quarter pays on this Break too — the swap that lands
-					# the final Break refunds its own Overpower.
-					if attacker.no_quarter_ranks > 0:
-						var gc_nq := 45 * attacker.no_quarter_ranks
-						attacker.resource = mini(attacker.resource + gc_nq,
-							attacker.max_resource)
-						attacker.refresh_bars()
-						attacker.float_text("+%d Rage" % gc_nq, Color(1.0, 0.5, 0.4))
-						_log("   → Talent: Breaking an Enemy Refuels You — the Break grants %s +%d Rage" % [
-							attacker.unit_name, gc_nq], "#b0a8e0")
+				# The Break moment is the shared door's (`_blow_broke`), No Quarter's refuel
+				# with it — the swap that lands the final Break refunds its own Overpower.
+				await _special_landed(attacker, ab, gc_hit, gc_res, gc_pr)
 			# The perfect's parry spike. SWORDSMANSHIP (and the Still Wrist
 			# rune, which pays into the same field) raises the GRANT itself
 			# rather than adding a second number at the roll, so the chip's
@@ -26649,6 +26842,7 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 		"umbral_sigil":
 			_sfx("break", -10.0, 0.7)
 			_apply_status(target, "umbral_sigil", 4, 0, 0, attacker)
+			_blow_old_gods(attacker, ab, target, "umbral_sigil")
 			_message("%s brands %s!" % [attacker.unit_name, target.unit_name])
 			_log("%s: Umbral Sigil on %s — its warband shares its pain" % [
 				attacker.unit_name, target.unit_name], "#c070e0")
@@ -26886,7 +27080,8 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# left simply loses its Burn. The Overburn read is taken BEFORE any
 			# of it is spent, so the cast that empties the field is still paid
 			# for the field it emptied — only later turns see the ash.
-			var wf_inferno := _overburn_mult(attacker, _total_burn_turns())
+			# LI — Overburn is the shared door's now (`_blow_spends`): the fire standing before any is spent.
+			var wf_burn := _total_burn_turns()
 			var wf_take := 2 if is_perfect else 1
 			var wf_binfo: Array = STATUS_INFO["burn"]
 			# Wildfire Spread: the unburnt catch BEFORE the drag begins, so
@@ -26922,18 +27117,19 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					foe.update_status("burn", wf_binfo[1], wf_binfo[3], -1,
 						wf_left - wf_spent)
 				var wf_raw := 0.18 * wf_spent * attacker.attack * mult \
-					* wf_inferno * randf_range(0.9, 1.1)
-				# Avatar of Flame burns through fire resistance here too.
-				var wf_res := float(foe.resists.get("fire", 0.0))
-				if attacker.avatar_flame > 0:
-					wf_res = 0.0
+					* randf_range(0.9, 1.1)
+				wf_raw = _special_raw(attacker, ab, foe, wf_raw, wf_burn)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				# Avatar of Flame burns through fire resistance here too, at the shared door.
+				var wf_res := _blow_resist(attacker, foe, "fire")
 				wf_raw *= 1.0 - wf_res
 				var wf_final := maxi(int(round(wf_raw \
-					* (1.0 - foe.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, foe)))), 1)
 				wf_final = _rootbound_precut(foe, wf_final)  # BATCH KE §1 — cut before this site prints and books (`_rootbound_precut`)
-				var wf_hit: Dictionary = foe.take_hit(wf_final, ab.pressure)
+				var wf_pr := _special_bd(attacker, ab, foe, ab.pressure)
+				var wf_hit: Dictionary = foe.take_hit(wf_final, wf_pr)
 				_stat("dmg_hero_" + attacker.unit_name, wf_final)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, wf_pr)
+				await _special_landed(attacker, ab, foe, wf_hit, wf_pr)
 				wf_struck += 1
 				wf_total += wf_final
 				wf_turns += wf_spent
@@ -27411,14 +27607,17 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 					attacker.unit_name, "#909090")
 			else:
 				var rp_raw := rp_healed * rp_share * mult * randf_range(0.9, 1.1)
-				rp_raw *= 1.0 - float(target.resists.get("holy", 0.0))
+				rp_raw = _special_raw(attacker, ab, target, rp_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+				rp_raw *= 1.0 - _blow_resist(attacker, target, "holy")
 				var rp_final := maxi(int(round(rp_raw
-					* (1.0 - target.effective_armor()))), 1)
+					* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 				# BATCH IC §2 — what lands is what is booked, floated and printed.
 				var rp_land := _landed(target, rp_final)
-				var rp_hit: Dictionary = target.take_hit(rp_final, ab.pressure)
+				var rp_pr := _special_bd(attacker, ab, target, ab.pressure)
+				var rp_hit: Dictionary = target.take_hit(rp_final, rp_pr)
 				_stat("dmg_hero_" + attacker.unit_name, rp_land)
-				_stat_bd(attacker, ab.pressure)
+				_stat_bd(attacker, rp_pr)
+				await _special_landed(attacker, ab, target, rp_hit, rp_pr)
 				if rp_land > 0:
 					target.float_text("%d" % rp_land, Color(0.98, 0.90, 0.55))
 				_sfx("crit", -7.0, 1.2)
@@ -27543,15 +27742,18 @@ func _resolve_special(attacker: BattleUnit, ab: Ability, target: BattleUnit,
 			# door — and ON CAST, off `su_final`, never per tick.
 			var su_raw := 0.01 * ab.damage * attacker.attack * mult \
 				* randf_range(0.9, 1.1)
-			su_raw *= 1.0 - float(target.resists.get("shadow", 0.0))
+			su_raw = _special_raw(attacker, ab, target, su_raw)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
+			su_raw *= 1.0 - _blow_resist(attacker, target, "shadow")
 			var su_final := maxi(int(round(su_raw
-				* (1.0 - target.effective_armor()))), 1)
+				* (1.0 - _blow_armor(attacker, ab, target)))), 1)
 			# BATCH IC §2 — THE HEAL IS THE WHOLE OF WHAT LANDED, and a blow the vow refuses
 			# landed nothing: it heals nothing and prints no figure.
 			var su_land := _landed(target, su_final)
-			var su_hit: Dictionary = target.take_hit(su_final, ab.pressure)
+			var su_pr := _special_bd(attacker, ab, target, ab.pressure)
+			var su_hit: Dictionary = target.take_hit(su_final, su_pr)
 			_stat("dmg_hero_" + attacker.unit_name, su_land)
-			_stat_bd(attacker, ab.pressure)
+			_stat_bd(attacker, su_pr)
+			await _special_landed(attacker, ab, target, su_hit, su_pr)
 			var su_got := 0
 			if su_land > 0:
 				target.float_text("%d" % su_land, Color(0.75, 0.45, 0.85))

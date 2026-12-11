@@ -1113,7 +1113,7 @@ func _live_warrior_tools() -> void:
 	# IT RIDES BATTLE SHOUT'S OWN READ SITE, so the two compose rather than one
 	# winning — asserted at the site, because that is where it is decidable.
 	var battle_src := _src("res://scripts/battle.gd")
-	ok(battle_src.contains('if attacker.has_status("warcry"):\n\t\t\t\traw *= 1.0 + attacker.status_power("warcry") / 100.0'),
+	ok(battle_src.contains('if attacker.has_status("warcry"):\n\t\traw *= 1.0 + attacker.status_power("warcry") / 100.0'),  # LI: in `_blow_guard`
 		"§3: Warcry is read one line below Battle Shout, off the status's power")
 	await _drop(scene)
 

@@ -2,17 +2,17 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2601,
-  "source": 1541,
+  "total": 2604,
+  "source": 1544,
   "other": 390,
   "document": 670
  },
  "floor": {
-  "pins": 2601
+  "pins": 2604
  },
  "falls": [],
  "source_residency": {
-  "code": 968,
+  "code": 971,
   "narrow": 50,
   "absent": 336,
   "runtime": 122,
@@ -16336,7 +16336,7 @@
    "s": "test_batch_au.gd",
    "fn": "_source_audit",
    "h": "scripts/battle.gd",
-   "n": "attacker.attunement_crit\n\t\t\t\t+ attacker.singularity_crit_build",
+   "n": "attacker.attunement_crit\n\t\t+ attacker.singularity_crit_build",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -25593,7 +25593,7 @@
    "s": "test_batch_br.gd",
    "fn": "_live_warrior_tools",
    "h": "scripts/battle.gd",
-   "n": "if attacker.has_status(\"warcry\"):\n\t\t\t\traw *= 1.0 + attacker.status_power(\"warcry\") / 100.0",
+   "n": "if attacker.has_status(\"warcry\"):\n\t\traw *= 1.0 + attacker.status_power(\"warcry\") / 100.0",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -27750,7 +27750,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_cb.gd#637",
+   "g": "test_batch_cb.gd#641",
    "expr": "n"
   },
   {
@@ -27762,7 +27762,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_cb.gd#644",
+   "g": "test_batch_cb.gd#648",
    "expr": "said"
   },
   {
@@ -27774,7 +27774,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_cb.gd#649",
+   "g": "test_batch_cb.gd#653",
    "expr": "depth_line"
   },
   {
@@ -27786,7 +27786,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#654"
+   "g": "test_batch_cb.gd#658"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27797,7 +27797,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#656"
+   "g": "test_batch_cb.gd#660"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27808,7 +27808,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#660"
+   "g": "test_batch_cb.gd#664"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27819,7 +27819,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#652"
+   "g": "test_batch_cb.gd#656"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27830,7 +27830,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#650"
+   "g": "test_batch_cb.gd#654"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27841,7 +27841,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cb.gd#651"
+   "g": "test_batch_cb.gd#655"
   },
   {
    "s": "test_batch_cb.gd",
@@ -27946,6 +27946,17 @@
    "s": "test_batch_cb.gd",
    "fn": "_two_bypass_doors",
    "h": "scripts/battle.gd",
+   "n": "\nfunc ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "stripped",
+   "g": "test_batch_cb.gd#183"
+  },
+  {
+   "s": "test_batch_cb.gd",
+   "fn": "_two_bypass_doors",
+   "h": "scripts/battle.gd",
    "n": "effective_armor = 0.0",
    "p": "+",
    "r": "code",
@@ -27958,6 +27969,28 @@
    "fn": "_two_bypass_doors",
    "h": "scripts/battle.gd",
    "n": "effective_armor = 0.0",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "slice",
+   "g": "test_batch_cb.gd#186"
+  },
+  {
+   "s": "test_batch_cb.gd",
+   "fn": "_two_bypass_doors",
+   "h": "scripts/battle.gd",
+   "n": "func _blow_armor(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "stripped",
+   "g": "test_batch_cb.gd#184"
+  },
+  {
+   "s": "test_batch_cb.gd",
+   "fn": "_two_bypass_doors",
+   "h": "scripts/battle.gd",
+   "n": "func _resolve(",
    "p": "+",
    "r": "code",
    "k": "literal",

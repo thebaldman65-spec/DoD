@@ -597,6 +597,8 @@ func _s9_live() -> void:
 		if not e.dead and e != foes[0]:
 			other = e
 	ok(other != null, "a second enemy stands for the breadth branch")
+	# LI: Wheeling Cut strikes every enemy now, so the Lunge's target is set whole and stands through both branches.
+	(foes[0] as BattleUnit).hp = (foes[0] as BattleUnit).max_hp
 	if other != null:
 		# AGGRESSIVE: depth. The OTHER enemy's meter must not move.
 		sm.stance = "aggressive"

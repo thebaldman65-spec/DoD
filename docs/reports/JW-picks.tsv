@@ -104,10 +104,10 @@ scripts/battle.gd	10751	_resolve	seek_bodies = enemies.filter(	P	Rune of Seeking
 scripts/battle.gd	10842	_resolve	var live_pool: Array = enemies.filter(func(t): return _pickable(t)) \	P	Random-hit shard pool, re-picked every hit (hero side; enemy uses `_hero_side()`). EDIT: `enemies.filter(func(t): return _pickable(t)) \` (an empty pool already breaks the loop).
 scripts/battle.gd	11922	_resolve	det_pool = enemies.filter(func(e): return _pickable(e))	P	Detonation under Cataclysm empties EVERY burning bank. EDIT: `det_pool = enemies.filter(func(e): return _pickable(e))`.
 scripts/battle.gd	11924	_resolve	det_pool = [strike_target] + _adjacent_enemies(strike_target)	P	Detonation under Total Commitment: target plus neighbours. NO EDIT HERE: `_adjacent_enemies` (9952/9954).
-scripts/battle.gd	12190	_resolve	for e in enemies:	C	Sea of Flame: counts lit bodies for a damage multiplier.
-scripts/battle.gd	12390	_resolve	var bm_wounded := enemies.filter(func(en): return not en.dead and en.hp < en.max_hp * 0.35).size()	C	Pack Bond (Canis): counts wounded bodies for a damage multiplier.
-scripts/battle.gd	12976	_resolve	for foe in enemies:	R	Crushing Blows: sums bleed buildup across living enemies for armor pen.
-scripts/battle.gd	13352	_resolve	var lw_pool := enemies.filter(	P	Rune of the Long Watch: Break carried to the lowest-hp other body. EDIT on 13174: `func(e): return _pickable(e) and e != strike_target)`.
+scripts/battle.gd	12190	_blow_guard	for e in enemies:	C	Sea of Flame: counts lit bodies for a damage multiplier.
+scripts/battle.gd	12390	_blow_guard	var bm_wounded := enemies.filter(func(en): return not en.dead and en.hp < en.max_hp * 0.35).size()	C	Pack Bond (Canis): counts wounded bodies for a damage multiplier.
+scripts/battle.gd	12976	_blow_armor	for foe in enemies:	R	Crushing Blows: sums bleed buildup across living enemies for armor pen.
+scripts/battle.gd	13352	_blow_spill	var lw_pool := enemies.filter(	P	Rune of the Long Watch: Break carried to the lowest-hp other body. EDIT on 13174: `func(e): return _pickable(e) and e != strike_target)`.
 scripts/battle.gd	13461	_resolve	var ok_pool := enemies.filter(	P	Overkill: the excess carries to the lowest-hp other body. EDIT on 13283: `func(e): return _pickable(e) and e != strike_target)`.
 scripts/battle.gd	13617	_resolve	var rift_pool := enemies.filter(func(e): return _pickable(e))	P	Temporal Rift: the crit's echo lands on a random living enemy. EDIT: `enemies.filter(func(e): return _pickable(e))`.
 scripts/battle.gd	13721	_resolve	for ow_e in enemies:	P	Rune of the Open Wound: Shadowrend marks EVERY other enemy. EDIT on 13543: `if not _pickable(ow_e) or ow_e == strike_target:`.

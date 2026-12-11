@@ -166,7 +166,7 @@ inside it breaks that promise.
   paying, no delay charged) and the body then acts as declared; one rides a declaration, so one a turn — **the pool buys health at one
   Malice a point** (a Raise costs the health it stands a body up with, `_raise_figure`) **and everything else flat** (a Rally
   `MALICE_RALLY_PRICE`, an Entrench `MALICE_ENTRENCH_PRICE`, an Overrun `MALICE_OVERRUN_PRICE`) — so a declared spend sets its price aside as a heal does (`_malice_free`
-  reads the rider), and its arm in `_resolve_special` pays. **A Rally is read in the strike loop and nowhere a heal passes; an Entrench at `effective_armor()`,
+  reads the rider), and its arm in `_resolve_special` pays. **A Rally is read in the shared door (`_blow_lead`, the door's first multiplying piece) and nowhere a heal passes; an Entrench at `effective_armor()`,
   the one door**; a Raise is `revive`, once a body a fight, the body down un-Broken (JD §3) and its first turn a basic
   swing after it rises. **A spend is never the declared action, so `_revalidate_intent` never meets one**; a Raise's own body is
   asked still down and unraised when it is bought, and an Overrun's still down and of the warband, its caller not yet called
@@ -347,7 +347,8 @@ A new damage source goes through one of the two functions; a new direct cost cal
     designer's).** `recoil = maxi(round(total_dealt × pct), 1)` bills 1 to an attack that dealt nothing — a blocked
     one, an absolute parry, a blow the vow refused — so a bargain's cost cannot be dodged by dealing nothing; **an
     exception list on a bargain's cost is how a bargain stops meaning anything**, and none is written. Only an attack that
-    reaches the strike loop pays it: a single-target miss does not, and a card resolved as a `special` never recoils.
+    reaches the strike loop pays it: a single-target miss does not, and a card resolved as a `special` never recoils unless it strikes first
+    (`Ability.STRIKES_FIRST`: Wheeling Cut, since LI).
     Mirrorbound's card says the floor and both sides since ID §4.
   **A NEW DAMAGE SITE SAYS WHOSE FRAME IT DEALS UNDER**: `check_hy` §6 holds the census of every function
   that deals damage, reds on one it does not know, and reds on a borrowed frame the function that borrowed it

@@ -82,6 +82,7 @@ const DAMAGE_FUNCS := {
 	"battle.gd::_ward_detonate": "BORROWS",
 	"battle.gd::_burning_ground_tick": "OWN — at the Cleric's turn start",
 	"battle.gd::_resolve_special": "ACTION",
+	"battle.gd::_blow_spill": "BREAK — the Long Watch's carry, a Break with no health, under the frame of the blow that carried it (LI)",
 	"battle.gd::_ghost_hit": "ACTION — a companion's work is its hunter's",
 	"battle.gd::_companion_hit": "ACTION — a companion's work is its hunter's",
 	"battle.gd::_forest_bite": "BORROWS (HY §1c; no writer of its field since FX)",

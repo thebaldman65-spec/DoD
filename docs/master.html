@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-10 (Batch LH &mdash; the rune and engine text fixes)</b></p>
+<p align="right"><b>Last updated: 2026-12-10 (Batch LI &mdash; a card's own rule paid in full)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -756,8 +756,9 @@ multiplier on top of it would square the escalation. Both keep their Break terms
 ride stacks on a different axis.</li>
 <li><b>A STRIKE is the damage an ability deals as its blow lands, and the list above is what a strike reads.</b>
 A status's tick, a detonation, a bleedout burst, a reflection and a bomb are not strikes, and a bonus to strike
-damage does not reach them; nor does it, or the Hollow Crown's ward, reach a strike a card deals by a rule of its
-own (a Killing Frost's). The school relics, Clarity, Profligate and the ward each say <i>strike</i>.</li>
+damage does not reach them. Such a bonus, and the Hollow Crown's ward, reach a strike a card deals by a rule of its
+own (a Killing Frost's), unless the bonus's own rune says otherwise, as Profligate's does, though such a strike never
+crits. The school relics, Clarity, Profligate and the ward each say <i>strike</i>.</li>
 <li><b>A companion's blows resolve on their own path and read almost none of that list.</b> They
 carry their own damage roll and their own flat critical, and of the strike loop's terms they read
 <b>Mark of the Hunt</b>, the ownerless <b>Hunter's Mark</b>, Common Foe's mark (&sect;6.0), <b>Cripple and Chilled</b>. <b>TWO RUNES REACH IT AS WELL</b> &mdash; the <b>Bared Fang</b>'s flat +30%,
@@ -961,7 +962,7 @@ of.</td></tr>
 physical is 15% lower, so each of those schools lands harder on it; laid by <b>Magic Burst</b> (the
 Mage's class kit), and the chip shows the reduction ("&minus;15%"). It deepens an attack or an
 ability that strikes the victim; damage over time, a sprung trap, a Ruin detonation and the
-abilities that deal their own separate damage are not deepened.</td></tr>
+side blows a hit sets off (Arcane Arrows' fork, an echo) are not deepened.</td></tr>
 <tr><td>Enraged</td><td>+12% damage per stack for 5 turns, stacking &times;3, on dropping
 below half HP (nothing in the game applies it at present);
 the chip shows the live bonus.</td></tr>
@@ -2859,9 +2860,9 @@ and says plainly that it cannot be changed.</p>
 <tr><td>3</td><td>A Chance to Skip a Cooldown Entirely</td><td>Each ability used has a 50% chance not to start its cooldown.</td></tr>
 <tr><td>3</td><td>Your First Casts of a Fight Are Free</td><td>Each fight, the first 2 abilities that cost anything cost nothing and start no cooldown.</td></tr>
 </table>
-<p><b>Most of these are read where an ordinary blow resolves</b> — damage dealt and taken,
-Break dealt, armor penetration, the crit riders, <i>Kill What Is Down</i> and <i>Deflection</i>'s parry — so they pay on
-an ability's hit and not inside an ability that resolves through its own special handling.
+<p><b>Most of these are read where a blow resolves</b> — damage dealt and taken, Break dealt, armor
+penetration and <i>Kill What Is Down</i> on every blow a hero's ability deals, its own rule's included (a companion's
+blow aside); the crit riders and <i>Deflection</i>'s parry on an ordinary blow, which an ability's own rule never rolls.
 <i>Heal More When Low</i> and <i>We Do Not Break</i> reach <b>every hero</b>: the highest holder
 among the heroes is stamped on every hero when the battle opens, so two heroes holding either do
 not stack. <i>A Bigger Resource Pool</i>'s twenty points are kept between fights: from a Mana hero's first fight's

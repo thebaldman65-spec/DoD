@@ -674,8 +674,8 @@ func _s3_perfects() -> void:
 	var rf: Ability = Classes.pool_ability("Reality Fracture")
 	ok(rf != null and rf.perfect_text == "An Arcanist banks +1 Resonance" and rf.perfect_id == "",
 		"§3b: Reality Fracture's Perfect reads '%s'" % (rf.perfect_text if rf != null else ""))
-	var res := _body("scripts/battle.gd", "_resolve")
-	ok(res.contains("if ab.display_name == \"Reality Fracture\" and is_perfect:\n\t\t\t\tres_gain += 1"),
+	var res := _body("scripts/battle.gd", "_blow_resonance")  # LI: the Resonance block, moved whole into the shared door
+	ok(res.contains("if ab.display_name == \"Reality Fracture\" and is_perfect:\n\t\tres_gain += 1"),
 		"§3b: the Resonance block does not bank Reality Fracture's Perfect a second time")
 	# BATCH IT §2 — RE-POINTED: the literal this read is a named constant now; the needle names it.
 	ok(res.contains("singularity_crit_build) if any_crit else RESONANCE_PER_CAST"), "§3b: the engine's own grant — the base it banks again — moved")
@@ -839,10 +839,10 @@ func _s5_strike() -> void:
 	ok(String(texts["relic emberheart"]) == "The hero holding it: Fire and Holy\nstrike damage %s." % fig, "§5b: Emberheart reads '%s'" % texts["relic emberheart"])
 	var clar := _body("scripts/battle.gd", "_resolve")
 	ok(clar.contains("its strikes land") and not clar.contains("the spell lands")
-			and clar.contains("if ab.special == \"\" and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity"),
+			and clar.contains("if (ab.special == \"\" or Ability.STRIKES_FIRST.has(ab.special)) and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity"),
 		"§5b: Clarity's line says its strikes land: %s; the old words are gone: %s; it is guarded to a spell that strikes: %s" % [
 			clar.contains("its strikes land"), not clar.contains("the spell lands"),
-			clar.contains("if ab.special == \"\" and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity")])
+			clar.contains("if (ab.special == \"\" or Ability.STRIKES_FIRST.has(ab.special)) and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity")])
 	var master := FileAccess.get_file_as_string("res://docs/master.html")
 	# BATCH IY §2 — Tinderbox's figure is a `Run` constant now: the row is read at the constant's figure.
 	# RE-POINTED AT IZ §5: Tinderbox is removed, and its row with it; the other two rows still say *strike damage*.
@@ -900,7 +900,7 @@ func _s5_strike() -> void:
 	ok(not _body("scripts/battle.gd", "_companion_hit").contains("\"shielded\"") and bsrc.contains("if strike_target.has_status(\"shielded\"):"),
 		"§5c: the glossary's sentence needs the ward read at the strike and not at a companion's blow — the strike reads it: %s; the companion's blow reads it: %s" % [
 			bsrc.contains("if strike_target.has_status(\"shielded\"):"), _body("scripts/battle.gd", "_companion_hit").contains("\"shielded\"")])
-	var reads := _body("scripts/battle.gd", "_resolve").count("type_dmg_bonus.get(")
+	var reads := _body("scripts/battle.gd", "_blow_guard").count("type_dmg_bonus.get(")  # LI: the shared door's
 	var stamps := _body("scripts/battle.gd", "_stamp_modifier").count("type_dmg_bonus.get(")
 	# RE-POINTED AT IZ §5: Tinderbox's stamp was the one other read; with it removed the strike is the only one.
 	ok(reads == 1 and stamps == 0 and bsrc.count("type_dmg_bonus.get(") == reads + stamps,

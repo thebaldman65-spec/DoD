@@ -481,7 +481,7 @@ func _source_audit() -> void:
 	ok(not usrc.contains("var singularity :="),
 		"...and the old field is gone rather than left to be re-read")
 	# §4: crit building is summed at exactly one site, additively.
-	ok(bsrc.contains("attacker.attunement_crit\n\t\t\t\t+ attacker.singularity_crit_build"),
+	ok(bsrc.contains("attacker.attunement_crit\n\t\t+ attacker.singularity_crit_build"),  # LI: in `_blow_resonance`
 		"crit building sums base + Attunement + Singularity at ONE site")
 	ok(bsrc.count("singularity_crit_build") == 1,
 		"...and that is its ONLY read site (a second would double it)")

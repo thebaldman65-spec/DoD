@@ -4,6 +4,31 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The special path fixed (Batch LI) — 2026-12-10
+
+**Why one shared door rather than the bonuses copied into each card.** The general damage terms were written inline in
+the ordinary attack's code, so a card that deals its blow by a rule of its own skipped nearly every one of them (a few held their own copy of one), and each bonus
+written later was one more those cards missed. The terms are functions now, which the ordinary attack and each such card
+both call: one rule, so a bonus written later reaches both by construction. It is the kit review's D2, option (a), the
+designer's pick (10 December, *fix special path*).
+
+**Why the target's protections come along.** A door that paid the bonuses and skipped the cuts would be a second rule for
+these cards, so a guard or the Hollow Crown's ward lessens a card's own blow as it lessens an attack. Keeping the newer
+cuts to ordinary attacks is still open to the designer: it is one of the six calls in LI's report.
+
+**Why Profligate stays out.** Its rune says a Killing Frost costs double and is paid nothing, and a rune's text is the
+designer's, so a card's own blow is not paid it; widening it is another of the six calls.
+
+**Why no figure moved on purpose.** Balancing waits until the core systems are in, so these cards only receive what the
+rest receive. Where a card's own figure already counted a term the door now pays (Overburn and Avatar of Flame in the fire
+cards, Open Guard's armor bypass in Precision Strike, No Quarter in Guard Change), the card's copy came out, so the term
+pays once. Blood Communion and Tithe stay the ordinary attack's: their read site waits on the talent's own batch.
+
+**What stays the ordinary attack's.** The crit roll, the miss, Block and parry, and the hooks that ride a strike's hit (a
+leech, an on-crit rider, an echo, an Arcane Arrows charge) stay where they were; a card's own blow never rolls or runs them. It does
+take Long Watch's spill and the Break moment, as an attack's Break does. The companion's blow is its own path and calls
+none of the door.
+
 ## The rune and engine text fixes (Batch LH) — 2026-12-10
 
 **Why a batch rewrote rune text at all.** Rune content is written with the designer, one rune at a time (the rule in

@@ -500,7 +500,14 @@ func _two_bypass_doors() -> void:
 		"Unmaking joins the ARMOR bypass arm")
 	# The armor arm is shared with the four that were already there — a second
 	# copy of "armor is zero" is how the two would drift.
-	ok(src.count("effective_armor = 0.0") <= 2,
+	# LI: the general bypasses are `_blow_armor`'s (the shared door's), so the strike block is `_resolve`'s body, and the
+	# door piece holds exactly one zero of its own.
+	var cb_at := src.find("func _resolve(")
+	var cb_to := src.find("\nfunc ", cb_at + 1)
+	var cb_ba := src.find("func _blow_armor(")
+	var cb_bz := src.find("\nfunc ", cb_ba + 1)
+	ok(cb_at >= 0 and cb_ba >= 0 and src.substr(cb_at, cb_to - cb_at).count("effective_armor = 0.0") <= 2
+			and src.substr(cb_ba, cb_bz - cb_ba).count("effective_armor = 0.0") == 1,
 		"there is still ONE armor-bypass arm in the strike block")
 
 

@@ -269,6 +269,13 @@ const DAMAGE_SPECIALS := ["breaking_darkness", "call_wild",
 	"shield_slam", "suffering", "twin_hunt", "unleash", "wildfire",
 	"winters_toll"]
 
+# BATCH LI — A CARD WHOSE `special` FOLLOWS ITS OWN STRIKE. `_resolve` sends every other card with a `special` to its
+# handler and never to the strike loop; a member here runs the strike loop first (its own `damage`, `pressure` and
+# `aoe`, with the crit, the armor and every general term) and its handler after, for what follows the blow. Wheeling
+# Cut is the one: its card has always said *every enemy takes 20% of Attack and 12 Break*, and its handler only lays the
+# guard or the edge (LE's H1, ruled (a)). Not in DAMAGE_SPECIALS: the blow is the strike's, not the handler's.
+const STRIKES_FIRST := ["wheeling_cut"]
+
 # §2'S HEAL OVERRIDE, AND IT IS AN AUTHORED LIST BECAUSE IT IS A DESIGNER CALL
 # RATHER THAN A CONSEQUENCE. A heal's magnitude IS multiplied by the grade, so
 # heals keep their bar — but "is this a heal" cannot be read off the leaves
