@@ -2322,8 +2322,8 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 > scrolls.** On a row of discrete buttons a slider means hunting for a card mid-fight and finding it somewhere different each
 > turn; a pager keeps a card at a fixed place on its page, so the hand that learned where it sits still finds it.
 
-- **THE BATTLE'S ABILITIES LIST IS THE ONE THAT PAGES** (`battle.BAR_PAGE_ROWS`, `_bar_pager`). **A page is the rows the
-  hotkeys reach**, so page one is the keyboard's page; **the pager exists only when the list overflows a page**; the list
+- **THE BATTLE'S ABILITIES LIST IS THE ONE THAT PAGES** (`battle.BAR_PAGE_ROWS`, `_bar_pager`; since LL §1 an open tray of
+  tiles, the pager three tiles after the page's last card). **A page is the rows the hotkeys reach**, so page one is the keyboard's page; **the pager exists only when the list overflows a page**; the list
   reopens on the page it last showed for that hero; **the keys keep their slots whatever page shows, and no key turns a page.**
   A card on page two is the same button through the same builder, so its skill check, its cooldown and its refusal read as
   they do on page one (`check_hu` §1 casts one through the real turn).

@@ -154,59 +154,65 @@ func _engine(id: String) -> Dictionary:
 	return r
 
 
-# ── §1's instruments: the popup a hero's bar opens ─────────────────────────
+# ── §1's instruments: the tray a hero's turn lays (LL §1 — the list that opened upward until LL) ─────────
 
 func _open_bar(scene: Node, h: BattleUnit) -> void:
 	scene._show_actions(h)
-	await Gate.frames(self, 2)
-	scene._open_ability_popup(scene.get("_main_popup"), scene.get("_main_popup_anchor"))
 	await Gate.frames(self, 3)
 
 
-func _list(scene: Node) -> VBoxContainer:
-	var popup: PopupPanel = scene.get("_main_popup")
-	if popup == null or not is_instance_valid(popup) or popup.get_child_count() == 0:
-		return null
-	return popup.get_child(0) as VBoxContainer
+# The tray's tiles, in order, none queued for freeing.
+func _tiles(scene: Node) -> Array:
+	var box = scene.get("action_box")
+	if box == null or not is_instance_valid(box):
+		return []
+	return (box as Node).get_children().filter(func(c): return c is Button and not c.is_queued_for_deletion())
 
 
-# The rows of the open list, in order — every child but a pager.
+func _bound_to(btn: Button, method: String) -> bool:
+	for c in btn.pressed.get_connections():
+		if (c["callable"] as Callable).get_method() == method:
+			return true
+	return false
+
+
+# The rows of the page, in order — every tile after the basic's whose press hands over a card or opens the summons, and so
+# never the pager, Items, Resolve, Empower or Overdraw.
 func _rows(scene: Node) -> Array:
 	var out: Array = []
-	var list := _list(scene)
-	if list == null:
-		return out
-	for c in list.get_children():
-		if c is Button:
-			out.append(c)
+	var tiles := _tiles(scene)
+	for i in range(1, tiles.size()):
+		var t: Button = tiles[i]
+		if _bound_to(t, "_on_ability_button") or _bound_to(t, "_on_summon_group_pressed"):
+			out.append(t)
 	return out
 
 
-# The pager row, or null: the list's one HBoxContainer whose middle child is the marker.
-func _pager(scene: Node) -> HBoxContainer:
-	var list := _list(scene)
-	if list == null:
-		return null
-	for c in list.get_children():
-		if c is HBoxContainer and (c as HBoxContainer).get_child_count() == 3 \
-				and (c as HBoxContainer).get_child(1) is Label:
-			return c
-	return null
+# The pager, or []: its three tiles — the previous arrow (bound to `_turn_bar_page` with -1), the marker after it, the next
+# arrow after that (bound with +1).
+func _pager(scene: Node) -> Array:
+	var tiles := _tiles(scene)
+	for i in tiles.size() - 2:
+		var a: Button = tiles[i]
+		var z: Button = tiles[i + 2]
+		if _bound_to(a, "_turn_bar_page") and _bound_to(z, "_turn_bar_page"):
+			return [a, tiles[i + 1], z]
+	return []
 
 
 func _marker(scene: Node) -> String:
 	var pg := _pager(scene)
-	return "" if pg == null else String((pg.get_child(1) as Label).text)
+	return "" if pg.is_empty() else String((pg[1] as Button).text)
 
 
-# What a row's press resolves to: the ability it hands `_on_popup_ability`, or the summon
+# What a row's press resolves to: the ability it hands `_on_ability_button`, or the summon
 # group. Read off the button's own binding, never off its face.
 func _row_name(btn: Button) -> String:
 	for c in btn.pressed.get_connections():
 		var cb: Callable = c["callable"]
-		if cb.get_method() == "_on_popup_ability":
+		if cb.get_method() == "_on_ability_button":
 			var args: Array = cb.get_bound_arguments()
-			return String((args[1] as Ability).display_name) if args.size() >= 2 else ""
+			return String((args[0] as Ability).display_name) if args.size() >= 1 else ""
 		if cb.get_method() == "_on_summon_group_pressed":
 			return "(summons)"
 	return ""
@@ -215,9 +221,9 @@ func _row_name(btn: Button) -> String:
 func _row_ability(btn: Button) -> Ability:
 	for c in btn.pressed.get_connections():
 		var cb: Callable = c["callable"]
-		if cb.get_method() == "_on_popup_ability":
+		if cb.get_method() == "_on_ability_button":
 			var args: Array = cb.get_bound_arguments()
-			return args[1] if args.size() >= 2 else null
+			return args[0] if args.size() >= 1 else null
 	return null
 
 
@@ -225,12 +231,9 @@ func _entry_name(e: Dictionary) -> String:
 	return "(summons)" if e.has("summons") else String((e["ability"] as Ability).display_name)
 
 
-# Where a control sits on the screen: the popup is a window of its own, so a row's place is
-# the window's plus the list's plus its own.
+# Where a control sits on the screen: a tile's own rect, the tray standing on the screen's canvas (LL §1).
 func _screen_y(scene: Node, c: Control) -> float:
-	var popup: PopupPanel = scene.get("_main_popup")
-	var list := _list(scene)
-	return float(popup.position.y) + list.position.y + c.position.y
+	return c.get_global_rect().position.y
 
 
 # The widest Abilities menu a hero can raise in normal play: for every class, every lineage
@@ -306,7 +309,7 @@ func _s1_the_bar_pages() -> void:
 	var w: BattleUnit = _hero(probe, "warrior")
 	await _open_bar(probe, w)
 	var plain_rows := _rows(probe)
-	ok(not plain_rows.is_empty() and _pager(probe) == null,
+	ok(not plain_rows.is_empty() and _pager(probe).is_empty(),
 		"§1b: an ordinary bar (%d rows) built a pager" % plain_rows.size())
 	await _clear(probe)
 	# The widest legal bar on the real scene: a Berserker holding both Warrior core runes that
@@ -326,7 +329,7 @@ func _s1_the_bar_pages() -> void:
 	print("    the ceiling bar on the real scene: %d entries, %d rows" % [c_entries.size(), c_rows.size()])
 	ok(c_entries.size() == int(widest["entries"]),
 		"§1b: the constructed ceiling bar raised %d entries, the walk's widest is %d — %s" % [c_entries.size(), int(widest["entries"]), widest_pick])
-	ok(_pager(ceiling) == null, "§1b: the widest normal bar (%d entries) built a pager — %s" % [c_entries.size(), widest_pick])
+	ok(_pager(ceiling).is_empty(), "§1b: the widest normal bar (%d entries) built a pager — %s" % [c_entries.size(), widest_pick])
 	ok(c_off == 0, "§1b: %d of the widest normal bar's rows sit above the screen — %s" % [c_off, widest_pick])
 	ok(c_unkeyed == 0, "§1b: %d of the widest normal bar's rows have no key — %s" % [c_unkeyed, widest_pick])
 	await _clear(ceiling)
@@ -349,9 +352,9 @@ func _s1_the_bar_pages() -> void:
 	ok(pages >= 2, "§1c: unlock-all left %s's list on one page (%d rows)" % [h.unit_name, rows_total])
 	ok(_marker(s) == "1 of %d" % pages, "§1c: the marker reads '%s', want '1 of %d'" % [_marker(s), pages])
 	var pg := _pager(s)
-	ok(pg != null and (pg.get_child(0) as Button).disabled,
+	ok(not pg.is_empty() and (pg[0] as Button).disabled,
 		"§1c: on page one the previous arrow is not dark")
-	ok(pg != null and not (pg.get_child(2) as Button).disabled,
+	ok(not pg.is_empty() and not (pg[2] as Button).disabled,
 		"§1c: on page one the next arrow is dark")
 	# Every page: its rows are the entries that belong there, in order, and on screen.
 	var seen: Array = []
@@ -373,13 +376,13 @@ func _s1_the_bar_pages() -> void:
 			first_page = names.duplicate()
 		seen.append_array(names)
 		var pgr := _pager(s)
-		if pgr != null and pgr.get_child(1) is Label and _screen_y(s, pgr) < 0.0:
+		if not pgr.is_empty() and _screen_y(s, pgr[1]) < 0.0:
 			above += 1
 		if p < pages - 1:
-			if pgr == null or (pgr.get_child(2) as Button).disabled:
+			if pgr.is_empty() or (pgr[2] as Button).disabled:
 				wrong = "page %d has no live next arrow" % (p + 1)
 				break
-			(pgr.get_child(2) as Button).pressed.emit()
+			(pgr[2] as Button).pressed.emit()
 			await Gate.frames(self, 3)
 	ok(wrong == "", "§1c: %s" % wrong)
 	ok(above == 0, "§1c: %d rows of a full page sit above the screen" % above)
@@ -399,13 +402,13 @@ func _s1_the_bar_pages() -> void:
 		String(all_rows[first_diff]) if first_diff >= 0 and first_diff < all_rows.size() else "<none>"])
 	ok(_marker(s) == "%d of %d" % [pages, pages], "§1c: the last page's marker reads '%s'" % _marker(s))
 	var pgl := _pager(s)
-	ok(pgl != null and (pgl.get_child(2) as Button).disabled, "§1c: on the last page the next arrow is not dark")
+	ok(not pgl.is_empty() and (pgl[2] as Button).disabled, "§1c: on the last page the next arrow is not dark")
 	# Back to page one: the same cards in the same places.
 	for _back in pages - 1:
 		var pgb := _pager(s)
-		if pgb == null:
+		if pgb.is_empty():
 			break
-		(pgb.get_child(0) as Button).pressed.emit()
+		(pgb[0] as Button).pressed.emit()
 		await Gate.frames(self, 3)
 	var again: Array = []
 	for b2 in _rows(s):
@@ -413,8 +416,8 @@ func _s1_the_bar_pages() -> void:
 	ok(again == first_page, "§1c: page one turned back to shows %s, it showed %s" % [str(again.slice(0, 3)), str(first_page.slice(0, 3))])
 	# The page is kept between builds: turn to two, rebuild the bar as a turn does, still two.
 	var pgk := _pager(s)
-	if pgk != null:
-		(pgk.get_child(2) as Button).pressed.emit()
+	if not pgk.is_empty():
+		(pgk[2] as Button).pressed.emit()
 		await Gate.frames(self, 3)
 	await _open_bar(s, h)
 	ok(_marker(s) == "2 of %d" % pages, "§1c: rebuilt after turning to page two, the list reads '%s'" % _marker(s))
@@ -689,7 +692,7 @@ func _a_refused_paged_card(s: Node) -> Dictionary:
 			for b in _rows(s):
 				if _row_ability(b) == ab:
 					return {"card": ab.display_name, "page": pg, "disabled": b.disabled,
-						"tip": b.tooltip_text, "note": String(s._recast_refusal_note(u, ab))}
+						"tip": String(s._card_text(b)), "note": String(s._recast_refusal_note(u, ab))}
 	return {}
 
 

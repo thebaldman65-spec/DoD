@@ -17,6 +17,43 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LL — 2026-12-12, FROM `docs/state.md` AS LK LEFT IT (`039b106`)
+
+*For room, three closed pieces (`docs/reports/LL.md`): THE CLERIC's MANA RATE's paragraph on the first clean playthrough (its bars re-taken at IW, its dry figures not; the cut built at JN §0), GU's item 1's two readings as GU left them (ruled in GV's brief), and GM's RULINGS OWED whole (its one item settled for the eight and kept; GL's five, a different cut, stay open in FOUND AT GL).*
+
+### ITEMS CLOSED AND ARCHIVED AT LL — *each word for word as it stood, with what closed it*
+
+*From THE CLERIC's MANA RATE — its bars re-taken at IW (THE SIM's FIGURES, RE-TAKEN AT IW), its dry figures not, and the cut built at JN §0; archived for room:*
+**THE FIRST CLEAN PLAYTHROUGH SAID THE OPPOSITE OF THE SIM (IP §0.1)**: the Cleric was the driest hero and the Mage and the
+Hunter never dry — THE FIRST CLEAN PLAYTHROUGH (the finding archived at JY: JN §0 halved the Cleric's gain). With the relic, at a turn's start the bars read 91 / 97 / 95 of 120 (default) on IF's instrument; *re-taken at IW on IV's: 107.0 / 109.8 / 105.9 (THE SIM's FIGURES, RE-TAKEN AT IW).* **THE RATE STAYS 12, CONFIRMED (IG's brief §0.2)** — superseded for the Cleric at JN §0, the designer's, recorded and not deleted (THE CUT, below; no dry figure was read on the tree that lands); **IG's reason, as taken:**
+untalented — the designer's build — the Cleric is dry 11.5% of his turns with the relic, below the Mage's and the Hunter's, and the
+caveat the sim cannot close (the bot heals when hurt, a player when it matters) is the readout's. These figures were taken while the
+member's maximum was a fixed 100 (IG §4 changes that for a node-holder; the untalented rows hold no node) — re-read at IG §4c
+on the default build with the relic held: dry 0.7 / 2.9 / 0.3%, opening a fight full 39.2 / 42.5 / 35.6% (24.1 / 36.5 / 15.4% before).
+
+*From GU's RULINGS OWED, item 1 — ruled in GV's brief (the ruling stands in `docs/state.md`'s GU's RULINGS OWED, item 1); the record of the two readings as GU left it, archived for room:*
+   **WHAT "THE BASELINE" WAS FOR A FORMER BASIC, AS GU LEFT IT.** Fireball and Frostbolt are at Magic
+   Missiles' 15 Mana and cooldown 2 (GT, ruled); Arcane Explosion and Shadowrend are at the class basic's price, free
+   with no cooldown (untouched — the brief grouped them and asked for no ruling). The two readings: the basic it
+   replaced (all four free), or the nearest card of its role — for the two with no kit card of their role, the pool's
+   **Arcane Barrage** (20 Mana, cooldown 2, 2.5; or Killing Frost, 20, cooldown 3, at AE's own 2.0) and **Chastise**
+   (15, cooldown 2, 2.0). Nothing moved.
+
+*From GM's RULINGS OWED (the whole block) — its one item settled for the eight and kept (its head's own word; GL's five, a different cut, stay open in FOUND AT GL); archived for room, FOUND AT GL's bullet re-pointed here:*
+### GM's RULINGS OWED — **ONE LEFT, SETTLED AND KEPT (1, FOUND AT GL POINTS AT IT); THE BARE LABEL (7) ARCHIVED AT JY, THREE ANSWERED AT JZ (JY's RULINGS 1 AND 4) AND ARCHIVED**
+
+Full working: `docs/reports/GM.md`, NEEDS A RULING.
+
+1. **WHAT ELSE LEAVES WITH AN ENGINE.** Built: the three opening-kit cards the usability door refuses without it.
+   **Not built, and each is its own question:**
+   - **the lineage cards that half-work without their engine** — eight opening-kit cores by GL's test (Wildfire,
+     Arcane Cannon, Renewal, Blessing of Zeal, Hunter's Instinct, Aimed Shot, Hold Breath, Shrapnel Charge). GL's
+     five whose payload sits in the engine's block are a different cut, and four of those five are EARNED zone-boss
+     cards. **MOOT FOR THE EIGHT SINCE GS §1: none opens a kit now.** All eight are drafted off their lineages'
+     shelves, offered to any hero of the class (GP's HALF-WORKS group is not gated), and earned, so they stay;
+
+---
+
 ## ARCHIVED AT LK — 2026-12-11, FROM `docs/state.md` AS LJ LEFT IT (`4aa10db`)
 
 *LJ's four rulings, which the designer kept on 11 December after playing LJ's menus (*"these menus are perfect"*): LJ's RULINGS OWED items 1–4 and its look-list row; and, for room, KR's item 1 (the designer's own pick, built) and the suite reds' fifth flake (closed at JB) and FOUND AT HR's document half (corrected at HS, HT and IU) (`docs/reports/LK.md`).*

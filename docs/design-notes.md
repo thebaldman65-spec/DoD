@@ -4,6 +4,23 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The cards in view, one picker, Esc cancels in a fight (Batch LL) — 2026-12-11
+
+**Why the cards lie open.** A turn is the screen a player sees most, and the dropdown hid the hand: the player opened a
+list to learn what they could do, picked, and only then chose a target. With the cards face up the hand is read at a
+glance, a cast is one click and a target, and the key a card wears sits on the card, so the hand that uses the keys learns
+them from the tray. The tile holds only what decides a cast (name, key, price, cooldown); the words a card carries are one
+point away, in a box above the tray that covers no tile; it stands over the field's right half only while a card is pointed at.
+
+**Why the tray pages instead of growing.** HU &sect;1's rule stands: a card keeps its place on its page, so it is found
+where it was. In normal play a hero's cards fit one page; the debug menu's unlock-all is what pages.
+
+**Why one picker.** The four small windows were each built on their own, at three places, with three ways to work them.
+One panel at one place, with one line of keys, is learned once.
+
+**Why Esc.** Every other screen of the game cancels with Esc; the fight alone used X. A player reaching for Esc in a
+fight closed nothing. X stays, so a hand that learned it is not broken.
+
 ## The victory card in rows, one door to the Crest and the bag (Batch LK) — 2026-12-11
 
 **Why rows.** The designer found LJ's menus right and asked for the rest to be made *"sleeker and more intuative"*. A

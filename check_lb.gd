@@ -541,7 +541,8 @@ func _s4_button(s: Node) -> void:
 				rows.append(m)
 				var refused := String(s.call("_resolve_refusal", warden, m)) != ""
 				var words := "\n".join(s.call("_resolve_move_words", m) as PackedStringArray)
-				if (c as Button).disabled != refused or not (c as Button).tooltip_text.begins_with(words):
+				# BATCH LL §2 — a picker row's words are the detail box's, read through the one door (`_card_text`).
+				if (c as Button).disabled != refused or not String(s.call("_card_text", c)).begins_with(words):
 					bad.append(m)
 	print("    the picker lists %s; dark where refused, its hover the move's words: %s" % [str(rows), "yes" if bad.is_empty() else str(bad)])
 	ok(rows == ["stand", "press", "rise"] and bad.is_empty(), "§4: the picker does not list the three moves, each dark exactly when refused, its hover the move's words: %s %s" % [rows, bad])
