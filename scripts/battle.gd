@@ -3131,10 +3131,8 @@ func _debug_toggle_enemies(off: bool) -> void:
 
 func _on_burger(id: int) -> void:
 	match id:
-		0:  # Restart Run: abandon this run and head back to the draft.
-			Run.clear_save()
-			Run.active = false
-			get_tree().change_scene_to_file("res://scenes/draft.tscn")
+		0:  # Restart Run: asks first (LK §4), then abandons this run and heads back to the draft.
+			_open_restart_confirm()
 		1:
 			_open_settings_overlay()
 		2:  # The run resumes where `Run.resume_scene` places it: THIS fight,
@@ -3148,6 +3146,72 @@ func _on_burger(id: int) -> void:
 			_open_glossary()
 		4:
 			_open_forfeit_confirm()
+
+# ══ BATCH LK §4 — RESTART RUN ASKS FIRST, ON BOTH MENUS ═════════════════════════════════════════════════════════════════
+#
+# **One press used to end the run**: the ☰'s *Restart Run* cleared the save and opened the hero draft at once, while
+# *Forfeit* (battle) and *Discard* (the pouch) each asked first. The same small window asks now, on the map's menu and the
+# battle's, with the run's end said plainly; *Keep playing* closes it and changes nothing.
+const RESTART_TITLE := "RESTART THIS RUN?"
+const RESTART_BODY := "This run ends here, and a new one begins at the draft.\nIt cannot be undone."
+var _restart_panel: Control = null
+
+
+func _open_restart_confirm() -> void:
+	if _restart_panel != null and is_instance_valid(_restart_panel):
+		return
+	var overlay := Control.new()
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.set_meta("restart_confirm", true)
+	var dim := ColorRect.new()
+	dim.size = Vector2(1280, 720)
+	dim.color = Color(0, 0, 0, 0.7)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	panel.add_child(vbox)
+	var title := Label.new()
+	title.text = RESTART_TITLE
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color(0.9, 0.45, 0.45))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(title)
+	var body := Label.new()
+	body.text = RESTART_BODY
+	body.add_theme_font_size_override("font_size", 14)
+	body.add_theme_color_override("font_color", Color(0.78, 0.74, 0.66))
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(body)
+	var go := Button.new()
+	go.text = "Restart the run"
+	go.custom_minimum_size = Vector2(360, 38)
+	go.pressed.connect(_do_restart)
+	vbox.add_child(go)
+	var keep := Button.new()
+	keep.text = "Keep playing"
+	keep.custom_minimum_size = Vector2(360, 42)
+	keep.pressed.connect(_close_restart_confirm)
+	vbox.add_child(keep)
+	ui.add_child(overlay)
+	_restart_panel = overlay
+
+
+func _close_restart_confirm() -> void:
+	if _restart_panel != null and is_instance_valid(_restart_panel):
+		_restart_panel.queue_free()
+	_restart_panel = null
+
+
+func _do_restart() -> void:
+	_close_restart_confirm()
+	Run.clear_save()
+	Run.active = false
+	get_tree().change_scene_to_file("res://scenes/draft.tscn")
 
 
 # ---------- Batch AA: Forfeit Run (the alpha escape hatch) ----------
@@ -31184,8 +31248,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # True while an overlay owns input (see _input).
 func _modal_open() -> bool:
+	# BATCH LK §4 — the restart question owns the keys too, as the forfeit's does: under it no hotkey casts and Space
+	# presses no card's button behind it.
 	return _hint_active or (_glossary != null and is_instance_valid(_glossary)) \
-		or (_forfeit_panel != null and is_instance_valid(_forfeit_panel))
+		or (_forfeit_panel != null and is_instance_valid(_forfeit_panel)) \
+		or (_restart_panel != null and is_instance_valid(_restart_panel))
 
 
 # BATCH CN §1 — STILL ARGUMENT-FREE, AND THAT IS THE WHOLE REASON THE PROFILE
@@ -32103,30 +32170,33 @@ func _check_end() -> void:
 		var bargain := Run.claim_reward()
 		var reward_text := String(bargain.get("text", ""))
 		var merchant_owed: bool = bool(bargain.get("shop", false))
-		var spoils := ""
+		# BATCH LK §1 — THE SPOILS ARE ROWS: a short label and its line, read down one column (`_show_spoils`); every
+		# award below is paid by the same call in the same order as before.
+		var rows: Array = []
+		var leads := PackedStringArray()
 		if reward_text != "":
-			spoils += "\n\nTHE BARGAIN\n%s" % reward_text
+			# The row's label already says *the bargain*; its line drops the words that said it again.
+			rows.append(["THE BARGAIN", reward_text.replace("\n", " ").replace("RUNE (the bargain): ", "A rune: ")
+				.replace(" (the bargain)", ""), bool(bargain.get("pick", false))])
 		# BATCH LC — THE DECAY: a long fight feeds it, the mini-boss and a zone boss push it back (the one door).
 		_decay_line = Run.decay_after_victory(node_type, _turns_taken)
-		if _decay_line != "":
-			spoils += "\n\n" + _decay_line
-		if _wound_line != "":
-			spoils += "\n\n" + _wound_line
+		_spoil_row(rows, _decay_line)
+		_spoil_row(rows, _wound_line)
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
 		# upgrade pick, a boss its relic, pick and slot — and the ruling names normal
 		# fights, so none of those three drops one too. The roll is `Run`'s one door
-		# (`drop_after_fight`), and a full holding keeps the rune for the map's panel.
+		# (`drop_after_fight`), and a full holding keeps the rune for the picks screen's no-room row.
 		if node_type == "fight":
-			spoils += _fight_drop_line()
+			_spoil_row(rows, _fight_drop_line())
 		# Elite spoils: a rune for a random hero + a consumable on top of the
 		# bigger gold purse — the snowball reward for hunting elites.
 		if node_type == "elite":
 			Run.tally_add("elites")
 			var looter: Dictionary = Run.party.pick_random()
-			spoils += "\n\nELITE SPOILS"
-			spoils += _drop_item_line(Run.random_loot())
+			var spoils_at := rows.size()
+			rows.append(["ELITE SPOILS", _drop_item_line(Run.random_loot())])
 			# BATCH BO §3 — AN ELITE ALWAYS OFFERS A DRAFT, on victory, and the
 			# designer's reason is stated rather than inferred: the player
 			# should always feel their build is improving. Elites run 0-3 per
@@ -32164,8 +32234,7 @@ func _check_end() -> void:
 				if Run.award_draft_pick(d_taker):
 					d_names.append(_hero_label(d_taker))
 			if not d_names.is_empty():
-				spoils += "\nTHE DRAFT: %s may each choose a new ability." % \
-					" and ".join(d_names)
+				rows.append(["THE DRAFT", _may_choose(d_names, "a new ability")])
 			# Rune pick-of-3 (Batch X): candidates rolled NOW and stored on the
 			# member (never rerolled), chosen on the hero card.
 			#
@@ -32186,15 +32255,14 @@ func _check_end() -> void:
 			var candidates: Array = Run.roll_rune_candidates(looter)
 			if not candidates.is_empty():
 				Run.queue_rune_pick(looter, candidates)
-				spoils +="\nRUNE CACHE: the %s may choose one of %d\non their card." % [
-					String(looter["key"]).capitalize(), candidates.size()]
+				rows.append(["RUNE CACHE", "the %s may choose one of %d." % [_hero_label(looter), candidates.size()]])
 			elif Run.runes_mode() != "off":
-				spoils += "\nRUNE CACHE: nothing in it for the %s —\n%s." % [
+				rows.append(["RUNE CACHE", "nothing in it for the %s — %s." % [
 					_hero_label(looter), Runes.empty_offer_reason(looter,
-						Run.party_rune_names())]
+						Run.party_rune_names()).replace("\n", " ")]])
 			# Gravelight Lantern: the spoils pile runs deeper.
 			for extra_i in int(Run.relic_add("loot_extra")):
-				spoils += "%s (Gravelight Lantern)" % _drop_item_line(Run.random_loot())
+				rows[spoils_at][1] = "%s; %s (Gravelight Lantern)" % [rows[spoils_at][1], _drop_item_line(Run.random_loot())]
 		# §4: the mini-boss awards a GENERIC ABILITY UPGRADE chosen from three,
 		# not an ability. No consumable, no rune cache.
 		if node_type == "miniboss":
@@ -32205,23 +32273,22 @@ func _check_end() -> void:
 					mb_names.append(_hero_label(member))
 			# APPEND, never assign. A mini-boss carries a bargain (AO §2 put the
 			# offer in front of it), so the bargain's line is already in
-			# `spoils` by here, and assigning would swallow it — a reward that
+			# `rows` by here, and assigning would swallow it — a reward that
 			# vanishes without a word is the exact failure the item cap's
 			# refusal message exists to avoid.
-			spoils += "\n\nTHE WAY IS OPEN"
+			leads.append("The way is open.")
 			if not mb_names.is_empty():
 				# BATCH GF — "one of three" UNTIL GF: `roll_upgrade_offer` offers
 				# what fits and "shows what exists rather than padding", so an
 				# offer can hold one or two, and one line names every hero paid.
-				spoils += "\nABILITY UPGRADE: %s may choose one\non their card." % \
-					" and ".join(mb_names)
+				rows.append(["ABILITY UPGRADE", _may_choose(mb_names, "one")])
 		Run.save_run()
 		_sfx("victory", -4.0)
 		if node_type in ["boss", "endboss"]:
 			_resolve_boss(gold_gain, node_type == "endboss")
 		else:
-			var win_text := "+%d gold. The heroes recover %d%%.%s" % [
-				gold_gain, int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()]
+			leads.insert(0, "+%d gold · the heroes recover %d%%.%s" % [
+				gold_gain, int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()])
 			# BATCH BK §3/§5: NOTHING is rolled behind a cleared fight any more.
 			# The merchant and the event are MAP NODES the player routed to, or
 			# past. The only thing that can still stand between a victory and the
@@ -32229,10 +32296,10 @@ func _check_end() -> void:
 			# that one was BOUGHT, with a bargain's modifier (severity 1's since HW §2).
 			var buttons: Array = [["Continue", _to_map]]
 			if merchant_owed:
-				spoils += "\n\nA merchant waits on the road ahead."
+				rows.append(["AHEAD", "A merchant waits on the road."])
 				buttons = [["Continue", _to_after]]
 			Run.save_run()
-			_show_end("VICTORY", win_text + spoils, buttons, true)
+			_show_spoils("VICTORY", leads, rows, buttons)
 	else:
 		# Wipes count toward the profile only for real runs (sims never
 		# carry Run.active). Batch AC: nor does dying in a DEBUG-SUMMONED
@@ -32267,11 +32334,16 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 	if _wound_line != "":
 		boss_text += "\n\n" + _wound_line
 	if not is_end:
+		# BATCH LK §1 — the zone boss's card in the victory card's rows (`_show_spoils`); `boss_text` above feeds the run
+		# summary on the end boss's path alone.
+		var rows: Array = []
+		_spoil_row(rows, _decay_line)
+		_spoil_row(rows, _wound_line)
 		Run.bank_zone_boss_points()
 		# BATCH GF — "EACH SPEC" UNTIL GF, AND NO SPEC HAS BANKED ANYTHING SINCE FX:
 		# the purse keys to the class, and `award_zone_boss_points` pays a class
 		# once however many of its specs walked.
-		boss_text += "\n\nEach class that walked this road banks 1 talent point."
+		rows.append(["TALENTS", "Each class that walked this road banks 1 talent point."])
 		# BATCH CT §1 — THE POUCH GROWS, AND IT IS ANNOUNCED HERE.
 		# §1 said to copy the rune ladder's zone-victory announcement; there is
 		# no such announcement to copy (Batch AN §9 deleted the rune ladder
@@ -32284,10 +32356,10 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 			Run.ITEM_SLOTS_BY_ZONE.size() - 1)
 		var slots_next: int = int(Run.ITEM_SLOTS_BY_ZONE[next_zone_i])
 		if Run.has_next_zone() and slots_next > slots_now:
-			boss_text += "\n\nTHE PACKS ARE RE-SLUNG: the pouch holds %d kinds now, not %d." % [
-				slots_next, slots_now]
+			rows.append(["THE PACKS ARE RE-SLUNG", "the pouch holds %d kinds now, not %d." % [
+				slots_next, slots_now]])
 		if not relic.is_empty():
-			boss_text += "\n\nRELIC UNLOCKED: %s\n%s" % [relic["name"], relic["desc"]]
+			rows.append(["RELIC UNLOCKED", "%s — %s" % [relic["name"], relic["desc"]]])
 		# BATCH EG §1 — THE ABILITY SLOT, AND IT ARRIVES BEFORE THE AWARD.
 		#
 		# **THE ORDER IS THE WHOLE POINT AND IS WHY THIS IS TWO LINES ABOVE
@@ -32308,21 +32380,18 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		var cap_before := Run.ability_slot_cap()
 		Run.note_zone_boss_cleared()
 		# BATCH LD — and the boss's fall treated every hero's oldest wound: the card says whose.
-		var closed := Run.wound_treated_line(Run.zone_boss_treated)
-		if closed != "":
-			boss_text += "\n\n" + closed
+		_spoil_row(rows, Run.wound_treated_line(Run.zone_boss_treated))
 		var cap_now := Run.ability_slot_cap()
 		if cap_now > cap_before:
-			boss_text += "\n\nTHE ROAD TEACHES: every hero carries %d abilities now, not %d." % [
-				cap_now, cap_before]
+			rows.append(["THE ROAD TEACHES", "every hero carries %d abilities now, not %d." % [
+				cap_now, cap_before]])
 		var picked: Array = _award_ability_picks()
 		if not picked.is_empty():
 			# BATCH GF — "one of three" UNTIL GF, AND AN AWARD CAN BE SHORT: every
 			# tier is `slice(0, 3)` of what is left, and the Devout's boss pool
 			# holds two. The count is not written into a line that names several
 			# heroes at once, each with an offer of its own size.
-			boss_text += "\n\nNEW ABILITY: %s may choose one\non their card." % \
-				" and ".join(picked)
+			rows.append(["NEW ABILITY", _may_choose(PackedStringArray(picked), "one")])
 		# BATCH GF — SAVED WHETHER OR NOT A PICK WAS AWARDED. The slot ladder moved
 		# two lines up and it is run state; inside the `if` above it reached the
 		# disk only when some hero was paid. A resume from this card LEAVES IT
@@ -32333,7 +32402,10 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		Profile.note_zone_cleared()
 		var onward: String = "Descend into %s" % Run.next_zone_name() \
 			if Run.has_next_zone() else "Walk on"
-		_show_end("THE ZONE IS CLEANSED", boss_text, [[onward, _next_zone]], true)
+		# The heroes recovered here too (`Run.clearing_heal`, before this branch): the lead says so, as every card's does.
+		_show_spoils("THE ZONE IS CLEANSED", PackedStringArray(["+%d gold · the heroes recover %d%%.%s" % [gold_gain,
+			int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()]]), rows,
+			[[onward, _next_zone]])
 		return
 	# The end boss. The run is over on its death.
 	boss_text += "\n\nThe road ends here."
@@ -32371,12 +32443,12 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 # add_item reports what landed and why this returns a line for every branch.
 func _drop_item_line(id: String) -> String:
 	if Run.offer_item(id):
-		return "\n%s — no room in the pouch. Choose on the map." % Run.ITEM_INFO[id][0]
+		return "%s — no room in the pouch. Choose on the map." % Run.ITEM_INFO[id][0]
 	if Run.add_item(id) > 0:
-		return "\n+1 %s" % Run.ITEM_INFO[id][0]
+		return "+1 %s" % Run.ITEM_INFO[id][0]
 	# The type's OWN stack cap, not a hardcoded six — three of the eight items
 	# carry smaller ones since §4.
-	return "\n%s — the heroes already carry %d, and cannot hold more." % [
+	return "%s — the heroes already carry %d, and cannot hold more." % [
 		Run.ITEM_INFO[id][0], Run.item_stack_cap(id)]
 
 
@@ -32394,17 +32466,17 @@ func _fight_drop_line() -> String:
 	if drop.is_empty():
 		if Run.runes_mode() == "off":
 			return ""
-		return "\n\nRUNE DROP: nothing — no rune is left that\nthese heroes can be offered."
+		return "RUNE DROP: nothing — no rune is left that these heroes can be offered."
 	var rune: Dictionary = drop["rune"]
 	var hi := int(drop.get("hero", -1))
 	var where := String(drop["where"])
 	if hi >= 0 and not Runes.is_party_rune(rune):
 		var who := "the %s" % Run.nameplate(Run.party[hi])
-		var held := "held, not worn —\nequip it from the %s's card." % Run.nameplate(Run.party[hi]) \
-			if where == "held" else "every place he holds is taken:\nchoose on the map."
-		return "\n\nRUNE DROP: %s, for %s —\n%s" % [String(rune["name"]), who, held]
+		var held := "held, not worn: wear it from the %s's Loadout." % Run.nameplate(Run.party[hi]) \
+			if where == "held" else "every place he holds is taken: choose on the map."
+		return "RUNE DROP: %s, for %s — %s" % [String(rune["name"]), who, held]
 	var bagged := "into the bag." if where == "bag" else "the bag is full: choose on the map."
-	return "\n\nRUNE DROP: %s, for %s —\n%s" % [String(rune["name"]),
+	return "RUNE DROP: %s, for %s — %s" % [String(rune["name"]),
 		Run.rune_for_label(rune), bagged]
 
 
@@ -33135,6 +33207,136 @@ func _show_end(title: String, subtitle: String, buttons: Array,
 # clear_save() destroys the run save and the draft resets the party, so
 # the snapshot is taken BEFORE either. Pure data — safe to hold across
 # the clear and to serialize into the copy-out text.
+
+
+# ══ BATCH LK §1 — THE VICTORY CARD IS ROWS ═════════════════════════════════════════════════════════════════════════════
+#
+# **THE SPOILS USED TO BE ONE PARAGRAPH**, every award a sentence with its own heading run into the next, centred, over a
+# see-through dim — and it named the rune cache's hero by class (*the Hunter*) beside the draft's by spec, and sent the
+# cache, the upgrade and the zone boss's pick to *their card*, a door LJ §1 made the map open by itself. **Now each award is a ROW**: a short label in the left column (the
+# heading its line already carried — *THE DECAY*, *LASTING WOUNDS*, *RUNE DROP* — or the card's own), its line beside it,
+# wrapped to the column; the gold and the recovery lead under the title; a hero is named by `_hero_label` everywhere on it;
+# and a card that awards a pick says once, at its foot, that **every pick opens on the map**. The panel is opaque
+# (`SPOILS_BACK`). Nothing awarded moved: the same calls, in the same order, pay the same things.
+const SPOILS_BACK := Color(0.07, 0.065, 0.09, 1.0)
+const SPOILS_LABEL_W := 150.0
+const SPOILS_TEXT_W := 440.0
+const SPOILS_PICK_LABELS := ["THE DRAFT", "RUNE CACHE", "ABILITY UPGRADE", "NEW ABILITY"]
+const SPOILS_PICKS_FOOT := "Every pick opens on the map."
+var _spoil_head: RegEx = null
+
+
+# A line that opens with its own heading in capitals (*THE DECAY: …*) splits there: the heading is the row's label.
+func _spoil_row(rows: Array, text: String) -> void:
+	var t := text.strip_edges()
+	if t == "":
+		return
+	if _spoil_head == null:
+		_spoil_head = RegEx.create_from_string("^([A-Z][A-Z' ]+):\\s*")
+	var m := _spoil_head.search(t)
+	if m != null:
+		rows.append([m.get_string(1), t.substr(m.get_end()).strip_edges().replace("\n", " ")])
+	else:
+		rows.append(["", t.replace("\n", " ")])
+
+
+# *A, B and C may each choose one* — or, for one hero, *A may choose one*.
+func _may_choose(names: PackedStringArray, what: String) -> String:
+	return ("%s may each choose %s." if names.size() > 1 else "%s may choose %s.") % [_names_joined(names), what]
+
+
+# *A, B, C and D* — the list a row names its heroes in.
+func _names_joined(names: PackedStringArray) -> String:
+	if names.size() < 2:
+		return "".join(names)
+	return "%s and %s" % [", ".join(names.slice(0, names.size() - 1)), names[names.size() - 1]]
+
+
+func _show_spoils(title: String, leads: PackedStringArray, rows: Array, buttons: Array) -> void:
+	var dim := ColorRect.new()
+	dim.size = Vector2(1280, 720)
+	dim.color = Color(0, 0, 0, 0.62)
+	ui.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_meta("spoils_card", title)
+	ui.add_child(center)
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = SPOILS_BACK
+	sb.border_color = Color(0.55, 0.47, 0.3)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 28
+	sb.content_margin_right = 28
+	sb.content_margin_top = 18
+	sb.content_margin_bottom = 18
+	panel.add_theme_stylebox_override("panel", sb)
+	center.add_child(panel)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+	panel.add_child(vbox)
+	var title_label := Label.new()
+	title_label.text = title
+	title_label.add_theme_font_size_override("font_size", 36)
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(title_label)
+	for lead in leads:
+		var ll := Label.new()
+		ll.text = String(lead).strip_edges()
+		ll.add_theme_font_size_override("font_size", 17)
+		ll.add_theme_color_override("font_color", Color(0.95, 0.82, 0.45))
+		ll.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vbox.add_child(ll)
+	if not rows.is_empty():
+		var rule := ColorRect.new()
+		rule.custom_minimum_size = Vector2(SPOILS_LABEL_W + SPOILS_TEXT_W + 12, 1)
+		rule.color = Color(0.32, 0.28, 0.22)
+		vbox.add_child(rule)
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 8)
+		vbox.add_child(grid)
+		for row in rows:
+			var lab := Label.new()
+			lab.text = String(row[0])
+			lab.custom_minimum_size = Vector2(SPOILS_LABEL_W, 0)
+			lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lab.add_theme_font_size_override("font_size", 12)
+			lab.add_theme_color_override("font_color", Color(0.78, 0.68, 0.48))
+			grid.add_child(lab)
+			var txt := Label.new()
+			txt.text = String(row[1])
+			txt.custom_minimum_size = Vector2(SPOILS_TEXT_W, 0)
+			txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			txt.add_theme_font_size_override("font_size", 14)
+			txt.add_theme_color_override("font_color", Color(0.9, 0.87, 0.8))
+			grid.add_child(txt)
+		if rows.any(func(r): return String(r[0]) in SPOILS_PICK_LABELS or (r.size() > 2 and bool(r[2]))):
+			var foot := Label.new()
+			foot.text = SPOILS_PICKS_FOOT
+			foot.add_theme_font_size_override("font_size", 13)
+			foot.add_theme_color_override("font_color", Color(0.85, 0.75, 0.5))
+			foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			vbox.add_child(foot)
+	for entry in buttons:
+		var btn := Button.new()
+		btn.text = entry[0]
+		btn.custom_minimum_size = Vector2(240, 44)
+		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		btn.pressed.connect(entry[1])
+		vbox.add_child(btn)
+	if not buttons.is_empty():
+		_end_action = buttons[0][1]
+		var hint := Label.new()
+		hint.text = "— Space to continue —"
+		hint.add_theme_font_size_override("font_size", 12)
+		hint.add_theme_color_override("font_color", Color(0.7, 0.66, 0.58))
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vbox.add_child(hint)
+
+
 # Queue one ability pick on every hero and return the names that got one,
 # for the victory card. The offer is rolled here, so "nothing left" is a fact
 # the roll knows and the card never has to guess at. (Batch AN: spec pool

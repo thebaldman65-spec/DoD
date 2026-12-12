@@ -181,13 +181,13 @@ func _arm(run: Node, arm: String, party: Array, hold_boss: bool,
 	await process_frame
 
 
+# BATCH LK §1 — the victory card is rows (a label and its line in a two-column grid), read by the fixture's one reader,
+# `Gate.card_lines`: the first text holding the needle, a row read as *LABEL: line*, so the announcement is still read
+# off the card's own words, label and line together.
 func _label_text(n: Node, needle: String) -> String:
-	if n is Label and String((n as Label).text).contains(needle):
-		return String((n as Label).text)
-	for c in n.get_children():
-		var r := _label_text(c, needle)
-		if r != "":
-			return r
+	for t in Gate.card_lines(n):
+		if String(t).contains(needle):
+			return String(t)
 	return ""
 
 

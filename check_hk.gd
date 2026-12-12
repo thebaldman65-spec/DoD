@@ -6,7 +6,7 @@
 #       pays its own spoils, read beside it); the drop is one of the party's
 #       classes, never a rune the party holds, and GV's engine gate holds at it
 #   §2  THE BAG — twenty; a worn rune does not count; a drop on a full bag waits
-#       and the map shows it beside the twenty — drop one to take it, or leave it;
+#       and the map shows it beside what is held — drop one to take it, or leave it;
 #       equip from the bag and unequip back into it through the hero's panel; a
 #       full bag refuses an Unequip and a Swap always goes through
 #   §3  THE PEDDLER — 150g a rune and a third back; a purchase lands in the bag;
@@ -21,7 +21,7 @@
 #       twenty; the refusal floor did not move
 #   §6  THE SIM — the bot takes the drop through the game's door, under its policy
 #   §7  THE ROAD — a whole run on the real screens: drops after every normal fight,
-#       the bag filling, the full-bag panel answered both ways, a sale and a
+#       the bag filling, the no-room row answered both ways, a sale and a
 #       purchase at a Peddler, and a rune equipped from the bag and put back
 #   §8  THE PLAYER'S FILES — as this gate found them
 #
@@ -39,6 +39,16 @@
 # `_open_swap_chooser` for a held rune when every slot is full), and a refusal is a disabled tile
 # with its sentence on the hover. **And BATCH LJ §1's one picks screen** is what §7's road answers
 # through the fixture's helper, a hero's rows at a time, pressing the next owed hero's Choose.
+#
+# **BATCH LK RE-POINTED §1, §2b, §2c, §2h, §4e AND §7 TO THE NEW SCREENS**: the victory card is ROWS now
+# (`battle._show_spoils`, the card meta `spoils_card`), a label and its line in a two-column grid, so a
+# card is read row by row — the drop is the RUNE DROP row, the cache the RUNE CACHE row, the upgrade the
+# ABILITY UPGRADE row — and an arm that asks a card names no drop asks it of the rows it read. A drop
+# that finds its holding full is a ROW of the one picks screen (`pick_row` `room:<k>`), not a window
+# of its own: one click on a held rune's tile (meta `road_tile`, bound `_stage_road`) stages it to go,
+# *Leave it* stages the decline, and Done commits the row first. The crest and the bag are one door
+# (meta `bag_door`, bound `_open_bag_panel`) to one window (meta `bag_window`), its Drop meta
+# `held_drop`, pressed twice. Each arm asks HK's question of what replaced its screen.
 #
 # **EVERY NEGATIVE ANCHOR HAS ITS POSITIVE ARM** (the brief's rule): a refusal is
 # asked where it must pass on the same state, an absence beside the arm that shows
@@ -205,6 +215,50 @@ func _is_battle(s: Node) -> bool:
 	return s != null and s.get("battle_over") is bool
 
 
+# BATCH LK — every node under `n` carrying the meta `key`, in the order drawn, skipping what a redraw has already
+# freed: the screens below are found by what the game marks them with, never by their words.
+func _with_meta(n: Node, key: String, out: Array) -> Array:
+	if n == null or n.is_queued_for_deletion():
+		return out
+	if n.has_meta(key):
+		out.append(n)
+	for c in n.get_children():
+		_with_meta(c, key, out)
+	return out
+
+
+# The first node under `n` whose meta `key` reads `value`, or null.
+func _meta_is(n: Node, key: String, value: String) -> Node:
+	for m in _with_meta(n, key, []):
+		if str((m as Node).get_meta(key)) == value:
+			return m
+	return null
+
+
+# BATCH LK §1 — THE VICTORY CARD IS ROWS (`battle._show_spoils`): the card is the one node the battle marks
+# `spoils_card` (its title), and its awards a two-column grid of a label and its line. Null when no card is up.
+func _spoils_card(s: Node) -> Node:
+	var cards: Array = _with_meta(s, "spoils_card", [])
+	return cards[0] if cards.size() == 1 else null
+
+
+# The card's rows, each [label, line], in the order drawn ([] for no card, or a card of no rows): the fixture's one reader.
+func _card_rows(card: Node) -> Array:
+	return Gate.card_rows(card)
+
+
+# The line of the card's row labelled `label`, or "" when the card has no such row.
+func _row_line(rows: Array, label: String) -> String:
+	for r in rows:
+		if String(r[0]) == label:
+			return String(r[1])
+	return ""
+
+
+func _has_row(rows: Array, label: String) -> bool:
+	return rows.any(func(r): return String(r[0]) == label)
+
+
 # Fight one encounter of `ty` on the real battle scene, won on autoplay with the
 # enemy's attacks off (`check_gj`'s switches), and return the scene on its card.
 func _fight(ty: String) -> Node:
@@ -306,13 +360,16 @@ func _s1_the_drop() -> void:
 	ok(dropped != "" and _held().size() == held_before + 1 and _places(dropped) == 1
 			and _run.pending_rune_drops.is_empty(),
 		"§1a: a normal fight won dropped %d runes (want one, held once: %s)" % [_held().size() - held_before, dropped])
-	ok(dropped != "" and Gate.has_text(s, "RUNE DROP: %s" % dropped),
+	# BATCH LK §1 — THE CARD IS ROWS: the drop is its RUNE DROP row (`_fight_drop_line` split by `_spoil_row`), whose
+	# line opens with the rune's name and says where it went — where HK read *RUNE DROP: <name>* in one paragraph.
+	var drop_line := _row_line(_card_rows(_spoils_card(s)), "RUNE DROP")
+	ok(dropped != "" and drop_line.begins_with("%s, for " % dropped),
 		"§1a: the victory card does not name the drop (%s)" % dropped)
 	var crest_drop := Runes.is_party_rune(drop.get("rune", {}))
 	var hi := int(drop.get("hero", -1))
 	var says := "into the bag." if crest_drop else ("for the %s" % _run.nameplate(_run.party[hi]) if hi >= 0 else "<no hero>")
 	var drop_pick := "%s for seat %d, the rune the normal fight's victory rolled" % [dropped, hi]
-	ok(dropped != "" and Gate.has_text(s, says), ("§1a: the card does not say where the drop went (%s)" % says) + " — %s" % drop_pick)
+	ok(dropped != "" and drop_line.contains(says), ("§1a: the card does not say where the drop went (%s)" % says) + " — %s" % drop_pick)
 	ok(dropped != "" and (crest_drop and _names(_run.rune_bag).has(dropped)
 			or (not crest_drop and hi >= 0 and _unworn(_run.party[hi]).has(dropped)
 				and Runes.wearable_by(drop.get("rune", {}), _run.party[hi]))),
@@ -328,9 +385,13 @@ func _s1_the_drop() -> void:
 	for m in _run.party:
 		owed1 += int((m as Dictionary).get("rune_picks_owed", 0))
 	ok(_is_battle(s) and bool(s.get("battle_over")), "§1b: the elite fight did not end")
-	ok(_held().size() == bag0 and not Gate.has_text(s, "RUNE DROP:"),
+	# BATCH LK §1 — each of (b)-(d) reads its card's ROWS: no RUNE DROP row, and the card's own spoils as the row that
+	# names them, read off the same card — the positive arm that shows the rows were read (*RUNE DROP:* in one paragraph
+	# until LK; on the rows that needle matched nothing, so the absence was asked of no card).
+	var rows_b := _card_rows(_spoils_card(s))
+	ok(_held().size() == bag0 and not _has_row(rows_b, "RUNE DROP"),
 		"§1b: an elite won dropped a rune (held %d -> %d)" % [bag0, _held().size()])
-	ok(owed1 == owed0 + 1 and Gate.has_text(s, "RUNE CACHE:"),
+	ok(owed1 == owed0 + 1 and _row_line(rows_b, "RUNE CACHE").contains(" may choose one of "),
 		"§1b: ...and the elite did not pay its own cache beside it (owed %d -> %d) — the no-drop reading asked nothing" % [owed0, owed1])
 	# (c) A MINI-BOSS WON DROPS NONE — it pays an upgrade pick.
 	bag0 = _held().size()
@@ -338,9 +399,12 @@ func _s1_the_drop() -> void:
 	var ups := 0
 	for m in _run.party:
 		ups += int((m as Dictionary).get("up_picks_owed", 0))
-	ok(_held().size() == bag0 and not Gate.has_text(s, "RUNE DROP:"),
+	var card_c := _spoils_card(s)
+	var rows_c := _card_rows(card_c)
+	ok(_held().size() == bag0 and not _has_row(rows_c, "RUNE DROP"),
 		"§1c: a mini-boss won dropped a rune")
-	ok(ups > 0 and Gate.has_text(s, "THE WAY IS OPEN"),
+	# The mini-boss's own heading, *THE WAY IS OPEN* until LK, is a lead under the card's title now.
+	ok(ups > 0 and card_c != null and Gate.texts(card_c).has("The way is open.") and _has_row(rows_c, "ABILITY UPGRADE"),
 		"§1c: ...and the mini-boss paid no upgrade pick beside it (%d owed)" % ups)
 	# (d) A ZONE BOSS WON DROPS NONE — it pays an ability pick.
 	bag0 = _held().size()
@@ -349,9 +413,10 @@ func _s1_the_drop() -> void:
 	var picks := 0
 	for m in _run.party:
 		picks += int((m as Dictionary).get("bm_picks_owed", 0))
-	ok(_held().size() == bag0 and not Gate.has_text(s, "RUNE DROP:"),
+	var rows_d := _card_rows(_spoils_card(s))
+	ok(_held().size() == bag0 and not _has_row(rows_d, "RUNE DROP"),
 		"§1d: a zone boss won dropped a rune")
-	ok(picks > 0, "§1d: ...and the zone boss paid no ability pick beside it")
+	ok(picks > 0 and _has_row(rows_d, "NEW ABILITY"), "§1d: ...and the zone boss paid no ability pick beside it")
 	# (e) THE SITE: the one call, under the normal fight's node type, in the victory
 	# branch — and `_resolve_boss` reaches none.
 	# BATCH LF §3 — EACH WINDOW ENDS WHERE ITS FUNCTION DOES (IT §3b; the positional census's two MISSES rows on §1e,
@@ -362,7 +427,8 @@ func _s1_the_drop() -> void:
 	var ce := bat.find("func _check_end() -> void:")
 	var ce_end := _fn_end(bat, ce)
 	var body := bat.substr(ce, ce_end - ce)
-	ok(body.count("_fight_drop_line()") == 1 and body.contains("if node_type == \"fight\":\n\t\t\tspoils += _fight_drop_line()"),
+	# BATCH LK §1 — the drop's line is a row of the card (`_spoil_row`), where it was appended to the paragraph.
+	ok(body.count("_fight_drop_line()") == 1 and body.contains("if node_type == \"fight\":\n\t\t\t_spoil_row(rows, _fight_drop_line())"),
 		"§1e: `_check_end`'s victory branch does not call the drop once, under the normal fight's type")
 	var rb := bat.find("func _resolve_boss(")
 	var rb_body := bat.substr(rb, _fn_end(bat, rb) - rb)
@@ -435,7 +501,7 @@ func _s2_the_bag() -> void:
 	# since HR a class or core rune is held unworn by its hero, eight at most, and the bag
 	# holds the crest's runes. Each lettered arm asks HK's question of the holding that
 	# replaced the bag: (a)-(g) a hero's, (h) the bag's own panel, with a crest rune in it.
-	print("\n§2 — the holdings: eight a hero, the full-holding panel, and equipping through it")
+	print("\n§2 — the holdings: eight a hero, the no-room row, and equipping through it")
 	ok(int(_run.HERO_HOLD_CAP) == 8 and int(_run.BAG_CAP) == 6,
 		"§2: a hero holds %d and the bag %d, not the proposed eight and six" % [int(_run.HERO_HOLD_CAP), int(_run.BAG_CAP)])
 	seed(DROP_SEED + 2)
@@ -463,30 +529,51 @@ func _s2_the_bag() -> void:
 		"§2a: the waiting rune is not bound for the hero who is full" + " — %s" % wait_pick)
 	ok(waiting != "" and _held().has(waiting) and _run.party_rune_names().has(waiting),
 		"§2a: the rune waiting on the panel is not the party's — it could be offered twice" + " — %s" % wait_pick)
-	# (b) THE PANEL, ON THE REAL MAP: shown beside his eight; a drop takes it.
+	# (b) THE ROW, ON THE REAL MAP: shown beside his eight; a drop takes it. **BATCH LK §2 — THE FULL HOLDING's WINDOW
+	# (z 74) IS GONE, AND ITS QUESTION IS A ROW OF THE ONE PICKS SCREEN**, which the arrival opens for it alone (titled
+	# *NO ROOM*): the row (`pick_row` `room:0`) heads with his name and his count, names the waiting rune, and says it is
+	# left on the road unless chosen; each rune he holds is a tile (meta `road_tile` `drop:<name>`, bound `_stage_road`),
+	# one click stages it to go, and Done (`_confirm_hero_draft`) takes the waiting rune in its place.
 	var mp := await _to_map()
-	var fb: Node = Gate.overlay(mp, 74)
-	ok(fb != null and wi >= 0 and Gate.has_text(fb, "THE %s HOLDS ALL HE CAN" % _run.nameplate(_run.party[wi]).to_upper())
-			and Gate.has_text(fb, waiting),
-		"§2b: the map did not show the waiting drop on its hero's full-holding panel" + " — %s" % wait_pick)
-	var drop_btns: Array = []
-	if fb != null:
-		var all_b: Array = []
-		Gate.buttons(fb, all_b)
-		for b in all_b:
-			if String((b as Button).text) == "Drop this":
-				drop_btns.append(b)
-	ok(drop_btns.size() == int(_run.HERO_HOLD_CAP), ("§2b: the panel offers %d runes to drop, not his eight" % drop_btns.size()) + " — %s" % wait_pick)
+	var pk: Node = Gate.hero_draft(mp)
+	var row_b: Node = _meta_is(pk, "pick_row", "room:0") if pk != null else null
+	var row_says: Array = Gate.texts(row_b) if row_b != null else []
+	ok(row_b != null and wi >= 0 and Gate.texts(pk).has("NO ROOM") and row_says.has(_run.nameplate(_run.party[wi]))
+			and row_says.has("holds %d of %d unworn · new:" % [int(_run.HERO_HOLD_CAP), int(_run.HERO_HOLD_CAP)])
+			and row_says.has(waiting) and row_says.has("— left on the road unless chosen —"),
+		"§2b: the map did not show the waiting drop on its hero's no-room row" + " — %s" % wait_pick)
+	var drop_tiles: Array = []
+	for t in _with_meta(pk, "road_tile", []):
+		var ta: Array = Gate.bound_args(t, "_stage_road")
+		if ta.size() == 2 and String(ta[0]) == "room:0" and String(t.get_meta("road_tile")) == String(ta[1]) \
+				and String(ta[1]).begins_with("drop:"):
+			drop_tiles.append(String(ta[1]).trim_prefix("drop:"))
+	var his_held: Array = _run.held_rows(_run.party[wi]).map(func(hr): return String((hr["rune"] as Dictionary).get("name", ""))) \
+		if wi >= 0 else []
+	ok(drop_tiles.size() == int(_run.HERO_HOLD_CAP) and drop_tiles == his_held,
+		("§2b: the row offers %d of his runes to drop, not his eight" % drop_tiles.size()) + " — %s" % wait_pick)
 	var victim := String((_run.held_rows(_run.party[wi])[3]["rune"] as Dictionary).get("name", "")) if wi >= 0 else ""
-	var b3: Button = Gate.bound_button(fb, "_take_pending_drop", [3, fb]) if fb != null else null
-	ok(b3 != null, "§2b: the fourth row's Drop button is not bound to its row")
-	if b3 != null:
+	var b3: Button = Gate.bound_button(pk, "_stage_road", ["room:0", "drop:" + victim]) if pk != null else null
+	# Whether each button was found is kept before it is pressed: a press redraws the screen and frees the button, and
+	# a freed object reads as null.
+	var b3_found := b3 != null
+	if b3_found:
 		b3.emit_signal("pressed")
+		await Gate.frames(self, 2)
+	pk = Gate.hero_draft(mp)
+	row_b = _meta_is(pk, "pick_row", "room:0") if pk != null else null
+	ok(b3_found and row_b != null and Gate.texts(row_b).has("takes it; %s goes" % victim),
+		"§2b: the fourth rune's tile on his row is not bound to stage it, or staging it did not say so")
+	var done_b: Button = Gate.bound_button(pk, "_confirm_hero_draft", []) if pk != null else null
+	var done_b_found := done_b != null
+	if done_b_found:
+		done_b.emit_signal("pressed")
 		await Gate.frames(self, 4)
-	ok(wi >= 0 and _run.held_count(_run.party[wi]) == int(_run.HERO_HOLD_CAP) and _unworn(_run.party[wi]).has(waiting),
+	ok(done_b_found and wi >= 0 and _run.held_count(_run.party[wi]) == int(_run.HERO_HOLD_CAP) and _unworn(_run.party[wi]).has(waiting),
 		"§2b: dropping one did not put the waiting rune in his holding" + " — %s" % wait_pick)
 	ok(not _held().has(victim), "§2b: the rune dropped for it is still held — nothing was given up")
-	# (c) DECLINING THE DROP ITSELF IS ALLOWED.
+	# (c) DECLINING THE DROP ITSELF IS ALLOWED. **BATCH LK §2 — the row's *Leave it*** (bound `_stage_road` with its row
+	# and "leave"), where the window's *Leave <rune> behind* named the drop on the button: the row names it now.
 	var second := ""
 	guard = 0
 	while second == "" and guard < 400:
@@ -501,14 +588,28 @@ func _s2_the_bag() -> void:
 	for m in _run.party:
 		held_total += _run.held_count(m)
 	mp = await _to_map()
-	fb = Gate.overlay(mp, 74)
-	var left := Gate.press(fb, ["Leave "]) if fb != null else ""
-	await Gate.frames(self, 4)
+	pk = Gate.hero_draft(mp)
+	var row_c: Node = _meta_is(pk, "pick_row", "room:0") if pk != null else null
+	var leave_b: Button = Gate.bound_button(pk, "_stage_road", ["room:0", "leave"]) if pk != null else null
+	var left := String(leave_b.text) if leave_b != null else ""
+	ok(left == "Leave it" and row_c != null and Gate.texts(row_c).has(second),
+		("§2c: the row's decline is not *Leave it* on the row naming the drop (%s)" % left) + " — %s" % second_pick)
+	if leave_b != null:
+		leave_b.emit_signal("pressed")
+		await Gate.frames(self, 2)
+	pk = Gate.hero_draft(mp)
+	row_c = _meta_is(pk, "pick_row", "room:0") if pk != null else null
+	ok(row_c != null and Gate.texts(row_c).has("leaves it on the road"),
+		"§2c: *Leave it* staged nothing — the row does not say it leaves the drop on the road" + " — %s" % second_pick)
+	var done_c: Button = Gate.bound_button(pk, "_confirm_hero_draft", []) if pk != null else null
+	var done_c_found := done_c != null
+	if done_c_found:
+		done_c.emit_signal("pressed")
+		await Gate.frames(self, 4)
 	var held_after: int = 0
 	for m in _run.party:
 		held_after += _run.held_count(m)
-	ok(left == "Leave %s behind" % second, ("§2c: the panel's decline did not name the drop (%s)" % left) + " — %s" % second_pick)
-	ok(_run.pending_rune_drops.is_empty() and not _held().has(second) and held_after == held_total,
+	ok(done_c_found and _run.pending_rune_drops.is_empty() and not _held().has(second) and held_after == held_total,
 		"§2c: leaving the drop behind kept it, or took a rune from a hero" + " — %s" % second_pick)
 	# (d) A WORN RUNE DOES NOT COUNT: equip three of his held runes through the panel's
 	# own button, and five more fit before he holds eight. **BATCH LJ §2 — THE PANEL IS THE HERO
@@ -611,25 +712,40 @@ func _s2_the_bag() -> void:
 	_clear_bag()
 	var crest_ids: Array = Runes.ids().filter(func(x): return not Runes.is_retired(String(x)) and Runes.is_party_rune(Runes.build(String(x))))
 	_run.hold_rune(w, Runes.build(String(crest_ids[0])))
+	# BATCH LK §3 — ONE DOOR AND ONE WINDOW: the bag's count is on the one button that opens the crest and the bag (meta
+	# `bag_door`, bound `_open_bag_panel`), beside the crest it reads empty, and its `crest_marker` counts the crest rune
+	# waiting in the bag; the window is the node marked `bag_window`, and each rune's Drop is marked `held_drop`.
 	mp = await _to_map()
-	ok(Gate.has_text(mp, "Rune bag  %d/%d" % [_run.rune_bag.size(), int(_run.BAG_CAP)]),
+	var doors: Array = Gate.bound_buttons(mp, "_open_bag_panel")
+	var door: Button = doors[0] if doors.size() == 1 else null
+	ok(door != null and door.has_meta("bag_door") and int(door.get_meta("crest_marker", -1)) == 1
+			and String(door.text).begins_with("Crest: — empty —   ·   Bag %d/%d" % [_run.rune_bag.size(), int(_run.BAG_CAP)]),
 		"§2h: the map's bag row does not read the bag's count")
-	Gate.press(mp, ["Rune bag"])
-	await process_frame
-	var bp: Node = Gate.overlay(current_scene, 60)
-	ok(bp != null and Gate.has_text(bp, "THE RUNE BAG")
-			and Gate.has_text(bp, "THE CREST — 0 of %d filled" % int(_run.PARTY_RUNE_SLOTS))
+	if door != null:
+		door.emit_signal("pressed")
+		await process_frame
+	var bp: Node = _meta_is(current_scene, "bag_window", "true")
+	var bp_says: Array = Gate.texts(bp) if bp != null else []
+	ok(bp != null and bp_says.has("The Crest and the Bag")
+			and bp_says.has("THE CREST — 0 of %d filled" % int(_run.PARTY_RUNE_SLOTS))
+			and bp_says.has("IN THE BAG — %d of %d" % [_run.rune_bag.size(), int(_run.BAG_CAP)])
 			and not Gate.has_text(bp, "No crest rune held."),
-		"§2h: the bag panel is not on screen, or its crest does not say it is empty with a crest rune in the bag")
+		"§2h: the bag window is not on screen, or its crest does not say it is empty with a crest rune in the bag")
 	var nb0: int = _run.rune_bag.size()
 	var first := String((_run.rune_bag[0] as Dictionary).get("name", ""))
-	Gate.press(bp, ["Drop"])
-	await process_frame
-	ok(_run.rune_bag.size() == nb0, "§2h: one press on Drop dropped a rune — it must ask first")
-	bp = Gate.overlay(current_scene, 60)
-	Gate.press(bp, ["Sure?"])
-	await Gate.frames(self, 2)
-	ok(_run.rune_bag.size() == nb0 - 1 and not _held().has(first),
+	var d1: Button = _meta_is(bp, "held_drop", first) as Button if bp != null else null
+	var d1_found := d1 != null
+	if d1_found:
+		d1.emit_signal("pressed")
+		await process_frame
+	ok(d1_found and _run.rune_bag.size() == nb0, "§2h: the bag's rune has no Drop, or one press on it dropped a rune — it must ask first")
+	bp = _meta_is(current_scene, "bag_window", "true")
+	var d2: Button = _meta_is(bp, "held_drop", first) as Button if bp != null else null
+	var asks := String(d2.text) if d2 != null else ""
+	if d2 != null:
+		d2.emit_signal("pressed")
+		await Gate.frames(self, 2)
+	ok(asks == "Sure?" and _run.rune_bag.size() == nb0 - 1 and not _held().has(first),
 		"§2h: the second press did not drop the rune for good")
 
 
@@ -894,11 +1010,17 @@ func _s4_the_crest() -> void:
 			and _names(_run.rune_bag).has("HK Fixture Crest"),
 		"§4d: the swap did not trade the worn crest rune for the bag's")
 	# (e) THE DISPLAY: the map's crest button and the bag panel's crest section.
+	# BATCH LK §3 — the crest's button and the bag's are ONE door (meta `bag_door`, bound `_open_bag_panel`), whose words
+	# open on the crest, and it opens one window (meta `bag_window`): both found by what the game binds and marks.
 	var mp := await _to_map()
-	ok(Gate.has_text(mp, "Crest: HK Fixture Crest Two"), "§4e: the map's crest button does not name its rune")
-	Gate.press(mp, ["Crest:"])
-	await process_frame
-	var bp: Node = Gate.overlay(current_scene, 60)
+	var doors: Array = Gate.bound_buttons(mp, "_open_bag_panel")
+	var door: Button = doors[0] if doors.size() == 1 and (doors[0] as Button).has_meta("bag_door") else null
+	ok(door != null and String(door.text).begins_with("Crest: HK Fixture Crest Two   ·   "),
+		"§4e: the map's crest button does not name its rune")
+	if door != null:
+		door.emit_signal("pressed")
+		await process_frame
+	var bp: Node = _meta_is(current_scene, "bag_window", "true")
 	ok(bp != null and Gate.has_text(bp, "THE CREST — 1 of 1 filled") and Gate.has_text(bp, "HK Fixture Crest Two"),
 		"§4e: the bag panel's crest section does not show the worn crest rune")
 	# (f) EVERY HERO'S NUMBERS AT THE SPAWN, and the roll call names it once.
@@ -1137,16 +1259,19 @@ func _s6_the_sim() -> void:
 # ── §7 — THE ROAD ───────────────────────────────────────────────────────────
 #
 # A whole run to the end boss's door on the real screens — `check_gj` §1's walk,
-# with this batch's answers added: the full-holding panel answered by a drop the
+# with this batch's answers added: the full holding answered by a drop the
 # first time and a decline the next, the first Peddler's counter used to sell a rune
 # and buy one, and a rune a hero holds equipped and put back through his panel (HR §1:
-# a hero's holding where HK had the bag).
+# a hero's holding where HK had the bag). **BATCH LK — the full holding is a no-room
+# row of the picks screen** (`pick_row` `room:<k>`), answered on that screen before
+# the fixture's helper presses its Done, and a card's drop is its RUNE DROP row.
 
 var _cards_fight := 0
 var _cards_fight_drop := 0
+var _cards_other := 0
 var _cards_other_drop := 0
-var _panel_took := 0
-var _panel_left := 0
+var _row_took := 0
+var _row_left := 0
 var _sold := 0
 var _bought := 0
 var _equipped := 0
@@ -1176,20 +1301,12 @@ func _most_held() -> int:
 func _road_step_map(s: Node) -> String:
 	_held_max = maxi(_held_max, _most_held())
 	if Gate.hero_draft(s) != null:
+		# BATCH LK §2 — THE FULL HOLDING's WINDOW (z 74) IS A ROW OF THIS SCREEN: its rows with no room are staged first,
+		# through their own buttons, and the helper's Done commits them before any pick; what they did is read after it.
+		var staged: Array = await _road_stage_rooms(s)
 		await _road_decline_draft(s)
+		_road_count_rooms(staged)
 		return "draft"
-	var fb: Node = Gate.overlay(s, 74)
-	if fb != null:
-		if _panel_took == 0:
-			var b: Button = Gate.bound_button(fb, "_take_pending_drop", [0, fb])
-			if b != null:
-				b.emit_signal("pressed")
-				_panel_took += 1
-		else:
-			if Gate.press(fb, ["Leave "]) != "":
-				_panel_left += 1
-		await Gate.frames(self, 3)
-		return "panel"
 	for idx in _run.party.size():
 		var m: Dictionary = _run.party[idx]
 		if int(m.get("bm_picks_owed", 0)) > 0 or int(m.get("up_picks_owed", 0)) > 0 \
@@ -1267,6 +1384,87 @@ func _road_step_map(s: Node) -> String:
 	var ty := String(_run.map[nxt_slot][pick]["type"])
 	btn.emit_signal("pressed")
 	return ty
+
+
+# BATCH LK §2 — EVERY NO-ROOM ROW ON THE PICKS SCREEN (`pick_row` `room:<k>`), staged through its own buttons: the first
+# the road ever meets by its first rune tile (bound `_stage_road` with the row and `drop:<name>` — that rune goes and the
+# waiting one comes in), every later one by its *Leave it* (bound `_stage_road` with the row and "leave"), as HK's road
+# took the first full holding and declined the next. A row on a later page is reached through the screen's own page
+# turn (bound `_picks_turn`), and the screen is turned back as many pages for the helper, which reads its hero's rows.
+# Returns what was staged — {name, hero, how, gone} a row — for `_road_count_rooms` to read against the run after Done.
+func _road_stage_rooms(s: Node) -> Array:
+	var staged: Array = []
+	var keys: Array = []
+	var turned := 0
+	for _guard in 40:
+		var pk: Node = Gate.hero_draft(s)
+		if pk == null:
+			break
+		var row_key := ""
+		for row in _with_meta(pk, "pick_row", []):
+			var key := str((row as Node).get_meta("pick_row"))
+			if key.begins_with("room:") and not keys.has(key):
+				row_key = key
+				break
+		if row_key == "":
+			var nxt: Button = Gate.bound_button(pk, "_picks_turn", [1])
+			if nxt == null or keys.size() >= _run.pending_rune_drops.size():
+				break
+			nxt.emit_signal("pressed")
+			await Gate.frames(self, 1)
+			turned += 1
+			continue
+		keys.append(row_key)
+		var k := int(row_key.trim_prefix("room:"))
+		var incoming: Dictionary = _run.pending_rune_drops[k] if k < _run.pending_rune_drops.size() else {}
+		var e := {"name": String(incoming.get("name", "")), "hero": int(_run.pending_holder(incoming)) if not incoming.is_empty() else -2,
+			"how": "", "gone": ""}
+		var take := _row_took == 0 and not staged.any(func(x): return String(x["how"]) == "take")
+		var b: Button = null
+		if take:
+			for t in _with_meta(pk, "road_tile", []):
+				var ta: Array = Gate.bound_args(t, "_stage_road")
+				if ta.size() == 2 and String(ta[0]) == row_key and String(ta[1]).begins_with("drop:"):
+					b = t
+					e["gone"] = String(ta[1]).trim_prefix("drop:")
+					break
+		else:
+			b = Gate.bound_button(pk, "_stage_road", [row_key, "leave"])
+		if b == null or incoming.is_empty():
+			_road_dead.append("the no-room row %s drew no %s" % [row_key, "rune tile to give up" if take else "Leave it"])
+			continue
+		b.emit_signal("pressed")
+		await Gate.frames(self, 1)
+		e["how"] = "take" if take else "leave"
+		staged.append(e)
+	for _t in turned:
+		var pk: Node = Gate.hero_draft(s)
+		var prv: Button = Gate.bound_button(pk, "_picks_turn", [-1]) if pk != null else null
+		if prv == null:
+			break
+		prv.emit_signal("pressed")
+		await Gate.frames(self, 1)
+	return staged
+
+
+# What the Done did with each row `_road_stage_rooms` staged, read off the run: a drop took the waiting rune in where its
+# kind lands and let the rune given up go; a decline left it held by nobody. A row the Done did not honour is recorded.
+func _road_count_rooms(staged: Array) -> void:
+	for e in staged:
+		var nm := String(e["name"])
+		var hi := int(e["hero"])
+		if String(e["how"]) == "take":
+			var landed: bool = (_unworn(_run.party[hi]).has(nm) if hi >= 0 else _names(_run.rune_bag).has(nm)) \
+				and not _held().has(String(e["gone"]))
+			if landed:
+				_row_took += 1
+			else:
+				_road_dead.append("the no-room row's drop did not take %s in for %s" % [nm, e["gone"]])
+		elif String(e["how"]) == "leave":
+			if not _held().has(nm):
+				_row_left += 1
+			else:
+				_road_dead.append("the no-room row's Leave it kept %s" % nm)
 
 
 # BATCH IB §6a — A HERO'S DRAFT SCREEN, answered through the one helper
@@ -1397,13 +1595,18 @@ func _s7_the_road() -> void:
 			await Gate.frames(self, 6)
 			battles += 1
 			var ty := String(_run.encounter.get("type", ""))
-			var dropped := Gate.has_text(s, "RUNE DROP:")
+			# BATCH LK §1 — the card's drop is its RUNE DROP row; every other card is counted as read when it is up.
+			var card := _spoils_card(s)
+			var dropped := _has_row(_card_rows(card), "RUNE DROP")
 			if ty == "fight":
 				_cards_fight += 1
 				if dropped:
 					_cards_fight_drop += 1
-			elif dropped:
-				_cards_other_drop += 1
+			else:
+				if card != null:
+					_cards_other += 1
+				if dropped:
+					_cards_other_drop += 1
 			if Gate.press(s, ["Continue", "Descend into", "Walk on", "Onward"]) == "":
 				stalled = "a %s's card drew nothing to press" % ty
 				break
@@ -1415,17 +1618,19 @@ func _s7_the_road() -> void:
 			break
 		_held_max = maxi(_held_max, _most_held())
 	Engine.time_scale = 1.0
-	print("    %d battles, %d normal fights, a hero held at most %d, panel took %d and left %d, sold %d, bought %d, equipped %d, unequipped %d" % [
-		battles, _cards_fight, _held_max, _panel_took, _panel_left, _sold, _bought, _equipped, _unequipped])
+	print("    %d battles, %d normal fights, %d other cards read, a hero held at most %d, the no-room row took %d and left %d, sold %d, bought %d, equipped %d, unequipped %d" % [
+		battles, _cards_fight, _cards_other, _held_max, _row_took, _row_left, _sold, _bought, _equipped, _unequipped])
 	ok(stalled == "" and arrived, "§7: the road stopped — %s" % (stalled if stalled != "" else "short of the end boss"))
 	ok(_road_dead.is_empty(), "§7: a screen on the road could not be answered — %s" % [_road_dead])
 	ok(_cards_fight >= 15 and _cards_fight_drop == _cards_fight,
 		"§7: %d normal fights were won and %d of their cards named a drop — every one should" % [_cards_fight, _cards_fight_drop])
-	ok(_cards_other_drop == 0, "§7: %d elite, mini-boss or boss cards named a rune drop" % _cards_other_drop)
+	ok(_cards_other_drop == 0 and _cards_other >= 1 and _cards_other == battles - _cards_fight,
+		"§7: %d elite, mini-boss or boss cards named a rune drop (%d of %d such cards read)" % [
+			_cards_other_drop, _cards_other, battles - _cards_fight])
 	ok(_held_max >= int(_run.HERO_HOLD_CAP),
-		"§7: a hero held at most %d on the road, never his eight — the full-holding panel was not met" % _held_max)
-	ok(_panel_took >= 1 and _panel_left >= 1,
-		"§7: the full-holding panel was answered %d times by a drop and %d by a decline — both are owed" % [_panel_took, _panel_left])
+		"§7: a hero held at most %d on the road, never his eight — the no-room row was not met" % _held_max)
+	ok(_row_took >= 1 and _row_left >= 1,
+		"§7: the no-room row was answered %d times by a drop and %d by a decline — both are owed" % [_row_took, _row_left])
 	ok(_sold >= 1 and _bought >= 1, "§7: the road sold %d runes and bought %d at a Peddler" % [_sold, _bought])
 	ok(_equipped >= 1 and _unequipped >= 1,
 		"§7: the road equipped %d runes from a hero's holding and put %d back" % [_equipped, _unequipped])

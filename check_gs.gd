@@ -29,6 +29,11 @@
 #       the WHOLE rule is its hover (the window) or the detail box (the picks screen);
 #       so a surface shows the rule when its words are the rule's, cut or whole, and
 #       its hover the whole, and neither the placeholder
+#       BATCH LK — the bag is a window of tiles (meta `bag_window`), each rune a tile
+#       asked as the hero window's is; the full-bag panel is gone, and the rune with no
+#       room is a row of the picks screen: the row draws its name and its whole text is
+#       the detail box's on hover, and each rune its hero holds is a tile of the row
+#       (bound `_stage_road`), its foot the rule cut to a line and its hover the whole
 #   §5  THE PLAYER'S FILES — as this gate found them
 #
 # ── WHY §0 PINS A TABLE ──────────────────────────────────────────────────────
@@ -667,7 +672,13 @@ func _s4_the_rule_everywhere() -> void:
 	# became the hero window's two tiles, and each tile asks the door twice: once for the words it draws and once for
 	# its hover, which carries the whole rule the tile cuts (`_hw_engine_tile_args`, `_hw_rune_tile_args`). No surface
 	# was added or lost; the picks screen's rune card is the draft screen's rune section, one call as it was.
-	ok(calls == 15, "§4: the four screens ask the door %d times — thirteen surfaces render a rune's text, the hero window's two tiles twice each (their words and their hover): fifteen" % calls)
+	# **BATCH LK §2/§3 — SIXTEEN CALLS, STILL THIRTEEN SURFACES.** Four calls went: the bag panel's crest row and its bag
+	# rows (`_open_bag_panel`, one each) and the full-bag panel's drop and its twenty (`_check_rune_drops`, removed). Five
+	# came: the bag window's tile (`_bag_tile_args`, its words and its hover — one builder for the crest's tiles and the
+	# bag's, so those two surfaces ask twice between them), the waiting rune on a row with no room (`_pk_road_row`, its
+	# whole for the detail box) and each rune its hero holds, a tile of that row (its foot and its hover, twice). The
+	# crest's tooltip is the one bag door's now (`_draw_bag_row`), one call as it was.
+	ok(calls == 16, "§4: the four screens ask the door %d times — thirteen surfaces render a rune's text, the hero window's two tiles twice each (their words and their hover) and a held rune's tile on a row with no room twice (its foot and its hover), the bag window's crest and bag tiles one builder's two: sixteen" % calls)
 	await _s4b_the_surfaces(ids)
 
 
@@ -687,7 +698,7 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	var shop: Node = current_scene
 	ok(Gate.scene_name(self) == "Shop", "§4: the Peddler is not on screen (%s)" % Gate.scene_name(self))
 	var fit := {"shop": [], "pouch": [], "offer": []}
-	var shown := {"shop": 0, "pouch": 0, "offer": 0, "preview": 0, "bag": 0, "full": 0, "sale": 0}
+	var shown := {"shop": 0, "pouch": 0, "offer": 0, "preview": 0, "bag": 0, "room": 0, "held": 0, "sale": 0}
 	for id in ids:
 		var cls := Classes.engine_class(String(Runes.config(String(id))["engine"]))
 		var r: Dictionary = Runes.build(String(id))
@@ -800,6 +811,9 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	# the two apart (HK's control G8 read §4's count red and this green). The door
 	# exists for the instance that rides a save while the rule moves; this is that
 	# instance, constructed, so a read around the door shows the placeholder here.
+	# **BATCH LK §3 — THE BAG IS A WINDOW OF TILES** (`_open_bag_panel`, meta `bag_window`): its row of `<name>  (for …)`
+	# words, which this arm found it by, is a tile now (`_hw_rune_tile`, meta `hero_tile` its name), the rule cut at a word
+	# to its lines and whole on its hover (its tooltip) — asked as the hero window's tile is (`_shows_tile`).
 	change_scene_to_file("res://scenes/map.tscn")
 	await Gate.frames(self, 8)
 	var mpb: Node = current_scene
@@ -813,42 +827,63 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		await Gate.frames(self, 2)
 		mpb._open_bag_panel()
 		await Gate.frames(self, 3)
-		if _shows(_label_with(mpb, String(r5["name"]) + "  (for "), String(id5), "the bag"):
+		var bw: Array = _with_meta(mpb, "bag_window")
+		var t5: Control = _tile_named(bw[0], String(r5["name"])) if bw.size() == 1 else null
+		if _shows_tile(t5, String(t5.tooltip_text) if t5 != null else "", String(id5), "the bag"):
 			shown["bag"] += 1
 	_close_overlays(mpb)
 	mpb._bag_panel_open = false
 	# BATCH HR §1 — THE PANEL IS HIS HOLDING'S: an engine rune waits on its hero's panel
 	# when he holds all he can, so his own class's runes fill his eight (named runes on a
 	# hero who can wear them) where HK filled the bag's twenty.
+	# **BATCH LK §2 — NO ROOM IS A ROW OF THE PICKS SCREEN.** The full-holding window is gone: the waiting rune is a row
+	# (`_pk_road_row`, meta `pick_row` "room:<k>") of the one picks screen, opened by the arrival walk's door
+	# (`_open_picks_screen`). The row draws the rune's NAME; its whole text, the rule, is the detail box's when the pointer
+	# is over the row (`_picks_show`, driven by the row's own `mouse_entered`). Each rune he holds is a tile of that row
+	# (`_pk_road_tile`, bound `_stage_road("room:<k>", "drop:<name>")`), its foot the rune's text cut to a line and its
+	# hover the whole — a surface HK's panel had too (*its twenty*) and this arm never drove: so one of his eight is a
+	# second instance of the same engine rune, held unworn and as stale as the waiting one, and its tile is asked as well.
 	for id6 in ids:
 		var r6: Dictionary = Runes.build(String(id6))
 		r6["desc"] = String(Runes.config(String(id6))["desc"])
+		var h6: Dictionary = Runes.build(String(id6))
+		h6["desc"] = String(Runes.config(String(id6))["desc"])
+		h6["equipped"] = false
 		var hi6: int = _run.holder_index(r6)
 		var his: Array = []
 		for fid2 in Runes.ids():
 			var fe2: Dictionary = Runes.config(String(fid2))
-			if his.size() < int(_run.HERO_HOLD_CAP) and not Runes.is_retired(String(fid2)) \
+			if his.size() < int(_run.HERO_HOLD_CAP) - 1 and not Runes.is_retired(String(fid2)) \
 					and not Runes.is_engine_rune(String(fid2)) and hi6 >= 0 \
 					and String(fe2.get("scope", "")) == "class:%s" % String(_run.party[hi6]["key"]):
 				his.append(Runes.build(String(fid2)))
 		if hi6 >= 0:
 			_run.party[hi6]["runes"] = his
+			_run.party[hi6]["engines"] = [h6]
 		_run.rune_bag = []
 		_run.pending_rune_drops = [r6]
-		for c6 in mpb.get_children():
-			if c6 is Control and c6.z_index == 74:
-				c6.queue_free()
+		mpb._shut_hero_draft()
+		_close_overlays(mpb)
 		await Gate.frames(self, 2)
-		mpb._check_rune_drops()
+		mpb._open_picks_screen()
 		await Gate.frames(self, 3)
-		if _shows(_label_with(mpb, "A rune has dropped: %s" % String(r6["name"])), String(id6), "the full-bag panel"):
-			shown["full"] += 1
+		var pov6: Node = Gate.hero_draft(mpb)
+		var rows6: Array = _with_meta(pov6, "pick_row").filter(func(n): return String(n.get_meta("pick_row")) == "room:0")
+		var row6: Control = rows6[0] if rows6.size() == 1 else null
+		var whole6: String = await _hover_detail(pov6, row6)
+		if _shows_whole(row6, whole6, String(id6), "the row with no room"):
+			shown["room"] += 1
+		var t6: Button = Gate.bound_button(pov6, "_stage_road", ["room:0", "drop:" + String(h6["name"])]) \
+			if pov6 != null else null
+		var whole7: String = await _hover_detail(pov6, t6)
+		if _shows_cut(t6, _road_foot(t6), whole7, String(id6), "a held rune's tile on that row"):
+			shown["held"] += 1
+		mpb._shut_hero_draft()
 		if hi6 >= 0:
 			_run.party[hi6]["runes"] = []
-	for c7 in mpb.get_children():
-		if c7 is Control and c7.z_index == 74:
-			c7.queue_free()
+			_run.party[hi6]["engines"] = []
 	_run.pending_rune_drops = []
+	await Gate.frames(self, 2)
 	change_scene_to_file("res://scenes/shop.tscn")
 	await Gate.frames(self, 8)
 	var shop2: Node = current_scene
@@ -872,8 +907,9 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	_run.rune_bag = []
 	for k in shown:
 		ok(int(shown[k]) == 24, "§4: %s showed the rule for %d of 24 engine runes" % [k, shown[k]])
-	print("    the rule, and no placeholder: the Peddler %d, the hero window's Runes tab %d, an offer on the picks screen %d, the kit preview's Runes tab %d, the bag %d, the full-bag panel %d, the Peddler's sale rows %d — of 24 each" % [
-		shown["shop"], shown["pouch"], shown["offer"], shown["preview"], shown["bag"], shown["full"], shown["sale"]])
+	print("    the rule, and no placeholder: the Peddler %d, the hero window's Runes tab %d, an offer on the picks screen %d, the kit preview's Runes tab %d, the bag's window %d, a row with no room %d, a held rune's tile on it %d, the Peddler's sale rows %d — of 24 each" % [
+		shown["shop"], shown["pouch"], shown["offer"], shown["preview"], shown["bag"], shown["room"], shown["held"],
+		shown["sale"]])
 	# THE FIT, MEASURED AND PRINTED — the brief asked for the measurement, not a repair.
 	var over_shop := 0
 	var worst_shop := ["", 0]
@@ -927,7 +963,12 @@ func _shows(l: Label, id: String, where: String) -> bool:
 # in the hero window, the detail box on the picks screen — passed in as `whole`. It shows the rule when its words are
 # the rule's (whole, or cut with an ellipsis), its hover holds the whole rule, and neither holds the placeholder.
 func _shows_tile(t: Control, whole: String, id: String, where: String) -> bool:
-	var d: Label = _tile_desc(t)
+	return _shows_cut(t, _tile_desc(t), whole, id, where)
+
+
+# The same question of a tile whose cut words are `d` — the hero window's wrapping label, or (BATCH LK §2) the one-line
+# foot of a held rune's tile on a row with no room.
+func _shows_cut(t: Control, d: Label, whole: String, id: String, where: String) -> bool:
 	if t == null or d == null:
 		ok(false, "§4: %s draws no line for %s" % [where, id])
 		return false
@@ -938,6 +979,42 @@ func _shows_tile(t: Control, whole: String, id: String, where: String) -> bool:
 		and whole.contains(rule) and not whole.contains(ph)
 	ok(good, "§4: %s shows %s as `%s` (its hover `%s`)" % [where, id, String(d.text).left(90), whole.left(60)])
 	return good
+
+
+# ── BATCH LK §2 — A ROW WITH NO ROOM ─────────────────────────────────────────
+# The row draws the waiting rune's name and no words of it: its whole text is the detail box's alone, on the row's
+# hover. It shows the rule when that hover holds the rule and not the placeholder.
+func _shows_whole(row: Control, whole: String, id: String, where: String) -> bool:
+	if row == null:
+		ok(false, "§4: %s draws no line for %s" % [where, id])
+		return false
+	var rule: String = Runes.engine_text(String(Runes.config(id)["engine"]))
+	var ph := String(Runes.config(id)["desc"])
+	var good := whole.contains(rule) and not whole.contains(ph)
+	ok(good, "§4: %s shows %s as `%s`" % [where, id, whole.left(90)])
+	return good
+
+
+# A held rune's tile on that row draws its name, then its foot under it: the foot is the label drawn after the name.
+func _road_foot(t: Node) -> Label:
+	if t == null:
+		return null
+	var labels: Array = t.get_children().filter(func(c): return c is Label)
+	return labels[1] if labels.size() == 2 else null
+
+
+# The detail box's words once the pointer enters `c` — the box wiped first, so words an earlier hover left there (the
+# waiting rune and a held copy of it carry the same rule) are never read as this one's.
+func _hover_detail(ov: Node, c: Control) -> String:
+	if ov == null or c == null:
+		return ""
+	for box in _with_meta(ov, "picks_detail"):
+		for l in (box as Node).get_children():
+			if l is Label:
+				(l as Label).text = ""
+	c.emit_signal("mouse_entered")
+	await Gate.frames(self, 1)
+	return _detail_text(ov)
 
 
 func _with_meta(n: Node, key: String) -> Array:

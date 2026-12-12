@@ -46,10 +46,15 @@
 # row owed, and there is no Later and no Confirm that waits. Each question above is asked of that screen: a section
 # is a row (§1b, §2b, §6a read the rows by meta), *dismissing* is Done with a row left undecided (§1d, §1e, §1g, §2b),
 # the order earned is the hero the screen opens on (§1c), *each hero drafts alone* is each hero's own row of his own
-# offer (§2a), and the walk's positive arm is the next step after the screen (§1f, the pouch's swap offer). The kit
-# preview from a row is the hero window read-only (§2c). The rune panel is the hero window's Runes tab, which pages and
-# never scrolls (§4, LJ §2), its empty slots `hero_slot_empty` panels (§5). The marks are the card's
+# offer (§2a), and the walk's positive arm is the next step after the screen (§1f; the pouch's swap offer at LJ). The
+# kit preview from a row is the hero window read-only (§2c). The rune panel is the hero window's Runes tab, which pages
+# and never scrolls (§4, LJ §2), its empty slots `hero_slot_empty` panels (§5). The marks are the card's
 # *◆ Choose — n waiting* and the *✦ n held, not worn* line, a Label now (§1a, §1g).
+#
+# **BATCH LK — NO ROOM IS A ROW OF THE SAME SCREEN.** The pouch's swap offer and the full holding's drop are rows of the
+# picks screen (`pick_row` `"pouch:<k>"` / `"room:<k>"`), not windows after it, so §1f's positive arm is the one next
+# step left after the screen: the screen opening again, alone, for the `room:0` row its own Done made — a cache rune
+# taken into a holding already full.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** Whether a player FINDS the dismissed pick is a
 # question about eyes; §1g asserts the mark is drawn and apart from ✦ N, not that it is seen.
@@ -307,6 +312,23 @@ func _ordinary_for(m: Dictionary) -> Array:
 	return out
 
 
+# BATCH LK §2 — the ordinary runes of `ids` (none retired, none refused) that `m` can wear and no other hero here can, by
+# id, sorted: a rune two classes wear goes to the first of them with room (`Run.holder_index`), so with his holding full
+# it would settle on another hero and make no row (check_lk §2c's reason, for §1f's premise).
+func _bound_only_to(m: Dictionary, ids: Array) -> Array:
+	var out: Array = []
+	for id in ids:
+		var cfg: Dictionary = Runes.config(String(id))
+		if Runes.is_engine_rune(String(id)) or Runes.is_party_rune(cfg) or Runes.is_retired(String(id)) \
+				or Runes.is_refused(cfg):
+			continue
+		var r: Dictionary = Runes.build(String(id))
+		if _run.party.filter(func(o): return Runes.wearable_by(r, o)).size() == 1 and Runes.wearable_by(r, m):
+			out.append(String(id))
+	out.sort()
+	return out
+
+
 # ── §1a — AN UNMADE PICK, NEVER AN UNEQUIPPED HOLDING ────────────────────────
 func _s1a_a_holding_opens_nothing() -> void:
 	print("\n§1a — a holding never opens a screen; a pick beside it does")
@@ -531,19 +553,37 @@ func _s1f_never_covers() -> void:
 	_new_run()
 	_run.award_draft_pick(_run.party[0])
 	_run.award_draft_pick(_run.party[1])
-	# BATCH LJ §1 — both heroes' drafts are rows of the one screen, so the walk's NEXT step is the pouch's swap offer
-	# (the arrival's tail, `_check_item_offers`, z 72): queued here through the run's own doors — the pouch filled, a
-	# type it does not hold offered — so the positive arm below has a step to open once the screen closes.
-	for id in _run.ITEM_INFO.keys():
-		if int(_run.slots_free()) < 1:
-			break
-		_run.add_item(String(id))
-	var spare := ""
-	for id in _run.ITEM_INFO.keys():
-		if spare == "" and bool(_run.needs_slot(String(id))):
-			spare = String(id)
-	ok(spare != "" and bool(_run.offer_item(spare)) and _run.pending_item_offers == [spare],
-		"§1f: the premise — the pouch is not full with a swap offer queued (%s)" % [_run.pending_item_offers])
+	# BATCH LK §2 — THE WALK'S NEXT STEP IS THE SCREEN AGAIN, FOR A ROW WITH NO ROOM ITS OWN DONE MADE. The pouch's swap
+	# offer (`_check_item_offers`, z 72) was the next step after the screen at LJ; it is a row of the same screen now
+	# (`pouch:<k>`), and a row left undecided at Done is left on the road, so no step follows it. What does follow: a
+	# cache rune taken into a holding already full waits on `pending_rune_drops`, and `_confirm_hero_draft` opens the
+	# screen again for its `room:0` row. Queued here through the run's own doors, check_lk §2c's premise: the first hero
+	# wears every slot and his holding is full of runes only he can wear (a rune two classes wear would settle on the
+	# other hero, who has room), and a cache of three more is owed — earned after both drafts, so the screen still opens
+	# on him and the walk still has the second hero's draft queued behind it.
+	var m0: Dictionary = _run.party[0]
+	# The cache's three from what he can be offered (`_ordinary_for`, the roll's own list); his slots and his holding
+	# from every other rune only he can wear, the whole data's (the roll's list holds too few to fill a holding).
+	var cache_ids: Array = _bound_only_to(m0, _ordinary_for(m0)).slice(0, 3)
+	var bound: Array = _bound_only_to(m0, Runes.ids()).filter(func(id): return not cache_ids.has(id))
+	print("    the %s: %d runes for the cache, %d more only he can wear" % [String(m0["key"]), cache_ids.size(), bound.size()])
+	while _run.runes_worn(m0) < _run.rune_slots() and not bound.is_empty():
+		var w: Dictionary = Runes.build(String(bound.pop_back()))
+		w["equipped"] = true
+		_run.hold_rune(m0, w)
+	while not _run.holding_full(m0) and not bound.is_empty():
+		var h: Dictionary = Runes.build(String(bound.pop_back()))
+		h["equipped"] = false
+		_run.hold_rune(m0, h)
+	var cache: Array = []
+	for id in cache_ids:
+		cache.append(Runes.build(String(id)))
+	_run.queue_rune_pick(m0, cache)
+	ok(_run.runes_worn(m0) == _run.rune_slots() and _run.holding_full(m0) and _run.rune_choice(m0).size() == 3
+			and _run.pending_rune_drops.is_empty(),
+		"§1f: the premise — the first hero wears %d of %d slots, holding full %s, his cache shows %d of 3, %d runes waiting" % [
+			_run.runes_worn(m0), _run.rune_slots(), _run.holding_full(m0), _run.rune_choice(m0).size(),
+			_run.pending_rune_drops.size()])
 	var mp := await _to_map()
 	ok(Gate.hero_draft(mp) != null and _modals(mp).size() == 1, "§1f: the premise — one screen up on arrival")
 	# The walk asked to go on while a screen is up opens nothing over it.
@@ -551,16 +591,38 @@ func _s1f_never_covers() -> void:
 	await Gate.frames(self, 2)
 	ok(_modals(mp).size() == 1 and int(Gate.hero_draft(mp).get_meta("hero_draft")) == 0,
 		"§1f: the walk opened a screen over one already up (%d up)" % _modals(mp).size())
-	# THE POSITIVE ARM: the screen answered (its Done), the walk goes on to its next step — the swap offer — once
-	# nothing is up. (The second hero's draft was the walk's next step until LJ §1; it is a row of the same screen now.)
-	await Gate.answer_hero_draft(self, mp, false)
-	await Gate.frames(self, 2)
-	var offer_up := false
-	for c in mp.get_children():
-		if c is Control and (c as Control).z_index == 72 and not c.is_queued_for_deletion():
-			offer_up = true
-	ok(Gate.hero_draft(mp) == null and offer_up and _modals(mp).size() == 1,
-		"§1f: the positive arm — the walk's next step (the pouch's swap offer) did not open once the screen closed (%d up)" % _modals(mp).size())
+	# THE POSITIVE ARM: the screen answered (its Done), the walk goes on to its next step once nothing is up — since LK §2
+	# the screen again, for the rune the cache pick had no room for, its one row `room:0` and nothing over it. (The
+	# second hero's draft was the walk's next step until LJ §1, the pouch's swap offer until LK §2.) Every row is decided
+	# first, each through the button bound to it — both drafts declined, the first hero's cache's first rune staged — so a
+	# row left undecided cannot ride into the screen that opens again. (Not the one helper: it answers the hero the screen
+	# is on, and a press on the second hero's row moves the screen to him.)
+	var staged := PackedStringArray()
+	for i in [1, 0]:
+		if _press_bound(Gate.hero_draft(mp), "_stage_draft_decline", [i]):
+			staged.append("draft %d declined" % i)
+		await Gate.frames(self, 1)
+	var runes: Array = Gate.hero_buttons(Gate.hero_draft(mp), "_stage_draft_rune", 0).filter(
+		func(b): return String(Gate.bound_args(b, "_stage_draft_rune")[1]) != "")
+	if not runes.is_empty():
+		staged.append("rune %s" % String(Gate.bound_args(runes[0], "_stage_draft_rune")[1]))
+		(runes[0] as Button).pressed.emit()
+		await Gate.frames(self, 1)
+	var first: Node = Gate.hero_draft(mp)
+	var had_first := first != null
+	var done: Button = _done(first)
+	if done != null and not done.disabled:
+		staged.append("Done")
+		done.pressed.emit()
+	await Gate.frames(self, 3)
+	var again: Node = Gate.hero_draft(mp)
+	ok(staged.size() == 4 and int(m0.get("rune_picks_owed", 0)) == 0 and _run.pending_rune_drops.size() == 1,
+		"§1f: the premise — the screen's Done did not take the cache rune into the full holding (pressed %s, %d waiting)" % [
+			staged, _run.pending_rune_drops.size()])
+	ok(had_first and not is_instance_valid(first) and again != null and _rows(again) == ["room:0"]
+			and _modals(mp).size() == 1,
+		"§1f: the positive arm — the walk's next step (the screen again, for the rune with no room) did not open alone once the screen closed (%d up, rows %s)" % [
+			_modals(mp).size(), _rows(again)])
 	# THE FRAMING CARD: the first map of a profile that has not seen it, a pick owed (a
 	# state only a fixture reaches): the card is up and nothing opens over it.
 	_fresh_meta(false)

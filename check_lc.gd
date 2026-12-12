@@ -346,9 +346,12 @@ func _s2_raises() -> void:
 	_run.decay = 0
 	var b_end := _doc("res://scripts/battle.gd")
 	var vic := b_end.find("var bargain := Run.claim_reward()")
-	ok(vic >= 0 and _in_order(b_end.substr(vic, 2500), ["_decay_line = Run.decay_after_victory(node_type, _turns_taken)", "spoils += \"\\n\\n\" + _decay_line"]),
+	ok(vic >= 0 and _in_order(b_end.substr(vic, 2500), ["_decay_line = Run.decay_after_victory(node_type, _turns_taken)", "_spoil_row(rows, _decay_line)"]),
 		"§2: the battle's victory does not ask the Decay's door after `claim_reward`, or does not say its line")
-	ok(_body("res://scripts/battle.gd", "_resolve_boss").contains("boss_text += \"\\n\\n\" + _decay_line"),
+	# BATCH LK §1 — the victory card is rows: the line is a THE DECAY row (`_spoil_row`) on every card, and the end boss's
+	# closing screen (`boss_text`, its run summary) still carries it as text.
+	ok(_body("res://scripts/battle.gd", "_resolve_boss").contains("boss_text += \"\\n\\n\" + _decay_line")
+			and _body("res://scripts/battle.gd", "_resolve_boss").contains("_spoil_row(rows, _decay_line)"),
 		"§2: the boss's screen does not carry the Decay's line")
 	var sim_end := _body("res://scripts/run_sim.gd", "on_battle_end")
 	ok(_in_order(sim_end, ["run.claim_reward()", "run.decay_after_victory(node_type, int(battle._turns_taken))"]),

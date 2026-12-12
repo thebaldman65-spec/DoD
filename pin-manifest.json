@@ -12,10 +12,10 @@
  },
  "falls": [],
  "source_residency": {
-  "code": 974,
-  "narrow": 50,
-  "absent": 336,
-  "runtime": 122,
+  "code": 976,
+  "narrow": 51,
+  "absent": 335,
+  "runtime": 120,
   "unresolved": 6,
   "comment": 51,
   "missing-file": 5,
@@ -1474,23 +1474,23 @@
    "s": "check_ea.gd",
    "fn": "_s0_premises",
    "h": "scripts/battle.gd",
-   "n": "boss_text += \"\\n\\nNEW ABILITY: %s may choose one",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_ea.gd#48"
-  },
-  {
-   "s": "check_ea.gd",
-   "fn": "_s0_premises",
-   "h": "scripts/battle.gd",
    "n": "func _award_ability_picks() -> Array:",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_ea.gd#47"
+  },
+  {
+   "s": "check_ea.gd",
+   "fn": "_s0_premises",
+   "h": "scripts/battle.gd",
+   "n": "rows.append([\"NEW ABILITY\", _may_choose(PackedStringArray(picked), \"one\")])",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ea.gd#48"
   },
   {
    "s": "check_ec.gd",
@@ -1634,7 +1634,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_eh.gd#176"
+   "g": "check_eh.gd#173"
   },
   {
    "s": "check_eh.gd",
@@ -1645,7 +1645,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_eh.gd#142"
+   "g": "check_eh.gd#139"
   },
   {
    "s": "check_eh.gd",
@@ -1656,7 +1656,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_eh.gd#182"
+   "g": "check_eh.gd#179"
   },
   {
    "s": "check_eh.gd",
@@ -1667,7 +1667,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#183"
+   "g": "check_eh.gd#180"
   },
   {
    "s": "check_eh.gd",
@@ -1678,7 +1678,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_eh.gd#187"
+   "g": "check_eh.gd#184"
   },
   {
    "s": "check_eh.gd",
@@ -1689,7 +1689,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_eh.gd#147"
+   "g": "check_eh.gd#144"
   },
   {
    "s": "check_eh.gd",
@@ -1700,7 +1700,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#171"
+   "g": "check_eh.gd#168"
   },
   {
    "s": "check_eh.gd",
@@ -1711,7 +1711,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#179"
+   "g": "check_eh.gd#176"
   },
   {
    "s": "check_eh.gd",
@@ -1722,7 +1722,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#144"
+   "g": "check_eh.gd#141"
   },
   {
    "s": "check_eh.gd",
@@ -1733,7 +1733,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#139"
+   "g": "check_eh.gd#136"
   },
   {
    "s": "check_eh.gd",
@@ -1744,7 +1744,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#184"
+   "g": "check_eh.gd#181"
   },
   {
    "s": "check_eh.gd",
@@ -1755,7 +1755,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_eh.gd#143"
+   "g": "check_eh.gd#140"
   },
   {
    "s": "check_eh.gd",
@@ -1766,7 +1766,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#155"
+   "g": "check_eh.gd#152"
   },
   {
    "s": "check_ek.gd",
@@ -3810,7 +3810,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#210"
+   "g": "check_hk.gd#240"
   },
   {
    "s": "check_hk.gd",
@@ -3821,7 +3821,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#207"
+   "g": "check_hk.gd#237"
   },
   {
    "s": "check_hk.gd",
@@ -3832,7 +3832,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#210"
+   "g": "check_hk.gd#240"
   },
   {
    "s": "check_hk.gd",
@@ -3843,7 +3843,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#204"
+   "g": "check_hk.gd#234"
   },
   {
    "s": "check_hk.gd",
@@ -3854,18 +3854,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#208"
+   "g": "check_hk.gd#238"
   },
   {
    "s": "check_hk.gd",
    "fn": "_s1_the_drop",
    "h": "scripts/battle.gd",
-   "n": "if node_type == \"fight\":\n\t\t\tspoils += _fight_drop_line()",
+   "n": "if node_type == \"fight\":\n\t\t\t_spoil_row(rows, _fight_drop_line())",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#207"
+   "g": "check_hk.gd#237"
   },
   {
    "s": "check_hk.gd",
@@ -3876,7 +3876,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#664"
+   "g": "check_hk.gd#728"
   },
   {
    "s": "check_hk.gd",
@@ -3887,7 +3887,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#663"
+   "g": "check_hk.gd#727"
   },
   {
    "s": "check_hk.gd",
@@ -3898,7 +3898,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#665"
+   "g": "check_hk.gd#729"
   },
   {
    "s": "check_hk.gd",
@@ -3909,7 +3909,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#741"
+   "g": "check_hk.gd#805"
   },
   {
    "s": "check_hk.gd",
@@ -3920,7 +3920,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#742"
+   "g": "check_hk.gd#806"
   },
   {
    "s": "check_hk.gd",
@@ -3931,7 +3931,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#745"
+   "g": "check_hk.gd#809"
   },
   {
    "s": "check_hk.gd",
@@ -3942,7 +3942,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#743"
+   "g": "check_hk.gd#807"
   },
   {
    "s": "check_hk.gd",
@@ -3953,7 +3953,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#740"
+   "g": "check_hk.gd#804"
   },
   {
    "s": "check_hl.gd",
@@ -4241,7 +4241,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#241"
+   "g": "check_ho.gd#259"
   },
   {
    "s": "check_ho.gd",
@@ -4252,7 +4252,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#242"
+   "g": "check_ho.gd#260"
   },
   {
    "s": "check_ho.gd",
@@ -4263,7 +4263,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#240"
+   "g": "check_ho.gd#258"
   },
   {
    "s": "check_ho.gd",
@@ -4274,7 +4274,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#245"
+   "g": "check_ho.gd#263"
   },
   {
    "s": "check_ho.gd",
@@ -4285,7 +4285,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#245"
+   "g": "check_ho.gd#263"
   },
   {
    "s": "check_ho.gd",
@@ -4296,7 +4296,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#719"
+   "g": "check_ho.gd#739"
   },
   {
    "s": "check_ho.gd",
@@ -4307,7 +4307,7 @@
    "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#720"
+   "g": "check_ho.gd#740"
   },
   {
    "s": "check_ho.gd",
@@ -4318,7 +4318,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#713"
+   "g": "check_ho.gd#733"
   },
   {
    "s": "check_ho.gd",
@@ -4329,7 +4329,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#714"
+   "g": "check_ho.gd#734"
   },
   {
    "s": "check_ho.gd",
@@ -4340,7 +4340,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#719"
+   "g": "check_ho.gd#739"
   },
   {
    "s": "check_ho.gd",
@@ -4351,7 +4351,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#716"
+   "g": "check_ho.gd#736"
   },
   {
    "s": "check_ho.gd",
@@ -4362,7 +4362,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#890"
+   "g": "check_ho.gd#910"
   },
   {
    "s": "check_ho.gd",
@@ -4373,7 +4373,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#892"
+   "g": "check_ho.gd#912"
   },
   {
    "s": "check_ho.gd",
@@ -4384,7 +4384,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#891"
+   "g": "check_ho.gd#911"
   },
   {
    "s": "check_ho.gd",
@@ -4395,7 +4395,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#891"
+   "g": "check_ho.gd#911"
   },
   {
    "s": "check_ho.gd",
@@ -4406,7 +4406,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#891"
+   "g": "check_ho.gd#911"
   },
   {
    "s": "check_ho.gd",
@@ -4417,7 +4417,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#889"
+   "g": "check_ho.gd#909"
   },
   {
    "s": "check_ho.gd",
@@ -4428,7 +4428,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1045"
+   "g": "check_ho.gd#1065"
   },
   {
    "s": "check_ho.gd",
@@ -4439,7 +4439,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1045"
+   "g": "check_ho.gd#1065"
   },
   {
    "s": "check_ho.gd",
@@ -4450,7 +4450,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1045"
+   "g": "check_ho.gd#1065"
   },
   {
    "s": "check_ho.gd",
@@ -4461,7 +4461,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1045"
+   "g": "check_ho.gd#1065"
   },
   {
    "s": "check_ho.gd",
@@ -4472,7 +4472,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ho.gd#1067",
+   "g": "check_ho.gd#1087",
    "expr": "anchor"
   },
   {
@@ -4484,7 +4484,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ho.gd#1070",
+   "g": "check_ho.gd#1090",
    "expr": "anchor"
   },
   {
@@ -4496,7 +4496,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1075"
+   "g": "check_ho.gd#1095"
   },
   {
    "s": "check_ho.gd",
@@ -4507,7 +4507,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1077"
+   "g": "check_ho.gd#1097"
   },
   {
    "s": "check_ho.gd",
@@ -4518,7 +4518,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1079"
+   "g": "check_ho.gd#1099"
   },
   {
    "s": "check_ho.gd",
@@ -4529,7 +4529,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1073"
+   "g": "check_ho.gd#1093"
   },
   {
    "s": "check_ho.gd",
@@ -4540,7 +4540,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1070"
+   "g": "check_ho.gd#1090"
   },
   {
    "s": "check_ho.gd",
@@ -4551,7 +4551,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1068"
+   "g": "check_ho.gd#1088"
   },
   {
    "s": "check_ho.gd",
@@ -4562,7 +4562,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1083"
+   "g": "check_ho.gd#1103"
   },
   {
    "s": "check_ho.gd",
@@ -4573,7 +4573,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1087"
+   "g": "check_ho.gd#1107"
   },
   {
    "s": "check_ho.gd",
@@ -4584,7 +4584,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1087"
+   "g": "check_ho.gd#1107"
   },
   {
    "s": "check_ho.gd",
@@ -4595,7 +4595,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1087"
+   "g": "check_ho.gd#1107"
   },
   {
    "s": "check_hp.gd",
@@ -5372,7 +5372,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hr.gd#226"
+   "g": "check_hr.gd#235"
   },
   {
    "s": "check_hr.gd",
@@ -5383,7 +5383,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hr.gd#249"
+   "g": "check_hr.gd#258"
   },
   {
    "s": "check_hr.gd",
@@ -5394,7 +5394,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hr.gd#248"
+   "g": "check_hr.gd#257"
   },
   {
    "s": "check_hr.gd",
@@ -5405,7 +5405,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hr.gd#251"
+   "g": "check_hr.gd#260"
   },
   {
    "s": "check_hr.gd",
@@ -5416,7 +5416,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_hr.gd#488"
+   "g": "check_hr.gd#498"
   },
   {
    "s": "check_hs.gd",
@@ -6288,7 +6288,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ib.gd#338"
+   "g": "check_ib.gd#349"
   },
   {
    "s": "check_ib.gd",
@@ -6299,7 +6299,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ib.gd#339"
+   "g": "check_ib.gd#350"
   },
   {
    "s": "check_ib.gd",
@@ -6310,7 +6310,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ib.gd#339"
+   "g": "check_ib.gd#350"
   },
   {
    "s": "check_ib.gd",
@@ -6321,7 +6321,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ib.gd#337"
+   "g": "check_ib.gd#348"
   },
   {
    "s": "check_ib.gd",
@@ -6332,7 +6332,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ib.gd#340"
+   "g": "check_ib.gd#351"
   },
   {
    "s": "check_ic.gd",
@@ -6503,10 +6503,10 @@
    "s": "check_id.gd",
    "fn": "_s2_the_words",
    "h": "scripts/battle.gd",
-   "n": "ABILITY UPGRADE: %s may choose one",
+   "n": "rows.append([\"ABILITY UPGRADE\", _may_choose(mb_names, \"one\")])",
    "p": "+",
-   "r": "runtime",
-   "k": "format",
+   "r": "code",
+   "k": "literal",
    "how": "read",
    "g": "check_id.gd#723"
   },
@@ -6676,7 +6676,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_if.gd#471",
+   "g": "check_if.gd#477",
    "expr": "n"
   },
   {
@@ -6688,7 +6688,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#499"
+   "g": "check_if.gd#505"
   },
   {
    "s": "check_if.gd",
@@ -6699,7 +6699,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#478"
+   "g": "check_if.gd#484"
   },
   {
    "s": "check_if.gd",
@@ -6710,7 +6710,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_if.gd#500"
+   "g": "check_if.gd#506"
   },
   {
    "s": "check_if.gd",
@@ -6721,7 +6721,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#498"
+   "g": "check_if.gd#504"
   },
   {
    "s": "check_if.gd",
@@ -6732,7 +6732,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_if.gd#500"
+   "g": "check_if.gd#506"
   },
   {
    "s": "check_if.gd",
@@ -6743,7 +6743,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#478"
+   "g": "check_if.gd#484"
   },
   {
    "s": "check_ih.gd",
@@ -21434,7 +21434,7 @@
    "h": "scripts/battle.gd",
    "n": "var keep",
    "p": "-",
-   "r": "absent",
+   "r": "narrow",
    "k": "literal",
    "how": "derived",
    "g": "test_batch_bg.gd#118"

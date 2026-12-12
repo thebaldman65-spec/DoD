@@ -1072,6 +1072,55 @@ static func has_text(n: Node, needle: String) -> bool:
 	return false
 
 
+# BATCH LK §1 — A CARD OF ROWS HAS ONE READER. The victory card and the zone boss's card draw each award as a row of a
+# two-column grid: a label in capitals, its line beside it. Seven gates read those rows, and each had grown its own walk
+# (one of them joined a line to the NEXT row's label when the needle sat in the line), so the walk is here, once, and
+# each gate's helper hands its node to it (instrument-rules: a helper copied between gates inherits its bugs).
+# `card_rows`: every row under `n` as [label, line], in the order drawn — a pair of the grid's cells that are not both
+# labels is no row. `card_lines`: every text under `n` as `texts` reads it, in the order drawn, a row read as one string,
+# "LABEL: line", so a needle written for one line of the old card's paragraph reads the row that replaced it.
+static func card_rows(n: Node) -> Array:
+	var out: Array = []
+	if n == null or n.is_queued_for_deletion():
+		return out
+	if n is GridContainer and (n as GridContainer).columns == 2:
+		var cells: Array = n.get_children()
+		for i in range(0, cells.size() - 1, 2):
+			if cells[i] is Label and cells[i + 1] is Label:
+				out.append([String((cells[i] as Label).text), String((cells[i + 1] as Label).text)])
+		return out
+	for c in n.get_children():
+		out.append_array(card_rows(c))
+	return out
+
+
+static func card_lines(n: Node) -> Array:
+	var out: Array = []
+	if n == null or n.is_queued_for_deletion():
+		return out
+	if n is GridContainer and (n as GridContainer).columns == 2:
+		var cells: Array = n.get_children()
+		var i := 0
+		while i < cells.size():
+			if i + 1 < cells.size() and cells[i] is Label and cells[i + 1] is Label:
+				out.append("%s: %s" % [(cells[i] as Label).text, (cells[i + 1] as Label).text])
+			else:
+				out.append_array(card_lines(cells[i]))
+				if i + 1 < cells.size():
+					out.append_array(card_lines(cells[i + 1]))
+			i += 2
+		return out
+	if n is Button:
+		out.append(String((n as Button).text))
+	elif n is RichTextLabel:
+		out.append(String((n as RichTextLabel).get_parsed_text()))
+	elif n is Label:
+		out.append(String((n as Label).text))
+	for c in n.get_children():
+		out.append_array(card_lines(c))
+	return out
+
+
 static func menu_button(screen: Node) -> MenuButton:
 	var stack: Array = [screen]
 	while not stack.is_empty():

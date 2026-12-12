@@ -435,9 +435,9 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				rune["equipped"] = not open_slot.is_empty() \
 					and String(rune.get("engine", "")) == ""
 				# BATCH GK — through the one door, so an engine rune takes an engine slot.
-				# BATCH HK §2 — what is not worn is held, and a full holding keeps it on
-				# the map's panel; the line says which. HR §1 — held on the taker, unworn
-				# (a crest rune in the bag), and his holding's panel when it is full.
+				# BATCH HK §2 — what is not worn is held, and a full holding keeps it waiting
+				# for the map (a row with no room, LK §2); the line says which. HR §1 — held on
+				# the taker, unworn (a crest rune in the bag), and waiting when his holding is full.
 				var landed: String = run.hold_rune(taker, rune)
 				var where := ""
 				if landed == "held":

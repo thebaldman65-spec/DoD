@@ -156,7 +156,9 @@ func _s0_premises() -> void:
 	# sentence is a lie the day the offer can come back short), so GF took the
 	# figure out of the sentence. The pin still asks what it was written to ask:
 	# is the award announced on the victory card.
-	ok(bs.contains("boss_text += \"\\n\\nNEW ABILITY: %s may choose one"),
+	# BATCH LK §1 — RE-POINTED, NOT DELETED: the card is rows, and the award is the NEW ABILITY row, every hero it pays
+	# named in one line. The pin asks what it was written to ask: is the award announced on the victory card.
+	ok(bs.contains("rows.append([\"NEW ABILITY\", _may_choose(PackedStringArray(picked), \"one\")])"),
 		"§0: the victory card's award announcement has moved or been reworded")
 	# (4) THE ARITHMETIC §1 IS DERIVED FROM.
 	var run_gd := load("res://scripts/run_state.gd")
@@ -514,13 +516,13 @@ func _s2_announcement() -> void:
 
 # One helper, and it returns a String rather than a collection, so it is
 # outside `check_da` §3b's rule by shape rather than by exemption.
+# BATCH LK §1 — the victory card is rows (a label and its line in a two-column grid), read by the fixture's one reader,
+# `Gate.card_lines`: the first text holding the needle, a row read as *LABEL: line*, so the announcement is still read
+# off the card's own words, label and line together.
 func _label_text(n: Node, needle: String) -> String:
-	if n is Label and String((n as Label).text).contains(needle):
-		return String((n as Label).text)
-	for c in n.get_children():
-		var r := _label_text(c, needle)
-		if r != "":
-			return r
+	for t in Gate.card_lines(n):
+		if String(t).contains(needle):
+			return String(t)
 	return ""
 
 

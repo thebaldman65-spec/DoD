@@ -955,9 +955,10 @@ whole stack — six Health Potions are one slot, not six. **4 → 5 → 6 by zon
   a fight's loss bank (`battle._bank_party_losses`, GH) write counts directly too, and every one of
   them leaves the key standing at zero.
 - **TWO WALLS, AND THEY MUST NEVER BE CONFLATED: NO ROOM IS A CHOICE, A FULL STACK IS A WALL.**
-  A grant with no slot becomes a **swap offer** queued on `Run.pending_item_offers` and resolved on
-  the map's arrival tail (take it and give up a named stack, or **decline** — declining is
-  always a button; an offer that finds room by then is taken quietly and the tail goes on, IC §3). A grant over the **per-type stack cap** is still **refused with a message**,
+  A grant with no slot becomes a **swap offer** queued on `Run.pending_item_offers` and resolved as a
+  row of the map's picks screen, which the arrival tail opens for it (take it and give up a named stack, or **decline** —
+  declining is always a button, and a row still undecided at Done is declined, LK §2; an offer that finds room by then is
+  taken quietly and the tail goes on, IC §3). A grant over the **per-type stack cap** is still **refused with a message**,
   which is Batch AN §6 standing unchanged. `needs_slot()` answers the first; `item_full()` the
   second. **Ask `needs_slot()` BEFORE `add_item()`** or a choice is printed as a refusal.
 - **STACK CAPS ARE PER TYPE NOW** (`ITEM_STACK_CAPS`, default `ITEM_CAP` = 6): Cleansing Draught 4,
@@ -2305,7 +2306,8 @@ It supersedes the class-core half of FT §1's block below: **no class has a core
 - **SUPERSEDED IN PART AT LJ §2: *SHRINK NOTHING* HOLDS EVERYWHERE BUT THE HERO WINDOW's TILES.** A rule on a rune's tile is
   drawn at 11, the text standard's card size (the pouch drew it at 12), cut at a word to its tile, and read whole on the
   tile's hover; `check_gt` §1 holds the cut and the hover, and `check_ia` §3a's legibility floor is 11 (12 until LJ). Its way
-  back is LJ's RULINGS OWED 3: each rule whole at 12 on a taller tile. The picks screen's tiles cut a card's text the same
+  back, each rule whole at 12 on a taller tile, was LJ's RULINGS OWED 3, kept as built by the designer (11 December, *these
+  menus are perfect*) and archived at LK. The picks screen's tiles cut a card's text the same
   way, whole in the box beside them, by the designer's sketch (*compact cards, the full text on hover*, LJ's RULINGS OWED 1).
 - **THE HERO'S RUNE PANEL SCROLLS, AND IT IS SANCTIONED (IB §0.1, the designer's; a pager was weighed and not taken).
   HU §1 GOVERNS A BAR OF PEERS UNDER TIME PRESSURE; THIS RULE GOVERNS A SECTIONED DOCUMENT READ BETWEEN FIGHTS.** A
@@ -4172,9 +4174,9 @@ the absence of a rule. `check_ez` §0 asserts the flat price as an EQUALITY over
   can wear stays in the bag, kept, never destroyed** (`Run.bag_strays`).
 - **A WORN RUNE IS IN NO COUNT.** The three slots, the core slots and the crest are not part of either cap.
 - **A FULL HOLDING IS A CHOICE FOR A GRANT AND A WALL FOR A PURCHASE — CT §3's TWO WALLS.** A grant queues on
-  `pending_rune_drops`, and the map's panel (`map_screen._check_rune_drops`, chained after the pouch's swap offer) shows it
-  beside the holding it is bound for (`Run.pending_holder`: a hero's unworn runes, or the bag) — drop one to take it, or
-  leave it behind. **A purchase is refused** while that holding is full (`Run.buy_refusal`, its sentence on the row and
+  `pending_rune_drops`, and the map's picks screen shows it as a row beside the pouch's swap offers
+  (`map_screen._pk_road_row`, LK §2), its tiles the holding it is bound for (`Run.pending_holder`: a hero's unworn runes,
+  or the bag) — give one up to take it, or leave it behind. **A purchase is refused** while that holding is full (`Run.buy_refusal`, its sentence on the row and
   the Buy), and the Sell rows are how the player makes room. **An unequip into a full holding is refused too, and a SWAP —
   one rune each way — is the way through.**
 - **A HERO'S RUNE PANEL LISTS HIS OWN LISTS ONLY** (`Run.rune_rows`, `engine_rows`): what he wears and what he holds,
@@ -4186,7 +4188,8 @@ the absence of a rule. `check_ez` §0 asserts the flat price as an EQUALITY over
     ✦ count stays — the map's one glance at a holding, outside the panel. A rune moved by Equip, Unequip or Swap
     re-opens the panel in its new section. *Since LJ §2 the hero window's Runes tab holds them as cards under CORE RUNES,
     RUNES and HELD, NOT WORN, an empty slot a card reading — empty —, and one click moves a rune.* **The crest's bag is sectioned the same way since IF §3** — THE CREST (its one
-    slot, drawn when empty) then IN THE BAG (each rune once, a crest rune's Equip beside its Drop) — and so is the map's
+    slot, drawn when empty) then IN THE BAG (each rune once, a crest rune's Equip beside its Drop; since LK §3 a card each,
+    one click to wear or take off, its Drop on the card, in one window behind one door) — and so is the map's
     Kit panel (STARTING KIT, ENABLERS, CARRIED, BENCHED — CORE until IG §3; the Abilities tab since LJ §2, its ENABLERS
     headed FROM CORE RUNES); `check_if` §3 drives both. **AN EMPTY
     CORE SLOT IS A ROW, SO FEWER SLOTTED IS TALLER** (until LJ §2, whose slots are one row of cards): the panel is longest with every slot empty and the holding full,
@@ -4363,7 +4366,7 @@ the absence of a rule. `check_ez` §0 asserts the flat price as an EQUALITY over
 - **IT WEARS NO MARKER ON ITS NAME (HO §3f, ACCEPTED AT HP §0 with the words beside it, the designer's), AND EVERY
   SURFACE THAT OFFERS IT IN ONE HERO'S NAME SAYS WHOSE IT IS.** A roll asks a hero, so a crest rune reaches the
   Peddler's counter in somebody's row, a cache in somebody's triple and an event in somebody's hands: each asks
-  `Run.rune_for_label` (*for the crest*), the door the victory card, the full-bag panel and the Sell rows already asked,
+  `Run.rune_for_label` (*for the crest*), the door the victory card, the picks screen's no-room row and the Sell rows already asked,
   and a crest rune worn at a cache's pick is announced. **A new surface that offers a rune rolled against a hero asks
   that door** (`check_ho` §1).
 
@@ -4742,11 +4745,22 @@ fact that they are.
   for each hero and each kind of pick he is owed — *new ability* (a draft's or a zone boss's offer), *upgrade*, *rune* — up to three compact
   cards a row (`pick_row` meta `"<hero>:<kind>"`), five rows a page and a hero's rows never split, the whole text and the
   computed block in a box beside them on hover. **One click picks; Done takes what was chosen (`_confirm_hero_draft`,
-  *Done — n of m chosen*) and every row left undecided stays owed**, while in an arrival a kind answered and still owed
+  *Done — n of m chosen*) and every row left undecided stays owed** (a row with no room excepted: LK §2, below), while in an arrival a kind answered and still owed
   (two earned at once, or one left from an arrival before) opens the screen again at once, as the walk before LJ did — so Later is gone, nothing holds the button, and the
   card's *◆ Choose — n waiting* opens the screen on that hero's rows. **The number of picks is not moved** (balance waits).
   The rules below stand for what each row asks; where they say *his screen* or *a section* they read *his rows* and *a
   row*, the old screen's words are kept as its record, and the bullets that named its shape are amended in place.
+
+- **A DROP WITH NO ROOM IS A ROW OF THAT SCREEN, AND DONE LEAVES AN UNDECIDED ONE ON THE ROAD (LK §2, the designer's word,
+  11 December: *"clean up the rest of the menus in the game to make them sleeker and more intuative"*).** The pouch's swap
+  offer and the full holding's panel each opened a window of their own on the arrival tail until LK; each is a row of the
+  picks screen now (`map_screen._pk_road_row`, `pick_row` meta `pouch:<k>` or `room:<k>`), its tiles the stacks or runes it
+  could replace — one click on a tile gives that one up for it, *Leave it* declines — and Done commits those rows first
+  (`_commit_road`). **A ROW STILL UNDECIDED AT DONE IS LEFT ON THE ROAD, NEVER OWED**: waiting on the map would carry an item
+  or a rune past its cap, which moves a count, so the row says *— left on the road unless chosen —* before Done is pressed.
+  *LK's call, not the designer's words, and LK's NEEDS A RULING asks.* An offer that finds room before the screen opens is
+  taken quietly (`_settle_road`); a screen with no pick on it is titled *THE POUCH IS FULL* (item rows alone) or *NO ROOM*,
+  and a rune pick that lands on a full holding opens the screen again for its row.
 
 - **AN UNMADE PICK, NEVER AN UNEQUIPPED HOLDING — THE ONE PREDICATE THAT KEEPS A REMINDER FROM BECOMING A NAG.**
   `Run.pending_picks` reads the four pick counters and nothing else; a holding that opened a screen would open it at

@@ -112,7 +112,9 @@ func _s1_the_bell() -> void:
 	s = current_scene
 	ok(_is_battle(s) and bool(s.get("battle_over")), "§1: the ordinary fight did not end (%d frames)" % guard)
 	var body := "\n".join(Gate.texts(s)) if s != null else ""
-	var gm := RegEx.create_from_string("\\+(\\d+) gold\\. The heroes recover").search(body)
+	# BATCH LK §1 — the card's lead is one line under its title, *+N gold · the heroes recover N%.*, where the paragraph
+	# read *+N gold. The heroes recover*: the figure is read off the same words.
+	var gm := RegEx.create_from_string("\\+(\\d+) gold · the heroes recover").search(body)
 	var paid := int(gm.get_string(1)) if gm != null else -1
 	var moved := int(_run.gold) - gold_before
 	var booked := int((_run.tally as Dictionary).get("gold_earned", 0)) - earned_before

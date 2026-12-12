@@ -12,6 +12,7 @@
 #       full holding queues a rune for that hero's panel; an unequip into a full
 #       holding is refused and a swap is not; every door routes the same way; a v14
 #       save's bag is handed out on load, a rune with no hero here is kept and said.
+#       BATCH LK — the map's bag row is one door to the crest and the bag (`bag_door`), and §1f reads its words.
 #   §2  On the real map: a real normal fight won, its drop on the right nameplate at
 #       the right count, the panel opened from the marker, the rune equipped, the
 #       marker gone — and a crest drop moves the bag's marker and no hero's.
@@ -19,6 +20,7 @@
 #       reading `✦ n held, not worn` on the holder's card alone, whose hover names
 #       the door (the card's Loadout, then the window's Runes tab), and the rune is
 #       worn by a click on its tile there.
+#       BATCH LK — the victory card is rows: the drop is its RUNE DROP row, a label and a line read as one.
 #   §3  No Peddler and no Smith in the run's first `SHOP_GATE_NODES` columns, every
 #       zone still dealt its full count, the later zones ungated, and the real map
 #       screen's first columns drawn without either.
@@ -248,6 +250,23 @@ func _close_window(ov: Node) -> void:
 		if (b as Button).has_meta("hero_close"):
 			(b as Button).emit_signal("pressed")
 			return
+
+
+# BATCH LK §1 — THE VICTORY CARD IS ROWS: the spoils card (`spoils_card` meta) draws each award as a pair in a two-column
+# grid, its label and then its line, so a pair is read as the one line the card's paragraph carried, `LABEL: line`
+# (check_fm's `_texts`); the card's other words are read as they stand. True when one card is up and a line of it holds
+# `needle`; a scene with no card, or two, holds none.
+func _card_has(scene: Node, needle: String) -> bool:
+	var cards: Array = _marker(scene, "spoils_card")
+	if cards.size() != 1:
+		return false
+	var lines: Array = []
+	_card_lines(cards[0], lines)
+	return lines.any(func(t): return String(t).contains(needle))
+
+
+func _card_lines(n: Node, out: Array) -> void:
+	out.append_array(Gate.card_lines(n))
 
 
 # ── §0 — HQ'S RULINGS ───────────────────────────────────────────────────────
@@ -644,7 +663,13 @@ func _s1f_the_surfaces() -> void:
 	change_scene_to_file("res://scenes/map.tscn")
 	await Gate.frames(self, 6)
 	var s: Node = current_scene
-	ok(Gate.has_text(s, "Rune bag  1/%d" % int(_run.BAG_CAP)), "§1f: the map's bag row does not read 'Rune bag  1/%d'" % int(_run.BAG_CAP))
+	# BATCH LK §3 — ONE DOOR TO THE CREST AND THE BAG: the bag row is one button (`bag_door` meta) that says both, the crest
+	# first, so the one crest rune held reads as the bag's one of `BAG_CAP` with the crest still empty.
+	var door: Array = _marker(s, "bag_door")
+	ok(door.size() == 1 and door[0] is Button
+			and String((door[0] as Button).text).begins_with("Crest: — empty —   ·   Bag 1/%d" % int(_run.BAG_CAP)),
+		"§1f: the map's one bag door does not read 'Crest: — empty —   ·   Bag 1/%d' (%s)" % [int(_run.BAG_CAP),
+			door.map(func(d): return String((d as Button).text) if d is Button else "<not a button>")])
 	s.call("_open_rune_panel", mi)
 	await process_frame
 	var ov: Node = Gate.overlay(current_scene, 60)
@@ -746,7 +771,8 @@ func _s2_the_nameplate() -> void:
 		"§2: the drop (%s) is not held by one hero, alone" % nm)
 	var plate: String = _run.nameplate(_run.party[hi]) if hi >= 0 else "?"
 	var drop_pick := "%s for the %s (hero %d), the drop the seeded roll dealt after the map's first fight" % [nm, plate, hi]
-	ok(Gate.has_text(card, "RUNE DROP: %s, for the %s" % [nm, plate]), ("§2: the victory card does not name the drop and the %s" % plate) + " — %s" % drop_pick)
+	# BATCH LK §1 — the drop is the card's RUNE DROP row, its label and its line read as one (`_card_has`).
+	ok(_card_has(card, "RUNE DROP: %s, for the %s" % [nm, plate]), ("§2: the victory card does not name the drop and the %s" % plate) + " — %s" % drop_pick)
 	ok(Gate.press(card, ["Continue", "Walk on", "Onward"]) != "", "§2: the victory card drew nothing to press")
 	# AT TIME SCALE ONE: the toast fades in 1.9 s of game time, which `Gate.frames`'
 	# hundredfold scale spends in two frames.
@@ -828,7 +854,7 @@ func _s2_the_nameplate() -> void:
 	var crest_pick := "%s, the crest rune the roll dealt from a crest-only pool" % cnm
 	ok(String(cdrop.get("where", "")) == "bag" and int(cdrop.get("hero", 0)) == -1 and _names(_run.rune_bag) == [cnm],
 		"§2b: a crest drop (%s) did not go into the bag" % cnm)
-	ok(Gate.has_text(card, "RUNE DROP: %s, for the crest" % cnm), "§2b: the card does not say the crest drop is the crest's" + " — %s" % crest_pick)
+	ok(_card_has(card, "RUNE DROP: %s, for the crest" % cnm), "§2b: the card does not say the crest drop is the crest's" + " — %s" % crest_pick)
 	Gate.press(card, ["Continue", "Walk on", "Onward"])
 	await _arrive()
 	var cm: Array = _marker(current_scene, "crest_marker")

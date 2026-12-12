@@ -4,6 +4,27 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The victory card in rows, one door to the Crest and the bag (Batch LK) — 2026-12-11
+
+**Why rows.** The designer found LJ's menus right and asked for the rest to be made *"sleeker and more intuative"*. A
+victory card is read in a second, between fights: a column of short labels lets the eye land on the award it cares about,
+where a centred paragraph had to be read through. One name for a hero everywhere on it (his spec), and one sentence at the
+foot for every pick, replace the per-line *on their card* that LJ made untrue when the picks began to open by themselves.
+
+**Why the no-room choices joined the picks screen.** A full pouch's offer and a full holding's panel were the last windows
+still opening one after another on the way back to the map, which is the shape LJ took away from the picks. As rows they
+sit beside every other decision of the arrival, made with the same click.
+
+**Why an undecided no-room row is left on the road.** A pick left undecided waits on its hero's card for free. An item or a
+rune with no room cannot wait the same way without being stored past its cap, which would change a count, and counts wait
+for balance. So Done reads an undecided row as Leave it, and the row says so in orange before Done is pressed.
+
+**Why one door to the Crest and the bag.** Two buttons opened one panel, and that panel had Equip, Unequip and Swap
+buttons where the hero window has one click. The same kind of window, with the same click, is one thing to learn.
+
+**Why Restart Run asks.** It throws away a whole run, and it sat one click away beside Glossary. A question costs one more
+click on the rare day it is meant.
+
 ## One picks screen, one hero window, a slimmer card (Batch LJ) — 2026-12-11
 
 **Why the picks became one screen.** The designer played and found that drafting *"just feels like burden between fights that

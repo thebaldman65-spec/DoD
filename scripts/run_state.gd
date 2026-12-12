@@ -455,7 +455,7 @@ const HERO_HOLD_CAP := 8
 const PARTY_RUNE_SLOTS := 1
 var rune_bag: Array = []            # crest runes held, worn by nobody (HR §1)
 var party_runes: Array = []         # the party slot: party runes worn
-var pending_rune_drops: Array = []  # runes waiting on a full holding's panel
+var pending_rune_drops: Array = []  # runes waiting on a full holding's no-room row (LK §2)
 # BATCH HR §2 — THE LAST DROP, FOR THE MAP'S TOAST: `{rune, where, hero}` as
 # `drop_after_fight` put it down, read once by the map and cleared there. Session-
 # scoped and never saved: the victory card names the drop too, and the nameplate's
@@ -822,7 +822,7 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	decay = 0
 	decay_ward_slot = -1
 	# BATCH HK §2 — a fresh run opens with an empty bag, an empty party slot and
-	# nothing waiting on a full holding's panel (HR §1: and no drop to toast).
+	# nothing waiting on a full holding's no-room row (HR §1: and no drop to toast).
 	rune_bag = []
 	party_runes = []
 	pending_rune_drops = []
@@ -2213,7 +2213,7 @@ func held_rows(member: Dictionary) -> Array:
 
 # **THE ONE DOOR A RUNE IS HELD UNWORN ON A HERO THROUGH.** With room it lands in
 # the list of its kind, unworn; with none it waits on `pending_rune_drops` for the
-# map's panel, shown beside his `HERO_HOLD_CAP` (HK's full-bag panel, made his).
+# picks screen's no-room row (LK §2), shown beside his `HERO_HOLD_CAP` (HK's full-bag panel, made his).
 # The waiting rune is still the party's, so `party_rune_names` holds it and nothing
 # offers it twice. Returns "held" or "pending".
 func hold_on_hero(member: Dictionary, rune: Dictionary) -> String:
@@ -2256,7 +2256,7 @@ func runes_worn(member: Dictionary) -> int:
 #
 # **THE ONE DOOR A RUNE ENTERS THE BAG THROUGH** — a crest rune, or a rune no hero
 # here can hold (`hold_rune`). With room it lands unworn; with none it waits on
-# `pending_rune_drops` for the full-bag panel — shown the drop beside the bag, the
+# `pending_rune_drops` for the picks screen's no-room row — shown the drop beside the bag, the
 # player drops one of them to take it or lets it go (ruled: never lost silently,
 # never auto-sold). The waiting rune is still the party's until it is let go, so it
 # is in `party_rune_names` and nothing offers it twice.
@@ -2276,7 +2276,7 @@ func bag_full() -> bool:
 
 
 # EVERY RUNE THE PARTY HOLDS, BY NAME: the bag, the party slot, a rune waiting on
-# a full holding's panel, and every hero's runes and engine runes, worn or held.
+# a full holding's no-room row, and every hero's runes and engine runes, worn or held.
 # **The one list every roll excludes** (`generate_rune`, `grant_rune`, the drop,
 # the cache's re-ask), so the Peddler never sells, a cache never offers and a drop
 # never hands over a rune the party already has — FD §1's "one of each", read
@@ -2576,10 +2576,10 @@ func decline_pending_drop() -> Dictionary:
 	return pending_rune_drops.pop_front()
 
 
-# A rune waiting on the panel that its holding now has room for — a sale or a drop
+# A rune waiting on a no-room row that its holding now has room for — a sale or a drop
 # on the way here made it — goes straight in: an offer to give something up when
 # nothing has to be given up is a question with one answer (CT §3's rule for the
-# pouch, at `_check_item_offers`). **Each waiting rune asks its own holding** (HR
+# pouch, at the map's `_settle_road` since LK §2). **Each waiting rune asks its own holding** (HR
 # §1): a crest rune the bag, a class rune its hero, so room for one does not move
 # another, and the ones left wait in the order they came. Returns how many went in.
 func settle_pending_drops() -> int:
@@ -2968,7 +2968,7 @@ func drop_after_fight() -> Dictionary:
 	return drop
 
 
-# The hero a rune is for, as the victory card and the full-bag panel name him:
+# The hero a rune is for, as the victory card and the picks screen's no-room row name him:
 # "the Warrior", or "the crest" for a crest rune. Read off the rune's class, so a
 # rune in the bag names its class whoever it was rolled against.
 func rune_for_label(rune: Dictionary) -> String:
@@ -3168,7 +3168,7 @@ func spend_rune_pick(member: Dictionary) -> bool:
 #   `draft_candidates`    elite victory        -> `take_draft_ability`  RE-ASKED
 #                         (ownership only, until HE §3 re-asked the card gate —
 #                         `draft_choice`, the list the screen draws)
-#   `pending_item_offers` loot / relic / event -> `_check_item_offers`  RE-ASKED
+#   `pending_item_offers` loot / relic / event -> `_commit_road` (LK §2) RE-ASKED
 #   `bm_candidates`       ZONE BOSS            -> `_pick_ability`       RE-ASKED (FE)
 #   `up_candidates`       MINI-BOSS            -> `_pick_upgrade`       RE-ASKED (FE)
 #
@@ -4502,7 +4502,7 @@ func save_run() -> void:
 	# v14 (BATCH HK §2): THE BAG. `rune_bag` (every rune the party holds that nobody
 	# wears), `crest` (the party slot, `party_runes`, saved under its screen name
 	# because "party" is retired from every string a sweep reads — DM §3) and
-	# `pending_rune_drops` (runes waiting on the full-bag panel) — three run-level
+	# `pending_rune_drops` (runes waiting on a no-room row) — three run-level
 	# keys, which is why a version moves where
 	# GK's engines and GH's losses, riding the party dict, moved none. TOLERANT, like
 	# v11–v13, and the refusal threshold below does not move: a v13 save loads with an
@@ -4903,7 +4903,7 @@ func _hand_out_the_bag() -> int:
 # (`party_rune_names`), so an old-named rune in the bag would not keep its
 # renamed entry from being rolled again. Every rune in the save whose `id` is an
 # authored entry takes that entry's name on load: worn, slotted, in the bag, in the
-# crest, waiting on the panel, and in a queued cache. GS §3's rule for a rune's
+# crest, waiting on a no-room row, and in a queued cache. GS §3's rule for a rune's
 # text (read live, never off the instance), one field over. Nothing else about an
 # instance is touched, and no version moves: a name is not structure.
 func _refresh_rune_names() -> int:
@@ -6541,9 +6541,11 @@ func claim_reward() -> Dictionary:
 			# **AND THE COUNT IS READ OFF THE TRIPLE**, for the elite cache's
 			# reason: a short triple is ordinary now and "one of three" would be
 			# the screen lying about a reward.
+			# BATCH LK §1 — the hero by his spec's name, as the victory card names every hero (`nameplate`), and `pick`
+			# set so the card's foot says the pick opens on the map.
 			return {"text": "RUNE (the bargain): the %s may choose one of %d."
-				% [String(looter["key"]).capitalize(), candidates.size()],
-				"shop": false}
+				% [nameplate(looter), candidates.size()],
+				"shop": false, "pick": true}
 		"shop":
 			pending_shop = true
 			return {"text": "A merchant follows the fight.", "shop": true}

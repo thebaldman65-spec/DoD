@@ -24,9 +24,14 @@
 #   §3b THE CREST PANEL SPLIT — THE CREST (the worn crest rune, its slot drawn when empty) and IN THE BAG (every
 #       rune the bag holds, a crest rune with Equip or Swap beside its Drop): each rune once, no ✦, no *(in the
 #       bag)*; Equip moves it up; the emptiest panel.
+#       BATCH LK — the panel is the bag window (`bag_window`), in the hero window's frame: each rune is a tile, and a
+#       click on the tile is the move — a worn crest rune's comes off, a bagged one's goes into the crest, or (the
+#       crest filled) asks which to swap — with no Equip, Unequip or Swap button; a bagged tile carries its Drop.
 #   §3c NO PANEL STATES A ROW'S STATE TWICE: the rune panel (IA), the loadout panel and the crest panel, swept.
 #       BATCH LJ — the first two are the hero window's Runes and Abilities tabs (CORE RUNES, RUNES, HELD, NOT WORN;
 #       STARTING KIT, FROM CORE RUNES, CARRIED, BENCHED), read tile by tile; IG §3's word rule kept.
+#       BATCH LK — and the third is the bag window (THE CREST, IN THE BAG), read tile by tile the same way; each of
+#       the three must give the sweep a row.
 #   §4  THE CRACKED HOURGLASS REACHES EVERY MANA HERO: through the real victory door, the Hunter recovers as the
 #       Mage and the Cleric do, the Warrior's Rage is not touched, and a bar above the member's cap is not cut.
 #   §9  The player's files, and the player's own readout folder, are as this gate found them.
@@ -271,11 +276,15 @@ func _sequence(ov: Node) -> Array:
 # name, then its text cut to the tile) and `|` + the texts of the buttons it carries, and an empty slot
 # (`hero_slot_empty` meta) its line. The window draws no separator: a section ends at the next head (`_head_word`),
 # and the bands are asserted apart by where they are drawn (`_bands_apart`).
+# BATCH LK §3 — the bag window (`bag_window` meta) is drawn in the same frame by the same helpers, and is read the same
+# way; and a head's own note (`_hw_head`'s `note`, a label standing on the head's line to its right) is the head's, not
+# a line of its section, so it is passed over.
 func _window_sequence(ov: Node) -> Array:
 	var out: Array = []
-	if ov == null or not (ov as Control).has_meta("hero_window"):
+	if ov == null or not ((ov as Control).has_meta("hero_window") or (ov as Control).has_meta("bag_window")):
 		return out
 	var body_y: float = float(ov.get_parent().HW_BODY_Y)
+	var head_at := Vector2(-1.0, -1.0)
 	for c in ov.get_children():
 		if c.is_queued_for_deletion() or not (c is Control) or (c as Control).position.y < body_y:
 			continue
@@ -293,13 +302,19 @@ func _window_sequence(ov: Node) -> Array:
 				if k is Label:
 					out.append(String((k as Label).text))
 		elif c is Label:
-			out.append(String((c as Label).text))
+			var lb := c as Label
+			if head_at.x >= 0.0 and absf(lb.position.y - head_at.y) <= 4.0 and lb.position.x > head_at.x:
+				continue
+			if _head_word(String(lb.text)) != "":
+				head_at = lb.position
+			out.append(String(lb.text))
 	return out
 
 
-# A panel read in order: the hero window by its tiles, the bag's panel by its scroller.
+# A panel read in order: the hero window and, since BATCH LK §3, the bag window by their tiles; any other by its
+# scroller.
 func _panel_sequence(ov: Node) -> Array:
-	if ov != null and (ov as Control).has_meta("hero_window"):
+	if ov != null and ((ov as Control).has_meta("hero_window") or (ov as Control).has_meta("bag_window")):
 		return _window_sequence(ov)
 	return _sequence(ov)
 
@@ -893,6 +908,33 @@ func _crest_ids() -> Array:
 	return out
 
 
+# The `party_rune_rows()` index of the crest rune named `nm` — the index the bag window's tiles are bound with (BATCH LK §3).
+func _crest_row(nm: String) -> int:
+	var rows: Array = _run.party_rune_rows()
+	for i in rows.size():
+		if String((rows[i]["rune"] as Dictionary).get("name", "")) == nm:
+			return i
+	return -1
+
+
+# The empty slots a window draws (`hero_slot_empty` meta) — BATCH LK §3: the crest's, in the bag window.
+func _empty_slots(ov: Node) -> int:
+	if ov == null:
+		return 0
+	return ov.get_children().filter(func(c): return c is Control and not c.is_queued_for_deletion() \
+		and (c as Control).has_meta("hero_slot_empty")).size()
+
+
+# The Drop a tile carries — its child Button whose `held_drop` meta names the rune — or null (BATCH LK §3).
+func _tile_drop(t: Control, nm: String) -> Button:
+	if t == null:
+		return null
+	for k in t.get_children():
+		if k is Button and (k as Button).has_meta("held_drop") and String((k as Button).get_meta("held_drop")) == nm:
+			return k
+	return null
+
+
 func _s3b_the_crest_panel() -> void:
 	print("\n§3b — the crest panel: THE CREST, then IN THE BAG — each rune once, no ✦ and no (in the bag)")
 	_fresh_meta()
@@ -903,6 +945,8 @@ func _s3b_the_crest_panel() -> void:
 		return
 	var x: Dictionary = _rune(ids[0], true)
 	var y: Dictionary = _rune(ids[1], false)
+	var xn := String(x["name"])
+	var yn := String(y["name"])
 	_run.party_runes = [x]
 	_run.rune_bag = [y]
 	var mp: Node = await _to_map()
@@ -910,52 +954,72 @@ func _s3b_the_crest_panel() -> void:
 	await Gate.frames(self, 2)
 	mp.call("_open_bag_panel")
 	await Gate.frames(self, 3)
-	var seq := _sequence(Gate.overlay(mp, 60))
+	# BATCH LK §3 — THE PANEL IS THE BAG WINDOW, A TILE A RUNE, AND THE CLICK IS THE MOVE: the worn crest rune's tile is
+	# a click that takes it off (`_toggle_party_rune`) and carries no button; the bagged one's — the crest filled — a click
+	# that asks which to swap (`_open_swap_chooser`), its Drop (`held_drop`) the only button on it. Where the arms read
+	# *Unequip* and *Swap,Drop* until LK, they read the tile's binding and its buttons, so an Equip, Unequip or Swap drawn on a
+	# tile reds here too.
+	var ov: Node = Gate.overlay(mp, 60)
+	var seq := _panel_sequence(ov)
 	var crest := _section(seq, "THE CREST —")
 	var bag := _section(seq, "IN THE BAG")
 	print("    THE CREST %s | IN THE BAG %s" % [_row_names(crest), _row_names(bag)])
-	ok(_row_names(crest) == [String(x["name"])] and (crest["rows"] as Array)[0][1] == "Unequip" and (crest["notes"] as Array).is_empty(),
-		"§3b: THE CREST does not hold its one worn rune with Unequip, and no empty slot: %s" % [crest])
-	ok(_row_names(bag) == [String(y["name"])] and String((bag["rows"] as Array)[0][1]) == "Swap,Drop",
-		"§3b: IN THE BAG does not hold the bagged crest rune with Swap (the crest filled) beside its Drop: %s" % [bag])
+	var xt: Control = _tile(ov, xn)
+	var yt: Control = _tile(ov, yn)
+	ok(_row_names(crest) == [xn] and String((crest["rows"] as Array)[0][1]) == "" and (crest["notes"] as Array).is_empty()
+			and _empty_slots(ov) == 0 and xt is Button and Gate.bound_args(xt as Button, "_toggle_party_rune") == [_crest_row(xn), ov],
+		"§3b: THE CREST does not hold its one worn rune as a tile whose click takes it off, and no empty slot: %s" % [crest])
+	ok(_row_names(bag) == [yn] and String((bag["rows"] as Array)[0][1]) == "Drop" and _tile_drop(yt, yn) != null
+			and yt is Button and Gate.bound_args(yt as Button, "_open_swap_chooser") == [-1, "party", _crest_row(yn), ov],
+		"§3b: IN THE BAG does not hold the bagged crest rune as a tile whose click asks which to swap (the crest filled), its Drop on it: %s" % [bag])
 	var rows_all: Array = seq.filter(func(e): return String(e).begins_with("row:"))
-	var y_rows := rows_all.filter(func(e): return String(e).substr(4).begins_with(String(y["name"])))
+	var y_rows := rows_all.filter(func(e): return String(e).substr(4).begins_with(yn))
 	var marked := rows_all.filter(func(e): return String(e).contains(STAR) or String(e).contains("(in the bag)"))
+	print("    CHECKED %d tiles for a second listing or a state mark" % rows_all.size())
 	ok(y_rows.size() == 1 and marked.is_empty(), "§3b: a rune is listed twice (%d) or a row marks its state: %s" % [y_rows.size(), marked])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
-	# EQUIP MOVES IT UP: the crest empty, the bagged rune's Equip pressed by its binding.
+	# EQUIP MOVES IT UP: the crest empty, the bagged rune's Equip pressed by its binding. BATCH LK §3 — the press is the
+	# bagged tile's own, and the empty crest is its slot (`hero_slot_empty`), each slot saying `— empty —`.
 	_run.party_runes = []
 	_run.rune_bag = [y]
 	mp.call("_open_bag_panel")
 	await Gate.frames(self, 3)
-	var seq2 := _sequence(Gate.overlay(mp, 60))
+	var ov2: Node = Gate.overlay(mp, 60)
+	var seq2 := _panel_sequence(ov2)
 	var crest2 := _section(seq2, "THE CREST —")
 	var bag2 := _section(seq2, "IN THE BAG")
-	ok(crest2["notes"] == ["— empty —"] and (crest2["rows"] as Array).is_empty()
-			and String((bag2["rows"] as Array)[0][1]) == "Equip,Drop" if not (bag2["rows"] as Array).is_empty() else false,
-		"§3b: an empty crest does not draw its slot, or the bagged rune does not offer Equip beside Drop: %s" % [seq2])
-	var eb: Button = Gate.bound_button(mp, "_toggle_party_rune", [0, Gate.overlay(mp, 60)])
-	ok(eb != null and eb.text == "Equip", "§3b: the bagged crest rune's Equip is not bound to `_toggle_party_rune`")
+	var slots := int(_run.PARTY_RUNE_SLOTS)
+	var c2n: Array = crest2["notes"]
+	ok(slots >= 1 and c2n.size() == slots and c2n.all(func(n): return String(n) == "— empty —") and (crest2["rows"] as Array).is_empty()
+			and _empty_slots(ov2) == slots and String((bag2["rows"] as Array)[0][1]) == "Drop" and _tile_drop(_tile(ov2, yn), yn) != null
+			if not (bag2["rows"] as Array).is_empty() else false,
+		"§3b: an empty crest does not draw its slot, or the bagged rune's tile does not carry its Drop: %s" % [seq2])
+	var eb: Button = Gate.bound_button(mp, "_toggle_party_rune", [_crest_row(yn), ov2])
+	ok(eb != null and eb.has_meta("hero_tile") and String(eb.get_meta("hero_tile")) == yn and eb.text == yn,
+		"§3b: the bagged crest rune's tile is not bound to `_toggle_party_rune`")
 	if eb != null:
 		eb.emit_signal("pressed")
 		await Gate.frames(self, 3)
-		var seq3 := _sequence(Gate.overlay(mp, 60))
-		ok(_row_names(_section(seq3, "THE CREST —")) == [String(y["name"])] and _row_names(_section(seq3, "IN THE BAG")).is_empty(),
-			"§3b: Equip did not move the rune from IN THE BAG to THE CREST: %s" % [seq3])
+		var seq3 := _panel_sequence(Gate.overlay(mp, 60))
+		ok(_row_names(_section(seq3, "THE CREST —")) == [yn] and _row_names(_section(seq3, "IN THE BAG")).is_empty(),
+			"§3b: a click on its tile did not move the rune from IN THE BAG to THE CREST: %s" % [seq3])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
-	# THE EMPTIEST PANEL: no crest rune anywhere.
+	# THE EMPTIEST PANEL: no crest rune anywhere. BATCH LK §3 — the crest's line is its first slot's own words
+	# (`_hw_slot_row`'s note), so the slot and its line are one: the first slot says it, any other reads `— empty —`.
 	_run.party_runes = []
 	_run.rune_bag = []
 	mp.call("_open_bag_panel")
 	await Gate.frames(self, 3)
-	var seq4 := _sequence(Gate.overlay(mp, 60))
+	var ov4: Node = Gate.overlay(mp, 60)
+	var seq4 := _panel_sequence(ov4)
 	var c4 := _section(seq4, "THE CREST —")
 	var b4 := _section(seq4, "IN THE BAG")
-	ok((c4["rows"] as Array).is_empty() and (c4["notes"] as Array).size() == 2 and String(c4["notes"][0]) == "— empty —"
-			and String(c4["notes"][1]).begins_with("No crest rune held.") and (b4["rows"] as Array).is_empty()
-			and (b4["notes"] as Array).size() == 1 and String(b4["notes"][0]).begins_with("The bag is empty."),
+	var c4n: Array = c4["notes"]
+	ok((c4["rows"] as Array).is_empty() and slots >= 1 and _empty_slots(ov4) == slots and c4n.size() == slots
+			and String(c4n[0]).begins_with("No crest rune held.") and c4n.slice(1).all(func(n): return String(n) == "— empty —")
+			and (b4["rows"] as Array).is_empty() and (b4["notes"] as Array).size() == 1 and String(b4["notes"][0]).begins_with("The bag is empty."),
 		"§3b: the emptiest crest panel does not draw the empty slot, its line and the empty bag's: %s" % [seq4])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
@@ -988,6 +1052,9 @@ func _s3c_no_row_twice() -> void:
 	# BATCH LJ — and the window's new heads: FROM CORE (RUNES) and RUNES.
 	var heads := ["CORE", "FROM CORE", "RUNES", "STARTING KIT", "ENABLER", "WORN", "HELD", "CARRIED", "BENCHED", "THE CREST", "IN THE BAG"]
 	var swept := 0
+	# BATCH LK §3 — EACH PANEL's OWN COUNT: the crest panel became a window the scroller reader could not open, and the
+	# sweep's floor over all three went on passing on the other two's rows alone. So each panel must give the sweep a row.
+	var per_panel := {}
 	var twice: Array = []
 	# BATCH IG §3 — ONE WORD, ONE KIND OF THING, ON EVERY PANEL (IF's ruling 4, the designer's). Each panel's section
 	# heads are read off the real screen with the kind of thing its rows list: the rune panel and the crest's bag list
@@ -1031,6 +1098,7 @@ func _s3c_no_row_twice() -> void:
 			if not String(e).begins_with("row:"):
 				continue
 			swept += 1
+			per_panel[which] = int(per_panel.get(which, 0)) + 1
 			var t := String(e).substr(4).get_slice("|", 0)
 			for w in words:
 				if t.contains(w):
@@ -1040,8 +1108,10 @@ func _s3c_no_row_twice() -> void:
 					twice.append("%s: %s" % [which, t.left(60)])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
-	print("    CHECKED %d rows across the three panels" % swept)
+	print("    CHECKED %d rows across the three panels: %s" % [swept, per_panel])
 	ok(swept >= 10, "§3c: the sweep read %d rows — the panels were not dressed" % swept)
+	ok(["_open_rune_panel", "_open_loadout_panel", "_open_bag_panel"].all(func(w): return int(per_panel.get(w, 0)) >= 1),
+		"§3c: a panel gave the sweep no row — %s" % [per_panel])
 	ok(twice.is_empty(), "§3c: a row states the state its section's head already gives: %s" % [twice])
 	var two_kinds: Array = []
 	for w2 in head_kinds:

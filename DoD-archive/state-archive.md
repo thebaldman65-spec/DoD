@@ -17,6 +17,62 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LK — 2026-12-11, FROM `docs/state.md` AS LJ LEFT IT (`4aa10db`)
+
+*LJ's four rulings, which the designer kept on 11 December after playing LJ's menus (*"these menus are perfect"*): LJ's RULINGS OWED items 1–4 and its look-list row; and, for room, KR's item 1 (the designer's own pick, built) and the suite reds' fifth flake (closed at JB) and FOUND AT HR's document half (corrected at HS, HT and IU) (`docs/reports/LK.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LK — *each word for word as it stood, with what closed it*
+
+*From LJ's RULINGS OWED, item 1 — kept by the designer, 11 December, in conversation after playing LJ: *"these menus are perfect"* — it stands as built:*
+1. **ONE PICKS SCREEN (LJ §1; overturns IB §1's walk, IB §2's screen a hero and ID §1's sections)**: every hero's owed
+   picks on one screen, a row a hero and kind, paged by whole heroes; up to three compact cards a row, a card's whole text
+   in the box at the right on hover (258 px at font 11, the standard's measure), one click to stage; a recipe, a
+   card's computed block and a held-back line read on hover, the held-back line also in the row's empty space. **Else**: a screen a hero in turn.
+
+*From LJ's RULINGS OWED, item 2 — kept by the designer, 11 December, in conversation after playing LJ: *"these menus are perfect"* — it stands as built, the rows with no room excepted (LK §2, LK's RULINGS OWED 3):*
+2. **DONE NEVER WAITS (LJ §1; overturns ID §1's *every section on the screen decided*)**: Done commits every decided row;
+   an undecided row stays owed, counted on the card's ◆ Choose, which reopens the screen; in an arrival a kind answered and
+   still owed opens it again at once, as the walk did; no Later. **Else**: Done waits.
+
+*From LJ's RULINGS OWED, item 3 — kept by the designer, 11 December, in conversation after playing LJ: *"these menus are perfect"* — it stands as built:*
+3. **ONE HERO WINDOW (LJ §2; overturns IB §0.1's scrolling rune panel and HZ §1's preview from a draft)**: Loadout opens
+   Abilities and Runes tabs in place of the Kit and rune panels; one click wears, takes off, benches or carries; the held
+   list pages; read-only from a draft, on Abilities (a core rune sitting out is one tab away). The Peddler keeps its
+   preview. A rule on a rune's tile is drawn at 11, the text standard's card size, cut at a word and read whole on hover
+   (overturning in part GT §1's *shrink nothing*: the pouch drew every rule whole at 12). **Else**: the two panels and the
+   draft's preview back, or each rule whole at 12 on a taller tile.
+
+*From LJ's RULINGS OWED, item 4 — kept by the designer, 11 December, in conversation after playing LJ: *"these menus are perfect"* — it stands as built:*
+4. **A SLIMMER CARD (LJ §3)**: ◆ Choose while anything is owed, Loadout, and the held count a line, not a door; the Runes
+   and Kit buttons gone. **Else**: the two buttons back.
+
+*From KR's RULINGS OWED, item 1 — the designer's own pick (*Break the Verdict (Recommended)*), built at KR §1 — no ruling owed; archived for room:*
+1. **THE ASH-WROUGHT TYRANT's QUESTION, ANSWERED (*"Break the Verdict (Recommended)"*) AND BUILT AT KR §1**: Tyrant's Verdict lands
+   on every ally; while it is declared the Tyrant is Overheated and takes 50% more Break damage (the option's figure, as shown);
+   a Break throws it away.
+
+*From THE LOOK-LIST — cleared by the designer's play, 11 December: *"these menus are perfect"*:*
+  · **THE MENUS** (LJ): the picks screen after an elite and after a zone boss (every hero's rows, the detail box, a page
+    turn, Done with rows left), a card's Choose and Loadout, and the window's two tabs (a rune worn and taken off, a card
+    benched). Driven headless (`check_lj`) and seen in LJ's own pictures, not yet in the designer's play. *One look*: an elite won, then Done with one row left.
+
+*From FOUND AT HR AND NOT FIXED — its document half corrected at HS §1, HT §3 and IU §1; archived for room, the stale code comments left standing:*
+- **THE CENSUS FOUND THE DOCUMENTS DISAGREEING WITH THE CODE ON FIRE AND ICE** (`docs/reports/HR.md` §4h): ~~`master.html`
+  pays Shatter per stack (the code: per turn held), gives the hold window *+15% from all sources* (hero strikes only), has
+  Firedraw take *what is there or 4* (always 6), has Emberkeep double *every Burn he applies* in one row (any hero's) and
+  lay 4 through Flamewave (a burning body skips the doubling), says only the Tyrant's frost weakness is set, and names
+  four Overburn refund consumers (six)~~ — **ALL SEVEN CORRECTED AT HT §3**, with every copy found off the document (the
+  glossary's Overburn, the Glacial Hold rule text, three `battle.gd` comments and one in `classes.gd`); ~~`CLAUDE.md`'s DR §1
+  block lists Burn and Chilled among statuses exclusive to a class and its recast block says a re-application resolves as
+  `max()`~~ — **BOTH CORRECTED AT HS §1**; the combat file's *BURN MAGNITUDE* was repaired at IU §1 (CR12); and six code
+  comments are stale (§4h names them). None is player-facing; each is a sweep for the batch that
+  touches it.
+
+*From THE SUITE REDS, AND WHY ZERO IS NOT THE SAME AS FIXED — closed at JB: `test_batch_bk` §9 draws until it has the shape; archived for room:*
+**THE FIFTH SURFACED AT JB, AND IT WAS NOT THE BATCH'S.** `test_batch_bk` §9 took the one map its section opened with and wanted two adjacent three-wide columns, which about one map in a hundred lacks, at the same rate on JA's generator as on JB's, so JB's first acceptance read it red with nothing wrong. **It draws until it has the shape now, sixty-four at most, and it is not seeded**: the arm wants a shape, and a seed is a dice sequence the next generator change takes away.
+
+---
+
 ## ARCHIVED AT LJ — 2026-12-11, FROM `docs/state.md` AS LI LEFT IT (`17b668c`)
 
 *LI's six calls, which the designer kept on 11 December (*"Keep all six"*): LI's RULINGS OWED item 4; and what LJ's menus closed (*"Build all three"*): TO WATCH IN PLAY's arrival item, which play answered, and FOUND AT KV's column (`docs/reports/LJ.md`).*

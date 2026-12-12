@@ -687,17 +687,11 @@ func _fresh_map() -> Node:
 # **A `queue_free`d NODE IS STILL IN THE TREE FOR A FRAME**, so the walks below
 # skip anything already doomed — a panel compared against itself is the shape
 # that made a before/after UI drive read clean.
+# BATCH LK §1 — the victory card is rows: a two-column grid of a label and its line, read by the fixture's one reader,
+# `Gate.card_lines`. A grid's pair reads as one line, *LABEL: line*, the shape the card's paragraph printed, so §2b still
+# reads the cache's words off the card itself; it skips the doomed nodes too.
 func _texts(n: Node, out: Array) -> void:
-	if n.is_queued_for_deletion():
-		return
-	if n is Label:
-		out.append(String((n as Label).text))
-	if n is RichTextLabel:
-		out.append(String((n as RichTextLabel).text))
-	if n is Button:
-		out.append(String((n as Button).text))
-	for c in n.get_children():
-		_texts(c, out)
+	out.append_array(Gate.card_lines(n))
 
 
 func _has_text(n: Node, needle: String) -> bool:

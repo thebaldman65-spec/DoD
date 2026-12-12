@@ -827,7 +827,9 @@ func _negative_controls() -> void:
 	_check(vi >= 0, "NEGATIVE 4: the victory-branch anchor resolves, so the slice is real")
 	var victory_code := PackedStringArray()
 	# BATCH LF: 1400 -> 1800 chars, so the slice still reaches the code it read before LF's five lines went in above it.
-	for line in bs.substr(vi, 1800).split("\n"):
+	# BATCH LK: 1800 -> 2200, so it still ends on the bargain's award — a row since LK §1 (`rows.append(["THE BARGAIN", …])`),
+	# below the card's `var rows` and LK's comment (LK's positional reader C, read 394).
+	for line in bs.substr(vi, 2200).split("\n"):
 		var code := String(line).strip_edges()
 		if not code.begins_with("#"):
 			victory_code.append(code)

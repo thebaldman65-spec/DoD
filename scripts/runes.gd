@@ -982,7 +982,7 @@ static func is_party_rune(rune: Dictionary) -> bool:
 # same string read for a screen. HE §4 took the scope's BAND off every surface
 # because a hero only ever saw his own class's runes and the band told him
 # nothing; **the bag holds all four classes' runes at once**, so naming the one a
-# rune is for is the information the panel exists to give. It is the class's
+# rune is for is the information the bag's window exists to give. It is the class's
 # name, never a band word and never a band's tint.
 static func rune_class(rune: Dictionary) -> String:
 	var id := String(rune.get("id", ""))
@@ -1491,7 +1491,7 @@ static func eligible_ids(member: Dictionary, owned_names: Array) -> Array:
 #
 # **BATCH HK §2 — AND WHAT THE PARTY HOLDS BESIDE IT.** `held` is every rune the
 # party holds that is not on this hero (`Run.party_rune_names`: the bag, the party
-# slot, a drop waiting on the full-bag panel, every hero's worn runes and engines).
+# slot, a drop waiting for its row with no room, every hero's worn runes and engines).
 # A static function here cannot see the `Run` autoload, so the caller passes it;
 # the default is empty, which is the pre-HK reading, byte for byte.
 static func owned_names(member: Dictionary, held: Array = []) -> Array:

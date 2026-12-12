@@ -1054,7 +1054,8 @@ func _s2_the_words() -> void:
 	# THE HOUSE WORD FOR AN UPGRADE IS THE GAME's OWN: the victory card and the corner's tooltip say it.
 	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
 	var msrc := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
-	ok(bsrc.contains("ABILITY UPGRADE: %s may choose one") and msrc.contains("\"Ability upgrades\\n%s\""),
+	# BATCH LK §1 — the victory card's upgrade is a row now, its label the word: ABILITY UPGRADE beside who may choose one.
+	ok(bsrc.contains("rows.append([\"ABILITY UPGRADE\", _may_choose(mb_names, \"one\")])") and msrc.contains("\"Ability upgrades\\n%s\""),
 		"§2: the game no longer says *ability upgrade* where a player reads one — UPGRADES is not its word")
 
 

@@ -6,7 +6,9 @@
 #       fight; the PEDDLER's real counter; a CACHE's real overlay, which holds none
 #       since HW §1c (a hero's own pick of three is his class's); the EVENT verb;
 #       the bag's real crest button; and the sim's mirror of the counter. Each
-#       surface says whom the rune is for
+#       surface says whom the rune is for. BATCH LK — the victory card is rows (the drop
+#       its RUNE DROP row), and the crest button is the bag's one door, whose window wears
+#       a crest rune by a click on its tile
 #   §2  WHY THREE OF THE BRIEF'S FIVE ARE NOT AUTHORED, HELD AS FACTS RATHER THAN
 #       AS PROSE (FK §7's rule): the draft seats one of each class; a won fight
 #       raises the fallen; so each of the three conditions holds in no fight a run
@@ -254,7 +256,8 @@ func _all_crest_runes() -> Array:
 
 
 # The crest worn through the run's own door — the bag, then the function the bag
-# panel's Equip button is bound to (§1f presses that button itself).
+# panel's Equip button is bound to (§1f presses that button itself). BATCH LK §3 — the
+# bag window's tile for a bagged crest rune is bound to it now, and §1f presses the tile.
 func _wear_crest(id: String) -> bool:
 	_run.bag_rune(Runes.build(id))
 	var rows: Array = _run.party_rune_rows()
@@ -386,6 +389,32 @@ func _log_text(s: Node) -> String:
 	return String((h as RichTextLabel).get_parsed_text()) if h is RichTextLabel else ""
 
 
+# BATCH LK §1 — THE VICTORY CARD IS ROWS: the spoils card (`spoils_card` meta) draws each award as a pair in a two-column
+# grid, its label and then its line, so a pair is read as the one line the card's paragraph carried, `LABEL: line`
+# (check_fm's `_texts`); the card's other words are read as they stand. True when one card is up and a line of it holds
+# `needle`; a scene with no card, or two, holds none.
+func _card_has(scene: Node, needle: String) -> bool:
+	var cards: Array = []
+	var stack: Array = [scene]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n == null or n.is_queued_for_deletion():
+			continue
+		if n is Control and (n as Control).has_meta("spoils_card"):
+			cards.append(n)
+		for k in n.get_children():
+			stack.append(k)
+	if cards.size() != 1:
+		return false
+	var lines: Array = []
+	_card_lines(cards[0], lines)
+	return lines.any(func(t): return String(t).contains(needle))
+
+
+func _card_lines(n: Node, out: Array) -> void:
+	out.append_array(Gate.card_lines(n))
+
+
 # ── §1a — THE SCOPE, AT EVERY ROLL ──────────────────────────────────────────
 
 func _s1a_the_scope() -> void:
@@ -443,7 +472,8 @@ func _s1b_the_drop() -> void:
 	var nm := String((got[0] as Dictionary).get("name", "")) if got.size() == 1 else ""
 	ok(got.size() == 1 and Runes.is_party_rune(got[0]),
 		"§1b: a normal fight won left %s in the bag — want one crest rune" % [_names(got)])
-	ok(nm != "" and Gate.has_text(s, "RUNE DROP: %s, for the crest" % nm),
+	# BATCH LK §1 — the drop is the card's RUNE DROP row, its label and its line read as one (`_card_has`).
+	ok(nm != "" and _card_has(s, "RUNE DROP: %s, for the crest" % nm),
 		"§1b: the victory card does not say the drop (%s) is for the crest" % nm)
 	# FLAT OVER RUNES, ONE ENTRY AND NOT ONE A HERO: the pool narrowed to a crest
 	# rune and ONE class rune splits about evenly. Four copies of the crest rune —
@@ -626,7 +656,12 @@ func _s1f_the_crest_button() -> void:
 	_run.bag_rune(Runes.build("dirge"))
 	var mp := await _to("res://scenes/map.tscn")
 	ok(Gate.has_text(mp, "Crest: "), "§1f: the map draws no crest button")
-	Gate.press(mp, ["Crest:"])
+	# BATCH LK §3 — ONE DOOR TO THE CREST AND THE BAG: the button that says *Crest:* is the bag's one door (`bag_door`),
+	# pressed by its binding; it opens the bag window, where each rune is a tile and the click on a bagged crest rune's tile
+	# wears it (`_toggle_party_rune`) — no Equip button is drawn.
+	var door: Button = Gate.bound_button(mp, "_open_bag_panel", [])
+	if door != null and door.has_meta("bag_door") and String(door.text).begins_with("Crest: "):
+		door.emit_signal("pressed")
 	await process_frame
 	var bp: Node = Gate.overlay(current_scene, 60)
 	ok(bp != null and Gate.has_text(bp, "THE CREST — 0 of 1 filled") and Gate.has_text(bp, "Tithe") and Gate.has_text(bp, "Dirge"),
@@ -637,13 +672,15 @@ func _s1f_the_crest_button() -> void:
 		if String((rows[i]["rune"] as Dictionary).get("id", "")) == "tithe":
 			ti = i
 	var eq: Button = Gate.bound_button(bp, "_toggle_party_rune", [ti, bp]) if bp != null else null
-	ok(eq != null and String(eq.text) == "Equip", "§1f: the crest section drew no Equip for Tithe")
+	ok(bp != null and bp.has_meta("bag_window") and eq != null and eq.has_meta("hero_tile") and String(eq.get_meta("hero_tile")) == "Tithe"
+			and String(eq.text) == "Tithe",
+		"§1f: the bag window's Tithe tile is not a click that wears it in the crest")
 	if eq != null:
 		eq.emit_signal("pressed")
 		await Gate.frames(self, 3)
 	ok(_names(_run.party_runes) == ["Tithe"] and bool((_run.party_runes[0] as Dictionary).get("equipped", false))
 			and _names(_run.rune_bag) == ["Dirge"],
-		"§1f: the Equip left the crest at %s and the bag at %s" % [_names(_run.party_runes), _names(_run.rune_bag)])
+		"§1f: the click on Tithe's tile left the crest at %s and the bag at %s" % [_names(_run.party_runes), _names(_run.rune_bag)])
 	# THE HELPER THE BATTLE DRIVES USE IS THAT BUTTON'S OWN FUNCTION, and it leaves
 	# the run exactly as the press did.
 	var pressed_state: Array = _names(_run.party_runes)

@@ -62,8 +62,8 @@
 #                            rune first (a spec-scoped one until HC §1),
 #                            else the first candidate; an ordinary rune is
 #                            worn while a slot is free, a core rune is held
-#                            unworn and then slotted from the panel's door
-#                            while an engine slot is free.
+#                            unworn and then slotted from the hero window's
+#                            door while an engine slot is free.
 #
 # NEVER PERSISTS: Run.sim_run gates save_run/clear_save, and this file
 # never calls Relics.unlock_random or any Profile hook — a simulated run
@@ -610,7 +610,7 @@ static func _sim_drop(run: Node, id: String) -> void:
 # THE DROP, UNDER THE BOT'S POLICY: wear it if a hero it fits has a slot free
 # (the party slot for a party rune), leave it held otherwise — on its hero since HR
 # §1, a crest rune in the bag — and let it go on a full holding. Through `Run`'s own
-# rows and toggles, so the bot can do nothing the panel does not let a player do.
+# rows and toggles, so the bot can do nothing the hero window does not let a player do.
 static func _sim_take_drop(run: Node) -> void:
 	var drop: Dictionary = run.drop_after_fight()
 	if drop.is_empty():
@@ -1284,7 +1284,7 @@ static func _newly_owed(run: Node, before: Array, source: String) -> Array:
 # **THE CHOICE IS THE BOT's POLICY AND CARRIES ITS REASON (DV28)**: an ordinary rune first, else the first
 # — a fixed preference, printed in the header, so the figures stay attributable. **THE DOOR IS THE RULE AND
 # MAY NOT DIFFER**: `Run.take_rune_pick`, the one the hero's Confirm commits through, holds a core rune
-# unworn as it holds a player's, and the bot then slots it from the panel's own door
+# unworn as it holds a player's, and the bot then slots it from the hero window's own door
 # (`engine_toggle_refusal`, `toggle_engine`) while an engine slot is free — GK's policy, taken after the
 # draft rather than before it (DV27). A cache with nothing left to hand over is let go, as the player's
 # screen lets it go (`Run.spend_rune_pick`). `answering` names each pick this fight queued, in the order
@@ -1313,7 +1313,7 @@ static func _answer_rune_picks(run: Node, answering: Array) -> void:
 			continue
 		var rune: Dictionary = took["rune"]
 		var worn := String(took["landed"]) == "worn"
-		# A full holding queues it for the panel (`hold_rune`); the bot lets it go there, its stated policy for a
+		# A full holding queues it as a row with no room (`hold_rune`); the bot lets it go there, its stated policy for a
 		# drop that meets a full holding (`_sim_take_drop`) — this rune, by identity, never one waiting before it.
 		if String(took["landed"]) == "pending":
 			var pq: Array = run.pending_rune_drops

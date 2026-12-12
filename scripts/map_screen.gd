@@ -275,8 +275,8 @@ func _node_pos(slot: int, node: Dictionary) -> Vector2:
 
 func _draw_screen() -> void:
 	# BATCH HR §2 — A TOAST OUTLIVES A REDRAW: the drop's toast is put up as the map
-	# opens, and the chain that follows (the draft, the pouch's offer, a full
-	# holding's panel) can redraw the board under it. It frees itself when it fades.
+	# opens, and the chain that follows (the relics, the picks screen and its rows
+	# with no room) can redraw the board under it. It frees itself when it fades.
 	for child in get_children():
 		if child.has_meta("toast"):
 			continue
@@ -367,9 +367,13 @@ func _draw_header() -> void:
 	burger.position = Vector2(20, 14)
 	burger.flat = false
 	var bpop := burger.get_popup()
-	bpop.add_item("Restart Run", 0)
+	# BATCH LK §4 — the battle's ☰'s words, in the map's own order (Quit to Desktop is the map's alone): Settings joins
+	# it (a window drawn as the battle's is), *Restart Run* asks first, and the way out is *Exit to Main Menu* on both (it
+	# was *Quit to Main Menu* here).
 	bpop.add_item("Glossary", 3)
-	bpop.add_item("Quit to Main Menu", 1)
+	bpop.add_item("Settings", 4)
+	bpop.add_item("Restart Run", 0)
+	bpop.add_item("Exit to Main Menu", 1)
 	bpop.add_item("Quit to Desktop", 2)
 	if Run.debug_enabled():
 		bpop.add_separator("DEBUG")
@@ -1347,7 +1351,7 @@ func _pick_ability(idx: int, pool_name: String, bench_name := "") -> String:
 # draft so from the start; the zone boss's ability, the mini-boss's upgrade and the
 # rune cache waited behind a card's CHOOSE button, which is what read as *difficult to
 # determine*. **Every owed pick opens now, one after another, in the order it was earned**
-# (`Run.pending_picks`), then the pouch's swap offers and the full holdings, as before.
+# (`Run.pending_picks`); the pouch's offers and the full holdings were windows after it until LK §2 made them its rows.
 # **SINCE LJ §1 THEY OPEN AS ONE SCREEN**, every hero's rows on it; its Done hands the walk each kind it answered that is
 # still owed, which opens the screen again, and a Done that hands it none ends the walk.
 #
@@ -1371,8 +1375,9 @@ var _arrival_live := false
 var _arrived_here := false
 # The overlays a step of the walk, or what it chains to, can put up; nothing opens over
 # one. The framing card and the kit preview (90) and the debug pickers (95) count too.
-# BATCH KD — and 66, the relics' hand-out.
-const ARRIVAL_MODALS := [60, 62, 64, 66, 70, 72, 74, 80, 90, 91, 95]
+# BATCH KD — and 66, the relics' hand-out. BATCH LK — 72 and 74 (the pouch's and the full holding's windows) are drawn by
+# nothing now, rows of the picks screen; 95 is the restart question's and the settings window's too.
+const ARRIVAL_MODALS := [60, 62, 64, 66, 70, 80, 90, 91, 95]
 
 
 func _begin_arrival() -> void:
@@ -1393,7 +1398,7 @@ func _modal_open() -> bool:
 
 # The next pick still owed, on the one screen that answers every kind (ID §1: the boss's
 # ability and the upgrade opened on the pick overlay until then); when none is left, the
-# pouch's swap offers and the full holdings, as the screen has always chained them.
+# screen once more for the rows with no room alone (LK §2: the pouch's offers and the full holdings are its rows).
 func _arrival_next() -> void:
 	if not _arrival_live or _modal_open():
 		return
@@ -1402,6 +1407,7 @@ func _arrival_next() -> void:
 	if not Run.relics_owed().is_empty():
 		_open_relic_handout()
 		return
+	_settle_road()   # BATCH LK §2
 	while not _arrival_queue.is_empty():
 		var t: Dictionary = _arrival_queue.pop_front()
 		var i := int(t["hero"])
@@ -1411,7 +1417,9 @@ func _arrival_next() -> void:
 		_open_hero_draft(i)
 		return
 	_arrival_live = false
-	_check_item_offers()
+	# BATCH LK §2 — the screen once more for rows with no room alone: a pick left undecided never brings it back.
+	if _has_road():
+		_open_picks_screen()
 
 
 # ── THE HERO'S DRAFT SCREEN ──────────────────────────────────────────────────────
@@ -1636,6 +1644,7 @@ func _picks_rows() -> Array:
 		for kind in PK_KINDS:
 			if Run.pick_owed(m, "ability" if kind == "boss" else String(kind)) > 0:
 				out.append({"hero": i, "kind": String(kind)})
+	out.append_array(_road_rows())   # BATCH LK §2 — then every row with no room
 	return out
 
 
@@ -1653,6 +1662,12 @@ func _picks_pages() -> Array:
 			pages.append(cur)
 			cur = []
 		cur.append_array(mine)
+	# BATCH LK §2 — the rows with no room after the heroes', one at a time: a page breaks between any two of them.
+	for r in rows.filter(func(r): return (r as Dictionary).has("road")):
+		if cur.size() >= PK_ROWS_PER_PAGE:
+			pages.append(cur)
+			cur = []
+		cur.append(r)
 	if not cur.is_empty():
 		pages.append(cur)
 	return pages
@@ -1689,6 +1704,11 @@ func _screen_name_all() -> String:
 		if Run.pick_owed(Run.party[i], "rune") > 0 and not kinds.has("THE CACHE"):
 			kinds.append("THE CACHE")
 	if kinds.is_empty():
+		# BATCH LK §2 — a screen of rows with no room alone.
+		if not Run.pending_item_offers.is_empty() and Run.pending_rune_drops.is_empty():
+			return "THE POUCH IS FULL"
+		if _has_road():
+			return "NO ROOM"
 		return "THE CACHE"
 	return _joined(kinds, "AND")
 
@@ -1718,10 +1738,21 @@ func _owed_line_all() -> String:
 			"upgrade" if upgrades == 1 else "upgrades"])
 	if runes > 0:
 		items.append("%s from the cache" % ("a rune" if runes == 1 else "%s runes" % PK_COUNT_WORDS[clampi(runes, 1, 8) - 1]))
+	# BATCH LK §2 — and what has no room, with the tail that says where an unchosen one goes.
+	var pouch := Run.pending_item_offers.size()
+	var room := Run.pending_rune_drops.size()
+	var no_room := PackedStringArray()
+	if pouch > 0:
+		no_room.append("an item" if pouch == 1 else "%s items" % PK_COUNT_WORDS[clampi(pouch, 1, 8) - 1])
+	if room > 0:
+		no_room.append("a rune" if room == 1 else "%s runes" % PK_COUNT_WORDS[clampi(room, 1, 8) - 1])
+	if not no_room.is_empty():
+		items.append("%s with no room" % " and ".join(no_room))
+	var tail := OWED_TAIL_ROAD if pouch + room > 0 else OWED_TAIL
 	var said := _joined(items, "and")
 	if said == "":
-		return OWED_TAIL
-	return "%s. %s" % [said[0].to_upper() + said.substr(1), OWED_TAIL]
+		return tail
+	return "%s. %s" % [said[0].to_upper() + said.substr(1), tail]
 
 
 # The Done's words: how many of the screen's answerable rows are decided. A row with nothing to take now (an empty
@@ -1730,6 +1761,10 @@ func _confirm_text(_idx := -1) -> String:
 	var total := 0
 	var done := 0
 	for r in _picks_rows():
+		if (r as Dictionary).has("road"):   # BATCH LK §2 — always answerable; decided once staged
+			total += 1
+			done += int(_road_stage.has(_road_key(r)))
+			continue
 		var i := int(r["hero"])
 		var kind := String(r["kind"])
 		if not _answerable(i).has(kind):
@@ -1810,7 +1845,10 @@ func _draw_picks() -> void:
 	_picks_detail(overlay)
 	var page: Array = pages[_picks_page]
 	for r in page.size():
-		_picks_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
+		if (page[r] as Dictionary).has("road"):
+			_pk_road_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
+		else:
+			_picks_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
 	if pages.size() > 1:
 		var prev := Button.new()
 		prev.text = "◀"
@@ -1846,7 +1884,8 @@ func _draw_picks() -> void:
 	confirm.pressed.connect(_confirm_hero_draft)
 	overlay.add_child(confirm)
 	var hint := Label.new()
-	hint.text = "Done takes what you chose. Anything left waits on the hero's card."
+	hint.text = "Done takes what you chose. A pick left waits on the map; an item or a rune with no room is left on the road." \
+		if _has_road() else "Done takes what you chose. Anything left waits on the hero's card."
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
 	hint.position = Vector2(0, 698)
@@ -2358,6 +2397,286 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 	return notes
 
 
+# ══ BATCH LK §2 — NO ROOM: THE POUCH's OFFER AND THE FULL HOLDING ARE ROWS OF THIS SCREEN ═════════════════════════════
+#
+# **UNTIL LK they were two more windows after this one**, each opened by the one before and each answering one item or one
+# rune before the next could open (CT §3's pouch offer, HK §2's and HR §1's full holding). **Each is a row here now**, after
+# the heroes' picks: what has no room in the label box, what it would replace as small tiles (the pouch's stacks, the runes
+# a hero holds unworn, or the bag's), one click staging which one goes, and Leave it. **No count moves**: CT §3's and HK
+# §2's rules are the rows' — taking one always gives one up, declining is always a button, a room made on the way takes it
+# in without asking (`_settle_road`) — and **a row left undecided at Done is left on the road**, which is what Leave it
+# does, because a choice that waited on the map would hold an item or a rune past the cap the pouch and the holding set.
+# The row says so before Done. Staged by name (`_road_stage`) and committed at Done before any pick, each in the order it
+# came (`_commit_road`); a rune pick the Done takes into a full holding makes a new row, and the screen opens again for it.
+const PK_ROAD_COLS := 4
+const PK_ROAD_TILE_W := 160.0
+const PK_ROAD_TILE_H := 48.0
+const ROAD_LEFT := "— left on the road unless chosen —"
+const OWED_TAIL_ROAD := "One click chooses. A pick you leave waits; what has no room is left on the road."
+var _road_stage: Dictionary = {}
+
+
+# The rows with no room, in the order they came: the pouch's offers, then the runes waiting on a full holding.
+func _road_rows() -> Array:
+	var out: Array = []
+	for k in Run.pending_item_offers.size():
+		out.append({"hero": -1, "kind": "pouch", "k": k, "road": true})
+	for k in Run.pending_rune_drops.size():
+		out.append({"hero": -1, "kind": "room", "k": k, "road": true,
+			"holder": Run.pending_holder(Run.pending_rune_drops[k])})
+	return out
+
+
+func _has_road() -> bool:
+	return not Run.pending_item_offers.is_empty() or not Run.pending_rune_drops.is_empty()
+
+
+# A room made on the way here takes the waiting item or rune in without asking (CT §3's rule, and HR §1's per holding):
+# an offer to give something up when nothing has to be given up is a question with one answer.
+func _settle_road() -> void:
+	var said := PackedStringArray()
+	var keep: Array = []
+	for id in Run.pending_item_offers:
+		if Run.needs_slot(String(id)):
+			keep.append(id)
+		elif Run.add_item(String(id)) > 0:
+			said.append("+1 %s" % Run.ITEM_INFO[String(id)][0])
+	var moved: bool = keep.size() != Run.pending_item_offers.size()
+	Run.pending_item_offers = keep
+	if Run.settle_pending_drops() > 0:
+		said.append("There is room now: the waiting rune goes in.")
+		moved = true
+	if moved:
+		Run.save_run()
+		_draw_screen()
+	if not said.is_empty():
+		_toast(" · ".join(said))
+
+
+# The screen opened for whatever it holds — rows with no room alone, or after a Done made one: the first page.
+func _open_picks_screen() -> void:
+	_settle_road()
+	if _picks_rows().is_empty():
+		return
+	if _draft_overlay != null and is_instance_valid(_draft_overlay) and not _draft_overlay.is_queued_for_deletion():
+		_draw_picks()
+		return
+	_hero_draft_for = 0
+	for i in Run.party.size():
+		if _picks_rows().any(func(r): return int(r["hero"]) == i):
+			_hero_draft_for = i
+			break
+	_picks_page = 0
+	_draw_picks()
+
+
+func _road_key(row: Dictionary) -> String:
+	return "%s:%d" % [String(row["kind"]), int(row["k"])]
+
+
+# One click stages a choice; a second on the same one takes it back (`_stage_draft_rune`'s way).
+func _stage_road(key: String, choice: String) -> void:
+	if String(_road_stage.get(key, "")) == choice:
+		_road_stage.erase(key)
+	else:
+		_road_stage[key] = choice
+	_draw_picks()
+
+
+func _pk_road_row(overlay: Control, row: Dictionary, y: float) -> void:
+	var key := _road_key(row)
+	var staged := String(_road_stage.get(key, ""))
+	var k := int(row["k"])
+	var box := Panel.new()
+	box.position = Vector2(PK_LABEL_X, y)
+	box.size = Vector2(PK_LABEL_W, PK_TILE_H)
+	box.add_theme_stylebox_override("panel", _pk_box(Color(0.08, 0.075, 0.1), Color(0.4, 0.3, 0.24), 1))
+	box.set_meta("pick_row", key)
+	overlay.add_child(box)
+	var head := Label.new()
+	head.position = Vector2(8, 6)
+	head.size = Vector2(PK_LABEL_W - 16, 20)
+	head.clip_text = true
+	head.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	head.add_theme_font_size_override("font_size", 14)
+	head.add_theme_color_override("font_color", Color(0.92, 0.88, 0.78))
+	box.add_child(head)
+	var count := Label.new()
+	count.position = Vector2(8, 28)
+	count.size = Vector2(PK_LABEL_W - 16, 16)
+	count.add_theme_font_size_override("font_size", 11)
+	count.add_theme_color_override("font_color", Color(0.85, 0.75, 0.5))
+	box.add_child(count)
+	var incoming_lbl := Label.new()
+	incoming_lbl.position = Vector2(8, 46)
+	incoming_lbl.size = Vector2(PK_LABEL_W - 16, 18)
+	incoming_lbl.clip_text = true
+	incoming_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	incoming_lbl.add_theme_font_size_override("font_size", 13)
+	box.add_child(incoming_lbl)
+	var in_name := ""
+	var whole := ""
+	var choices: Array = []
+	if String(row["kind"]) == "pouch":
+		var id := String(Run.pending_item_offers[k])
+		in_name = String(Run.ITEM_INFO[id][0])
+		head.text = "The pouch is full"
+		count.text = "%d of %d kinds · new:" % [Run.slots_used(), Run.item_slots()]
+		incoming_lbl.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+		whole = "%s\n\nThe pouch holds %d kinds and every one is taken. Give a stack up to take it, or leave it on the road." % [
+			String(Run.ITEM_INFO[id][1]), Run.item_slots()]
+		for held_id in Run.ITEM_IDS.filter(func(i): return Run.items.has(i)):
+			var held_name := String(Run.ITEM_INFO[held_id][0])
+			choices.append({"name": held_name, "foot": "×%d · give it up" % int(Run.items.get(held_id, 0)),
+				"color": Color(0.9, 0.87, 0.8), "head": "Give up %s  (×%d)" % [held_name, int(Run.items.get(held_id, 0))],
+				"body": "%s\n\nThe whole stack goes, and the %s takes its slot." % [String(Run.ITEM_INFO[held_id][1]), in_name],
+				"stage": "give:" + String(held_id)})
+	else:
+		var incoming: Dictionary = Run.pending_rune_drops[k]
+		var hi := int(row["holder"])
+		in_name = String(incoming.get("name", ""))
+		var pool: Array = []
+		if hi >= 0:
+			var holder: Dictionary = Run.party[hi]
+			head.text = Run.nameplate(holder)
+			count.text = "holds %d of %d unworn · new:" % [Run.held_count(holder), Run.HERO_HOLD_CAP]
+			pool = Run.held_rows(holder).map(func(hr): return hr["rune"])
+		else:
+			head.text = "The bag is full"
+			count.text = "%d of %d in the bag · new:" % [Run.rune_bag.size(), Run.BAG_CAP]
+			pool = Run.rune_bag.duplicate()
+		incoming_lbl.add_theme_color_override("font_color", Color(0.45, 0.9, 0.5))
+		whole = "%s  (for %s)\n%s\n\nThere is no room for it: drop one to take it, or leave it on the road." % [
+			in_name, ("the %s" % Run.nameplate(Run.party[hi])) if hi >= 0 else Run.rune_for_label(incoming),
+			Runes.shown_desc(incoming)]
+		for r in pool:
+			var rn := String((r as Dictionary).get("name", ""))
+			choices.append({"name": rn, "foot": Runes.shown_desc(r), "color": Runes.RUNE_TINT,
+				"head": rn, "body": "%s\n%s\n\nDrop it for good, and take %s in its place." % [
+					Run.rune_for_label(r).capitalize() if hi < 0 else "Held, not worn",
+					Runes.shown_desc(r) + _stray_note(r), in_name],
+				"stage": "drop:" + rn})
+	incoming_lbl.text = in_name
+	box.mouse_entered.connect(_picks_show.bind(in_name, whole))
+	var state := Label.new()
+	box.add_child(state)
+	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	state.add_theme_font_size_override("font_size", 11)
+	state.position = Vector2(8, 68)
+	state.size = Vector2(PK_LABEL_W - 16, PK_TILE_H - 72)
+	if staged == "":
+		state.text = ROAD_LEFT
+		state.add_theme_color_override("font_color", Color(0.95, 0.6, 0.45))
+	elif staged == "leave":
+		state.text = "leaves it on the road"
+		state.add_theme_color_override("font_color", Color(0.6, 0.85, 0.6))
+	else:
+		var gone := staged.get_slice(":", 1) if staged.begins_with("drop:") \
+			else String(Run.ITEM_INFO.get(staged.trim_prefix("give:"), [staged])[0])
+		state.text = "takes it; %s goes" % gone
+		state.add_theme_color_override("font_color", Color(0.6, 0.85, 0.6))
+	for c in choices.size():
+		var ch: Dictionary = choices[c]
+		var at := Vector2(PK_TILES_X + (c % PK_ROAD_COLS) * (PK_ROAD_TILE_W + PK_TILE_GAP),
+			y + int(c / PK_ROAD_COLS) * (PK_ROAD_TILE_H + PK_TILE_GAP))
+		_pk_road_tile(overlay, at, ch, staged == String(ch["stage"]), _stage_road.bind(key, String(ch["stage"])))
+	_pk_action(overlay, Vector2(PK_ACT_X, y), ("▸ " if staged == "leave" else "") + "Leave it", staged == "leave",
+		_stage_road.bind(key, "leave"))
+
+
+# One small tile of a row with no room: the name, and one line under it; the whole reads in the detail box on hover.
+# Chosen, it is marked as the one that goes.
+func _pk_road_tile(overlay: Control, at: Vector2, ch: Dictionary, chosen: bool, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.text = String(ch["name"])
+	b.clip_text = true
+	for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color",
+			"font_disabled_color"]:
+		b.add_theme_color_override(fc, Color(0, 0, 0, 0))
+	b.position = at
+	b.size = Vector2(PK_ROAD_TILE_W, PK_ROAD_TILE_H)
+	b.custom_minimum_size = b.size
+	var gone := Color(0.95, 0.55, 0.4)
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var sb := _pk_box(Color(0.17, 0.09, 0.08) if chosen else Color(0.11, 0.1, 0.13),
+			gone if chosen else (Color(0.5, 0.47, 0.56) if st == "hover" else Color(0.27, 0.25, 0.31)), 2 if chosen else 1)
+		sb.content_margin_top = 4
+		sb.content_margin_bottom = 0
+		if st == "focus":
+			sb.draw_center = false
+		b.add_theme_stylebox_override(st, sb)
+	b.set_meta("road_tile", String(ch["stage"]))
+	b.set_meta("chosen", chosen)
+	b.pressed.connect(Music.click)
+	b.pressed.connect(on_press)
+	b.mouse_entered.connect(_picks_show.bind(String(ch["head"]), String(ch["body"])))
+	overlay.add_child(b)
+	var font: Font = b.get_theme_font("font", "Label")
+	var nm := Label.new()
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", 12)
+	nm.add_theme_color_override("font_color", gone if chosen else Color(ch["color"]))
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(nm)
+	nm.text = ("✕ " if chosen else "") + String(ch["name"])
+	nm.position = Vector2(8, 4)
+	nm.size = Vector2(PK_ROAD_TILE_W - 16, 18)
+	var f := Label.new()
+	f.add_theme_font_size_override("font_size", 10)
+	f.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(f)
+	f.position = Vector2(8, 24)
+	f.size = Vector2(PK_ROAD_TILE_W - 16, 16)
+	f.text = "goes, for the new one" if chosen else _pk_clip(font, String(ch["foot"]), PK_ROAD_TILE_W - 16, 10, 1)
+	return b
+
+
+# The Done's first work: every row with no room, in the order it came. A staged give-up or drop takes the new one in its
+# place; Leave it, an undecided row, or a choice the run refuses leaves it on the road. Returns what it said.
+func _commit_road() -> PackedStringArray:
+	var said := PackedStringArray()
+	var offers: Array = Run.pending_item_offers.duplicate()
+	Run.pending_item_offers = []
+	for k in offers.size():
+		var id := String(offers[k])
+		var nm := String(Run.ITEM_INFO[id][0])
+		var st := String(_road_stage.get("pouch:%d" % k, ""))
+		var give := st.trim_prefix("give:")
+		if not Run.needs_slot(id):
+			if Run.add_item(id) > 0:
+				said.append("+1 %s" % nm)
+		elif st.begins_with("give:") and Run.swap_item(give, id):
+			said.append("The %s goes. +1 %s" % [String(Run.ITEM_INFO[give][0]), nm])
+		else:
+			said.append("The %s is left on the road" % nm)
+	var drops: Array = Run.pending_rune_drops.duplicate()
+	for k in drops.size():
+		var incoming: Dictionary = drops[k]
+		if Run.pending_rune_drops.is_empty() or not is_same(Run.pending_rune_drops[0], incoming):
+			continue
+		var in_name := String(incoming.get("name", ""))
+		var st := String(_road_stage.get("room:%d" % k, ""))
+		var gone := st.trim_prefix("drop:")
+		var hi: int = Run.pending_holder(incoming)
+		var at := -1
+		if st.begins_with("drop:"):
+			var pool: Array = Run.rune_bag if hi < 0 else Run.held_rows(Run.party[hi]).map(func(hr): return hr["rune"])
+			for i in pool.size():
+				if String((pool[i] as Dictionary).get("name", "")) == gone:
+					at = i
+					break
+		if at >= 0 and Run.take_pending_drop(at):
+			said.append(("%s is dropped. The %s holds %s now" % [gone, Run.nameplate(Run.party[hi]), in_name]) if hi >= 0
+				else "%s is dropped. %s goes into the bag" % [gone, in_name])
+		else:
+			Run.decline_pending_drop()
+			said.append("%s is left on the road" % in_name)
+	_road_stage.clear()
+	return said
+
+
 # The screen shut with nothing committed, and the arrival's walk ended — every pick on it stays owed, marked on its
 # hero's card, answered from its Choose. No button calls it since LJ §1 took Later away (Done commits what is chosen);
 # the gates that leave the screen unanswered do.
@@ -2372,6 +2691,7 @@ func _shut_hero_draft() -> void:
 		_draft_overlay.queue_free()
 	_draft_overlay = null
 	_draft_stage.clear()
+	_road_stage.clear()
 	_hero_draft_for = -1
 	_picks_detail_head = null
 	_picks_detail_body = null
@@ -2387,13 +2707,12 @@ func _shut_hero_draft() -> void:
 func _confirm_hero_draft() -> void:
 	if _hero_draft_for < 0:
 		return
-	var said := PackedStringArray()
-	var pending := false
+	# BATCH LK §2 — the rows with no room first, in the order they came, then every hero's picks.
+	var said := _commit_road()
 	var again: Array = []
 	for i in Run.party.size():
 		var out := _commit_hero_picks(i)
 		said.append_array(out["said"])
-		pending = pending or bool(out["pending"])
 		for k in out["kinds"]:
 			again.append({"hero": i, "kind": "ability" if String(k) == "boss" else String(k)})
 	_shut_hero_draft()
@@ -2401,10 +2720,12 @@ func _confirm_hero_draft() -> void:
 	_draw_screen()
 	if not said.is_empty():
 		_toast(" · ".join(said))
-	if pending:
-		_check_rune_drops()
 	_arrival_queue = again
-	_arrival_next.call_deferred()
+	# A rune pick taken into a full holding made a new row with no room: the screen opens again for it, in an arrival or not.
+	if _has_road():
+		_open_picks_screen.call_deferred()
+	else:
+		_arrival_next.call_deferred()
 
 
 func _commit_hero_picks(idx: int) -> Dictionary:
@@ -2587,7 +2908,7 @@ func _take_rune_pick(idx: int, rune_name: String) -> Dictionary:
 	# click. **BATCH HK §2 — ASKED, AND `hold_rune` DECIDES BY KIND**: an ordinary rune
 	# takes one of his three slots, a party rune the party slot, each only while one is
 	# free; anything else is held unworn — on him (HR §1), or in the bag for a crest rune
-	# — and a full holding queues it for the panel.
+	# — and a full holding queues it, a row with no room on the picks screen (LK §2).
 	#
 	# **BATCH HL §1 — A CORE RUNE IS NOT ASKED FOR.** A slotted engine brings its enabler,
 	# so asking here put a card in the kit beside the rune the player chose: one pick, two
@@ -2644,11 +2965,6 @@ func _pick_upgrade(idx: int, choice: int) -> String:
 
 # ---------- the rune pouch overlay ----------
 
-# The rune bag's panel (`_open_bag_panel`): a fixed rect inside the screen, its text in one scroller between the
-# title and Close, so no text can push Close off the screen. It was the hero's rune panel's rect too until LJ §2
-# replaced that panel with the hero window.
-const POUCH_RECT := Rect2(140, 24, 1000, 672)
-const POUCH_TEXT_W := 860
 # BATCH HR §1 — the Drop on a held row, whose width the row's label gives up.
 const HELD_DROP_W := 64
 
@@ -3073,7 +3389,7 @@ func _hw_rune_tile(overlay: Control, at: Vector2, size: Vector2, a: Dictionary, 
 	if not drop.is_valid():
 		return
 	var nm := String(a["drop_name"])
-	var armed: bool = _held_drop_armed == nm
+	var armed: bool = _held_drop_armed == nm or bool(a.get("armed", false))
 	var db := Button.new()
 	db.text = "Sure?" if armed else "Drop"
 	db.position = Vector2(size.x - HELD_DROP_W - 6, size.y - 26)
@@ -3179,21 +3495,6 @@ func _hw_ab_section(overlay: Control, idx: int, member: Dictionary, y: float, he
 		_hw_tile(overlay, at, Vector2(w, HW_AB_H), label, desc, 2, color_n, Color(0.27, 0.25, 0.31), tip, press, why)
 	var rows_n: int = int(ceil(float(names.size()) / HW_AB_COLS))
 	return y + rows_n * (HW_AB_H + 8) + 8
-
-
-# BATCH IA §3 — a line inside a section that is not a rune: an empty core slot, an
-# empty section, what a section is. An empty slot stands where a row would, so it
-# takes a row's height (`slot_row`); a line that speaks for the section does not.
-func _pouch_note(list: VBoxContainer, text: String, color: Color, slot_row: bool) -> void:
-	var note := Label.new()
-	note.text = text
-	note.add_theme_font_size_override("font_size", 12)
-	note.add_theme_color_override("font_color", color)
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if slot_row:
-		note.custom_minimum_size = Vector2(0, 26)
-		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	list.add_child(note)
 
 
 # BATCH GK — drop or swap one engine rune. The rule is `Run.toggle_engine`'s; a
@@ -3455,6 +3756,8 @@ const BAG_ROW_Y := 648.0
 
 
 func _draw_bag_row() -> void:
+	# BATCH LK §3 — ONE DOOR: the crest and the bag were two buttons side by side, *Rune bag n/m* and *Crest: …*, each
+	# opening the same panel. One button says both now, and opens the one window.
 	var bag_btn := Button.new()
 	var waiting: int = 0
 	for pr in Run.pending_rune_drops:
@@ -3464,36 +3767,36 @@ func _draw_bag_row() -> void:
 	for br in Run.rune_bag:
 		if Runes.is_party_rune(br):
 			crest_waiting += 1
-	bag_btn.text = "Rune bag  %d/%d%s%s" % [Run.rune_bag.size(), Run.BAG_CAP,
+	var worn_party: Array = Run.party_runes
+	bag_btn.text = "Crest: %s   ·   Bag %d/%d%s%s" % [
+		String((worn_party[0] as Dictionary).get("name", "")) if not worn_party.is_empty() else "— empty —",
+		Run.rune_bag.size(), Run.BAG_CAP,
 		"  ✦ %d" % crest_waiting if crest_waiting > 0 else "",
 		"  (+%d waiting)" % waiting if waiting > 0 else ""]
 	bag_btn.set_meta("crest_marker", crest_waiting)
-	bag_btn.custom_minimum_size = Vector2(230, 30)
+	bag_btn.set_meta("bag_door", true)
+	bag_btn.custom_minimum_size = Vector2(540, 30)
 	bag_btn.position = Vector2(VIEW_X + 4, BAG_ROW_Y)
 	bag_btn.add_theme_font_size_override("font_size", 12)
 	bag_btn.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	bag_btn.tooltip_text = "The crest's runes that nobody wears (%d here).\nIt holds %d. Click to see it, drop a rune,\nor fill the crest." % [crest_waiting, Run.BAG_CAP]
+	bag_btn.tooltip_text = "%s\n\nThe bag keeps the crest's runes that nobody wears (%d here); it holds %d.\nClick to fill the crest, take a rune off, or drop one." % [
+		("The crest: %s — %s" % [String((worn_party[0] as Dictionary).get("name", "")), Runes.shown_desc(worn_party[0])])
+			if not worn_party.is_empty() else "The crest: one rune worn by every hero at once. It is empty.",
+		crest_waiting, Run.BAG_CAP]
 	bag_btn.pressed.connect(Music.click)
 	bag_btn.pressed.connect(_open_bag_panel)
 	add_child(bag_btn)
-	var party_btn := Button.new()
-	var worn_party: Array = Run.party_runes
-	party_btn.text = "Crest: %s" % (String((worn_party[0] as Dictionary).get("name", ""))
-		if not worn_party.is_empty() else "— empty —")
-	party_btn.custom_minimum_size = Vector2(300, 30)
-	party_btn.position = Vector2(VIEW_X + 244, BAG_ROW_Y)
-	party_btn.add_theme_font_size_override("font_size", 12)
-	party_btn.tooltip_text = ("%s\n%s" % [String((worn_party[0] as Dictionary).get("name", "")),
-		Runes.shown_desc(worn_party[0])]) if not worn_party.is_empty() \
-		else "The crest: one rune worn by every hero\nat once. It is empty."
-	party_btn.pressed.connect(Music.click)
-	party_btn.pressed.connect(_open_bag_panel)
-	add_child(party_btn)
 
 
-# THE BAG'S PANEL: the party slot, and every rune in the bag with the hero it is
-# for and a Drop. The pouch panel's shape — a fixed rect, ONE scroller for every
-# row whose height is its text, Close below it where no text can move it (GT §1).
+# ══ BATCH LK §3 — THE CREST AND THE BAG, ONE WINDOW IN THE HERO WINDOW's SHAPE ══════════════════════════════════════════
+#
+# **THE PANEL WAS SEE-THROUGH** — a scroller of rule-length rows on the theme's translucent panel, the hero cards showing
+# through it, *Equip* and *Drop* in a column of their own. It is the hero window's frame now (`_open_hero_window`, LJ §2):
+# an opaque window, the crest's slots as tiles (`_hw_slot_row`) and every rune in the bag as a tile (`_hw_rune_tile`), the
+# rule cut on the tile and whole on its hover. **One click acts**: a worn crest rune comes off into the bag; a crest rune
+# in the bag goes into the crest, or — the crest filled — asks which to replace (`_open_swap_chooser`, the hero window's
+# chooser); a rune no hero here can wear (`_stray_note`) is not pressable. Drop is the tile's own button, pressed twice,
+# as on the hero window. The doors behind the tiles are IF §3's, by `Run.party_rune_rows()`'s index.
 func _open_bag_panel() -> void:
 	if _bag_panel_open:
 		return
@@ -3501,155 +3804,102 @@ func _open_bag_panel() -> void:
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.z_index = 60
+	overlay.set_meta("bag_window", true)
 	add_child(overlay)
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.78)
-	overlay.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.position = POUCH_RECT.position
-	panel.custom_minimum_size = POUCH_RECT.size
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	panel.add_child(box)
+	var back := ColorRect.new()
+	back.size = Vector2(1280, 720)
+	back.color = HW_BACK
+	overlay.add_child(back)
 	var title := Label.new()
-	title.text = "THE RUNE BAG — %d of %d, the crest's" % [Run.rune_bag.size(), Run.BAG_CAP]
+	title.text = "The Crest and the Bag"
 	title.add_theme_font_override("font", NAME_FONT)
-	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
+	title.position = Vector2(HW_X, 10)
+	overlay.add_child(title)
 	var sub := Label.new()
 	sub.text = "A crest rune is worn in the crest, by every hero at once. A rune dropped from here is gone for good."
 	sub.add_theme_font_size_override("font_size", 12)
-	sub.add_theme_color_override("font_color", Color(0.72, 0.66, 0.8))
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(sub)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 6)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-
-	# ══ BATCH IF §3 — THE CREST SPLITS, THE RUNE PANEL's CORE / WORN / HELD LOGIC (IE's ruling 4) ══
-	#
-	# THE CREST holds the one worn crest rune — its slot drawn when empty, as a core slot
-	# is (IA) — and IN THE BAG holds every rune the bag holds, a crest rune with Equip (or
-	# Swap, the crest filled) beside its Drop. Until IF a bagged crest rune was listed
-	# twice, under THE CREST marked *(in the bag)* and again under IN THE BAG, and the worn
-	# one carried ✦ as the only mark of *worn*: the sections are the state now, and a row
-	# says it once. Each Equip still presses `_toggle_party_rune` by its index in
-	# `Run.party_rune_rows()`, the one list the door reads.
-	var prows: Array = Run.party_rune_rows()
-	var p_head := Label.new()
-	p_head.text = "THE CREST — %d of %d filled" % [Run.party_runes.size(), Run.PARTY_RUNE_SLOTS]
-	p_head.add_theme_font_size_override("font_size", 15)
-	p_head.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45))
-	p_head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	list.add_child(p_head)
-	var bag_at := {}
-	for pi in prows.size():
-		var pr_d: Dictionary = prows[pi]
-		if not bool(pr_d["worn"]):
-			bag_at[int(pr_d["at"])] = pi
-			continue
-		var pr: Dictionary = pr_d["rune"]
-		var prow := HBoxContainer.new()
-		prow.add_theme_constant_override("separation", 10)
-		list.add_child(prow)
-		prow.add_child(_crest_toggle(pi, true, overlay))
-		var plbl := Label.new()
-		plbl.text = "%s — %s" % [String(pr.get("name", "")), Runes.shown_desc(pr)]
-		plbl.add_theme_font_size_override("font_size", 12)
-		plbl.add_theme_color_override("font_color", Color(0.45, 0.9, 0.5))
-		plbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		plbl.custom_minimum_size = Vector2(POUCH_TEXT_W, 20)
-		prow.add_child(plbl)
-	for _empty in maxi(Run.PARTY_RUNE_SLOTS - Run.party_runes.size(), 0):
-		_pouch_note(list, "— empty —", Color(0.5, 0.48, 0.52), true)
-	if prows.is_empty():
-		_pouch_note(list, "No crest rune held. A rune in the crest is worn by every hero at once.",
-			Color(0.6, 0.57, 0.55), false)
-	list.add_child(HSeparator.new())
-
-	# ── THE BAG ─────────────────────────────────────────────────────────────
-	var b_head := Label.new()
-	b_head.text = "IN THE BAG"
-	b_head.add_theme_font_size_override("font_size", 15)
-	b_head.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	b_head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	list.add_child(b_head)
-	if Run.rune_bag.is_empty():
-		var none := Label.new()
-		none.text = "The bag is empty. A crest rune that drops or is bought waits here; every other rune goes to its hero."
-		none.add_theme_font_size_override("font_size", 12)
-		none.add_theme_color_override("font_color", Color(0.6, 0.57, 0.55))
-		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		list.add_child(none)
-	for bi in Run.rune_bag.size():
-		var r: Dictionary = Run.rune_bag[bi]
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		list.add_child(row)
-		var crest_row: bool = bag_at.has(bi)
-		if crest_row:
-			row.add_child(_crest_toggle(int(bag_at[bi]), false, overlay))
-		var nm := String(r.get("name", ""))
-		var armed: bool = _bag_drop_armed == nm
-		var db := Button.new()
-		db.text = "Sure?" if armed else "Drop"
-		db.custom_minimum_size = Vector2(84, 26)
-		db.add_theme_font_size_override("font_size", 11)
-		db.add_theme_color_override("font_color", Color(0.95, 0.75, 0.4) if armed
-			else Color(0.78, 0.55, 0.5))
-		db.tooltip_text = "Drop %s for good.\n%s" % [nm,
-			"Press again to confirm." if armed else "Press twice to drop it."]
-		db.pressed.connect(Music.click)
-		db.pressed.connect(_drop_from_bag.bind(bi, overlay))
-		row.add_child(db)
-		var lbl := Label.new()
-		lbl.text = "%s  (for %s%s) — %s" % [nm, Run.rune_for_label(r).trim_prefix("the "),
-			_stray_note(r), Runes.shown_desc(r)]
-		lbl.add_theme_font_size_override("font_size", 12)
-		lbl.add_theme_color_override("font_color", Runes.RUNE_TINT)
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.custom_minimum_size = Vector2(POUCH_TEXT_W - (94 if crest_row else 0), 20)
-		row.add_child(lbl)
-
+	sub.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
+	sub.position = Vector2(HW_X + 2, 52)
+	overlay.add_child(sub)
 	var close := Button.new()
 	close.text = "Close"
-	close.custom_minimum_size = Vector2(200, 38)
+	close.position = Vector2(1088, 20)
+	close.custom_minimum_size = Vector2(152, 40)
+	close.add_theme_font_size_override("font_size", 15)
+	close.set_meta("bag_close", true)
 	close.pressed.connect(Music.click)
 	close.pressed.connect(func():
 		_bag_panel_open = false
 		_bag_drop_armed = ""
 		overlay.queue_free())
-	box.add_child(close)
+	overlay.add_child(close)
+	var rule := ColorRect.new()
+	rule.position = Vector2(HW_X, 78)
+	rule.size = Vector2(HW_W, 1)
+	rule.color = Color(0.3, 0.28, 0.34)
+	overlay.add_child(rule)
+	var prows: Array = Run.party_rune_rows()
+	var bag_at := {}
+	var worn: Array = []
+	for pi in prows.size():
+		var pr_d: Dictionary = prows[pi]
+		if bool(pr_d["worn"]):
+			worn.append(_bag_tile_args(pi, pr_d["rune"], -1, true, overlay))
+		else:
+			bag_at[int(pr_d["at"])] = pi
+	var y := HW_BODY_Y
+	_hw_head(overlay, y, "THE CREST — %d of %d filled" % [Run.party_runes.size(), Run.PARTY_RUNE_SLOTS],
+		Color(0.95, 0.75, 0.45), "Click a worn crest rune to take it off.")
+	y += 24
+	_hw_slot_row(overlay, y, Run.PARTY_RUNE_SLOTS, worn,
+		"No crest rune held. A rune in the crest is worn by every hero at once." if prows.is_empty() else "")
+	y += HW_SLOT_H + 14
+	_hw_head(overlay, y, "IN THE BAG — %d of %d" % [Run.rune_bag.size(), Run.BAG_CAP], Color(0.85, 0.6, 1.0),
+		"Click a crest rune to wear it in the crest; Drop lets one go for good.")
+	y += 24
+	if Run.rune_bag.is_empty():
+		var none := Label.new()
+		none.text = "The bag is empty. A crest rune that drops or is bought waits here; every other rune goes to its hero."
+		none.position = Vector2(HW_X, y + 6)
+		none.add_theme_font_size_override("font_size", 12)
+		none.add_theme_color_override("font_color", Color(0.6, 0.57, 0.55))
+		overlay.add_child(none)
+		return
+	var w: float = (HW_W - (HW_HELD_COLS - 1) * HW_GAP) / HW_HELD_COLS
+	for bi in Run.rune_bag.size():
+		var at := Vector2(HW_X + (bi % HW_HELD_COLS) * (w + HW_GAP), y + int(bi / HW_HELD_COLS) * (HW_HELD_H + 10))
+		_hw_rune_tile(overlay, at, Vector2(w, HW_HELD_H),
+			_bag_tile_args(int(bag_at.get(bi, -1)), Run.rune_bag[bi], bi, false, overlay), 3)
 
 
-# BATCH IF §3 — a crest rune's toggle, worn or in the bag: Unequip, Equip, or Swap when
-# the crest is filled. `pi` indexes `Run.party_rune_rows()`, which the door reads.
-func _crest_toggle(pi: int, p_on: bool, overlay: Control) -> Button:
-	var pb := Button.new()
-	pb.custom_minimum_size = Vector2(84, 26)
-	pb.add_theme_font_size_override("font_size", 11)
-	pb.pressed.connect(Music.click)
-	if not p_on and Run.party_runes.size() >= Run.PARTY_RUNE_SLOTS:
-		pb.text = "Swap"
-		pb.tooltip_text = "The crest is filled. Swap this rune\nfor the one it holds."
-		pb.pressed.connect(_open_swap_chooser.bind(-1, "party", pi, overlay))
-	else:
-		pb.text = "Unequip" if p_on else "Equip"
-		var p_why: String = Run.party_toggle_refusal(pi)
-		pb.disabled = p_why != ""
-		if p_why != "":
-			pb.tooltip_text = p_why
-		pb.pressed.connect(_toggle_party_rune.bind(pi, overlay))
-	return pb
+# One tile's arguments for `_hw_rune_tile`: a crest rune worn (`pi` its `party_rune_rows()` index), or a rune in the bag
+# (`bi` its bag index, `pi` -1 for a rune no crest slot takes).
+func _bag_tile_args(pi: int, r: Dictionary, bi: int, on: bool, overlay: Control) -> Dictionary:
+	var nm := String(r.get("name", ""))
+	var stray := _stray_note(r)
+	var stray_says := stray.trim_prefix(" — ")
+	var a := {"name": nm, "desc": (stray_says.left(1).to_upper() + stray_says.substr(1) + ". " if stray != "" else "")
+		+ Runes.shown_desc(r),
+		"color": Color(0.45, 0.9, 0.5) if on else Runes.RUNE_TINT,
+		"border": Color(0.25, 0.45, 0.3) if on else Color(0.3, 0.28, 0.32),
+		"press": Callable(), "why": "", "drop": Callable(), "drop_name": "", "armed": false}
+	a["tip"] = "%s  (for %s%s)\n%s" % [nm, Run.rune_for_label(r).trim_prefix("the "), stray, Runes.shown_desc(r)]
+	if pi >= 0:
+		if not on and Run.party_runes.size() >= Run.PARTY_RUNE_SLOTS:
+			a["press"] = _open_swap_chooser.bind(-1, "party", pi, overlay)
+			a["tip"] += "\n\nThe crest is filled. Click to swap it for the one it holds."
+		else:
+			a["press"] = _toggle_party_rune.bind(pi, overlay)
+			a["why"] = Run.party_toggle_refusal(pi)
+			a["tip"] += "\n\nClick to take it off." if on else "\n\nClick to wear it in the crest."
+	if bi >= 0:
+		a["drop"] = _drop_from_bag.bind(bi, overlay)
+		a["drop_name"] = nm
+		a["armed"] = _bag_drop_armed == nm
+	return a
+
 
 
 # BATCH HR §1 — a rune in the bag that is not a crest rune is a save's whose class
@@ -3690,164 +3940,9 @@ func _drop_from_bag(bag_idx: int, overlay: Control) -> void:
 	_bag_drop_armed = ""
 	Run.drop_bag_rune(bag_idx)
 	_toast("%s is dropped from the bag." % nm)
-	# A rune waiting on the full-bag panel may fit now.
+	# A rune waiting on the full bag may fit now.
 	Run.settle_pending_drops()
 	_reopen_bag_panel(overlay)
-
-
-# ══ BATCH HK §2 — A DROP THAT LANDS ON A FULL BAG, SHOWN BESIDE THE TWENTY ═════
-#
-# **THE PLAYER IS SHOWN IT AND MUST DROP SOMETHING TO TAKE IT** (ruled): the drop
-# at the top with its rule, the holding below it each with a button that drops that
-# one and takes the new one in its place, and — outside the scroller, where no text
-# can move it — **"Leave it behind", which declines the drop itself** (ruled:
-# allowed). Resolved one at a time and re-opened for the next, the pouch's swap
-# offer's shape (`_check_item_offers`, CT §3), which runs first and chains here.
-# A rune its holding has room for by the time this opens — a sale or a drop on the
-# way — goes straight in, because a question with one answer is not asked.
-#
-# **BATCH HR §1 — THE PANEL IS THE HOLDING'S THE RUNE IS BOUND FOR** (`Run.pending_
-# holder`): a crest rune is shown beside the bag, as HK built it; a class or core
-# rune beside the runes its hero holds unworn, his `HERO_HOLD_CAP` of them — HK's
-# panel made per hero, because a full holding is one hero's and the choice is his.
-const FULL_BAG_RECT := Rect2(190, 30, 900, 660)
-
-
-func _check_rune_drops() -> void:
-	if Run.pending_rune_drops.is_empty():
-		return
-	if Run.settle_pending_drops() > 0:
-		Run.save_run()
-		_draw_screen()
-		_toast("There is room now: the waiting rune goes in.")
-		if Run.pending_rune_drops.is_empty():
-			return
-	var incoming: Dictionary = Run.pending_rune_drops[0]
-	var in_name := String(incoming.get("name", ""))
-	var hi: int = Run.pending_holder(incoming)
-	var holder: Dictionary = Run.party[hi] if hi >= 0 else {}
-	var held: Array = Run.held_rows(holder) if hi >= 0 else []
-	var overlay := Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 74
-	add_child(overlay)
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.82)
-	overlay.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.position = FULL_BAG_RECT.position
-	panel.custom_minimum_size = FULL_BAG_RECT.size
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
-	panel.add_child(box)
-	var title := Label.new()
-	if hi >= 0:
-		title.text = "THE %s HOLDS ALL HE CAN — %d of %d" % [
-			Run.nameplate(holder).to_upper(), Run.held_count(holder), Run.HERO_HOLD_CAP]
-	else:
-		title.text = "THE BAG IS FULL — %d of %d" % [Run.rune_bag.size(), Run.BAG_CAP]
-	title.add_theme_font_override("font", NAME_FONT)
-	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-	var drop_lbl := Label.new()
-	drop_lbl.text = "A rune has dropped: %s, for %s.\n%s" % [in_name,
-		("the %s" % Run.nameplate(holder)) if hi >= 0 else Run.rune_for_label(incoming),
-		Runes.shown_desc(incoming)]
-	drop_lbl.add_theme_font_size_override("font_size", 14)
-	drop_lbl.add_theme_color_override("font_color", Color(0.45, 0.9, 0.5))
-	drop_lbl.custom_minimum_size = Vector2(FULL_BAG_RECT.size.x - 40, 0)
-	drop_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(drop_lbl)
-	var ask := Label.new()
-	ask.text = ("To take it, drop one of the %d runes he holds unworn. Or leave it behind." % held.size()) \
-		if hi >= 0 else ("To take it, drop one of the %d in the bag. Or leave it behind." % Run.rune_bag.size())
-	ask.add_theme_font_size_override("font_size", 13)
-	ask.add_theme_color_override("font_color", Color(0.75, 0.72, 0.68))
-	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(ask)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 4)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var choices: Array = []
-	if hi >= 0:
-		for hr in held:
-			choices.append(hr["rune"])
-	else:
-		choices = Run.rune_bag.duplicate()
-	for bi in choices.size():
-		var r: Dictionary = choices[bi]
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		list.add_child(row)
-		var b := Button.new()
-		b.text = "Drop this"
-		b.custom_minimum_size = Vector2(96, 26)
-		b.add_theme_font_size_override("font_size", 11)
-		b.add_theme_color_override("font_color", Color(0.78, 0.55, 0.5))
-		b.tooltip_text = "Drop %s for good,\nand take %s in its place." % [String(r.get("name", "")), in_name]
-		b.pressed.connect(Music.click)
-		b.pressed.connect(_take_pending_drop.bind(bi, overlay))
-		row.add_child(b)
-		var lbl := Label.new()
-		lbl.text = "%s  (for %s%s) — %s" % [String(r.get("name", "")),
-			Run.rune_for_label(r).trim_prefix("the "), _stray_note(r), Runes.shown_desc(r)]
-		lbl.add_theme_font_size_override("font_size", 11)
-		lbl.add_theme_color_override("font_color", Runes.RUNE_TINT)
-		lbl.custom_minimum_size = Vector2(FULL_BAG_RECT.size.x - 150, 0)
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		row.add_child(lbl)
-	var decline := Button.new()
-	decline.text = "Leave %s behind" % in_name
-	decline.custom_minimum_size = Vector2(400, 36)
-	decline.pressed.connect(Music.click)
-	decline.pressed.connect(_decline_pending_drop.bind(overlay))
-	box.add_child(decline)
-
-
-func _take_pending_drop(drop_idx: int, overlay: Control) -> void:
-	if Run.pending_rune_drops.is_empty():
-		return
-	var head: Dictionary = Run.pending_rune_drops[0]
-	var hi: int = Run.pending_holder(head)
-	var gone := ""
-	if hi >= 0:
-		var held: Array = Run.held_rows(Run.party[hi])
-		if drop_idx >= 0 and drop_idx < held.size():
-			gone = String((held[drop_idx]["rune"] as Dictionary).get("name", ""))
-	elif drop_idx >= 0 and drop_idx < Run.rune_bag.size():
-		gone = String((Run.rune_bag[drop_idx] as Dictionary).get("name", ""))
-	var incoming := String(head.get("name", ""))
-	if not Run.take_pending_drop(drop_idx):
-		return
-	overlay.queue_free()
-	Run.save_run()
-	_draw_screen()
-	if hi >= 0:
-		_toast("%s is dropped. The %s holds %s now." % [gone, Run.nameplate(Run.party[hi]), incoming])
-	else:
-		_toast("%s is dropped. %s goes into the bag." % [gone, incoming])
-	_check_rune_drops()
-	_arrival_next.call_deferred()   # BATCH IB §1 — a panel the walk waited on has closed
-
-
-func _decline_pending_drop(overlay: Control) -> void:
-	var let_go: Dictionary = Run.decline_pending_drop()
-	overlay.queue_free()
-	Run.save_run()
-	_draw_screen()
-	if not let_go.is_empty():
-		_toast("%s is left on the road." % String(let_go.get("name", "")))
-	_check_rune_drops()
-	_arrival_next.call_deferred()   # BATCH IB §1 — a panel the walk waited on has closed
 
 
 # BATCH CT §4: four items now have no meaning outside a fight. Each stays in
@@ -4057,97 +4152,6 @@ func _open_relic_handout() -> void:
 		box.add_child(b)
 
 
-# ---------- BATCH CT §3: a drop with no room is a SWAP OFFER ----------
-#
-# Queued by whatever granted it (elite spoils, an event, the bargain) and
-# resolved HERE, because the map is where owed picks are resolved — the same
-# door `rune_picks_owed` and the draft picks come through, which this file's
-# own header calls "an owed pick opens its own overlay".
-#
-# DECLINING IS ALWAYS A BUTTON, per the standing rule that governs events.
-# Offers are resolved ONE AT A TIME and the overlay re-opens for the next, so
-# a Gravelight Lantern elite handing over two unheld types asks twice rather
-# than making one compound decision out of two.
-func _check_item_offers() -> void:
-	if Run.pending_item_offers.is_empty():
-		# BATCH HK §2 — the pouch's owed choice first, then the bag's: CHAINED, on
-		# the precedent the draft and this overlay already follow, so two overlays
-		# never open over each other.
-		_check_rune_drops()
-		return
-	var id := String(Run.pending_item_offers[0])
-	# The pouch may have changed since the offer was queued — a discard on the
-	# way here can have made the room. Take it silently in that case: an offer
-	# to give something up when nothing has to be given up is a question with
-	# one answer.
-	if not Run.needs_slot(id):
-		Run.pending_item_offers.pop_front()
-		if Run.add_item(id) > 0:
-			_toast("+1 %s" % Run.ITEM_INFO[id][0])
-		Run.save_run()
-		_draw_screen()
-		# BATCH IC §3 — AND THE TAIL GOES ON: the next offer, or the full holdings after the
-		# last. Returning here ended the arrival, so both waited for the next one.
-		_check_item_offers()
-		return
-	var overlay := Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 72
-	add_child(overlay)
-	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
-	dim.color = Color(0, 0, 0, 0.8)
-	overlay.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(408, 176)
-	overlay.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	panel.add_child(box)
-	var title := Label.new()
-	title.text = "The pouch is full — %s" % Run.ITEM_INFO[id][0]
-	title.add_theme_font_size_override("font_size", 18)
-	title.add_theme_color_override("font_color", Color(0.9, 0.85, 0.7))
-	box.add_child(title)
-	var body := Label.new()
-	body.text = "%s\n\nTake it in place of which stack?" % Run.ITEM_INFO[id][1]
-	body.add_theme_font_size_override("font_size", 13)
-	body.add_theme_color_override("font_color", Color(0.75, 0.72, 0.68))
-	body.custom_minimum_size = Vector2(400, 0)
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(body)
-	for held_id in Run.ITEM_IDS.filter(func(i): return Run.items.has(i)):
-		var b := Button.new()
-		b.text = "Give up %s  (x%d)" % [Run.ITEM_INFO[held_id][0],
-			int(Run.items.get(held_id, 0))]
-		b.custom_minimum_size = Vector2(400, 32)
-		b.add_theme_font_size_override("font_size", 13)
-		b.tooltip_text = Run.ITEM_INFO[held_id][1]
-		b.pressed.connect(Music.click)
-		b.pressed.connect(func():
-			overlay.queue_free()
-			Run.pending_item_offers.pop_front()
-			if Run.swap_item(held_id, id):
-				_toast("The %s goes. +1 %s." % [Run.ITEM_INFO[held_id][0],
-					Run.ITEM_INFO[id][0]])
-			Run.save_run()
-			_draw_screen()
-			# The next offer, if the same victory queued more than one.
-			_check_item_offers())
-		box.add_child(b)
-	var decline := Button.new()
-	decline.text = "Leave it behind"
-	decline.custom_minimum_size = Vector2(400, 34)
-	decline.pressed.connect(Music.click)
-	decline.pressed.connect(func():
-		overlay.queue_free()
-		Run.pending_item_offers.pop_front()
-		Run.save_run()
-		_toast("The %s is left on the road." % Run.ITEM_INFO[id][0])
-		_check_item_offers())
-	box.add_child(decline)
-
-
 # The map-side effects mirror the battle item table. BATCH CT §6 made the
 # numbers percentages, and both sides now call the SAME `Run` helpers rather
 # than each repeating a literal — which is what "Run.ITEM_INFO stays the
@@ -4255,6 +4259,140 @@ var _burger_id_this_frame := -1
 var _picker: Control = null
 
 
+# ══ BATCH LK §4 — RESTART RUN ASKS FIRST; THE MAP's SETTINGS ═════════════════════════════════════════════════════════════
+#
+# The battle's window in the battle's words (`battle.gd`'s `_open_restart_confirm`), drawn over the map at z 95: one press
+# used to clear the save and open the hero draft. *Settings* is the battle's small window too: volume and fullscreen,
+# saved as they move; the map had no door to them but the main menu.
+const RESTART_TITLE := "RESTART THIS RUN?"
+const RESTART_BODY := "This run ends here, and a new one begins at the draft.\nIt cannot be undone."
+var _restart_panel: Control = null
+
+
+func _open_restart_confirm() -> void:
+	if _restart_panel != null and is_instance_valid(_restart_panel):
+		return
+	var overlay := Control.new()
+	overlay.size = Vector2(1280, 720)
+	overlay.z_index = 95
+	overlay.set_meta("restart_confirm", true)
+	var dim := ColorRect.new()
+	dim.size = Vector2(1280, 720)
+	dim.color = Color(0, 0, 0, 0.7)
+	overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.size = Vector2(1280, 720)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _lk_window_box(Color(0.5, 0.3, 0.3)))
+	center.add_child(panel)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	panel.add_child(vbox)
+	var title := Label.new()
+	title.text = RESTART_TITLE
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color(0.9, 0.45, 0.45))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(title)
+	var body := Label.new()
+	body.text = RESTART_BODY
+	body.add_theme_font_size_override("font_size", 14)
+	body.add_theme_color_override("font_color", Color(0.78, 0.74, 0.66))
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(body)
+	var go := Button.new()
+	go.text = "Restart the run"
+	go.custom_minimum_size = Vector2(360, 38)
+	go.pressed.connect(Music.click)
+	go.pressed.connect(_do_restart)
+	vbox.add_child(go)
+	var keep := Button.new()
+	keep.text = "Keep playing"
+	keep.custom_minimum_size = Vector2(360, 42)
+	keep.pressed.connect(Music.click)
+	keep.pressed.connect(_close_restart_confirm)
+	vbox.add_child(keep)
+	add_child(overlay)
+	_restart_panel = overlay
+
+
+# The opaque frame LK's small windows wear: the picks screen's back, a one-pixel border, and room inside it.
+func _lk_window_box(border: Color) -> StyleBoxFlat:
+	var sb := _pk_box(PK_BACK, border, 1)
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		sb.set_content_margin(side, 24)
+	for side in [SIDE_TOP, SIDE_BOTTOM]:
+		sb.set_content_margin(side, 16)
+	return sb
+
+
+func _close_restart_confirm() -> void:
+	if _restart_panel != null and is_instance_valid(_restart_panel):
+		_restart_panel.queue_free()
+	_restart_panel = null
+
+
+func _do_restart() -> void:
+	_close_restart_confirm()
+	Run.clear_save()
+	Run.active = false
+	get_tree().change_scene_to_file("res://scenes/draft.tscn")
+
+
+func _open_settings_overlay() -> void:
+	var overlay := Control.new()
+	overlay.size = Vector2(1280, 720)
+	overlay.z_index = 95
+	overlay.set_meta("settings_window", true)
+	add_child(overlay)
+	var dim := ColorRect.new()
+	dim.size = Vector2(1280, 720)
+	dim.color = Color(0, 0, 0, 0.55)
+	overlay.add_child(dim)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(440, 220)
+	panel.custom_minimum_size = Vector2(400, 240)
+	panel.add_theme_stylebox_override("panel", _lk_window_box(Color(0.3, 0.28, 0.34)))
+	overlay.add_child(panel)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 14)
+	panel.add_child(vbox)
+	var title := Label.new()
+	title.text = "Settings"
+	title.add_theme_font_size_override("font_size", 24)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(title)
+	var vol_label := Label.new()
+	vol_label.text = "Master Volume"
+	vbox.add_child(vol_label)
+	var vol := HSlider.new()
+	vol.min_value = 0.0
+	vol.max_value = 1.0
+	vol.step = 0.05
+	vol.value = Settings.volume
+	vol.custom_minimum_size = Vector2(360, 30)
+	vol.value_changed.connect(func(v: float):
+		Settings.volume = v
+		Settings.apply()
+		Settings.save())
+	vbox.add_child(vol)
+	var fs := CheckBox.new()
+	fs.text = "Fullscreen"
+	fs.button_pressed = Settings.fullscreen
+	fs.toggled.connect(func(on: bool):
+		Settings.fullscreen = on
+		Settings.apply()
+		Settings.save())
+	vbox.add_child(fs)
+	var close := Button.new()
+	close.text = "Close"
+	close.custom_minimum_size = Vector2(160, 40)
+	close.pressed.connect(Music.click)
+	close.pressed.connect(overlay.queue_free)
+	vbox.add_child(close)
+
+
 func _on_burger(id: int) -> void:
 	# One press must never resolve twice: Godot may or may not deliver a
 	# SUBMENU press to the parent popup as well, and both are connected here.
@@ -4274,9 +4412,9 @@ func _on_burger(id: int) -> void:
 		Run.note_debug(_debug_action_name(id), "on the map")
 	match id:
 		0:
-			Run.clear_save()
-			Run.active = false
-			get_tree().change_scene_to_file("res://scenes/draft.tscn")
+			_open_restart_confirm()
+		4:
+			_open_settings_overlay()
 		1:
 			Run.save_run()
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-11 (Batch LJ &mdash; one picks screen, one hero window, a slimmer card)</b></p>
+<p align="right"><b>Last updated: 2026-12-11 (Batch LK &mdash; the victory card in rows, one door to the Crest and the bag)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -109,7 +109,10 @@ hand every hero an <b>ability pick, up to three offered</b>, and <b>one more abi
 from that hero's spec pool first — and when that is spent, from his CLASS DRAFT POOL, so the
 award pays nothing only once he owns every card of that pool he can be offered (§6a). The <b>final boss</b> awards a relic unlock and big gold and <i>ends the run</i> — no
 ability pick, because nothing follows it to use one on. Fallen heroes return after a won
-battle at 20% max HP ("the Untouched refuse to stay down"), and each under the limit takes a lasting wound, the end boss's fight excepted (&sect;3e).</li>
+battle at 20% max HP ("the Untouched refuse to stay down"), and each under the limit takes a lasting wound, the end boss's fight excepted (&sect;3e).
+<b>The victory card lists what the fight paid in rows</b>: the gold and the recovery under its title, then each award
+as a short label in capitals beside its line, a hero named by his spec; a card that awards a pick says once, at its
+foot, that every pick opens on the map. Its button, or Space, goes on.</li>
 <li><b>Defeat:</b> the run ends, the save is cleared, back to a new draft. Quitting after the last
 hero falls does not undo it: Continue opens straight onto the defeat.</li>
 <li><b>Saving:</b> auto-save to user://run_save.bin (format <b>v15</b>) the moment the heroes
@@ -406,8 +409,9 @@ Both take the whole stack — a partial stack cannot be split across slots.</li>
 <li><b>Sell-back pays 40% of the listed price</b>, discounts included. A sale must be a loss, or
 the shop becomes a free locker and the cap stops meaning anything.</li>
 <li><b>A drop with no slot is an OFFER, not a refusal</b>: take it and give up a named stack, or
-leave it behind. It waits on the map, resolved by the same overlay every owed pick uses, and is
-saved with the run. <b>A drop over a per-type STACK cap is still refused with a message</b> — no
+leave it behind. It waits on the map as a row of the same picks screen every owed pick uses &mdash;
+one click on a stack gives that stack up for it, <b>Leave it</b> declines &mdash; and is saved with the run; <b>a row still
+undecided when Done is pressed is left on the road</b>, and the row says so first. <b>A drop over a per-type STACK cap is still refused with a message</b> — no
 room is a choice, a full stack is a wall.</li>
 <li><b>Stack caps are per type:</b> <b>4</b> for the Cleansing Draught,
 <b>2</b> each for the Cursed Visage and the Resonating Hourglass, and 6 for each of the other five. The shop greys a full stack
@@ -467,31 +471,32 @@ a new ability from a draft or a zone boss, a mini-boss's upgrade, a rune cache &
 (the start of its text, and an ability's cost), and pointing at a card shows the whole of it in the box beside the rows.
 <b>One click picks a card</b>, and <b>Done</b> takes what was chosen; where the screen opened by itself, a hero owed a
 second pick of a kind he just answered sees it again at once; whatever is left stays owed, his card keeps
-<b>&#9670; Choose</b> until it is answered, and it opens by itself again the next time the heroes arrive. Then a full
-pouch's offer and a full holding's panel. A rune held and not worn never opens anything &mdash; the &#10022; line shows
+<b>&#9670; Choose</b> until it is answered, and it opens by itself again the next time the heroes arrive. <b>A drop with no room is a row of the
+same screen</b> &mdash; a full pouch's item, a full holding's rune &mdash; its tiles the stacks or runes it could replace:
+one click on a tile gives that one up for it, <b>Leave it</b> declines, and <b>a row still undecided at Done is left on
+the road</b>, which the row says before Done is pressed. A rune held and not worn never opens anything &mdash; the &#10022; line shows
 it. A hero carrying a lasting wound shows a mark for each on the right of that line (Gh, Bh, Lg, Cn), its hover naming
 them (&sect;3e).
-<br><b>Under the pouch sits the rune bag's row</b>: the bag's count out of six, a <b>&#10022;N
-marker</b> counting the crest runes waiting in it, a drop waiting on it if one is, and the Crest's
-rune or "&mdash; empty &mdash;". Either opens the bag, in two sections, separated:
-<b>THE CREST</b> &mdash; its one slot, the crest rune it wears with Unequip, or "&mdash; empty &mdash;" &mdash;
-and <b>IN THE BAG</b>, every rune the bag holds once, a crest rune with Equip (Swap while the Crest is
-filled) beside the Drop that asks twice before the rune is gone for good; a row carries no mark of its
-state, because its section says it. <b>When a fight drops a
+<br><b>Under the pouch sits one door to the Crest and the bag</b>: a button naming the Crest's rune, or
+"&mdash; empty &mdash;", beside the bag's count out of six, a <b>&#10022;N marker</b> counting the crest runes waiting
+in it, and a drop waiting on it if one is. It opens one window, the hero window's kind, in two sections:
+<b>THE CREST</b> &mdash; its one slot as a card, the crest rune it wears or empty &mdash; and <b>IN THE BAG</b>, every
+rune the bag holds once, each a card with its rule and a <b>Drop</b> that asks twice before the rune is gone for good.
+<b>One click wears or takes off a crest rune</b>: a worn one goes back into the bag, a held one goes on, and with the
+Crest filled the click asks which rune it replaces. A card carries no mark of its state, because its section says it. <b>When a fight drops a
 rune, the map says so as it opens</b>, naming the rune and the hero whose nameplate it went to, or the
 Crest &mdash; and a core rune that dismisses the pet, held unworn by a Hunter who fields one, says that
 slotting it sends the companion away and Summon Companion leaves the kit (so does the toast when one is
-taken from a cache). <b>A rune that drops onto a full holding opens its own panel on the map</b>: the drop with its
-rule, then the runes of the holding it is bound for &mdash; that hero's unworn runes, or the bag's
-&mdash; each with <b>Drop this</b>, which drops that one and takes the new one in its place, and
-<b>Leave it behind</b> below them.
+taken from a cache). <b>A rune that drops onto a full holding is such a row on the picks screen</b>: its
+tiles are the runes of the holding it is bound for &mdash; that hero's unworn runes, or the bag's.
 <br><b>The lattice</b> reads LEFT TO RIGHT inside a clipped viewport with a horizontal
 scrollbar, so <b>the whole zone can be read before the first step</b>. Edges are drawn.
 Cleared nodes are dim green and their edges gold; the nodes the heroes may step onto wear their
 full type colour, are larger, and are the only ones clickable; the road ahead recedes grey;
 and <b>a node this route can no longer reach is drawn nearly out</b>, which is the only way a
 player sees what the last step cost. Also on screen: gold, the Decay's meter on the top right (&sect;3d), the interactive potion inventory
-(§3c), and the burger menu (Restart Run / Glossary / Quit to Main Menu / Quit to Desktop).
+(§3c), and the burger menu (Glossary / Settings / Restart Run / Exit to Main Menu / Quit to Desktop; Restart Run
+asks first).
 There is no roster button and no separate roster screen.</li>
 </ul>
 
@@ -2938,8 +2943,8 @@ together, beside his three slots and his three core slots, which do not count. E
 holds on; unequipping takes it off and he goes on holding it. <b>A CREST RUNE GOES INTO THE BAG</b>,
 which holds the Crest's runes nobody wears, <b>six at most</b>. Every way of getting a rune &mdash; the
 drop, an elite's cache, a bargain, the Peddler and an event &mdash; puts it down the same way, though a rune picked from a cache, a bargain or an event goes straight into a free slot, unless it is a core rune. <b>A rune
-onto a full holding</b> is shown beside that holding: drop one of its runes to take it, or leave it
-behind. A full holding refuses an unequip until there is room, and a swap &mdash; one rune each way
+onto a full holding</b> waits as a row on the map's picks screen: give up one of that holding's runes to
+take it, or leave it behind. A full holding refuses an unequip until there is room, and a swap &mdash; one rune each way
 &mdash; always goes through, except a core-rune swap that would put Summon Companion back into a kit with no free slot.
 <br><b>THE CREST</b> is a slot of its own, beside the heroes' slots, for a rune worn by every hero at
 once: its effect reaches all four in every fight. There is one crest slot. <b>FIVE CREST RUNES EXIST.
@@ -3098,8 +3103,8 @@ five that read no engine; every other one reads Mercy, Faith or Ruin. Seventeen 
 two an engine's enabler (Guard Change, Divine Shield), which his kit holds while that engine is equipped, so <b>a hero's rune pool DEEPENS as he earns abilities</b>. When there is nothing left, the
 Peddler names the hero and the reason, the elite cache and the bargain print a line instead of
 paying in silence, and the event verb says nothing answers. <b>A cache with one or two runes
-left offers one or two</b> rather than discarding them, and the spoils line reads the count off
-the offer. <b>And an owed cache pick whose triple repairs to nothing can be SPENT</b> from the
+left offers one or two</b> rather than discarding them, and the victory card's cache row reads the count
+off the offer. <b>And an owed cache pick whose triple repairs to nothing can be SPENT</b> from the
 hero's card &mdash; it cannot be filled, so holding it would strand the run.
 <br><b>EVERY LIVE RUNE IS SCOPED TO ITS CLASS, OR TO THE CREST</b>: the Warrior's eighteen, the Mage's
 twenty, the Cleric's nineteen and the Hunter's twenty, retired entries scoped the same way, and the
@@ -3571,7 +3576,7 @@ remaining abilities take the following hotkeys in kit order (the Hunter kit's Po
 Snare Trap R, its Summon Companion being the picker on W; a Sharpshooter, who has no picker, takes
 them on W and E; earned abilities follow in the order they were taken — and from the tenth
 onward on Shift + the same key, see §6a).</li>
-<li><b>Burger menu:</b> Restart Run (abandons to a fresh draft), <b>Forfeit Run</b> (ends the
+<li><b>Burger menu:</b> Restart Run (asks first, then abandons to a fresh draft), <b>Forfeit Run</b> (ends the
 run where it stands, behind a confirmation with a reason picker — see §2 and §11a),
 Glossary, Settings (overlay with volume + fullscreen — the battle isn't lost), Exit to Main
 Menu (Continue returns to this fight, from its opening, with the heroes as they stood).</li>

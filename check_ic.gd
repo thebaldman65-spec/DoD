@@ -26,7 +26,9 @@
 #       corner's text fits its box, and the word is measured. **BATCH LJ §3 — the pick badges are gone**: a pick
 #       waiting reads on the card's one door to it, *◆ Choose — n waiting* (its hover names the kind), and a held
 #       rune on the label *✦ n held, not worn*; the arrival's screen is left by its Done with nothing chosen.
-#   §3b THE ARRIVAL'S TAIL WHOLE: a swap offer that finds room, then the full holding's panel, then nothing.
+#   §3b THE ARRIVAL'S TAIL WHOLE: a swap offer that finds room, then the full holding's panel, then nothing. **BATCH LK
+#       §2 — the full holding is a row of the picks screen** (`room:0`, its head the hero's nameplate, the screen titled
+#       *NO ROOM*), answered by its *Leave it* and Done; the offer with room is still taken without a row.
 #   §9  The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** Two of the four figures `total_dealt` paid have no live writer
@@ -976,7 +978,7 @@ func _s3a_the_corner() -> void:
 # ── §3b — THE ARRIVAL'S TAIL, WHOLE ─────────────────────────────────────────
 
 func _s3b_the_tail() -> void:
-	print("\n§3b — a swap offer that finds room, then the full holding's panel, then nothing")
+	print("\n§3b — a swap offer that finds room, then the full holding's row on the picks screen, then nothing")
 	_new_run()
 	var m: Dictionary = _run.party[1]
 	_run.items = {"health": 1}
@@ -1007,36 +1009,52 @@ func _s3b_the_tail() -> void:
 		last["equipped"] = false
 		how = _run.hold_rune(m, last)
 	_run.pending_item_offers = ["bomb"]
-	ok(room and _run.holding_full(m) and how == "pending" and _run.pending_rune_drops.size() == 1,
-		"§3b: the premise — a pouch with room (%s), the Mage's holding full (%d held) and one rune waiting ('%s')" % [
-			room, _run.held_count(m), how])
+	# BATCH LK §2 — the waiting rune is bound for the Mage's holding (`Run.pending_holder`): one another hero with room
+	# could wear would settle on him at the arrival and make no row.
+	var bound_for: int = _run.pending_holder(_run.pending_rune_drops[0]) if _run.pending_rune_drops.size() == 1 else -2
+	ok(room and _run.holding_full(m) and how == "pending" and _run.pending_rune_drops.size() == 1 and bound_for == 1,
+		"§3b: the premise — a pouch with room (%s), the Mage's holding full (%d held) and one rune waiting ('%s', bound for seat %d)" % [
+			room, _run.held_count(m), how, bound_for])
+	var held_before := int(_run.held_count(m))
 	var mp := await _to_map()
 	await Gate.frames(self, 3)
 	var bombs := int(_run.items.get("bomb", 0))
-	var panel: Node = Gate.overlay(mp, 74)
-	var title := ""
-	if panel != null:
-		for t in Gate.texts(panel):
-			if String(t).contains("HOLDS ALL HE CAN"):
-				title = String(t)
+	# BATCH LK §2 — THE FULL HOLDING IS A ROW OF THE PICKS SCREEN, NOT A PANEL AFTER IT (the panel at z 74 and its
+	# `_decline_pending_drop` are gone). The tail is the same three steps asked of the new screens: the offer with room
+	# taken without a word to the player (no `pouch:` row), then the screen with the Mage's row with no room (`room:0`,
+	# its head his nameplate, the screen titled for it), then — its *Leave it* (`_stage_road` bound with the row and
+	# "leave") and Done pressed — nothing up and nothing waiting.
+	var hd: Node = Gate.hero_draft(mp)
+	var rows: Array = []
+	var row: Node = null
+	if hd != null:
+		for c in hd.get_children():
+			if c.has_meta("pick_row") and not c.is_queued_for_deletion():
+				rows.append(String(c.get_meta("pick_row")))
+				if String(c.get_meta("pick_row")) == "room:0":
+					row = c
+	var title := String(mp.call("_screen_name_all")) if hd != null else ""
+	var plate := String(_run.nameplate(m))
 	ok(bombs == 1 and _run.pending_item_offers.is_empty(),
 		"§3b: the swap offer that found room was not taken (bombs %d, offers %s)" % [bombs, _run.pending_item_offers])
-	ok(panel != null and title != "",
-		"§3b: after the offer that found room, the full holding's panel did not open — the tail ended at the offer")
-	var left := false
-	if panel != null:
-		var btns: Array = []
-		Gate.buttons(panel, btns)
-		for b in btns:
-			for cn in (b as Button).pressed.get_connections():
-				if (cn["callable"] as Callable).get_method() == "_decline_pending_drop" and not left:
-					(b as Button).emit_signal("pressed")
-					left = true
+	ok(hd != null and rows == ["room:0"] and title == "NO ROOM" and Gate.texts(hd).has(title)
+			and row != null and Gate.texts(row).has(plate),
+		"§3b: after the offer that found room, the picks screen did not open on the Mage's row with no room — the tail ended at the offer (rows %s, title '%s', head %s)" % [
+			rows, title, plate])
+	var leave: Button = Gate.bound_button(hd, "_stage_road", ["room:0", "leave"]) if hd != null else null
+	var left := leave != null
+	if left:
+		leave.emit_signal("pressed")
+		await Gate.frames(self, 2)
+	var done: Button = Gate.bound_button(Gate.hero_draft(mp), "_confirm_hero_draft", [])
+	var shut := done != null
+	if shut:
+		done.emit_signal("pressed")
 	await Gate.frames(self, 4)
-	ok(left and _modals(mp).is_empty() and _run.pending_rune_drops.is_empty(),
-		"§3b: after the full holding was answered something is still open (%d up) or waiting (%d)" % [
-			_modals(mp).size(), _run.pending_rune_drops.size()])
-	print("    the offer taken (bomb x%d), then '%s', then %d open" % [bombs, title, _modals(mp).size()])
+	ok(left and shut and _modals(mp).is_empty() and _run.pending_rune_drops.is_empty() and _run.held_count(m) == held_before,
+		"§3b: after the row with no room was answered (Leave it %s, Done %s) something is still open (%d up), waiting (%d) or the holding moved (%d of %d)" % [
+			left, shut, _modals(mp).size(), _run.pending_rune_drops.size(), _run.held_count(m), held_before])
+	print("    the offer taken (bomb x%d), then '%s' with rows %s (head %s), then %d open" % [bombs, title, rows, plate, _modals(mp).size()])
 	await _clear(mp)
 
 
