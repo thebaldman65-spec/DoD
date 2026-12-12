@@ -2917,8 +2917,8 @@
   "check_lb": {
    "kind": "gate",
    "checks": [
-    62,
-    62
+    64,
+    64
    ],
    "checks_obs": 1,
    "fails": [
@@ -2931,7 +2931,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**BATCH LB: 62.** Resolve, the heroes' pool (the designer's pick, 4 December): §1 the figures, the moves and the words off the constants, an empty pool at the opening, the status row; §2 the fill doors (a kill, a Break once, a Perfect brace driven, the cast's Perfect held at its line, the cap); §3 each move driven (the cut A/B, the pull and its clamp and the caller's owed pull, the stand-up and once a fight) and every refusal; §4 the button and the picker; §5 the bot's policy through the door; §6 the bar's place and hover; §7 the one sentence in the state and the master document; §8 the player's files, one check a file."
+   "note": "**BATCH LM MOVED IT 62 -> 64 (+2), THE COLUMN (LM §2).** The designer's *move the reslove bar to be behind the heros nameplates in batter to mirror the malice bar* (12 December): §6 the column beside the heroes' stack, Malice's mirror (its width, its edge, the plates' gap) and its RESOLVE row are three lines where the bar above the plates was one; the fill rises from the foot.  |  **BATCH LB: 62.** Resolve, the heroes' pool (the designer's pick, 4 December): §1 the figures, the moves and the words off the constants, an empty pool at the opening, the status row; §2 the fill doors (a kill, a Break once, a Perfect brace driven, the cast's Perfect held at its line, the cap); §3 each move driven (the cut A/B, the pull and its clamp and the caller's owed pull, the stand-up and once a fight) and every refusal; §4 the button and the picker; §5 the bot's policy through the door; §6 the bar's place and hover; §7 the one sentence in the state and the master document; §8 the player's files, one check a file."
   },
   "check_lc": {
    "kind": "gate",
@@ -3050,8 +3050,8 @@
   "check_ll": {
    "kind": "gate",
    "checks": [
-    63,
-    63
+    78,
+    78
    ],
    "checks_obs": 1,
    "fails": [
@@ -3064,7 +3064,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**BATCH LL: 63.** The menus in a fight (the designer's *clean up the rest of the menus*, 11 December, and *Start LL*): §1 no list to open, every card of the page a tile in hotkey order — the basic first wearing Q, then Items and Resolve — CARD_W by CARD_H, no tooltip, holding the very text its one builder gives, the tray's foot at TRAY_FOOT, a full row clear of the plates and the rows kept even; §1b pointing at the tile with the longest words reads its name and whole text in a box above the tray, the words inside it; §1c one press casts and the tray hides; §3 the target line names the card in capitals, says its keys and Esc, and Esc backs out to the cards; §2 Items, Resolve, Summon and Called Shot one picker at one place, a title in capitals over the line of keys, rows of one size, Tab lighting and reading a row, Esc (X for Summon) closing, Space paying a Resolve call, the row's words leaving with a picker; §2b one picker open at a time, twelve orders; §2c a card pressed shuts Called Shot's panel, and a spot backed out of is forgotten; §4 Esc closes the restart question, Settings, the glossary and the forfeit; §5 the fight's Settings window holds the keys; §6 the player's files."
+   "note": "**BATCH LM MOVED IT 63 -> 78 (+15), THE DROPDOWN BACK (LM §1–§3).** The designer's *i want the battle controls returned to how they were with the drop down menus, but keep the sleek appearance* (12 December): §1 the bar (the basic, *Abilities ▾*, Items, Resolve) and the cards' list built shut, a child of *Abilities ▾*, its rows the builder's, opening straight up from its button, Esc, Tab and a second press shutting it (Tab opening it too, as before LL); §1b the detail box beside or above the list and above the bar; §1d a key casts with the list open and shuts it; §2 each picker straight up from its own button; §2b twenty orders with the list; §7 one look, on every Control of the fight's screen, every plate and every Control on the fight's own strips (the Resolve and Malice columns among them). The tray's checks went with the tray.  |  **BATCH LL: 63.** The menus in a fight (the designer's *clean up the rest of the menus*, 11 December, and *Start LL*): §1 no list to open, every card of the page a tile in hotkey order — the basic first wearing Q, then Items and Resolve — CARD_W by CARD_H, no tooltip, holding the very text its one builder gives, the tray's foot at TRAY_FOOT, a full row clear of the plates and the rows kept even; §1b pointing at the tile with the longest words reads its name and whole text in a box above the tray, the words inside it; §1c one press casts and the tray hides; §3 the target line names the card in capitals, says its keys and Esc, and Esc backs out to the cards; §2 Items, Resolve, Summon and Called Shot one picker at one place, a title in capitals over the line of keys, rows of one size, Tab lighting and reading a row, Esc (X for Summon) closing, Space paying a Resolve call, the row's words leaving with a picker; §2b one picker open at a time, twelve orders; §2c a card pressed shuts Called Shot's panel, and a spot backed out of is forgotten; §4 Esc closes the restart question, Settings, the glossary and the forfeit; §5 the fight's Settings window holds the keys; §6 the player's files."
   }
  }
 }

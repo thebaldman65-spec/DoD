@@ -43,7 +43,7 @@ designer's)**: IS's +36,759 B net held **36,315 B of fenced structure** (fence `
 deleting it), so IS grew this file +444 B outside it and the record stays ES's; IV's +17,741 B net held **10,159 B of fenced structure** (fence `INDEX (IS §5)`: the nine population rows and the pilot's close), so IV grew this file +7,582 B outside it and the record stays ES's; `check_fg` §4b holds each claim to its fence. *In the
 preamble for the archive pointer's reason.*
 
-*Last rewritten: 2026-12-12 (Batch LL).*
+*Last rewritten: 2026-12-12 (Batch LM).*
 
 ---
 
@@ -94,9 +94,9 @@ of this pilot is read by a reader that already carries the project's practices, 
 has no instance, and more batches of the same reader will not make one.
 
 **THE CORE — READ WHOLE:**
-- **CORE** `` ## WHERE THE PROJECT IS `` `#62101a`
+- **CORE** `` ## WHERE THE PROJECT IS `` `#89289f`
 - **CORE** `` ## THE OPEN QUEUE `` `#17e1f1`
-- **CORE** `` ### LL's RULINGS OWED `` `#4de652`
+- **CORE** `` ### LM's RULINGS OWED `` `#39f96f`
 - **CORE** `` ### THE CLERIC's MANA RATE `` `#789f08`
 - **CORE** `` ### SANCTITY's STEP `` `#8bc9a7`
 - **CORE** `` ### BOIL OVER'S RATE `` `#6f0308`
@@ -104,11 +104,11 @@ has no instance, and more batches of the same reader will not make one.
 - **CORE** `` ### FOUND AT IA AND NOT FIXED `` `#0b3b3f`
 - **CORE** `` ### RULED AND NOT BUILT `` `#942306`
 - **CORE** `` ### FOUND AT HX AND NOT FIXED `` `#c91933`
-- **CORE** `` ### THE PLAYTEST'S OTHER FINDINGS `` `#3e2b77`
+- **CORE** `` ### THE PLAYTEST'S OTHER FINDINGS `` `#a0b8e8`
 - **CORE** `` ### THE FOUR OTHER CONJUNCTIONS `` `#285f69`
 - **CORE** `` ### THE SKIRMISHER AND THE TRACKER `` `#9237e5`
 - **CORE** `` ### THE SHAPE RECON ON `CLAUDE.md` `` `#77b69a`
-- **CORE** `` ### TO WATCH IN PLAY `` `#24b967`
+- **CORE** `` ### TO WATCH IN PLAY `` `#eb3fc0`
 
 **THE POPULATION ROWS — ONE A KIND (IV §6, the designer's).**
 A TRIGGER NAMES A SUBJECT. A BRIEF WHOSE SUBJECT IS A KIND OF THING MATCHES NO TRIGGER, BECAUSE THE KIND's MEMBERS ARE SCATTERED ACROSS BLOCKS THAT EACH NAME THEIR OWN — the claims, every rule, every
@@ -130,13 +130,12 @@ population row carries a stamp over its member blocks, in their order, and reds 
 + **POPULATION** **the sim's recorded figures** `#088bed` — Every figure taken through the sim or its bot, and which a bot or instrument repair moved (SUPERSEDED-PENDING); every one taken before KJ met the warband KJ replaced, and KQ re-took the game as played alone (`docs/reports/KQ.md` §1–§4). *lives in:* `` ### FOUND AT LI AND NOT FIXED `` · `` ### FOUND AT LD AND NOT FIXED `` · `` ### FOUND AT LC AND NOT FIXED `` · `` ### FOUND AT LB AND NOT FIXED `` · `` ### FOUND AT LA AND NOT FIXED `` · `` ### FOUND AT KZ AND NOT FIXED `` · `` ### FOUND AT KY AND NOT FIXED `` · `` ### FOUND AT KX AND NOT FIXED `` · `` ### FOUND AT KW AND NOT FIXED `` · `` ### FOUND AT KU AND NOT FIXED `` · `` ### FOUND AT KT AND NOT FIXED `` · `` ### FOUND AT KS AND NOT FIXED `` · `` ### FOUND AT KR AND NOT FIXED `` · `` ### FOUND AT JG AND NOT FIXED ``; `` ### FOUND AT JF AND NOT FIXED ``; `` ### THE BARGAIN DECK's GRADES `` · `` ### THE SHARE CENSUS `` · `` ### THE WARBAND's COOLDOWNS `` · `` ### THE WARBAND's MALICE `` · `` ### THE WARBAND's SPENDS `` · `` ### THE WARBAND's HEXES `` · `` ### THE ARC, READ WHOLE `` · `` ### WHAT THE RAISE DID, AND THE GAME WITH TALENTS `` · `` ### THE SIM's FIGURES, RE-TAKEN AT IW `` · `` ### THE FIRST CLEAN PLAYTHROUGH `` · `` ### Carried, with measurements attached `` · `` ### Small, and still owed `` · `` ### FOUND AT IE AND NOT FIXED `` · `` ### FOUND AT IF AND NOT FIXED `` · `` ### FOUND AT GJ AND NOT FIXED `` · `` ### Carried from the code, reported and deliberately not fixed `` · `` ### FOUND AT JE AND NOT FIXED `` · `` ### FOUND AT JC AND NOT FIXED `` · `` ### FOUND AT HP AND NOT FIXED ``; the core, read whole, holds others (SANCTITY's STEP, THE CLERIC's MANA RATE, BOIL OVER'S RATE, the WHERE block). *records:* docs/reports/KQ.md §1–§4 (KQ's re-take: the game as played at three rungs and four depths of talent, and every spec, on the tree KP left); docs/reports/IV-drive.tsv (IV's paired drive: every default-sim figure, HEAD against IV, and its mark); docs/reports/IW-retake.tsv (IW's re-takes); docs/reports/IW-ladder.tsv and IW-screen.tsv (IW's ladder and screen); check_iw §1 and §3; docs/reports/IX-scale.tsv, IX-onesided.tsv and IX-swing.tsv (IX's baseline, scale, one-sided arms and swing); check_ix §1–§4; docs/reports/IY-seeding.tsv, IY-reach.tsv, IY-handles.tsv and IY-grades.tsv (IY's seeding, reach arms, nine handles and every grade's readings); check_iy §1–§4; docs/reports/IZ-reread.tsv, IZ-scale.tsv, IZ-rekey.tsv, IZ-fire.tsv, IZ-populations.tsv, IZ-band.tsv and IZ-grades.tsv (IZ's re-reads and re-derived scale, Leaden's (Frenzied's) re-key, the fire derivation, the two populations, Warden's arms and every grade); check_iz §1–§6; docs/reports/JI-cooldowns.tsv (JI's before figure, HEAD against JI); docs/reports/JJ-malice.tsv (JJ's reading, JI against JJ); check_jj §6; docs/reports/JK-drain.tsv (JK's reading, JJ against JK); check_jk §3; docs/reports/JL-drive.tsv (JL's reading, JK against JL); check_jl §3; docs/reports/JM-arc.tsv, JM-played.tsv and JM-grades.tsv (JM's readings: the tree before the arc against the tree that lands, the game as played, the five cards); check_jm §1–§3; docs/reports/JN-arc.tsv, JN-played.tsv and JN-thinair.tsv (JN's readings: what §1 did, the game with talents, Thin Air after the cut); check_jn §0, §2; check_ji §3; docs/reports/IU.md §4; docs/reports/IP.md §2; docs/reports/IO.md §2 and §3; check_iv §1c. *triggers:* recorded sim figures, sim figures, enemy ability, boss strategy, Tyrant sim, _kj_out_mult, _kj_aim, measurements affected, which figures move, re-take, SUPERSEDED-PENDING, instrument fidelity, figures a fix could move, one seed block, shared seeds, correlated tie, magnitude times uptime, worth rule, conditional effect worth, DOD_ZONE_ROTATION, roster change, what a zone fields, the sim's recorded figures, an enemy kit, the warband changed
 
 **THE ROWS — ONE A BLOCK, IN FILE ORDER:**
-- `` ### LK's RULINGS OWED `` `#276a14` — LK's menus after a fight, built; its five the designer's to rule. *triggers:* victory card, no room, Crest and the bag, Restart Run asks, Exit to Main Menu, left on the road
-- `` ### LJ's RULINGS OWED `` `#a5a9ce` — LJ's menus, built; its four kept by the designer (11 December, *these menus are perfect*) and archived at LK; the figures and the hero sheet open. *triggers:* map's menus, these menus are perfect, Build all three, picks a fight pays, every figure, hero sheet, LN
-- `` ### LI's RULINGS OWED `` `#429696` — LI's shared door, built; its six calls kept by the designer (11 December) and archived at LJ; the figures, the review's D1 and D3–D6 and the companion's blow open. *triggers:* shared door, _special_raw, STRIKES_FIRST, Wheeling Cut, Occultist Ruin
+- `` ### LK's RULINGS OWED `` `#63a090` — LK's menus after a fight, built; its five the designer's to rule. *triggers:* victory card, no room, Crest and the bag, Restart Run asks, Exit to Main Menu, left on the road
+- `` ### LI's RULINGS OWED `` `#0f8dc8` — LI's shared door, built and archived at LM; its six calls kept by the designer (11 December) and archived at LJ; the figures, the review's D1 and D3–D6 and the companion's blow open. *triggers:* shared door, _special_raw, STRIKES_FIRST, Wheeling Cut, Occultist Ruin
 - `` ### LH's RULINGS OWED `` `#9a2522` — LH's rune and engine text fixes, built; its wording calls and the ES grant kept (10 December), archived at LI; the special path built at LI; the pairs, placeholder texts, names and figures open. *triggers:* rune text, engine text, review D3 pairs, engine rune placeholder texts, Runaway Resonance curve, a figure a text could state
 - `` ### LG's RULINGS OWED `` `#2c8cc1` — LG's card-text fixes, built; its wording calls and HN's overturn kept by the designer (10 December) and archived at LH; the hover's guard gone at LI; Mana Shield's other way, the names and the figures open. *triggers:* Mana Shield regains Mana, review D1 D3–D6, card renames, card figures, status icons old words
 - `` ### LF's RULINGS OWED `` `#07c5e2` — LF's battery fixes, built; three of the battery audit's rulings taken at their recommendation, five open; the other audits named. *triggers:* one whole run, check_cm_live repaired, test_rune_battle flake, the Bell's coin shown, battery audit rulings, LE's rulings 2 and 3, the audits' reports
-- `` ### LD's RULINGS OWED `` `#e78b98` — LD's lasting wounds, built; a standing rule overturned in part; figures and four names parked; nine readings: a repeat, whom a treatment reaches, the Peddler, the events, the boss, the cut, the marks, companions, the bot. *triggers:* lasting wound, the fall does not last, WOUND_CUTS, WOUND_LIMIT, Concussion, DV44, hero team-ups, bounties, the badges
+- `` ### LD's RULINGS OWED `` `#256ff3` — LD's lasting wounds, built; a standing rule overturned in part; figures and four names parked; nine readings: a repeat, whom a treatment reaches, the Peddler, the events, the boss, the cut, the marks, companions, the bot. *triggers:* lasting wound, the fall does not last, WOUND_CUTS, WOUND_LIMIT, Concussion, DV44, hero team-ups, bounties, the badges
 - `` ### KR's RULINGS OWED `` `#28b2af` — KR's pick built (Break the Verdict) and the designer's deferral of balance; eight readings: an ordinary declaration, the spend, the raise's place, every ally. *triggers:* Verdict's damage, Overheated, overheat, Break the Verdict, balance deferred, core systems in, balancing deferred, parked
 - `` ### KQ's RULINGS OWED `` `#f631a6` — KQ's three balance questions (the Wanderer rung, the Warden rung, the twelve specs), parked by the designer's deferral at KR. *triggers:* Wanderer rung target, Warden rung, twelve specs, KQ re-take, parked balance questions, boss strategy, shared door
 - `` ### KJ's RULINGS OWED `` `#93bd92` — KJ's enemy half: three hexes without a carrier and seven of KJ's readings, taken; its three questions answered and built at KK, archived at KL. *triggers:* Gall Sap Mire carrier, The Rite free, Dispel a guard, afflictions not hexes, combo play words, picked words read, War Cry figures, shared door
@@ -148,7 +147,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### THE WARBAND's MALICE `` `#bd7b70` — The warband's one pool: its fill, its cap, the heals it pays, the policy, the strip, a Forsaken kill denied, JJ's reading. *triggers:* Malice, warband pool, warband heal, heal cost, overkill, kill fill, past_last, spend policy, MALICE_CAP, malice strip, JJ-malice, Forsaken, Forsake, kill denied, FORSAKE_TURNS, mender
 - `` ### THE WARBAND's SPENDS `` `#6b8e05` — The warband's four spends: who holds what, prices, cooldowns, Overrun, JK's reading. *triggers:* Malice spend, warband_rally, warband_entrench, MALICE_ENTRENCH_MULT, effective_armor, MALICE_RALLY_TURNS, Overrun, _warband_spend, _raise_holds, raised body, spend cooldown, Dispel an enemy buff, JK's floor, JK-spends, JK-drain, free spend, spend bands
 - `` ### THE WARBAND's HEXES `` `#e68f99` — The warband's four hexes: the blows they ride, doors, prices, cooldowns, cleanses, JL's reading. *triggers:* hex, aimed cleanse, Gall, Sap, Mire, Fester, GALL_HEAL_CUT, SAP_CUT, MIRE_SLOW, fester_grow, healing received door, resource setter, hex uptime, Orc Hexer, JL-drive, Orc Archer, Bone Rattle, JO-hexes, rides a blow, hex on a companion, check_jo
-- `` ### THE HEROES' RESOLVE `` `#f06491` — The heroes' one pool: its fill (a kill, a Break, a Perfect press), its cap, three moves, the call, the bot, the bar. *triggers:* Resolve, heroes' pool, RESOLVE_CAP, _resolve_fill, _resolve_call, _resolve_refusal, Stand Together, stand_together, Press On, Rise Again, broke_cb, resolve strip, _bot_resolve, Second Wind, Perfect press
+- `` ### THE HEROES' RESOLVE `` `#9360f3` — The heroes' one pool: its fill (a kill, a Break, a Perfect press), its cap, three moves, the call, the bot, the column. *triggers:* Resolve, heroes' pool, RESOLVE_CAP, _resolve_fill, _resolve_call, _resolve_refusal, Stand Together, stand_together, Press On, Rise Again, broke_cb, resolve strip, _bot_resolve, Second Wind, Perfect press
 - `` ### THE DECAY `` `#fa18c2` — The run's one clock: what raises it (a step, a long fight), its marks, the twist on an ordinary fight, the events' growth, the push-backs, the ward, the meter. *triggers:* Decay, decay, DECAY_MAX, add_decay, decay_mark, arm_decay_twist, decay_twist, choice_now, Ward the Road, ward_the_road, decay meter, THE DECAY, long fight, one clock, grown figure
 - `` ### LASTING WOUNDS `` `#6aeb9b` — A fall that outlasts its fight: the draw, the four cuts, the limit, the treatments (the Peddler, three events, a zone boss), the marks. *triggers:* wound, wounds, lasting wound, WOUND_KINDS, wound_the_fallen, add_wound, treat_one, treat_wound, wounded, Treat a Wound, Deep Gash, Concussion
 - `` ### THE ARC, READ WHOLE `` `#90e734` — JM's readings: the tree before the arc against the tree that lands, the game as played, the five cards. *triggers:* what the arc did, tree before the arc, 141b0be, JM-arc, impurities, game as played, DOD_SIM_RELICS, draw3, crest not closed, JM-played, JM-grades, Fleeting, Encumbered, Miasma, Thin Air, Bloodless, grades moved
@@ -182,7 +181,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### FOUND AT KB AND NOT FIXED `` `#ea5c88` — KB's findings: a pre-KB save can cost a Hunter a core; the Lethal Aim bot did not overdraw; six standing rows not taken. *triggers:* former core, _reseat_former_cores, Communion on an old save, _bot_overdraw, standing list
 - `` ### FOUND AT KA AND NOT FIXED `` `#7968e5` — KA's findings: three gates build an engine's rune unasked and would hang on an empty id. *triggers:* engine_rune_id, Runes.build, throwing gate hangs
 - `` ### FOUND AT JZ AND NOT FIXED `` `#e9b957` — JZ's findings: Tithe on a Rupture's Break, Aper's other blows, two marks, the blow rate, Bloodrage's chip, a dormant path. *triggers:* Tithe Rupture Break, Call the Wilds, Twin Hunt, Primal Surge, The Pack, Opens without, blow rate, Bloodrage chip, Bulwark Line node, balance read owed
-- `` ### FOUND AT JY AND NOT FIXED `` `#0ba8f4` — JY's findings: stale texts the audit met; the design review unplaced; two gates' Lane A read. *triggers:* stale comment, Mana Shield vaulted, draft-audit banner, hero sheet tag counts, talent-audit sync, design review, Lane A read, check_jw, the Kit panel
+- `` ### FOUND AT JY AND NOT FIXED `` `#efc571` — JY's findings: stale texts the audit met; the design review unplaced; two gates' Lane A read. *triggers:* stale comment, Mana Shield vaulted, draft-audit banner, hero sheet tag counts, talent-audit sync, design review, Lane A read, check_jw, the Kit panel
 - `` ### FOUND AT JX AND NOT FIXED `` `#4c22b6` — JX's findings: Soul Leech's heal unpriced; a JW save holding a zone twice; DOD_SIM_ZONE 3 and 5; Bone Smash's neighbours; the debug jump twice. *triggers:* lifesteal unpriced, zone twice, DOD_SIM_ZONE, Bone Smash, debug jump
 - `` ### FOUND AT JW AND NOT FIXED `` `#016106` — JW's findings: a lifted rot goes back; two unpriced riders; the loop's once; four picks rest on the stall rule; contagion read; no debug path. *triggers:* Returned Burden Black Rot, unpriced Bleed, Rotfiend raised, empty pick pool, contagion, debug Barrow
 - `` ### FOUND AT JV AND NOT FIXED `` `#048d23` — JV's findings: two gates still list; check_jv's needles; one walk, two codes. *triggers:* _theme_combos, _theme_pick, composer, draw without listing, compose slow, check_map time, kinds a roster holds, check_jr 1 list, check_js 1 list, _menders_ok, check_jv pins
@@ -239,7 +238,7 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### FOUND AT HO AND NOT FIXED `` `#b6d5a1` — Found at HO: crest shapes, Tithe's floor. *triggers:* Tithe floor, Cleanse Debuffs talent, check_gv 4 event door, crest card grant, check_gf bag quit, stale gate comments check_ct_map, Bleed warning chip, _cleansable_debuffs
 - `` ### FOUND AT HN AND NOT FIXED `` `#a3c756` — Found at HN: missing party-condition shapes. *triggers:* Talents.party_condition_met, condition key twice, OR condition, any class twice, crest rune conditions, heroes_ keys, HN 3 census, crest design pass, condition on, condition_met
 - `` ### FOUND AT HL AND NOT FIXED `` `#11e764` — Found at HL: Guard Change twice, log literals (the engine word on cards, closed at LG). *triggers:* old save Swordmaster Guard Change twice, slot cost, combat-log literals, read names off data, line-number citation
-- `` ### THE CROSS-TARGET SUPERSESSIONS `` `#54ee90` — Retired arms. *triggers:* supersession table, test_batch_bp 5, test_batch_cp 2, test_batch_bv, test_batch_bw, check_dv 2, test_batch_ah 1, test_batch_cd 2, class_pool_floors, check_gs, retiring a superseder, warband digests, check_jj 5, check_jp 3, AUTHORED_SINCE, MOVED_SINCE, ADDED_SINCE, ROSTERS_SINCE, rootbound key, a new field, check_jp
+- `` ### THE CROSS-TARGET SUPERSESSIONS `` `#d271cf` — Retired arms. *triggers:* supersession table, test_batch_bp 5, test_batch_cp 2, test_batch_bv, test_batch_bw, check_dv 2, test_batch_ah 1, test_batch_cd 2, class_pool_floors, check_gs, retiring a superseder, warband digests, check_jj 5, check_jp 3, AUTHORED_SINCE, MOVED_SINCE, ADDED_SINCE, ROSTERS_SINCE, rootbound key, a new field, check_jp
 - `` ### FOUND AT HF AND NOT FIXED `` `#b012bf` — Found at HF: companion text, Venom Coating seat, Returned Burden. *triggers:* Summon Companion text three companions, Aper picker, Venom Coating seated without Trapper, seat row, Returned Burden src_name by name, Detonating Ward removals, Burning Ground fallen Cleric, barrier absorb
 - `` ### FOUND AT HA AND NOT FIXED `` `#a6b725` — Found at HA: hand-seated lineages, slot and engine-text gates. *triggers:* hand-built seat without engine rune, check_et, check_fm _member, test_batch_bo, ability_slots_used, kit_slots, check_cl_resolver, check_cl_width, check_do 4 engine texts, check_di pack_bond, check_di
 - `` ### GZ's RULINGS OWED `` `#695b78` — GZ's ruling owed: check_dv 4 header arm passes on any cut record. *triggers:* check_dv 4 header arm, changelog cut boundary pin, check_ec 1 alternations, last cut clause, two-armed control on a real cut, changelog archive, pricing rule
@@ -278,8 +277,8 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ### THE CRIT SURPLUS IS RULED END TO END `` `#f40ba3` — Crit surplus ruled; check_ew 6 has a vacuous assertion. *triggers:* crit surplus, crit chance above certainty, crit multiplier, check_ew 6 vacuous ok, lethal_crit_mult, crit rule, vacuous assertion repair, EX
 - `` ### THE LADDER `` `#7f152f` — Ladder: what rung 2 should ask (ruled C or C+D, unbuilt). *triggers:* rung 2 Warden question, rung-tagged enemy abilities, enemies.json rung tag, wider warband encounter shape, budget ramp BK 5, compose floor, difficulty ladder options, enemies.json
 - `` ### THE RUN REPORT'S WIPE TABLE IS BANDED FOR A TWELVE-SLOT ZONE `` `#19a80e` — Run report wipe table banded for a 12-slot zone. *triggers:* run_sim.gd wipe table, tier >= 11 boss band, per-tier table range(1, 12), slots 12-16 dropped, end boss column, per-run progress line, wipe distribution, run completion rate
-- `` ### THE ARCHETYPE TAGS `` `#5502c3` — Archetype tags: their questions answered at JZ (the set kept, tags hidden); the records left. *triggers:* card tags, TAG_ORDER, tag-reading rune, threshold, breadth, check_ek 3, check_es 4, MARK DEFENSE collisions, archetype word, tag on hero sheet
-- `` ### THE BOSS-PICK POOLS `` `#dad421` — Boss-pick pools (SPEC_POOLS) audit: thin pools, bot guards; its questions answered. *triggers:* SPEC_POOLS, Devout boss pool 2, Ashes of Al'ar, bot guards mark_hunt intercession, Deadfall Network, icy_resolve_ranks, class-wide draft pool, SLOT_COUNT
+- `` ### THE ARCHETYPE TAGS `` `#c60171` — Archetype tags: their questions answered at JZ (the set kept, tags hidden); the records left. *triggers:* card tags, TAG_ORDER, tag-reading rune, threshold, breadth, check_ek 3, check_es 4, MARK DEFENSE collisions, archetype word, tag on hero sheet
+- `` ### THE BOSS-PICK POOLS `` `#a675fb` — Boss-pick pools (SPEC_POOLS) audit: bot guards (the thin pool at LM); its questions answered. *triggers:* SPEC_POOLS, Devout boss pool 2, Ashes of Al'ar, bot guards mark_hunt intercession, Deadfall Network, icy_resolve_ranks, class-wide draft pool
 - `` ### THE SEVENTH FAMILY, FOUND AT DM AND DELIBERATELY NOT SWEPT `` `#b78fa5` — Seventh family: card text under-states its payload (DM, unswept). *triggers:* card text under-states payload, absent clause, DM 1 test, authoring vs repair, card text sweep, enemy description, enemies.json description
 - `` ### Small, and still owed `` `#7cd3f7` — Small, still owed: src coverage, companion terms, stale sims. *triggers:* vacuous as/at checks, _apply_status src coverage, check_di CALL_SITES, _companion_hit terms, We Do Not Break companion, stale sim figures, shared_grief exactly 3 comment, Profile.save_path swap, hand-built boards, fixed boards, attacks off, new _apply_status site
 - `` ### Carried, with measurements attached `` `#02ab0b` — Carried measurements: Frenzy rate, Faith lane band, revert sweeps. *triggers:* FRENZY_RAGE_PER_STEP, Blood Frenzy peak, Reckless Abandon, Faith lane, FAITH_RELEASE, HELD_MAX, Communion band, Elevation, Blessing of the Faithful, revert constant prose sweep, recorded sim figures, sim readings carried, re-tune, every text that states it
@@ -288,46 +287,48 @@ population row carries a stamp over its member blocks, in their order, and reds 
 - `` ## LIVE COUNTS AND CONSTANTS WORTH HAVING AT HAND `` `#bc94a8` — Live counts and constants (delays, corpus, pools, saves). *triggers:* BASIC_DELAY, BUFF_DELAY_CAP, PURE_BUFFS, ability corpus 233, RECAST_GATED 65, FRENZY_MAX_STEPS, FAITH_RELEASE, draft pools 181, ABILITY_SLOTS_BY_BOSS, pouch slots, SC_PROFILE_DEFAULT, save v18, held relics, EMBERKEEP_TURNS recast proposal, LIVE COUNTS
 - `` ### THE TEST TREE, AS OF EF `` `#5b4d14` — Test tree as of EF: suites, battery, baselines, differ. *triggers:* suites at repo root, suite_fixture _spawn, run_battery.sh GATES, gates outside GATES, .ran manifest, baselines.json rows, new gate rows, check_parse coverage, check_de differ, stamp gates, check_da 3 walk, new gate
 - `` ### HOW LONG A FIGHT IS `` `#2c05b2` — How long a fight is: the sim's rounds line and the conviction row's caveat (the figures, stale since DK, archived at JO). *triggers:* fight length rounds, turns per hero, rung 2 same fight, DOD_SIM_ROWS, elite shortest, Avg rounds/battle bug, cy_report_line, ramp arrival Frenzy Faith Loyalty Focus, sim confounders, the Warden's fight length
-- `` ### The changelog `` `#58e9f4` — The changelog: live cut at IZ (HR/HS), archive, threshold, cut verification. *triggers:* changelog cut, changelog-archive.html, check_dv 4, check_fg 1 400 KB, check_ec 2, cut verification byte-identical, changelog readers, build_docs.py, archive boundary, build_pin_manifest.py reads the changelog, changelog headroom, next changelog cut owed, folder size
+- `` ### The changelog `` `#71ac10` — The changelog: live cut at IZ (HR/HS), archive, threshold, cut verification. *triggers:* changelog cut, changelog-archive.html, check_dv 4, check_fg 1 400 KB, check_ec 2, cut verification byte-identical, changelog readers, build_docs.py, archive boundary, build_pin_manifest.py reads the changelog, changelog headroom, next changelog cut owed, folder size
 - `` ### Knowledge sync, re-measured at EG `` `#3b74be` — Knowledge sync (EG): census, live sizes, deselection list. *triggers:* knowledge sync, claude_md_census.py, file count byte total, check_fg 1/2 sizes, check_fr 5, CLAUDE.md ceiling, sync share retired, deselect DoD-archive pin-manifest.json, suite files, reports in the sync
 - `` ## KNOWN-BROKEN AND DELIBERATELY UNFIXED `` `#250eeb` — Known-broken and deliberately unfixed (section head). *triggers:* known-broken, deliberately unfixed, sanctioned reds (none since LF), suite reds, check_cm_live, check_gj, flakes
 - `` ### THE SUITE REDS, AND WHY ZERO IS NOT THE SAME AS FIXED `` `#5c3ecc` — Suite reds: the flake census, the retired-word sweep. *triggers:* suite reds history, unseeded flakes seeded, baselines.json flake field retired at LF, test_rune_battle, retired-word sweep beast party, test_batch_bx 4, counts not repeated here
 - `` ### THE REST `` `#21abc0` — The rest: no red carried since LF; check_gj and check_cm_live green, test_rune_battle's flake retired. *triggers:* sanctioned red, check_gj 4, check_cm_live, defensive bar, _defensive_brace, _nobody_can_press, check_fh 7, Braced log line, carried red, Tollkeeper's Bell
-- `` ### FIVE MORE THINGS FH FOUND AND DID NOT FIX `` `#b68f6f` — Five FH found: time_scale, dead buttons, grant_rune. *triggers:* _break_impact Engine.time_scale, hero sheet dead buttons, check_fh 9, Run.grant_rune, no boss awards a rune, check_map not a hang, exit 0 Parse Error, _skill_done deadlock, vacuous as/at siblings, an band drift, check_parse .py gap, new gate
+- `` ### FIVE MORE THINGS FH FOUND AND DID NOT FIX `` `#4e7bfe` — Five FH found: time_scale, dead buttons, grant_rune. *triggers:* _break_impact Engine.time_scale, hero sheet dead buttons, check_fh 9, Run.grant_rune, no boss awards a rune, check_map not a hang, exit 0 Parse Error, _skill_done deadlock, vacuous as/at siblings, an band drift, check_parse .py gap, new gate
 <!-- INDEX:END -->
 
 ## WHERE THE PROJECT IS
 
-- **Last batch: LL — THE MENUS IN A FIGHT CLEANED UP.** **Lane A's floor**: the designer's *these menus are perfect. lets clean up the rest of the menus in the game to make them sleeker and more intuative*, 11 December, and *Start LL* — the second of four batches (`docs/reports/LL.md`).
-- **§1–§4 — THE CARDS IN VIEW, ONE PICKER, A TARGET LINE, ESC CANCELS**: the overturns and their ways back are LL's RULINGS OWED 1–5; §4's Esc work also fixes `docs/reports/LK.md`'s FOUND AT LK item 1 (the fight's Settings window holds the keys; the code's *BATCH LL §5*, `check_ll` §5). No card, price or count moved.
+- **Last batch: LM — THE MENUS IN A FIGHT AS THE DESIGNER PLAYED THEM.** **Lane A's floor**: the designer's *i want the battle controls returned to how they were with the drop down menus, but keep the sleek appearance*, 12 December, after playing LL — the first of the three batches LM's decision made of the message (`docs/reports/LM.md`).
+- **§1–§4 — THE DROPDOWN BACK IN LL's LOOK, EACH PICKER ON ITS BUTTON, THE RESOLVE COLUMN, ONE LOOK**: the overturns and their ways back are LM's RULINGS OWED 1–6; LL's RULINGS OWED, ruled by the message, in the state archive since LM; §4 mends the three things LL's closing check left (FOUND AT LL item 9, *Space summons*, the master's *greyed*). No card, price or count moved.
 - **THE SIM's RECORDED FIGURES**: every other figure the population *the sim's recorded figures* holds was taken before KJ replaced the warband, and none was re-taken; KQ's are the game as played alone (`docs/reports/KQ.md` §1–§4), set beside JN's, never over them — and every one, KQ's too, met the single-target Verdict (FOUND AT KR), and none met the Titan's question (FOUND AT KS), the Crown's Edict (FOUND AT KT), a Seize (FOUND AT KU), a Frostbind's copy refused (FOUND AT KW), a Marrowfire (FOUND AT KX), a Foxglove (FOUND AT KY), a Reckoning (FOUND AT KZ), an Overrun (FOUND AT LA), the heroes' Resolve (FOUND AT LB), the Decay (FOUND AT LC), a lasting wound (FOUND AT LD) or the shared door (FOUND AT LI).
 - **WHAT STANDS, UNTOUCHED, AND FOUR GATES READ IT HERE** (`check_jg` §3c, `check_jk` §5, `check_jl` §5 and `check_jo` §1 read JS §5's words, carried over; `check_js` §5 holds it, beside `check_jr` §1 and §5, `check_jq` §5 and `check_jp` §3): no drain rides a blow and no field joined `Ability` but KR's `overheat`, read at the Break door off a body's declaration, and KS's `status_stacks`, Entomb's two laid through the status door, so **the reserve bug JP found stands as found** (FOUND AT JP); **the Break price**, a point at a hero turn's damage over the Break meter (35.15 over 101.25, 0.3471), and the thirteen bands held at the data's figure (ten until KG, eleven until KH; and three hand-tunes, two since KG and one since KH, and the Crown's Royal Edict a fourth since KT) — since KJ four of the thirteen and none of the three stand in the game, and eighteen cooldowns are the designer's by hand (`check_ji`'s `KJ_RULED`); **the hexes, as they stand**: Gall cuts the healing every hero receives by 50%; Sap cuts what a hero's resource bar gains by 50%; Mire makes a hero act 25% slower; Fester deals 3% of its applier's Attack a stack at each of the hero's turn starts and gains a stack each turn, until it is cleansed. *Since KJ only Fester rides a blow (THE WARBAND's HEXES).* **Malice's three terms and its cap** stand, and **the spends' prices stand: a Raise the health it stands a body up with, a Rally 40 and an Entrench 30, flat.** **Communion stands as JH left it** — *While every hero who stands wears 2 or more core runes, every hero deals 37% more strike damage*. Forsake, Read the Tell and the aiming cleanse stand as JQ built them. The Titan keeps the figures JS gave him, Entomb laying a Chilled stack from KL, not a freeze (the designer's answer 2), and two since KS, Glacier Fist one (the designer's *Thaw the Entombed*); the Hollow Crown its six moves, and Royal Edict beside them since KT (the designer's *Heed the Edict*); the Frozen Plains' six kept theirs until KJ re-cut each kit to its tier and the Icebound Bulwark to 160 (KJ §1), the Matron renamed at `2cb36bd`; since JX the zone stands at any stage with one roster, 4, the finale's three folded into it (THE STAGES). No dial pulled; from JS until KJ no kind's figures moved but the Bone Shepherd's — Bone Smash his basic at the old basic's figures, Soul Leech 30 → 46 and cooling 2, his Rally gone (JX §3); since KJ every ordinary kind's kit moved but the Rot Behemoth's and the Ash Hurler's, and two powers, seven healths and the elites' Maul (KJ §1) — and 24 kinds' roster tags moved with the fold (JX §1); JU's four moved roster at JW §1, into the Drowned Barrow; the deck is closed at twenty-five.
-- **THE VERIFICATION** — `docs/reports/LL.md` §8.
-- **`CLAUDE.md`, READ AT LL's OPEN AND ITS CLOSE**: 551,425 B at the open and 551,511 B = 538.58 KiB at the close, against its 580 KiB ceiling — **41.42 KiB UNDER** (+86 B): 8.0 batches at JG's +5,329 B.
-- **`docs/state.md`, READ AT LL's OPEN AND ITS CLOSE**: 531,917 B at the open and 532,079 B = 519.61 KiB at the close, against its 520 KiB ceiling, **not raised** — **0.39 KiB UNDER** (+162 B net at LL, this line included; 2,758 B archived, 2,920 B written): 0.0 batches at JG's 14,605 B written.
-- **LK's PROJECTED FOR LL, CHECKED AT LL**: LK read that at JG's writing LL would close with 36.29 KiB of room in `CLAUDE.md`, and in this file -13.71 KiB under its 520; LL wrote less than JG's figure in both, and **LL closes with 41.42 KiB and 0.39 KiB**, archiving the first clean playthrough's paragraph, GU's two readings and GM's RULINGS OWED.
-- **PROJECTED FOR LM**: the room at LL's close, less what LM expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 41.42 KiB of room, 8.0 batches at JG's +5,329 B; `docs/state.md` 0.39 KiB, 0.0 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what is closed**. At JG's writing LM would close with 36.21 KiB of room in `CLAUDE.md`, and in this file -13.87 KiB under its 520.
-- **The game files that moved**: `scripts/battle.gd` alone (the tray of cards, `_show_actions` and `_card_tile`; the one picker, `_picker_panel`; the target line, `_pick_target`; Esc in `_input`; Settings in `_modal_open`) — `docs/reports/LL.md` §1–§4.
+- **THE VERIFICATION** — `docs/reports/LM.md` §8.
+- **`CLAUDE.md`, READ AT LM's OPEN AND ITS CLOSE**: 551,511 B at the open and 551,544 B = 538.62 KiB at the close, against its 580 KiB ceiling — **41.38 KiB UNDER** (+33 B): 8.0 batches at JG's +5,329 B.
+- **`docs/state.md`, READ AT LM's OPEN AND ITS CLOSE**: 532,079 B at the open and 524,979 B = 512.67 KiB at the close, against its 520 KiB ceiling, **not raised** — **7.33 KiB UNDER** (−7,100 B net at LM, this line included; 10,701 B archived, 3,601 B written): 0.5 batches at JG's 14,605 B written.
+- **LL's PROJECTED FOR LM, CHECKED AT LM**: LL read that at JG's writing LM would close with 36.21 KiB of room in `CLAUDE.md`, and in this file -13.87 KiB under its 520; LM wrote less than JG's figure in both, and **LM closes with 41.38 KiB and 7.33 KiB**, archiving LL's RULINGS OWED (ruled by the designer's message) and LJ's, and eleven closed pieces for room (the archive census's: LI's items 1–3, LD's item 1, six answered clauses and bullets, two changelog records and one of FH's).
+- **PROJECTED FOR LN**: the room at LM's close, less what LN expects to write, against each bar (the condition's rule, `docs/instrument-rules.md`): `CLAUDE.md` 41.38 KiB of room, 8.0 batches at JG's +5,329 B; `docs/state.md` 7.33 KiB, 0.5 batches at JG's 14,605 B written — **and this ceiling does not move, so a batch that would overrun it archives what is closed**. At JG's writing LN would close with 36.18 KiB of room in `CLAUDE.md`, and in this file -6.94 KiB under its 520.
+- **The game files that moved**: `scripts/battle.gd` (the bar and the cards' list, `_show_actions`, `_list_panel` and `_place_list`; each picker on its button, `_picker_panel`; Tab, `_on_tab_pressed`; the Resolve column, `_draw_resolve_strip`; one look, `_fight_theme`) and `scripts/unit.gd` (the plate's fill, edge and corner, `build_plate`) — `docs/reports/LM.md` §1–§4.
 - **Phase.** The merge's running order stays complete; the branch is not merged. **Do not open a `class-merge` save in a build older than HL**: HL's ceiling refuses a newer save from HL's build on — HR's v15, KB's v16, KD's v17 and LC's v18 are the bumps it has guarded — and HJ's and HK's builds, and `main`, carry no ceiling. **Tag `b722cc4` before merging** if the pre-merge game should stay one checkout away; nothing tags it today (HA's advice, its block archived at JH §3).
-- **Next.** **The menus in a fight are cleaned up** (LL; LM and LN next), after **the menus after a fight** (LK), **the map's menus** (LJ), **the special path** (LI), **the rune and engine text fixes** (LH), **the card-text fixes** (LG), **the battery fixes** (LF), **an audit of every ability and rune** (LE: `docs/reports/LE.md`, its rulings 1 and 4 built at LI, 2 and 3 open, LF's RULINGS OWED item 6), **lasting wounds** (LD), **the Decay** (LC), **Resolve** (LB), **the Overrun** (LA) and **Seize, the draft label, the copied Frostbind's refusal, Marrowfire, Foxglove and Reckoning** (KU, KV, KW, KX, KY, KZ) — every conjunction HS §4 designed: the designer plays them; RULED AND NOT BUILT holds nothing; THE LADDER's C or C+D (put to the designer again at LB's and LD's design passes, and set aside) and GU's two prices stand ruled elsewhere, each the designer's content first; of the systems put at LC and LD, bounties stand unpicked, and the front and back line and hero team-ups are off the list (LD's item 1). **Every boss's strategy is built** (KT). **Balance waits until the core systems are in** (KR's RULINGS OWED, item 0): KQ's three questions and KP's two are parked, and the Overrun's 90, Resolve's figures, the Decay's and the wounds' are provisional. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to LD and LF's to LL's (their RULINGS OWED; KK's to KM's archived at LA, KN's to KP's at LB, KS's and KU's to KX's at LC, KT's, KY's, KZ's and LA's at LD, LB's and LC's at LF); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF).
+- **Next.** **The menus in a fight are as the designer played them** (LM; LN, the shops, and LO, the run's start, next), after **the menus in a fight cleaned up** (LL), **the menus after a fight** (LK), **the map's menus** (LJ), **the special path** (LI), **the rune and engine text fixes** (LH), **the card-text fixes** (LG), **the battery fixes** (LF), **an audit of every ability and rune** (LE: `docs/reports/LE.md`, its rulings 1 and 4 built at LI, 2 and 3 open, LF's RULINGS OWED item 6), **lasting wounds** (LD), **the Decay** (LC), **Resolve** (LB), **the Overrun** (LA) and **Seize, the draft label, the copied Frostbind's refusal, Marrowfire, Foxglove and Reckoning** (KU, KV, KW, KX, KY, KZ) — every conjunction HS §4 designed: the designer plays them; RULED AND NOT BUILT holds nothing; THE LADDER's C or C+D (put to the designer again at LB's and LD's design passes, and set aside) and GU's two prices stand ruled elsewhere, each the designer's content first; of the systems put at LC and LD, bounties stand unpicked, and the front and back line and hero team-ups are off the list (LD's item 1). **Every boss's strategy is built** (KT). **Balance waits until the core systems are in** (KR's RULINGS OWED, item 0): KQ's three questions and KP's two are parked, and the Overrun's 90, Resolve's figures, the Decay's and the wounds' are provisional. **KJ's RULINGS OWED, items 1–8, are the designer's**, and the readings KK to LD and LF's to LM's (their RULINGS OWED; KK's to KM's archived at LA, KN's to KP's at LB, KS's and KU's to KX's at LC, KT's, KY's, KZ's and LA's at LD, LB's and LC's at LF, LJ's and LL's at LM); **KI's item 1 stays open**; **the two look-list rows left NOT YET** (FOUND AT KF).
 
 ## THE OPEN QUEUE — OWED, AND AWAITING A DECISION
-### LL's RULINGS OWED — **THE MENUS IN A FIGHT CLEANED UP (THE DESIGNER's *CLEAN UP THE REST OF THE MENUS*, LL THE SECOND OF FOUR): THE CARDS IN VIEW, ONE PICKER, A TARGET LINE, ESC CANCELS; HU §1's DROPDOWN AND BATCH 7's X OVERTURNED**
-The designer's words, 11 December, and the click *Start LL* (`RECORD_LL.md` in LL's work folder; the decision, `DECISION_LL.md`); the working, `docs/reports/LL.md`. Balance stays parked (KR's item 0): no card, price or count moved.
+### LM's RULINGS OWED — **THE MENUS IN A FIGHT AS THE DESIGNER PLAYED THEM (12 DECEMBER, *THE DROPDOWN BACK, KEEP THE SLEEK APPEARANCE*): LL's TRAY UNDONE, THE RESOLVE COLUMN MALICE's MIRROR, ONE LOOK; LL's RULINGS OWED RULED AND ARCHIVED; LN THE SHOPS AND LO THE RUN's START NEXT**
+The designer's words, 12 December, after playing LL (`RECORD_LM.md` in LM's work folder; the decision, `DECISION_LM.md`); the working, `docs/reports/LM.md`. Balance stays parked (KR's item 0): no card, price or count moved.
 
-1. **THE CARDS IN VIEW (LL §1; overturns HU §1's list that opens upward from *Abilities ▾*, its pager kept)**: a tray at the
-   screen's foot, up to seven to a row (rows kept even; eight would run under the plates), the basic first, the cards in hotkey order (the pager's three tiles after them when the list
-   overflows), then Items and Resolve, and Empower or Overdraw for their holders; a tile is the name over
-   key · price · cooldown; one click casts; the words in a box above the tray. **Else**: the dropdown back.
-2. **ONE PICKER (LL §2)**: Items, Resolve, a companion's call and Called Shot's spot one panel at one place, one line of keys,
-   rows of one size; Resolve and Called Shot take Tab and Space. **Else**: the four windows back.
-3. **THE TARGET LINE (LL §3)**: the card in capitals, the keys, Cancel, where the tray stood. **Else**: the bare Cancel.
-4. **ESC CANCELS, X KEPT (LL §4; overturns Batch 7's X as the fight's one cancel key, in its labels)**: a picker, a target, a
-   skill check, the ☰ menu's windows. **Else**: X alone again.
-5. **THE COMPANION's TILE READS *Summon ▸* OR *Swap ▸* (LL's call)**: *Summon Companion ▸* does not fit a tile. **Else**: a wider
-   tile, or the long name cut.
-6. **NOT TAKEN, AND OPEN**: the turn strip, plates, log, skill-check bar, orientation cards; LM (the road's shops) and LN (the
-   run's start, the hero sheet) next. **Else**: nothing to undo.
+1. **THE DROPDOWN BACK IN LL's LOOK (LM §1; LL's item 1 ruled its other way by the designer)**: the bar is the basic,
+   *Abilities ▾*, Items and Resolve, and Empower or Overdraw for their holders; *Abilities ▾* opens the cards' list straight
+   up from itself, a row a card in key order (*[E] Powershot   25 Mana*); a click casts, a key casts with the list open or
+   shut, Esc or a second press shuts it; the words in a box beside the list. **Else**: LL's tray back.
+2. **EACH PICKER OVER ITS OWN BUTTON (LM §1; LL's item 2 in part, its one shape kept, its one place not)**: Items over Items,
+   Resolve over Resolve, a companion's call and Called Shot's spot over *Abilities ▾*; one list at a time. **Else**: one place.
+3. **TAB OPENS AND SHUTS THE LIST AGAIN (LM's call)**: with nothing open, as before LL. **Else**: Tab the pickers' and targets'.
+4. **THE RESOLVE COLUMN (LM §2; overturns LB's bar above the plates)**: Malice's mirror at the left edge, beside the heroes'
+   stack; the plates moved right by its width and gap (`HERO_PLATE_X` 8 → 34). **Else**: the bar back.
+5. **ONE LOOK FOR THE FIGHT (LM §3)**: LJ's hero window's fill, edge and corners on every Control of the fight's screen, on
+   the strips laid on the fight (the Resolve and Malice columns, the combo row, the crest and bargain strips) and on the plates,
+   so on their tooltips too; Godot's margins on buttons and panels, so nothing laid out moves. **Else**: Godot's own look back.
+6. **KEPT FROM LL, STILL THE DESIGNER's (LL's items 3 and 4)**: the target line; Esc cancels, X kept. **Else**: as they said.
+7. **NOT TAKEN, AND OPEN**: the turn strip's, log's and skill-check bar's places, the orientation cards' words and places (they wear the look, item 5); LN (the Peddler, the
+   Blacksmith) and LO (the hero, relic and difficulty picks, the core rune draft) next; the hero sheet, not named. **Else**: nothing to undo.
 
 ### LK's RULINGS OWED — **THE MENUS AFTER A FIGHT CLEANED UP (THE DESIGNER's *CLEAN UP THE REST OF THE MENUS*); CT §3, HK §2, HK §4 WITH IF §3 AND THE ARRIVAL WALK's TAIL OVERTURNED; LJ's FOUR KEPT AND ARCHIVED**
 The designer's words, 11 December (`RECORD_LK.md` in LK's work folder); the working, `docs/reports/LK.md`. Balance stays parked (KR's item 0): no award, cap or figure moved.
@@ -341,32 +342,13 @@ The designer's words, 11 December (`RECORD_LK.md` in LK's work folder); the work
 4. **ONE DOOR TO THE CREST AND THE BAG (LK §3; overturns HK §4's and IF §3's panel, its Equip, Unequip and Swap)**: one window
    of cards, one click to wear or take off (the Crest filled, it asks which it replaces). **Else**: the panel back.
 5. **RESTART RUN ASKS; *EXIT TO MAIN MENU* ON BOTH MENUS; SETTINGS ON THE MAP's (LK §4)**. **Else**: one click.
-6. **NOT TAKEN, AND OPEN**: the bargain, settings, relic shelf, main menu and talents; LM (the road's shops) and LN (the
-   run's start, the hero sheet) next, LL (in a fight) built. **Else**: nothing to undo.
-
-### LJ's RULINGS OWED — **THE MAP's MENUS REBUILT (THE DESIGNER's *BUILD ALL THREE*); ITS FOUR KEPT BY THE DESIGNER (11 DECEMBER, *THESE MENUS ARE PERFECT*) AND ARCHIVED AT LK**
-The designer's words, 11 December (`RECORD_LJ.md` in LJ's work folder); the working, `docs/reports/LJ.md`. Balance stays parked (KR's item 0); the picks a fight pays did not move.
-
-5. **NOT TAKEN, AND OPEN**: the picks a fight pays and every figure; the hero sheet (LN's). Whether the three read quicker
-   was play's to say, and the designer's play said so. **Else**: nothing built to undo.
+6. **NOT TAKEN, AND OPEN**: the bargain, settings, relic shelf, main menu and talents; LN (the road's shops) and LO (the
+   run's start) next, LL and LM (in a fight) built. **Else**: nothing to undo.
 
 ### LI's RULINGS OWED — **THE SPECIAL PATH FIXED (THE DESIGNER's *FIX SPECIAL PATH*: THE REVIEW's D2 (a), LE's RULINGS 1 (a) AND 4 (a)); LH's WORDING CALLS KEPT AND ARCHIVED; HERO TEAM-UPS OFF THE LIST; ITS SIX CALLS KEPT BY THE DESIGNER (11 DECEMBER, *KEEP ALL SIX*) AND ARCHIVED AT LJ**
 The designer's words, 10 December (`RECORD_LI.md` in LI's work folder); the working, `docs/reports/LI.md`. Balance stays parked (KR's item 0); no card's own figure moved.
 
-1. **THE SHARED DOOR (LI §1)**: the strike loop's general terms are functions (`_blow_lead` to `_blow_ward`, `_blow_resist`,
-   `_blow_armor`, `_blow_bd` and the landing's hooks), which the strike loop and the 17 hero cards that deal their own blow both
-   call (`_special_raw`, `_special_bd`, `_special_landed`), bonuses and cuts alike; such a blow plays the Break moment (the
-   tally, the impact, No Quarter's refuel) and a damaging cast builds Resonance, as an attack's do. The glossary's Strike
-   Damage entry calls such a blow a strike. Where an arm already paid a door term, its copy came out (Overburn and Avatar of
-   Flame's zero, which nothing reaches today, in Cinderfall, Pyre Wake and Wildfire; Open Guard's armor bypass in Precision
-   Strike; No Quarter in Guard Change). Blood Communion and Tithe stay the strike loop's (`CLAUDE.md`, JG §1.3). **Else**:
-   LI's commit reverted.
-2. **WHEELING CUT STRIKES FIRST (LI §2, LE's ruling 1 (a))**: `Ability.STRIKES_FIRST` runs its own damage and Break through
-   the strike loop on every enemy, as an attack's, and then its handler lays the guard or the edge. **Else**: out of
-   the list, and its card's *every enemy* cut.
-3. **THE OCCULTIST's FOUR DEBUFFS MARK RUIN (LI §3, LE's ruling 4 (a))**: Mass Hysteria, Umbral Sigil, Penance and Breaking
-   Darkness call the Old Gods' hook (`_blow_old_gods`) as they lay their status, as a strike's rider does. **Else**: the four
-   calls out.
+1–3. *The designer's pick (*fix special path*: the shared door, Wheeling Cut first, the Occultist's four debuffs), built at LI §1–§3: archived at LM.*
 5. **NOT TAKEN, AND OPEN**: every figure, among them the squares FOUND AT LI names; the review's D1 and D3–D6 (D3, a pair of
    runes that undo each other, is LH's item 4); the companion's blow, which calls none of the door.
 
@@ -442,12 +424,7 @@ The designer's words (`RECORD_LF.md` in LF's work folder); the working, `docs/re
 ### LD's RULINGS OWED — **LASTING WOUNDS BUILT (THE DESIGNER's PICK, AND FOUR ANSWERS, EACH THE RECOMMENDED OPTION); THE FIGURES AND THE FOUR NAMES THE BATCH's, PROVISIONAL; A STANDING RULE OVERTURNED IN PART; NINE READINGS TAKEN**
 The designer's words (`RECORD_LD.md` in LD's work folder); the working, `docs/reports/LD.md`. Balance stays parked (KR's item 0).
 
-1. **LASTING WOUNDS, BUILT (LD §1)**: a hero still down when a fight is won takes one wound, drawn at random from four, each
-   weakening one thing until it is treated; three at most, a fourth fall adding nothing; the Peddler, three events and every zone
-   boss's fall treat one. The designer's four answers, each the recommended option (*still down at the end*, *one of a few, at
-   random*, *up to three*, *merchant, events and bosses*). **The front and back line is off the list** (the designer's, 5
-   December: *"i dont like this system"*), **and so are hero team-ups** (10 December: *"i dont like the hero team up
-   idea"*); bounties stand unpicked.
+1. *The designer's pick and four answers, built at LD §1; the front and back line (5 December) and hero team-ups (10 December) off the list, the designer's: archived at LM. Bounties stand unpicked.*
 2. **A STANDING RULE OVERTURNED IN PART, ITS REASONS NOT PUT**: JD §0.1's *the fall does not last* (`CLAUDE.md`, the fall's block,
    extended at LD). JD's three reasons — only two of the seven things priced needed a fall that lasts, every grade and completion
    figure was measured with heroes returned whole, and a lasting fall lands on runs already losing and falls breed falls — and
@@ -818,8 +795,8 @@ aside (IP's report, §0.1).
   Shielded; Press On pays the caller's own pull in `_resolve_press_settle`, once its action has set its next turn; Rise Again
   calls `revive` once a fight (`_resolve_rose`), the fourth `.revive(` caller (`check_dr` §2).
 - **THE BOT** (`_bot_resolve_pick`, a POLICY, DV42): in a run sim only, after its potion and before its pick.
-- **THE BAR** (`_draw_resolve_strip`): RESOLVE and its count on a row, its bar under, above the heroes' plates at the left,
-  under the turn bar; its hover `_resolve_words`, every figure off its constant.
+- **THE COLUMN** (`_draw_resolve_strip`; LB's bar above the plates until LM §2): Malice's mirror at the screen's left edge,
+  beside the heroes' stack, filling from its foot, RESOLVE and its count on a row above it; its hover `_resolve_words`, every figure off its constant.
 - **THE FIGURES ARE PROVISIONAL** (KR's item 0): Malice's own, or the warband's mirror — the Regalia's 25% cut, the Raise's 40%.
 
 ### THE DECAY — **ONE CLOCK FOR THE WHOLE RUN, RISING WITH THE STEPS AND THE LONG FIGHTS; PAST EACH MARK A TWIST ON EVERY ORDINARY FIGHT AND GRIMMER EVENTS; THE BOSSES, THE WARD AND THREE CHOICES PUSH IT BACK (LC §1)**
@@ -1304,7 +1281,7 @@ finding, archived at JZ.
 
 ### FOUND AT JY AND NOT FIXED
 
-- **STALE TEXTS THE AUDIT's READERS MET, NONE A GAME LINE — NAMED, NOT MENDED** (the record asked for the sort, not for repairs): `scripts/events.gd`'s note on the unbuilt rune trade says nothing has ever removed a rune from a hero — the Peddler buys one since HK §3 *(mended at JZ)*; `scripts/classes.gd`'s *VAULTED — Mana Shield* comment sits over a card live in the Mage pool, its Divine Wrath comment calls Blessing of Zeal the Devout's protected core, a draft card since GS §1, and its comment over Holy's boss pool says Sanctuary overlaps Hymn of Hope, *her own protected core*, *ruled on nowhere* — Hymn is drafted since GS §1 and the overlap archived at JY; `docs/draft-audit.html`'s banner says the Sharpshooter has no defensive node — the one tree (FX) carries Deflection since GB; and in this file, THE ARCHETYPE TAGS' *THE HERO SHEET IS RECOMMENDED AND NOT TAKEN* (taken at ES §4, moved to the map's Kit panel at IH §3 and to the hero window at LJ §2), the tags' record that the first rune keyed off a tag *is the designer's* to author (FN's ruling, the designer's, forbids one), PET's sizing as *the Beastmaster's whole 10-card pool plus his three summons* (the shelf is 12, and the summons are one card since HB), and *Carried from the code*'s *`docs/talent-audit.html` CANNOT* leave the sync (DN §8 was ruled at DO) — those two archived at JZ with the items they sat in (JY's rulings 1 and 15); the master paragraph's and the relic line's clauses closed at KD and archived.
+- **STALE TEXTS THE AUDIT's READERS MET, NONE A GAME LINE — NAMED, NOT MENDED** (the record asked for the sort, not for repairs): `scripts/events.gd`'s note on the unbuilt rune trade says nothing has ever removed a rune from a hero — the Peddler buys one since HK §3 *(mended at JZ)*; `scripts/classes.gd`'s *VAULTED — Mana Shield* comment sits over a card live in the Mage pool, its Divine Wrath comment calls Blessing of Zeal the Devout's protected core, a draft card since GS §1, and its comment over Holy's boss pool says Sanctuary overlaps Hymn of Hope, *her own protected core*, *ruled on nowhere* — Hymn is drafted since GS §1 and the overlap archived at JY; `docs/draft-audit.html`'s banner says the Sharpshooter has no defensive node — the one tree (FX) carries Deflection since GB; and in this file, THE ARCHETYPE TAGS' *THE HERO SHEET IS RECOMMENDED AND NOT TAKEN* (in the state archive since LM; taken at ES §4, moved to the map's Kit panel at IH §3 and to the hero window at LJ §2), the tags' record that the first rune keyed off a tag *is the designer's* to author (FN's ruling, the designer's, forbids one), PET's sizing as *the Beastmaster's whole 10-card pool plus his three summons* (the shelf is 12, and the summons are one card since HB), and *Carried from the code*'s *`docs/talent-audit.html` CANNOT* leave the sync (DN §8 was ruled at DO) — those two archived at JZ with the items they sat in (JY's rulings 1 and 15); the master paragraph's and the relic line's clauses closed at KD and archived.
 - **`check_jw` §0 AND `check_jx` §0 READ *Lane A* IN EVERYTHING ABOVE THE OPEN QUEUE**, the index among it, so they pass on its *a Lane A or C batch* and no longer show that the WHERE names its lane — JY's WHERE said Lane C (the close-read). Each was written for its own batch's lane; a re-point reads the WHERE block alone.
 - **THE DESIGN REVIEW** (*Named by the designer, carried from CX*): no reader found what it names in the tree, its reports or the archive; kept, the audit's one DOUBTFUL row.
 
@@ -1845,30 +1822,24 @@ Full working: `docs/reports/HW.md`, NEEDS A RULING.
 - **A THIN BLOOD POISON'S CHIP STILL STATES A FIGURE WHERE IT DEALS NOTHING** (`STATUS_INFO`'s text): since IJ §2 the row reads
   *3% of the applier's Attack as nature damage per stack* (HT §2f's stale *3 nature damage* repaired), which a Thin Blood poison
   does not deal; a second stack's re-written line reads 0.
-### THE PLAYTEST'S OTHER FINDINGS — **LATER BATCHES BY RULING (HW's brief §5); THE ROADMAP HOLDS THE ORDER; THE BLOCK INDEX's RE-MEASURE ARCHIVED AT JY; JY's RULINGS ON IT ACCEPTED AT JZ: PLAYTEST-b3, PLAYTEST-b4, PLAYTEST-b6, PLAYTEST-b7, PLAYTEST-b8, PLAYTEST-b10 KEPT HERE, ANSWERED — ITS WORDS SHARE A LINE**
+### THE PLAYTEST'S OTHER FINDINGS — **LATER BATCHES BY RULING (HW's brief §5); THE ROADMAP HOLDS THE ORDER; THE BLOCK INDEX's RE-MEASURE ARCHIVED AT JY; JY's RULINGS ON IT ACCEPTED AT JZ: PLAYTEST-b3 AND PLAYTEST-b7 KEPT HERE, ANSWERED — ITS WORDS SHARE A LINE; b4, b6, b8 AND b10 ARCHIVED AT LM**
 
 **THE ORDER:**
 - **MANA STAYS (ruled)** — **superseded for the Cleric at JN §0, the designer's: a Cleric gains 50% less in a fight** (THE CLERIC's MANA RATE). The finding was that the Mage and the Hunter run dry and only the Cleric is always full; **measured at IE
   the sim does not show it**, and IF found the cause the designer saw — the Cracked Hourglass refilled the Cleric and not the Hunter
   (repaired, IF §0.1b); the rate is unmoved and is ruled after the readout (IF's rulings 1 and 2). **Channel's tempo payout — Mana
   spent buys speed — is alive and still owed.** *(answered at JZ — an idea waiting for the designer's shape, JY's ruling 11)*
-- **Unchanged, and said so**: `CONJUNCTIONS` keeps its one row (until KU: Seize joined it; Marrowfire at KX; Foxglove at KY; Reckoning at KZ) and `RUPTURE_BREAK_PER_TICK` stays at 10 — **and the first clean
-  playthrough says Rupture is UNREACHABLE, NOT MIS-TUNED (IP §0.1)**: its one Rupture stood none of its body's turns, because the
-  Cryomancer that chilled it froze it, and a Rupture grinds on its body's own turns — the designer's to author, not a number's
-  (the playthrough's finding, archived at JZ: since JZ §1 its Break ticks on its maker's turn); before it, it was unfelt until the designer's
-  play is read (IH §0.2 read one, debug-touched: it stood one turn, and its tick's 13 is an Orc Slinger's Constitution on the 10) — **IE §3a said why it could not have been** (a Rupture at 0.7% to 4.5% of a Mage's turns at IE's HEAD), and **IF
-  made it reachable and readable**: Smoulder lights a chilled body (a Cryomancer holding it stands a Rupture at 15% of his turns,
-  IF §2) and the readout writes every one that forms, its ticks and its Break (IF §1) *(answered at JZ — since JZ §1 its Break ticks on its maker's turn, so a Cryomancer's hold no longer starves it; JY's ruling 2)*; a meter is
-  not a conjunction half; Marrowfire becomes Sunder + Burn pending the design pass *(built at KX, the designer's "Fire eats armor")*; the Occultist's Break card is CE §3's ask *(answered at JZ — both ideas wait for the designer's shape, JY's ruling 11)*;
-  the Tracker and the Skirmisher are the ordinary runes *Common Foe* and *Pounce* since KB, and Volley and the Ambusher take their places among the Hunter's six cores *(built at KB, their rules written with the designer: KA's ruling 1)*; Tithe's read site; **the strike
-  payouts' widening, a measurement — and whether Profligate's price narrows with its payout, a magnitude (both IK §5)** *(answered at JZ — accepted as taken, JY's ruling 1)*; **no page key and no targeted debug card pick** — each available if
+- **Unchanged, and said so**: `CONJUNCTIONS` keeps its one row (until KU: Seize joined it; Marrowfire at KX; Foxglove at KY; Reckoning at KZ) and `RUPTURE_BREAK_PER_TICK` stays at 10 (its reach, IP §0.1's finding, answered at JZ §1: archived at LM); a meter is
+  not a conjunction half; the Occultist's Break card is CE §3's ask *(answered at JZ — both ideas wait for the designer's shape, JY's ruling 11)*;
+  Tithe's read site; **no page key and no targeted debug card pick** — each available if
   the designer asks (HU; recorded nowhere in this file until HX).
 - **THE LOOK-LIST — WHAT A GATE CANNOT READ: WHETHER A SCREEN READS WELL (IS's brief §0.1, the designer's).** A gate reads a rect;
   it cannot read whether what is drawn reads right. **Every batch that moves something on screen adds a row here**, so the rows are
   cleared in one sitting rather than one message at a time. Nothing waits on a row. **THE DESIGNER PLAYED JI THROUGH JQ ON 9 NOVEMBER AGAINST A TWELVE-ITEM LIST AND EVERY ITEM PASSED** (JR's brief; JR's ruling 5, accepted at JS §0, reads the eight rows from JI to JQ as the surfaces it cleared): six went to the archive, the two `check_jj` §6 reads by name say so in place, and the rows before JI stand. **THE DESIGNER PLAYED KE's BUILD ON 24 NOVEMBER AGAINST THE FIFTEEN ROWS THEN OPEN** (the look-list page's notes, pasted in KF's record): **thirteen LOOK RIGHT and went to the archive at KF**, and two, every look ticked, were left NOT YET — the turn bar and the Drowned Barrow, which stand below with the verdict.
-  · **IN A FIGHT** (LL): the tray of cards, the detail box, the one picker (Items, Resolve, Summon, Called Shot), the target
-    line, Esc on each. Driven headless (`check_ll`), seen in LL's pictures, not in play. *One look*: a Hunter's turn with Summon in the tray (the tray, Summon, Items, a
-    target, Esc on Settings), and a Sharpshooter holding Called Shot after a zone boss.
+  · **IN A FIGHT** (LM; LL's tray, played by the designer and undone): the bar and its list, Tab, the detail box beside it, each
+    picker over its button, the Resolve column beside the heroes' plates, the one look on panels and plates. Driven headless
+    (`check_ll`, `check_lb` §6), seen in LM's pictures, not in play. *One look*: a Hunter's turn (the list, Summon, Items, a
+    target, Esc), then two bodies fallen (the column filling).
   · **AFTER A FIGHT** (LK): the victory card's rows (an elite's and a zone boss's driven; a normal fight's not), the picks screen's no-room rows
     (a tile chosen; Done with one left), the Crest-and-bag window, Restart Run's question. Driven headless (`check_lk`), seen
     in LK's pictures, not in play. *One look*: an elite won with the pouch full.
@@ -1885,8 +1856,8 @@ Full working: `docs/reports/HW.md`, NEEDS A RULING.
   · **THE DECAY** (LC): its meter on the map's top right, filling a step at a time, its marks and its hover; the strip's
     *THE DECAY* head on a twisted fight; Ward the Road at the Peddler; an event's grown figure. Driven headless, never seen.
     *One look*: a Wanderer run whose 15th step is a fight (30, less the mini-boss's 5: 25, the first mark): the meter and its hover, that fight's strip, a Peddler and an event (the zone boss's fall at the 16th takes it back under the mark).
-  · **THE HEROES' RESOLVE** (LB): its bar above the heroes' plates filling as a body falls, a Break lands or a press is
-    Perfect; the Resolve tile and its picker (a tile of the tray and the one picker since LL); the three floats. Driven headless, never seen. *One look*: any fight, once two bodies have fallen, or one fallen and one
+  · **THE HEROES' RESOLVE** (LB): its column beside the heroes' plates (a bar above them until LM) filling as a body falls, a Break lands or a press is
+    Perfect; the Resolve button and its picker (on the bar again, its picker over it, since LM); the three floats. Driven headless; seen in LM's pictures, not in play. *One look*: any fight, once two bodies have fallen, or one fallen and one
     Broken (50, past every price but Rise Again's), the button pressed; Rise Again wants 90 and a hero down.
   · **THE OVERRUN** (LA): the new body standing in the fallen one's spot with its own plate, the OVERRUN float and its
     declaration at once, the fallen body gone. Driven headless, never seen. *One look*: any elite fight, once a body falls and the pool holds 90.
@@ -2073,7 +2044,7 @@ taken at IV by derivation.
 
 - **LASTING WOUNDS (LD; the designer's pick).** A hero still down when a fight is won now carries a wound until it is treated. Whether a wound reads as a reason to keep a hero standing, or as a tax on runs already losing (JD's reason, LD's item 2); whether the cuts bite (`WOUND_CUTS`) and the limit and the price sit right against a potion's (`WOUND_LIMIT`, `WOUND_TREAT_PRICE`); whether the three events and the zone bosses treat enough; and whether the chips and the card's marks are seen. Each is one constant if it reads wrong; the designer's play reads it; balance waits.
 - **THE DECAY (LC; the designer's pick of three new systems).** The run's clock rises a step at a time and with a long fight; past each mark every ordinary fight carries a twist and events cost more. Whether a quick run and a slow one land where the designer read them (`DECAY_PER_STEP`, `DECAY_MARKS`, `DECAY_LONG_FIGHT_TURNS`, `DECAY_LONG_FIGHT_STEP`); whether the twist reads as the road darkening or as noise (`DECAY_TWIST_BANDS`), and whether a twist lengthens fights enough to feed the long-fight term, a loop; whether the bosses, the ward and the three choices push back enough (`DECAY_MINIBOSS_PUSH`, `DECAY_ZONE_BOSS_PUSH`, `DECAY_WARD`, `DECAY_WARD_PRICE`, the events' costs); whether an event's growth bites (`DECAY_EVENT_GROWTH`); and whether the meter is seen. Each is one constant if it reads wrong; the designer's play reads it; balance waits.
-- **RESOLVE (LB; the designer's pick of four new systems).** The heroes' pool fills by a kill, a Break and a Perfect press, and any hero calls Stand Together, Press On or Rise Again beside its action, one a turn. Whether the pool fills fast enough to matter in a short fight (`RESOLVE_PER_KILL`, `RESOLVE_PER_BREAK`); whether a Perfect press reads as worth chasing for it (`RESOLVE_PER_PERFECT`); whether a call is remembered before the action or forgotten (the Resolve tile's place in the tray since LL, one line); and whether one Rise Again a fight turns a lost fight (`RESOLVE_RISE_PCT`, `RESOLVE_RISE_PRICE`). The designer's play reads it; balance waits.
+- **RESOLVE (LB; the designer's pick of four new systems).** The heroes' pool fills by a kill, a Break and a Perfect press, and any hero calls Stand Together, Press On or Rise Again beside its action, one a turn. Whether the pool fills fast enough to matter in a short fight (`RESOLVE_PER_KILL`, `RESOLVE_PER_BREAK`); whether a Perfect press reads as worth chasing for it (`RESOLVE_PER_PERFECT`); whether a call is remembered before the action or forgotten (the Resolve button's place on the bar, back at LM; one line); and whether one Rise Again a fight turns a lost fight (`RESOLVE_RISE_PCT`, `RESOLVE_RISE_PRICE`). The designer's play reads it; balance waits.
 - **THE OVERRUN (LA; the designer's *Elites and zone bosses* and *Flat 90*).** An elite or a zone boss, once a body of its warband falls, calls its zone's small body into a fallen body's place, at the back of the turn order, for 90 Malice, once a fight. Whether a fresh body in an elite fight reads as a threat or as one more blow to clear; how often the pool holds 90 when a body falls; and whether the Bone Shepherd's Raise first and Overrun second reads as a boss fighting harder as it loses. The designer's play reads it; balance waits.
 - **RECKONING (KZ; the designer's *The bill comes due*).** Ruin and Stunned on one body prime the Ruin as they join, whatever its count (`FORM_PRIMES`, one row), so the Old Gods' blast comes as the body's turn begins and the stacks stay. Whether a Stun on a lightly marked body reads as a payoff or a waste of the tenth stack's; how often a Pommel Strike meets a Ruined body; and a boss, where only a Broken one or a Perfect Pommel Strike takes the Stun. The designer's play reads it; balance waits.
 - **FOXGLOVE (KY; the designer's *Venom builds*).** Poison and Mocked on one body grow the Poison a stack on each turn of the hero who made the Foxglove (`TICK_GROW`, one line), its timer left standing (KY's reading 3, archived at LD). Whether two cards for a growing Poison read as a trade; how often a Mocking Blow meets a poisoned body; and a battle-long Mocked (Vendetta's) holding a Foxglove as long as its Poison stands. The designer's play reads it; balance waits.
@@ -2187,7 +2158,8 @@ taken at IV by derivation.
 | `check_cm_live`'s arms (re-pointed at the bar and the brace's own `→ Braced` line), `test_rune_battle`'s failure band and `flake` key, `check_jp`'s `ATTACKS_OFF` (`check_lf.gd` joined: 45 sites in 32 files), `check_iu` §5's census (`check_hk` §1e's two rows REPAIRED AT LF §3) and §8 (every lane reads a routing of record), `check_hk` §5 and §8, `test_batch_an` §1 and `test_batch_bk` §1 (one arm over each walk), `docs/reports/IU-rules-census.tsv`'s S1-114 (HELD by the repaired `check_cm_live`) — moved at LF for the battery fixes | `check_cm_live`; `check_lf` §1–§4 | LF's controls |
 | `check_ib` §2b's held Confirm, §2e (no button leaves the screen unanswered) and §4 (nothing scrolls), `check_hr` §2, `check_hl` §1c and `check_ie` §4 (the held count a line), `check_gt` §1's and `check_id` §1b's scroller (none), `check_id` §4c (no Runes button), `check_gs` §4's count (13 → 15), `check_gt` §1's rule size and `check_ia` §3a's floor (12 → 11, GT §1 in part), `docs/reports/IU-rules-census.tsv`'s S2-125 and S2-127 *whys* and S2-129 — inverted or moved at LJ by the designer's *Build all three* | `check_lj` §1–§6 | LJ's controls |
 | `check_hk` §1a–§1e, §2b, §2c, §2h and §7, `check_ib` §1f, `check_ic` §3b, `check_gs` §4 (its count 15 → 16) and `check_if` §3b and §3c (the full holding's window, the pouch's swap offer and the bag's panel — rows of the picks screen and the bag's window now), `check_ea` §0 and §2A, `check_eh` §1, `check_fm` §2b, `check_hr` §1f and §2, `check_ho` §1b and §1f, `check_id` §2, `check_lc` §2 and `check_lf` §1 (the victory card a paragraph — rows now), `docs/reports/IU-rules-census.tsv`'s S2-125 *why* — moved at LK for the menus after a fight | `check_lk` §1–§4 | LK's controls |
-| `check_hu` §1 (the list that opens upward from *Abilities ▾*, its rows, pager and marker — the tray's tiles now, a row's card read off its press to `_on_ability_button`) and `check_lb` §4 (a Resolve row's words its tooltip — the detail box's, read through `_card_text`) — moved at LL for the menus in a fight | `check_ll` §1–§5 | LL's controls |
+| `check_hu` §1 (the list that opens upward from *Abilities ▾*, its rows, pager and marker — the tray's tiles at LL, a row's card read off its press to `_on_ability_button`) and `check_lb` §4 (a Resolve row's words its tooltip — the detail box's, read through `_card_text`) — moved at LL for the menus in a fight | `check_ll` §1–§5 | LL's controls |
+| `check_ll` §1–§2 (LL's tray: its tiles, the detail box above it, the four pickers at one place, twelve orders), `check_hu` §1's instruments (the tray's tiles — the list's rows again, its pager the row of three) and `check_lb` §6 and `check_ih` §6 (LB's bar above the plates — the column beside them) — moved at LM for the dropdown back and the column | `check_ll` §1–§2, §7, `check_lb` §6 | LM's controls |
 ### FOUND AT HF AND NOT FIXED
 
 - **SUMMON COMPANION'S TEXT NAMES THREE COMPANIONS**, and with Tusk and Bristle worn the picker offers a fourth. The
@@ -2752,7 +2724,7 @@ instrument batch rather than an emergency.
   reached it before GJ — never fall into the band. The band, the per-tier table's range and the queued repair are
   untouched.
 
-### THE ARCHETYPE TAGS — READABLE AT ES, KEYED TO NOTHING; ITS QUESTIONS IN JY's RULINGS 1 AND 8, THE HERO SHEET's TAKEN AT ES §4 AND THE TWO AUDITS' WORD ARCHIVED AT JY; JY's RULINGS ON IT ACCEPTED AT JZ: 6 ARCHIVED; ARCH-q10 KEPT HERE, ANSWERED — ITS WORDS SHARE A LINE
+### THE ARCHETYPE TAGS — READABLE AT ES, KEYED TO NOTHING; ITS QUESTIONS IN JY's RULINGS 1 AND 8, THE HERO SHEET's TAKEN AT ES §4 AND THE TWO AUDITS' WORD ARCHIVED AT JY; JY's RULINGS ON IT ACCEPTED AT JZ: 6 ARCHIVED, ARCH-q10 AT LM
 
 **Full evidence: `docs/reports/EK.md` (the derivation), `docs/reports/EL.md` (the names and the
 seventh) and `docs/reports/ES.md` §4 (the reading machinery).** The vocabulary is
@@ -2789,10 +2761,6 @@ and every authored rune but the core runes (the glossary's words since IJ §2), 
   `check_es` §4 prints the per-spec table every battery run rather than this
   file carrying a second copy of it.
 
-- **THE HERO SHEET IS RECOMMENDED AND NOT TAKEN.** It is the cheapest of the four remaining
-  surfaces and the only screen where a player reads a whole loadout at once. **The rune offer wants
-  its own surface** rather than `map_screen._pick_button`, which CK deliberately keeps on the
-  mid-combat tier. **The battle tooltip and the blacksmith are recommended AGAINST.** *(answered at JZ — rune tags stay hidden, JY's ruling 8)*
 - **WHAT THE TAGGING STILL HAS NOT REACHED, STATED SO IT IS NOT READ AS CLEAN.** No sim and no
   balance judgement; not one magnitude was measured. **The tags were not compared against relics,
   items, enemy abilities or events**, none of which carries one. **AND EIGHT RUNES WERE KEYED TO A
@@ -2804,7 +2772,7 @@ and every authored rune but the core runes (the glossary's words since IJ §2), 
   a hero pointed the same way — is now buildable and is still unbuilt**, and the first rune that
   keys off a tag is content and is the designer's.
 
-### THE BOSS-PICK POOLS — AUDITED AT DU §5, ITS QUESTIONS ANSWERED AT JZ (JY's RULINGS 1 AND 17): 4 ARCHIVED; BOSSPICK-q2 KEPT HERE, ANSWERED — ITS WORDS SHARE A LINE
+### THE BOSS-PICK POOLS — AUDITED AT DU §5, ITS QUESTIONS ANSWERED AT JZ (JY's RULINGS 1 AND 17): 4 ARCHIVED, BOSSPICK-q2 AT LM
 
 **Full tables and working in `docs/reports/DU.md` §5.** DQ dumped them and did not audit them; this
 is the audit, and like DQ's it changed nothing. **`SPEC_POOLS` is 44 entries across twelve specs,
@@ -2812,29 +2780,6 @@ is the audit, and like DQ's it changed nothing. **`SPEC_POOLS` is 44 entries acr
 are THREE zone bosses, and **both channels write the same `bm_abilities` list — so a drafted card
 removes itself from the boss offer and vice versa.**
 
-- **ONE POOL IS STILL THINNER THAN THE AWARD COUNT AND EIGHT SPECS CAN BE SHORT ONCE DRAFTING IS
-  ACCOUNTED FOR — RE-MEASURED AT DY §2 AFTER HOLY'S FIX.** **The award count is THREE**, derived from
-  `Run.SLOT_COUNT`. **HOLY'S HALF IS CLOSED** (1 → 3, Dawnbreak and Sanctuary), **AND THE GENERAL
-  PROBLEM SURVIVED IT, WHICH IS THE HALF A READER WOULD OTHERWISE ASSUME WAS CLOSED.** *(answered at JZ — accepted as taken, JY's ruling 1)*
-  - **THE DEVOUT IS THE SHARPEST CASE IN THE GAME NOW AND IS WORSE OFF THAN HOLY EVER WAS.** His pool
-    is **2** — the only structural shortfall left — and **BOTH of his two are also draftable**, so
-    all three of his zone-boss awards can pay nothing. Holy's was visible because it was
-    structurally short; his is invisible because it depends on what the player drafted.
-  - **EIGHT OF THE TWELVE CAN BE SHORT.** Devout 3 awards at risk; Berserker, Pyromancer, Cryomancer
-    and Occultist 2 apiece; Swordmaster, Arcanist and Holy 1 apiece. **Only the Warden and the three
-    Hunter specs cannot lose an award.** That population did not move — DY changed Holy's severity,
-    not the count.
-  - **THE SLOT ARGUMENT HAS MOVED AND IT NOW POINTS AT ONE SPEC RATHER THAN AT THE FIX.** DV's
-    *"the card-shaped options are worth least exactly where the hole is worst"* was true while
-    Holy's pool was ONE. **She can now lose ONE award of three and the Devout can lose ALL THREE,
-    and the Devout carries more earnable slots than she does.** The objection
-    applies to Holy's single award, not to the fallback in general.
-  - **AND "the only spec that carries FOUR protected cores" IS HALF RIGHT.** `core_slots("holy")`
-    is 4 and is the only 4 in the table; **`protected_names("holy")` returns FIVE names and the
-    Devout's returns FOUR.** `slots` is authored and deliberately not a name count — the
-    Beastmaster's three summons are five abilities in three slots. **The slot claim holds; the
-    phrase does not, and it is the phrase that travels.**
-  - `check_dv` §2 derives every end of this every run and prints the table.
 - **28 of the 44 are boss-only; 16 are also in the same spec's draft pool** (DY's two are boss-only). The only name in more
   than one spec pool is **Ashes of Al'ar** (pyromancer, cryomancer, arcanist), which is coherent —
   it is a Mage-wide death-save rather than a spec piece. Lunge and Execute are two of the sixteen.
@@ -3210,9 +3155,6 @@ repair.** Both are reported and neither was taken.
   plus its own = **34**, and entries are only ever added, so an entry VANISHING still fails — **and the ARCHIVE
   keeps its equality, at 263 since this cut**, because that file only moves when a cut moves it. **DX generalised
   that repair into a construction rule**; see `docs/instrument-rules.md` (DX §1).
-- **THE THRESHOLD IS WATCHED, AND AT GZ THE WATCHER WORKED END TO END FOR THE FIRST TIME.** The bar is **400 KB**, the
-  decimal and stricter reading; `check_fg` §1 warned on GY and GZ took the cut at the next boundary, the sequence FG
-  designed. GZ's figures are `docs/reports/GZ.md` §2; the live size and headroom are `check_fg` §1's print. **IZ took the next cut a batch before the bar, by its brief's order** (CW §4's procedure, ahead of its documents): IY's close-read found the live file at 387,694 B before IY's entry, and IZ's own entry would not have crossed 400,000 (390,847 B at IY's close); IZ's figures are `docs/reports/IZ.md` §6.
 - **`check_fg` §1 HOLDS NO COPY OF THE BAR AND THAT WAS RE-CONFIRMED BY READING THE GATE**, not its header
   comment: its only route to the number is a pattern over `docs/instrument-rules.md` that finds the FORM whatever
   the number is, collects every occurrence and asserts the set has one member. **FU's red was §2's** — the defect
@@ -3224,15 +3166,6 @@ repair.** Both are reported and neither was taken.
   were being done with the same lever for four cuts. **The header pointer is
   `res://DoD-archive/changelog-archive.html`**, not an absolute path, so the fifteen readers that follow it work
   on any machine.
-- **THE VERIFICATION IS THE THING TO REPEAT, NOT THE CUT.** A SECOND script reading untouched
-  frozen copies, sharing nothing with the splitter: headings counted two independent ways on all
-  four files (60 / 185 / 31 / 214), counts summing with zero overlap, order preserved on both
-  sides, every heading exactly once, none invented, none dropped, no entry edited, and **the two
-  bodies rejoined BYTE-IDENTICAL to the original**, confirmed again by sha256. **NO FILE SIZE WAS
-  ASSERTED ANYWHERE** — sizes agreeing is consistent with a duplicated entry and a dropped one.
-  **AND THE PROOF WAS PROVED AGAIN AT GZ**: an entry dropped → **11** failures, an entry in both halves → **11**,
-  **one word misspelt inside a kept entry → 3, every one of them a byte arm**, on a file that is byte-for-byte the
-  same LENGTH and whose every heading count reads clean. **AND AT IZ BY A SCRIPT OF ITS OWN** (`verify_cut.py`, a line walk with a hash per entry, sharing nothing with the splitter): 0 failures, the two bodies rejoined byte-identical (sha256 `35cd0ef8…`), and its proof proved on scratch pairs — an entry dropped → **6**, an entry in both halves → **7**, one word misspelt at the same length → **2**, the byte arms alone.
 - **TWENTY FILES OPEN THE LIVE CHANGELOG AND FIFTEEN RESOLVE THE ARCHIVE THROUGH ITS OWN HEADER** (IZ's census: this line said
   seventeen, and named two of the five that read the live file alone) — the
   fourteen suites bb, bn, bo, bp, bq, br, bs, bt, bu, bv, bw, bx, cb, ce, **plus `check_dv` §4** for the archive,
@@ -3343,8 +3276,6 @@ five-minute fix instead of a second thirty-five-minute run.
   ceiling takes the headroom. **`check_de` RUNS on that asymmetry: it asserts the floor and reports
   a rise as a notice**, and **DR's battery 1 is the case that shape exists for** — three rows rose
   because their own loops walk the draft pool, and the differ said so as NOTICES rather than reds.
-  - **`an` read 6053 then 6051 across DR's two batteries**, comfortably inside its band, and DR
-    moved nothing there.
 - **`check_map` is NOT a hang** — 99% CPU for ~5 minutes when FH wrote this, 141 s at JU's pre-run, and 27.0 s at JV's recon,
   the map drawing without listing since JV §1. The battery gives it a 600s bound, untouched.
 - **`check_parse` COVERS THE GATES, THE SUITES, BOTH FIXTURES AND THE DATA JSON SINCE EI**, off a

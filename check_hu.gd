@@ -154,19 +154,21 @@ func _engine(id: String) -> Dictionary:
 	return r
 
 
-# ── §1's instruments: the tray a hero's turn lays (LL §1 — the list that opened upward until LL) ─────────
+# ── §1's instruments: the list a hero's bar opens (LM §1 — the cards' list over *Abilities ▾* again; LL's tray for one batch) ──
 
 func _open_bar(scene: Node, h: BattleUnit) -> void:
 	scene._show_actions(h)
+	await Gate.frames(self, 2)
+	scene._open_ability_list()
 	await Gate.frames(self, 3)
 
 
-# The tray's tiles, in order, none queued for freeing.
-func _tiles(scene: Node) -> Array:
-	var box = scene.get("action_box")
-	if box == null or not is_instance_valid(box):
-		return []
-	return (box as Node).get_children().filter(func(c): return c is Button and not c.is_queued_for_deletion())
+# The list's own box — its two head lines, its rows, its pager row — or null.
+func _list(scene: Node) -> VBoxContainer:
+	var l = scene.get("_ability_list")
+	if l == null or not is_instance_valid(l) or (l as Node).get_child_count() == 0:
+		return null
+	return (l as Node).get_child(0) as VBoxContainer
 
 
 func _bound_to(btn: Button, method: String) -> bool:
@@ -176,33 +178,38 @@ func _bound_to(btn: Button, method: String) -> bool:
 	return false
 
 
-# The rows of the page, in order — every tile after the basic's whose press hands over a card or opens the summons, and so
-# never the pager, Items, Resolve, Empower or Overdraw.
+# The rows of the page, in order — every button of the list whose press hands over a card or opens the summons, and so
+# never the pager's arrows.
 func _rows(scene: Node) -> Array:
 	var out: Array = []
-	var tiles := _tiles(scene)
-	for i in range(1, tiles.size()):
-		var t: Button = tiles[i]
-		if _bound_to(t, "_on_ability_button") or _bound_to(t, "_on_summon_group_pressed"):
-			out.append(t)
+	var list := _list(scene)
+	if list == null:
+		return out
+	for c in list.get_children():
+		if c is Button and not c.is_queued_for_deletion() \
+				and (_bound_to(c, "_on_ability_button") or _bound_to(c, "_on_summon_group_pressed")):
+			out.append(c)
 	return out
 
 
-# The pager, or []: its three tiles — the previous arrow (bound to `_turn_bar_page` with -1), the marker after it, the next
-# arrow after that (bound with +1).
+# The pager, or []: the list's row of three — the previous arrow (bound to `_turn_bar_page` with -1), the marker, the next
+# arrow (bound with +1).
 func _pager(scene: Node) -> Array:
-	var tiles := _tiles(scene)
-	for i in tiles.size() - 2:
-		var a: Button = tiles[i]
-		var z: Button = tiles[i + 2]
-		if _bound_to(a, "_turn_bar_page") and _bound_to(z, "_turn_bar_page"):
-			return [a, tiles[i + 1], z]
+	var list := _list(scene)
+	if list == null:
+		return []
+	for c in list.get_children():
+		if c is HBoxContainer and (c as Node).get_child_count() == 3:
+			var a = c.get_child(0)
+			var z = c.get_child(2)
+			if a is Button and z is Button and _bound_to(a, "_turn_bar_page") and _bound_to(z, "_turn_bar_page"):
+				return [a, c.get_child(1), z]
 	return []
 
 
 func _marker(scene: Node) -> String:
 	var pg := _pager(scene)
-	return "" if pg.is_empty() else String((pg[1] as Button).text)
+	return "" if pg.is_empty() else String(pg[1].text)
 
 
 # What a row's press resolves to: the ability it hands `_on_ability_button`, or the summon
@@ -231,7 +238,7 @@ func _entry_name(e: Dictionary) -> String:
 	return "(summons)" if e.has("summons") else String((e["ability"] as Ability).display_name)
 
 
-# Where a control sits on the screen: a tile's own rect, the tray standing on the screen's canvas (LL §1).
+# Where a control sits on the screen: a row's own rect, the list standing on the screen's canvas (LM §1: its own top level).
 func _screen_y(scene: Node, c: Control) -> float:
 	return c.get_global_rect().position.y
 

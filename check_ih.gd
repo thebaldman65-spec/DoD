@@ -1405,8 +1405,9 @@ func _walk_field(s: Node) -> void:
 		if mstrip != null:
 			_hold("malice strip", "the Malice strip at its cap", Rect2(Vector2(lrect.position.x, lrect.end.y),
 				Vector2(1280.0 - lrect.position.x, 720.0 - lrect.end.y)), mstrip.get_children())
-	# BATCH LB — THE HEROES' POOL, at its cap (its widest count): its row and bar above the heroes' plates, a plate wide, held
-	# from the forfeit line's foot to the crest strip's top (`check_lb` §6 holds where).
+	# BATCH LB — THE HEROES' POOL, at its cap (its widest count): since LM §2 its words on a row over the crest strip and its
+	# column down the heroes' stack at the screen's left edge, Malice's mirror — so it is held from the forfeit line's foot to
+	# the screen's, from the edge to the plates' far side (`check_lb` §6 holds where: the column left of the plates).
 	if s.has_method("_draw_resolve_strip"):
 		var rmap := (s.get_script() as Script).get_script_constant_map()
 		s.set("resolve", int(rmap.get("RESOLVE_CAP", 0)))
@@ -1415,10 +1416,9 @@ func _walk_field(s: Node) -> void:
 		var rstrip: Node = s.get("_resolve_strip")
 		var nudge: Control = s.get("_forfeit_nudge")
 		var rtop: float = nudge.position.y + nudge.size.y if nudge != null else 0.0
-		var rfoot: float = float(rmap.get("PLATE_TOP", 0.0)) - 16.0
 		if rstrip != null:
-			_hold("resolve strip", "the Resolve strip at its cap", Rect2(Vector2(float(rmap.get("HERO_PLATE_X", 0.0)), rtop),
-				Vector2(BattleUnit.PLATE_W, rfoot - rtop)), rstrip.get_children())
+			_hold("resolve strip", "the Resolve strip at its cap", Rect2(Vector2(0.0, rtop),
+				Vector2(float(rmap.get("HERO_PLATE_X", 0.0)) + BattleUnit.PLATE_W, 720.0 - rtop)), rstrip.get_children())
 	# 4 — THE INTENT LINE ABSENT, the row emptied.
 	for u3 in heroes + (s.get("companions") as Array) + enemies:
 		(u3 as BattleUnit).statuses = []

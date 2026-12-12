@@ -758,7 +758,7 @@ var ui: CanvasLayer
 var cam: Camera2D
 var turn_bar: HBoxContainer
 var action_panel: PanelContainer
-var action_box: GridContainer   # BATCH LL §1 — the tray's grid (one HBox row until LL)
+var action_box: HBoxContainer   # BATCH LM §1 — the bar's row of buttons again (LL's grid of tiles for one batch)
 var active_unit: BattleUnit  # acting unit — its nameplate glows gold
 
 # Autoplay: heroes act automatically with a simple policy (no skill check UI).
@@ -1573,7 +1573,11 @@ const ENEMY_LAYOUTS := {
 # 82 from 210; since KM six at 77 would end at 682, so a stack whose foot would pass the button lifts until it clears it
 # (`ENEMY_PLATE_FLOOR`), never above the MALICE row, closing its gaps if it must. The width is the plate's own (`BattleUnit.PLATE_W`). BATCH KI §1 — the warband's stack stands a column's
 # width in from the edge: the Malice column (`MALICE_BAR_W`, `MALICE_BAR_GAP`) runs down its right side.
-const HERO_PLATE_X := 8.0
+# BATCH LM §2 — the heroes' stack stands a column's width in from the edge too: the Resolve column (`RESOLVE_BAR_W`,
+# `RESOLVE_BAR_GAP`) runs down its left side, Malice's mirror. (8 from the edge until LM.)
+const RESOLVE_BAR_W := MALICE_BAR_W
+const RESOLVE_BAR_GAP := MALICE_BAR_GAP
+const HERO_PLATE_X := RESOLVE_BAR_X + RESOLVE_BAR_W + RESOLVE_BAR_GAP
 const MALICE_BAR_W := 22.0       # the Malice column, its frame included
 const MALICE_BAR_GAP := 4.0      # between the warband's plates and the column
 const ENEMY_PLATE_X := 1280.0 - 8.0 - MALICE_BAR_W - MALICE_BAR_GAP - BattleUnit.PLATE_W
@@ -2760,6 +2764,7 @@ func _make_unit(config: Dictionary, pos: Vector2, tint: Color,
 	plate.position = plate_pos
 	add_child(plate)
 	u.build_plate(plate)
+	u._plate_panel.theme = _fight_theme()  # BATCH LM §3 — a plate's hover takes the fight's look too
 	u.set_tint(tint)
 	u.clicked.connect(func(): _target_picked.emit(u))
 	u.refresh_bars()
@@ -2799,6 +2804,8 @@ func _hero_plate_pos(slot: int) -> Vector2:
 
 func _build_ui() -> void:
 	ui = CanvasLayer.new()
+	ui.child_entered_tree.connect(_take_fight_theme)  # BATCH LM §3 — one look for the fight
+	child_entered_tree.connect(_take_fight_theme_on)  # BATCH LM §3 — and on the strips laid on the fight itself
 	add_child(ui)
 
 	# Burger menu: run controls without leaving the battle scene.
@@ -2829,20 +2836,18 @@ func _build_ui() -> void:
 	turn_bar.add_theme_constant_override("separation", 3)
 	bar_panel.add_child(turn_bar)
 
-	# BATCH LL §1 — THE TRAY: the hero's cards face up at the foot of the screen, CARD_COLS to a row, its foot at TRAY_FOOT
-	# however many rows it takes (`_place_tray` sets the holder's band once `_show_actions` has laid the tiles).
-	_tray_holder = CenterContainer.new()
-	_tray_holder.position = Vector2(0, TRAY_FOOT - CARD_H - 2 * TRAY_PAD)
-	_tray_holder.size = Vector2(1280, CARD_H + 2 * TRAY_PAD)
-	_tray_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(_tray_holder)
+	# BATCH LM §1 — THE BAR: the hero's buttons in one row, centred, its foot at BAR_FOOT (`_show_actions` lays them; the
+	# cards' list stands up from *Abilities ▾*). LL laid the cards face up in a tray here for one batch.
+	_bar_holder = CenterContainer.new()
+	_bar_holder.position = Vector2(0, _bar_top())
+	_bar_holder.size = Vector2(1280, BAR_BTN_H + 2 * BAR_PAD)
+	_bar_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(_bar_holder)
 	action_panel = PanelContainer.new()
-	action_panel.add_theme_stylebox_override("panel", _tray_box())
-	_tray_holder.add_child(action_panel)
-	action_box = GridContainer.new()
-	action_box.columns = CARD_COLS
-	action_box.add_theme_constant_override("h_separation", int(CARD_GAP))
-	action_box.add_theme_constant_override("v_separation", int(CARD_GAP))
+	action_panel.add_theme_stylebox_override("panel", _bar_box())
+	_bar_holder.add_child(action_panel)
+	action_box = HBoxContainer.new()
+	action_box.add_theme_constant_override("separation", int(BAR_GAP))
 	action_panel.add_child(action_box)
 	action_panel.visible = false
 	_build_card_detail()
@@ -6969,11 +6974,17 @@ func _use_item(item_id: String) -> void:
 
 
 func _show_actions(u: BattleUnit) -> void:
-	# BATCH LL §1 — the old tiles leave the grid at once, so the tray is laid from its new tiles alone.
+	# BATCH LM §1 — the old buttons leave the bar at once (and the cards' list with its button), so the bar is laid from its
+	# new buttons alone.
 	for child in action_box.get_children():
 		action_box.remove_child(child)
 		child.queue_free()
+	_ability_list = null
+	_abilities_btn = null
+	_items_btn = null
+	_resolve_btn = null
 	_card_detail_hide()
+	_clear_delay_preview()
 	_target_what = ""   # BATCH LL §3 — no name outlives the turn's choice
 	called_mode = ""   # BATCH LL §2 — a Called Shot backed out of at its target forgets its spot; the next one asks again
 	_close_summon_picker()
@@ -6995,12 +7006,26 @@ func _show_actions(u: BattleUnit) -> void:
 	for i in range(1, u.abilities.size()):
 		if u.abilities[i].special not in ["summon", "call_wild"]:
 			_menu_entries.append({"ability": u.abilities[i]})
-	# BATCH LL §1 — EVERY CARD FACE UP, THROUGH ONE BUILDER. The basic attack is the first tile and keeps Q; every other card
-	# is the button `_ability_popup_button` built for the Abilities list, laid as a tile (`_card_tile`), so its gate lines,
-	# its price, its cooldown and its lit state read on the tile as they read in the list. One click casts; a target follows.
-	# (The list was a dropdown under *Abilities ▾* until LL: three clicks a cast, its text only in a tooltip.)
-	var tiles := 1
-	action_box.add_child(_card_tile(_ability_popup_button(u, basic, null, 0), u, basic, 0))
+	# BATCH LM §1 — THE BAR AGAIN, AND THE CARDS IN ITS LIST (the designer, after playing LL's tray: *"i want the battle controls
+	# returned to how they were with the drop down menus, but keep the sleek appearance, it made it easier to use the hotkeys"*).
+	# The basic attack is the bar's first button and keeps Q; every other card is a row of the list that stands straight up from
+	# *Abilities ▾* — each the button `_ability_popup_button` builds, its key first, its price after the name, its gate lines, its
+	# lit state and its press, as the list held them until LL. The list is built with the bar and lives under its button, shut
+	# until the button opens it (`_toggle_ability_list`), so a reader of the bar finds every card's button in it, open or shut.
+	# (LL laid the cards face up in a tray for one batch.)
+	action_box.add_child(_bar_button(_ability_popup_button(u, basic, null, 0), basic.display_name))
+	_abilities_btn = Button.new()
+	_abilities_btn.text = "Abilities ▾"
+	_abilities_btn.toggle_mode = true
+	_abilities_btn.disabled = _menu_entries.size() <= 1
+	_abilities_btn.pressed.connect(_toggle_ability_list)
+	action_box.add_child(_bar_button(_abilities_btn))
+	var made := _list_panel("ABILITIES", PICKER_TITLE_COLOR, _abilities_btn, LIST_KEYS)
+	_ability_list = made[0]
+	var list: VBoxContainer = made[1]
+	_abilities_btn.add_child(_ability_list)
+	_ability_list.top_level = true
+	_ability_list.visible = false
 	# BATCH HU §1 — the rows of the page this hero last showed. One page holds every row
 	# when the list fits, and then nothing below differs from the list before HU.
 	var pages := _bar_pages()
@@ -7010,16 +7035,13 @@ func _show_actions(u: BattleUnit) -> void:
 	for e_idx in range(first_row, end_row):
 		var entry: Dictionary = _menu_entries[e_idx]
 		if entry.has("summons"):
-			# The companion's tile: opens the summon picker (Tab cycles, Space picks, Esc closes).
+			# The companion's row: opens the summon picker where the list stood (Tab cycles, Space picks, Esc closes).
 			# With a beast already out it becomes the Swap (10 Mana, shared 3cd
 			# — `SWAP_COOLDOWN`; Quick Whistle shaves all three).
 			var swapping := _beasts(u).size() >= _beast_cap(u)
 			var group_btn := Button.new()
 			group_btn.text = "[%s] %s Companion ▸" % [_hotkey_name(e_idx),
 				"Swap" if swapping else "Summon"]
-			group_btn.custom_minimum_size = Vector2(184, 30)
-			group_btn.add_theme_font_size_override("font_size", 13)
-			group_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			if swapping:
 				# BATCH HB — the +1 Loyalty is Pack Bond's (`_gain_loyalty`), and every
 				# Hunter swaps since HB, so the tooltip says it only to its holder.
@@ -7031,27 +7053,24 @@ func _show_actions(u: BattleUnit) -> void:
 					group_btn.tooltip_text += "\n(Swap recovering: %d turn(s))" % \
 						u.cooldowns["Swap Companion"]
 			else:
+				# BATCH LM §4 — one verb for Space in every picker's words (LL's *Space summons* left here).
 				group_btn.tooltip_text = "Choose which companion answers the call.\n" \
-					+ "Tab cycles the options, Space summons.\n" \
+					+ "Tab cycles the options, Space picks.\n" \
 					+ ("The Pack: two companions run at once." if u.the_pack > 0 \
 					else "Only one companion at a time.")
 			group_btn.pressed.connect(_on_summon_group_pressed)
-			action_box.add_child(_card_tile(group_btn, u, null, e_idx,
-				"%s ▸" % ("Swap" if swapping else "Summon"), "%s · a companion" % _hotkey_name(e_idx)))
+			_picker_row(list, group_btn, "%s Companion" % ("Swap" if swapping else "Summon"))
 		else:
-			action_box.add_child(_card_tile(_ability_popup_button(u, entry["ability"], null, e_idx), u,
-				entry["ability"], e_idx))
-		tiles += 1
+			var ab_e: Ability = entry["ability"]
+			_picker_row(list, _ability_popup_button(u, ab_e, null, e_idx), ab_e.display_name)
 	if pages > 1:
-		for t in _bar_pager(u, page, pages):
-			action_box.add_child(t)
-			tiles += 1
-	# The bar's other doors are tiles of the same tray: the shared pouch, the heroes' Resolve, and a holder's Empower or
-	# Overdraw — each the button it was, its words in the detail box.
-	action_box.add_child(_card_tile(_build_items_menu(), u, null, -1, "Items", "Alt · the shared pouch"))
-	action_box.add_child(_card_tile(_build_resolve_menu(u), u, null, -1, "Resolve",
-		"%d of %d" % [resolve, RESOLVE_CAP], RESOLVE_COLOR))  # BATCH LB
-	tiles += 2
+		list.add_child(_bar_pager(u, page, pages))
+	# The bar's other doors: the shared pouch, the heroes' Resolve, and a holder's Empower or Overdraw — each the button it
+	# was, its words in the detail box.
+	_items_btn = _bar_button(_build_items_menu(), "Items")
+	action_box.add_child(_items_btn)
+	_resolve_btn = _bar_button(_build_resolve_menu(u), "Resolve")  # BATCH LB
+	action_box.add_child(_resolve_btn)
 	# Mercy (Holy Cleric): the Empower toggle arms the next supporting cast
 	# for +1 stack. Empowered casts forgo their perfect bonus.
 	if u.second_resource_name == "Mercy":
@@ -7061,29 +7080,22 @@ func _show_actions(u: BattleUnit) -> void:
 		# BATCH IE §4 — NO GLYPH: ✦ names a rune (ID's ruling 1, answered at IE §0.1), and this
 		# toggle is neither a rune nor a count of runes.
 		emp_btn.text = "Empower (C)"
-		emp_btn.custom_minimum_size = Vector2(112, 32)
-		emp_btn.add_theme_font_size_override("font_size", 13)
 		emp_btn.disabled = u.second_resource < 1 and u.avatar_of_mercy <= 0
 		emp_btn.tooltip_text = "Spend +1 Mercy to Empower the next\nGreater Heal / Renewal / Hymn /\nResurrection / Divine Plea. Empowered\ncasts forgo their perfect bonus.\nC toggles."
 		if u.avatar_of_mercy > 0:
 			emp_btn.tooltip_text += "\nAvatar of Mercy: it costs nothing and\nGRANTS a stack instead."
 		emp_btn.toggled.connect(func(on: bool): empower_armed = on)
-		action_box.add_child(_card_tile(emp_btn, u, null, -1, "Empower", "C · the next support cast"))
-		tiles += 1
+		action_box.add_child(_bar_button(emp_btn, "Empower"))
 	# BATCH KB — THE AMBUSHER's OVERDRAW: chosen before the card, as Empower is, so no step waits between the pick and
 	# the cast; each press asks for one more copy and wraps to none. Hovering a card shows where the turn lands.
 	if u.has_engine("ambusher"):
 		var od_btn := Button.new()
 		od_btn.text = _overdraw_face()
-		od_btn.custom_minimum_size = Vector2(132, 32)
-		od_btn.add_theme_font_size_override("font_size", 13)
 		od_btn.tooltip_text = ("Add copies of the next attack's arrow,\neach shot at its main target. Each copy\n"
 			+ "pushes the next turn further out. V adds\none, up to %d, then none. A card takes\n"
 			+ "only the copies its cap allows; the turn\nbar shows where the turn lands.") % Classes.OVERDRAW_MAX_ARROWS
 		od_btn.pressed.connect(_on_overdraw_pressed.bind(od_btn))
-		action_box.add_child(_card_tile(od_btn, u, null, -1, "Overdraw", _overdraw_foot()))
-		tiles += 1
-	_place_tray(tiles)
+		action_box.add_child(_bar_button(od_btn, "Overdraw"))
 	action_panel.visible = true
 
 
@@ -8077,10 +8089,10 @@ func _ability_usable(u: BattleUnit, ab: Ability) -> bool:
 	return true
 
 
-# One card of the hero's (the abilities popup's entry until LL): hotkey + label with cost, tooltip, preview.
+# One card of the hero's — a row of the Abilities list, or the bar's basic attack: hotkey + label with cost, tooltip, preview.
 # `key_idx` is the entry's position in _menu_entries (= its hotkey slot).
-# BATCH LL §1 — the one builder of a card's button, the tray's tile since LL (`_card_tile` lays it); `_popup` is the list's,
-# which LL retired, kept in the signature so a reader that hands one still builds the same button.
+# BATCH LM §1 — the one builder of a card's button, a row of the list again (LL laid it as a tray's tile for one batch);
+# `_popup` was the old list's own window, kept in the signature so a reader that hands one still builds the same button.
 func _ability_popup_button(u: BattleUnit, ab: Ability, _popup = null,
 		key_idx := -1) -> Button:
 	var label: String = ab.display_name
@@ -8230,41 +8242,51 @@ func _ability_popup_button(u: BattleUnit, ab: Ability, _popup = null,
 	return ab_btn
 
 
-# BATCH HU §1 — HOW MANY PAGES THE HERO's CARDS TAKE: its rows (every menu entry but the basic, the tray's first tile —
-# its own button until LL) a page's worth at a time, and never fewer than one.
+# BATCH HU §1 — HOW MANY PAGES THE ABILITIES LIST TAKES: its rows (every menu entry but the
+# basic, which is its own button) a page's worth at a time, and never fewer than one.
 func _bar_pages() -> int:
 	var rows := _menu_entries.size() - 1
 	return maxi(int(ceil(float(rows) / float(BAR_PAGE_ROWS))), 1)
 
 
-# The pager after the last card of a page: previous, the marker, next — three tiles of the tray (BATCH LL §1; a row under the
-# list until LL). Built only when the list takes more than one page (`_show_actions`), so a hero whose cards all fit never
-# sees it. Each end's arrow is dark rather than wrapping round, so the marker always says which way the rest of the list lies.
-func _bar_pager(u: BattleUnit, page: int, pages: int) -> Array:
+# The pager row under the last card of a page: previous, the marker, next. Built only when
+# the list takes more than one page (`_show_actions`), so a hero whose cards all fit never
+# sees it. Each end's arrow is dark rather than wrapping round, so the marker always says
+# which way the rest of the list lies.
+func _bar_pager(u: BattleUnit, page: int, pages: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
 	var prev := Button.new()
 	prev.text = "◂ Prev"
+	prev.custom_minimum_size = Vector2(60, PICKER_ROW_H)
+	prev.add_theme_font_size_override("font_size", 13)
+	prev.focus_mode = Control.FOCUS_NONE
 	prev.disabled = page <= 0
 	prev.tooltip_text = "The previous page of abilities."
 	prev.pressed.connect(_turn_bar_page.bind(u, -1))
-	var mark := Button.new()
+	var mark := Label.new()
 	mark.text = "%d of %d" % [page + 1, pages]
-	mark.disabled = true
-	mark.tooltip_text = "Page %d of %d. The keys keep their cards whatever page shows." % [page + 1, pages]
+	mark.custom_minimum_size = Vector2(56, PICKER_ROW_H)
+	mark.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	mark.add_theme_font_size_override("font_size", 13)
+	mark.add_theme_color_override("font_color", LOOK_QUIET)
 	var nxt := Button.new()
 	nxt.text = "Next ▸"
+	nxt.custom_minimum_size = Vector2(60, PICKER_ROW_H)
+	nxt.add_theme_font_size_override("font_size", 13)
+	nxt.focus_mode = Control.FOCUS_NONE
 	nxt.disabled = page >= pages - 1
 	nxt.tooltip_text = "The next page of abilities."
 	nxt.pressed.connect(_turn_bar_page.bind(u, 1))
-	var tiles := [_card_tile(prev, u, null, -1, "◂ Prev", "the page before"),
-		_card_tile(mark, u, null, -1, "%d of %d" % [page + 1, pages], "pages of cards"),
-		_card_tile(nxt, u, null, -1, "Next ▸", "the page after")]
-	# The marker is a reading, not a door: dark to the click, its words at full strength.
-	for c in (tiles[1] as Button).get_children():
-		(c as Control).modulate.a = 1.0
-	return tiles
+	row.add_child(prev)
+	row.add_child(mark)
+	row.add_child(nxt)
+	return row
 
 
-# Turns the tray one page (BATCH LL §1: it lies open, so there is nothing to open again). The bar is rebuilt through
+# Turns the list one page and opens it again where it stood. The bar is rebuilt through
 # `_show_actions` — the one builder — so a card on page two is the same button, with the
 # same gates, tooltip and cast, as it would be on page one.
 func _turn_bar_page(u: BattleUnit, step: int) -> void:
@@ -8272,101 +8294,40 @@ func _turn_bar_page(u: BattleUnit, step: int) -> void:
 		return
 	_bar_page[u] = clampi(int(_bar_page.get(u, 0)) + step, 0, _bar_pages() - 1)
 	_show_actions(u)
+	_open_ability_list()
 
 
-# ══ BATCH LL — THE FIGHT's MENUS: THE CARDS IN VIEW, ONE PICKER, A TARGET LINE ═════════════════════════════════════════════
+# ══ BATCH LM — THE FIGHT's MENUS: THE BAR AND ITS LISTS, IN LJ's LOOK ════════════════════════════════════════════════════════
 #
-# LJ's pattern, which the designer called perfect, brought to the screen a player sees every turn: the cards face up, the whole
-# text in a detail box on hover, one click to act, one shape for every choice, one cancel key. The tray (§1) is the action bar's
-# own panel and grid; the detail box stands above the tray's right half, the pickers (§2) above its left half, so neither covers
-# the other; the target line (§3) takes the tray's place while a target is chosen.
+# The designer played LL's tray and asked for the bar back: *"i want the battle controls returned to how they were with the drop
+# down menus, but keep the sleek appearance, it made it easier to use the hotkeys"*. So the bar is 039b106's again — the basic
+# attack, *Abilities ▾*, Items, Resolve, and Empower or Overdraw for their holders — and every list stands straight up from the
+# button that opened it: the cards from *Abilities ▾*, the pouch from Items, the calls from Resolve; a companion's call and Called
+# Shot's spot where the cards' list stands. What LL gave stays: every list is one shape (`_list_panel`: a title in capitals, one
+# line of keys, rows of one size), a row's whole text shows in the detail box beside its list, the target line names the card,
+# Esc backs out. The look is LJ's hero window, given to the whole fight by one theme (`_fight_theme`, §3).
 
 
-# One card as a tile: the button the list built — its text, its gate lines, its lit state and its press, so every reader of the
-# button finds what it always found — drawn as LJ's tiles are: its own text drawn clear under the card's name and a foot line
-# (the hotkey, the price, the cooldown), and its whole text moved off the tooltip into the detail box, read on hover
-# (`_card_text` reads it back). A tile that is not a card names itself: `name_text` and `foot`.
-func _card_tile(b: Button, u: BattleUnit, ab: Ability, key_idx: int, name_text := "", foot := "",
-		name_color := CARD_NAME_COLOR) -> Button:
-	var upgraded := false
-	if b.has_theme_color_override("font_color"):
-		name_color = b.get_theme_color("font_color")   # `_mark_upgraded`'s gold
-		upgraded = name_color == UPGRADE_GOLD
-	if ab != null:
-		# The upgrade's mark is read off the button, the two characters `_mark_upgraded` put before its text: that function
-		# stays the one line of this file that draws the glyph (ID §3, `check_id` §3a).
-		name_text = (b.text.left(2) if upgraded else "") + ("⚠ " if ab.gated else "") + ab.display_name
-		foot = _card_foot(u, ab, key_idx)
-	var detail := b.tooltip_text
-	b.set_meta("card_text", detail)
-	b.set_meta("card_name", name_text)
-	b.tooltip_text = ""
-	b.clip_text = true
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(CARD_W, CARD_H)
-	for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color",
-			"font_disabled_color"]:
-		b.add_theme_color_override(fc, Color(0, 0, 0, 0))
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		var lit: bool = state in ["pressed", "hover_pressed"]
-		var sb := _card_box(Color(0.16, 0.14, 0.09) if lit else Color(0.11, 0.1, 0.13),
-			UPGRADE_GOLD if lit else (Color(0.5, 0.47, 0.56) if state == "hover" else Color(0.27, 0.25, 0.31)))
-		if state == "focus":
-			sb.draw_center = false
-		b.add_theme_stylebox_override(state, sb)
-	# Each line parented, then sized to its font's line (IH §6; a label grows to its font's line, KM).
-	var nm := Label.new()
-	nm.text = name_text
-	nm.clip_text = true
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.add_theme_font_size_override("font_size", 12)
-	nm.add_theme_color_override("font_color", name_color)
-	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(nm)
-	nm.position = Vector2(CARD_INSET, 3)
-	nm.size = Vector2(CARD_W - 2 * CARD_INSET, 17)
-	var ft := Label.new()
-	ft.text = foot
-	ft.clip_text = true
-	ft.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ft.add_theme_font_size_override("font_size", 10)
-	ft.add_theme_color_override("font_color", CARD_FOOT_COLOR)
-	ft.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(ft)
-	ft.position = Vector2(CARD_INSET, 21)
-	ft.size = Vector2(CARD_W - 2 * CARD_INSET, 14)
-	b.set_meta("foot_label", ft)
-	if b.disabled:
-		nm.modulate.a = CARD_DARK_ALPHA
-		ft.modulate.a = CARD_DARK_ALPHA
-	b.mouse_entered.connect(_card_detail_show.bind(name_text, detail))
-	b.mouse_exited.connect(_card_detail_hide)
+# One button of the bar, in the bar's size: its words moved off the tooltip (which Godot draws without wrapping) into the detail
+# box, read on hover above the bar (or beside the open list while one stands); `head` names it there. No focus, so a Space meant for a skill check never presses it.
+func _bar_button(b: Button, head := "") -> Button:
+	b.custom_minimum_size = Vector2(0, BAR_BTN_H)
+	b.add_theme_font_size_override("font_size", 13)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.focus_mode = Control.FOCUS_NONE
+	if head != "" and b.tooltip_text != "":
+		var words := b.tooltip_text
+		b.set_meta("card_text", words)
+		b.set_meta("card_name", head)
+		b.tooltip_text = ""
+		b.mouse_entered.connect(_card_detail_show.bind(head, words, b))
+		b.mouse_exited.connect(_card_detail_hide)
 	return b
 
 
-# A card's foot line: its hotkey, the price the door charges (`_eff_cost`, as the list's label printed it since IO §4) and the
-# turns its cooldown has left — what the list's label carried after the name.
-func _card_foot(u: BattleUnit, ab: Ability, key_idx: int) -> String:
-	var bits := PackedStringArray()
-	var hk := _hotkey_name(key_idx)
-	if hk != "":
-		bits.append(hk)
-	if ab.cost > 0:
-		bits.append("%d %s" % [_eff_cost(u, ab), u.resource_name])
-	elif ab.faith_cost > 0:
-		bits.append("%d %s" % [ab.faith_cost, u.second_resource_name])
-	if u.cooldown_left(ab) > 0:
-		bits.append("CD %d" % u.cooldown_left(ab))
-	return " · ".join(bits)
-
-
-# The whole text a tile or a picker row holds: the detail box's words, or a tooltip where a button keeps one.
+# The whole text a bar button or a list row holds: the detail box's words, or a tooltip where a button keeps one.
 func _card_text(c: Control) -> String:
 	return String(c.get_meta("card_text", c.tooltip_text))
-
-
-func _overdraw_foot() -> String:
-	return "V · +%d %s" % [overdraw_armed, "arrow" if overdraw_armed == 1 else "arrows"]
 
 
 func _card_box(bg: Color, border: Color) -> StyleBoxFlat:
@@ -8374,48 +8335,210 @@ func _card_box(bg: Color, border: Color) -> StyleBoxFlat:
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(5)
-	sb.content_margin_left = CARD_INSET
-	sb.content_margin_right = CARD_INSET
+	sb.set_corner_radius_all(LOOK_CORNER)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
 	sb.content_margin_top = 3
 	sb.content_margin_bottom = 3
 	return sb
 
 
-# The tray's, the pickers' and the target line's panel: opaque, so nothing of the field reads through a card's words.
-func _tray_box() -> StyleBoxFlat:
+# The bar's, the lists' and the target line's panel: opaque, so nothing of the field reads through a card's words.
+func _bar_box() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.055, 0.075, 0.96)
-	sb.border_color = Color(0.24, 0.22, 0.28)
+	sb.bg_color = LOOK_PANEL
+	sb.border_color = LOOK_PANEL_EDGE
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(TRAY_PAD)
+	sb.set_corner_radius_all(LOOK_CORNER)
+	sb.set_content_margin_all(BAR_PAD)
 	return sb
 
 
-# The tray's band for `tiles` tiles: at most CARD_COLS to a row, the rows balanced, centred, its foot at TRAY_FOOT, as tall as
-# its rows.
-func _place_tray(tiles: int) -> void:
-	var rows := maxi(int(ceil(float(tiles) / CARD_COLS)), 1)
-	var cols := clampi(int(ceil(float(tiles) / rows)), 1, CARD_COLS)
-	action_box.columns = cols   # BATCH LL §1 — the rows balanced: eight tiles lie four and four, not seven and one
-	var w := cols * CARD_W + (cols - 1) * CARD_GAP + 2 * TRAY_PAD
-	var h := rows * CARD_H + (rows - 1) * CARD_GAP + 2 * TRAY_PAD
-	_tray_rect = Rect2((1280.0 - w) / 2.0, TRAY_FOOT - h, w, h)
-	if _tray_holder != null and is_instance_valid(_tray_holder):
-		_tray_holder.position = Vector2(0, _tray_rect.position.y)
-		_tray_holder.size = Vector2(1280, h)
+# The top of the bar: the lists and the detail box stand on it.
+func _bar_top() -> float:
+	return BAR_FOOT - BAR_BTN_H - 2 * BAR_PAD
 
 
-# The top of the tray as last laid (one row's band before the first lay): the pickers and the detail box stand on it.
-func _tray_top() -> float:
-	if _tray_rect.size.y > 0.0:
-		return _tray_rect.position.y
-	return TRAY_FOOT - CARD_H - 2 * TRAY_PAD
+# §1 — THE CARDS' LIST: *Abilities ▾* opens it and shuts it; opening it shuts any picker, as every picker shuts the others.
+func _toggle_ability_list() -> void:
+	if _ability_list != null and is_instance_valid(_ability_list) and _ability_list.visible:
+		_close_ability_list()
+		return
+	_open_ability_list()
 
 
-# The detail box: hidden until a tile or a picker row is pointed at, then the card's name and its whole text, above the tray's
-# right half. It takes no clicks, so it never stands between the pointer and a card.
+func _open_ability_list() -> void:
+	if _ability_list == null or not is_instance_valid(_ability_list) or not action_panel.visible:
+		return
+	_close_summon_picker()
+	_close_item_picker()
+	_close_resolve_picker()
+	_close_called_picker()
+	_ability_list.visible = true
+	_place_list(_ability_list, _abilities_btn)
+	if _abilities_btn != null and is_instance_valid(_abilities_btn):
+		_abilities_btn.set_pressed_no_signal(true)
+
+
+# Shuts the list (a card cast, a picker opened, Esc, the bar laid again); its button lit only while it stands.
+func _close_ability_list() -> void:
+	if _ability_list != null and is_instance_valid(_ability_list) and _ability_list.visible:
+		_ability_list.visible = false
+		_card_detail_hide()
+		_clear_delay_preview()
+	if _abilities_btn != null and is_instance_valid(_abilities_btn):
+		_abilities_btn.set_pressed_no_signal(false)
+
+
+# ONE SHAPE FOR EVERY LIST: a title in capitals, one line of keys, then the rows. Placed straight up from `anchor` each time
+# its size, its showing or its button's place settles (`_place_list`). Returns [the panel, the rows' box]; the caller parents it.
+func _list_panel(title_text: String, title_color: Color, anchor: Control, keys_text: String) -> Array:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _bar_box())
+	p.custom_minimum_size = Vector2(PICKER_W, 0)
+	p.set_meta("fight_picker", title_text)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	p.add_child(box)
+	var title := Label.new()
+	title.text = title_text
+	title.add_theme_font_size_override("font_size", 12)
+	title.add_theme_color_override("font_color", title_color)
+	box.add_child(title)
+	var keys := Label.new()
+	keys.text = keys_text
+	keys.add_theme_font_size_override("font_size", 10)
+	keys.add_theme_color_override("font_color", LOOK_QUIET)
+	box.add_child(keys)
+	var place := func() -> void:
+		_place_list(p, anchor)
+	p.resized.connect(place)
+	p.visibility_changed.connect(place)
+	if anchor != null:
+		anchor.item_rect_changed.connect(place)
+	return [p, box]
+
+
+# A list's place: its left edge at its button's, kept on the screen, its foot `LIST_GAP` above the bar. A list with no button
+# to stand on (none drawn yet) stands centred above the bar.
+func _place_list(p: Control, anchor: Control) -> void:
+	if p == null or not is_instance_valid(p) or not p.is_inside_tree():
+		return
+	var x := (1280.0 - p.size.x) / 2.0
+	if anchor != null and is_instance_valid(anchor) and anchor.is_inside_tree():
+		x = clampf(anchor.global_position.x, LIST_EDGE, 1280.0 - LIST_EDGE - p.size.x)
+	p.global_position = Vector2(x, maxf(0.0, _bar_top() - LIST_GAP - p.size.y))
+
+
+# The list standing now, if any — the detail box stands beside it.
+func _open_list() -> Control:
+	for p in [_called_picker, _summon_picker, _item_picker, _resolve_picker, _ability_list]:
+		if p != null and is_instance_valid(p) and (p as Control).is_visible_in_tree():
+			return p
+	return null
+
+
+# Where the detail box stands: beside the open list — on its right while it clears the warband's plates, else on its left while
+# it clears the heroes', else above it, else on its right kept on the screen — or, for a bar button, above the bar at the
+# button's left edge.
+func _detail_spot(w: float, h: float, near: Control) -> Vector2:
+	var list := _open_list()
+	if list != null:
+		var r := list.get_global_rect()
+		var right := r.end.x + LIST_GAP
+		var left := r.position.x - LIST_GAP - w
+		var foot := clampf(r.end.y - h, 0.0, 720.0 - h)
+		if right + w <= ENEMY_PLATE_X - LIST_GAP:
+			return Vector2(right, foot)
+		if left >= HERO_PLATE_X + BattleUnit.PLATE_W + LIST_GAP:
+			return Vector2(left, foot)
+		if r.position.y - LIST_GAP - h >= DETAIL_TOP_MIN:
+			return Vector2(clampf(r.position.x, LIST_EDGE, 1280.0 - LIST_EDGE - w), r.position.y - LIST_GAP - h)
+		return Vector2(clampf(right, LIST_EDGE, 1280.0 - LIST_EDGE - w), foot)
+	var x := (1280.0 - w) / 2.0
+	if near != null and is_instance_valid(near) and near.is_inside_tree():
+		x = clampf(near.global_position.x, LIST_EDGE, 1280.0 - LIST_EDGE - w)
+	return Vector2(x, maxf(0.0, _bar_top() - LIST_GAP - h))
+
+
+# §3 — ONE LOOK FOR THE FIGHT (the designer: *"make the UI on the battle screen ... look sleek and clean like you did for the
+# nameplate menus"*): LJ's hero window — a dark fill, a one-pixel edge, corners rounded `LOOK_CORNER`, gold for what is chosen —
+# built once as a theme and given to every Control laid on the fight's screen (`_take_fight_theme`), to every Control laid on
+# the fight's own strips (`_take_fight_theme_on`: the Resolve and Malice columns, the combo row, the crest and bargain strips,
+# the plates) and to every plate's panel, so a button or a panel nobody styled by hand, and every tooltip they show, takes it.
+# A hand-set style still wins. Its margins on buttons and panels are Godot's own, so nothing laid out moves; a tooltip's box
+# has its own (8 at the sides, 6 above and below).
+var _the_fight_theme: Theme = null
+
+
+func _fight_theme() -> Theme:
+	if _the_fight_theme != null:
+		return _the_fight_theme
+	var t := Theme.new()
+	t.set_stylebox("normal", "Button", _look_box(LOOK_FILL, LOOK_EDGE, 4))
+	t.set_stylebox("hover", "Button", _look_box(LOOK_FILL_HOVER, LOOK_EDGE_HOVER, 4))
+	t.set_stylebox("pressed", "Button", _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4))
+	t.set_stylebox("hover_pressed", "Button", _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4))
+	t.set_stylebox("disabled", "Button", _look_box(LOOK_FILL_DARK, LOOK_EDGE_DARK, 4))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_color("font_color", "Button", LOOK_TEXT)
+	t.set_color("font_hover_color", "Button", LOOK_TEXT_HOVER)
+	t.set_color("font_focus_color", "Button", LOOK_TEXT)
+	t.set_color("font_pressed_color", "Button", UPGRADE_GOLD)
+	t.set_color("font_hover_pressed_color", "Button", UPGRADE_GOLD)
+	t.set_color("font_disabled_color", "Button", LOOK_TEXT_DARK)
+	# A check box is a Button to the theme's lookup: it keeps a bare ground, as Godot draws it, and the look's words.
+	for kind in ["CheckBox", "CheckButton"]:
+		for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+			var bare := StyleBoxEmpty.new()
+			bare.set_content_margin_all(4)
+			t.set_stylebox(state, kind, bare)
+	for kind in ["PanelContainer", "Panel"]:
+		t.set_stylebox("panel", kind, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0))
+	t.set_stylebox("panel", "PopupMenu", _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 4))
+	t.set_stylebox("hover", "PopupMenu", _look_box(LOOK_FILL_LIT, LOOK_EDGE_HOVER, 4))
+	t.set_color("font_color", "PopupMenu", LOOK_TEXT)
+	t.set_color("font_hover_color", "PopupMenu", UPGRADE_GOLD)
+	var tip := _look_box(LOOK_TIP, LOOK_EDGE_HOVER, 8)
+	tip.content_margin_top = 6
+	tip.content_margin_bottom = 6
+	t.set_stylebox("panel", "TooltipPanel", tip)
+	t.set_color("font_color", "TooltipLabel", LOOK_TEXT)
+	_the_fight_theme = t
+	return t
+
+
+func _look_box(bg: Color, border: Color, margin: int) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(LOOK_CORNER)
+	sb.set_content_margin_all(margin)
+	return sb
+
+
+# Every Control laid straight on the fight's screen takes the look, and its children with it (a theme passes down to them).
+func _take_fight_theme(n: Node) -> void:
+	if n is Control and (n as Control).theme == null:
+		(n as Control).theme = _fight_theme()
+
+
+# THE STRIPS TOO (the close-read's first finding). The Resolve and Malice columns, the combo row, the crest and bargain strips
+# and the plates are `Node2D`s laid on the fight itself, not on `ui`, and a theme does not pass down through a `Node2D`: so a
+# Control laid straight on the fight, or on a `Node2D` laid on it, takes the look here, and its tooltip with it. A unit's own
+# body is left as it is.
+func _take_fight_theme_on(n: Node) -> void:
+	if n is BattleUnit:
+		return
+	if n is Control:
+		_take_fight_theme(n)
+	elif n is Node2D and not n.child_entered_tree.is_connected(_take_fight_theme):
+		n.child_entered_tree.connect(_take_fight_theme)
+
+
+# The detail box: hidden until a bar button or a list's row is pointed at, then its name and its whole text, beside the open
+# list or above the button (`_detail_spot`). It takes no clicks, so it never stands between the pointer and a card.
 func _build_card_detail() -> void:
 	_card_detail = Panel.new()
 	_card_detail.add_theme_stylebox_override("panel", _card_box(Color(0.09, 0.08, 0.11, 0.97), Color(0.38, 0.35, 0.44)))
@@ -8437,7 +8560,7 @@ func _build_card_detail() -> void:
 	_card_detail.add_child(_card_detail_body)
 
 
-func _card_detail_show(head: String, body: String) -> void:
+func _card_detail_show(head: String, body: String, near: Control = null) -> void:
 	if _card_detail == null or not is_instance_valid(_card_detail):
 		return
 	var hh := _detail_lines_h(_card_detail_head, head)
@@ -8447,7 +8570,7 @@ func _card_detail_show(head: String, body: String) -> void:
 	_card_detail_body.size = Vector2(DETAIL_TEXT_W, bh)
 	var h := 2 * DETAIL_PAD + hh + 6 + bh
 	_card_detail.size = Vector2(DETAIL_TEXT_W + 2 * DETAIL_PAD, h)
-	_card_detail.position = Vector2(DETAIL_X, maxf(0.0, _tray_top() - DETAIL_GAP - h))
+	_card_detail.position = _detail_spot(_card_detail.size.x, h, near)
 	ui.move_child(_card_detail, -1)
 	_card_detail.visible = true
 
@@ -8467,55 +8590,36 @@ func _card_detail_hide() -> void:
 		_card_detail.visible = false
 
 
-# A picker row the keys moved to: its words in the detail box, as the pointer's would be.
+# A list's row the keys moved to: its words in the detail box, as the pointer's would be.
 func _card_detail_for(b: Control) -> void:
 	if b != null and is_instance_valid(b):
 		_card_detail_show(String(b.get_meta("card_name", b.get("text"))), _card_text(b))
 
 
-# §2 — ONE PICKER: the panel every choice in a fight opens — the pouch, a Resolve call, a companion's call, Called Shot's spot —
-# at one place, the tray's left half, its foot on the tray's top, in one shape: a title in capitals, the one line of keys, the
-# rows at one size. Returns [the panel, the rows' box].
-func _picker_panel(title_text: String, title_color := PICKER_TITLE_COLOR) -> Array:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _tray_box())
-	p.custom_minimum_size = Vector2(PICKER_W, 0)
-	p.set_meta("fight_picker", title_text)
-	ui.add_child(p)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	p.add_child(box)
-	var title := Label.new()
-	title.text = title_text
-	title.add_theme_font_size_override("font_size", 12)
-	title.add_theme_color_override("font_color", title_color)
-	box.add_child(title)
-	var keys := Label.new()
-	keys.text = PICKER_KEYS
-	keys.add_theme_font_size_override("font_size", 10)
-	keys.add_theme_color_override("font_color", CARD_FOOT_COLOR)
-	box.add_child(keys)
-	# Its foot stays on the tray's top whatever its rows: placed again each time its size settles.
-	var place := func() -> void:
-		if is_instance_valid(p):
-			p.position = Vector2(PICKER_RIGHT - p.size.x, _tray_top() - DETAIL_GAP - p.size.y)
-	p.resized.connect(place)
-	place.call()
-	return [p, box]
+# §2 — ONE PICKER SHAPE: the panel every choice in a fight opens — the pouch, a Resolve call, a companion's call, Called Shot's
+# spot — is `_list_panel`'s, standing straight up from the bar's button that opened it (BATCH LM §1: one place for the four, the
+# tray's left half, in LL). Returns [the panel, the rows' box].
+func _picker_panel(title_text: String, title_color := PICKER_TITLE_COLOR, anchor: Control = null) -> Array:
+	var made := _list_panel(title_text, title_color, anchor, PICKER_KEYS)
+	ui.add_child(made[0])
+	_place_list(made[0], anchor)
+	return made
 
 
-# One row of a picker: the button its picker built (its text, its lit state, its press), at the one size, its words moved off
-# the tooltip into the detail box.
-func _picker_row(box: VBoxContainer, b: Button) -> Button:
+# One row of a list: the button its list built (its text, its lit state, its press), at the one size, its words moved off
+# the tooltip into the detail box, named there by `head` (its own text when none is given).
+func _picker_row(box: VBoxContainer, b: Button, head := "") -> Button:
 	var words := b.tooltip_text
+	if head == "":
+		head = b.text
 	b.set_meta("card_text", words)
-	b.set_meta("card_name", b.text)
+	b.set_meta("card_name", head)
 	b.tooltip_text = ""
 	b.custom_minimum_size = Vector2(PICKER_ROW_W, PICKER_ROW_H)
 	b.add_theme_font_size_override("font_size", 13)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.focus_mode = Control.FOCUS_NONE  # highlight is drawn, not focus-based
-	b.mouse_entered.connect(_card_detail_show.bind(b.text, words))
+	b.mouse_entered.connect(_card_detail_show.bind(head, words))
 	b.mouse_exited.connect(_card_detail_hide)
 	box.add_child(b)
 	return b
@@ -8536,28 +8640,42 @@ func _cycle_rows(btns: Array, idx: int) -> int:
 	return idx
 
 
-const CARD_W := 118.0
-const CARD_H := 40.0
-const CARD_GAP := 4.0
-const CARD_COLS := 7   # BATCH LL §1 — a row of seven (862 wide) clears the hero and enemy plates' columns; eight ran under both
-const CARD_INSET := 6.0
-const CARD_DARK_ALPHA := 0.45
-const CARD_NAME_COLOR := Color(0.93, 0.9, 0.82)
-const CARD_FOOT_COLOR := Color(0.64, 0.62, 0.58)
-const TRAY_PAD := 6.0
-const TRAY_FOOT := 712.0
-const DETAIL_X := 648.0
-const DETAIL_GAP := 8.0
+const BAR_BTN_H := 34.0     # BATCH LM §1 — a bar button's height
+const BAR_PAD := 6.0        # the bar's panel inset
+const BAR_GAP := 4.0        # between the bar's buttons
+const BAR_FOOT := 712.0     # the bar's foot (LL's tray's)
+const LIST_GAP := 6.0       # between a list and the bar under it, and between a list and the detail box beside it
+const LIST_EDGE := 8.0      # no list or detail box comes nearer the screen's edge
+const LIST_KEYS := "Press a card's key, or click it · Esc closes"
+const DETAIL_TOP_MIN := 96.0  # the detail box never rises over the turn strip (its foot ~88)
 const DETAIL_PAD := 10.0
-const DETAIL_TEXT_W := 316.0
-const PICKER_RIGHT := 632.0
+const DETAIL_TEXT_W := 300.0
 const PICKER_W := 280.0
 const PICKER_ROW_W := 256.0
 const PICKER_ROW_H := 30.0
 const PICKER_TITLE_COLOR := Color(0.85, 0.80, 0.68)
 const PICKER_KEYS := "Tab cycles · Space picks · Esc closes"
-var _tray_holder: CenterContainer = null
-var _tray_rect := Rect2()
+# BATCH LM §3 — THE LOOK, LJ's hero window's: the dark fill, the quiet edge, the corner, gold for what is chosen (`UPGRADE_GOLD`).
+const LOOK_CORNER := 6
+const LOOK_PANEL := Color(0.06, 0.055, 0.075, 0.94)
+const LOOK_PANEL_EDGE := Color(0.24, 0.22, 0.28)
+const LOOK_FILL := Color(0.11, 0.10, 0.13, 0.96)
+const LOOK_EDGE := Color(0.30, 0.28, 0.35)
+const LOOK_FILL_HOVER := Color(0.14, 0.13, 0.17, 0.97)
+const LOOK_EDGE_HOVER := Color(0.52, 0.49, 0.58)
+const LOOK_FILL_LIT := Color(0.17, 0.15, 0.09, 0.97)
+const LOOK_FILL_DARK := Color(0.08, 0.075, 0.09, 0.90)
+const LOOK_EDGE_DARK := Color(0.20, 0.19, 0.23)
+const LOOK_TIP := Color(0.08, 0.075, 0.10, 0.97)
+const LOOK_TEXT := Color(0.93, 0.90, 0.82)
+const LOOK_TEXT_HOVER := Color(1.0, 0.96, 0.86)
+const LOOK_TEXT_DARK := Color(0.50, 0.48, 0.46)
+const LOOK_QUIET := Color(0.64, 0.62, 0.58)
+var _bar_holder: CenterContainer = null
+var _abilities_btn: Button = null    # BATCH LM §1 — the bar's *Abilities ▾*; the cards' list, a companion's call and Called Shot's spot stand on it
+var _items_btn: Button = null        # the bar's Items; the pouch stands on it
+var _resolve_btn: Button = null      # the bar's Resolve; the calls stand on it
+var _ability_list: PanelContainer = null
 var _card_detail: Panel = null
 var _card_detail_head: Label = null
 var _card_detail_body: Label = null
@@ -8648,9 +8766,10 @@ func _swap_choice(u: BattleUnit, call: Ability) -> Ability:
 # card. **The swap is unchanged**: at capacity the picker offers the same three
 # swap clones at the same price, one per companion the hero can call.
 func _open_summon_picker(u: BattleUnit) -> void:
+	_close_ability_list()  # BATCH LM §1 — the call stands where the cards' list stood
 	_close_summon_picker()
 	_close_resolve_picker()  # BATCH LB — one picker at a time
-	_close_item_picker()  # BATCH LL §2 — the four stand at one place: one open at a time
+	_close_item_picker()  # BATCH LL §2 — one open at a time (each over its own button since LM §1)
 	_close_called_picker()
 	# At beast capacity the picker offers SWAPS instead: cheap, quick
 	# clones that share one "Swap Companion" cooldown (set in _do_summon).
@@ -8675,7 +8794,7 @@ func _open_summon_picker(u: BattleUnit) -> void:
 	if _summon_opts.is_empty():
 		return
 	# BATCH LL §2 — the one picker's panel and rows (`_picker_panel`, `_picker_row`).
-	var made := _picker_panel("SWAP A COMPANION" if swapping else "SUMMON A COMPANION")
+	var made := _picker_panel("SWAP A COMPANION" if swapping else "SUMMON A COMPANION", PICKER_TITLE_COLOR, _abilities_btn)
 	_summon_picker = made[0]
 	var box: VBoxContainer = made[1]
 	_summon_btns = []
@@ -8740,7 +8859,7 @@ var _preview_locked := false
 var second_target: BattleUnit = null  # choose_two abilities (Shrapnel)
 var called_mode := ""  # Called Shot's chosen spot ("sunder"/"break"/"exposed")
 var third_target: BattleUnit = null   # choose_three abilities (Hex of Ruin)
-# BATCH HU §1 — the page each hero's cards last showed (the Abilities list until LL, the tray since), kept for the fight, so a
+# BATCH HU §1 — the page each hero's cards last showed (the Abilities list; LL's tray for one batch), kept for the fight, so a
 # hero who turned to page two finds it there on his next turn. Keyed by the unit.
 var _bar_page := {}
 # Hotkey slots for the current hero: {"ability": Ability} or {"summons": [...]}.
@@ -8761,6 +8880,7 @@ func _clear_delay_preview() -> void:
 
 
 func _on_ability_button(ab: Ability) -> void:
+	_close_ability_list()  # BATCH LM §1 — a card cast, by click or key, shuts the list
 	_close_summon_picker()
 	_close_item_picker()
 	_close_resolve_picker()
@@ -8785,12 +8905,13 @@ var _called_ab: Ability = null
 
 
 func _open_called_picker(ab: Ability) -> void:
-	_close_summon_picker()  # BATCH LL §2 — the four stand at one place: one open at a time
+	_close_ability_list()  # BATCH LM §1 — the spot stands where the cards' list stood
+	_close_summon_picker()  # BATCH LL §2 — one open at a time (each over its own button since LM §1)
 	_close_item_picker()
 	_close_resolve_picker()
 	_close_called_picker()
 	# BATCH LL §2 — the one picker's panel and rows (`_picker_panel`, `_picker_row`).
-	var made := _picker_panel("CALLED SHOT — PICK YOUR SPOT")
+	var made := _picker_panel("CALLED SHOT — PICK YOUR SPOT", PICKER_TITLE_COLOR, _abilities_btn)
 	_called_picker = made[0]
 	var box: VBoxContainer = made[1]
 	_called_ab = ab
@@ -9040,7 +9161,7 @@ func _ability_tooltip(u: BattleUnit, ab: Ability) -> String:
 		tip += "\n%s" % Classes.GATED_TELL
 	# BATCH CO §3 — A GREYED BUTTON WITH NO REASON IS A BUG FROM THE PLAYER'S
 	# SIDE. It sits in the tooltip rather than in the per-ability chain below
-	# because this is the ONE site every surface reads — the tray's card (the ability popup until LL), the
+	# because this is the ONE site every surface reads — the list's card (LL's tray tile for one batch), the
 	# basic-attack button and the draft card all come through here — and §4's
 	# whole point is that there is one answer rather than one string per card.
 	if _recast_refused(u, ab):
@@ -9112,12 +9233,13 @@ var _item_idx := -1
 func _open_item_picker() -> void:
 	if current_hero == null or not action_panel.visible or item_used:
 		return
+	_close_ability_list()  # BATCH LM §1 — one list stands at a time
 	_close_summon_picker()
-	_close_resolve_picker()  # BATCH LB — the two pickers stand at one place
-	_close_called_picker()  # BATCH LL §2 — the four stand at one place: one open at a time
+	_close_resolve_picker()  # BATCH LB — one picker open at a time (each over its own button since LM §1)
+	_close_called_picker()  # BATCH LL §2 — one open at a time (each over its own button since LM §1)
 	_close_item_picker()
 	# BATCH LL §2 — the one picker's panel and rows (`_picker_panel`, `_picker_row`).
-	var made := _picker_panel("ITEMS — USING ONE DOES NOT END THE TURN")
+	var made := _picker_panel("ITEMS — USING ONE DOES NOT END THE TURN", PICKER_TITLE_COLOR, _items_btn)
 	_item_picker = made[0]
 	var box: VBoxContainer = made[1]
 	_item_btns = []
@@ -9221,7 +9343,7 @@ func _pick_target(pool: Array, refusals := {}) -> BattleUnit:
 	# Tab cycles through the pool, Space/Enter confirms (see _input).
 	_kb_pool = pool
 	_kb_idx = -1
-	# BATCH LL §3 — THE TARGET LINE, where the tray stood (it hides while a target is chosen): what the click is for — the
+	# BATCH LL §3 — THE TARGET LINE, where the bar stood (it hides while a target is chosen): what the click is for — the
 	# card, the item or the call that asked (`_target_what`) — the keys, and Cancel under them.
 	_card_detail_hide()
 	var line := _target_line()
@@ -9240,11 +9362,11 @@ func _pick_target(pool: Array, refusals := {}) -> BattleUnit:
 	return chosen
 
 
-# The target line's panel — *POWERSHOT — CHOOSE A TARGET* in capitals, the keys, Cancel — its foot at the tray's foot.
+# The target line's panel — *POWERSHOT — CHOOSE A TARGET* in capitals, the keys, Cancel — its foot at the bar's foot.
 # Returns [the panel, the Cancel button].
 func _target_line() -> Array:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _tray_box())
+	p.add_theme_stylebox_override("panel", _bar_box())
 	p.set_meta("target_line", true)
 	ui.add_child(p)
 	var box := VBoxContainer.new()
@@ -9260,7 +9382,7 @@ func _target_line() -> Array:
 	keys.text = TARGET_KEYS
 	keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	keys.add_theme_font_size_override("font_size", 10)
-	keys.add_theme_color_override("font_color", CARD_FOOT_COLOR)
+	keys.add_theme_color_override("font_color", LOOK_QUIET)
 	box.add_child(keys)
 	var cancel := Button.new()
 	cancel.text = "✕ Cancel (Esc)"
@@ -9270,7 +9392,7 @@ func _target_line() -> Array:
 	box.add_child(cancel)
 	var place := func() -> void:
 		if is_instance_valid(p):
-			p.position = Vector2((1280.0 - p.size.x) / 2.0, TRAY_FOOT - p.size.y)
+			p.position = Vector2((1280.0 - p.size.x) / 2.0, BAR_FOOT - p.size.y)
 	p.resized.connect(place)
 	place.call()
 	return [p, cancel]
@@ -10829,7 +10951,7 @@ func _draw_malice_strip() -> void:
 func _malice_head_box() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.07, 0.04, 0.06, 0.88)
-	sb.set_corner_radius_all(3)
+	sb.set_corner_radius_all(4)   # BATCH LM §3 — the look's corner at a row's size (3 until LM)
 	sb.content_margin_left = 3
 	sb.content_margin_right = 3
 	return sb
@@ -30665,8 +30787,6 @@ func _on_overdraw_pressed(btn: Button) -> void:
 	overdraw_armed = (overdraw_armed + 1) % (Classes.OVERDRAW_MAX_ARROWS + 1)
 	if is_instance_valid(btn):
 		btn.text = _overdraw_face()
-		if btn.has_meta("foot_label"):   # BATCH LL §1 — the tile's foot reads the count
-			(btn.get_meta("foot_label") as Label).text = _overdraw_foot()
 
 
 # THE BOT's POLICY (an instrument's choice, not a rule): copies only to finish the main target before it acts again —
@@ -31396,6 +31516,11 @@ func _input(event: InputEvent) -> void:
 		# or targeting. BATCH LL §4 — Esc as on every other screen, and every label says so; X, the fight's key until LL,
 		# still works, so the hand that learned it is not broken.
 		if event.keycode == KEY_X or event.is_action_pressed("ui_cancel"):
+			# BATCH LM §1 — the cards' list shuts by the same key as every picker.
+			if _ability_list != null and is_instance_valid(_ability_list) and _ability_list.visible:
+				_close_ability_list()
+				get_viewport().set_input_as_handled()
+				return
 			if _called_picker != null:
 				_close_called_picker()
 				_card_detail_hide()
@@ -31484,8 +31609,8 @@ func _input(event: InputEvent) -> void:
 		_grade_skill_check()
 
 
-# Tab: cycles whichever picker is open; cycles targets while picking one. (It toggled the Abilities list until LL; the
-# cards lie open now, so there is nothing for it to open.)
+# Tab: cycles whichever picker is open; cycles targets while picking one; else opens and shuts the cards' list, as it did
+# until LL (BATCH LM §1 — the dropdown back as it was; LL's tray had nothing for it to open).
 func _on_tab_pressed() -> void:
 	get_viewport().set_input_as_handled()
 	if _item_picker != null:
@@ -31498,6 +31623,8 @@ func _on_tab_pressed() -> void:
 		_cycle_called()
 	elif not _kb_pool.is_empty():
 		_cycle_kb_target()
+	elif action_panel.visible:
+		_toggle_ability_list()
 
 
 # BATCH LL §4 — the ☰ menu's open window closed by its own way back; false when none is open. The once-ever orientation
@@ -35344,12 +35471,13 @@ var _resolve_picker: PanelContainer = null
 func _open_resolve_picker() -> void:
 	if current_hero == null or not action_panel.visible or resolve_used:
 		return
+	_close_ability_list()  # BATCH LM §1 — one list stands at a time
 	_close_summon_picker()
 	_close_item_picker()
 	_close_resolve_picker()
-	_close_called_picker()  # BATCH LL §2 — the four stand at one place: one open at a time
+	_close_called_picker()  # BATCH LL §2 — one open at a time (each over its own button since LM §1)
 	# BATCH LL §2 — the one picker's panel and rows (`_picker_panel`, `_picker_row`).
-	var made := _picker_panel("RESOLVE %d OF %d — ONE CALL A TURN" % [resolve, RESOLVE_CAP], RESOLVE_COLOR)
+	var made := _picker_panel("RESOLVE %d OF %d — ONE CALL A TURN" % [resolve, RESOLVE_CAP], RESOLVE_COLOR, _resolve_btn)
 	_resolve_picker = made[0]
 	var box: VBoxContainer = made[1]
 	for move in RESOLVE_MOVES:
@@ -35401,18 +35529,19 @@ var _resolve_btns: Array = []
 var _resolve_idx := -1
 
 
-# ---------- the bar above the heroes' plates ----------
+# ---------- the column behind the heroes' plates ----------
 #
 # **A pool the player cannot see is a pool the player cannot plan with.** Resolve is the heroes', not a hero's, so it stands on no
-# plate: RESOLVE and its count on a row, its bar under it filling from the left, above the heroes' plates at the left edge —
-# under the turn strip and the forfeit line, above the crest strip (`PLATE_TOP` less its 16). Its hover is the rule, every figure
-# off its constant. A sim draws nothing.
-const RESOLVE_HEAD_Y := 112.0
+# plate. BATCH LM §2 (the designer: *"move the reslove bar to be behind the heros nameplates in batter to mirror the malice bar"*)
+# — it is Malice's mirror: a column at the screen's left edge, behind the heroes' plates (they face right) and as tall as the four
+# heroes' stack (never shorter than `MALICE_BAR_MIN_H`), its fill rising from the foot; RESOLVE and its count on one row above
+# it, over the crest strip. The heroes' plates stand a column's width in from the edge to make the room (`HERO_PLATE_X`), as the
+# warband's do (KI §1). A row and a bar above the plates from LB until LM. Its hover is the rule, every figure off its constant.
+# A sim draws nothing.
+const RESOLVE_BAR_X := 8.0
 const RESOLVE_HEAD_H := 17.0      # a font-12 line
-const RESOLVE_BAR_Y := RESOLVE_HEAD_Y + RESOLVE_HEAD_H + 2.0
-const RESOLVE_BAR_H := 14.0
-const RESOLVE_BAR_W := BattleUnit.PLATE_W
-const RESOLVE_BAR_INSET := 2.0
+const RESOLVE_HEAD_Y := PLATE_TOP - 16.0 - 2.0 - RESOLVE_HEAD_H   # its foot 2 above the crest strip (`PLATE_TOP` less its 16)
+const RESOLVE_BAR_INSET := MALICE_BAR_INSET
 const RESOLVE_COLOR := Color(0.96, 0.78, 0.30)
 const RESOLVE_FRAME_COLOR := Color(0.58, 0.45, 0.16)
 var _resolve_strip: Node2D = null
@@ -35424,6 +35553,18 @@ var _resolve_head_hover: Control = null
 var _resolve_drawn := -1
 
 
+# The four heroes' stack, top and foot: the first plate's top to the last hero's plate's foot (a companion's plate, called
+# later, stands under it and is no hero).
+func _hero_stack_span() -> Vector2:
+	var top := PLATE_TOP
+	var foot := top
+	for i in heroes.size():
+		var h := heroes[i] as BattleUnit
+		if h != null and is_instance_valid(h):
+			foot = maxf(foot, _hero_plate_pos(i).y + h.plate_height())
+	return Vector2(top, foot)
+
+
 func _draw_resolve_strip() -> void:
 	if sim:
 		return
@@ -35432,7 +35573,11 @@ func _draw_resolve_strip() -> void:
 	_resolve_strip = Node2D.new()
 	add_child(_resolve_strip)
 	_resolve_drawn = -1
-	var x := HERO_PLATE_X
+	var span := _hero_stack_span()
+	var top := span.x
+	var h := maxf(span.y - span.x, MALICE_BAR_MIN_H)
+	var x := RESOLVE_BAR_X
+	# THE ROW ABOVE: RESOLVE and its count, left-aligned to the column's edge — Malice's row, mirrored.
 	var head := Label.new()
 	head.text = "RESOLVE"
 	head.add_theme_font_size_override("font_size", 12)
@@ -35443,37 +35588,41 @@ func _draw_resolve_strip() -> void:
 	_resolve_count = Label.new()
 	_resolve_count.add_theme_font_size_override("font_size", 12)
 	_resolve_count.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
-	_resolve_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_resolve_count.add_theme_stylebox_override("normal", _malice_head_box())
 	_resolve_count.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	BattleUnit._put(_resolve_strip, _resolve_count, Vector2(x + RESOLVE_BAR_W - 58, RESOLVE_HEAD_Y), Vector2(58, RESOLVE_HEAD_H))
+	BattleUnit._put(_resolve_strip, _resolve_count, Vector2(x + 74, RESOLVE_HEAD_Y), Vector2(58, RESOLVE_HEAD_H))
+	# THE COLUMN: a frame, its track, and the fill rising from the foot.
 	var frame := ColorRect.new()
 	frame.color = RESOLVE_FRAME_COLOR
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	BattleUnit._put(_resolve_strip, frame, Vector2(x, RESOLVE_BAR_Y), Vector2(RESOLVE_BAR_W, RESOLVE_BAR_H))
+	BattleUnit._put(_resolve_strip, frame, Vector2(x, top), Vector2(RESOLVE_BAR_W, h))
 	_resolve_track = ColorRect.new()
 	_resolve_track.color = Color(0.12, 0.10, 0.06, 0.97)
 	_resolve_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	BattleUnit._put(_resolve_strip, _resolve_track, Vector2(x + RESOLVE_BAR_INSET, RESOLVE_BAR_Y + RESOLVE_BAR_INSET),
-		Vector2(RESOLVE_BAR_W - 2 * RESOLVE_BAR_INSET, RESOLVE_BAR_H - 2 * RESOLVE_BAR_INSET))
+	BattleUnit._put(_resolve_strip, _resolve_track, Vector2(x + RESOLVE_BAR_INSET, top + RESOLVE_BAR_INSET),
+		Vector2(RESOLVE_BAR_W - 2 * RESOLVE_BAR_INSET, h - 2 * RESOLVE_BAR_INSET))
 	_resolve_fill_rect = ColorRect.new()
 	_resolve_fill_rect.color = RESOLVE_COLOR
 	_resolve_fill_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	BattleUnit._put(_resolve_strip, _resolve_fill_rect, _resolve_track.position, Vector2(0, _resolve_track.size.y))
+	BattleUnit._put(_resolve_strip, _resolve_fill_rect, _resolve_track.position + Vector2(0, _resolve_track.size.y),
+		Vector2(_resolve_track.size.x, 0))
+	# The hover: two bare Controls, over the row and over the column, so a pointer anywhere on either reads the rule.
 	_resolve_head_hover = Control.new()
 	_resolve_head_hover.mouse_filter = Control.MOUSE_FILTER_STOP
-	BattleUnit._put(_resolve_strip, _resolve_head_hover, Vector2(x, RESOLVE_HEAD_Y), Vector2(RESOLVE_BAR_W, RESOLVE_HEAD_H))
+	BattleUnit._put(_resolve_strip, _resolve_head_hover, Vector2(x, RESOLVE_HEAD_Y), Vector2(132, RESOLVE_HEAD_H))
 	_resolve_hover = Control.new()
 	_resolve_hover.mouse_filter = Control.MOUSE_FILTER_STOP
-	BattleUnit._put(_resolve_strip, _resolve_hover, Vector2(x, RESOLVE_BAR_Y), Vector2(RESOLVE_BAR_W, RESOLVE_BAR_H))
+	BattleUnit._put(_resolve_strip, _resolve_hover, Vector2(x, top), Vector2(RESOLVE_BAR_W, h))
 	_refresh_resolve_strip()
 
 
 func _refresh_resolve_strip() -> void:
 	if sim or _resolve_strip == null or not is_instance_valid(_resolve_strip):
 		return
-	var inner := _resolve_track.size.x
-	_resolve_fill_rect.size = Vector2(inner * clampf(float(resolve) / RESOLVE_CAP, 0.0, 1.0), _resolve_track.size.y)
+	var inner := _resolve_track.size.y
+	var fill_h := inner * clampf(float(resolve) / RESOLVE_CAP, 0.0, 1.0)
+	_resolve_fill_rect.position = _resolve_track.position + Vector2(0, inner - fill_h)
+	_resolve_fill_rect.size = Vector2(_resolve_track.size.x, fill_h)
 	_resolve_count.text = "%d/%d" % [resolve, RESOLVE_CAP]
 	var words := _resolve_words()
 	_resolve_hover.tooltip_text = words

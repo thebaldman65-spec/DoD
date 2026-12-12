@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-11 (Batch LL &mdash; the cards in view, one picker, Esc cancels in a fight)</b></p>
+<p align="right"><b>Last updated: 2026-12-12 (Batch LM &mdash; the dropdown back, the Resolve column, one look in a fight)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -736,7 +736,7 @@ shows on the ability button ("CD n") and in its tooltip. <b>An enemy's biggest m
 its own turns, and its plate's <b>CD</b> chip shows it (&sect;9).</li>
 <li><b>Malice:</b> the warband's one pool, filled by what the heroes do to it; every heal the warband casts costs a point of it
 for every point of health it restores, it buys a Raise, a Rally, an Entrench or an Overrun, and its strip stands above the warband's plates (&sect;9).</li>
-<li><b>Resolve:</b> the heroes' one pool, filled by what the heroes pull off &mdash; a kill, a Break, a Perfect press; any hero may call one of its three moves beside its action, and its bar stands above the heroes' plates (&sect;4.11).</li>
+<li><b>Resolve:</b> the heroes' one pool, filled by what the heroes pull off &mdash; a kill, a Break, a Perfect press; any hero may call one of its three moves beside its action, and its column stands at the screen's left edge, beside the heroes' plates (&sect;4.11).</li>
 <li><b>Buff / Debuff (keywords):</b> a DEBUFF is any negative status effect, a BUFF any
 positive one, as the game's debuff list names them; a hero's plate frames each, and a COST &mdash; a harm a hero's own card
 lays on him that the list does not name and no cleanse lifts &mdash; is framed red as a debuff is and named apart. The talent that counts debuffs (the tree's Iron Will)
@@ -1277,8 +1277,8 @@ bearer's turn, before it acts.</p>
 <h3>4.11 The heroes' Resolve</h3>
 <p><b>The heroes share one pool, Resolve, the answer to the warband's Malice.</b> Resolve fills by 25 when a body of the warband falls, by 25 when one is Broken and by 10 for a Perfect press, and holds 150; Stand Together cuts the damage every hero takes from blows by 25% for 3 turns, for 40 Resolve; Press On brings every hero's next turn 50% of a basic swing sooner, for 30; Rise Again stands a fallen hero up at 40% of its maximum health, once a fight, for 90.
 A kill counts whoever dealt it, a Forsaken body's too; a Break counts once, when the meter fills; a Perfect press is a cast graded Perfect or a Perfect brace, and a Sharpshooter's chain counts once, by its first press. What the cap refuses is lost. The pool is the fight's: every fight opens with it empty, a quit fight too, and nothing carries to the next.</p>
-<p><b>A call costs no turn.</b> On a hero's own turn, before it acts, the <b>Resolve</b> tile among the hero's cards opens the three moves, each with its price; a move the pool cannot pay, or one that would change nothing, is greyed and its hover says why. A hero calls one move a turn, beside its action and any item it uses. <b>Stand Together</b> lays its status on every standing hero (a companion is not a hero and takes none), and it cuts the warband's blows, not a tick of damage over time; it is greyed while every standing hero already holds it for as long as a call would lay it. <b>Press On</b> moves every standing hero's next turn sooner, never earlier than now, and the caller's own comes sooner once its action has set it. <b>Rise Again</b> stands a fallen hero back up, its first turn a basic swing after the caller's, as a Revive Potion's hero is re-slotted; with two heroes down the caller picks which.</p>
-<p><b>Its bar stands above the heroes' plates</b>, at the left edge under the turn bar: RESOLVE and its count on a row, the bar under it filling from the left. Its hover states the rule.</p>
+<p><b>A call costs no turn.</b> On a hero's own turn, before it acts, the <b>Resolve</b> button on the bar opens the three moves, each with its price; a move the pool cannot pay, or one that would change nothing, is greyed and its hover says why. A hero calls one move a turn, beside its action and any item it uses. <b>Stand Together</b> lays its status on every standing hero (a companion is not a hero and takes none), and it cuts the warband's blows, not a tick of damage over time; it is greyed while every standing hero already holds it for as long as a call would lay it. <b>Press On</b> moves every standing hero's next turn sooner, never earlier than now, and the caller's own comes sooner once its action has set it. <b>Rise Again</b> stands a fallen hero back up, its first turn a basic swing after the caller's, as a Revive Potion's hero is re-slotted; with two heroes down the caller picks which.</p>
+<p><b>Its column stands at the screen's left edge, beside the heroes' plates</b>, as Malice's stands at the right beside the warband's: as tall as the heroes' stack, filling from its foot, with RESOLVE and its count on a row above it. Its hover states the rule.</p>
 
 <h2>5. Heroes</h2>
 <p><b>All ability damage is a % of the user's Attack</b> (see §4.3); the flat numbers in
@@ -2630,8 +2630,8 @@ while the bear takes 25% less damage for 2 turns; Canis: <i>Bloodhowl</i>, 15 Bl
 enemy; Aguila: dives a chosen enemy for 15% of the hunter's Attack, Dazing them.<br>
 <b>Companions:</b> one at a time (placeholder sphere sprites:
 red/blue/green, and brown for Aper; never two of the same kind). Summoning goes
-through the <b>companion picker</b>, the hero's first card after the basic attack, on hotkey W
-(see §10); at companion capacity its tile reads <b>Swap</b> — 10 Mana, 1.0
+through the <b>companion picker</b>, the first row of the hero's <i>Abilities ▾</i> list, on hotkey W
+(see §10); at companion capacity its row reads <b>Swap Companion</b> — 10 Mana, 1.0
 initiative, shared 3-turn cooldown (<code>SWAP_COOLDOWN</code>), no skill check: the newcomer arrives with its
 swap effect and +1 Loyalty. Companions have HP, can be targeted by enemies and healed by allies, and
 inherit the hunter's armor, Constitution, and crit chance. They automatically attack (physical) whenever the hunter attacks; they take no
@@ -3491,9 +3491,9 @@ which, and for what it pays, every figure read off the rune itself. <b>The Crest
 the CREST strip above the heroes' plates</b>, never one on every hero; Communion's chip carries a count beside it, <b>n of m</b>: of the heroes who stand, how many wear
 two or more core runes. <b>The warband's pool, Malice, stands in a column of its own</b> at the screen's right edge, down the enemies' plates and
 at least as tall as their stack, filling from its foot and flashing as it moves; MALICE and its count out of its cap stand on a row above
-it, below the combat log; hover either for how it fills, what it buys and which of the warband spend it. <b>The heroes' pool, Resolve, stands on a bar of its own</b> above the heroes' plates
-at the screen's left edge, a plate wide, under the turn bar: RESOLVE and its count out of its cap on a row, the bar under it
-filling from the left; hover either for how it fills and what each move buys (&sect;4.11). <b>Left of the MALICE
+it, below the combat log; hover either for how it fills, what it buys and which of the warband spend it. <b>The heroes' pool, Resolve, mirrors it</b> in a column at the
+screen's left edge, beside the heroes' plates and at least as tall as their stack, filling from its foot; RESOLVE and its count out
+of its cap stand on a row above it; hover either for how it fills and what each move buys (&sect;4.11). <b>Left of the MALICE
 row stands the fight's combo</b> when its recipe carries one (&sect;9): its name in capitals &mdash; COMBINED ARMS, ALPHA, THE RITE and
 the rest &mdash; with The Rite's count beside it, falling from 4 on each healer's turn, and Static Charge's charges out of 3
 beside it (STATIC CHARGE 0/3); hover the row for the combo's rule. The bodies it works through each wear its chip (&sect;9).
@@ -3520,15 +3520,17 @@ are plain placeholders until the final UI asset set arrives. Rapid floating comb
 vertically so they stay readable. The combat log details status effects: Bleed lines show
 buildup and meter value, Poison lines show stack counts and damage per turn, and DoT ticks
 report their stack multiplier.</li>
-<li><b>The cards in view:</b> at a hero's turn every card lies face up in a <b>tray at the foot of the screen</b>,
-up to seven to a row, the rows kept even &mdash; the basic attack first, the cards in hotkey order, then <b>Items</b> and <b>Resolve</b> (the three
-moves the heroes' Resolve buys, &sect;4.11, greyed with its reason when none can be called), and Empower or Overdraw for
-the hero who holds it. Each tile is the card's name over one line: its key, its price and its cooldown. <b>One click
-casts</b>, then asks for a target. <b>Pointing at a tile shows its whole text in a box above the tray</b> and
-live-previews where the turn lands on the bar; an unaffordable card is greyed. <b>A long list pages.</b> When it holds
-more cards than the hotkeys reach, it shows one page at a time, with <b>◂ Prev</b>, the page (<i>1 of 3</i>) and
-<b>Next ▸</b> after the last card: page one is exactly the keyed cards, every card keeps its place on its page, and
-the tray reopens on the page it last showed for that hero.
+<li><b>Action bar:</b> at a hero's turn a bar at the foot of the screen holds the basic attack (on Q), <b>Abilities ▾</b>,
+<b>[Alt] Items</b> and <b>Resolve</b> (the three moves the heroes' Resolve buys, &sect;4.11, dimmed with its reason when none
+can be called), and Empower or Overdraw for the hero who holds it. <b>Abilities ▾</b> opens the hero's cards in a list
+straight up from the button, a row a card in hotkey order, each row its key, its name and its price (<i>[E] Powershot
+&nbsp;25 Mana</i>); a second press, Esc, or a card chosen shuts it. <b>One click on a row casts</b>, then asks for a target.
+<b>Pointing at a row shows the card's whole text in a box beside the list</b> (a bar button's, above the bar while no list stands) and
+live-previews where the turn lands on the bar. A row is dimmed when its card cannot be cast now &mdash; too costly, cooling
+down, or refused &mdash; and its words say why. <b>A long list pages.</b> When it holds more cards than the hotkeys reach,
+it shows one page at a time, with <b>◂ Prev</b>, the page (<i>1 of 3</i>) and <b>Next ▸</b> on a row under the last card:
+page one is exactly the keyed cards, every card keeps its place on its page, and the list reopens on the page it last
+showed for that hero.
 A list that fits shows no pager &mdash; a hero's widest bar in play is one page, and the debug
 toggle's full class pool is what pages.</li>
 <li><b>Ability hotkeys:</b> <b>Q / W / E / R / A / S / D / F / G</b> map to the ability MENU
@@ -3539,43 +3541,47 @@ holds W, and the remaining abilities follow in kit order. The menu is the hero's
 <b>The widest menu a hero can raise is thirteen entries</b> &mdash; a Mage holding Overburn and
 Glacial Hold, or a Cleric holding Conviction and Wrath of the Old Gods, opens with two enablers
 beside his basic and his class kit &mdash; so ⇧Q, ⇧W, ⇧E and ⇧R are reachable and ⇧A through ⇧G
-are headroom. Each card shows its key at the head of its foot line, e.g.
-<i>W · 20 Rage</i> or <i>⇧Q · &hellip;</i>. A hotkey is ignored when the ability is unaffordable
+are headroom. Each row shows its key before its name, e.g.
+"[W] Bloodlust" or "[⇧Q] Blood Price". A hotkey is ignored when the ability is unaffordable
 or gated (Death Ray below 8 Resonance, Kill Command without a living companion,
 Resurrection with nobody fallen), and hotkeys only work while the action bar is open —
 never during targeting or a skill check.</li>
-<li><b>Tab:</b> in an open picker, Tab lights the next row and shows its words. After an ability is chosen,
+<li><b>Tab:</b> with nothing open, Tab opens or shuts the <b>Abilities ▾</b> list; in an open picker, Tab lights the
+next row and shows its words. After an ability is chosen,
 <b>Tab cycles through the available targets</b> (the highlight and ▼ marker follow) and <b>Space or Enter confirms</b>
 the highlighted one — a full keyboard turn is Q/W/E/R… → Tab → Space → Space on the skill
 check. Clicking still works everywhere.</li>
-<li><b>Esc cancels</b>, as on every other screen: it closes an open picker, backs out of choosing a target (to the
-cards, nothing spent), cancels a cancellable skill check, and closes the ☰ menu's windows &mdash; the restart question,
+<li><b>Esc cancels</b>, as on every other screen: it closes the cards' list or an open picker, backs out of choosing a
+target (to the bar, nothing spent), cancels a cancellable skill check, and closes the ☰ menu's windows &mdash; the restart question,
 the forfeit, Settings and the glossary. The buttons say so: "✕ Cancel (Esc)". <b>X</b>, the fight's key before, still
-works. <b>While a target is chosen, a line where the tray stood</b> names the card in capitals and asks for a target
+works. <b>While a target is chosen, a line where the bar stood</b> names the card in capitals and asks for a target
 (<i>POWERSHOT &mdash; CHOOSE A TARGET</i>), with the keys and its Cancel under it.</li>
-<li><b>One picker:</b> Items, Resolve, a companion's call and Called Shot's spot open the same panel at the same place,
-above the tray's left half: a title in capitals, one line of keys (<i>Tab cycles · Space picks · Esc closes</i>),
-then rows of one size, each row's words shown in the box beside it as it is pointed at or lit.</li>
+<li><b>The pickers, each on its button:</b> Items opens over <b>Items</b>, Resolve over <b>Resolve</b>, and a companion's
+call and Called Shot's spot over <b>Abilities ▾</b>, where the list stood &mdash; each straight up from its button, in the
+list's one shape: a title in capitals, one line of keys (<i>Tab cycles · Space picks · Esc closes</i>), then rows of one
+size, each row's words shown in the box beside it as it is pointed at or lit. One list stands at a time.</li>
+<li><b>One look:</b> the fight's bar, lists, boxes, log, turn strip and plates wear the map's hero window's look &mdash; a
+dark fill, a thin edge, rounded corners, and gold for what is chosen.</li>
 <li><b>Alt — items:</b> Alt toggles the shared <b>item inventory picker</b> (the "[Alt]
-Items" tile opens the same picker): Tab cycles the usable items, Space picks the
+Items" button opens the same picker): Tab cycles the usable items, Space picks the
 highlighted one, Esc closes. One item per hero per turn, and items never consume the
 turn.</li>
-<li><b>C — Empower (Holy Cleric):</b> toggles the Empower tile among the cards
+<li><b>C — Empower (Holy Cleric):</b> toggles the Empower button on the bar
 while at least 1 Mercy is held — the next
 Greater Heal / Renewal / Hymn / Resurrection / Divine Plea spends +1 Mercy for its bonus effect
 (and forgoes its perfect bonus). The toggle disarms after the cast and at the start of
 every turn.</li>
 <li><b>V — Overdraw (a Hunter holding the Rune of the Ambusher):</b> each press of V, or of the
-<i>Overdraw</i> tile among the cards, asks one more copy of the next attack's arrow, up to 2, and
+<i>Overdraw</i> button on the bar, asks one more copy of the next attack's arrow, up to 2, and
 then none; hovering a card shows on the turn bar where the turn lands, at the copies that card can take.
 The count clears at the cast and at the start of every turn.</li>
 <li><b>Space continues:</b> on a victory screen or the run summary (where every wipe and forfeit ends), Space (or Enter) presses the primary
 button — Continue / Descend / New Run. Only the standalone battle scene's defeat panel still requires a click.</li>
-<li><b>Summon</b> is the Hunter's first card after the basic attack (every Hunter's but the Sharpshooter's), on hotkey
-<b>W</b>. Selecting it (key or click) opens the <b>companion picker</b> — the one picker, listing
+<li><b>Summon Companion</b> is the first row of the Hunter's <i>Abilities ▾</i> list (every Hunter's but the Sharpshooter's), on hotkey
+<b>W</b>. Selecting it (key or click) opens the <b>companion picker</b> where the list stood, listing
 Ursus / Canis / Aguila with costs: <b>Tab cycles</b> the options (unaffordable companions are
-skipped and greyed), <b>Space summons</b> the highlighted one, <b>Esc closes</b> the picker,
-and clicking works as always. With a living companion out, the tile reads <b>Swap</b> and the picker offers swaps instead (10 Mana, shared 3-turn cooldown; the
+skipped and greyed), <b>Space picks</b> the highlighted one, <b>Esc closes</b> the picker,
+and clicking works as always. At companion capacity, the row reads <b>Swap Companion</b> and the picker offers swaps instead (10 Mana, shared 3-turn cooldown; the
 active companion is greyed out). Summoning or swapping in Aguila then asks for a target — its
 arrival dive. Call of the Wild (when owned) joins the picker after the calls. The
 remaining abilities take the following hotkeys in kit order (the Hunter kit's Powershot E and

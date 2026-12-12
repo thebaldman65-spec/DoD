@@ -17,17 +17,20 @@
 #       fallen hero up at its figure, its turn a basic swing after the caller's, once a fight; every refusal says why.
 #   §4  THE BUTTON AND THE PICKER: the action bar's Resolve button is dark with its reason when nothing can be called; the
 #       picker lists the three moves in order, each dark exactly when the door refuses it, each hover the move's words; a move
-#       pressed is called through the door and the action bar comes back; the item picker, opened over it, closes it (the two
-#       stand at one place), and the summon picker closes it too, held at its line; the bar with the button in it fits the
-#       screen, measured.
+#       pressed is called through the door and the action bar comes back; the item picker, opened after it, closes it (one list
+#       at a time, each over its own button since LM §1), and the summon picker closes it too, held at its line; the bar with
+#       the button in it fits the screen, measured.
 #   §5  THE BOT: its policy (Rise Again while a hero is down, and nothing else while it waits; Stand Together while none holds it
 #       and one is hurt; Press On at the cap), its call through the player's door, and its place in the turn — a run sim's
 #       only, after its potion and before it picks its action — held at the line; and the caller's owed pull is paid after
 #       its action resolves, held at the line too (the drive in §3 calls it by hand), and the turn bar's preview takes that
 #       owed pull off the caller's next turn, held at its line.
-#   §6  THE BAR: the RESOLVE row and its bar above the heroes' plates at the left edge, below the turn strip and the forfeit
-#       line, above the crest strip; the fill and the count follow the pool; the hover is the rule, every figure off its
-#       constant, inside the ceiling, and never says *party*.
+#   §6  THE COLUMN (BATCH LM §2 — a row and a bar above the plates until LM): Malice's mirror — a column at the screen's left
+#       edge, as wide as Malice's and as far from its edge, from the heroes' stack's top to the last hero's plate's foot (never
+#       shorter than Malice's floor), the heroes' plates a gap to its right as the warband's stand a gap to Malice's left; the
+#       RESOLVE row over it, below the turn strip and the forfeit line, above the crest strip; the fill rises from the foot
+#       and the count follows the pool; the hover is the rule, every figure off its constant, inside the ceiling, and never
+#       says *party*.
 #   §7  THE DOCUMENTS: the state and the master document state what Resolve fills by, holds, and buys at what price, off the
 #       constants; the master's status roster states Stand Together's cut and turns off them too.
 #   §8  The player's files are as this gate found them.
@@ -548,13 +551,13 @@ func _s4_button(s: Node) -> void:
 	ok(rows == ["stand", "press", "rise"] and bad.is_empty(), "§4: the picker does not list the three moves, each dark exactly when refused, its hover the move's words: %s %s" % [rows, bad])
 	s.call("_close_resolve_picker")
 	ok(s.get("_resolve_picker") == null, "§4: the picker does not close")
-	# THE ITEM PICKER OPENED OVER IT CLOSES IT: the two stand at one place, and one over the other hides a row.
+	# THE ITEM PICKER OPENED AFTER IT CLOSES IT: one list stands at a time (each over its own button since LM §1).
 	s.call("_open_resolve_picker")
 	s.call("_open_item_picker")
 	var items_open: bool = s.get("_item_picker") != null
 	var both: bool = items_open and s.get("_resolve_picker") != null
 	print("    the Resolve picker open, then the item picker: %s" % ("the item picker did not open" if not items_open else ("both open, one over the other" if both else "the Resolve picker closed")))
-	ok(items_open and not both, "§4: opening the item picker leaves the Resolve picker open under it, at one place (the item picker open: %s)" % items_open)
+	ok(items_open and not both, "§4: opening the item picker leaves the Resolve picker open beside it (the item picker open: %s)" % items_open)
 	s.call("_close_item_picker")
 	s.call("_close_resolve_picker")
 	# AND THE SUMMON PICKER: opened by its group popup or its hotkey, with no ability button pressed to close the Resolve picker first.
@@ -648,18 +651,17 @@ func _s5_bot(s: Node) -> void:
 	_pool(s, 0)
 
 
-# ── §6 — THE BAR ──────────────────────────────────────────────────────────────
+# ── §6 — THE COLUMN (LM §2; the bar above the plates until LM) ─────────────────
 
 func _s6_bar(s: Node) -> void:
-	print("\n§6 — the bar above the heroes' plates")
+	print("\n§6 — the column behind the heroes' plates")
 	var strip: Variant = s.get("_resolve_strip")
 	ok(strip is Node2D and is_instance_valid(strip), "§6: no Resolve strip is drawn in a fight the player sees")
 	if not (strip is Node2D):
 		return
-	var x := _cf(s, "HERO_PLATE_X")
+	var x := _cf(s, "RESOLVE_BAR_X")
+	var w := _cf(s, "RESOLVE_BAR_W")
 	var head_y := _cf(s, "RESOLVE_HEAD_Y")
-	var bar_y := _cf(s, "RESOLVE_BAR_Y")
-	var foot := bar_y + _cf(s, "RESOLVE_BAR_H")
 	var frame: ColorRect = null
 	for c in (strip as Node2D).get_children():
 		if c is ColorRect and (c as ColorRect).color == (_const(s, "RESOLVE_FRAME_COLOR") as Color):
@@ -668,30 +670,58 @@ func _s6_bar(s: Node) -> void:
 	for c in (strip as Node2D).get_children():
 		if c is Label and (c as Label).text == "RESOLVE":
 			head = c
-	ok(head != null and head.position == Vector2(x, head_y) and frame != null and frame.position == Vector2(x, bar_y)
-		and absf(frame.size.x - BattleUnit.PLATE_W) < 0.01, "§6: the RESOLVE row and its bar do not stand at the left edge, a plate wide")
+	# The stack it stands beside: the first hero's plate's top to the last hero's plate's foot, read off the plates themselves.
+	var heroes: Array = s.get("heroes")
+	var top := INF
+	var foot := -INF
+	var plate_xs: Array = []
+	for u in heroes:
+		var pr: Node2D = (u as BattleUnit)._plate_root
+		if pr == null:
+			continue
+		top = minf(top, pr.position.y)
+		foot = maxf(foot, pr.position.y + (u as BattleUnit).plate_height())
+		plate_xs.append(pr.position.x)
+	var want_h := maxf(foot - top, _cf(s, "MALICE_BAR_MIN_H"))
+	print("    the column x %.0f, %.0f wide, %s; the heroes' stack %.0f–%.0f, their plates at x %s" % [x, w,
+		str(frame.get_rect()) if frame != null else "none", top, foot, plate_xs])
+	ok(frame != null and frame.position == Vector2(x, top) and absf(frame.size.x - w) < 0.01 and absf(frame.size.y - want_h) < 0.5,
+		"§6: the column does not stand at the left edge beside the heroes' stack, as tall as it")
+	# Malice's mirror: as wide as its column, as far from the left edge as Malice's from the right, the plates a gap away.
+	var malice_x := _cf(s, "MALICE_BAR_X")
+	ok(absf(w - _cf(s, "MALICE_BAR_W")) < 0.01 and absf(x - (1280.0 - malice_x - _cf(s, "MALICE_BAR_W"))) < 0.01
+		and absf(_cf(s, "HERO_PLATE_X") - (x + w + _cf(s, "RESOLVE_BAR_GAP"))) < 0.01
+		and absf(_cf(s, "RESOLVE_BAR_GAP") - _cf(s, "MALICE_BAR_GAP")) < 0.01
+		and plate_xs.size() == heroes.size() and plate_xs.all(func(px): return absf(float(px) - _cf(s, "HERO_PLATE_X")) < 0.01),
+		"§6: the column is not Malice's mirror — its width, its edge, or the plates' gap beside it")
+	ok(head != null and head.position == Vector2(x, head_y), "§6: the RESOLVE row does not stand over the column at the left edge")
 	var turn_panel := (s.get("turn_bar") as Control).get_parent() as Control
 	var turn_foot := turn_panel.position.y + turn_panel.size.y
 	var nudge := s.get("_forfeit_nudge") as Control
 	var nudge_foot := nudge.position.y + nudge.size.y
 	var crest: Variant = s.get("_crest_strip")
 	var crest_top: float = (crest as Node2D).position.y if crest is Node2D and is_instance_valid(crest) else _cf(s, "PLATE_TOP") - 16.0
-	print("    the turn strip's foot %.0f, the forfeit line's %.0f; the row %.0f–%.0f; the bar's foot %.0f; the crest strip's top %.0f%s; the plates' %.0f" % [
-		turn_foot, nudge_foot, head_y, head_y + _cf(s, "RESOLVE_HEAD_H"), foot, crest_top, "" if crest is Node2D else " (none drawn: PLATE_TOP less 16)", _cf(s, "PLATE_TOP")])
-	ok(head_y >= turn_foot and head_y >= nudge_foot and foot <= crest_top and foot <= _cf(s, "PLATE_TOP"),
-		"§6: the Resolve bar overlaps the turn strip, the forfeit line, the crest strip or the plates")
+	var row_foot := head_y + _cf(s, "RESOLVE_HEAD_H")
+	print("    the turn strip's foot %.0f, the forfeit line's %.0f; the row %.0f–%.0f; the crest strip's top %.0f%s; the plates' %.0f" % [
+		turn_foot, nudge_foot, head_y, row_foot, crest_top, "" if crest is Node2D else " (none drawn: PLATE_TOP less 16)", _cf(s, "PLATE_TOP")])
+	ok(head_y >= turn_foot and head_y >= nudge_foot and row_foot <= crest_top and row_foot <= _cf(s, "PLATE_TOP"),
+		"§6: the RESOLVE row overlaps the turn strip, the forfeit line, the crest strip or the plates")
 	# THE FILL AND THE COUNT FOLLOW THE POOL, AND THE HOVER IS THE RULE.
 	_pool(s, 0)
 	s.call("_resolve_fill", _ci(s, "RESOLVE_PER_KILL"))
 	var fill := s.get("_resolve_fill_rect") as ColorRect
 	var track := s.get("_resolve_track") as ColorRect
-	var want := track.size.x * float(_ci(s, "RESOLVE_PER_KILL")) / _ci(s, "RESOLVE_CAP")
+	var want := track.size.y * float(_ci(s, "RESOLVE_PER_KILL")) / _ci(s, "RESOLVE_CAP")
 	var count := (s.get("_resolve_count") as Label).text
 	var hover := (s.get("_resolve_hover") as Control).tooltip_text
 	var words := String(s.call("_resolve_words"))
-	print("    %d of %d: the fill %.1f of %.1f (%.1f wanted), the count '%s'" % [_ci(s, "RESOLVE_PER_KILL"), _ci(s, "RESOLVE_CAP"), fill.size.x, track.size.x, want, count])
-	ok(absf(fill.size.x - want) < 0.5 and count == "%d/%d" % [_ci(s, "RESOLVE_PER_KILL"), _ci(s, "RESOLVE_CAP")] and hover == words,
-		"§6: the fill, the count or the hover does not follow the pool")
+	var fill_foot := fill.position.y + fill.size.y
+	var track_foot := track.position.y + track.size.y
+	print("    %d of %d: the fill %.1f of %.1f (%.1f wanted), its foot %.1f on the track's %.1f, the count '%s'" % [_ci(s, "RESOLVE_PER_KILL"),
+		_ci(s, "RESOLVE_CAP"), fill.size.y, track.size.y, want, fill_foot, track_foot, count])
+	ok(absf(fill.size.y - want) < 0.5 and absf(fill_foot - track_foot) < 0.5 and absf(fill.size.x - track.size.x) < 0.01
+		and count == "%d/%d" % [_ci(s, "RESOLVE_PER_KILL"), _ci(s, "RESOLVE_CAP")] and hover == words,
+		"§6: the fill does not rise from the foot, or the count or the hover does not follow the pool")
 	var flat := words.replace("\n", " ")
 	var need := ["by %d when a body of the warband falls, by %d when one is Broken, and by %d for a Perfect press" % [
 		_ci(s, "RESOLVE_PER_KILL"), _ci(s, "RESOLVE_PER_BREAK"), _ci(s, "RESOLVE_PER_PERFECT")],

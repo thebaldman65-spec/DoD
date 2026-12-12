@@ -2823,6 +2823,12 @@ func _build_sphere_sprite(sprite_scale: float) -> void:
 # (95–113 px) ran past a 98-px bar; and the intent line started under the portrait. MEASURED at IH
 # (Open Sans SemiBold): a font-8 line is 12 px, font 9 13, Pirata One 11 16.
 const PLATE_W := 172.0
+# BATCH LM §3 — THE PLATE's GROUND IN THE FIGHT's LOOK (LJ's hero window's): its fill, its quiet edge, its corner. The acting
+# hero's gold and the hovered plate's light edge stand as they were. (Fill 0.08, 0.06, 0.10 at 0.88, edge 0.32, 0.30, 0.38,
+# corner 4 until LM.)
+const PLATE_FILL := Color(0.07, 0.065, 0.09, 0.92)
+const PLATE_EDGE := Color(0.30, 0.28, 0.35)
+const PLATE_CORNER := 6
 const PLATE_BAR_W := 124.0   # the fill; the track is two wider
 const PLATE_BAR_X := 42.0    # bars sit right of the portrait column
 const PLATE_BAR_H := 12.0    # a font-8 value's whole line
@@ -2878,10 +2884,10 @@ func free_plate() -> void:
 func build_plate(root: Node2D) -> void:
 	_plate_root = root
 	_plate_style = StyleBoxFlat.new()
-	_plate_style.bg_color = Color(0.08, 0.06, 0.10, 0.88)
-	_plate_style.border_color = Color(0.32, 0.30, 0.38)
+	_plate_style.bg_color = PLATE_FILL
+	_plate_style.border_color = PLATE_EDGE
 	_plate_style.set_border_width_all(1)
-	_plate_style.set_corner_radius_all(4)
+	_plate_style.set_corner_radius_all(PLATE_CORNER)
 	_plate_panel = Panel.new()
 	_plate_panel.add_theme_stylebox_override("panel", _plate_style)
 	# Hovering a plate highlights its unit on the field (and vice versa is
@@ -3061,11 +3067,11 @@ func _update_plate_border() -> void:
 	elif _plate_hover:
 		_plate_style.border_color = Color(0.80, 0.82, 0.90)
 		_plate_style.set_border_width_all(2)
-		_plate_style.bg_color = Color(0.08, 0.06, 0.10, 0.88)
+		_plate_style.bg_color = PLATE_FILL
 	else:
-		_plate_style.border_color = Color(0.32, 0.30, 0.38)
+		_plate_style.border_color = PLATE_EDGE
 		_plate_style.set_border_width_all(1)
-		_plate_style.bg_color = Color(0.08, 0.06, 0.10, 0.88)
+		_plate_style.bg_color = PLATE_FILL
 
 
 # Text label sized exactly to its bar so centering is pixel-true. BATCH IH §6 — PARENTED, THEN SIZED

@@ -4,6 +4,26 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The dropdown back, the Resolve column, one look in a fight (Batch LM) — 2026-12-12
+
+**Why the dropdown came back.** LL laid the cards face up so the hand read at a glance. Playing it, the designer found the
+keys harder: the dropdown made the hotkeys easier to use. Each card's key stands at the head of its row, and the rows stand
+in key order in one column, so the eye runs down W, E, R. The tray spread the same keys across rows of tiles. The look
+LL brought stays, because the designer asked to keep it.
+
+**Why each picker opens over its own button.** With the bar back, a picker that opens over the button pressed is found
+where the hand already is. LL put all four in one place so they would be learned once and never cover the detail box. A companion's call and
+Called Shot's spot open where the list stood, because they are reached from the list.
+
+**Why the Resolve column mirrors Malice.** The two pools are each other's answer: Malice is the warband's, Resolve the
+heroes'. Since KI Malice has been a column beside the warband's plates. A bar above the heroes' plates read as something
+else. The same shape on the other edge reads as the pair it is.
+
+**Why one theme instead of styling each piece.** The fight builds dozens of buttons and panels in many places. A theme laid
+on each Control as it joins the fight's screen, or a strip the fight lays on itself (the Resolve and Malice columns, the
+plates), reaches every one of them, and their tooltips, from one place. It keeps Godot's own margins on buttons and panels,
+so nothing laid out moves.
+
 ## The cards in view, one picker, Esc cancels in a fight (Batch LL) — 2026-12-11
 
 **Why the cards lie open.** A turn is the screen a player sees most, and the dropdown hid the hand: the player opened a
