@@ -22,15 +22,24 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
-# The card's text window, sized at GQ against every rune's text so that no card
-# scrolls and the kit still fits under the cards on a 720px screen — `check_gq`
-# re-measures both on every battery. A text that outgrows it scrolls in it; the
-# text is never shrunk to fit.
+# BATCH LO §2 — the core rune draft in the look of the map's hero window (`scripts/look.gd`, LN): the ground, the gold
+# title, the window's amber for the class passive and the kit's head, and each rune card in the picks screen's card (a
+# dark fill, a one-pixel edge, corners rounded `Look.CORNER`, an inner margin), its name in gold, *Walk this path* the fight's button.
+const Look := preload("res://scripts/look.gd")
+# The card's text window, sized at GQ against every rune's text so that the kit
+# still fits under the cards on a 720px screen — `check_gq` asserts that fit and
+# prints which cards' texts outgrow the window, on every battery. A text that
+# outgrows it scrolls in it; the text is never shrunk to fit.
 const CARD_SCROLL_H := 280
 const ROW_W := 1100
+# A card's width and the gap between cards (LO): the card's inner margin (`Look.CARD_PAD` at each side) is paid by a
+# card that wide, so its words keep the width they had at 340 with no margin, and the three still span `ROW_W`.
+const CARD_W := 340 + 2 * Look.CARD_PAD
+const CARD_GAP := 16
 
 
 func _ready() -> void:
+	Look.wear(self)
 	# The awakening is still part of party setup — keep the menu track rolling.
 	Music.play("menu")
 	_draw_screen()
@@ -56,7 +65,7 @@ func _draw_screen() -> void:
 
 	var bg := ColorRect.new()
 	bg.size = Vector2(1280, 720)
-	bg.color = Color(0.08, 0.06, 0.10)
+	bg.color = Look.GROUND
 	add_child(bg)
 
 	var member: Dictionary = Run.party[idx]
@@ -65,7 +74,7 @@ func _draw_screen() -> void:
 	title.text = "The %s Awakens" % key.capitalize()
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
+	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
 	title.position = Vector2(0, 30)
 	title.size = Vector2(1280, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -77,7 +86,7 @@ func _draw_screen() -> void:
 	subtitle.text = "Take one of three core runes — %d more can join it later, and any can be dropped (hero %d of %d)" % [
 		Run.ENGINE_SLOTS - 1, idx + 1, Run.party.size()]
 	subtitle.add_theme_font_size_override("font_size", 15)
-	subtitle.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5))
+	subtitle.add_theme_color_override("font_color", Look.QUIET)
 	subtitle.position = Vector2(0, 86)
 	subtitle.size = Vector2(1280, 20)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -89,7 +98,7 @@ func _draw_screen() -> void:
 	passive_line.text = "Class Passive — %s: %s" % [class_p["name"],
 		class_p["desc"].replace("\n", " ")]
 	passive_line.add_theme_font_size_override("font_size", 14)
-	passive_line.add_theme_color_override("font_color", Color(0.82, 0.74, 0.55))
+	passive_line.add_theme_color_override("font_color", Look.HEAD_AMBER)
 	passive_line.position = Vector2(0, 110)
 	passive_line.size = Vector2(1280, 20)
 	passive_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -117,7 +126,7 @@ func _draw_screen() -> void:
 	column.add_theme_constant_override("separation", 12)
 	add_child(column)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 40)
+	row.add_theme_constant_override("separation", CARD_GAP)
 	column.add_child(row)
 	for i in dealt.size():
 		var rune_id := String(dealt[i])
@@ -125,7 +134,7 @@ func _draw_screen() -> void:
 		var pid := String(rcfg.get("engine", ""))
 		var lineage := Classes.engine_spec(pid)
 		var panel := PanelContainer.new()
-		panel.custom_minimum_size = Vector2(340, 0)
+		panel.custom_minimum_size = Vector2(CARD_W, 0)
 		row.add_child(panel)
 		var vbox := VBoxContainer.new()
 		vbox.add_theme_constant_override("separation", 10)
@@ -134,7 +143,7 @@ func _draw_screen() -> void:
 		name_label.text = Runes.display_name(rcfg)
 		name_label.add_theme_font_override("font", NAME_FONT)
 		name_label.add_theme_font_size_override("font_size", 28)
-		name_label.add_theme_color_override("font_color", Color(0.9, 0.82, 0.6))
+		name_label.add_theme_color_override("font_color", Look.TITLE_GOLD)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(name_label)
 		var scroll := ScrollContainer.new()
@@ -230,7 +239,7 @@ func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int,
 	# for the Sharpshooter's rune, which opens without the pet.
 	head.text = "With no core rune, the %s opens every fight with these. A rune adds, or leaves out, what its card names." % key.capitalize()
 	head.add_theme_font_size_override("font_size", 14)
-	head.add_theme_color_override("font_color", Color(0.82, 0.74, 0.55))
+	head.add_theme_color_override("font_color", Look.HEAD_AMBER)
 	head.custom_minimum_size = Vector2(ROW_W, 0)
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(head)
@@ -254,7 +263,7 @@ func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int,
 		note.text = "Figures are for the %s with no core rune: %s, and they move with it." % [
 			key.capitalize(), " and ".join(movers)]
 		note.add_theme_font_size_override("font_size", 12)
-		note.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5))
+		note.add_theme_color_override("font_color", Look.QUIET)
 		note.custom_minimum_size = Vector2(ROW_W, 0)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(note)

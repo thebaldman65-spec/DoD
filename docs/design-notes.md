@@ -4,6 +4,19 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The run's first screens in the hero window's look (Batch LO) — 2026-12-12
+
+**Why a chosen pick is lit, not tinted or greyed.** The hero window marks what is chosen in gold. The draft used two other
+signals: a yellow tint over a chosen relic or rung, and a grey over a chosen hero. The grey read as *shut*, the opposite of
+*chosen*, and the tint washed the whole button, its edge and words together. The look's lit box (the fight's pressed box: a
+gold-dark fill and a gold edge) with gold words says *chosen* the same way the fight and the map say it. The marks already
+on the buttons stay, because they are words, and dropping them is the designer's call.
+
+**Why the rune cards grew instead of their words narrowing.** The picks screen's card has an inner margin. Laid on a card
+340 pixels wide, the margin would take 16 pixels from each rune's words, and more of the long rules would scroll in their
+window. Widening each card by the margin and narrowing the gap between the cards keeps the words at the width they had and
+keeps the three cards exactly as wide as the kit below them.
+
 ## The Peddler and the Blacksmith in the hero window's look (Batch LN) — 2026-12-12
 
 **Why one small script holds the look.** Three batches dress five screens in the same look. Written into each screen, the
