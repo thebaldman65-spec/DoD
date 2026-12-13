@@ -16,8 +16,13 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LN §3 — the screen wears the look of LJ's hero window (`scripts/look.gd`: the ground, the cards, the buttons, the colours).
+const Look := preload("res://scripts/look.gd")
 
 var offer: Array = []
+# BATCH LN §3 — the most lines of a card's own words a commission shows; the whole reads on hover. Seven lines at 12 leave the
+# card its height with the longest upgrade words beside them (`check_ln` §3 deals the corpus's longest).
+const ABOUT_LINES := 7
 
 
 func _ready() -> void:
@@ -25,6 +30,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
 		return
 	Music.play("map")
+	Look.wear(self)
 	offer = Run.roll_blacksmith_offer()
 	_draw_screen()
 
@@ -35,14 +41,14 @@ func _draw_screen() -> void:
 
 	var bg := ColorRect.new()
 	bg.size = Vector2(1280, 720)
-	bg.color = Color(0.09, 0.06, 0.05)
+	bg.color = Look.GROUND
 	add_child(bg)
 
 	var title := Label.new()
 	title.text = "The Blacksmith"
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.9, 0.74, 0.42))
+	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
 	title.position = Vector2(0, 22)
 	title.size = Vector2(1280, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -53,7 +59,7 @@ func _draw_screen() -> void:
 	sub.text = "Gold: %d          One commission, %d gold.          Zone %d of %d." % [
 		Run.gold, price, Run.zone_idx + 1, Run.SLOT_COUNT]
 	sub.add_theme_font_size_override("font_size", 18)
-	sub.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
+	sub.add_theme_color_override("font_color", Look.TITLE_GOLD)
 	sub.position = Vector2(0, 80)
 	sub.size = Vector2(1280, 24)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -63,7 +69,7 @@ func _draw_screen() -> void:
 	flavor.text = ("He works one piece at a time and will not be hurried.\n" +
 		"Choose what he sharpens; the rest goes back on the rack.")
 	flavor.add_theme_font_size_override("font_size", 14)
-	flavor.add_theme_color_override("font_color", Color(0.68, 0.62, 0.56))
+	flavor.add_theme_color_override("font_color", Look.QUIET)
 	flavor.position = Vector2(0, 112)
 	flavor.size = Vector2(1280, 44)
 	flavor.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -76,7 +82,7 @@ func _draw_screen() -> void:
 		none.text = ("Nothing on the rack fits anything you carry.\n" +
 			"Every upgrade the heroes' abilities can take, they already have.")
 		none.add_theme_font_size_override("font_size", 17)
-		none.add_theme_color_override("font_color", Color(0.72, 0.68, 0.62))
+		none.add_theme_color_override("font_color", Look.QUIET)
 		none.position = Vector2(0, 300)
 		none.size = Vector2(1280, 60)
 		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -88,6 +94,7 @@ func _draw_screen() -> void:
 	leave.text = "Leave the forge" if not offer.is_empty() else "Walk on"
 	leave.custom_minimum_size = Vector2(240, 48)
 	leave.position = Vector2(520, 630)
+	leave.add_theme_color_override("font_color", Look.GOLD)
 	leave.pressed.connect(Music.click)
 	leave.pressed.connect(_leave)
 	add_child(leave)
@@ -111,7 +118,7 @@ func _draw_pairing(i: int, price: int) -> void:
 	var hero := Label.new()
 	hero.text = who
 	hero.add_theme_font_size_override("font_size", 18)
-	hero.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+	hero.add_theme_color_override("font_color", Look.HEAD_AMBER)
 	hero.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(hero)
 
@@ -121,21 +128,21 @@ func _draw_pairing(i: int, price: int) -> void:
 	upgrade.text = "↑ %s" % Run.upgrade_name(String(pairing["id"]))
 	upgrade.add_theme_font_override("font", NAME_FONT)
 	upgrade.add_theme_font_size_override("font_size", 28)
-	upgrade.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	upgrade.add_theme_color_override("font_color", Look.GOLD)
 	upgrade.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(upgrade)
 
 	var on_what := Label.new()
 	on_what.text = "on %s" % String(pairing["ability"])
 	on_what.add_theme_font_size_override("font_size", 16)
-	on_what.add_theme_color_override("font_color", Color(0.8, 0.76, 0.7))
+	on_what.add_theme_color_override("font_color", Look.TEXT)
 	on_what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(on_what)
 
 	var desc := Label.new()
 	desc.text = Run.upgrade_desc(String(pairing["id"]))
 	desc.add_theme_font_size_override("font_size", 14)
-	desc.add_theme_color_override("font_color", Color(0.68, 0.65, 0.62))
+	desc.add_theme_color_override("font_color", Look.TEXT)
 	desc.custom_minimum_size = Vector2(335, 60)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -146,11 +153,21 @@ func _draw_pairing(i: int, price: int) -> void:
 		var about := Label.new()
 		about.text = Classes.resolve_values(ab.description)
 		about.add_theme_font_size_override("font_size", 12)
-		about.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
+		about.add_theme_color_override("font_color", Look.QUIET)
 		about.custom_minimum_size = Vector2(335, 90)
 		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(about)
+		# LN §3 — THE CARD HOLDS ITS WORDS, AS A CARD IN THE HERO WINDOW DOES: the name over its words, the whole on hover. The
+		# corpus's longest card words stretched a commission past its height, under Leave in the middle (`check_ln` §3); words
+		# that fit stand as written, line breaks and all; words that do not are laid as one paragraph and, where still too
+		# long, cut to `ABOUT_LINES` by whole words, and where the cut took words the whole reads in the card's tooltip.
+		var whole := about.text
+		var font := about.get_theme_font("font")
+		if not Look.fits(font, whole, 335.0, 12, ABOUT_LINES):
+			about.text = Look.clip(font, whole, 335.0, 12, ABOUT_LINES)
+			if about.text != whole.replace("\n", " "):
+				panel.tooltip_text = whole
 
 	var buy := Button.new()
 	buy.text = "Commission — %dg" % price

@@ -4,6 +4,26 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Peddler and the Blacksmith in the hero window's look (Batch LN) — 2026-12-12
+
+**Why one small script holds the look.** Three batches dress five screens in the same look. Written into each screen, the
+colours would drift the first time one is tuned. `scripts/look.gd` holds them once, with the theme built from them. It is
+preloaded rather than named as a global class, because a new global class reads stale in a game whose class cache
+predates it. The fight keeps its own copy (LM's), because no other game script reads it and moving it would touch the fight for no
+change on screen. A check holds the two copies equal instead.
+
+**Why the rune's words stay one label.** The picks screen sets a card's name over its words. On the Peddler the name,
+whom it is for and the words are read by several checks as one label in the rune's tint. Splitting them would have
+re-pinned those checks for a small gain. The card's frame, the words' size and Buy at the right give the same clean read.
+
+**Why the Blacksmith cuts long words.** A commission card is laid at 400 pixels and grows to its words, so
+the three stand level only while each fits. The longest
+cards' words made a card taller than that, and one stretched it down past Leave's top (under Leave itself when dealt in the
+middle), a fault the screen already had. The hero window's answer is to cut a
+card's words and give the whole on hover. Seven lines leave the card its height with the longest upgrade beside them.
+The cut is the picks screen's own rule, so a card reads the same wherever it is cut. Words that fit are not cut, so they
+keep their line breaks and carry no hover.
+
 ## The dropdown back, the Resolve column, one look in a fight (Batch LM) — 2026-12-12
 
 **Why the dropdown came back.** LL laid the cards face up so the hand read at a glance. Playing it, the designer found the

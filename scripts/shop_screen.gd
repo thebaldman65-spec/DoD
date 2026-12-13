@@ -13,6 +13,8 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LN §2 — the screen wears the look of LJ's hero window (`scripts/look.gd`: the ground, the cards, the buttons, the colours).
+const Look := preload("res://scripts/look.gd")
 
 # BATCH GT §1 — the rune column's bounds. It starts where it always did (x 620,
 # clear of the Sell buttons that end at 604), runs to the screen's right margin,
@@ -20,6 +22,13 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 const RUNE_COLUMN_W := 640
 const RUNE_COLUMN_BOTTOM := 632
 const RUNE_PANEL_W := 620
+# BATCH LN §2 — a rune card's words and the gap between cards: in the look each offer is a card with an inner margin
+# (`Look.CARD_PAD`), and four ordinary offers — every seat's longest — still fit the column unscrolled (`check_gt` §2).
+const RUNE_WORDS_SIZE := 13
+const RUNE_CARD_GAP := 6
+const RUNE_BUY_H := 30
+# The rule under the top band: below Treat a Wound and Ward the Road (y 84 to 116), above the columns' headings (y 130).
+const RULE_Y := 122
 
 # BATCH CT: the prices and the sell fraction moved to `Run`, beside ITEM_INFO
 # and the stack caps — §6's "single place these numbers are written" covers a
@@ -49,6 +58,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
 		return
 	Music.play("map")
+	Look.wear(self)
 	_roll_offers()
 	_draw_screen()
 
@@ -100,14 +110,14 @@ func _draw_screen() -> void:
 
 	var bg := ColorRect.new()
 	bg.size = Vector2(1280, 720)
-	bg.color = Color(0.08, 0.06, 0.10)
+	bg.color = Look.GROUND
 	add_child(bg)
 
 	var title := Label.new()
 	title.text = "The Wandering Peddler"
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
+	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
 	title.position = Vector2(0, 22)
 	title.size = Vector2(1280, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -116,11 +126,18 @@ func _draw_screen() -> void:
 	var gold_label := Label.new()
 	gold_label.text = "Gold: %d" % Run.gold
 	gold_label.add_theme_font_size_override("font_size", 20)
-	gold_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
+	gold_label.add_theme_color_override("font_color", Look.TITLE_GOLD)
 	gold_label.position = Vector2(0, 80)
 	gold_label.size = Vector2(1280, 24)
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(gold_label)
+	# LN §2 — a one-pixel rule under the top band, as under the hero window's header. It takes no clicks.
+	var rule := ColorRect.new()
+	rule.position = Vector2(20, RULE_Y)
+	rule.size = Vector2(1240, 1)
+	rule.color = Look.RULE
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rule)
 
 	# ── BATCH LC — WARD THE ROAD: the Decay lowered for a price, once a visit ──
 	# The one door is `Run.ward_the_road`; a greyed button says why (`Run.ward_refusal`). On the top band's right, clear of
@@ -181,7 +198,7 @@ func _draw_screen() -> void:
 	items_header.text = "SUPPLIES  (pouch: %d/%d slots)" % [
 		Run.slots_used(), Run.item_slots()]
 	items_header.add_theme_font_size_override("font_size", 17)
-	items_header.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+	items_header.add_theme_color_override("font_color", Look.HEAD_AMBER)
 	items_header.position = Vector2(140, 130)
 	add_child(items_header)
 	var row := 0
@@ -202,6 +219,7 @@ func _draw_screen() -> void:
 		btn.custom_minimum_size = Vector2(360, 32)
 		btn.position = Vector2(140, 162 + row * 36)
 		btn.add_theme_font_size_override("font_size", 13)
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		# Batch AN §6: a full stack greys the button rather than taking the
 		# gold. Refusing at the door is the honest half of the cap — refusing
 		# after payment would be theft with a message attached.
@@ -263,7 +281,7 @@ func _draw_screen() -> void:
 	# BATCH HR §1 — a rune bought goes to the hero it is for, a crest rune to the bag.
 	rune_header.text = "RUNES  (one of each, %dg — each to the hero it is for)" % _price_line()
 	rune_header.add_theme_font_size_override("font_size", 17)
-	rune_header.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+	rune_header.add_theme_color_override("font_color", Look.HEAD_GREEN)
 	rune_header.position = Vector2(620, 130)
 	add_child(rune_header)
 	# ══ BATCH GT §1 — THE OFFERS STACK, THE COLUMN SCROLLS, LEAVE STAYS PUT ═══
@@ -286,7 +304,7 @@ func _draw_screen() -> void:
 	rune_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rune_scroll)
 	var rune_list := VBoxContainer.new()
-	rune_list.add_theme_constant_override("separation", 10)
+	rune_list.add_theme_constant_override("separation", RUNE_CARD_GAP)
 	rune_scroll.add_child(rune_list)
 	# BATCH HK §3 — A FULL HOLDING SAYS SO, not only on the greyed Buy's tooltip:
 	# CO §3's rule is that a darkened button owes its reason, and a reason only a
@@ -322,13 +340,17 @@ func _draw_screen() -> void:
 		label.text = "%s  (for %s)\n%s — %s%s" % [rune["name"], for_whom,
 			Runes.shown_desc(rune), lands,
 			("\n" + refused.replace("\n", " ")) if refused != "" else ""]
-		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_font_size_override("font_size", RUNE_WORDS_SIZE)
 		label.add_theme_color_override("font_color", Runes.RUNE_TINT)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox.add_child(label)
 		var buy := Button.new()
 		buy.text = "Buy — %dg" % Run.rune_price(rune)
-		buy.custom_minimum_size = Vector2(140, 34)
+		# LN §2 — Buy stands at the card's right at its own width, a little under the supplies' rows (30 against their 32),
+		# as a card's button does in the hero window.
+		buy.custom_minimum_size = Vector2(140, RUNE_BUY_H)
+		buy.add_theme_font_size_override("font_size", 14)
+		buy.size_flags_horizontal = Control.SIZE_SHRINK_END
 		# BATCH HK §3 — A FULL HOLDING IS A WALL AT THE COUNTER, NOT AN OFFER. A
 		# purchase is something the player starts, so the honest answer is "not until
 		# there is room" — the Sell rows on the left are how he makes it (the pouch's
@@ -374,7 +396,7 @@ func _draw_screen() -> void:
 			spent_label.text = "The Peddler has nothing for %s — %s." % [
 				_hero_label(mi), spent_why]
 			spent_label.add_theme_font_size_override("font_size", 14)
-			spent_label.add_theme_color_override("font_color", Color(0.58, 0.55, 0.62))
+			spent_label.add_theme_color_override("font_color", Look.QUIET)
 			# GT §1 — in the column's own stack, under the offers.
 			spent_label.custom_minimum_size = Vector2(RUNE_PANEL_W, 0)
 			spent_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -401,6 +423,7 @@ func _draw_screen() -> void:
 	leave.text = "Leave the Shop"
 	leave.custom_minimum_size = Vector2(220, 48)
 	leave.position = Vector2(530, 640)
+	leave.add_theme_color_override("font_color", Look.GOLD)
 	leave.pressed.connect(_leave)
 	add_child(leave)
 
@@ -562,7 +585,7 @@ func _draw_bag_sale() -> void:
 	var head := Label.new()
 	head.text = "SELL A RUNE NOBODY WEARS  (%d — a third of the price back)" % rows_d.size()
 	head.add_theme_font_size_override("font_size", 15)
-	head.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+	head.add_theme_color_override("font_color", Look.HEAD_VIOLET)
 	head.position = Vector2(140, SALE_TOP)
 	add_child(head)
 	var scroll := ScrollContainer.new()
@@ -577,7 +600,7 @@ func _draw_bag_sale() -> void:
 		var none := Label.new()
 		none.text = "Nobody holds a rune he does not wear. A rune taken off\nis held by its hero, and sold from here."
 		none.add_theme_font_size_override("font_size", 12)
-		none.add_theme_color_override("font_color", Color(0.58, 0.55, 0.62))
+		none.add_theme_color_override("font_color", Look.QUIET)
 		rows.add_child(none)
 	for ri in rows_d.size():
 		var r: Dictionary = rows_d[ri]["rune"]

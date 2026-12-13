@@ -2,17 +2,17 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2607,
-  "source": 1547,
+  "total": 2608,
+  "source": 1548,
   "other": 390,
   "document": 670
  },
  "floor": {
-  "pins": 2607
+  "pins": 2608
  },
  "falls": [],
  "source_residency": {
-  "code": 976,
+  "code": 977,
   "narrow": 51,
   "absent": 335,
   "runtime": 120,
@@ -15574,6 +15574,17 @@
    "k": "literal",
    "how": "read",
    "g": "check_lf.gd#107"
+  },
+  {
+   "s": "check_ln.gd",
+   "fn": "_s1_one_look",
+   "h": "scripts/map_screen.gd",
+   "n": "_pk_box(Color(0.09, 0.08, 0.11), Color(0.26, 0.24, 0.3), 1)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "inline",
+   "g": "check_ln.gd#158"
   },
   {
    "s": "test_batch_ah.gd",
