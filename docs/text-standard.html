@@ -186,6 +186,12 @@ and reads as the mechanic. The ability corpus is currently clean on this (no low
 "break" in any of the 204), and it is written down so it stays that way.</p>
 <p>Damage against the Break meter is <b>"Break damage (BD)"</b> everywhere — the project's
 existing term, unchanged.</p>
+<p><b>A KEYWORD IS ALSO DRAWN (BINDING, SET AT BATCH LQ ON THE DESIGNER'S ASK).</b> A word of a keyword family is drawn bold in its
+family's colour wherever a card's or a rune's own text is shown &mdash; one family so far, <b>Bleed</b>: the word, its forms
+(bleeds, bleeding, bleedout, bled) and Blood Loss, in red. <b>The drawing is the screen's, never the text's</b>: nothing in a
+<code>description</code>, a <code>perfect_text</code> or a rune's <code>desc</code> carries a tag; the screen draws it through
+<code>scripts/keywords.gd</code>. <b>A card never names who it works with</b> (the designer: <i>we dont want to spell it out so
+plainly</i>) &mdash; the shared word is the tip.</p>
 
 <h3>4.5 Duration vs cooldown — never a bare "3 turns"</h3>
 <p>Write <b>"for 3 turns"</b> for a duration and <b>"3-turn cooldown"</b> for a cooldown, and
@@ -216,9 +222,9 @@ a wording convention.</b></p>
 <h3>4.7 No literal <code>\n</code> in a prose field — WITH ONE MEASURED EXCEPTION</h3>
 <p><b>The rule is right and the reason it cannot be applied everywhere at once is worth
 stating, because applying it blindly would break the battle tooltip.</b></p>
-<p>Nothing in the project overrides <code>make_custom_tooltip</code>, so every tooltip is
-Godot's default — <b>and Godot's default tooltip does not autowrap.</b> It grows to fit the
-longest line. The authored <code>\n</code> in an ability description is therefore
+<p>No tooltip in the project autowraps. Godot's default does not, and the one override of
+<code>make_custom_tooltip</code> &mdash; Batch LQ's keyword hover, <code>scripts/rich_tip.gd</code>, which draws a card's or a
+rune's words with its keywords &mdash; is unwrapped on purpose. A tooltip grows to fit the longest line. The authored <code>\n</code> in an ability description is therefore
 load-bearing on the battle button, the Kit panel's rows, the kit preview and the rune slot: strip it and a 322-character
 description renders as one line roughly two thousand pixels wide.</p>
 <ul>
@@ -230,14 +236,15 @@ lines are wider than the box that holds them</b> (measured, up to 71 characters 
 Beastmaster. That finding is real and it is fixed. <b>But this field has a THIRD surface that
 CJ's audit and CL's brief both missed:</b> <code>scripts/battle.gd</code>'s <code>_spawn_units</code> hands the same string to
 <code>u.set_engine_chip(</code>, and <code>scripts/unit.gd</code>'s <code>_refresh_chips</code> makes that a chip
-<code>tooltip_text</code> — <b>a Godot default tooltip, which does not autowrap either.</b>
+<code>tooltip_text</code>, drawn by the keyword hover (<code>scripts/rich_tip.gd</code>) &mdash; <b>a tooltip, which does not
+autowrap either.</b>
 Deleting the breaks from the field would tidy the hero sheet and render the Arcanist's block as
 one ~2000px line in the middle of a fight, which is the exact failure this section records for
 ability descriptions. <b>So the breaks STAY in the field and are flattened by the two surfaces
 that soft-wrap</b> — the hero sheet's label and the spec-choice column — which is the pattern
 <code>spec_choice_screen</code> already used for ability descriptions.</li>
 <li><b>Ability <code>description</code> — the breaks stay until there is an autowrapping
-tooltip.</b> Removing them is a code batch (a custom tooltip), not a text batch. Until then
+tooltip.</b> Removing them is a code batch (a custom tooltip that wraps), not a text batch. Until then
 the hand-wrap is what keeps the tooltip readable, and it is held to the ceiling below.</li>
 </ul>
 <p>Both of that screen's labels soft-wrap, and it flattens <code>\n</code> to a space in the

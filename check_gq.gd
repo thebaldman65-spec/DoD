@@ -196,6 +196,11 @@ func _live(n: Node) -> bool:
 		and (not (n is CanvasItem) or (n as CanvasItem).is_visible_in_tree())
 
 
+# The words a label shows: a Label's text, a RichTextLabel's parsed text (its keywords' marks aside).
+func _tx(l: Node) -> String:
+	return String((l as RichTextLabel).get_parsed_text()) if l is RichTextLabel else String(l.get("text"))
+
+
 func _collect(n: Node, cls: String, out: Array) -> void:
 	if not _live(n):
 		return
@@ -387,6 +392,8 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 		return {}
 	var labels: Array = []
 	_collect(scene, "Label", labels)
+	# A line of a rune's or a card's words is a RichTextLabel since LQ (its keywords drawn): `_tx` reads either.
+	_collect(scene, "RichTextLabel", labels)
 	var card_top := INF
 	var card_bottom := 0.0
 	for p in panels:
@@ -396,7 +403,7 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 	var base := _base_atk(key)
 	var screen_text := PackedStringArray()
 	for l in labels:
-		screen_text.append(String((l as Label).text))
+		screen_text.append(_tx(l))
 	var all_text := "\n".join(screen_text)
 	var authored := PackedStringArray()
 
@@ -421,8 +428,8 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 			% [tag, rid, card_buttons.size()])
 		var in_card: Array = labels.filter(func(l): return _inside(l, card))
 		var name := Runes.display_name(rcfg)
-		var heading: Array = in_card.filter(func(l): return String(l.text) == name)
-		var bodies: Array = in_card.filter(func(l): return String(l.text) != name)
+		var heading: Array = in_card.filter(func(l): return _tx(l) == name)
+		var bodies: Array = in_card.filter(func(l): return _tx(l) != name)
 		# THE NEGATIVE ANCHOR: the lineage's archetype, or the class word a spine
 		# printed in its place, heads no line of the card — beside the rune's own
 		# name heading it (the positive arm) and the body being the one other line.
@@ -430,11 +437,11 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 			if lineage != "" else "%s engine" % key.capitalize()
 		ok(heading.size() == 1 and bodies.size() == 1,
 			"§1: %s — %s's card is its name and one body, nothing else (%d labels)" % [tag, rid, in_card.size()])
-		ok(in_card.all(func(l): return String(l.text) != old_line),
+		ok(in_card.all(func(l): return _tx(l) != old_line),
 			"§1: %s — %s's card carries no \"%s\" line under its name" % [tag, rid, old_line])
 		if bodies.size() != 1:
 			continue
-		var body := String(bodies[0].text)
+		var body := _tx(bodies[0])
 		var rule := _rule(key, pid)
 		# BATCH HL §2 — THE PREFIX IS GONE (the designer's): the card opens with the
 		# engine's rule itself, *"Momentum: a turn that…"*, where it read
@@ -508,15 +515,15 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 	var outside: Array = labels.filter(func(l): return not panels.any(func(p): return _inside(l, p)))
 	var cp: Dictionary = Classes.CLASS_PASSIVES[key]
 	var passive := "Class Passive — %s: %s" % [cp["name"], String(cp["desc"]).replace("\n", " ")]
-	var pl: Array = outside.filter(func(l): return String(l.text) == passive)
+	var pl: Array = outside.filter(func(l): return _tx(l) == passive)
 	ok(pl.size() == 1 and (pl[0] as Control).get_global_rect().position.y == 110.0
 			and (pl[0] as Control).get_global_rect().end.y <= card_top,
 		"§2: %s — the class passive stands where it stood, above the cards" % tag)
 	var below: Array = outside.filter(func(l): return (l as Control).get_global_rect().position.y >= card_bottom)
-	var cols: Array = below.filter(func(l): return String(l.text).begins_with("• "))
+	var cols: Array = below.filter(func(l): return _tx(l).begins_with("• "))
 	cols.sort_custom(func(a, b): return (a as Control).get_global_rect().position.x < (b as Control).get_global_rect().position.x)
 	var want_cols: Array = bare.map(func(ab): return _render(ab, base))
-	var got_cols: Array = cols.map(func(l): return String(l.text))
+	var got_cols: Array = cols.map(func(l): return _tx(l))
 	ok(got_cols == want_cols,
 		"§2: %s — below the cards, the bare kit once, at the figures of a hero with no engine" % tag)
 	for ab2 in bare:
@@ -524,14 +531,14 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 			"§2: %s — %s is listed once on the screen" % [tag, ab2.display_name])
 	# The lines between the cards and the kit, read by POSITION rather than by
 	# their words: the first introduces the kit, and any after it is the note.
-	var others: Array = below.filter(func(l): return not String(l.text).begins_with("• "))
+	var others: Array = below.filter(func(l): return not _tx(l).begins_with("• "))
 	others.sort_custom(func(a, b): return (a as Control).get_global_rect().position.y < (b as Control).get_global_rect().position.y)
 	var intro_pick := ("the topmost of the %d non-bullet lines below the cards by screen y, \"%s\"" % [
-		others.size(), String(others[0].text)]) if not others.is_empty() else "no line stands below the cards"
-	ok(others.size() >= 1 and String(others[0].text).contains(key.capitalize()),
+		others.size(), _tx(others[0])]) if not others.is_empty() else "no line stands below the cards"
+	ok(others.size() >= 1 and _tx(others[0]).contains(key.capitalize()),
 		("§2: %s — one line introduces the %s's kit (%d lines)" % [tag, key, others.size()]) + " — %s" % intro_pick)
 	if others.size() >= 1:
-		authored.append(String(others[0].text))
+		authored.append(_tx(others[0]))
 
 	# ── §3 — THE NOTE ──
 	var movers: Array = _movers(key, deal)
@@ -540,7 +547,7 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 		"§3: %s — the note stands exactly when a dealt rune moves a figure the kit shows (%s; %d shown)"
 			% [tag, str(movers), notes.size()])
 	for nl in notes:
-		var nt := String(nl.text)
+		var nt := _tx(nl)
 		authored.append(nt)
 		for rid3 in movers:
 			var pid3 := String(Runes.config(String(rid3)).get("engine", ""))

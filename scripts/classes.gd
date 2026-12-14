@@ -2565,9 +2565,6 @@ static func computed_block(ab: Ability, attack: int = 0,
 	# BATCH KV — THE DRAFT LABEL (HS §3e, the designer's *Yes, label next*): one line for each conjunction the
 	# card feeds (`conjunction_lines`), above the tell, which stays last.
 	lines.append_array(conjunction_lines(ab))
-	# BATCH LP §2 — SHARED MECHANICS (the designer's *Build it, Bleed first*): what the card builds or feeds on, said on the
-	# card (`mechanic_lines`), after the recipes and above the tell, which stays last.
-	lines.append_array(mechanic_lines(ab))
 	# BATCH CM §1 — THE TELL, third of three surfaces, and LAST IN THE BLOCK on
 	# purpose: it is the one line that is about whether the card resolves at all,
 	# so it reads after everything it can take away. The draft card is where the
@@ -2676,13 +2673,16 @@ static func conjunction_lines(ab: Ability) -> PackedStringArray:
 # the corpus by its class on a clean board and on primed ones, the Hunter's refused cards on a board holding each companion
 # (`check_kv`'s drive), and asserts this table's
 # builders are exactly the cards that did, and that every card whose `bleed_build` field is set is one of them (the field the
-# source, this table the answer the screens ask). **AND A CARD THAT CALLS A BUILDER BUILDS THROUGH IT**: Summon Companion is
-# refused by that drive (its picker), and the companion it may call, Canis, opens Bleed with every blow — so it builds, and its
-# line names the call (`via`); `check_lp` §1 drives Canis's blow. **A CORE RUNE BUILDS ONE TOO** when its engine lays it on a
+# source, this table the answer the gate asks). **AND A CARD THAT CALLS A BUILDER BUILDS THROUGH IT**: Summon Companion is
+# refused by that drive (its picker), and the companion it may call, Canis, opens Bleed with every blow — so it builds (`via` names
+# the call); `check_lp` §1 drives Canis's blow. **A CORE RUNE BUILDS ONE TOO** when its engine lays it on a
 # card's strike: Volley's share of Bleed (`MECHANIC_ENGINES`), so a Volley Hunter with no Bleed card still builds it. **A card FEEDS ON one when what it does reads the meter, a bleedout or Blood Loss**
 # (Gut Rip consumes the meter, Battle Shout reads it summed across the enemies, Blood Debt pays at a bleedout);
 # `check_lp` §1 holds each feeder's read site by its needle, and holds that no other card's handler reads the meter. The meter has no owner, so a feeder reads whatever any hero (or the wolf) built.
 # A rune that feeds on one is `Runes.MECHANIC_READ`'s row, offered only while someone here builds it (HE §1 overturned in part).
+# **LQ (14 December, the designer's *we dont want to spell it out so plainly*) TOOK LP's WORDS OFF THE SCREENS**: no card says
+# *Builds* or *Feeds on* and no tile names who answers it; the word itself — Bleed, its forms, Blood Loss — is drawn bold and red
+# wherever a card's or a rune's own text is shown (`scripts/keywords.gd`). These tables are the gate's, not the screens'.
 const MECHANICS := {"bleed": "Bleed"}
 const MECHANIC_CARDS := {
 	"Hack and Slash": {"builds": ["bleed"]}, "Rampage": {"builds": ["bleed"]}, "Wildstrikes": {"builds": ["bleed"]},
@@ -2696,8 +2696,8 @@ const MECHANIC_CARDS := {
 const MECHANIC_ENGINES := {"volley": ["bleed"]}
 
 
-# The mechanics card `card_name` builds / feeds on — THE ONE ANSWER each, so the card's line, the picks screen's note, the
-# party's builders and the gate cannot disagree.
+# The mechanics card `card_name` builds / feeds on — THE ONE ANSWER each, so the party's builders and the gate cannot
+# disagree.
 static func mechanic_builds(card_name: String) -> Array:
 	return (MECHANIC_CARDS.get(card_name, {}) as Dictionary).get("builds", [])
 
@@ -2725,20 +2725,6 @@ static func builds_of(names: Array, engines: Array = []) -> Array:
 				hit = true
 		if hit:
 			out.append(m)
-	return out
-
-
-# **THE LINES**: *Builds: Bleed* and *Feeds on: Bleed*, in the block's own *Key: value* form, the name off `MECHANICS` —
-# one line each, builds first; a card that builds through a call names it (*Builds: Bleed (Canis)*).
-static func mechanic_lines(ab: Ability) -> PackedStringArray:
-	var out := PackedStringArray()
-	if ab == null:
-		return out
-	var via := String((MECHANIC_CARDS.get(ab.display_name, {}) as Dictionary).get("via", ""))
-	for m in mechanic_builds(ab.display_name):
-		out.append("Builds: %s" % String(MECHANICS.get(m, m)) + (" (%s)" % via if via != "" else ""))
-	for m2 in mechanic_feeds(ab.display_name):
-		out.append("Feeds on: %s" % String(MECHANICS.get(m2, m2)))
 	return out
 
 

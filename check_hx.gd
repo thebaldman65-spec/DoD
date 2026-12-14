@@ -327,7 +327,7 @@ const KNOWN_NEEDLE_ONLY := {
 	"CLAUDE.md::ss_overkill": [1, "a RECORD — FO's `Overkill` label collision, in the past tense since IU §1 (IT77); FX deleted both nodes"],
 	"CLAUDE.md::harness_1": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
 	"CLAUDE.md::harness_3": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
-	"CLAUDE.md::make_custom_tooltip": [1, "an ENGINE name — Godot's tooltip virtual, which the sentence says nothing in the tree overrides (an override is spelled `_make_custom_tooltip`, a token this walk does not match)"],
+	"CLAUDE.md::make_custom_tooltip": [1, "an ENGINE name — Godot's tooltip virtual, whose one override the sentence names, LQ's keyword hover (an override is spelled `_make_custom_tooltip`, a token this walk does not match)"],
 	"CLAUDE.md::_worse_grade": [1, "a RECORD of a deletion — the sentence says it and `_GRADE_ORDER` are deleted"],
 	"CLAUDE.md::DOD_SIM_MAP": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
 	"CLAUDE.md::DOD_SIM_MINIBOSS": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],

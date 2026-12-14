@@ -294,6 +294,8 @@ func _window_sequence(ov: Node) -> Array:
 			for k in c.get_children():
 				if k is Label:
 					labels.append(String((k as Label).text))
+				elif k is RichTextLabel:  # a tile's words since LQ (`Keywords.rich`, its keywords drawn): read as shown, where the Label stood
+					labels.append(String((k as RichTextLabel).get_parsed_text()))
 				elif k is Button:
 					btns.append(String((k as Button).text))
 			out.append("row:%s|%s" % [" ¦ ".join(PackedStringArray(labels)), ",".join(PackedStringArray(btns))])
@@ -393,13 +395,14 @@ func _section(seq: Array, head_prefix: String) -> Dictionary:
 	return {"found": found, "rows": rows, "notes": notes}
 
 
-# Every Label under a node, in tree order (BATCH IG §3: the Kit panel's words read whole, the note above the sections too).
+# Every Label under a node, in tree order (BATCH IG §3: the Kit panel's words read whole, the note above the sections too) —
+# and every RichTextLabel, which a tile's words are since LQ (`Keywords.rich`, its keywords drawn).
 func _labels(n: Node) -> Array:
 	var out: Array = []
 	if n == null:
 		return out
 	for c in n.get_children():
-		if c is Label and not c.is_queued_for_deletion():
+		if (c is Label or c is RichTextLabel) and not c.is_queued_for_deletion():
 			out.append(c)
 		out.append_array(_labels(c))
 	return out
@@ -1088,11 +1091,13 @@ func _s3c_no_row_twice() -> void:
 				head_kinds[word]["%s:%s" % [kind, which]] = true
 		if which == "_open_loadout_panel":
 			for lb in _labels(ov):
-				var lt := String((lb as Label).text).to_lower().replace("\n", " ")
+				# A tile's words are a RichTextLabel since LQ (its keywords drawn): read as shown, as the Label's text was.
+				var shown: String = String((lb as RichTextLabel).get_parsed_text()) if lb is RichTextLabel else String((lb as Label).text)
+				var lt := shown.to_lower().replace("\n", " ")
 				var at := lt.find("core")
 				while at >= 0:
 					if not lt.substr(at, 9).begins_with("core rune"):
-						kit_core_words.append(String((lb as Label).text).left(70))
+						kit_core_words.append(shown.left(70))
 					at = lt.find("core", at + 4)
 		for e in pseq:
 			if not String(e).begins_with("row:"):

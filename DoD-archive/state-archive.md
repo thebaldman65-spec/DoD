@@ -17,6 +17,39 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LQ — 2026-12-14, FROM `docs/state.md` AS LP LEFT IT (`489b8db`)
+
+*What LQ closed — LP's card lines and tile line, which the designer's keyword ask took off — and, for room, this file's ceiling not moving, what `docs/reports/LQ.md` names, each re-checked against every gate.*
+
+### ITEMS CLOSED AND ARCHIVED AT LQ — *each word for word as it stood, with what closed it*
+
+*From LP's RULINGS OWED, item 1 — closed at LQ by the designer's *we dont want to spell it out so plainly* (14 December): the word in the card's own text is the tip, drawn as a keyword; `Classes.mechanic_lines` deleted:*
+1. **THE LINES ARE MEASURED (LP §1)**: *Builds: Bleed* on a card whose own cast raised a foe's meter in the census, *Feeds on:
+   Bleed* on Gut Rip, Battle Shout and Blood Debt; Rampage builds and does not feed (FOUND AT LP). **Else**: the lines on the
+   hover alone, or none.
+
+*From LP's RULINGS OWED, item 6 — closed at LQ by the designer's *we dont want to spell it out so plainly* (14 December): the word in the card's own text is the tip, drawn as a keyword; `Run.mechanic_note` deleted:*
+6. **THE TILE's LINE (LP §3)**: gold when someone here answers it, grey when nobody does; names dropped when too wide (the hover
+   keeps them); one of the tile's three lines of words; a rune carries it, not the card's line (FOUND AT LP). **Else**: the hover
+   alone; a rune's words carry the line too.
+
+*From FOUND AT LP AND NOT FIXED, item 6 — closed at LQ, which deleted `Runes.mechanic_lines` and `Run.mechanic_note` with LP's lines:*
+6. **A RUNE's *Feeds on:* LINE IS SHOWN NOWHERE.** `Runes.mechanic_lines` has no caller but `check_lp` §2; a rune tells the player
+   through `Run.mechanic_note` — the picks tile, the shop's label and its hover on the hero window.
+
+*From FOUND AT JA AND NOT FIXED, the battery's watchdog — its `test_batch_bk` half gone at JV §1 and the watchdog rebuilt at LF; the half that stands (`check_ez`, a timeout a question for HEAD's copy first) kept in the pointer; archived for room (LM's archive census, C13):*
+- **THE BATTERY's 240-SECOND WATCHDOG SAT ON `test_batch_bk` ON A SLOW DAY, AND THE CODE WAS NOT WHY** (JA's recon 1): `test_batch_bk` and `check_ez` timed out on the pre-check and again on recon 1, reading like a hang. Run alone they pass, at 243 s and 207 s against about 135 s and 126 s at every acceptance through IZ; run side by side, HEAD and JA's code read 366 s and 361 s, 385 s and 388 s, so JA costs nothing and the machine was slower that day, for a reason nothing read (on mains, no thermal warning recorded, memory free). Recon 2 and the acceptance ran under the battery's own override, `DOD_SUITE_TIMEOUT=480`, its 240 s default retained. **A timeout on either gate is a question for HEAD's copy first.** *Since JV §1 the map draws without listing, and `test_batch_bk`'s thousand maps were its cost: 144 s at JU's pre-run, a timeout at JU's recon 1, about 22 s at JV's recon — a timeout on it is no longer the composer's. `check_ez` builds three maps, and its half stands. Since LF the watchdog polls five times a second and counts its bound in the shell's seconds (`run_battery.sh`'s `run_one`).*
+
+*From THE TEST TREE, AS OF EF, the stamp gates' compare — a record of EA's and EZ's check; its live caveat kept in the pointer; archived for room (LM's archive census, B5):*
+  - **THE FOURTEEN STAMP GATES COMPARE AGAINST THEIR OWN BATCH CODE, NOT AGAINST THE PREVIOUS
+    STAMP, AND THAT IS WHY DY'S RECORDED SORTING DEBT IS NOT ONE.** Each reads
+    `substr(_code_at + 7, 2)` and asserts `>=` its own code — every one of them `CE` or older.
+    **`EA` and `EZ` both pass all fourteen**, checked in GDScript rather than reasoned about.
+    **What would break it is a THREE-letter code**, because the compare reads exactly two
+    characters.
+
+---
+
 ## ARCHIVED AT LP — 2026-12-13, FROM `docs/state.md` AS LO LEFT IT (`c344244`)
 
 *For room, this file's ceiling not moving: KR's readings 2–7 and 9 and LF's items 1–3, each built and taken, and the changelog's record of FU's red, the rows LM's archive census rated Medium and LP re-checked against every gate (`docs/reports/LP.md`).*

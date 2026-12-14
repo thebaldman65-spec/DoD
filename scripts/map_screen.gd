@@ -23,6 +23,9 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LQ — THE KEYWORD DOOR (the designer's *whenever the word "Bleed" appears in ability text or runes make it bold and red*):
+# every label here that shows an ability's or a rune's text is `Keywords.rich`, every such hover `Keywords.give_tip`.
+const Keywords := preload("res://scripts/keywords.gd")
 
 const NODE_LABELS := {
 	"fight": "Fight", "elite": "ELITE", "boss": "BOSS", "miniboss": "MINI-BOSS",
@@ -896,6 +899,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 			slot_btn.text = String(rune["name"])
 			slot_btn.tooltip_text = "%s\n%s\n\nClick to open %s's runes." % [
 				rune["name"], Runes.shown_desc(rune), key.capitalize()]
+			Keywords.give_tip(slot_btn)
 			slot_btn.add_theme_color_override("font_color",
 				Runes.RUNE_TINT)  # HE §4 — no scope band; one tint
 			# BATCH GX — A FILLED SLOT THAT PAYS NOTHING SAYS SO ON THE MAP
@@ -1138,12 +1142,9 @@ func _pick_button(box: VBoxContainer, label: String, desc: String,
 	box.add_child(b)
 	if desc == "":
 		return
-	var text := Label.new()
-	text.text = desc
-	text.add_theme_font_size_override("font_size", 12)
-	text.add_theme_color_override("font_color", Color(0.68, 0.65, 0.62))
+	var text := Keywords.rich(12, Color(0.68, 0.65, 0.62))
+	Keywords.set_words(text, desc)
 	text.custom_minimum_size = Vector2(600, 0)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(text)
 
 
@@ -1632,7 +1633,7 @@ const PK_DESC_LINES := 3
 const PK_COUNT_WORDS := ["a", "two", "three", "four", "five", "six", "seven", "eight"]
 var _picks_page := 0
 var _picks_detail_head: Label = null
-var _picks_detail_body: Label = null
+var _picks_detail_body: RichTextLabel = null
 
 
 # Every row the screen holds: one a hero and kind he owes, in seat order, the kinds in ID's order. A kind owed whose
@@ -1913,15 +1914,12 @@ func _picks_detail(overlay: Control) -> void:
 	head.custom_minimum_size = Vector2(PK_DETAIL_TEXT_W, 0)
 	head.size = Vector2(PK_DETAIL_TEXT_W, 0)
 	head.text = "Read a card"
-	var body := Label.new()
+	var body := Keywords.rich(11, Color(0.8, 0.77, 0.7))
 	body.position = Vector2(12, 40)
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_theme_font_size_override("font_size", 11)
-	body.add_theme_color_override("font_color", Color(0.8, 0.77, 0.7))
 	panel.add_child(body)
 	body.custom_minimum_size = Vector2(PK_DETAIL_TEXT_W, 0)
 	body.size = Vector2(PK_DETAIL_TEXT_W, 0)
-	body.text = "Point at a card to read all of it here: its full text, its numbers, and anything the offer holds back."
+	Keywords.set_words(body, "Point at a card to read all of it here: its full text, its numbers, and anything the offer holds back.")
 	_picks_detail_head = head
 	_picks_detail_body = body
 
@@ -1930,7 +1928,7 @@ func _picks_show(head: String, body: String) -> void:
 	if _picks_detail_head == null or not is_instance_valid(_picks_detail_head):
 		return
 	_picks_detail_head.text = head
-	_picks_detail_body.text = body
+	Keywords.set_words(_picks_detail_body, body)
 	_picks_detail_body.position.y = _picks_detail_head.position.y + _picks_detail_head.get_minimum_size().y + 10
 
 
@@ -1965,7 +1963,7 @@ func _pk_clip(font: Font, text: String, width: float, size: int, lines: int) -> 
 # PK_DESC_LINES, and a foot (cost and cooldown, or what holds it back). Its whole reads in the detail box on hover.
 func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc: String, foot: String,
 		chosen: bool, taken: String, on_press: Callable, head: String, detail: String,
-		name_color: Color, synergy: Dictionary = {}) -> Button:
+		name_color: Color) -> Button:
 	var b := Button.new()
 	# The button's own text is the old screen's — the name, ▸ when chosen — clipped and drawn clear: what a reader of the
 	# button finds is what it always found, and the name the eye reads is the label below, cut to the card.
@@ -2022,35 +2020,15 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(t)
 		y += 15.0
-	# BATCH LP §3 — THE SHARED MECHANIC's LINE (`Run.mechanic_note`): what the card or rune builds or feeds on and who here answers
-	# it, in gold when someone does and grey when nobody does; it takes one of the description's lines, as the tag does. A line
-	# too wide for the tile drops its names (`tile_short`); the hover keeps them.
-	if not synergy.is_empty():
-		var sy := Label.new()
-		var sy_text := String(synergy.get("tile", ""))
-		if font.get_string_size(sy_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x > PK_TILE_W - 16:
-			sy_text = String(synergy.get("tile_short", sy_text))
-		sy.text = _pk_clip(font, sy_text, PK_TILE_W - 16, 10, 1)
-		sy.position = Vector2(8, y)
-		sy.size = Vector2(PK_TILE_W - 16, 14)
-		sy.add_theme_font_size_override("font_size", 10)
-		sy.add_theme_color_override("font_color", gold if bool(synergy.get("lit", false)) else Color(0.55, 0.53, 0.5))
-		sy.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sy.set_meta("synergy", bool(synergy.get("lit", false)))
-		b.add_child(sy)
-		b.set_meta("tile_synergy", sy)
-		y += 15.0
-	var d := Label.new()
-	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	d.add_theme_font_size_override("font_size", 11)
-	d.add_theme_color_override("font_color", Color(0.82, 0.78, 0.68) if chosen else Color(0.66, 0.64, 0.6))
-	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var d := Keywords.rich(11, Color(0.82, 0.78, 0.68) if chosen else Color(0.66, 0.64, 0.6))
 	b.add_child(d)
 	# Parented, then sized, then given its words (IH §6), so its rect is the words' and not a character-wide column's.
 	d.custom_minimum_size = Vector2(PK_TILE_W - 16, 0)
 	d.position = Vector2(8, y)
 	d.size = Vector2(PK_TILE_W - 16, 0)
-	d.text = _pk_clip(font, desc, PK_TILE_W - 16, 11, PK_DESC_LINES - (0 if tag == "" else 1) - (0 if synergy.is_empty() else 1))
+	# The cut measures plain words and the keywords draw bold, a little wider: it measures `Keywords.slack` narrower, so a bold
+	# word never wraps onto a line the cut did not count.
+	Keywords.set_words(d, _pk_clip(font, desc, PK_TILE_W - 16 - Keywords.slack(desc, 11), 11, PK_DESC_LINES - (0 if tag == "" else 1)))
 	var f := Label.new()
 	f.text = taken if taken != "" else _pk_clip(font, foot, PK_TILE_W - 16, 10, 1)
 	f.position = Vector2(8, PK_TILE_H - 19)
@@ -2272,12 +2250,11 @@ func _pk_ability_row(overlay: Control, idx: int, which: String, y: float, state:
 				foot_bits.append(line)
 		var tag := Classes.card_tag_line(card_name)
 		var taken := ("chosen %s" % other_from) if card_name == other else ""
-		var syn: Dictionary = Run.mechanic_note(card_name)
 		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), card_name, tag, desc, " · ".join(foot_bits),
 			card_name == staged and not declined, taken,
 			(_stage_draft if is_draft else _stage_boss).bind(idx, card_name),
-			card_name, "\n\n".join(PackedStringArray([tag, desc, block, String(syn.get("hover", ""))].filter(func(s): return s != ""))) + tail,
-			Color(0.9, 0.87, 0.8), syn)
+			card_name, "\n\n".join(PackedStringArray([tag, desc, block].filter(func(s): return s != ""))) + tail,
+			Color(0.9, 0.87, 0.8))
 	if offer.is_empty():
 		_pk_note(overlay, y, "\n".join(notes) if not notes.is_empty() else "Nothing to take now.")
 	elif not notes.is_empty() and offer.size() < 3:
@@ -2413,11 +2390,9 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 		if Runes.is_party_rune(rune):
 			label = "%s  (for %s)" % [nm, Run.rune_for_label(rune)]
 		var desc := Runes.shown_desc(rune)
-		var rsyn: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
 		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), label,
 			"Core rune" if String(rune.get("engine", "")) != "" else "", desc, "",
-			rune_set and staged == nm, "", _stage_draft_rune.bind(idx, nm), label,
-			desc + ("\n\n" + String(rsyn["hover"]) if not rsyn.is_empty() else "") + tail, Runes.RUNE_TINT, rsyn)
+			rune_set and staged == nm, "", _stage_draft_rune.bind(idx, nm), label, desc + tail, Runes.RUNE_TINT)
 	if triple.is_empty():
 		_pk_note(overlay, y, "\n".join(notes))
 		_pk_action(overlay, Vector2(PK_ACT_X, y), ("▸ " if rune_set else "") + "Let it go", rune_set,
@@ -2658,14 +2633,12 @@ func _pk_road_tile(overlay: Control, at: Vector2, ch: Dictionary, chosen: bool, 
 	nm.text = ("✕ " if chosen else "") + String(ch["name"])
 	nm.position = Vector2(8, 4)
 	nm.size = Vector2(PK_ROAD_TILE_W - 16, 18)
-	var f := Label.new()
-	f.add_theme_font_size_override("font_size", 10)
-	f.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
-	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f := Keywords.rich(10, Color(0.62, 0.6, 0.56), false)
 	b.add_child(f)
 	f.position = Vector2(8, 24)
 	f.size = Vector2(PK_ROAD_TILE_W - 16, 16)
-	f.text = "goes, for the new one" if chosen else _pk_clip(font, String(ch["foot"]), PK_ROAD_TILE_W - 16, 10, 1)
+	Keywords.set_words(f, "goes, for the new one" if chosen else _pk_clip(font, String(ch["foot"]),
+		PK_ROAD_TILE_W - 16 - Keywords.slack(String(ch["foot"]), 10), 10, 1))
 	return b
 
 
@@ -3221,21 +3194,18 @@ func _hw_tile(overlay: Control, at: Vector2, size: Vector2, name_text: String, d
 	t.size = size
 	t.custom_minimum_size = size
 	t.tooltip_text = tip if disabled_why == "" else "%s\n\n%s" % [tip, disabled_why]
+	Keywords.give_tip(t)
 	t.mouse_filter = Control.MOUSE_FILTER_STOP if pressable else Control.MOUSE_FILTER_PASS
 	t.set_meta("hero_tile", name_text)
 	overlay.add_child(t)
 	if desc != "" and lines > 0:
-		var d := Label.new()
-		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		d.add_theme_font_size_override("font_size", 11)
-		d.add_theme_color_override("font_color", Color(0.68, 0.66, 0.62))
-		d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var d := Keywords.rich(11, Color(0.68, 0.66, 0.62))
 		t.add_child(d)
 		# Parented, then sized, then given its words (IH §6), so its rect is the words' and not a character-wide column's.
 		d.custom_minimum_size = Vector2(size.x - 16, 0)
 		d.position = Vector2(8, 24)
 		d.size = Vector2(size.x - 16, 0)
-		d.text = _pk_clip(t.get_theme_font("font", "Label"), desc, size.x - 16, 11, lines)
+		Keywords.set_words(d, _pk_clip(t.get_theme_font("font", "Label"), desc, size.x - 16 - Keywords.slack(desc, 11), 11, lines))
 	return t
 
 
@@ -3354,12 +3324,6 @@ func _hw_slot_row(overlay: Control, y: float, n: int, worn: Array, none_note: St
 		lbl.text = none_note if none_note != "" and s == 0 else "— empty —"
 
 
-# BATCH LP §3 — a rune's hover, after its rule: the shared mechanic it feeds on and who here builds it (`Run.mechanic_note`), or "".
-func _mech_tip(rune: Dictionary) -> String:
-	var note: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
-	return "" if note.is_empty() else "\n\n%s" % String(note["hover"])
-
-
 # What a rune's tile says and does — built apart from where it is laid, so a worn rune and a held one share it.
 func _hw_engine_tile_args(idx: int, member: Dictionary, erows: Array, ei: int, worn_e: int, sitting: Array,
 		overlay: Control, ro: bool) -> Dictionary:
@@ -3407,7 +3371,7 @@ func _hw_rune_tile_args(idx: int, member: Dictionary, rows: Array, i: int, worn_
 			Run.worn_rune_ids(member))
 		a["desc"] = sits_note.replace("\n", " ")
 		a["color"] = Color(0.85, 0.7, 0.45)
-	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + _mech_tip(rune) + ("\n\n%s" % sits_note if sits_note != "" else "")
+	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + ("\n\n%s" % sits_note if sits_note != "" else "")
 	if ro:
 		return a
 	if not on and worn_r >= Run.rune_slots():
@@ -3642,6 +3606,7 @@ func _open_swap_chooser(idx: int, kind: String, bag_row: int, parent: Control) -
 		var why := Run.swap_engine_refusal(member, bag_row, wi) if kind == "engines" else ""
 		b.disabled = why != ""
 		b.tooltip_text = why if why != "" else Runes.shown_desc(out_rune)
+		Keywords.give_tip(b)
 		b.pressed.connect(Music.click)
 		b.pressed.connect(_do_swap.bind(idx, kind, bag_row, wi, overlay, parent))
 		box.add_child(b)
@@ -3825,6 +3790,7 @@ func _draw_bag_row() -> void:
 		("The crest: %s — %s" % [String((worn_party[0] as Dictionary).get("name", "")), Runes.shown_desc(worn_party[0])])
 			if not worn_party.is_empty() else "The crest: one rune worn by every hero at once. It is empty.",
 		crest_waiting, Run.BAG_CAP]
+	Keywords.give_tip(bag_btn)
 	bag_btn.pressed.connect(Music.click)
 	bag_btn.pressed.connect(_open_bag_panel)
 	add_child(bag_btn)
@@ -3927,7 +3893,7 @@ func _bag_tile_args(pi: int, r: Dictionary, bi: int, on: bool, overlay: Control)
 		"color": Color(0.45, 0.9, 0.5) if on else Runes.RUNE_TINT,
 		"border": Color(0.25, 0.45, 0.3) if on else Color(0.3, 0.28, 0.32),
 		"press": Callable(), "why": "", "drop": Callable(), "drop_name": "", "armed": false}
-	a["tip"] = "%s  (for %s%s)\n%s" % [nm, Run.rune_for_label(r).trim_prefix("the "), stray, Runes.shown_desc(r)] + _mech_tip(r)
+	a["tip"] = "%s  (for %s%s)\n%s" % [nm, Run.rune_for_label(r).trim_prefix("the "), stray, Runes.shown_desc(r)]
 	if pi >= 0:
 		if not on and Run.party_runes.size() >= Run.PARTY_RUNE_SLOTS:
 			a["press"] = _open_swap_chooser.bind(-1, "party", pi, overlay)

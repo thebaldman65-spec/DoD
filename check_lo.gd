@@ -184,7 +184,8 @@ func _inside(screen: Node, where: String) -> void:
 	var seen := 0
 	var out: Array = []
 	for c in all:
-		if (c is Button or c is Label) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
+		# The kit's card lines are RichTextLabels since LQ (`Keywords.rich`, their keywords drawn): held inside the screen as the Labels were.
+		if (c is Button or c is Label or c is RichTextLabel) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
 			seen += 1
 			var r := (c as Control).get_global_rect()
 			if not Rect2(0, 0, 1280, 720).encloses(r):

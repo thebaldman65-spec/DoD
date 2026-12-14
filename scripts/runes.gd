@@ -1461,18 +1461,6 @@ static func mechanic_builds(id: String) -> Array:
 	return Classes.engine_builds(String(e.get("engine", "")))
 
 
-# The rune's line in a card's form (`Classes.mechanic_lines`): *Builds: Bleed* for a core rune whose engine lays it, *Feeds on: Bleed*
-# for a rune that feeds on it. NO SURFACE SHOWS IT: `check_lp` §2 holds it, and a rune tells the player through `Run.mechanic_note`.
-static func mechanic_lines(id: String) -> PackedStringArray:
-	var out := PackedStringArray()
-	for b in mechanic_builds(id):
-		out.append("Builds: %s" % String(Classes.MECHANICS.get(b, b)))
-	var m := mechanic_read(id)
-	if m != "":
-		out.append("Feeds on: %s" % String(Classes.MECHANICS.get(m, m)))
-	return out
-
-
 # The runes left for this member that the mechanic gate alone withholds — what the empty offer's clause and the cache's note name.
 static func locked_by_mechanic(member: Dictionary, held: Array, builds: Array) -> Array:
 	var equipped := held_engines(member)

@@ -162,8 +162,15 @@ func _tiles(ov: Node) -> Array:
 	return out
 
 
+# A tile's words under its name are a RichTextLabel since LQ (its keywords drawn): kept in the list, read by `_shown`.
 func _tile_labels(t: Node) -> Array:
-	return t.get_children().filter(func(k): return k is Label)
+	return t.get_children().filter(func(k): return k is Label or k is RichTextLabel)
+
+
+# What a label shows: a Label's text, or a RichTextLabel's parsed text (a RichTextLabel since LQ, its keywords drawn;
+# its `.text` is BBCode).
+func _shown(c: Control) -> String:
+	return String((c as RichTextLabel).get_parsed_text()) if c is RichTextLabel else String(c.get("text"))
 
 
 # A tile's text shows `want`: whole, or cut at a word with the ellipsis the window's clip adds.
@@ -527,7 +534,7 @@ func _s6_pack_beside_lethal() -> void:
 		ok(row != null, "§6 (%s): the Runes tab drew no tile for the Rune of the Beastmaster" % tag)
 		if row != null:
 			var tl: Array = _tile_labels(row)
-			var desc: String = String((tl[1] as Label).text) if tl.size() > 1 else ""
+			var desc: String = _shown(tl[1]) if tl.size() > 1 else ""
 			var rule := ""
 			for e0 in _run.party[3]["engines"]:
 				if String((e0 as Dictionary).get("name", "")) == bm_name:
@@ -568,7 +575,7 @@ func _s6_pack_beside_lethal() -> void:
 			if t3 is Button:
 				pressable.append(String((t3 as Control).get_meta("hero_tile")))
 			if String((t3 as Control).get_meta("hero_tile")) == bm_name and tl3.size() > 1 \
-					and String((tl3[1] as Label).text).begins_with("Sits out") \
+					and _shown(tl3[1]).begins_with("Sits out") \
 					and (tl3[0] as Label).get_theme_color("font_color").is_equal_approx(AMBER) \
 					and String((t3 as Control).tooltip_text).ends_with("\n\n" + note):
 				state_n += 1

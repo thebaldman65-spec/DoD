@@ -16,6 +16,9 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
+# `Keywords.give_tip` (`scripts/keywords.gd`).
+const Keywords := preload("res://scripts/keywords.gd")
 # BATCH II §0.6 — the stats, one size up from IH's 15, a row a line (24 px at 17, measured).
 const STAT_FONT := 17
 const STAT_PITCH := 24
@@ -265,20 +268,17 @@ func _draw_detail() -> void:
 	var own_pid := Classes.engine_of_spec(spec) if spec != "" else ""
 	if own_pid != "" and engines.has(own_pid):
 		passive_lines.append(_passive_desc_live(cfg, own_pid))
-	var passive_label := Label.new()
+	var passive_label := Keywords.rich(13, Color(0.88, 0.85, 0.78))
 	# AUTOWRAP, PARENT, SIZE, THEN TEXT: a label that cannot wrap takes its one-line width the moment a
 	# size is set, one sized before it is in the tree takes the default font's, and one given its words
 	# before its width keeps the height of every word on its own line (IA's trap, and IH §6's three).
 	# No scroller since IH §3 — the three blocks that left freed the column, and a scroller around a
 	# few lines hid its own last one.
-	passive_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	passive_label.add_theme_font_size_override("font_size", 13)
-	passive_label.add_theme_color_override("font_color", Color(0.88, 0.85, 0.78))
 	passive_label.set_meta("passive_block", true)
 	add_child(passive_label)
 	passive_label.position = Vector2(60, STAT_TOP + 6 + stat_rows.size() * STAT_PITCH)
 	passive_label.size = Vector2(400, 0)
-	passive_label.text = "\n".join(passive_lines)  # last — the blurb's reason, above
+	Keywords.set_words(passive_label, "\n".join(passive_lines))  # last — the blurb's reason, above
 
 	# Right side: the chosen spec's talent tree lives on this same page.
 	var tree_header := Label.new()

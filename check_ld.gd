@@ -520,7 +520,9 @@ func _s4_button() -> void:
 	for c in all:
 		if c == b:
 			continue
-		if c is Button or c is Label:
+		# The rune offers' and the bag sale's words are RichTextLabels since LQ (`Keywords.rich`, their keywords drawn): counted
+		# and tested against the box as the Labels were, read as shown.
+		if c is Button or c is Label or c is RichTextLabel:
 			tested += 1
 		if c is Button and Rect2((c as Control).global_position, (c as Control).size).intersects(box):
 			hits.append("%s '%s'" % [c.get_class(), (c as Button).text])
@@ -530,6 +532,8 @@ func _s4_button() -> void:
 				hits.append("the words '%s' at %s" % [(c as Label).text, str(drawn)])
 		elif c is Label and Rect2((c as Control).global_position, (c as Control).size).intersects(box):
 			hits.append("the label '%s'" % (c as Label).text)
+		elif c is RichTextLabel and Rect2((c as Control).global_position, (c as Control).size).intersects(box):
+			hits.append("the label '%s'" % (c as RichTextLabel).get_parsed_text())
 	print("    the treatment's box %s, CHECKED against %d buttons and labels of %d controls" % [str(box), tested, all.size()])
 	ok(hits.is_empty(), "§4: the button overlaps %s" % [hits])
 	b.pressed.emit()

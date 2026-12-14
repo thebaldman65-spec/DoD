@@ -174,17 +174,22 @@ func _live(n: Node) -> bool:
 func _labels(n: Node, out: Array) -> void:
 	if not _live(n):
 		return
-	if n is Label:
+	if n is Label or n is RichTextLabel:  # a rune's or a card's words are a RichTextLabel since LQ (its keywords drawn)
 		out.append(n)
 	for c in n.get_children():
 		_labels(c, out)
 
 
-func _label_with(n: Node, needle: String) -> Label:
+# The words a label shows: a Label's text, a RichTextLabel's parsed text (its keywords' marks aside).
+func _shown(l: Control) -> String:
+	return String((l as RichTextLabel).get_parsed_text()) if l is RichTextLabel else String(l.get("text"))
+
+
+func _label_with(n: Node, needle: String) -> Control:
 	var ls: Array = []
 	_labels(n, ls)
 	for l in ls:
-		if String((l as Label).text).contains(needle):
+		if _shown(l).contains(needle):
 			return l
 	return null
 
@@ -707,7 +712,7 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		await Gate.frames(self, 3)
 		# **BATCH HE §4 — THE ROW LOST ITS `[Class]` BAND**, the word this arm found
 		# it by; it reads `<name>  (for <class> <n>)` now, so the arm finds it by that.
-		var l: Label = _label_with(shop, String(r["name"]) + "  (for ")
+		var l: Control = _label_with(shop, String(r["name"]) + "  (for ")
 		if _shows(l, String(id), "the Peddler"):
 			shown["shop"] += 1
 			fit["shop"].append([String(id), int(_panel_of(l).size.y)])
@@ -734,7 +739,7 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		if _shows_tile(t2, String(t2.tooltip_text) if t2 != null else "", String(id2), "the pouch"):
 			shown["pouch"] += 1
 			fit["pouch"].append([String(id2), int(t2.get_global_rect().end.y), _fits(t2),
-				String(_tile_desc(t2).text) != Runes.engine_text(String(r2["engine"])).replace("\n", " ")])
+				_shown(_tile_desc(t2)) != Runes.engine_text(String(r2["engine"])).replace("\n", " ")])
 		_run.party[idx]["engines"] = []
 	_close_overlays(mp)
 	# **BATCH LJ §1 — AN OFFER IS A ROW OF THE ONE PICKS SCREEN**, opened by the same CHOOSE door: each rune a card (a
@@ -946,15 +951,15 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		"§4: the fit was measured on %d / %d / %d surfaces" % [fit["shop"].size(), fit["pouch"].size(), fit["offer"].size()])
 
 
-func _shows(l: Label, id: String, where: String) -> bool:
+func _shows(l: Control, id: String, where: String) -> bool:
 	if l == null:
 		ok(false, "§4: %s draws no line for %s" % [where, id])
 		return false
 	var pid := String(Runes.config(id)["engine"])
 	var rule: String = Runes.engine_text(pid)
 	var ph := String(Runes.config(id)["desc"])
-	var good := String(l.text).contains(rule) and not String(l.text).contains(ph)
-	ok(good, "§4: %s shows %s as `%s`" % [where, id, String(l.text).left(90)])
+	var good := _shown(l).contains(rule) and not _shown(l).contains(ph)
+	ok(good, "§4: %s shows %s as `%s`" % [where, id, _shown(l).left(90)])
 	return good
 
 
@@ -968,16 +973,16 @@ func _shows_tile(t: Control, whole: String, id: String, where: String) -> bool:
 
 # The same question of a tile whose cut words are `d` — the hero window's wrapping label, or (BATCH LK §2) the one-line
 # foot of a held rune's tile on a row with no room.
-func _shows_cut(t: Control, d: Label, whole: String, id: String, where: String) -> bool:
+func _shows_cut(t: Control, d: Control, whole: String, id: String, where: String) -> bool:
 	if t == null or d == null:
 		ok(false, "§4: %s draws no line for %s" % [where, id])
 		return false
 	var pid := String(Runes.config(id)["engine"])
 	var rule: String = Runes.engine_text(pid)
 	var ph := String(Runes.config(id)["desc"])
-	var good := _cut_of(String(d.text), rule) and not String(d.text).contains(ph) \
+	var good := _cut_of(_shown(d), rule) and not _shown(d).contains(ph) \
 		and whole.contains(rule) and not whole.contains(ph)
-	ok(good, "§4: %s shows %s as `%s` (its hover `%s`)" % [where, id, String(d.text).left(90), whole.left(60)])
+	ok(good, "§4: %s shows %s as `%s` (its hover `%s`)" % [where, id, _shown(d).left(90), whole.left(60)])
 	return good
 
 
@@ -996,10 +1001,10 @@ func _shows_whole(row: Control, whole: String, id: String, where: String) -> boo
 
 
 # A held rune's tile on that row draws its name, then its foot under it: the foot is the label drawn after the name.
-func _road_foot(t: Node) -> Label:
+func _road_foot(t: Node) -> Control:
 	if t == null:
 		return null
-	var labels: Array = t.get_children().filter(func(c): return c is Label)
+	var labels: Array = t.get_children().filter(func(c): return c is Label or c is RichTextLabel)
 	return labels[1] if labels.size() == 2 else null
 
 
@@ -1010,8 +1015,8 @@ func _hover_detail(ov: Node, c: Control) -> String:
 		return ""
 	for box in _with_meta(ov, "picks_detail"):
 		for l in (box as Node).get_children():
-			if l is Label:
-				(l as Label).text = ""
+			if l is Label or l is RichTextLabel:  # the body a RichTextLabel since LQ
+				l.set("text", "")
 	c.emit_signal("mouse_entered")
 	await Gate.frames(self, 1)
 	return _detail_text(ov)
@@ -1040,11 +1045,11 @@ func _tile_named(n: Node, nm: String) -> Control:
 
 
 # The label a tile draws its words in: the one that wraps (the name, the tag and the foot are one line each).
-func _tile_desc(t: Node) -> Label:
+func _tile_desc(t: Node) -> Control:
 	if t == null:
 		return null
 	for c in t.get_children():
-		if c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+		if (c is Label or c is RichTextLabel) and int(c.get("autowrap_mode")) != TextServer.AUTOWRAP_OFF:
 			return c
 	return null
 
@@ -1066,15 +1071,15 @@ func _detail_text(ov: Node) -> String:
 		return ""
 	var parts := PackedStringArray()
 	for c in (box[0] as Node).get_children():
-		if c is Label:
-			parts.append(String((c as Label).text))
+		if c is Label or c is RichTextLabel:  # the body a RichTextLabel since LQ
+			parts.append(_shown(c))
 	return "\n".join(parts)
 
 
 # A tile's words drawn inside it: from the label's top, as tall as its wrapped lines (its minimum height at the width it
 # has — a label shaped before its width is set has a rect far past the tile, so the rect is never what is read).
 func _fits(t: Control) -> bool:
-	var d: Label = _tile_desc(t)
+	var d: Control = _tile_desc(t)
 	return d != null and t.get_global_rect().encloses(Rect2(d.global_position, Vector2(d.size.x, d.get_minimum_size().y)))
 
 

@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2617,
-  "source": 1556,
-  "other": 391,
+  "total": 2624,
+  "source": 1557,
+  "other": 397,
   "document": 670
  },
  "floor": {
-  "pins": 2617
+  "pins": 2624
  },
  "falls": [],
  "source_residency": {
   "code": 982,
   "narrow": 51,
   "absent": 337,
-  "runtime": 121,
+  "runtime": 122,
   "unresolved": 6,
   "comment": 51,
   "missing-file": 5,
@@ -2742,7 +2742,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#1459"
+   "g": "check_fh.gd#1461"
   },
   {
    "s": "check_fh.gd",
@@ -2753,7 +2753,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#790"
+   "g": "check_fh.gd#792"
   },
   {
    "s": "check_fh.gd",
@@ -2764,7 +2764,7 @@
    "r": "unresolved",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#794"
+   "g": "check_fh.gd#796"
   },
   {
    "s": "check_fh.gd",
@@ -2775,7 +2775,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#794"
+   "g": "check_fh.gd#796"
   },
   {
    "s": "check_fh.gd",
@@ -2786,7 +2786,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#794"
+   "g": "check_fh.gd#796"
   },
   {
    "s": "check_fi.gd",
@@ -3316,7 +3316,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3327,7 +3327,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3338,7 +3338,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3349,7 +3349,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3360,7 +3360,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3371,7 +3371,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3382,7 +3382,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3393,7 +3393,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#214"
+   "g": "check_gs.gd#216"
   },
   {
    "s": "check_gs.gd",
@@ -3404,7 +3404,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#216"
+   "g": "check_gs.gd#218"
   },
   {
    "s": "check_gs.gd",
@@ -3415,7 +3415,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#216"
+   "g": "check_gs.gd#218"
   },
   {
    "s": "check_gs.gd",
@@ -3426,7 +3426,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_gs.gd#396"
+   "g": "check_gs.gd#398"
   },
   {
    "s": "check_gs.gd",
@@ -3437,7 +3437,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_gs.gd#398"
+   "g": "check_gs.gd#400"
   },
   {
    "s": "check_gv.gd",
@@ -3650,7 +3650,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#126",
+   "g": "check_hc.gd#128",
    "alt": true
   },
   {
@@ -3662,7 +3662,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#126",
+   "g": "check_hc.gd#128",
    "alt": true
   },
   {
@@ -3674,7 +3674,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#130"
+   "g": "check_hc.gd#132"
   },
   {
    "s": "check_hc.gd",
@@ -3685,7 +3685,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#126",
+   "g": "check_hc.gd#128",
    "alt": true
   },
   {
@@ -3697,7 +3697,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#126",
+   "g": "check_hc.gd#128",
    "alt": true
   },
   {
@@ -3709,7 +3709,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#128",
+   "g": "check_hc.gd#130",
    "alt": true
   },
   {
@@ -3721,7 +3721,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_hc.gd#128",
+   "g": "check_hc.gd#130",
    "alt": true
   },
   {
@@ -3733,7 +3733,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#194"
+   "g": "check_he.gd#196"
   },
   {
    "s": "check_he.gd",
@@ -3744,7 +3744,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#504"
+   "g": "check_he.gd#506"
   },
   {
    "s": "check_he.gd",
@@ -3755,7 +3755,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#504"
+   "g": "check_he.gd#506"
   },
   {
    "s": "check_hf.gd",
@@ -3766,7 +3766,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hf.gd#202"
+   "g": "check_hf.gd#204"
   },
   {
    "s": "check_hf.gd",
@@ -3777,7 +3777,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hf.gd#201"
+   "g": "check_hf.gd#203"
   },
   {
    "s": "check_hf.gd",
@@ -3788,7 +3788,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hf.gd#201"
+   "g": "check_hf.gd#203"
   },
   {
    "s": "check_hf.gd",
@@ -3799,7 +3799,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_hf.gd#236"
+   "g": "check_hf.gd#238"
   },
   {
    "s": "check_hi.gd",
@@ -6475,7 +6475,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_id.gd#216"
+   "g": "check_id.gd#218"
   },
   {
    "s": "check_id.gd",
@@ -6486,7 +6486,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_id.gd#216"
+   "g": "check_id.gd#218"
   },
   {
    "s": "check_id.gd",
@@ -6497,7 +6497,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_id.gd#216"
+   "g": "check_id.gd#218"
   },
   {
    "s": "check_id.gd",
@@ -6508,7 +6508,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#220"
+   "g": "check_id.gd#222"
   },
   {
    "s": "check_id.gd",
@@ -6519,7 +6519,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#220"
+   "g": "check_id.gd#222"
   },
   {
    "s": "check_id.gd",
@@ -6530,7 +6530,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_id.gd#723"
+   "g": "check_id.gd#728"
   },
   {
    "s": "check_id.gd",
@@ -6541,7 +6541,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#723"
+   "g": "check_id.gd#728"
   },
   {
    "s": "check_id.gd",
@@ -6552,7 +6552,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#760",
+   "g": "check_id.gd#765",
    "alt": true,
    "expr": "DIAMOND"
   },
@@ -6565,7 +6565,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#760",
+   "g": "check_id.gd#765",
    "alt": true,
    "expr": "ARROW"
   },
@@ -6578,7 +6578,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#760",
+   "g": "check_id.gd#765",
    "alt": true,
    "expr": "STAR"
   },
@@ -6591,7 +6591,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#760",
+   "g": "check_id.gd#765",
    "alt": true,
    "expr": "CIRCLE"
   },
@@ -6604,7 +6604,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#741",
+   "g": "check_id.gd#746",
    "alt": true,
    "expr": "DIAMOND"
   },
@@ -6617,7 +6617,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#741",
+   "g": "check_id.gd#746",
    "alt": true,
    "expr": "ARROW"
   },
@@ -6630,7 +6630,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#742",
+   "g": "check_id.gd#747",
    "expr": "DIAMOND"
   },
   {
@@ -6642,7 +6642,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_id.gd#742",
+   "g": "check_id.gd#747",
    "expr": "ARROW"
   },
   {
@@ -6654,7 +6654,7 @@
    "r": "code",
    "k": "literal",
    "how": "inline",
-   "g": "check_id.gd#904"
+   "g": "check_id.gd#911"
   },
   {
    "s": "check_id.gd",
@@ -6665,7 +6665,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#984"
+   "g": "check_id.gd#991"
   },
   {
    "s": "check_id.gd",
@@ -6676,7 +6676,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#984"
+   "g": "check_id.gd#991"
   },
   {
    "s": "check_ie.gd",
@@ -6687,7 +6687,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ie.gd#231"
+   "g": "check_ie.gd#233"
   },
   {
    "s": "check_ie.gd",
@@ -6698,7 +6698,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ie.gd#231"
+   "g": "check_ie.gd#233"
   },
   {
    "s": "check_if.gd",
@@ -6709,7 +6709,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_if.gd#477",
+   "g": "check_if.gd#479",
    "expr": "n"
   },
   {
@@ -6721,7 +6721,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#505"
+   "g": "check_if.gd#507"
   },
   {
    "s": "check_if.gd",
@@ -6732,7 +6732,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#484"
+   "g": "check_if.gd#486"
   },
   {
    "s": "check_if.gd",
@@ -6743,7 +6743,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_if.gd#506"
+   "g": "check_if.gd#508"
   },
   {
    "s": "check_if.gd",
@@ -6754,7 +6754,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#504"
+   "g": "check_if.gd#506"
   },
   {
    "s": "check_if.gd",
@@ -6765,7 +6765,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_if.gd#506"
+   "g": "check_if.gd#508"
   },
   {
    "s": "check_if.gd",
@@ -6776,7 +6776,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_if.gd#484"
+   "g": "check_if.gd#486"
   },
   {
    "s": "check_ih.gd",
@@ -6787,7 +6787,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ih.gd#745"
+   "g": "check_ih.gd#747"
   },
   {
    "s": "check_ih.gd",
@@ -6798,7 +6798,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ih.gd#745"
+   "g": "check_ih.gd#747"
   },
   {
    "s": "check_ih.gd",
@@ -6809,7 +6809,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ih.gd#745"
+   "g": "check_ih.gd#747"
   },
   {
    "s": "check_ih.gd",
@@ -6820,7 +6820,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ih.gd#745"
+   "g": "check_ih.gd#747"
   },
   {
    "s": "check_ih.gd",
@@ -6831,7 +6831,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ih.gd#745"
+   "g": "check_ih.gd#747"
   },
   {
    "s": "check_ii.gd",
@@ -15672,7 +15672,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lp.gd#325"
+   "g": "check_lp.gd#321"
   },
   {
    "s": "check_lp.gd",
@@ -15683,8 +15683,85 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_lp.gd#597",
+   "g": "check_lp.gd#494",
    "expr": "d"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s1_door",
+   "h": "scripts/unit.gd",
+   "n": "float_text(\"Bleed %d\" % bleed_buildup, Color(0.85, 0.3, 0.3))",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_lq.gd#100"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "\"Builds: ",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "\"Feeds on: ",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "_mech_tip",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "mechanic_lines",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "mechanic_note",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
+  },
+  {
+   "s": "check_lq.gd",
+   "fn": "_s4_gone",
+   "h": "scripts/",
+   "n": "tile_synergy",
+   "p": "+",
+   "r": "missing-file",
+   "k": "loop-list",
+   "how": "read",
+   "g": "check_lq.gd#310"
   },
   {
    "s": "test_batch_ah.gd",

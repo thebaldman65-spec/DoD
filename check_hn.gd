@@ -419,13 +419,16 @@ func _to_map() -> Node:
 	return current_scene
 
 
-func _label_with(n: Node, text: String) -> Label:
+# A label whose words are exactly `text`: a Label's text, or a RichTextLabel's parsed text (a tile's words are one since
+# LQ, its keywords drawn), so the negative at §2b sweeps every word the window draws.
+func _label_with(n: Node, text: String) -> Control:
 	var stack: Array = [n]
 	while not stack.is_empty():
 		var cur: Node = stack.pop_back()
 		if cur == null or cur.is_queued_for_deletion():
 			continue
-		if cur is Label and String((cur as Label).text) == text:
+		if (cur is Label and String((cur as Label).text) == text) \
+				or (cur is RichTextLabel and String((cur as RichTextLabel).get_parsed_text()) == text):
 			return cur
 		for k in cur.get_children():
 			stack.append(k)
@@ -446,7 +449,7 @@ func _s2b_the_empty_pouch() -> void:
 	mp.call("_open_rune_panel", 1)
 	await Gate.frames(self, 2)
 	var ov: Node = Gate.overlay(current_scene, 60)
-	var lbl: Label = _label_with(ov, POUCH_EMPTY) if ov != null else null
+	var lbl: Label = (_label_with(ov, POUCH_EMPTY) as Label) if ov != null else null  # measured as a Label below
 	ok(lbl != null, "§2b: the Mage's pouch holds no core rune and does not say so in the ruled words")
 	ok(ov != null and not Gate.has_text(ov, "Core runes come with"), "§2b: the Mage's pouch still shows HL's line")
 	# BATCH LJ — THE POUCH IS THE HERO WINDOW's RUNES TAB, WHICH DOES NOT SCROLL: the ruled line is drawn in the first

@@ -176,7 +176,8 @@ func _inside(screen: Node, where: String) -> void:
 	var seen := 0
 	var out: Array = []
 	for c in all:
-		if (c is Button or c is Label) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
+		# A commission's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): held inside the screen as the Label was.
+		if (c is Button or c is Label or c is RichTextLabel) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
 			seen += 1
 			var r := (c as Control).get_global_rect()
 			if not Rect2(0, 0, 1280, 720).encloses(r):
@@ -340,11 +341,16 @@ func _s2_the_peddler() -> void:
 		if not _is_look_box(sb, Look.CARD, Look.CARD_EDGE):
 			bad.append("a card not in the window's shape")
 		var buy := _button_starting(pc, "Buy — ")
-		var words: Label = null
+		var words: Control = null
 		for c in pc.find_children("*", "Label", true, false):
 			if String((c as Label).text).contains("(for "):
 				words = c
-		if words == null or not _same_colour(words.get_theme_color("font_color"), Runes.RUNE_TINT):
+		# The rune's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): found as the Label was, read as
+		# shown, its tint the rich label's `default_color` where a Label's is `font_color`.
+		for c in pc.find_children("*", "RichTextLabel", true, false):
+			if String((c as RichTextLabel).get_parsed_text()).contains("(for "):
+				words = c
+		if words == null or not _same_colour(words.get_theme_color("default_color" if words is RichTextLabel else "font_color"), Runes.RUNE_TINT):
 			bad.append("its words not in the rune's tint")
 		var inner_right := pc.get_global_rect().end.x - float(Look.CARD_PAD)
 		var br := buy.get_global_rect()
@@ -431,6 +437,11 @@ func _s3_the_blacksmith() -> void:
 		for l in labels:
 			if String((l as Label).text).ends_with("…"):
 				cut = true
+		# The card's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn), which the Label walk above does not
+		# find: read as shown, as the Label's text was.
+		for l in pc.find_children("*", "RichTextLabel", true, false):
+			if String((l as RichTextLabel).get_parsed_text()).ends_with("…"):
+				cut = true
 		if cut and pc.tooltip_text != whole:
 			bad.append("a card's words cut, and its tooltip not the whole")
 		if cut:
@@ -491,7 +502,9 @@ func _s3_the_blacksmith() -> void:
 		for d in plain:
 			var whole2 := Classes.resolve_values(Classes.pool_ability(String(d["ability"])).description)
 			if ls.any(func(l): return String((l as Label).text) == "on %s" % String(d["ability"])):
-				var stands := ls.any(func(l): return String((l as Label).text) == whole2)
+				# The card's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): read as shown, as the Label's text was.
+				var stands := ls.any(func(l): return String((l as Label).text) == whole2) \
+					or pc2.find_children("*", "RichTextLabel", true, false).any(func(l): return String((l as RichTextLabel).get_parsed_text()) == whole2)
 				kept.append("%s: %s, tooltip %s" % [d["ability"], "as written" if stands else "changed", "none" if pc2.tooltip_text == "" else "set"])
 	print("    CHECKED %s" % str(kept))
 	ok(kept.size() == plain.size() and kept.all(func(k): return String(k).ends_with("as written, tooltip none")),

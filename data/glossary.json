@@ -435,10 +435,10 @@
  },
  {
   "id": "shared_mechanics",
-  "term": "Shared Mechanics",
+  "term": "Keywords",
   "category": "combat",
-  "short": "One hero's cards build Bleed; another's cards and runes feed on it - and each says so.",
-  "long": "Some things one hero makes on an enemy, another hero cashes in. A card that BUILDS Bleed says Builds: Bleed - its own cast raises an enemy's Bleed meter or opens a bleedout. A card that FEEDS ON Bleed says Feeds on: Bleed - it reads the meter, a bleedout or the Blood Loss a bleedout leaves, whoever built it, the wolf included. On the picks screen each card or rune that builds or feeds on Bleed names who here answers it, in gold when someone does; a rune says so in the shop and in its hover on a hero's window too. A rune that feeds on Bleed is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does.",
+  "short": "Words drawn bold in their own colour in a card's or a rune's text; Bleed's are red.",
+  "long": "Some words in ability and rune text are keywords, drawn bold in their own colour wherever the text is shown: Bleed, its forms (bleeds, bleedout) and Blood Loss are red. A rune that feeds on Bleed is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does.",
   "see_also": [
    "status_bleed",
    "status_blood_loss",

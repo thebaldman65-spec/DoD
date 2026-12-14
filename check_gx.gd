@@ -170,17 +170,29 @@ func _dress(idx: int, rune_id: String, engine_in: bool, extra: Array = []) -> vo
 
 
 func _labels(n: Node, out: Array) -> void:
-	if n is Label:
+	# A tile's words are a RichTextLabel since LQ (its keywords drawn): collected beside the Labels, read by `_shown`.
+	if n is Label or n is RichTextLabel:
 		out.append(n)
 	for c in n.get_children():
 		_labels(c, out)
 
 
-func _label_with(n: Node, needle: String) -> Label:
+# What a label shows: a Label's text, or a RichTextLabel's parsed text (a RichTextLabel since LQ, its keywords drawn;
+# its `.text` is BBCode).
+func _shown(c: Control) -> String:
+	return String((c as RichTextLabel).get_parsed_text()) if c is RichTextLabel else String(c.get("text"))
+
+
+# A label's font size: a RichTextLabel's is `normal_font_size` (since LQ), a Label's `font_size`.
+func _fsize(c: Control) -> int:
+	return c.get_theme_font_size("normal_font_size" if c is RichTextLabel else "font_size")
+
+
+func _label_with(n: Node, needle: String) -> Control:
 	var all: Array = []
 	_labels(n, all)
 	for l in all:
-		if String((l as Label).text).contains(needle):
+		if _shown(l).contains(needle):
 			return l
 	return null
 
@@ -191,11 +203,11 @@ func _label_with(n: Node, needle: String) -> Label:
 # also break the rune arm's paired negative on any hero holding one. The state
 # column is asked for by its exact text (EU: exact-match sweeps and containment
 # are different questions, and this is the one that needs exact).
-func _label_exact(n: Node, text: String) -> Label:
+func _label_exact(n: Node, text: String) -> Control:
 	var all: Array = []
 	_labels(n, all)
 	for l in all:
-		if String((l as Label).text) == text:
+		if _shown(l) == text:
 			return l
 	return null
 
@@ -350,11 +362,12 @@ func _tile(ov: Node, name: String) -> Control:
 	return null
 
 
-func _tile_desc(t: Node) -> Label:
+# The tile's text under its name: a RichTextLabel since LQ (its keywords drawn), a Label before.
+func _tile_desc(t: Node) -> Control:
 	if t == null:
 		return null
 	for c in t.get_children():
-		if c is Label and (c as Label).position.y > 10.0:
+		if (c is Label or c is RichTextLabel) and (c as Control).position.y > 10.0:
 			return c
 	return null
 
@@ -607,8 +620,8 @@ func _s3_the_three_surfaces() -> void:
 			# RUNES head; its name is its first label, and the label under it is its rule, or GX's
 			# sentence in its place (flattened, cut to the tile by whole words); the hover holds both whole.
 			var tile: Control = _tile(ov, rname)
-			var desc: Label = _tile_desc(tile)
-			var shown := String(desc.text) if desc != null else ""
+			var desc: Control = _tile_desc(tile)
+			var shown := _shown(desc) if desc != null else ""
 			var tip := String(tile.tooltip_text) if tile != null else ""
 			var own_rule := Runes.shown_desc(Runes.build(rid))
 			var told := shown.begins_with(GT_HEAD)
@@ -668,8 +681,8 @@ func _s3_the_three_surfaces() -> void:
 	var cov: Node = Gate.overlay(mp, 60)
 	# BATCH LJ §2 — its tile on the Runes tab: the rule under the name, and on the hover.
 	var ctile: Control = _tile(cov, cname) if cov != null else null
-	var cdesc: Label = _tile_desc(ctile)
-	ok(ctile != null and cdesc != null and _cut_of(String(cdesc.text), Runes.shown_desc(cr))
+	var cdesc: Control = _tile_desc(ctile)
+	ok(ctile != null and cdesc != null and _cut_of(_shown(cdesc), Runes.shown_desc(cr))
 			and String(ctile.tooltip_text).contains(Runes.shown_desc(cr)),
 		"§3: the ungated control does not show its own rule in the pouch")
 	ok(cov != null and _label_with(cov, GT_HEAD) == null and ctile != null
@@ -757,8 +770,8 @@ func _s3b_the_kit_preview(seat: int) -> void:
 					kp = c
 			var arm := "engine in" if engine_in else "engine out"
 			var row: Control = _tile(kp, rname) if kp != null else null
-			var desc: Label = _tile_desc(row)
-			var line := String(desc.text) if desc != null else ""
+			var desc: Control = _tile_desc(row)
+			var line := _shown(desc) if desc != null else ""
 			# THE STATE FIRST — the tile's state is the head it is drawn under, RUNES (worn); and a read-only
 			# tile is a Panel, nothing pressable.
 			ok(row != null and desc != null and _section_of(kp, row) == "RUNES" and not (row is BaseButton),
@@ -1051,8 +1064,8 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	# BATCH LJ §2 — RE-POINTED: the tell is the worn tile's text (GX's sentence in place of the rule),
 	# drawn wholly on the screen the window does not scroll, at the size every other tile's text is
 	# drawn at — the first ungated filler's worn tile is the yardstick — and whole on the tile's hover.
-	var yard: Label = _tile_desc(_tile(ov, String(Runes.config(String(others[0])).get("name", "")))) if not others.is_empty() else null
-	var yard_size: int = yard.get_theme_font_size("font_size") if yard != null else -1
+	var yard: Control = _tile_desc(_tile(ov, String(Runes.config(String(others[0])).get("name", "")))) if not others.is_empty() else null
+	var yard_size: int = _fsize(yard) if yard != null else -1
 	var screen := Rect2(0, 0, 1280, 720)
 	var sitting_ids := {}
 	for rw in runes:
@@ -1060,17 +1073,17 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	var told := 0
 	for nm in sitting:
 		var t: Control = _tile(ov, String(nm))
-		var l: Label = _tile_desc(t)
-		ok(l != null and String(l.text).begins_with(GT_HEAD), "§4 (worst case): %s is not told it sits out" % nm)
-		if l == null or not String(l.text).begins_with(GT_HEAD):
+		var l: Control = _tile_desc(t)
+		ok(l != null and _shown(l).begins_with(GT_HEAD), "§4 (worst case): %s is not told it sits out" % nm)
+		if l == null or not _shown(l).begins_with(GT_HEAD):
 			continue
 		ok(screen.encloses(t.get_global_rect()) and screen.encloses(_drawn_rect(l))
 				and String(t.tooltip_text).contains(_run.rune_sits_out_note(String(sitting_ids.get(nm, "")))),
 			"§4 (worst case): %s's tell is drawn off the 1280 x 720 screen, or its hover lacks the whole sentence (tile %s, text %s)" % [
 				nm, str(t.get_global_rect()), str(_drawn_rect(l))])
-		ok(yard_size > 0 and l.get_theme_font_size("font_size") == yard_size,
+		ok(yard_size > 0 and _fsize(l) == yard_size,
 			"§4 (worst case): %s's tell is drawn at size %d, not the %d every other rune's text is — the text was shrunk" % [
-				nm, l.get_theme_font_size("font_size"), yard_size])
+				nm, _fsize(l), yard_size])
 		told += 1
 	ok(told == 2, "§4 (worst case): %d of 2 tells drawn — %s" % [told, pick_s])
 	# BATCH LJ §2 — no scroller to measure: how far down the screen the window draws.

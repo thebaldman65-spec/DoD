@@ -190,6 +190,8 @@ func _labels(n: Node) -> Array:
 	for c in n.get_children():
 		if c is Label:
 			out.append(String((c as Label).text))
+		elif c is RichTextLabel:  # a card's words since LQ (its keywords drawn), read as shown
+			out.append(String((c as RichTextLabel).get_parsed_text()))
 		elif c is Container:
 			out.append_array(_labels(c))
 	return out
@@ -371,9 +373,9 @@ func _s1b_detail(b: Node, bar: Array) -> void:
 		and not dr.intersects(lr) and not dr.intersects(br),
 		"§1b: the detail box %s does not stand beside the list %s, above the bar %s, inside the screen" % [dr, lr, br])
 	var body = b.get("_card_detail_body")
-	if body is Label:
-		var bl: Label = body
-		var need := bl.get_minimum_size().y
+	if body is Label or body is RichTextLabel:  # a RichTextLabel since LQ (its keywords drawn): its words' height is its content's
+		var bl: Control = body
+		var need: float = bl.get_minimum_size().y if body is Label else float((body as RichTextLabel).get_content_height())
 		var pad := _num(b, "DETAIL_PAD")
 		ok(bl.position.y + need <= d.size.y - pad + 2.0,
 			"§1b: %s's words need %.0f px from %.0f, and the box is %.0f tall — they run past it" % [

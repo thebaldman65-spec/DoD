@@ -444,12 +444,13 @@ new block written here):
     chip is read at a glance on a small sprite, not parsed — Snare Line's `SL` beside Slowed's `Sl`,
     both a Hunter's and both on one enemy, decided it — so §4a's walk sets case aside, and the rarer
     of nine such pairs moved.
-  · **`\n` IS LOAD-BEARING IN TOOLTIPS AND MUST NOT BE STRIPPED THERE.** Nothing overrides
-    `make_custom_tooltip`, so Godot's default tooltip does NOT autowrap — strip the breaks and a
+  · **`\n` IS LOAD-BEARING IN TOOLTIPS AND MUST NOT BE STRIPPED THERE.** No tooltip autowraps:
+    Godot's default does not, and LQ's keyword hover (`scripts/rich_tip.gd`, the one override of
+    `make_custom_tooltip`) is unwrapped on purpose — strip the breaks and a
     322-char description renders ~2000px wide. The no-`\n` rule applies TO `passive_desc` where it
     renders in an autowrapping label — the hero sheet and the spec screen flatten its breaks as they
     render it, and the field keeps them for the chip tooltip, which does not autowrap; removing them
-    from ability descriptions needs a custom tooltip FIRST, which is a code batch.
+    from ability descriptions needs a custom tooltip that wraps FIRST, which is a code batch.
   · **THE CODE'S FIELD IS AUTHORITATIVE — master.html is corrected toward it, never the reverse.**
     **THE TWO ARE NOT THE SAME STRING: of the draft ability rows in master.html, ZERO carry the
     code's sentence** (independently authored, median 3.0x longer). **Do not calibrate "how the
@@ -3550,16 +3551,25 @@ runes have always carried their own.
   Plate's share moved to `rune_bared_plate_bd` so the retired runes sharing `rune_bd_bonus` keep theirs. **A new rune
   of that shape is gated the same way in the batch that authors it, unless it feeds on a shared mechanic** (`check_he` §0-§2,
   `check_gv` §1, `check_lp`).
-  · **A SHARED MECHANIC IS ONE HERO's BUILD AND ANOTHER's PAYOFF, SAID ON THE CARD (LP, the designer's: *"i want them to
+  · **A SHARED MECHANIC IS ONE HERO's BUILD AND ANOTHER's PAYOFF, SAID ON THE CARD — BY ITS WORD, A KEYWORD, SINCE LQ (LP, the
+    designer's: *"i want them to
     synergize with clearly saying it"*, then *Build it, Bleed first*).** `Classes.MECHANICS` names each one, `MECHANIC_CARDS`
-    says which cards build or feed on it and `MECHANIC_ENGINES` which core runes build it; the draft card prints *Builds:* and
-    *Feeds on:*, and the picks screen's tile names who here answers it. **The builder list is MEASURED, never read off a
+    says which cards build or feed on it and `MECHANIC_ENGINES` which core runes build it; no card or tile says so since LQ
+    (the designer's *we dont want to spell it out so plainly*): the word itself is the tip, a keyword (below). **The builder list is MEASURED, never read off a
     field**: `check_lp` §1 casts the whole corpus and holds the table to the cards whose cast built the mechanic, as HF §6's
     lesson says a single clean cast is not enough (primed boards, each companion standing). **A feeder counts what anyone
     built** — the meter has no owner — so its gate is `Run.party_builds()`, the seated cards and equipped core runes of every
     hero here, and every door that rolls, answers or seats a rune passes it (`check_lp` §4); a caller passing nothing is an
-    instrument, never a game door. **A run modifier is not a builder**: the line promises a card or core rune. **A second
+    instrument, never a game door. **A run modifier is not a builder**: the glossary promises a card or core rune. **A second
     mechanic is a row in each table and a census in the gate**, in the batch that adds it, one mechanic a batch.
+  · **A KEYWORD IS DRAWN AT THE SCREEN, NEVER WRITTEN INTO THE TEXT (LQ, the designer's *whenever the word "Bleed" appears in
+    ability text or runes make it bold and red*).** `scripts/keywords.gd` (preloaded, no `class_name`) holds each family's
+    words and colour — Bleed: the word, its forms and Blood Loss, in the red its meter floats in — and every surface that shows a
+    card's or a rune's own text renders through it: a label is `Keywords.rich` and `set_words`, a hover `Keywords.give_tip`. A
+    new surface that shows such text joins `check_lq` §7's lists in the batch that adds it; a cut measures `Keywords.slack`
+    narrower, because the bold is wider. **A gate that reads such words walks `RichTextLabel` beside `Label` and reads
+    `get_parsed_text()`** (its `.text` is BBCode; its size `normal_font_size`, its tint `default_color`): LQ repaired nineteen gates
+    whose walks saw Labels only, five of them blind without ever going red. A second family is a row of `FAMILIES`, the designer's to name.
   · **HF §6 TOOK LONG POISON BACK OUT, AND THE REASON IS A CENSUS'S BLIND SPOT, NOT A CHANGE OF RULE.** HC's census
     cast every card ONCE onto a clean enemy and read what it laid; Snare Trap — every Hunter's kit card — lays nothing
     at the cast and lays Poison 4 through `_apply_poison`, the Hunter its source, when the snare SPRINGS on the enemy's

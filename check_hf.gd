@@ -324,13 +324,17 @@ func _tiles(ov: Node) -> Array:
 	return out
 
 
+# A tile's words under its name are a RichTextLabel since LQ (its keywords drawn): kept in the list, read as shown.
 func _tile_labels(t: Node) -> Array:
-	return t.get_children().filter(func(k): return k is Label)
+	return t.get_children().filter(func(k): return k is Label or k is RichTextLabel)
 
 
+# The tile's words under its name: a RichTextLabel's parsed text since LQ (its `.text` is BBCode), a Label's text before.
 func _tile_desc(t: Node) -> String:
 	var tl: Array = _tile_labels(t)
-	return String((tl[1] as Label).text) if tl.size() > 1 else ""
+	if tl.size() < 2:
+		return ""
+	return String((tl[1] as RichTextLabel).get_parsed_text()) if tl[1] is RichTextLabel else String((tl[1] as Label).text)
 
 
 # A tile's text shows `want`: whole, or cut at a word with the ellipsis the window's clip adds.

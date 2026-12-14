@@ -11,12 +11,10 @@
 #       refused at every drive and its call builds — Canis's blow raises the meter, Ursus's and Aguila's do not; the feeders'
 #       handlers read the meter and no other card's handler does. AND every status a hero laid on a foe in the drive is in
 #       `BattleUnit.DEBUFF_IDS` or `battle.DISPEL_NEVER` (the rules census's S4-176, its cheap gate).
-#   §2  THE LINES: *Builds: Bleed* and *Feeds on: Bleed* on exactly the table's cards, Summon Companion's naming its call, in the
-#       draft card's block after the conjunction lines and above the gated tell, each inside the 258px card; a core rune whose
-#       engine builds says *Builds: Bleed*, a rune that feeds says *Feeds on: Bleed*, and no other rune says either — in
-#       `Runes.mechanic_lines`, which no surface shows: a rune tells the player through the note (§3).
-#   §3  THE NOTE: `Run.mechanic_note` names who here builds or feeds on a card's or a rune's mechanic, lit when someone does and
-#       grey when nobody does; a core rune counts as a builder; no word of it says the group's other name.
+#   §2  RETIRED AT LQ: the card's *Builds: Bleed* / *Feeds on: Bleed* lines are gone (the designer, 14 December: *we dont want
+#       to spell it out so plainly*); `check_lq` §4 holds that no card or rune says them.
+#   §3  WHO HERE BUILDS: a bare group builds nothing, a seated builder card builds Bleed, and so does the Volley core rune
+#       equipped with no card (LQ took the note this section also held; `check_lq` §4 holds that it is gone).
 #   §4  THE GATE AT EVERY DOOR: a rune that feeds on Bleed is not rolled, not answered and sits out with GX's sentence while no
 #       one here builds Bleed, and is all three while someone does; the Slaughterhouse is a mechanic row, offered to a Warrior
 #       without Blood Frenzy; every door of the game passes the party's builders; the fight's own builders equal the run's.
@@ -25,7 +23,7 @@
 #   §6  THE RUNES PAY, AND REFUSE: Red Sacrament mends every hero at a bleedout, Seared Veins' Burn ticks harder on a body with
 #       Bleed on its meter, Pale Prey's crit rises against Blood Loss, the Slaughterhouse grants its action — each with a builder
 #       here, and none without; and Red Sacrament shows and books what its heal lands, none on a hero who cannot be healed.
-#   §7  THE TILE: the picks screen's draft tile of a builder carries the note's line in gold, and its hover the note's sentence.
+#   §7  RETIRED AT LQ: the tile's line and its hover sentence are gone; `check_lq` §3 drives the picks screen instead.
 #   §8  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the line in time to draft by it, and
@@ -38,8 +36,6 @@ const SCRATCH_PROFILE := "user://lp_profile.json"
 const SCRATCH_RELICS := "user://lp_relics.json"
 const GRADES := ["good", "perfect"]
 const GUARDS := ["defensive", "aggressive"]
-const CARD_PX := 258.0   # check_ck_width's: DRAFT_COL_W (296) - 38
-const FONT_SIZE := 11
 const FEEDER_RUNES := ["slaughterhouse_rune", "red_sacrament", "seared_veins", "pale_prey"]
 const FEEDER_SPECIALS := ["gut_rip", "battle_shout"]
 # A party no card or core rune of builds Bleed: the Sharpshooter dismisses the companion, so no Summon Companion.
@@ -72,12 +68,10 @@ func _initialize() -> void:
 		return
 	_fresh_meta()
 	await _s1_census()
-	_s2_lines()
-	_s3_note()
+	_s3_builders()
 	await _s4_doors()
 	await _s5_blood_loss()
 	await _s6_runes()
-	await _s7_tile()
 	Engine.time_scale = 1.0
 	_s8_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -558,139 +552,21 @@ func _strike_back(s: Node, foes: Array, tgt: BattleUnit) -> void:
 		tgt.engines.insert(seat, "trapper")
 
 
-# ── §2 — THE LINES ───────────────────────────────────────────────────────────
+# ── §3 — WHO HERE BUILDS ─────────────────────────────────────────────────────
 
-func _s2_lines() -> void:
-	print("\n§2 — the lines, on exactly the table's cards, in the block, inside the card")
-	var bad: Array = []
-	var carried := 0
-	var font := ThemeDB.fallback_font
-	var widest := 0.0
-	var over: Array = []
-	var placed := 0
-	for ab in Classes.ability_corpus():
-		var nm: String = ab.display_name
-		var row: Dictionary = Classes.MECHANIC_CARDS.get(nm, {})
-		var want := PackedStringArray()
-		var via := String(row.get("via", ""))
-		for m in row.get("builds", []):
-			want.append("Builds: %s" % String(Classes.MECHANICS[m]) + (" (%s)" % via if via != "" else ""))
-		for m2 in row.get("feeds", []):
-			want.append("Feeds on: %s" % String(Classes.MECHANICS[m2]))
-		var got: PackedStringArray = Classes.mechanic_lines(ab)
-		if got != want:
-			bad.append("%s: %s, want %s" % [nm, got, want])
-		if got.is_empty():
-			continue
-		carried += 1
-		for ln in got:
-			var px := font.get_string_size(String(ln), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
-			widest = maxf(widest, px)
-			if px > CARD_PX:
-				over.append("%s (%.0fpx)" % [ln, px])
-		var block: PackedStringArray = Classes.computed_block(ab, 0, "Mana").split("\n")
-		var at := Array(block).find(got[0])
-		var conj: PackedStringArray = Classes.conjunction_lines(ab)
-		var conj_at := Array(block).find(conj[conj.size() - 1]) if not conj.is_empty() else -1
-		if at < 0 or (conj_at >= 0 and conj_at > at):
-			bad.append("%s: its lines are not in the block after the conjunction lines" % nm)
-			continue
-		for k in got.size():
-			if at + k >= block.size() or block[at + k] != got[k]:
-				bad.append("%s: its lines are not together in the block" % nm)
-		placed += 1
-	print("    CHECKED %d of %d table cards carry their lines (%d placed); the widest line %.0fpx of %.0f" % [carried,
-		Classes.MECHANIC_CARDS.size(), placed, widest, CARD_PX])
-	ok(carried == Classes.MECHANIC_CARDS.size() and placed == carried and bad.is_empty(),
-		"§2: a card's lines are not its table row's, in its block: %s" % [bad])
-	ok(widest > 0.0 and over.is_empty(), "§2: a line runs past the card: %s" % [over])
-	var cb := Gate.fn_body("scripts/classes.gd", "computed_block", {})
-	var conj_call := cb.find("conjunction_lines(ab)")
-	var mech_call := cb.find("mechanic_lines(ab)")
-	var tell_at := cb.find("if ab.gated:")
-	ok(conj_call > 0 and mech_call > conj_call and tell_at > mech_call,
-		"§2: the block does not add the lines after the conjunction lines and above the gated tell")
-	# The runes: a core rune whose engine builds says so, a feeder says so, and no other rune says either.
-	var rbad: Array = []
-	var rcount := 0
-	for id in Runes._load():
-		var rid := String(id)
-		var lines: PackedStringArray = Runes.mechanic_lines(rid)
-		var rwant := PackedStringArray()
-		var cfg: Dictionary = Runes._load()[rid]
-		for b in Classes.engine_builds(String(cfg.get("engine", ""))):
-			rwant.append("Builds: %s" % String(Classes.MECHANICS[b]))
-		if FEEDER_RUNES.has(rid):
-			rwant.append("Feeds on: Bleed")
-		if lines != rwant:
-			rbad.append("%s: %s, want %s" % [rid, lines, rwant])
-		if not lines.is_empty():
-			rcount += 1
-	print("    CHECKED %d runes; %d carry a line" % [Runes._load().size(), rcount])
-	ok(rcount == FEEDER_RUNES.size() + 1 and rbad.is_empty(), "§2: a rune's line is not its engine's or its feeding row's: %s" % [rbad])
-	ok(Array(Runes.mechanic_lines("engine_volley")) == ["Builds: Bleed"], "§2: the Volley core rune does not say it builds Bleed")
-
-
-# ── §3 — THE NOTE ────────────────────────────────────────────────────────────
-
-func _s3_note() -> void:
-	print("\n§3 — the note names who here builds or feeds on it")
+func _s3_builders() -> void:
+	print("\n§3 — who here builds: nobody in a bare group, a seated card, a core rune")
 	_seat(BARE)
-	ok(_run.party_builds().is_empty(), "§3: the bare party (%s) builds %s — no card or core rune of it should" % [BARE,
+	ok(_run.party_builds().is_empty(), "§3: the bare group (%s) builds %s — no card or core rune of it should" % [BARE,
 		_run.party_builds()])
-	var notes: Array = []
-	var w_name := String(_run.nameplate(_run.party[0]))
-	var m_name := String(_run.nameplate(_run.party[1]))
-	var h_name := String(_run.nameplate(_run.party[3]))
-	# Nobody builds, nobody feeds.
-	var f0: Dictionary = _run.mechanic_note("", "seared_veins")
-	notes.append(f0)
-	ok(f0.get("tile") == "Feeds on Bleed · no one here builds it" and f0.get("tile_short") == "Feeds on Bleed · not built here"
-		and f0.get("hover") == "Feeds on Bleed: no one here has a card or core rune equipped that builds it yet."
-		and f0.get("lit") == false, "§3: a feeder with no builder here reads %s" % [f0])
 	var card := _seat_builder()
 	ok(card != "", "§3: the Warden seats none of %s when it is drafted and carried" % [BUILDER_TRY])
-	var b0: Dictionary = _run.mechanic_note(card)
-	notes.append(b0)
-	ok(b0.get("tile") == "Builds Bleed" and b0.get("lit") == false and b0.get("hover") == "Builds Bleed: no one here feeds on it yet.",
-		"§3: a builder with no feeder here reads %s" % [b0])
-	ok(_run.party_builds() == ["bleed"], "§3: with %s carried the party builds %s" % [card, _run.party_builds()])
-	# A builder here: the feeder is lit and names him.
-	var f1: Dictionary = _run.mechanic_note("", "seared_veins")
-	notes.append(f1)
-	ok(f1.get("tile") == "Feeds on Bleed · the %s builds it" % w_name and f1.get("tile_short") == "Feeds on Bleed · built here"
-		and f1.get("hover") == "Feeds on Bleed: the %s's %s builds it." % [w_name, card] and f1.get("lit") == true,
-		"§3: a feeder with the %s's %s here reads %s" % [w_name, card, f1])
-	# A feeder worn: the builder is lit and names him.
-	_run.party[1]["runes"] = [_worn("seared_veins")]
-	var b1: Dictionary = _run.mechanic_note(card)
-	notes.append(b1)
-	ok(b1.get("tile") == "Builds Bleed · the %s feeds on it" % m_name and b1.get("tile_short") == "Builds Bleed · used here"
-		and b1.get("hover") == "Builds Bleed: the %s's Seared Veins feeds on it." % m_name and b1.get("lit") == true,
-		"§3: a builder with the %s wearing Seared Veins reads %s" % [m_name, b1])
-	var both: Dictionary = _run.mechanic_note("Gut Rip")
-	notes.append(both)
-	ok(String(both.get("tile", "")) == "Builds and feeds on Bleed", "§3: Gut Rip's note reads %s" % [both])
-	ok(_run.mechanic_note("Ironclad").is_empty(), "§3: a card that shares nothing carries a note")
+	ok(_run.party_builds() == ["bleed"], "§3: with %s carried the group builds %s" % [card, _run.party_builds()])
 	# A core rune builds: no card, the Volley equipped on the Hunter.
 	_seat(BARE)
 	_run.party[3]["engines"] = (_run.party[3]["engines"] as Array) + [_engine("engine_volley")]
 	ok(_run.party_builds() == ["bleed"], "§3: a Hunter with the Volley core rune equipped builds %s" % [_run.party_builds()])
-	var f2: Dictionary = _run.mechanic_note("", "seared_veins")
-	notes.append(f2)
-	ok(f2.get("hover") == "Feeds on Bleed: the %s's Volley builds it." % h_name and f2.get("lit") == true,
-		"§3: a feeder with the Volley here reads %s" % [f2])
-	var e2: Dictionary = _run.mechanic_note("", "engine_volley")
-	notes.append(e2)
-	ok(String(e2.get("tile", "")).begins_with("Builds Bleed"), "§3: the Volley core rune's note reads %s" % [e2])
-	var words: Array = []
-	for n in notes:
-		for k in ["tile", "tile_short", "hover"]:
-			var t := String((n as Dictionary).get(k, "")).to_lower()
-			if t.contains("party") or t.contains("beast"):
-				words.append(t)
-	ok(words.is_empty(), "§3: the note says the group's other name: %s" % [words])
-	print("    CHECKED %d notes" % notes.size())
+	print("    CHECKED 3 groups")
 
 
 # ── §4 — THE GATE AT EVERY DOOR ──────────────────────────────────────────────
@@ -812,8 +688,10 @@ func _s5_blood_loss() -> void:
 	var gs := Classes.resolve_figures(String(entry.get("short", "")))
 	ok(String(entry.get("term", "")) == "Blood Loss" and gs.contains("%d%%" % int(round(cut * 100))) and not gs.contains("{="),
 		"§5: the glossary's Blood Loss reads %s" % gs)
-	ok(String(shared.get("term", "")) == "Shared Mechanics" and String(shared.get("long", "")).contains("Feeds on: Bleed"),
-		"§5: the glossary has no Shared Mechanics line saying what the card's lines mean")
+	# LQ: the entry is Keywords now, and says Blood Loss is one; no word of it says the card's lines LP wrote.
+	ok(String(shared.get("term", "")) == "Keywords" and String(shared.get("long", "")).contains("Blood Loss")
+		and not String(shared.get("long", "")).contains("Feeds on"),
+		"§5: the glossary's Keywords entry does not name Blood Loss, or still says the card's lines")
 	# The drive: a bleedout on a foe that survives it lays Blood Loss for its turns; on a hero, none.
 	var s: Node = await Gate.spawn(self, BARE, {"deterministic": true})
 	Engine.time_scale = 100.0
@@ -979,63 +857,6 @@ func _s6_runes() -> void:
 	var src := Gate.fn_body("scripts/battle.gd", "_add_bleed_with_burst", {})
 	ok(src.contains("butcher_rune != null and _mech_builds.has(\"bleed\")") and not src.contains("butcher_rune.has_engine("),
 		"§6: the Slaughterhouse's read site does not ask whether someone here builds Bleed")
-
-
-# ── §7 — THE TILE ────────────────────────────────────────────────────────────
-
-func _s7_tile() -> void:
-	print("\n§7 — the picks screen's draft tile of a builder carries the note")
-	_seat(BARE)
-	var card := _seat_builder()
-	_run.party[0]["bm_abilities"] = []
-	_run.party[0]["bm_equipped"] = []
-	_run.party[1]["runes"] = [_worn("seared_veins")]
-	_run.award_draft_pick(_run.party[0])
-	var offer: Array = [card]
-	for nm in Classes.draft_pool("warrior"):
-		if offer.size() < 3 and Classes.mechanic_builds(String(nm)).is_empty() and Classes.mechanic_feeds(String(nm)).is_empty() \
-				and not Classes.offerable([String(nm)], _run.held_engines(_run.party[0])).is_empty():
-			offer.append(String(nm))
-	_run.party[0]["draft_candidates"] = [offer]
-	var screen: Node = load("res://scenes/map.tscn").instantiate()
-	root.add_child(screen)
-	var ov: Node = null
-	for _i in 30:
-		await Gate.frames(self, 1)
-		ov = Gate.hero_draft(screen)
-		if ov != null:
-			break
-	ok(ov != null, "§7: the arrival opened no picks screen with a draft owed")
-	if ov == null:
-		screen.queue_free()
-		return
-	var tiles: Array = Gate.hero_buttons(ov, "_stage_draft", 0)
-	var lit_n := 0
-	var plain_n := 0
-	for t in tiles:
-		var nm2 := String(Gate.bound_args(t, "_stage_draft")[1])
-		var note: Dictionary = _run.mechanic_note(nm2)
-		var sy: Variant = (t as Button).get_meta("tile_synergy") if (t as Button).has_meta("tile_synergy") else null
-		if note.is_empty():
-			ok(sy == null, "§7: %s shares nothing and its tile carries a line" % nm2)
-			plain_n += 1
-			continue
-		var lbl: Label = sy as Label
-		ok(lbl != null and (String(lbl.text) == String(note["tile"]) or String(lbl.text) == String(note["tile_short"]))
-			and lbl.autowrap_mode == TextServer.AUTOWRAP_OFF,
-			"§7: %s's tile line reads %s — the note's is %s" % [nm2, lbl.text if lbl != null else "nothing", note])
-		var gold: Color = lbl.get_theme_color("font_color") if lbl != null else Color.BLACK
-		ok(bool(note["lit"]) and gold.r > 0.9 and gold.g > 0.8 and gold.b < 0.6, "§7: %s's lit line is not in gold (%s)" % [nm2, gold])
-		(t as Button).emit_signal("mouse_entered")
-		await Gate.frames(self, 1)
-		var body: Variant = screen.get("_picks_detail_body")
-		var bl: Label = body as Label if body is Label and is_instance_valid(body) else null
-		ok(bl != null and String(bl.text).contains(String(note["hover"])), "§7: %s's hover does not carry the note's sentence" % nm2)
-		lit_n += 1
-	print("    CHECKED %d tiles: %d lit, %d sharing nothing" % [tiles.size(), lit_n, plain_n])
-	ok(lit_n == 1 and tiles.size() >= 2, "§7: the draft row drew %d tiles, %d lit — want one builder among them" % [tiles.size(), lit_n])
-	screen.queue_free()
-	await process_frame
 
 
 # ── §8 — THE PLAYER's FILES ──────────────────────────────────────────────────

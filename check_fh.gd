@@ -208,16 +208,20 @@ func _labels(n: Node) -> Array:
 # Every Label's text under a node. The tag line, the slot ledger and the
 # refusal toast are all Labels rather than Buttons, and a drive that only reads
 # buttons cannot see any of them.
-func _texts(n: Node, out: Array) -> void:
+# A card's or a rune's words are a RichTextLabel since LQ (its keywords drawn): its parsed text is read as a Label's text
+# was. `rich` false keeps a screen's own rich text out, as before LQ — the battle's log and its run summary's body.
+func _texts(n: Node, out: Array, rich := true) -> void:
 	if n is Label:
 		out.append(String((n as Label).text))
+	elif rich and n is RichTextLabel:
+		out.append(String((n as RichTextLabel).get_parsed_text()))
 	for c in n.get_children():
-		_texts(c, out)
+		_texts(c, out, rich)
 
 
-func _has_text(n: Node, needle: String) -> bool:
+func _has_text(n: Node, needle: String, rich := true) -> bool:
 	var t: Array = []
-	_texts(n, t)
+	_texts(n, t, rich)
 	for x in t:
 		if String(x).contains(needle):
 			return true
@@ -587,8 +591,9 @@ func _fight(s: Node) -> String:
 		if String(l).begins_with("New Run") or String(l).begins_with("Copy summary"):
 			is_summary = true
 	if is_summary:
-		var complete := _has_text(s, "THE HOLLOW CROWN") or _has_text(s, "RUN COMPLETE") \
-				or _has_text(s, "complete")
+		# Labels only, as before LQ: the battle's rich text (its log, the summary's body) is not the card's title.
+		var complete := _has_text(s, "THE HOLLOW CROWN", false) or _has_text(s, "RUN COMPLETE", false) \
+				or _has_text(s, "complete", false)
 		_end_boss_beaten = complete
 		_wipe = not complete
 		print("    the run ENDED on the %s card after %d encounters (%s)" % [
@@ -1139,8 +1144,8 @@ func _s3_the_rune_offer() -> void:
 			screen_says.append(String(t))
 	ok(screen_says.is_empty(),
 		"§3: the Peddler's screen names a DRAFT on its own account — FD's defect is back: %s" % [screen_says])
-	# **AND THE SUBTRACTION IS NOT A HOLE.** A rune desc is only ever a Label in
-	# the offer column; a BUTTON naming a draft is the defect itself and can
+	# **AND THE SUBTRACTION IS NOT A HOLE.** A rune desc is only ever a label in
+	# the offer column (a RichTextLabel since LQ, read by its parsed text); a BUTTON naming a draft is the defect itself and can
 	# never be excused by a rune's text.
 	var draft_buttons: Array = []
 	var shop_btns: Array = []

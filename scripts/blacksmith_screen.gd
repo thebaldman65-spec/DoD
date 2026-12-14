@@ -16,6 +16,9 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
+# `Keywords.give_tip` (`scripts/keywords.gd`).
+const Keywords := preload("res://scripts/keywords.gd")
 # BATCH LN §3 — the screen wears the look of LJ's hero window (`scripts/look.gd`: the ground, the cards, the buttons, the colours).
 const Look := preload("res://scripts/look.gd")
 
@@ -150,24 +153,25 @@ func _draw_pairing(i: int, price: int) -> void:
 
 	var ab: Ability = Classes.pool_ability(String(pairing["ability"]))
 	if ab != null:
-		var about := Label.new()
-		about.text = Classes.resolve_values(ab.description)
-		about.add_theme_font_size_override("font_size", 12)
-		about.add_theme_color_override("font_color", Look.QUIET)
+		var about := Keywords.rich(12, Look.QUIET)
+		var words := Classes.resolve_values(ab.description)
 		about.custom_minimum_size = Vector2(335, 90)
-		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(about)
 		# LN §3 — THE CARD HOLDS ITS WORDS, AS A CARD IN THE HERO WINDOW DOES: the name over its words, the whole on hover. The
 		# corpus's longest card words stretched a commission past its height, under Leave in the middle (`check_ln` §3); words
 		# that fit stand as written, line breaks and all; words that do not are laid as one paragraph and, where still too
 		# long, cut to `ABOUT_LINES` by whole words, and where the cut took words the whole reads in the card's tooltip.
-		var whole := about.text
-		var font := about.get_theme_font("font")
-		if not Look.fits(font, whole, 335.0, 12, ABOUT_LINES):
-			about.text = Look.clip(font, whole, 335.0, 12, ABOUT_LINES)
-			if about.text != whole.replace("\n", " "):
+		# LQ: the cut measures plain words and the keywords draw bold, a little wider (`Keywords.slack`).
+		var whole := words
+		var font := about.get_theme_font("normal_font")
+		var room := 335.0 - Keywords.slack(whole, 12)
+		if not Look.fits(font, whole, room, 12, ABOUT_LINES):
+			words = Look.clip(font, whole, room, 12, ABOUT_LINES)
+			if words != whole.replace("\n", " "):
 				panel.tooltip_text = whole
+				Keywords.give_tip(panel)
+		Keywords.set_words(about, words)
 
 	var buy := Button.new()
 	buy.text = "Commission — %dg" % price

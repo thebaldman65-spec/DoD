@@ -4,6 +4,25 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Keywords: Bleed bold and red (Batch LQ) — 2026-12-14
+
+**Why a word and not a sentence.** LP said who answers whom on the card and the tile (*Builds: Bleed*, *Feeds on Bleed · the
+Berserker builds it*). The designer played it and asked for less: *we dont want to spell it out so plainly*. A keyword is a word
+the card's own text already says, drawn the same way everywhere, so two heroes' cards that share it are seen to share it, and
+the build is the player's to find. LP's mechanics stay; only its words went.
+
+**Why the colour is added at the screen, never in the text.** The words are the designer's and every gate, sim and resolver
+reads them plain. The door (`scripts/keywords.gd`) turns plain words into bold red ones at the last step, on the label or the
+hover; a gate reading `get_parsed_text()` or `tooltip_text` reads what it always read.
+
+**Why the forms and Blood Loss.** Only one of the four Bleed runes says *Bleed*; two say *bleeds out*, one *Blood Loss*. A door
+that drew only the capital word would have left three of the four payoffs with no tip. *Bled* is in as a form of the word, so a later text that says it is drawn; no text says it today. An id
+like `bleed_build` and a word like *Bloodbond* are not, because the match is a whole word.
+
+**Why the first custom tooltip.** Godot's own tooltip is a plain Label and cannot colour one word. The hovers that carry a
+card's or a rune's words now draw a rich label in the theme's tooltip colour and size, unwrapped, so the hand-written line
+breaks still keep them narrow — the reason CLAUDE.md gives for keeping those breaks still holds.
+
 ## Shared mechanics, Bleed first (Batch LP) — 2026-12-13
 
 **Why a shared mechanic and not team-ups.** The designer wants heroes' builds to depend on each other, said clearly on the

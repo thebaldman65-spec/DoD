@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-13 (Batch LP &mdash; shared mechanics: Bleed first)</b></p>
+<p align="right"><b>Last updated: 2026-12-14 (Batch LQ &mdash; keywords: Bleed bold and red)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -829,15 +829,25 @@ overheats it &mdash; the Ash-Wrought Tyrant's Verdict &mdash; is <b>Overheated</
 <b>bleeds out for 20% max HP</b> and the meter resets. <b>Bleedout damage ignores armor</b> entirely.</li>
 <li><b>Bleed is a shared mechanic: one hero builds it and another feeds on it.</b> The meter belongs to the enemy, not
 to whoever filled it, so every hero's Bleed and the wolf's go into one meter and every feeder reads all of it. <b>A card whose
-own cast raises an enemy's meter says <i>Builds: Bleed</i></b> on its draft card and its hover: Hack and Slash, Rampage,
-Wildstrikes and Gut Rip (Warrior); Summon Canis, Kill Command, Savage Sweep, Call the Wilds and Call of the Wild (Hunter); and
-Summon Companion says <i>Builds: Bleed (Canis)</i>, because it builds only through the wolf it may call. <b>The Rune of the
-Volley (core) builds it too</b>, its arrows adding Bleed on every card's strike. <b>A card that cashes the meter in says
-<i>Feeds on: Bleed</i></b>: Gut Rip (it consumes the meter, so it says both), Battle Shout (it reads the warband's Bleed) and
-Blood Debt (it pays at a bleedout).</li>
+own cast raises an enemy's meter builds it</b>: Hack and Slash, Rampage, Wildstrikes and Gut Rip (Warrior); Summon Canis, Kill
+Command, Savage Sweep, Call the Wilds and Call of the Wild (Hunter); and Summon Companion, only through the wolf it may call.
+<b>The Rune of the Volley (core) builds it too</b>, its arrows adding Bleed on every card's strike. <b>A card that cashes the
+meter in feeds on it</b>: Gut Rip (it consumes the meter, so it does both), Battle Shout (it reads the warband's Bleed) and
+Blood Debt (it pays at a bleedout). <b>No card says which it is</b>, by the designer's ruling: the word in its own text is the tip,
+drawn as a keyword (below).</li>
 <li><b>Blood Loss.</b> An enemy that survives its bleedout is left <b>Blood Loss</b> (chip <b>Lo</b>): it deals 15% less damage
 for 2 turns. It is an affliction: a cleanse lifts it and every count of a body's afflictions counts it, it joins no
 conjunction, and a hero's bleedout lays none.</li>
+<li><b>Keywords: the tip is the word, not a sentence.</b> Some words in ability and rune text are <b>keywords</b>,
+drawn bold in their family's colour wherever a card's or a rune's own text is shown: the picks screen's tiles and its detail
+box, the hero window's tiles and hovers, the bench step, the map's rune slot, crest door and swap chooser, the Peddler, the kit
+preview, the Blacksmith, the class choice, the hero sheet, the fight's ability box and an engine chip's hover. <b>One family so
+far: Bleed</b> &mdash; the word, its forms (bleeds, bleeding, bleedout, bled) and Blood Loss &mdash; in <b>red</b>, the colour
+Bleed's meter floats in. A card that builds Bleed and a rune that feeds on it carry the same red word, and no card or tile names who
+answers it: a build is the words its heroes' cards and runes share. The words themselves are never changed; a tile cut
+short of the word shows it in full on its hover. Three cards that build Bleed say no word of it in their own text &mdash;
+Summon Companion, Call the Wilds and Call of the Wild &mdash; and carry no red word until the designer words them. The
+glossary's <b>Keywords</b> entry says what a keyword is.</li>
 <li><b>Burn:</b> 6% of the applier's Attack (snapshotted when it lands; ≈6 at 100 Atk) at
 the start of the afflicted unit's turn; ticks never crit.
 <b>Burn counts as fire damage</b> — fire resists reduce the tick and fire
@@ -1543,10 +1553,8 @@ Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins
 is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
 (&sect;4.5): a seated card, or the Rune of the Volley (core). <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
-a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. <b>The picks screen says who
-answers it</b>: a draft tile of a card that builds or feeds on Bleed, and a rune tile that builds or feeds on it, carries one line under
-its tag &mdash; <i>Feeds on Bleed &middot; the Berserker builds it</i>, in gold when someone here answers it, grey when nobody does
-&mdash; and its hover names the card or rune.</li>
+a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. No tile names who here answers
+it: the red word is the tip.</li>
 <li><b>The enabler travels.</b> An engine's enablers — the abilities it cannot work without, the
 "needs" column of the table in §6b — come with the rune to any hero of the class who holds it, in
 any of his engine slots, sit <b>outside the ability slot count</b>, and leave when it leaves: Overburn

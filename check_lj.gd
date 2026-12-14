@@ -304,12 +304,15 @@ func _s2_one_click(ov: Node, owed: Array) -> String:
 	if boxes.size() == 1:
 		ok(Gate.has_text(boxes[0], name), "§2: pointing at %s did not put its name in the detail box" % name)
 		var body: Variant = _screen.get("_picks_detail_body")
-		var lbl: Label = body as Label if body is Label and is_instance_valid(body) else null
+		# A RichTextLabel since LQ (its keywords drawn): its size is `normal_font_size`, its words the parsed text.
+		var lbl: Control = body as Control if (body is Label or body is RichTextLabel) and is_instance_valid(body) else null
+		var fsz: int = -1 if lbl == null else lbl.get_theme_font_size("normal_font_size" if lbl is RichTextLabel else "font_size")
+		var said: String = "" if lbl == null else (String((lbl as RichTextLabel).get_parsed_text()) if lbl is RichTextLabel else String((lbl as Label).text))
 		ok(lbl != null and (boxes[0] as Node).is_ancestor_of(lbl), "§2: the detail box holds no body text")
-		ok(lbl != null and is_equal_approx(lbl.size.x, DETAIL_TEXT_W) and lbl.get_theme_font_size("font_size") == DETAIL_FONT,
+		ok(lbl != null and is_equal_approx(lbl.size.x, DETAIL_TEXT_W) and fsz == DETAIL_FONT,
 			"§2: the detail box's text is not %d px at font %d — the width the text standard's line was measured in (%s)" % [
-				DETAIL_TEXT_W, DETAIL_FONT, "none" if lbl == null else "%d px, font %d" % [lbl.size.x, lbl.get_theme_font_size("font_size")]])
-		ok(lbl != null and String(lbl.text).length() > 0, "§2: pointing at %s left the detail box's text empty" % name)
+				DETAIL_TEXT_W, DETAIL_FONT, "none" if lbl == null else "%d px, font %d" % [lbl.size.x, fsz]])
+		ok(lbl != null and said.length() > 0, "§2: pointing at %s left the detail box's text empty" % name)
 	var used := int(_run.ability_slots_used(m0))
 	ok(Gate.has_text(ov, "Ability slots %d of %d" % [used, int(_run.ability_slot_cap())]),
 		"§2: the Berserker's ability row does not state `Ability slots %d of %d` before the choice" % [used, _run.ability_slot_cap()])

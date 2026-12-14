@@ -7,6 +7,8 @@ extends Node2D
 signal clicked
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): an engine chip's hover draws Bleed bold and red.
+const Keywords := preload("res://scripts/keywords.gd")
 const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
 
 # Weakness mechanic: a unit WEAK to a damage type takes 25% extra damage
@@ -4536,7 +4538,7 @@ func _refresh_chips() -> void:
 		# BATCH KN — a Mocked body that nothing pulls says so in its own words, which the glossary's *must attack* would deny
 		if gl_short != "" and gl_short != String(s.desc) and String(s.desc) != MOCKED_UNPULLED_DESC:
 			tip += "\n— %s (see Glossary)" % gl_short
-		x += _draw_chip(String(s.short), s.color, tip, x, float(widths[i]), cut) + 2.0
+		x += _draw_chip(String(s.short), s.color, tip, x, float(widths[i]), cut, i < first_cut) + 2.0
 	if shown < count:
 		var hidden := PackedStringArray()
 		for i2 in range(shown, count):
@@ -4622,7 +4624,8 @@ func _chip_width(tag: String) -> float:
 # One chip on the row: a filled box and its tag, the tag parented before it is sized. Returns its width.
 # BATCH KF §1 — `cut` ("debuff", "cost" or "buff"; "" for none) frames the box: a `ReferenceRect` between the fill and the
 # tag, never a second `ColorRect` (the row's readers count a chip as one), and it takes no mouse, so a click is the chip's.
-func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float, cut := "") -> float:
+# BATCH LQ — `keywords`: the chip is an engine's (a core rune's rule), so its hover draws its keywords (`Keywords.give_tip`).
+func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float, cut := "", keywords := false) -> float:
 	var chip := ColorRect.new()
 	chip.color = color
 	chip.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -4630,6 +4633,8 @@ func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float,
 	# during targeting is answered as the plate's own (`_on_plate_input`).
 	chip.gui_input.connect(_on_plate_input)
 	chip.tooltip_text = tip
+	if keywords:
+		Keywords.give_tip(chip)
 	_put(_chips_root, chip, Vector2(x, 0), Vector2(w, PLATE_CHIP_H))
 	if cut != "":
 		var harms := cut != "buff"

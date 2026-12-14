@@ -220,16 +220,23 @@ func _clear(s: Node) -> void:
 func _labels(n: Node, out: Array) -> void:
 	if n == null or n.is_queued_for_deletion():
 		return
-	if n is Label:
+	# A card's or a rune's words are a RichTextLabel since LQ (its keywords drawn): collected beside the Labels, read by `_shown`.
+	if n is Label or n is RichTextLabel:
 		out.append(n)
 	for c in n.get_children():
 		_labels(c, out)
 
 
+# What a label shows: a Label's text, or a RichTextLabel's parsed text (a RichTextLabel since LQ, its keywords drawn;
+# its `.text` is BBCode).
+func _shown(c: Control) -> String:
+	return String((c as RichTextLabel).get_parsed_text()) if c is RichTextLabel else String(c.get("text"))
+
+
 func _labels_with(n: Node, needle: String) -> Array:
 	var all: Array = []
 	_labels(n, all)
-	return all.filter(func(l): return String((l as Label).text).contains(needle))
+	return all.filter(func(l): return _shown(l).contains(needle))
 
 
 func _button_texts(n: Node) -> Array:
@@ -257,8 +264,8 @@ func _offered_names(ov: Node, method: String, idx := 0) -> Array:
 func _said_with(n: Node, needle: String) -> Array:
 	var all: Array = []
 	_labels(n, all)
-	return all.filter(func(l): return String((l as Label).text).contains(needle) \
-		or String((l as Label).tooltip_text).contains(needle))
+	return all.filter(func(l): return _shown(l).contains(needle) \
+		or String((l as Control).tooltip_text).contains(needle))
 
 
 func _close_overlays(mp: Node) -> void:
@@ -868,13 +875,14 @@ func _s6_the_band() -> void:
 	# ARM BELOW ASSERTS — a locator that asked for the row's band-free shape would
 	# find nothing when a band came back, and say "no row" where the defect is the band.
 	var rows: Array = _labels_with(shop, String(r["name"])).filter(func(l):
-		return String((l as Label).text).begins_with(String(r["name"])))
+		return _shown(l).begins_with(String(r["name"])))
 	ok(rows.size() == 1, "§6: the Peddler drew %d rows for %s — the positive arm" % [rows.size(), r["name"]])
 	if rows.size() == 1:
-		var t := String((rows[0] as Label).text)
+		var t := _shown(rows[0])
 		ok(not t.contains("[Class]") and not t.contains("[Universal]") and not t.contains("  ["),
 			"§6: the Peddler's row still carries a band: %s" % t.get_slice("\n", 0))
-		ok((rows[0] as Label).get_theme_color("font_color").is_equal_approx(Runes.RUNE_TINT),
+		# The row is a RichTextLabel since LQ (its keywords drawn): its tint is `default_color`, a Label's `font_color`.
+		ok((rows[0] as Control).get_theme_color("default_color" if rows[0] is RichTextLabel else "font_color").is_equal_approx(Runes.RUNE_TINT),
 			"§6: the Peddler's row is not drawn in the one tint")
 		print("    the Peddler's row: \"%s\"" % t.get_slice("\n", 0))
 	# A CACHE'S BUTTON.

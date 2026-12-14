@@ -26,6 +26,9 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 # title, the window's amber for the class passive and the kit's head, and each rune card in the picks screen's card (a
 # dark fill, a one-pixel edge, corners rounded `Look.CORNER`, an inner margin), its name in gold, *Walk this path* the fight's button.
 const Look := preload("res://scripts/look.gd")
+# BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
+# `Keywords.give_tip` (`scripts/keywords.gd`).
+const Keywords := preload("res://scripts/keywords.gd")
 # The card's text window, sized at GQ against every rune's text so that the kit
 # still fits under the cards on a 720px screen — `check_gq` asserts that fit and
 # prints which cards' texts outgrow the window, on every battery. A text that
@@ -150,7 +153,7 @@ func _draw_screen() -> void:
 		scroll.custom_minimum_size = Vector2(316, CARD_SCROLL_H)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		vbox.add_child(scroll)
-		var body := Label.new()
+		var body := Keywords.rich(12)
 		var atk := Classes.spec_attack(lineage) if lineage != "" else base_atk
 		# BATCH CL §1 — this screen has an Attack and no hero, so Attack tokens
 		# resolve and health tokens correctly stand as bare percentages. The
@@ -159,20 +162,19 @@ func _draw_screen() -> void:
 		# BATCH CL §7 — `passive_desc` is flattened here, where it soft-wraps.
 		var engine_text := Classes.resolve_values(Classes.engine_desc(pid),
 			vctx).replace("\n", " ")
-		body.text = engine_text
+		var words := engine_text
 		var adds := _adds(key, lineage, pid, shared)
 		if adds != "":
 			# GQ's words, accepted as they read (JY's ruling 4, at JZ).
-			body.text += "\n\nAlso opens with: %s" % adds
+			words += "\n\nAlso opens with: %s" % adds
 		# BATCH HB §4 — AND WHAT IT OPENS WITHOUT: the Sharpshooter dismisses the
 		# pet, so his card leaves Summon Companion out of the kit drawn below it.
 		# Derived off the same builder, so a rune that dismisses nothing says
 		# nothing. PROPOSED WORDS (HB), on GQ's shape.
 		var leaves := _leaves(key, lineage, pid, shared)
 		if leaves != "":
-			body.text += "\n\nOpens without: %s" % leaves
-		body.add_theme_font_size_override("font_size", 12)
-		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			words += "\n\nOpens without: %s" % leaves
+		Keywords.set_words(body, words)
 		body.custom_minimum_size = Vector2(298, 0)
 		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scroll.add_child(body)
@@ -272,10 +274,8 @@ func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int,
 	column.add_child(kit_row)
 	var col_w := int((ROW_W - 20.0 * (shared.size() - 1)) / shared.size())
 	for ab in shared:
-		var lbl := Label.new()
-		lbl.text = _ability_text(ab, base_atk)
-		lbl.add_theme_font_size_override("font_size", 12)
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var lbl := Keywords.rich(12)
+		Keywords.set_words(lbl, _ability_text(ab, base_atk))
 		lbl.custom_minimum_size = Vector2(col_w, 0)
 		# Top-aligned: the row is as tall as its longest column, and a short
 		# card centred in it reads as a different row.

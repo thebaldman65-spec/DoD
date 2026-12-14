@@ -222,6 +222,10 @@ func _texts(n: Node) -> Array:
 	var out: Array = []
 	for l in _all(n, "Label"):
 		out.append(String((l as Label).text))
+	# A hero window tile's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn), which `is_class("Label")`
+	# does not answer for: read as shown, as the Label's text was.
+	for r in _all(n, "RichTextLabel"):
+		out.append(String((r as RichTextLabel).get_parsed_text()))
 	for b in _all(n, "Button"):
 		out.append(String((b as Button).text))
 	return out

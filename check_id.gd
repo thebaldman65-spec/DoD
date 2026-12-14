@@ -225,6 +225,10 @@ func _texts(n: Node) -> Array:
 	var out: Array = []
 	for l in _all(n, "Label"):
 		out.append(String((l as Label).text))
+	# A pick tile's, the detail box's and a road tile's foot's words are RichTextLabels since LQ (`Keywords.rich`, their
+	# keywords drawn), which `is_class("Label")` does not answer for: read as shown, as the Labels' text was.
+	for r in _all(n, "RichTextLabel"):
+		out.append(String((r as RichTextLabel).get_parsed_text()))
 	for b in _all(n, "Button"):
 		out.append(String((b as Button).text))
 	return out
@@ -284,7 +288,8 @@ func _detail(hd: Node) -> Array:
 	var ps: Array = _with_meta(hd, "picks_detail") if hd != null else []
 	if ps.size() != 1:
 		return []
-	var ls: Array = (ps[0] as Node).get_children().filter(func(c): return c is Label)
+	# The body is a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn), the head still a Label: both kept, in order.
+	var ls: Array = (ps[0] as Node).get_children().filter(func(c): return c is Label or c is RichTextLabel)
 	return [ps[0], ls[0], ls[1]] if ls.size() == 2 else []
 
 
@@ -454,7 +459,9 @@ func _s1a_the_sections() -> void:
 		var nm0 := String(Gate.bound_args(t0[0], meth)[1])
 		var blk0 := Classes.computed_block(Classes.pool_ability(nm0), 0, res2)
 		(t0[0] as Button).emit_signal("mouse_entered")
-		block_read.append([nm0, String((d0[1] as Label).text) == nm0 and String((d0[2] as Label).text).contains(blk0)])
+		# The detail box's body is a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): its words read as shown.
+		var said0: String = String((d0[2] as RichTextLabel).get_parsed_text()) if d0[2] is RichTextLabel else String((d0[2] as Label).text)
+		block_read.append([nm0, String((d0[1] as Label).text) == nm0 and said0.contains(blk0)])
 	ok(block_read.size() == 2 and block_read.all(func(r): return typeof(r[1]) == TYPE_BOOL and bool(r[1])),
 		"§1a: the boss's first card is not drawn with its computed block, as a draft's card is (%s)" % [block_read])
 	mp2.call("_shut_hero_draft")
@@ -696,6 +703,8 @@ func _drawn_rect(c: Control) -> Rect2:
 		var sb: StyleBox = lb.get_theme_stylebox("normal")
 		var drawn: float = lb.get_minimum_size().y - (sb.get_margin(SIDE_BOTTOM) if sb != null else 0.0)
 		r = Rect2(r.position, Vector2(r.size.x, minf(r.size.y, drawn)))
+	elif c is RichTextLabel:  # a tile's and the detail box's words since LQ (`Keywords.rich`, keywords drawn): its words' height, as a Label's
+		r = Rect2(r.position, Vector2(r.size.x, minf(r.size.y, float((c as RichTextLabel).get_content_height()))))
 	return r
 
 
@@ -754,8 +763,9 @@ func _measure(mp: Node, label: String) -> Dictionary:
 		out["detail"] = "no detail box"
 		out["fits"] = false
 		return out
-	var body: Label = d[2]
-	out["detail"] = "%d px at font %d" % [int(round(body.size.x)), body.get_theme_font_size("font_size")]
+	# The body is a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): held as a Control, its size `normal_font_size`.
+	var body: Control = d[2]
+	out["detail"] = "%d px at font %d" % [int(round(body.size.x)), body.get_theme_font_size("normal_font_size" if body is RichTextLabel else "font_size")]
 	out["box"] = (d[0] as Control).size.y
 	for t2 in _with_meta(hd, "pick_tile"):
 		(t2 as Button).emit_signal("mouse_entered")
@@ -1225,6 +1235,8 @@ func _s3b_each_surface() -> void:
 	var kov: Node = Gate.overlay(current_scene, 60)
 	var kit_labels: Array = _all(kov, "Label") if kov != null else []
 	var kit: Array = kit_labels.map(func(l): return String((l as Label).text))
+	# A tile's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): swept for ◆ with the Labels, read as shown.
+	kit.append_array((_all(kov, "RichTextLabel") if kov != null else []).map(func(r): return String((r as RichTextLabel).get_parsed_text())))
 	var chip: Array = kit.filter(func(t): return String(t).begins_with(ARROW + " Smite"))
 	ok(chip.size() == 1 and not kit.any(func(t): return String(t).contains(DIAMOND)),
 		"§3b: the Kit panel's row does not read ↑ Smite, or the panel draws ◆: %s" % [chip])
@@ -1242,6 +1254,8 @@ func _s3b_each_surface() -> void:
 	change_scene_to_file("res://scenes/blacksmith.tscn")
 	await Gate.frames(self, 6)
 	var smith: Array = _all(current_scene, "Label").map(func(l): return String((l as Label).text))
+	# A commission's words are a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): swept for ◆ with the Labels, read as shown.
+	smith.append_array(_all(current_scene, "RichTextLabel").map(func(r): return String((r as RichTextLabel).get_parsed_text())))
 	var offers: Array = current_scene.get("offer")
 	var marks: Array = smith.filter(func(t): return String(t).begins_with(ARROW + " "))
 	ok(not offers.is_empty() and marks.size() == offers.size() and not smith.any(func(t): return String(t).contains(DIAMOND)),
@@ -1300,8 +1314,9 @@ func _s3c_the_passive_and_the_relics() -> void:
 	await Gate.frames(self, 6)
 	var cp: Dictionary = Classes.CLASS_PASSIVES["mage"]
 	var line_seen := false
-	for l in _all(current_scene, "Label"):
-		if String((l as Label).text).contains("Class: %s — %s" % [cp["name"], cp["desc"]]):
+	# The passive block is a RichTextLabel since LQ (`Keywords.rich`, its keywords drawn): walked with the Labels, read as shown.
+	for l in _all(current_scene, "Label") + _all(current_scene, "RichTextLabel"):
+		if String((l as RichTextLabel).get_parsed_text() if l is RichTextLabel else (l as Label).text).contains("Class: %s — %s" % [cp["name"], cp["desc"]]):
 			line_seen = true
 	ok(line_seen, "§3c: the hero sheet does not read the class passive ('Class: %s — …')" % cp["name"])
 	ok(FileAccess.get_file_as_string("res://scripts/spec_choice_screen.gd").contains("\"Class Passive — "),

@@ -6,6 +6,9 @@ signal _ability_picked(ability)
 signal _target_picked(unit)
 signal _skill_done(grade)
 
+# BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): the ability box's words draw Bleed bold and red.
+const Keywords := preload("res://scripts/keywords.gd")
+
 # BATCH CY §1 — ONE BASELINE, AND IT LIVES ON THE ABILITY. The delay is an
 # ability's property, and `Ability` is where the pure-buff cap has to be written
 # (it is applied in `Ability.make`, which `ability.gd` cannot reach out of). So
@@ -8568,11 +8571,9 @@ func _build_card_detail() -> void:
 	_card_detail_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card_detail.add_child(_card_detail_head)
 	_card_detail_head.position = Vector2(DETAIL_PAD, DETAIL_PAD - 2)
-	_card_detail_body = Label.new()
-	_card_detail_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_card_detail_body.add_theme_font_size_override("font_size", 12)
-	_card_detail_body.add_theme_color_override("font_color", Color(0.86, 0.83, 0.76))
-	_card_detail_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# BATCH LQ — the card's words draw their keywords (`scripts/keywords.gd`: the designer's *whenever the word "Bleed" appears
+	# in ability text or runes make it bold and red*).
+	_card_detail_body = Keywords.rich(12, Color(0.86, 0.83, 0.76))
 	_card_detail.add_child(_card_detail_body)
 
 
@@ -8580,7 +8581,7 @@ func _card_detail_show(head: String, body: String, near: Control = null) -> void
 	if _card_detail == null or not is_instance_valid(_card_detail):
 		return
 	var hh := _detail_lines_h(_card_detail_head, head)
-	var bh := _detail_lines_h(_card_detail_body, body)
+	var bh := _detail_rich_h(_card_detail_body, body)
 	_card_detail_head.size = Vector2(DETAIL_TEXT_W, hh)
 	_card_detail_body.position = Vector2(DETAIL_PAD, DETAIL_PAD - 2 + hh + 6)
 	_card_detail_body.size = Vector2(DETAIL_TEXT_W, bh)
@@ -8599,6 +8600,16 @@ func _detail_lines_h(lbl: Label, text: String) -> float:
 	if text == "":
 		return 0.0
 	return lbl.get_line_count() * (lbl.get_line_height() + lbl.get_theme_constant("line_spacing"))
+
+
+# BATCH LQ — the body's height, measured as `_detail_lines_h` measures a Label's: the rich label's own content height, which
+# counts the line spacing under every line as LL's sum does.
+func _detail_rich_h(r: RichTextLabel, text: String) -> float:
+	Keywords.set_words(r, text)
+	r.size = Vector2(DETAIL_TEXT_W, r.size.y)
+	if text == "":
+		return 0.0
+	return float(r.get_content_height())
 
 
 func _card_detail_hide() -> void:
@@ -8694,7 +8705,7 @@ var _resolve_btn: Button = null      # the bar's Resolve; the calls stand on it
 var _ability_list: PanelContainer = null
 var _card_detail: Panel = null
 var _card_detail_head: Label = null
-var _card_detail_body: Label = null
+var _card_detail_body: RichTextLabel = null
 
 
 # ---------- summon picker (Tab cycles, Space summons, Esc closes) ----------

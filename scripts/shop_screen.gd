@@ -15,6 +15,9 @@ extends Node2D
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 # BATCH LN §2 — the screen wears the look of LJ's hero window (`scripts/look.gd`: the ground, the cards, the buttons, the colours).
 const Look := preload("res://scripts/look.gd")
+# BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
+# `Keywords.give_tip` (`scripts/keywords.gd`).
+const Keywords := preload("res://scripts/keywords.gd")
 
 # BATCH GT §1 — the rune column's bounds. It starts where it always did (x 620,
 # clear of the Sell buttons that end at 604), runs to the screen's right margin,
@@ -321,7 +324,7 @@ func _draw_screen() -> void:
 		var vbox := VBoxContainer.new()
 		vbox.add_theme_constant_override("separation", 6)
 		panel.add_child(vbox)
-		var label := Label.new()
+		var label := Keywords.rich(RUNE_WORDS_SIZE, Runes.RUNE_TINT)
 		# BATCH HE §4 — NO SCOPE BAND (ruled). The row read "<name>  [Class]" on
 		# every rune, because a hero is offered only his own class's; the label
 		# told nobody anything and it is gone, with the band's tint.
@@ -337,15 +340,9 @@ func _draw_screen() -> void:
 			for_whom = Run.rune_for_label(rune)
 			lands = "into the bag; equip it on the map"
 		var refused: String = Run.buy_refusal(rune, member)
-		# BATCH LP §3 — A RUNE THAT FEEDS ON A SHARED MECHANIC says so, and who here builds it (`Run.mechanic_note`).
-		var mnote: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
-		label.text = "%s  (for %s)\n%s — %s%s%s" % [rune["name"], for_whom,
+		Keywords.set_words(label, "%s  (for %s)\n%s — %s%s" % [rune["name"], for_whom,
 			Runes.shown_desc(rune), lands,
-			("\n" + String(mnote["tile"])) if not mnote.is_empty() else "",
-			("\n" + refused.replace("\n", " ")) if refused != "" else ""]
-		label.add_theme_font_size_override("font_size", RUNE_WORDS_SIZE)
-		label.add_theme_color_override("font_color", Runes.RUNE_TINT)
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			("\n" + refused.replace("\n", " ")) if refused != "" else ""])
 		vbox.add_child(label)
 		var buy := Button.new()
 		buy.text = "Buy — %dg" % Run.rune_price(rune)
@@ -624,14 +621,11 @@ func _draw_bag_sale() -> void:
 			Run.rune_price(r), "Press again to confirm." if armed else "Press twice to sell."]
 		sell.pressed.connect(_sell_rune.bind(ri))
 		row.add_child(sell)
-		var lbl := Label.new()
+		var lbl := Keywords.rich(11, Runes.RUNE_TINT)
 		var whose := ("held by %s" % _hero_label(hi)) if hi >= 0 \
 			else "in the bag, for %s" % Run.rune_for_label(r).trim_prefix("the ")
-		lbl.text = "%s  (%s) — %s" % [nm, whose, Runes.shown_desc(r)]
-		lbl.add_theme_font_size_override("font_size", 11)
-		lbl.add_theme_color_override("font_color", Runes.RUNE_TINT)
+		Keywords.set_words(lbl, "%s  (%s) — %s" % [nm, whose, Runes.shown_desc(r)])
 		lbl.custom_minimum_size = Vector2(SALE_W - 120, 0)
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(lbl)
 
 

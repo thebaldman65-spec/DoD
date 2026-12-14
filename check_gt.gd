@@ -284,6 +284,17 @@ func _labels(n: Node, out: Array) -> void:
 		_labels(c, out)
 
 
+# The words a label shows: a Label's text, a RichTextLabel's parsed text — a rune's or a card's words are a RichTextLabel
+# since LQ (its keywords drawn bold and red), read as the player reads them.
+func _shown(d: Control) -> String:
+	return String((d as RichTextLabel).get_parsed_text()) if d is RichTextLabel else String(d.get("text"))
+
+
+# A label's font size: a Label's `font_size`, a RichTextLabel's `normal_font_size`.
+func _fsize(d: Control) -> int:
+	return d.get_theme_font_size("normal_font_size" if d is RichTextLabel else "font_size")
+
+
 func _label_with(n: Node, needle: String) -> Label:
 	var ls: Array = []
 	_labels(n, ls)
@@ -329,11 +340,11 @@ func _meta_button(n: Node, key: String) -> Button:
 
 
 # The label a tile draws its text in: the one that wraps (the name above it is cut to one line).
-func _tile_desc(t: Node) -> Label:
+func _tile_desc(t: Node) -> Control:
 	if t == null:
 		return null
 	for c in t.get_children():
-		if c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+		if (c is Label or c is RichTextLabel) and int(c.get("autowrap_mode")) != TextServer.AUTOWRAP_OFF:
 			return c
 	return null
 
@@ -357,29 +368,29 @@ const SCREEN := Rect2(0, 0, 1280, 720)
 # rect**, which a label given its words before its width keeps a character wide and that tall (2,068 to 4,424 px in a
 # 95 or 103 px tile, measured while `_hw_tile` did so; it sizes the label first now), while what it draws is the cut
 # text's few lines at the top: the label's minimum height, read at the width it has now, is the drawn foot.
-func _drawn(d: Label) -> Rect2:
+func _drawn(d: Control) -> Rect2:
 	return Rect2(d.global_position, Vector2(d.size.x, d.get_minimum_size().y))
 
 
 # The rect of a label's last drawn line, laid out as the label lays it (its font and size, its width, word-smart breaks,
 # its line spacing) — for the record of what a tile's button covers, never an assertion.
-func _last_line_rect(d: Label) -> Rect2:
+func _last_line_rect(d: Control) -> Rect2:
 	var tp := TextParagraph.new()
-	tp.add_string(String(d.text), d.get_theme_font("font"), d.get_theme_font_size("font_size"))
+	tp.add_string(_shown(d), d.get_theme_font("normal_font" if d is RichTextLabel else "font"), _fsize(d))
 	tp.width = d.size.x
 	tp.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 	var n := tp.get_line_count()
 	if n == 0:
 		return Rect2()
 	var y := 0.0
-	var spacing := float(d.get_theme_constant("line_spacing"))
+	var spacing := float(d.get_theme_constant("line_separation" if d is RichTextLabel else "line_spacing"))
 	for i in n - 1:
 		y += tp.get_line_size(i).y + spacing
 	return Rect2(d.global_position + Vector2(0, y), Vector2(tp.get_line_width(n - 1), tp.get_line_size(n - 1).y))
 
 
 # The tile's words drawn inside the tile, and the tile inside the screen.
-func _on_tile(t: Control, d: Label) -> bool:
+func _on_tile(t: Control, d: Control) -> bool:
 	return t != null and d != null and SCREEN.encloses(t.get_global_rect()) \
 		and t.get_global_rect().encloses(_drawn(d))
 
@@ -607,25 +618,25 @@ func _s1_the_pouch() -> void:
 				var sits: bool = sat_out.has(String(er["name"])) and held.has(er)
 				if sits:
 					want_text = _run.rune_sits_out_note(String(er["id"]), _run.held_engines(_run.party[idx]))
-				var d: Label = _tile_desc(t)
+				var d: Control = _tile_desc(t)
 				# BATCH IA §3 — A ROW SAYS NO STATE: the section it stands in says it (HK's
 				# *(in the bag)* and HR's *(held)* went with the sections), so a held row ends
 				# on its rule as a slotted one does.
-				var says: bool = d != null and _cut_of(String(d.text), want_text) \
+				var says: bool = d != null and _cut_of(_shown(d), want_text) \
 					and String(t.tooltip_text).contains(want_text)
 				if sits and says:
 					sat_rows += 1
 				ok(says, "§1: %s — %s's %s is not on its tile, or not read whole on its hover (%s)" % [label, er["id"],
 					"sits-out sentence" if sat_out.has(String(er["name"])) else "rule",
-					"no tile" if t == null else String(d.text if d != null else "no words").left(60)])
+					"no tile" if t == null else (_shown(d) if d != null else "no words").left(60)])
 				if d == null:
 					continue
 				tiles_all += 1
-				if String(d.text) != want_text.replace("\n", " "):
+				if _shown(d) != want_text.replace("\n", " "):
 					cut += 1
-				ok(d.get_theme_font_size("font_size") == 11,
+				ok(_fsize(d) == 11,
 					"§1: %s — %s's rule is drawn at size %d, not 11 — the text was shrunk" % [
-						label, er["id"], d.get_theme_font_size("font_size")])
+						label, er["id"], _fsize(d)])
 				ok(_on_tile(t, d), "§1: %s — %s's rule runs outside its tile (%d lines drawn at %s in %s), or the tile is off the screen" % [
 					label, er["id"], d.get_line_count(), str(_drawn(d)), str(t.get_global_rect())])
 				var room := int(t.get_global_rect().end.y - _drawn(d).end.y)
@@ -843,9 +854,9 @@ func _s1_a_bag_of_twenty(mp: Node, pinned: Rect2, slots_n: int) -> void:
 						_run.worn_rune_ids(_run.party[idx])))
 			# BATCH IA §3 — no row says its state: its section does. BATCH LJ §2 — a tile: its words the rule, cut at a word
 			# to the tile, at the tile's one size, inside the tile and the screen, and the whole on its hover.
-			var d: Label = _tile_desc(t)
-			if d != null and _cut_of(String(d.text), want_text) and String(t.tooltip_text).contains(want_text) \
-					and d.get_theme_font_size("font_size") == 11 and _on_tile(t, d):
+			var d: Control = _tile_desc(t)
+			if d != null and _cut_of(_shown(d), want_text) and String(t.tooltip_text).contains(want_text) \
+					and _fsize(d) == 11 and _on_tile(t, d):
 				whole += 1
 		ok(whole == slotted.size() + worn.size() + bagged.size(),
 			"§1: %s — %d of %d runes drawn on their tile, at its size, inside it, and read whole on hover" % [
@@ -885,12 +896,12 @@ func _s1_a_bag_of_twenty(mp: Node, pinned: Rect2, slots_n: int) -> void:
 		for hb in drops:
 			var ht: Control = (hb as Node).get_parent()
 			held_tiles += 1
-			var hd: Label = _tile_desc(ht)
+			var hd: Control = _tile_desc(ht)
 			if hd != null and _last_line_rect(hd).intersects((hb as Control).get_global_rect()):
 				under_drop.append(String(ht.get_meta("hero_tile", "")))
 				if under_drop.size() == 1:
 					under_drop[0] += " — its %d lines' last at %s, `%s`, the Drop at %s" % [hd.get_line_count(),
-						str(_last_line_rect(hd)), String(hd.text).right(24), str((hb as Control).get_global_rect())]
+						str(_last_line_rect(hd)), _shown(hd).right(24), str((hb as Control).get_global_rect())]
 		if close != null:
 			close.emit_signal("pressed")
 			await Gate.frames(self, 2)
@@ -1358,10 +1369,10 @@ func _screens_say_why(pid: String, seat: int, rows: Array, undone: Array = []) -
 	for card in rows:
 		var named: Array = _tiles_named(kp, String(card))
 		var chip: Control = named[0] if not named.is_empty() else null
-		var d: Label = _tile_desc(chip)
+		var d: Control = _tile_desc(chip)
 		var tip := String(chip.tooltip_text) if chip != null else ""
 		var note := String(_run.sits_out_note(String(card)))
-		ok(chip != null and d != null and _cut_of(String(d.text), note) and tip == note and tip.contains(rune_name),
+		ok(chip != null and d != null and _cut_of(_shown(d), note) and tip == note and tip.contains(rune_name),
 			"§3 %s: the kit preview does not show %s sitting out with its reason (%s)" % [pid, card, tip])
 		# AND NOT ALSO AS A CARD THE FIGHT WILL SEAT: a seated line reads the name, or the name and
 		# its cost, with no "sits out". (BATCH LJ §2: a second tile of the card would be that line.)
@@ -1369,10 +1380,10 @@ func _screens_say_why(pid: String, seat: int, rows: Array, undone: Array = []) -
 	# BATCH HF §7 — AN UNDONE ROW IS SHOWN SEATED, AND NOT AS SITTING OUT. (BATCH LJ §2: its one tile draws its own text.)
 	for cardu in undone:
 		var tu: Array = _tiles_named(kp, String(cardu))
-		var du: Label = _tile_desc(tu[0]) if tu.size() == 1 else null
+		var du: Control = _tile_desc(tu[0]) if tu.size() == 1 else null
 		var abu: Ability = Classes.pool_ability(String(cardu))
 		var own := Classes.resolve_values(abu.description) if abu != null else ""
-		ok(du != null and own != "" and _cut_of(String(du.text), own)
+		ok(du != null and own != "" and _cut_of(_shown(du), own)
 				and String((tu[0] as Control).tooltip_text) != String(_run.sits_out_note(String(cardu))),
 			"§3 %s: the kit preview does not show %s as a seated card with the engine dropped" % [pid, cardu])
 	if kp != null:
@@ -1393,21 +1404,21 @@ func _screens_say_why(pid: String, seat: int, rows: Array, undone: Array = []) -
 	# (✦ names a rune): the needles read the row as it is drawn now.
 	for card2 in rows:
 		var b: Button = Gate.bound_button(ov, "_toggle_loadout", [seat, String(card2), ov]) if ov != null else null
-		var d2: Label = _tile_desc(b)
+		var d2: Control = _tile_desc(b)
 		var note2 := String(_run.sits_out_note(String(card2)))
-		ok(b != null and d2 != null and _cut_of(String(d2.text), note2) and String(b.tooltip_text).contains(note2)
+		ok(b != null and d2 != null and _cut_of(_shown(d2), note2) and String(b.tooltip_text).contains(note2)
 				and String(b.tooltip_text).contains(rune_name),
 			"§3 %s: the Kit panel does not say %s sits out, or which rune brings it back" % [pid, card2])
 	for cardu2 in undone:
 		# Carried and seated, the row reads its own text; sitting out, the sentence.
 		var bu: Button = Gate.bound_button(ov, "_toggle_loadout", [seat, String(cardu2), ov]) if ov != null else null
-		var du2: Label = _tile_desc(bu)
+		var du2: Control = _tile_desc(bu)
 		var abu2: Ability = Classes.pool_ability(String(cardu2))
 		var own2 := Classes.resolve_values(abu2.description) if abu2 != null else ""
-		ok(du2 != null and own2 != "" and _cut_of(String(du2.text), own2)
+		ok(du2 != null and own2 != "" and _cut_of(_shown(du2), own2)
 				and not String(bu.tooltip_text).contains(String(_run.sits_out_note(String(cardu2)))),
 			"§3 %s: the Kit panel does not show %s carried and seated with the engine dropped — HF §7 undid its row (%s)" % [
-				pid, cardu2, String(du2.text) if du2 != null else "no row"])
+				pid, cardu2, _shown(du2) if du2 != null else "no row"])
 	_close_overlays(mp)
 	await Gate.frames(self, 2)
 

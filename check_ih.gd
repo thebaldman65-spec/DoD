@@ -338,13 +338,18 @@ func _reads_before(a: Control, b: Control) -> bool:
 
 
 # A tile's text: the label under its name (the name is its first label, at y 4).
-func _tile_desc(t: Node) -> Label:
+func _tile_desc(t: Node) -> Control:
 	if t == null:
 		return null
 	for c in t.get_children():
-		if c is Label and (c as Label).position.y > 10.0:
+		if (c is Label or c is RichTextLabel) and (c as Control).position.y > 10.0:  # a RichTextLabel since LQ (its keywords drawn)
 			return c
 	return null
+
+
+# The words a tile's label shows: a Label's text, a RichTextLabel's parsed text.
+func _shown(c: Control) -> String:
+	return String((c as RichTextLabel).get_parsed_text()) if c is RichTextLabel else String(c.get("text"))
 
 
 func _card_rect(idx: int) -> Rect2:
@@ -767,13 +772,13 @@ func _s3_the_sheet() -> void:
 		ok(stray.is_empty() and scrollers.is_empty(),
 			"§3 (%s): the sheet draws something he wears, or a scroller: %s (%d scrollers)" % [key, stray.slice(0, 4), scrollers.size()])
 		# THE PASSIVE BLOCK: the class passive and his lineage's own engine — no other core rune's rule.
-		var block: Label = null
-		for l in _labels(sheet):
-			if (l as Label).has_meta("passive_block"):
+		var block: Control = null  # a RichTextLabel since LQ (its keywords drawn)
+		for l in sheet.find_children("*", "Control", true, false):
+			if (l as Control).has_meta("passive_block") and not l.is_queued_for_deletion():
 				block = l
 		var spec := String(m.get("spec", ""))
 		var own := Classes.engine_of_spec(spec) if spec != "" else ""
-		var lines2: Array = String(block.text).split("\n") if block != null else []
+		var lines2: Array = (String((block as RichTextLabel).get_parsed_text()) if block is RichTextLabel else String(block.get("text"))).split("\n") if block != null else []
 		var want_n := 2 if own != "" and Runes.held_engines(m).has(own) else 1
 		ok(block != null and lines2.size() == want_n and String(lines2[0]).begins_with("Class: ")
 				and (want_n == 1 or String(lines2[1]).begins_with(Runes.engine_text(own).get_slice(":", 0))),
@@ -1027,9 +1032,9 @@ func _s5_the_hover() -> void:
 			if String((t4 as Control).get_meta("hero_tile")).trim_prefix("↑ ") == so_card:
 				sorow = t4
 		var note: String = _run.sits_out_note(so_card, [])
-		var sodesc: Label = _tile_desc(sorow)
+		var sodesc: Control = _tile_desc(sorow)
 		ok(sorow != null and String(sorow.tooltip_text) == note + "\n\nClick to bench it." and sodesc != null
-				and String(sodesc.text).contains("Sits out"),
+				and _shown(sodesc).contains("Sits out"),
 			"§5: %s, sitting out, does not say so on its row and its hover" % so_card)
 		_close_overlays(mp)
 	else:
