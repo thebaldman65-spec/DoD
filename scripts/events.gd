@@ -405,7 +405,7 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				# the same list the grant's own roll excludes.
 				var held_names: Array = run.party_rune_names()
 				for m in run.get("party"):
-					if not Runes.pool_empty_for(m, held_names):
+					if not Runes.pool_empty_for(m, held_names, run.party_builds()):
 						payable.append(m)
 				if payable.is_empty():
 					break

@@ -17,6 +17,54 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LP — 2026-12-13, FROM `docs/state.md` AS LO LEFT IT (`c344244`)
+
+*For room, this file's ceiling not moving: KR's readings 2–7 and 9 and LF's items 1–3, each built and taken, and the changelog's record of FU's red, the rows LM's archive census rated Medium and LP re-checked against every gate (`docs/reports/LP.md`).*
+
+### ITEMS CLOSED AND ARCHIVED AT LP — *each word for word as it stood, with what closed it*
+
+*From LF's RULINGS OWED, items 1–3 — the battery audit's rulings 1, 4 and 5, taken at its recommendation on the designer's *Yes, start it* and built at LF §6, §2 and §3; archived for room (LM's archive census, B3):*
+1. **ONE WHOLE RUN, NOT TWO (LF §6)**: the battery audit's ruling 1, option (a), taken on LF's reading of the designer's *Yes,
+   start it*: the recommendations put *Yes* beside *Don't run the full battery twice when nothing changed* as the assistant's
+   pick, to stand unless the designer said otherwise, and the designer's words are *Yes, start it* alone. A recon launched on the frozen tree that lands, nothing else running, that
+   holds every line is the pre-run, the run of record (`docs/instrument-rules.md`, the Lane A floor's sub-bullet). **Else**:
+   (b) two whole runs as LA to LD ran them — the sub-bullet struck; (c) the acceptance kept as a subset (the batch's
+   targets and the gates-of-gates).
+2. **`check_cm_live` REPAIRED, NOT RETIRED (LF §2)**: ruling 4, option (a) (*Fix `check_cm_live`*): the bar driven as the brace
+   calls it, every attack classified by the brace's own log line. **Else**: (b) retire it, its record kept, `check_fh` §7
+   extended to assert the ×0.85 and ×0.75 ratios, as the audit's (b) gives it (−81 s a run); (c) leave it red, not
+   recommended.
+3. **`test_rune_battle`'s ALLOWED FAILURE REMOVED (LF §3)**: ruling 5, option (a), one of the *five tests*; its `flake` key
+   retired into its row's note. **Else**: (b) the band back, which `check_lf` §4 would name.
+
+*From KR's RULINGS OWED, readings 2–7 — built at KR and taken, each the designer's to reverse, none a figure; archived for room (LM's archive census, B1):*
+2. **AN ORDINARY DECLARATION, NOT BATCH V's WIND-UP** — the option's mechanism line, *like every move, it shows in his intent a turn
+   before it lands*; its other lines call that window *the wind-up*. Batch V's would add a turn and double the move's delay.
+   **Reversing it**: `"special": "windup"` on the move.
+3. **OVERHEATED SPANS THE DECLARATION**: laid as the move is chosen, lifted as its turn re-reads it, so it never covers the blow.
+4. **A BREAK SPENDS IT**: thrown away by the Broken turn, its cooldown starts and its cost is not paid, so the Tyrant cannot
+   declare it again on the turn it lost — KR's reading of the option's *the Verdict never lands*; the throw-away was the game's
+   already, the spend is new. A stun (Pommel Strike's Perfect lands on an
+   unbroken boss) throws it away unspent, as any declared move; a stun or freeze on the Broken Tyrant takes its turn before
+   the Broken one, so he may declare it again there, and the Broken turn spends it. **Reversing it**: the arm in
+   `battle._discard_intent`.
+5. **THE RAISE SITS AFTER CONSTITUTION AND BREAKING DARKNESS, ABOVE EVERY REDUCER**: the two raises compound, each rounded where it
+   is applied; Muffled and Deadened still answer it.
+6. **THE CHIP IS A DISPLAY CHIP**: nothing dispels, cleanses or counts it.
+7. **THE BOT ANSWERS**: its mark takes an Overheated body first (KR §2; a POLICY, DV39).
+
+*From KR's RULINGS OWED, reading 9 — built at KR (the game's area blow strikes every ally); archived for room (LM's archive census, B2):*
+9. **EVERY HERO, BUILT AS EVERY ALLY**: the option's *it strikes EVERY hero*, built as the game's area blow, which strikes every
+   ally, companions too. **Reversing it**: an area that skips the companions, which no enemy blow has.
+
+*From The changelog, the bullet on `check_fg` §1's bar — a record of FU's red; the fact it states is `check_fg` §1's own (its bar parsed from `docs/instrument-rules.md`), and `CLAUDE.md`'s ceiling block says the same of §2 (*since FU §1 it holds no copy of the number anywhere*); archived for room (LM's archive census, B4):*
+- **`check_fg` §1 HOLDS NO COPY OF THE BAR AND THAT WAS RE-CONFIRMED BY READING THE GATE**, not its header
+  comment: its only route to the number is a pattern over `docs/instrument-rules.md` that finds the FORM whatever
+  the number is, collects every occurrence and asserts the set has one member. **FU's red was §2's** — the defect
+  was shared by both form checks, but the number that moved was `CLAUDE.md`'s ceiling.
+
+---
+
 ## ARCHIVED AT LM — 2026-12-12, FROM `docs/state.md` AS LL LEFT IT (`a3b5523`)
 
 *LL's RULINGS OWED whole, ruled by the designer's message of 12 December, and LJ's RULINGS OWED whole, its four kept and archived at LK, and eleven closed pieces for room (the archive census's: LI's items 1–3, LD's item 1, six answered clauses and bullets, two changelog records and one of FH's) (`docs/reports/LM.md`).*

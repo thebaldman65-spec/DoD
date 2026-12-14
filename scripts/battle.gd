@@ -239,6 +239,9 @@ const STATUS_INFO := {
 	"empower": ["Empower", "+A", Color(0.95, 0.45, 0.35), "+25% damage dealt."],
 	"exposed": ["Exposed", "E", Color(0.95, 0.9, 0.4), "Takes 15% more damage."],
 	"cripple": ["Cripple", "Cr", Color(0.5, 0.4, 0.55), "-25% damage dealt."],
+	# BATCH LP §5 — BLOOD LOSS, what a bleedout leaves on a body that survives it (the designer's *a blood loss*). `Lo`: Bleed's
+	# counter owns `Bl`, and case does not tell two tags apart (HU §4, HV §1).
+	"blood_loss": ["Blood Loss", "Lo", Color(0.72, 0.12, 0.18), "Bled white by a bleedout:\n-%d%% damage dealt." % [int(round(BLOOD_LOSS_CUT * 100))]],
 	# BATCH CT §5 — the Cursed Visage's curse. WEAKER AND PERMANENT, against
 	# Cripple's stronger and brief: -15% for the rest of the battle, on every
 	# living enemy at once, from one button that costs no turn. The magnitude is
@@ -674,6 +677,12 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # **BATCH KZ — RECKONING, THE FIFTH ROW (Ruin + Stunned; the designer's *The bill comes due*)**: neither half is in another
 # row, so the order decides nothing for it today. The Stun a Seize lays as it forms meets the door like any landing
 # (`FORM_LAYS`), so a Seize forming on a body that wears a lone Ruin makes a Reckoning too — one rule, not a case.
+# BATCH LP §5 — BLOOD LOSS's TWO FIGURES, PROVISIONAL AND THE DESIGNER's TO TUNE (balance is parked until the core systems are
+# in): how long it lasts on the body that bled out, and the share of its damage it costs. Laid at the one bleedout site
+# (`_add_bleed_with_burst`), whoever filled the meter; read at Cripple's line in the strike, where this game says an enemy
+# "deals less".
+const BLOOD_LOSS_TURNS := 2
+const BLOOD_LOSS_CUT := 0.15
 const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"], "reckoning": ["ruin", "stunned"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
@@ -1867,7 +1876,7 @@ func _spawn_units() -> void:
 					var rc_worn: Array = Run.worn_rune_ids(Run.party[i])
 					# BATCH HL §2 — THE NOTE'S FIRST SENTENCE, NOT ITS FIRST TWO LINES: a
 					# core rune's name sits on a line of its own since "(core)" joined it.
-					if Runes.sits_out(rc_id, Runes.held_engines(Run.party[i]), rc_worn):
+					if Runes.sits_out(rc_id, Runes.held_engines(Run.party[i]), rc_worn, Run.party_builds()):
 						rc_tail = " — %s" % Run.note_first_sentence(Run.rune_sits_out_note(rc_id,
 								Runes.held_engines(Run.party[i]), rc_worn))
 					# BATCH HL §6 — AND A RUNE WHOSE CONDITION DOES NOT HOLD PAYS NOTHING, SO
@@ -1926,7 +1935,7 @@ func _spawn_units() -> void:
 				var eg_d: Dictionary = eng_rune
 				var eg_id := String(eg_d.get("id", ""))
 				var eg_held: Array = Runes.held_engines(Run.party[i])
-				if bool(eg_d.get("equipped", false)) and Runes.sits_out(eg_id, eg_held):
+				if bool(eg_d.get("equipped", false)) and Runes.sits_out(eg_id, eg_held, [], Run.party_builds()):
 					_rune_roll_call.append("%s: %s — %s" % [cfg["unit_name"],
 						eg_d.get("name", ""),
 						Run.note_first_sentence(Run.rune_sits_out_note(eg_id, eg_held))])
@@ -2342,6 +2351,8 @@ func _spawn_units() -> void:
 
 	_apply_battle_modifier()
 	_stamp_fk_enemy_runes()
+	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`).
+	_mech_builds = _fight_builds()
 	# Batch AS §0: the opening roll seeds off EFFECTIVE speed, not the raw
 	# stat. Every reschedule site in this file has always divided by
 	# effective_speed() — so Chilled, Slowed and Quick Draw have always bent
@@ -3245,6 +3256,9 @@ const FORFEIT_REASONS := [
 ]
 
 var _rune_roll_call: Array = []  # "hero: rune name" per equipped rune, logged at battle open
+# BATCH LP §4 — the shared mechanics this fight's heroes have a card to build (`_fight_builds`, at the spawn): a rune that feeds
+# on one nobody builds sits out (`Runes.MECHANIC_READ`), and its read sites ask this.
+var _mech_builds: Array = []
 # BATCH HL §6 — what the roll call adds after a worn rune whose payload's condition
 # does not hold for this fight (HL §6's words, ruled at HN §2). Evaluated at the spawn, once.
 const CONDITION_UNMET_TAIL := "its condition does not hold for these heroes, so it pays nothing this fight"
@@ -3652,6 +3666,8 @@ func _dot_pass(u: BattleUnit) -> void:
 				if fire_resist != 0.0:
 					dot_dmg = maxi(int(round(dot_dmg * (1.0 - fire_resist))), 0)
 					stack_tag += " (resisted)" if fire_resist > 0.0 else " (WEAK!)"
+				# BATCH LP §6 — SEARED VEINS (Mage): his Burn bites deeper in a body with Bleed on its meter.
+				dot_dmg = _seared_veins(u, String(u.get_status("burn").get("src_name", "")), dot_dmg)
 			var info: Array = STATUS_INFO[dot_id]
 			# BATCH BL §2 — a status tick is attributed to WHOEVER APPLIED
 			# IT, which `_apply_status` already stamps on the status as
@@ -13116,6 +13132,9 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 				crit_chance += (0.01 + 0.01 * attacker.arcane_mastery_ranks) \
 					* attacker.second_resource
 			crit_chance += attacker.crit_bonus
+			# BATCH LP §6 — PALE PREY (Hunter): the bled-white body is open to a crit — while someone here builds Bleed.
+			if attacker.rune_pale_prey > 0 and strike_target.has_status("blood_loss") and _mech_builds.has("bleed"):
+				crit_chance += 0.01 * attacker.rune_pale_prey
 			# Pack Bond (Aguila): the eagle's eyes serve the whole party
 			# (+10% crit, scaled by the bond tier — doubled/tripled/half).
 			if attacker.is_hero and not attacker.is_companion:
@@ -15978,6 +15997,9 @@ func _blow_spends(attacker: BattleUnit, strike_target: BattleUnit, raw: float, e
 			raw *= 1.0 - 0.05 * sc_r
 	if attacker.has_status("cripple"):
 		raw *= 0.75
+	# BATCH LP §5 — BLOOD LOSS: a body bled white by a bleedout deals less while it lasts, at Cripple's line.
+	if attacker.has_status("blood_loss"):
+		raw *= 1.0 - BLOOD_LOSS_CUT
 	# BATCH HF — GOADING ROAR: an enemy his taunt holds deals 25% less
 	# damage while the taunt lasts and he stands (since KN a Blood in the Water body's too, which the
 	# taunt does not pull: the cut has always read the taunt, never the pull). The taunt is `mocked`, and its power
@@ -29508,6 +29530,35 @@ func _emberkeep_holder() -> BattleUnit:
 
 # The first living hero carrying a talent field (Necrosis, Force of
 # Nature — effects that outlive the attacker's identity).
+# BATCH LP §4 — THE SHARED MECHANICS THIS FIGHT's HEROES HAVE A CARD TO BUILD, off the fielded heroes' own cards (the
+# companions' are their Hunter's) and their engines (Volley's Bleed) — `Run.party_builds`' question asked of the fight, held
+# equal to it by `check_lp` §4 on a bare group and on one carrying a builder card.
+func _fight_builds() -> Array:
+	var names: Array = []
+	var engines: Array = []
+	for h in heroes:
+		if h.is_companion:
+			continue
+		for ab in h.abilities:
+			if ab != null:
+				names.append(ab.display_name)
+		for e in Classes.MECHANIC_ENGINES:
+			if h.has_engine(String(e)):
+				engines.append(String(e))
+	return Classes.builds_of(names, engines)
+
+
+# BATCH LP §6 — SEARED VEINS: a Burn its wearer laid (`src_name`, the Burn outliving him as it does) ticks the rune's share
+# harder on a body with Bleed on its meter — while someone here builds Bleed. THE ONE ANSWER for the tick.
+func _seared_veins(u: BattleUnit, src_name: String, dmg: int) -> int:
+	if dmg <= 0 or u.is_hero or u.bleed_buildup <= 0 or src_name == "" or not _mech_builds.has("bleed"):
+		return dmg
+	for h in heroes:
+		if not h.is_companion and h.unit_name == src_name and h.rune_seared_veins > 0:
+			return int(round(dmg * (1.0 + 0.01 * h.rune_seared_veins)))
+	return dmg
+
+
 func _living_hero_with(field: String) -> BattleUnit:
 	for h in heroes:
 		if not h.dead and not h.is_companion and int(h.get(field)) > 0:
@@ -30886,6 +30937,24 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 			# (Scent of Blood reads it attacker-side).
 			for tally_h in heroes:
 				tally_h.bleedouts_this_battle += 1
+			# BATCH LP §5 — BLOOD LOSS: a body that survives its bleedout is bled white for a while, whoever filled its meter.
+			if not victim.dead:
+				_apply_status(victim, "blood_loss", BLOOD_LOSS_TURNS)
+			# BATCH LP §6 — RED SACRAMENT (Cleric): the bleedout mends every hero, read off its living wearer — while someone here
+			# builds Bleed (`Runes.MECHANIC_READ`: a worn one sits out otherwise, and this read refuses with it).
+			var sac_h := _living_hero_with("rune_red_sacrament")
+			if sac_h != null and _mech_builds.has("bleed"):
+				for sac_t in heroes:
+					if sac_t.dead or sac_t.is_companion:
+						continue
+					var sac_heal := maxi(int(round(sac_t.max_hp * 0.01 * sac_h.rune_red_sacrament)), 1)
+					# What the door lands is what is shown and booked (a hero who cannot be healed takes, shows and books none).
+					var sac_got: int = sac_t.heal_amount(sac_heal, sac_t != sac_h)
+					if sac_got <= 0:
+						continue
+					_stat_heal(sac_h, sac_got, sac_t)
+					sac_t.float_text("+%d Red Sacrament" % sac_got, Color(0.85, 0.25, 0.3))
+				_log("   → Red Sacrament: the bleedout mends every hero (%d%% of maximum health)" % sac_h.rune_red_sacrament, "#e05050")
 			# BJ §3a: an enemy BLEEDING OUT is the Berserker's signature
 			# moment (banked only when one stands — the _sig slice rule).
 			_sig("bloodrage")
@@ -30904,15 +30973,13 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 			# `_living_hero_with`, exactly as the node's own clause does, because
 			# `_add_bleed_with_burst` is called from sites that do not carry him.
 			#
-			# **BATCH HE §1 — AND IT ASKS THE BERSERKER'S ENGINE (ruled).** The
-			# rune is gated on Blood Frenzy at every door (`Runes.ENGINE_READ`) and
-			# a wearer without it is told it sits out (GX), so a bleedout a
-			# drafted Hack and Slash or an ally's wolf opened buys him nothing.
-			# **No engine lays a Bleed** — Blood Frenzy reads his health and the
-			# Rage he spends — so the gate is the lineage's engine, as ruled, and
-			# the one this table already credits a bleedout to (`_sig` above).
+			# **BATCH LP §4 — AND IT ASKS WHETHER SOMEONE HERE BUILDS BLEED, NOT THE BERSERKER'S ENGINE.** HE §1 gated it on
+			# Blood Frenzy; since LP a rune that feeds on a shared mechanic is gated on someone here having a card or core rune
+			# equipped that builds it (`Runes.MECHANIC_READ`, the designer's *Build it, Bleed first*), so a bleedout a drafted
+			# Hack and Slash or an ally's wolf opened buys him his action. A wearer with no builder here is told it sits out (GX),
+			# and this refuses.
 			var butcher_rune := _living_hero_with("rune_bleedout_action")
-			if butcher_rune != null and butcher_rune.has_engine("bloodrage") \
+			if butcher_rune != null and _mech_builds.has("bleed") \
 					and not butcher_rune.free_action_taken:
 				butcher_rune.free_action_taken = true
 				_grant_free_action(butcher_rune, "SLAUGHTERHOUSE",
@@ -32730,7 +32797,7 @@ func _check_end() -> void:
 			elif Run.runes_mode() != "off":
 				rows.append(["RUNE CACHE", "nothing in it for the %s — %s." % [
 					_hero_label(looter), Runes.empty_offer_reason(looter,
-						Run.party_rune_names()).replace("\n", " ")]])
+						Run.party_rune_names(), Run.party_builds()).replace("\n", " ")]])
 			# Gravelight Lantern: the spoils pile runs deeper.
 			for extra_i in int(Run.relic_add("loot_extra")):
 				rows[spoils_at][1] = "%s; %s (Gravelight Lantern)" % [rows[spoils_at][1], _drop_item_line(Run.random_loot())]

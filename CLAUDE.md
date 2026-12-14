@@ -3502,7 +3502,8 @@ runes have always carried their own.
 
 > **Every rune declares `class:<key>` — there is no spec scope — and reaches every hero of its class. What narrows it to
 > the hero who can use it is three gates, asked together at every roll (`Runes.eligible_ids`): its ENGINE slotted
-> (`Runes.ENGINE_READ`), its CARD held (`requires_ability`), and its PET present (`Runes.COMPANION_READ`).** GP's pool
+> (`Runes.ENGINE_READ`), its CARD held (`requires_ability`), and its PET present (`Runes.COMPANION_READ`) — and, for a rune that feeds on a shared mechanic, a fourth: a BUILDER of it
+> someone here has equipped (`Runes.MECHANIC_READ`, LP §4).** GP's pool
 > merge one layer over: *re-scope to class, and let the gates decide.*
 
 - **THE MAPPING IS BY THE CODE KEY, NEVER THE DISPLAY NAME**: `spec:inquisitor` is the Cleric's and `spec:mystic` the
@@ -3527,23 +3528,38 @@ runes have always carried their own.
   verb's `Run.grant_rune` and the sim bot's cache pick preferred `spec:<his lineage>`; read as they stood they would
   have matched nothing and handed an event's rune to an engine as often as the roll draws one, so both prefer an
   ORDINARY rune — the reading a spec rune had. The empty-offer sentence says *that class*.
-- **THE GATES ARE AN AND AT THE ROLL, AND THE ANSWER RE-ASKS TWO OF THE THREE.** A queued cache's answer
-  (`Run.rune_choice` → `_engine_seated` → `Runes.offerable`) re-asks the engine and the pet but never the requirement,
+- **THE GATES ARE AN AND AT THE ROLL, AND THE ANSWER RE-ASKS ALL BUT THE REQUIREMENT.** A queued cache's answer
+  (`Run.rune_choice` → `_engine_seated` → `Runes.offerable`, and `Runes.mechanic_ok` since LP) re-asks the engine, the pet and
+  the mechanic but never the requirement,
   because the pool a requirement reads only grows. **The one requirement that can shrink is an ENGINE'S ENABLER**, which
   leaves with the engine — so a rune whose required card only an engine brings is an `ENGINE_READ` row (Layered Aegis,
   HC §2), and the gate holds at the answer and at the seat as well as at the roll.
-- **A RUNE THAT READS A STATUS OR A STANCE IS GATED ON THE ENGINE THAT AUTHORED IT (HE §1, ruled by the designer).**
+- **A RUNE THAT READS A STATUS OR A STANCE IS GATED ON THE ENGINE THAT AUTHORED IT (HE §1, ruled by the designer) — UNLESS IT
+  FEEDS ON A SHARED MECHANIC: THEN ON A BUILDER SOMEONE HERE HAS EQUIPPED (LP §4, Bleed; `Runes.MECHANIC_READ`).**
   Long Fuse (Burn: Overburn), Killing Cold and Deep Cold (Chilled: Permafrost), Long Poison (his Poison: Trapper),
-  Mirror Guard (the Defensive guard: the Stances) and Slaughterhouse (a bleedout: Blood Frenzy) were offered to every hero
-  of the class though **no class kit lays any of the five** (HC §2); each is a RULED row of `Runes.ENGINE_READ` now, and
+  Mirror Guard (the Defensive guard: the Stances) and Slaughterhouse (a bleedout: Blood Frenzy until LP §4, a `MECHANIC_READ`
+  row since) were offered to every hero
+  of the class though **no class kit lays any of the five** (HC §2); each but the Slaughterhouse is a RULED row of `Runes.ENGINE_READ` now, and
   so is Bared Plate (Heavy Plating), whose price is Block only that engine gives a Warrior. **A hero who drafts an
   applier without the engine cannot use them: that is the accepted cost** — gating on ANY source of the status was
-  weighed and rejected (more accurate; a fourth gate for six runes). **Where no engine lays the thing read, the lineage
-  the rune was written for names the engine**: none lays a Bleed, so Slaughterhouse is Blood Frenzy's, the engine the
-  signature table credits a bleedout to. **A ruled row's READ SITE asks its engine too** — no engine, no payout, and
+  weighed and rejected (more accurate; a fourth gate for six runes) — overturned for Bleed's payoffs at LP §4, the
+  designer's *Build it, Bleed first*. **Where no engine lays the thing read, the lineage
+  the rune was written for names the engine**: Slaughterhouse was Blood Frenzy's until LP §4 moved it to Bleed's
+  gate. **A ruled row's READ SITE asks its engine too** — no engine, no payout, and
   no price (GW §3) — because a row sits out without it (GX) and the sentence is true only if it pays nothing; Bared
   Plate's share moved to `rune_bared_plate_bd` so the retired runes sharing `rune_bd_bonus` keep theirs. **A new rune
-  of that shape is gated the same way in the batch that authors it** (`check_he` §0-§2, `check_gv` §1).
+  of that shape is gated the same way in the batch that authors it, unless it feeds on a shared mechanic** (`check_he` §0-§2,
+  `check_gv` §1, `check_lp`).
+  · **A SHARED MECHANIC IS ONE HERO's BUILD AND ANOTHER's PAYOFF, SAID ON THE CARD (LP, the designer's: *"i want them to
+    synergize with clearly saying it"*, then *Build it, Bleed first*).** `Classes.MECHANICS` names each one, `MECHANIC_CARDS`
+    says which cards build or feed on it and `MECHANIC_ENGINES` which core runes build it; the draft card prints *Builds:* and
+    *Feeds on:*, and the picks screen's tile names who here answers it. **The builder list is MEASURED, never read off a
+    field**: `check_lp` §1 casts the whole corpus and holds the table to the cards whose cast built the mechanic, as HF §6's
+    lesson says a single clean cast is not enough (primed boards, each companion standing). **A feeder counts what anyone
+    built** — the meter has no owner — so its gate is `Run.party_builds()`, the seated cards and equipped core runes of every
+    hero here, and every door that rolls, answers or seats a rune passes it (`check_lp` §4); a caller passing nothing is an
+    instrument, never a game door. **A run modifier is not a builder**: the line promises a card or core rune. **A second
+    mechanic is a row in each table and a census in the gate**, in the batch that adds it, one mechanic a batch.
   · **HF §6 TOOK LONG POISON BACK OUT, AND THE REASON IS A CENSUS'S BLIND SPOT, NOT A CHANGE OF RULE.** HC's census
     cast every card ONCE onto a clean enemy and read what it laid; Snare Trap — every Hunter's kit card — lays nothing
     at the cast and lays Poison 4 through `_apply_poison`, the Hunter its source, when the snare SPRINGS on the enemy's
@@ -4916,8 +4932,8 @@ name would be the failure worth catching, so `check_fd` §1f asserts the three s
 same breath as the removal.
 
 ## STANDING RULE — A RUNE THAT READS AN ENGINE IS OFFERED ONLY WHILE THAT ENGINE IS EQUIPPED (Batch GV)
-> **GP's card gate, one layer over. `Runes.ENGINE_READ` is the table — forty-two of the eighty live ordinary runes (`check_gv` §0 sorts them all) (GV's
-> thirty-five, HC §2's Layered Aegis and HE §1's RULED rows less Long Poison, un-gated at HF §6), an engine and a `why` apiece — and `Runes.offerable` is the one answer: `Runes.eligible_ids` asks it at every roll (the
+> **GP's card gate, one layer over. `Runes.ENGINE_READ` is the table — forty-one of the eighty-five live ordinary runes (`check_gv` §0 sorts them all) (GV's
+> thirty-five, HC §2's Layered Aegis and HE §1's RULED rows less Long Poison, un-gated at HF §6, and the Slaughterhouse, gated on Bleed's builders at LP §4), an engine and a `why` apiece — and `Runes.offerable` is the one answer: `Runes.eligible_ids` asks it at every roll (the
 > Peddler, the elite cache, the bargain, the event verb) and `Run.rune_choice` at a queued offer's answer.** *Since HB
 > it also withholds a rune that needs a companion from a hero who has dismissed the pet (`Runes.COMPANION_READ`).*
 

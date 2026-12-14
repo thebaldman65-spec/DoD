@@ -172,8 +172,10 @@ func _crest_ids() -> Array:
 func _union_offerable() -> Array:
 	var held: Array = _run.party_rune_names()
 	var out: Array = []
+	# BATCH LP §4 — ASKED AS THE DROP ASKS: `roll_fight_drop` passes what someone here builds (`Run.party_builds`), so a rune that
+	# feeds on Bleed is in the drop's union only while someone builds it (the close-read found this union the drop's no longer).
 	for m in _run.party:
-		for id in Runes.eligible_ids(m, Runes.owned_names(m, held)):
+		for id in Runes.eligible_ids(m, Runes.owned_names(m, held), _run.party_builds()):
 			if not out.has(String(id)):
 				out.append(String(id))
 	return out

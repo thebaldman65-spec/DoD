@@ -156,15 +156,17 @@ func _s0_the_pool() -> void:
 	# **BATCH JG MOVED IT 171 -> 172**: Communion, the crest's fifth live rune.
 	# **BATCH KB MOVED IT 172 -> 174 AND HF's CLASS RUNES 15 -> 17**: Volley's and the Ambusher's engine runes in, and the Tracker's
 	# and the Skirmisher's made ordinary in place (Common Foe, Pounce: class-scoped, written for no lineage), so the engines stay 24.
-	ok(data.size() == 174, "§0: the authored pool is %d entries, expected 174 (the twenty-four engine runes, HF's seventeen and the crest's five live)" % data.size())
+	# **BATCH LP MOVED IT 174 -> 177 AND HF's CLASS RUNES 17 -> 20**: Red Sacrament, Seared Veins and Pale Prey, written for
+	# their class and for no lineage, each feeding on Bleed (`Runes.MECHANIC_READ`).
+	ok(data.size() == 177, "§0: the authored pool is %d entries, expected 177 (the twenty-four engine runes, HF's twenty and the crest's five live)" % data.size())
 	var eng := 0
 	for id0 in data:
 		if String((data[id0] as Dictionary).get("engine", "")) != "":
 			eng += 1
 	var hf := _hf_ids()
 	var crest := _crest_ids()
-	ok(eng == 24 and hf.size() == 17 and crest.size() == 5
-			and ez.size() + eng + hf.size() + crest.size() == 106,
+	ok(eng == 24 and hf.size() == 20 and crest.size() == 5
+			and ez.size() + eng + hf.size() + crest.size() == 109,
 		"§0: ...and twenty-four of them are ENGINE runes (GK, GO), %d are HF's class runes and %d are the crest's, live beside the sixty and outside this gate's population (%d engines)" % [hf.size(), crest.size(), eng])
 	# THE PARTITION: every live entry is one of the four kinds, so a live rune that
 	# is none of them — a scope nothing resolves, a lineage and the crest at once —

@@ -275,6 +275,8 @@ const STAT_INT_KEYS := ["max_hp", "attack", "constitution", "max_resource",
 	# nine named there and stays out for the same reason.
 	"rune_last_word", "rune_blood_debt", "rune_butchers_bill", "rune_open_vein",
 	"rune_bleedout_action",
+	# BATCH LP §6 — Bleed's three payoffs' fields, on the list for the same AA reason.
+	"rune_red_sacrament", "rune_seared_veins", "rune_pale_prey",
 	"rune_long_fuse", "rune_ashfall", "rune_chain_fire", "rune_ember_leap",
 	"rune_pyre_debt",
 	"rune_second_winter", "rune_killing_cold", "rune_glass_prison",
@@ -478,6 +480,10 @@ const RUNE_TAGS := {
 	"butchers_bill": ["OFFENSE", "DEBUFF"],    # the Butcher's Bill — a strike, bought with a wound
 	"open_vein": ["RESOURCE", "OFFENSE"],      # the Open Vein — spend feeds the band
 	"slaughterhouse_rune": ["TEMPO"],          # the Slaughterhouse — a bleedout IS a turn
+	# BATCH LP §6 — Bleed's payoffs for the three classes that had none (Cleric, Mage, Hunter).
+	"red_sacrament": ["DEFENSE"],              # Red Sacrament — a bleedout mends every hero
+	"seared_veins": ["OFFENSE"],             # Seared Veins — the Burn bites deeper in a wound
+	"pale_prey": ["OFFENSE"],             # Pale Prey — the bled-white body is open to a crit
 	# Pyromancer —
 	"long_fuse": ["DEBUFF"],                   # the Long Fuse — the clock stops
 	"ashfall": ["DEFENSE", "DEBUFF"],          # the Ashfall — a shield that costs no fire
@@ -644,6 +650,9 @@ const RUNE_SHAPES := {
 	"butchers_bill": ["ABILITY"],
 	"open_vein": ["PASSIVE"],
 	"slaughterhouse_rune": ["PASSIVE"],
+	"red_sacrament": ["PASSIVE"],
+	"seared_veins": ["PASSIVE"],
+	"pale_prey": ["PASSIVE"],
 	"long_fuse": ["PASSIVE"],
 	"ashfall": ["ABILITY"],
 	"chain_fire": ["ABILITY"],
@@ -1145,7 +1154,8 @@ static func is_refused(entry: Dictionary) -> bool:
 # A hero who drafts a status applier without the engine cannot use them; that
 # is the accepted cost. **HF §6 TOOK LONG POISON BACK OUT**: HC's census missed that
 # Snare Trap — every Hunter's kit card — lays the very Poison it reads when its
-# snare springs, so the row withheld a rune every Hunter could use. Six rows stand.
+# snare springs, so the row withheld a rune every Hunter could use. Six rows stood;
+# **LP §4 took Slaughterhouse to Bleed's gate** (`MECHANIC_READ`, below), and five stand.
 #
 # **AND EACH READ SITE ASKS THE SAME ENGINE, SO A ROW HERE IS TRUE AT THE SEAT AS
 # WELL AS AT THE OFFER.** A row sits out with its engine gone (`sits_out`, GX), and
@@ -1164,11 +1174,11 @@ static func is_refused(entry: Dictionary) -> bool:
 # Razor Ice (Permafrost's) lays Chilled, and Trapper's barb and on-hit package lay
 # the Survivalist's Poison. **The Stances lay no guard** — a swap card does, and
 # Guard Change is the Stances holder's since HD §1 — they are the engine the
-# stance's numbers are read under. **And no engine lays a Bleed**: Blood Frenzy
-# reads the Berserker's own health and the Rage he spends, and Bloodlust, the
-# card it brings, lays none (GS §1's ruling). Slaughterhouse is gated on the
-# Berserker's engine as the brief names it — the lineage it was written for, and
-# the engine the game's signature table credits a bleedout to (`_sig`, BJ §3a).
+# stance's numbers are read under. **Slaughterhouse was gated on the Berserker's
+# engine here until LP §4**: at HE no engine laid a Bleed (Volley has laid a share
+# since KB), and since LP a bleedout is a shared mechanic, so the rune is offered
+# while someone here builds Bleed (`MECHANIC_READ`, the designer's *Build it,
+# Bleed first*).
 #
 # **TWO OF THE ROWS ARE WORSE THAN NOTHING WITHOUT THEIR ENGINE**, which
 # is a second reason for the row rather than the first: the Martyr's price (no
@@ -1268,8 +1278,8 @@ const ENGINE_READ := {
 	# it is un-gated, and its read site stops asking Trapper.
 	"mirror_guard": {"engine": "seasoned", "ruled": "HE §1",
 		"why": "returns blows in the Defensive guard; the stance's numbers are the Stances holder's, and the return asks the engine"},
-	"slaughterhouse_rune": {"engine": "bloodrage", "ruled": "HE §1",
-		"why": "a bleedout buys an action; the Berserker's (no engine lays a Bleed), and the grant asks his engine"},
+	# BATCH LP §4 — THE SLAUGHTERHOUSE's RULED ROW IS GONE: it reads a bleedout, and since LP a rune that reads a SHARED MECHANIC
+	# is gated on someone here building it (`MECHANIC_READ`, the designer's *Build it, Bleed first*), not on its own hero's engine.
 	"bared_plate": {"engine": "heavy_plating", "ruled": "HE §1",
 		"why": "trades Block for Break damage; only Heavy Plating gives a Warrior Block to lose, and the price and the payout both ask it"},
 }
@@ -1374,9 +1384,12 @@ static func needs_companion(id: String) -> bool:
 # THAT DISMISSES IT** (`needs_companion`): the Rune of the Beastmaster slotted beside
 # the Rune of the Sharpshooter. Ruled legal and visible, so nothing is written and
 # nothing is withheld; the same four surfaces say so with the same sentence.
-static func sits_out(id: String, engines: Array, worn: Array = []) -> bool:
+static func sits_out(id: String, engines: Array, worn: Array = [], builds: Variant = null) -> bool:
 	var e := engine_read(id)
 	if e != "" and not engines.has(e):
+		return true
+	# BATCH LP §4 — AND A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS.
+	if builds != null and not mechanic_ok(id, builds):
 		return true
 	if cancelled_by(id, worn) != "":
 		return true
@@ -1411,6 +1424,83 @@ static func cancelled_by(id: String, worn: Array) -> String:
 	return ""
 
 
+# ══ BATCH LP §4 — A RUNE THAT FEEDS ON A SHARED MECHANIC: OFFERED WHILE SOMEONE HERE BUILDS IT ═════════════════════
+#
+# **HE §1 OVERTURNED IN PART (the designer's *Build it, Bleed first*, on a proposal that named it).** HE §1 gated a rune that
+# reads a status on the ENGINE that authored it, and weighed and rejected gating it on any source of the status. For a SHARED
+# MECHANIC that is turned round: the point is that another hero builds it, so a rune that feeds on Bleed is offered while
+# someone here has a card or a core rune EQUIPPED that builds Bleed (`Classes.MECHANIC_CARDS` and `MECHANIC_ENGINES`, read
+# through `Run.party_builds`). HE §1's engine gate stands for every other rune.
+#
+# **ASKED AT EVERY DOOR, AS THE ENGINE GATE IS**: the roll (`eligible_ids`), a queued cache's answer (`Run._engine_seated`) and
+# the seat (`sits_out`, GX's rule: a worn one sits out with a sentence, and its read sites refuse) — because a lineage's opening
+# cards leave with its engine (`Classes.opening_kit`), so what a hero has equipped that builds Bleed can shrink. **A caller that
+# passes no builds (`null`) is not asked** — the instruments that census the pool by class; every door of the game passes them.
+const MECHANIC_READ := {
+	"slaughterhouse_rune": {"mechanic": "bleed", "why": "a bleedout buys the Warrior an action"},
+	"red_sacrament": {"mechanic": "bleed", "why": "a bleedout mends every hero"},
+	"seared_veins": {"mechanic": "bleed", "why": "the Mage's Burn reads the body's Bleed meter"},
+	"pale_prey": {"mechanic": "bleed", "why": "the crit reads Blood Loss, which only a bleedout lays"},
+}
+
+
+# The shared mechanic rune `id` feeds on, or "" — THE ONE ANSWER.
+static func mechanic_read(id: String) -> String:
+	return String((MECHANIC_READ.get(id, {}) as Dictionary).get("mechanic", ""))
+
+
+# Whether rune `id` may be offered, or pays, where `builds` is what someone here builds: a rune that feeds on nothing always.
+static func mechanic_ok(id: String, builds: Array) -> bool:
+	var m := mechanic_read(id)
+	return m == "" or builds.has(m)
+
+
+# The mechanics core rune `id` builds — its engine's (`Classes.MECHANIC_ENGINES`: Volley's Bleed) — or [].
+static func mechanic_builds(id: String) -> Array:
+	var e: Dictionary = _load().get(id, {})
+	return Classes.engine_builds(String(e.get("engine", "")))
+
+
+# The rune's line in a card's form (`Classes.mechanic_lines`): *Builds: Bleed* for a core rune whose engine lays it, *Feeds on: Bleed*
+# for a rune that feeds on it. NO SURFACE SHOWS IT: `check_lp` §2 holds it, and a rune tells the player through `Run.mechanic_note`.
+static func mechanic_lines(id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for b in mechanic_builds(id):
+		out.append("Builds: %s" % String(Classes.MECHANICS.get(b, b)))
+	var m := mechanic_read(id)
+	if m != "":
+		out.append("Feeds on: %s" % String(Classes.MECHANICS.get(m, m)))
+	return out
+
+
+# The runes left for this member that the mechanic gate alone withholds — what the empty offer's clause and the cache's note name.
+static func locked_by_mechanic(member: Dictionary, held: Array, builds: Array) -> Array:
+	var equipped := held_engines(member)
+	var owned := owned_names(member, held)
+	var out: Array = []
+	var data := _load()
+	for id in data:
+		var e: Dictionary = data[id]
+		if String(e.get("retired", "")) != "" or is_refused(e) or not _scope_ok(e, member):
+			continue
+		if owned.has(display_name(e)):
+			continue
+		if offerable(String(id), equipped) and not mechanic_ok(String(id), builds):
+			out.append(id)
+	return out
+
+
+# The mechanics, by name, that the runes `ids` wait on — "Bleed".
+static func mechanics_waited_on(ids: Array) -> String:
+	var names: Array = []
+	for id in ids:
+		var m := mechanic_read(String(id))
+		var nm := String(Classes.MECHANICS.get(m, m))
+		if m != "" and not names.has(nm):
+			names.append(nm)
+	return " or ".join(names)
+
+
 # Authored entries this member may roll, excluding names already in their pouch
 # and every retired entry.
 #
@@ -1421,7 +1511,7 @@ static func cancelled_by(id: String, worn: Array) -> String:
 # vestigial parameter is a place a later batch re-invents a tier. Its four
 # callers — `generate`, `grant_rune`, `_start_rune_pool` and this file's own
 # fallback — all passed "".
-static func eligible_ids(member: Dictionary, owned_names: Array) -> Array:
+static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant = null) -> Array:
 	var kit := kit_names(member)
 	var out: Array = []
 	var data := _load()
@@ -1449,6 +1539,9 @@ static func eligible_ids(member: Dictionary, owned_names: Array) -> Array:
 			continue
 		# BATCH GV — A RUNE THAT READS AN ENGINE HE HAS NOT EQUIPPED IS NOT ROLLED.
 		if not offerable(String(id), equipped):
+			continue
+		# BATCH LP §4 — A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS IS NOT ROLLED.
+		if builds != null and not mechanic_ok(String(id), builds):
 			continue
 		if owned_names.has(display_name(e)):
 			continue
@@ -1507,8 +1600,8 @@ static func owned_names(member: Dictionary, held: Array = []) -> Array:
 # **THE ONE QUESTION ALL FOUR OFFER SITES ASK BEFORE THEY DRAW.** "Is there a
 # rune left for this hero" — the pouch and the kit both read, so it is the same
 # test `generate` itself applies rather than a second opinion about it.
-static func pool_empty_for(member: Dictionary, held: Array = []) -> bool:
-	return eligible_ids(member, owned_names(member, held)).is_empty()
+static func pool_empty_for(member: Dictionary, held: Array = [], builds: Variant = null) -> bool:
+	return eligible_ids(member, owned_names(member, held), builds).is_empty()
 
 
 static func locked_by_kit(member: Dictionary, held: Array = []) -> Array:
@@ -1645,8 +1738,8 @@ static func cards_wait_on(names: Array) -> String:
 # and telling him so would be the lie FM §2 wrote this function to stop. Each
 # sentence is true of every rune it covers: where some wait on a card and some
 # on the engine, the sentence names both doors.
-static func empty_offer_reason(member: Dictionary, held: Array = []) -> String:
-	var base := _empty_offer_base(member, held)
+static func empty_offer_reason(member: Dictionary, held: Array = [], builds: Variant = null) -> String:
+	var base := _mech_clause(member, held, builds, _empty_offer_base(member, held))
 	# BATCH HB — A FOURTH CAUSE: what is left needs a companion the hero has
 	# dismissed. It is added AFTER the three the sentence already had, so each of
 	# those still reads byte for byte as it did, and it says which rune to take
@@ -1654,6 +1747,20 @@ static func empty_offer_reason(member: Dictionary, held: Array = []) -> String:
 	if locked_by_pet(member, held).is_empty():
 		return base
 	var clause := "need a companion, which the %s dismisses" % dismisser_name(held_engines(member))
+	if base == "they already carry every rune written for that class":
+		return "the runes left for that class %s" % clause
+	return "%s, or %s" % [base, clause]
+
+
+# BATCH LP §4 — A FIFTH CAUSE, ADDED AFTER THE OTHERS AS HB's WAS: what is left feeds on a mechanic nobody here builds. Each
+# sentence before it reads byte for byte as it did when nothing is withheld so.
+static func _mech_clause(member: Dictionary, held: Array, builds: Variant, base: String) -> String:
+	if builds == null:
+		return base
+	var by_mech := locked_by_mechanic(member, held, builds)
+	if by_mech.is_empty():
+		return base
+	var clause := "wait on someone here equipping a card or core rune that builds %s" % mechanics_waited_on(by_mech)
 	if base == "they already carry every rune written for that class":
 		return "the runes left for that class %s" % clause
 	return "%s, or %s" % [base, clause]
@@ -1736,12 +1843,12 @@ static func dismisser_name(engines: Array) -> String:
 # wanted; the alternative — roll and retry on a collision — is only
 # probabilistically right and fails outright on a small pool.
 static func generate(member: Dictionary, _zone_slot: int,
-		exclude_names: Array = []) -> Dictionary:
+		exclude_names: Array = [], builds: Variant = null) -> Dictionary:
 	var owned: Array = []
 	for r in member.get("runes", []):
 		owned.append(String(r["name"]))
 	owned.append_array(exclude_names)
-	var pool := eligible_ids(member, owned)
+	var pool := eligible_ids(member, owned, builds)
 	if pool.is_empty():
 		return {}
 	return build(String(pool.pick_random()))

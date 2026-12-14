@@ -745,8 +745,9 @@ func _docs() -> void:
 	# a line of too.
 	# BATCH KU ADDED ONE: Seize, the second conjunction, a chip on the board.
 	# BATCH LD ADDED ONE: the lasting wounds' entry (a wound's chip is a display chip, not a status: `check_ir` §1e asks none).
-	ok(gj != null and gj.size() == 125,
-		"the glossary holds 125 entries (98 + HS's conjunctions and status_rupture + IK's strike_damage + IL's most_health + IR's seven statuses + JL's four hexes + JW's three statuses + KJ's four statuses + KU's status_seize + KX's status_marrowfire + KY's status_foxglove + KZ's status_reckoning + LD's lasting_wounds)")
+	# BATCH LP ADDED TWO: Blood Loss's status entry (an affliction `check_ir` §1e asks a line of) and the shared mechanics' entry.
+	ok(gj != null and gj.size() == 127,
+		"the glossary holds 127 entries (98 + HS's conjunctions and status_rupture + IK's strike_damage + IL's most_health + IR's seven statuses + JL's four hexes + JW's three statuses + KJ's four statuses + KU's status_seize + KX's status_marrowfire + KY's status_foxglove + KZ's status_reckoning + LD's lasting_wounds + LP's status_blood_loss and shared_mechanics)")
 	# RE-POINTED AT THE ARCHIVE BY BATCH CX. The live changelog passed CW's 400 KB
 	# threshold, so CX cut it at the CN/CO boundary: Batch CE — with everything
 	# from BP to CN — moved OUT OF THE REPO into `changelog-archive.html`. The old

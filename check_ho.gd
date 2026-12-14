@@ -221,8 +221,10 @@ func _names(list: Array) -> Array:
 func _offerable_now() -> Array:
 	var out: Array = []
 	var held: Array = _run.party_rune_names()
+	# BATCH LP §4 — ASKED AS THE DROP ASKS: `roll_fight_drop` passes what someone here builds (`Run.party_builds`), so a rune that
+	# feeds on Bleed is in the drop's union only while someone builds it (the close-read found this union the drop's no longer).
 	for m in _run.party:
-		for id in Runes.eligible_ids(m, Runes.owned_names(m, held)):
+		for id in Runes.eligible_ids(m, Runes.owned_names(m, held), _run.party_builds()):
 			if not out.has(String(id)):
 				out.append(String(id))
 	return out
@@ -444,7 +446,8 @@ func _s1a_the_scope() -> void:
 	var rs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
 	var st := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
 	ok(rs.contains("if is_party_scope(scope):\n\t\treturn true"), "§1a: `_scope_ok` no longer passes the crest's scope")
-	ok(st.contains("Runes.eligible_ids(m, Runes.owned_names(m, held))"),
+	# BATCH LP §4 — the drop passes what someone here builds as well (`party_builds`), as every door of the game does.
+	ok(st.contains("Runes.eligible_ids(m, Runes.owned_names(m, held), party_builds())"),
 		"§1a: the drop no longer asks every hero's `eligible_ids`")
 	# THE COUNTER'S ONE EXCLUSION IS THE CORE RUNES: it names engines, never a scope.
 	# BATCH IT §3b — RE-POINTED: 420 characters over a 330-character function ran 90 into `peddler_withholds_only_core`,

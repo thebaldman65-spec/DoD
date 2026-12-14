@@ -1246,7 +1246,10 @@ func _rich_grant(run: Node) -> void:
 			# `grant_rune` preferred `spec:<his lineage>` and prefers an ordinary
 			# rune now — an engine rune of his class rides the same roll and is the
 			# fallback, which is the reading a spec rune had (`Run.grant_rune`).
-			for rid in Runes.eligible_ids(member, []):
+			# BATCH LP §4 — COUNTED THROUGH THE DOOR THE GRANT ASKS: `grant_rune` passes what someone here builds
+			# (`Run.party_builds`), so a rune that feeds on Bleed is in his set only while someone builds it, and a count
+			# that asked nobody (`builds` null, the census's reading) ran one grant past the set into the fallback.
+			for rid in Runes.eligible_ids(member, [], run.party_builds()):
 				if not Runes.is_engine_rune(String(rid)):
 					own += 1
 			# **BATCH ET §2 — TWO-ARMED, BECAUSE THE POOL BEING EMPTY IS NOW A

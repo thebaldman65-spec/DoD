@@ -422,6 +422,30 @@
   ]
  },
  {
+  "id": "status_blood_loss",
+  "term": "Blood Loss",
+  "category": "statuses",
+  "short": "-{=Battle.BLOOD_LOSS_CUT*100}% damage dealt, for {=Battle.BLOOD_LOSS_TURNS} turns after a bleedout.",
+  "long": "An enemy that survives a bleedout suffers Blood Loss for {=Battle.BLOOD_LOSS_TURNS} turns, whoever filled its Bleed meter, and deals {=Battle.BLOOD_LOSS_CUT*100}% less damage with every strike while it lasts; the damage over time it lays is not reduced. Pale Prey's crits feed on it.",
+  "see_also": [
+   "status_bleed",
+   "shared_mechanics",
+   "status_cripple"
+  ]
+ },
+ {
+  "id": "shared_mechanics",
+  "term": "Shared Mechanics",
+  "category": "combat",
+  "short": "One hero's cards build Bleed; another's cards and runes feed on it - and each says so.",
+  "long": "Some things one hero makes on an enemy, another hero cashes in. A card that BUILDS Bleed says Builds: Bleed - its own cast raises an enemy's Bleed meter or opens a bleedout. A card that FEEDS ON Bleed says Feeds on: Bleed - it reads the meter, a bleedout or the Blood Loss a bleedout leaves, whoever built it, the wolf included. On the picks screen each card or rune that builds or feeds on Bleed names who here answers it, in gold when someone does; a rune says so in the shop and in its hover on a hero's window too. A rune that feeds on Bleed is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does.",
+  "see_also": [
+   "status_bleed",
+   "status_blood_loss",
+   "conjunctions"
+  ]
+ },
+ {
   "id": "status_cripple",
   "term": "Cripple",
   "category": "statuses",

@@ -4,6 +4,26 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Shared mechanics, Bleed first (Batch LP) — 2026-12-13
+
+**Why a shared mechanic and not team-ups.** The designer wants heroes' builds to depend on each other, said clearly on the
+card. Named pairs (this hero with that hero) were rejected on 10 December; a shared mechanic is open: any hero who builds Bleed
+answers any hero who feeds on it, so a build is a choice of roles, not a list of partners. One mechanic per batch, Bleed first,
+because it already had builders in two classes and a meter nobody owns.
+
+**Why the gate is "someone here builds it" and not "the wearer's engine".** A rune that reads a status was gated on the engine
+that lays it, so a hero could never use a status another hero laid. For a shared mechanic that is the whole point, so the
+gate asks whether any hero here has a card or core rune equipped that builds Bleed. The meter has no owner, so the payoff
+counts Bleed from anyone. A run modifier that lays Bleed on every hit (Bloodletting) is not counted: the wording promises a
+card or core rune, and a modifier is neither.
+
+**Why the census casts every card.** "Builds Bleed" is a claim about what a cast does, so it is measured by casting, not read
+off a field: seven of the ten cards that build do it inside a handler or through a companion. The cast found the list the screens now print, and it found
+that Rampage builds and does not feed.
+
+**Why Summon Companion builds.** Its Canis opens Bleed with every blow, so with it nearly every group with a Hunter (but the
+Sharpshooter) can open the gate. Dropping that one row reverses it.
+
 ## The run's first screens in the hero window's look (Batch LO) — 2026-12-12
 
 **Why a chosen pick is lit, not tinted or greyed.** The hero window marks what is chosen in gold. The draft used two other

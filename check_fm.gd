@@ -641,7 +641,9 @@ func _s4_the_short_triple() -> void:
 	var wrong: Array = []
 	for ckey in Classes.SPEC_IDS:
 		for spec in Classes.SPEC_IDS[ckey]:
-			var elig: Array = Runes.eligible_ids(_member(String(ckey), String(spec)), [])
+			# BATCH LP §4 — COUNTED THROUGH THE DOOR THE ROLL ASKS: `roll_rune_candidates` passes what someone here
+			# builds, so a rune that feeds on Bleed is in the pool only while someone builds it (`Run.party_builds`).
+			var elig: Array = Runes.eligible_ids(_member(String(ckey), String(spec)), [], _run.party_builds())
 			for own in range(elig.size() + 1):
 				var m := _member(String(ckey), String(spec))
 				for i in range(own):

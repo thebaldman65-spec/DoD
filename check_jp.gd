@@ -39,11 +39,13 @@ const CONTENT_AT_HEAD := {"abilities": "b40ad23bc9956e7e48f579d9a98b6da4", "tale
 const AUTHORED_SINCE := {"abilities": ["Forsake", "Read the Tell"], "statuses": ["forsaken", "black_rot", "noxious_fumes", "submerged",
 	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury",
 	"seize", "marrowfire", "foxglove", "reckoning",  # BATCH KU — Seize, the second conjunction, a status built after this gate landed; KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
-	"stand_together"]}  # BATCH LB — Stand Together, a move the heroes' Resolve buys
+	"stand_together",  # BATCH LB — Stand Together, a move the heroes' Resolve buys
+	"blood_loss"]}  # BATCH LP — Blood Loss, what an enemy that survives its bleedout suffers (the designer's *a blood loss*)
 # BATCH KB — TWO CARDS RENAMED AND FOUR RUNE ROWS MOVED AFTER THIS GATE LANDED, PUT BACK (the designer's renames and the
 # conversion): the names read as JP's tree held them, both at once, and the rune rows as they stood, the two cores KB added out.
 const RENAMED_SINCE := {"Greater Heal": "Heal", "Heal": "Ministration"}
-const RUNES_ADDED_SINCE := ["engine_volley", "engine_ambusher"]
+# BATCH LP — and the three runes written to feed on Bleed (the designer's *Build it, Bleed first*), out before the digest.
+const RUNES_ADDED_SINCE := ["engine_volley", "engine_ambusher", "red_sacrament", "seared_veins", "pale_prey"]
 const RUNES_MOVED_SINCE := {
 	"engine_quarry_hunt": {"name": "Rune of the Tracker (core)", "engine": "quarry_hunt", "desc": "A Hunter engine.", "payload": {}},
 	"engine_opening_strike": {"name": "Rune of the Skirmisher (core)", "engine": "opening_strike", "desc": "A Hunter engine.", "payload": {}},

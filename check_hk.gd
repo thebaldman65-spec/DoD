@@ -174,11 +174,13 @@ func _held() -> Array:
 
 
 # The ids every hero could be offered right now, less what the party holds.
+# BATCH LP §4 — ASKED AS THE DROP ASKS: `roll_fight_drop` passes what someone here builds (`Run.party_builds`), so a rune that
+# feeds on Bleed is droppable only while someone builds it, and a union that asked nobody held one the drop could never give.
 func _union_offerable() -> Array:
 	var held := _held()
 	var out: Array = []
 	for m in _run.party:
-		for id in Runes.eligible_ids(m, Runes.owned_names(m, held)):
+		for id in Runes.eligible_ids(m, Runes.owned_names(m, held), _run.party_builds()):
 			if not out.has(String(id)):
 				out.append(String(id))
 	return out

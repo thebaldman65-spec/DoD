@@ -76,9 +76,13 @@ const SCRATCH_RELICS := "user://he_relics.json"
 const HE_RUNE_ROWS := {
 	"long_fuse": "overburn", "killing_cold_fk": "permafrost", "deep_cold": "permafrost",
 	"mirror_guard": "seasoned",
-	"slaughterhouse_rune": "bloodrage", "bared_plate": "heavy_plating",
+	"bared_plate": "heavy_plating",
 }
 const HF_UNGATED := {"long_poison": "trapper"}
+# **BATCH LP §4 TOOK THE SLAUGHTERHOUSE OUT OF THEM** (HE §1 overturned in part, the proposal the designer took): it feeds on
+# Bleed, a mechanic another hero builds, so it is gated on a builder someone here has equipped (`Runes.MECHANIC_READ`), never
+# on Blood Frenzy. §0 holds it there; `check_lp` §4 and §6 drive that gate at every door and the rune with a builder and without.
+const LP_MOVED := {"slaughterhouse_rune": "bleed"}
 # The three retired runes that write `rune_bd_bonus`, which Bared Plate rode
 # until HE §1 moved its share to a field of its own.
 const BD_RETIRED := ["shattered_guard", "duelist", "sentinel"]
@@ -283,7 +287,7 @@ func _seat_party(over: Dictionary) -> void:
 # ── §0 — THE ROWS ────────────────────────────────────────────────────────────
 
 func _s0_the_rows() -> void:
-	print("\n§0 — the rows: six ruled rune rows (HF §6 took the seventh), Mark of the Hunt's companion row (HF §7), the boss's")
+	print("\n§0 — the rows: five ruled rune rows (HF §6 took the seventh, LP the Slaughterhouse), Mark of the Hunt's companion row (HF §7), the boss's")
 	for id in HE_RUNE_ROWS:
 		ok(Runes.engine_read(String(id)) == String(HE_RUNE_ROWS[id]),
 			"§0: %s reads `%s` in `Runes.ENGINE_READ`, not %s" % [id, Runes.engine_read(String(id)), HE_RUNE_ROWS[id]])
@@ -299,12 +303,17 @@ func _s0_the_rows() -> void:
 	r_ruled.sort()
 	var want_r: Array = HE_RUNE_ROWS.keys()
 	want_r.sort()
-	ok(r_ruled == want_r, "§0: the ruled rune rows are %s — HE §1 ruled seven and HF §6 un-gated Long Poison" % str(r_ruled))
+	ok(r_ruled == want_r, "§0: the ruled rune rows are %s — HE §1 ruled seven, HF §6 un-gated Long Poison and LP moved the Slaughterhouse to Bleed's gate" % str(r_ruled))
 	for idu in HF_UNGATED:
 		ok(Runes.engine_read(String(idu)) == "" and Runes.engine_read_ruled(String(idu)) == ""
 				and not Runes.is_retired(String(idu)),
 			"§0: %s still reads `%s` in `Runes.ENGINE_READ` (`ruled` %s) — HF §6 un-gated it" % [
 				idu, Runes.engine_read(String(idu)), Runes.engine_read_ruled(String(idu))])
+	for idm in LP_MOVED:
+		ok(Runes.engine_read(String(idm)) == "" and Runes.engine_read_ruled(String(idm)) == ""
+				and Runes.mechanic_read(String(idm)) == String(LP_MOVED[idm]) and not Runes.is_retired(String(idm)),
+			"§0: %s reads `%s` in `Runes.ENGINE_READ` and `%s` in `Runes.MECHANIC_READ` — LP moved it to Bleed's gate" % [
+				idm, Runes.engine_read(String(idm)), Runes.mechanic_read(String(idm))])
 	print("    %d rune rows, %d of them ruled: %s" % [Runes.ENGINE_READ.size(), r_ruled.size(), ", ".join(r_ruled)])
 	# MARK OF THE HUNT: HE §2 RULED IT A ROW AT THE OFFER AND AT THE SEAT, AND HF §7
 	# UNDID BOTH — it is a companion row whose door opens and whose seat is ruled.

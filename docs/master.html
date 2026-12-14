@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-12 (Batch LO &mdash; the draft and the core rune draft in the hero window's look)</b></p>
+<p align="right"><b>Last updated: 2026-12-13 (Batch LP &mdash; shared mechanics: Bleed first)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -827,6 +827,17 @@ overheats it &mdash; the Ash-Wrought Tyrant's Verdict &mdash; is <b>Overheated</
 <li><b>Bleed</b> is a 0–100 buildup meter (chip shows Bl##). Wounding attacks add buildup
 (Wildstrikes 35 at 50% per target; Hack and Slash 25 at 50% per hit). At 100 the target
 <b>bleeds out for 20% max HP</b> and the meter resets. <b>Bleedout damage ignores armor</b> entirely.</li>
+<li><b>Bleed is a shared mechanic: one hero builds it and another feeds on it.</b> The meter belongs to the enemy, not
+to whoever filled it, so every hero's Bleed and the wolf's go into one meter and every feeder reads all of it. <b>A card whose
+own cast raises an enemy's meter says <i>Builds: Bleed</i></b> on its draft card and its hover: Hack and Slash, Rampage,
+Wildstrikes and Gut Rip (Warrior); Summon Canis, Kill Command, Savage Sweep, Call the Wilds and Call of the Wild (Hunter); and
+Summon Companion says <i>Builds: Bleed (Canis)</i>, because it builds only through the wolf it may call. <b>The Rune of the
+Volley (core) builds it too</b>, its arrows adding Bleed on every card's strike. <b>A card that cashes the meter in says
+<i>Feeds on: Bleed</i></b>: Gut Rip (it consumes the meter, so it says both), Battle Shout (it reads the warband's Bleed) and
+Blood Debt (it pays at a bleedout).</li>
+<li><b>Blood Loss.</b> An enemy that survives its bleedout is left <b>Blood Loss</b> (chip <b>Lo</b>): it deals 15% less damage
+for 2 turns. It is an affliction: a cleanse lifts it and every count of a body's afflictions counts it, it joins no
+conjunction, and a hero's bleedout lays none.</li>
 <li><b>Burn:</b> 6% of the applier's Attack (snapshotted when it lands; ≈6 at 100 Atk) at
 the start of the afflicted unit's turn; ticks never crit.
 <b>Burn counts as fire damage</b> — fire resists reduce the tick and fire
@@ -902,6 +913,8 @@ additively, and a new Poison refreshes the timer. Never ticks on the turn it lan
 hero who made the Foxglove, or on the body's own turn when no such hero stands, and leaves the timer as it stands.</td></tr>
 <tr><td>Bleed</td><td>Buildup meter; bleeds out for 20% max HP at 100 (ignores
 armor).</td></tr>
+<tr><td>Blood Loss</td><td>Deals 15% less damage for 2 turns: an enemy that survives its bleedout (&sect;4.5). A cleanse lifts it.
+Its chip is <b>Lo</b>.</td></tr>
 <tr><td>Dazed</td><td>Single-target attacks are 20% more likely to miss (3 turns; Timber Slam).</td></tr>
 <tr><td>Blind</td><td>Single-target attacks are 50% more likely to miss (Aguila's Kill Command 3 turns;
 its Bestial Wrath strikes 2 turns).</td></tr>
@@ -1486,8 +1499,8 @@ Loadout's Abilities tab says which rune brings it back, on its card, in amber, a
 Peddler's kit preview shows it greyed as &ldquo;sits out&rdquo;. A card that opens without any engine &mdash; Battle Poise and Counter Time on a stance swap,
 Kill Command and the companion cards on the companion every Hunter but the Sharpshooter summons
 &mdash; always fights.</li>
-<li><b>A rune that reads an engine is offered only while that engine is equipped.</b> Forty-two of
-the eighty-two ordinary runes pay nothing at all to a hero whose engine slots do not hold their engine &mdash;
+<li><b>A rune that reads an engine is offered only while that engine is equipped.</b> Forty-one of
+the eighty-five ordinary runes pay nothing at all to a hero whose engine slots do not hold their engine &mdash;
 a Ruin rune to a Cleric who has unequipped the Rune of the Occultist (core), a Focus rune to a Hunter who has
 unequipped the Rune of the Sharpshooter (core) &mdash; and none of them is rolled for him, at the Peddler, in
 an elite's cache, in a bargain or from an event. <b>A rune that still does part of its job without its
@@ -1495,9 +1508,8 @@ engine is offered</b>: Glass Prison still freezes a second body, and the runes t
 nothing at all are offered to every hero of their class. <b>A rune that reads a status or a stance is
 the rune of the engine that lays it</b>, and is offered, and pays, only while that engine rune is
 equipped &mdash; however much of the status a drafted card lays: Long Fuse (Burn) the Rune of the
-Pyromancer's, Killing Cold and Deep Cold (Chilled) the Rune of the Cryomancer (core)'s, Mirror Guard (the Defensive
-guard) the Rune of the Swordmaster (core)'s and Slaughterhouse (a bleedout) the Rune of the Berserker (core)'s. No class kit
-lays any of them, and no engine lays a Bleed; the Berserker's is the engine Slaughterhouse was written for.
+Pyromancer's, Killing Cold and Deep Cold (Chilled) the Rune of the Cryomancer (core)'s and Mirror Guard (the Defensive
+guard) the Rune of the Swordmaster (core)'s. No class kit lays any of them.
 <b>Long Poison is not one of them</b>: Snare Trap, in every Hunter's kit, lays the Poison it reads when its
 snare springs, so every Hunter is offered it and it stops his snare's Poison from running out. <b>Bared Plate is the Rune of the
 Warden's</b> the same way: it trades Block for Break damage, and only Heavy Plating gives a Warrior Block to
@@ -1526,6 +1538,15 @@ Sharpshooter has no companion and so no bond to deepen, and the same four places
 words &mdash; its card on the Loadout's Runes tab, the map card's Loadout button (marked &#9675; in amber, the reason
 on its hover), the Peddler's kit preview and the roll call. The pairing is allowed and is the player's to make, and <b>nothing of the
 Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunter's half it pays, sits out there too.</li>
+<li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
+Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
+is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
+(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>The builder need not be the wearer</b>: a Cleric's Red
+Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
+a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. <b>The picks screen says who
+answers it</b>: a draft tile of a card that builds or feeds on Bleed, and a rune tile that builds or feeds on it, carries one line under
+its tag &mdash; <i>Feeds on Bleed &middot; the Berserker builds it</i>, in gold when someone here answers it, grey when nobody does
+&mdash; and its hover names the card or rune.</li>
 <li><b>The enabler travels.</b> An engine's enablers — the abilities it cannot work without, the
 "needs" column of the table in §6b — come with the rune to any hero of the class who holds it, in
 any of his engine slots, sit <b>outside the ability slot count</b>, and leave when it leaves: Overburn
@@ -2976,19 +2997,25 @@ Warrior, one Mage, one Cleric and one Hunter, and a hero who falls in a fight th
 so every fight opens with all four standing unless it is resumed after a quit, when a hero who fell before the quit is
 still down. A card a crest rune grants is on every hero's bar for the fight, priced in each hero's own resource, and is
 not kept after it.
-<br><b>ALL TWELVE SPECS ARE AUTHORED, AND SEVENTEEN CLASS RUNES READ NO ENGINE.
-150 ORDINARY ENTRIES: 68 RETIRED AND 82 LIVE.</b> Sixty were written for a lineage &mdash; ten
+<br><b>ALL TWELVE SPECS ARE AUTHORED, SEVENTEEN CLASS RUNES READ NO ENGINE, AND THREE ARE WRITTEN TO FEED ON BLEED.
+153 ORDINARY ENTRIES: 68 RETIRED AND 85 LIVE.</b> Sixty were written for a lineage &mdash; ten
 lineages have five, the Beastmaster six, and the Devout four &mdash; <b>seventeen were written for
-their class and read no engine</b> (below), and <b>five are the Crest's</b> (above). <b>The Devout's fifth is OWED, not missing</b>: a rune saying
+their class and read no engine</b> (below), <b>three were written for their class and feed on Bleed</b> (below), and
+<b>five are the Crest's</b> (above). <b>The Devout's fifth is OWED, not missing</b>: a rune saying
 <i>&ldquo;Consecrated Ground grants Faith to allies standing in it, not only to its caster&rdquo;</i>
 would ship 100% inert, because that is <b>the base kit</b>.
 <b>PRICE IS 150g, FLAT, EVERY RUNE, AND THE PEDDLER BUYS BACK
 ANY RUNE NOBODY WEARS FOR A THIRD (50g)</b> &mdash; there is no rarity and price does not signal power, so the
 player pays for FIT rather than for magnitude; selling is a decision rather than free money, and the
 Peddler is where the luck of a drop is fixed. <b>SCOPE IS
-THE CLASS for seventy-seven of them</b> &mdash; a rune reaches every hero of its class, and three gates decide which
+THE CLASS for eighty of them</b> &mdash; a rune reaches every hero of its class, and four gates decide which
 of them he is offered (Eligibility, below) &mdash; <b>and the Crest's five belong to no class</b> and are offered to every
 hero; and every hero in the game draws an authored pool rather than the generated stat family alone.
+<br><b>THE THREE WRITTEN TO FEED ON BLEED.</b> Each pays only while some hero here builds Bleed (&sect;6.0), whoever wears it
+(the Slaughterhouse, written for the Berserker, is the fourth rune that does):
+<b>Cleric:</b> <b>Red Sacrament</b> (passive) &mdash; whenever an enemy bleeds out, every hero heals 3% of maximum health;
+<b>Mage:</b> <b>Seared Veins</b> (passive) &mdash; his Burn deals 25% more to an enemy with Bleed on its meter; <b>Hunter:</b>
+<b>Pale Prey</b> (passive) &mdash; +20% crit chance against an enemy suffering Blood Loss.
 <br><b>THE SEVENTEEN THAT READ NO ENGINE.</b> Each reads only what every hero of its class already has
 &mdash; his three kit cards and his basic, his class resource, the statuses his own kit lays &mdash; and
 healing and damage in general, so a hero holding no engine can use it from the first fight. None needs a
@@ -3085,32 +3112,30 @@ reach the pool through one function, and it hands back <b>nothing</b> when a her
 spent.
 <br><b>Eligibility:</b> every rune declares a scope, and every live one is its class &mdash; or, for
 the Crest's five, no class at all, which every hero is offered &mdash;
-<b>there is no spec scope</b>. <b>Three gates decide which of his class's runes a hero is offered</b>, all
-three at every roll: a rune that reads an engine only while that engine is equipped (&sect;6.0); a
+<b>there is no spec scope</b>. <b>Four gates decide which of his class's runes a hero is offered</b>, all four at every roll: a rune that reads an engine only while that engine is equipped (&sect;6.0); a
 rune that modifies a named ability only to a hero who owns it (boss trophies and drafted cards
-included, and the enablers of the engines he holds); and a rune that needs a companion only while
-no engine he holds dismisses the pet. A queued cache asks the engine and the companion again when it
-is answered. <b>A rune the game cannot pay is never offered</b>: an entry whose effect the fight could not
+included, and the enablers of the engines he holds); a rune that needs a companion only while no engine he holds dismisses the pet; and a rune that feeds on a shared mechanic
+only while someone here builds it (&sect;6.0). A queued cache asks the engine, the companion and the mechanic again when it is
+answered. <b>A rune the game cannot pay is never offered</b>: an entry whose effect the fight could not
 follow as written is kept in the data and reported to the developer, and no roll &mdash; the drop, a cache, a
 bargain, the Peddler or an event &mdash; hands it over; one already worn says in the battle's opening roll call
 that it pays nothing. <b>No screen shows a rune's scope</b>: every rune a hero can be offered is his own class's,
 so a label on each would tell him nothing, and a rune's text is drawn in one colour.
 <b>Three equip slots, flat, from run start</b> — no growth ladder (swapped on the hero's
 map card). Shop offers avoid duplicates per hero.
-<br><b>AN EXHAUSTED POOL RETURNS AN EMPTY OFFER, AND EVERY SITE SAYS SO IN AS MANY WORDS.</b> Each class has <b>eighteen to twenty</b> authored runes, and what a hero can
+<br><b>AN EXHAUSTED POOL RETURNS AN EMPTY OFFER, AND EVERY SITE SAYS SO IN AS MANY WORDS.</b> Each class has <b>eighteen to twenty-one</b> authored runes, and what a hero can
 reach is decided by his engines and by what he has earned &mdash; a hero holding no engine can reach
 <b>five</b> of the Warrior's at spawn and eight once he has earned what they name (nine for a Berserker,
 whose boss pool holds Blood Price), <b>five</b> of the Mage's at spawn and nine once he has earned
-theirs, <b>nine</b> of the Hunter's and then eleven, and <b>five</b> of the Cleric's nineteen &mdash; the
-five that read no engine; every other one reads Mercy, Faith or Ruin. Seventeen live entries name a <code>requires_ability</code>: fifteen name a card he must earn, and
+theirs, <b>nine</b> of the Hunter's and then eleven, and <b>five</b> of the Cleric's twenty &mdash; the five that read no engine; every other one reads Mercy, Faith or Ruin but Red
+Sacrament, which feeds on Bleed. <b>Each class's rune that feeds on Bleed is one more</b> while someone here builds it (&sect;6.0). Seventeen live entries name a <code>requires_ability</code>: fifteen name a card he must earn, and
 two an engine's enabler (Guard Change, Divine Shield), which his kit holds while that engine is equipped, so <b>a hero's rune pool DEEPENS as he earns abilities</b>. When there is nothing left, the
 Peddler names the hero and the reason, the elite cache and the bargain print a line instead of
 paying in silence, and the event verb says nothing answers. <b>A cache with one or two runes
 left offers one or two</b> rather than discarding them, and the victory card's cache row reads the count
 off the offer. <b>And an owed cache pick whose triple repairs to nothing can be SPENT</b> from the
 hero's card &mdash; it cannot be filled, so holding it would strand the run.
-<br><b>EVERY LIVE RUNE IS SCOPED TO ITS CLASS, OR TO THE CREST</b>: the Warrior's eighteen, the Mage's
-twenty, the Cleric's nineteen and the Hunter's twenty, retired entries scoped the same way, and the
+<br><b>EVERY LIVE RUNE IS SCOPED TO ITS CLASS, OR TO THE CREST</b>: the Warrior's eighteen, the Mage's twenty-one, the Cleric's twenty and the Hunter's twenty-one, retired entries scoped the same way, and the
 Crest's five, which belong to no class. The five universal entries are retired, and
 <code>_scope_ok</code> resolves the class, the Crest's scope and the universal band and nothing else.
 <br><b>Every live rune is 150g, flat</b> &mdash; the player pays for FIT rather than for magnitude.
@@ -3129,12 +3154,13 @@ now owned, tops the triple back to three through the same <code>eligible_ids</co
 uses, and <b>writes the repair back</b> so it happens once rather than on every screen open. It
 is <b>not a reroll</b> — a triple with nothing wrong with it is returned untouched.
 <br><b>AND A RUNE THAT READS AN ENGINE IS OFFERED ONLY WHILE THAT ENGINE IS EQUIPPED (&sect;6.0).</b>
-Forty-two of the eighty-two are in that table &mdash; every Ruin, Focus and Resonance rune, the Mercy
+Forty-one of the eighty-five are in that table &mdash; every Ruin, Focus and Resonance rune, the Mercy
 and Faith runes and the one that adds to Divine Shield, both Heavy Plating runes and Bared Plate, both
 stance-number runes and Mirror Guard, two of the Pack Bond runes, two of the Trapper runes, both Overburn
-runes and Long Fuse, the Glacial Hold rune and the Cryomancer's Killing Cold and Deep Cold, and the Blood Frenzy rune and the Berserker's Slaughterhouse
-&mdash; the last six because what each reads is its engine's: Burn, Chill, the Defensive guard, a bleedout,
-and the Block Bared Plate trades away. <b>Long Poison is not in it</b>: the Poison it reads is Snare
+runes and Long Fuse, the Glacial Hold rune and the Cryomancer's Killing Cold and Deep Cold, and the Blood Frenzy rune
+&mdash; the last five because what each reads is its engine's: Burn, Chill, the Defensive guard and the Block Bared
+Plate trades away. <b>The Berserker's Slaughterhouse is not in it</b>: a bleedout is a shared mechanic, so it waits on
+someone here building Bleed, as Red Sacrament, Seared Veins and Pale Prey do. <b>Long Poison is not in it</b>: the Poison it reads is Snare
 Trap's, and every Hunter holds Snare Trap. <b>The roll asks first</b>, so none of them reaches the
 Peddler's row, a cache, a bargain or an event verb for a hero who has unequipped its engine;
 <b>the answer asks again</b>, so a queued cache hands none of them over either &mdash; it keeps them
@@ -3144,13 +3170,11 @@ A retired rune and a rune he already owns can never come back, so those are drop
 triple and the repair is saved; but <b>unequipping an engine is one press away from being undone</b>,
 so writing that repair back would let a moment's experiment before a cache is answered destroy those
 runes for good, and save the loss. <b>A state the player can undo is not a state to destroy.</b>
-<b>A hero with no engine equipped is offered only the runes that read none</b>: up to eight of the
-Warrior's eighteen (nine with Blood Price earned), nine of the Mage's twenty, eleven of the Hunter's
-twenty, and five of the Cleric's nineteen. <b>Each engine he equips adds its own runes</b>, and
+<b>A hero with no engine equipped is offered only the runes that read none</b>: up to eight of the Warrior's eighteen (nine with Blood Price earned), nine of the Mage's twenty-one, eleven of the Hunter's
+twenty-one, and five of the Cleric's twenty &mdash; and each class's rune that feeds on Bleed while someone here builds it. <b>Each engine he equips adds its own runes</b>, and
 a second engine adds its runes too. The engine runes of his class are still offered to him.
 <br><b>AND A RUNE'S COST IS GATED WITH ITS PAYOUT: NO ENGINE, NO COST AND NO PAYOUT.</b> The offer
-door cannot reach a rune he has <b>already bought</b>, and three of the forty-two charge him for
-something only the engine pays back. The <b>Martyr</b> can be healed by nobody but himself and gains
+door cannot reach a rune he has <b>already bought</b>, and three of the forty-one charge him for something only the engine pays back. The <b>Martyr</b> can be healed by nobody but himself and gains
 Mercy when an enemy strikes him; <b>Thin Blood</b>'s own Poison deals no damage and his barb fires on
 every strike instead of a quarter; <b>Bared Plate</b> refuses his every Block roll. Each price reads the
 same condition its payout reads, so with the

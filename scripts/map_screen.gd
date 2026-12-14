@@ -1965,7 +1965,7 @@ func _pk_clip(font: Font, text: String, width: float, size: int, lines: int) -> 
 # PK_DESC_LINES, and a foot (cost and cooldown, or what holds it back). Its whole reads in the detail box on hover.
 func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc: String, foot: String,
 		chosen: bool, taken: String, on_press: Callable, head: String, detail: String,
-		name_color: Color) -> Button:
+		name_color: Color, synergy: Dictionary = {}) -> Button:
 	var b := Button.new()
 	# The button's own text is the old screen's — the name, ▸ when chosen — clipped and drawn clear: what a reader of the
 	# button finds is what it always found, and the name the eye reads is the label below, cut to the card.
@@ -2022,6 +2022,24 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(t)
 		y += 15.0
+	# BATCH LP §3 — THE SHARED MECHANIC's LINE (`Run.mechanic_note`): what the card or rune builds or feeds on and who here answers
+	# it, in gold when someone does and grey when nobody does; it takes one of the description's lines, as the tag does. A line
+	# too wide for the tile drops its names (`tile_short`); the hover keeps them.
+	if not synergy.is_empty():
+		var sy := Label.new()
+		var sy_text := String(synergy.get("tile", ""))
+		if font.get_string_size(sy_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x > PK_TILE_W - 16:
+			sy_text = String(synergy.get("tile_short", sy_text))
+		sy.text = _pk_clip(font, sy_text, PK_TILE_W - 16, 10, 1)
+		sy.position = Vector2(8, y)
+		sy.size = Vector2(PK_TILE_W - 16, 14)
+		sy.add_theme_font_size_override("font_size", 10)
+		sy.add_theme_color_override("font_color", gold if bool(synergy.get("lit", false)) else Color(0.55, 0.53, 0.5))
+		sy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sy.set_meta("synergy", bool(synergy.get("lit", false)))
+		b.add_child(sy)
+		b.set_meta("tile_synergy", sy)
+		y += 15.0
 	var d := Label.new()
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	d.add_theme_font_size_override("font_size", 11)
@@ -2032,7 +2050,7 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 	d.custom_minimum_size = Vector2(PK_TILE_W - 16, 0)
 	d.position = Vector2(8, y)
 	d.size = Vector2(PK_TILE_W - 16, 0)
-	d.text = _pk_clip(font, desc, PK_TILE_W - 16, 11, PK_DESC_LINES if tag == "" else PK_DESC_LINES - 1)
+	d.text = _pk_clip(font, desc, PK_TILE_W - 16, 11, PK_DESC_LINES - (0 if tag == "" else 1) - (0 if synergy.is_empty() else 1))
 	var f := Label.new()
 	f.text = taken if taken != "" else _pk_clip(font, foot, PK_TILE_W - 16, 10, 1)
 	f.position = Vector2(8, PK_TILE_H - 19)
@@ -2254,11 +2272,12 @@ func _pk_ability_row(overlay: Control, idx: int, which: String, y: float, state:
 				foot_bits.append(line)
 		var tag := Classes.card_tag_line(card_name)
 		var taken := ("chosen %s" % other_from) if card_name == other else ""
+		var syn: Dictionary = Run.mechanic_note(card_name)
 		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), card_name, tag, desc, " · ".join(foot_bits),
 			card_name == staged and not declined, taken,
 			(_stage_draft if is_draft else _stage_boss).bind(idx, card_name),
-			card_name, "\n\n".join(PackedStringArray([tag, desc, block].filter(func(s): return s != ""))) + tail,
-			Color(0.9, 0.87, 0.8))
+			card_name, "\n\n".join(PackedStringArray([tag, desc, block, String(syn.get("hover", ""))].filter(func(s): return s != ""))) + tail,
+			Color(0.9, 0.87, 0.8), syn)
 	if offer.is_empty():
 		_pk_note(overlay, y, "\n".join(notes) if not notes.is_empty() else "Nothing to take now.")
 	elif not notes.is_empty() and offer.size() < 3:
@@ -2346,12 +2365,20 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 	var wh_held: Array = Run.held_engines(member)
 	var wh_pet: Array = withheld.filter(func(c): return Runes.pet_holds_back(
 		String((c as Dictionary).get("id", "")), wh_held))
-	var wh_engine: Array = withheld.filter(func(c): return not Runes.pet_holds_back(
+	# BATCH LP §4 — A RUNE THE MECHANIC GATE HOLDS BACK (its engine half passes; nobody here builds what it feeds on) is named
+	# apart: the engine's sentence would send the player looking for a core rune it does not need.
+	var wh_builds: Array = Run.party_builds()
+	var wh_mech: Array = withheld.filter(func(c): return (Runes.offerable(String((c as Dictionary).get("id", "")), wh_held)
+		and not Runes.mechanic_ok(String((c as Dictionary).get("id", "")), wh_builds)))
+	var wh_engine: Array = withheld.filter(func(c): return not wh_mech.has(c) and not Runes.pet_holds_back(
 		String((c as Dictionary).get("id", "")), wh_held))
 	var waits_on: String = Runes.waited_on(wh_engine.map(
 		func(c): return String((c as Dictionary).get("id", ""))))
 	var pet_line := "The cache holds %d more that need%s a companion, which the %s dismisses." % [
 		wh_pet.size(), "s" if wh_pet.size() == 1 else "", Runes.dismisser_name(wh_held)]
+	var mech_line := "The cache holds %d more that wait%s on someone here equipping a card or core rune that builds %s." % [
+		wh_mech.size(), "s" if wh_mech.size() == 1 else "", Runes.mechanics_waited_on(wh_mech.map(
+			func(c): return String((c as Dictionary).get("id", ""))))]
 	var notes := PackedStringArray()
 	if not triple.is_empty():
 		if not wh_engine.is_empty():
@@ -2359,8 +2386,13 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 				wh_engine.size(), "s" if wh_engine.size() == 1 else "", waits_on])
 		if not wh_pet.is_empty():
 			notes.append(pet_line)
+		if not wh_mech.is_empty():
+			notes.append(mech_line)
 	elif not withheld.is_empty():
-		if wh_engine.is_empty():
+		if wh_engine.is_empty() and wh_pet.is_empty():
+			notes.append("The cache holds nothing this hero can take while no one here has a card or core rune equipped that builds %s.\nEquip one and the cache's runes return; letting the pick go spends it." % \
+				Runes.mechanics_waited_on(wh_mech.map(func(c): return String((c as Dictionary).get("id", "")))))
+		elif wh_engine.is_empty():
 			notes.append("The cache holds nothing this hero can take while the %s is equipped, which dismisses the companion they need.\nUnequip it and the cache's runes return; letting the pick go spends it." % \
 				Runes.dismisser_name(wh_held))
 		else:
@@ -2368,9 +2400,11 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 				waits_on)
 			if not wh_pet.is_empty():
 				notes.append(pet_line)
+		if not wh_mech.is_empty() and not (wh_engine.is_empty() and wh_pet.is_empty()):
+			notes.append(mech_line)
 	else:
 		notes.append("The cache holds nothing this hero can take — %s.\nThe pick is spent rather than held: nothing can arrive to fill it." % \
-			Runes.empty_offer_reason(member, Run.party_rune_names()))
+			Runes.empty_offer_reason(member, Run.party_rune_names(), Run.party_builds()))
 	var tail := "" if notes.is_empty() else "\n\n" + "\n".join(notes)
 	for k in triple.size():
 		var rune: Dictionary = triple[k]
@@ -2379,9 +2413,11 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 		if Runes.is_party_rune(rune):
 			label = "%s  (for %s)" % [nm, Run.rune_for_label(rune)]
 		var desc := Runes.shown_desc(rune)
+		var rsyn: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
 		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), label,
 			"Core rune" if String(rune.get("engine", "")) != "" else "", desc, "",
-			rune_set and staged == nm, "", _stage_draft_rune.bind(idx, nm), label, desc + tail, Runes.RUNE_TINT)
+			rune_set and staged == nm, "", _stage_draft_rune.bind(idx, nm), label,
+			desc + ("\n\n" + String(rsyn["hover"]) if not rsyn.is_empty() else "") + tail, Runes.RUNE_TINT, rsyn)
 	if triple.is_empty():
 		_pk_note(overlay, y, "\n".join(notes))
 		_pk_action(overlay, Vector2(PK_ACT_X, y), ("▸ " if rune_set else "") + "Let it go", rune_set,
@@ -3318,6 +3354,12 @@ func _hw_slot_row(overlay: Control, y: float, n: int, worn: Array, none_note: St
 		lbl.text = none_note if none_note != "" and s == 0 else "— empty —"
 
 
+# BATCH LP §3 — a rune's hover, after its rule: the shared mechanic it feeds on and who here builds it (`Run.mechanic_note`), or "".
+func _mech_tip(rune: Dictionary) -> String:
+	var note: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
+	return "" if note.is_empty() else "\n\n%s" % String(note["hover"])
+
+
 # What a rune's tile says and does — built apart from where it is laid, so a worn rune and a held one share it.
 func _hw_engine_tile_args(idx: int, member: Dictionary, erows: Array, ei: int, worn_e: int, sitting: Array,
 		overlay: Control, ro: bool) -> Dictionary:
@@ -3365,7 +3407,7 @@ func _hw_rune_tile_args(idx: int, member: Dictionary, rows: Array, i: int, worn_
 			Run.worn_rune_ids(member))
 		a["desc"] = sits_note.replace("\n", " ")
 		a["color"] = Color(0.85, 0.7, 0.45)
-	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + ("\n\n%s" % sits_note if sits_note != "" else "")
+	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + _mech_tip(rune) + ("\n\n%s" % sits_note if sits_note != "" else "")
 	if ro:
 		return a
 	if not on and worn_r >= Run.rune_slots():
@@ -3885,7 +3927,7 @@ func _bag_tile_args(pi: int, r: Dictionary, bi: int, on: bool, overlay: Control)
 		"color": Color(0.45, 0.9, 0.5) if on else Runes.RUNE_TINT,
 		"border": Color(0.25, 0.45, 0.3) if on else Color(0.3, 0.28, 0.32),
 		"press": Callable(), "why": "", "drop": Callable(), "drop_name": "", "armed": false}
-	a["tip"] = "%s  (for %s%s)\n%s" % [nm, Run.rune_for_label(r).trim_prefix("the "), stray, Runes.shown_desc(r)]
+	a["tip"] = "%s  (for %s%s)\n%s" % [nm, Run.rune_for_label(r).trim_prefix("the "), stray, Runes.shown_desc(r)] + _mech_tip(r)
 	if pi >= 0:
 		if not on and Run.party_runes.size() >= Run.PARTY_RUNE_SLOTS:
 			a["press"] = _open_swap_chooser.bind(-1, "party", pi, overlay)

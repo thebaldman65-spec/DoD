@@ -2,20 +2,20 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2612,
-  "source": 1552,
-  "other": 390,
+  "total": 2617,
+  "source": 1556,
+  "other": 391,
   "document": 670
  },
  "floor": {
-  "pins": 2612
+  "pins": 2617
  },
  "falls": [],
  "source_residency": {
-  "code": 979,
+  "code": 982,
   "narrow": 51,
   "absent": 337,
-  "runtime": 120,
+  "runtime": 121,
   "unresolved": 6,
   "comment": 51,
   "missing-file": 5,
@@ -3448,7 +3448,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#555"
+   "g": "check_gv.gd#556"
   },
   {
    "s": "check_gv.gd",
@@ -3459,8 +3459,19 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#548",
+   "g": "check_gv.gd#549",
    "alt": true
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lp.gd",
+   "n": "\"%s\"",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_gv.gd#560"
   },
   {
    "s": "check_gv.gd",
@@ -3471,7 +3482,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#549"
+   "g": "check_gv.gd#550"
   },
   {
    "s": "check_gv.gd",
@@ -3482,7 +3493,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#555"
+   "g": "check_gv.gd#556"
   },
   {
    "s": "check_gv.gd",
@@ -3493,8 +3504,19 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#548",
+   "g": "check_gv.gd#549",
    "alt": true
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lp.gd",
+   "n": "const FEEDER_RUNES := [",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_gv.gd#560"
   },
   {
    "s": "check_gv.gd",
@@ -3505,7 +3527,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#549"
+   "g": "check_gv.gd#550"
   },
   {
    "s": "check_gv.gd",
@@ -3516,7 +3538,7 @@
    "r": "code",
    "k": "literal",
    "how": "inline",
-   "g": "check_gv.gd#550"
+   "g": "check_gv.gd#551"
   },
   {
    "s": "check_gv.gd",
@@ -3527,7 +3549,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#549"
+   "g": "check_gv.gd#550"
   },
   {
    "s": "check_gv.gd",
@@ -3538,7 +3560,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#548",
+   "g": "check_gv.gd#549",
    "alt": true
   },
   {
@@ -3550,8 +3572,19 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#548",
+   "g": "check_gv.gd#549",
    "alt": true
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lp.gd",
+   "n": "func _s6_runes(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_gv.gd#560"
   },
   {
    "s": "check_gw.gd",
@@ -3700,7 +3733,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#191"
+   "g": "check_he.gd#194"
   },
   {
    "s": "check_he.gd",
@@ -3711,7 +3744,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#501"
+   "g": "check_he.gd#504"
   },
   {
    "s": "check_he.gd",
@@ -3722,7 +3755,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_he.gd#501"
+   "g": "check_he.gd#504"
   },
   {
    "s": "check_hf.gd",
@@ -4236,7 +4269,7 @@
    "s": "check_ho.gd",
    "fn": "_s1a_the_scope",
    "h": "scripts/run_state.gd",
-   "n": "Runes.eligible_ids(m, Runes.owned_names(m, held))",
+   "n": "Runes.eligible_ids(m, Runes.owned_names(m, held), party_builds())",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -15629,6 +15662,29 @@
    "k": "literal",
    "how": "inline",
    "g": "check_lo.gd#283"
+  },
+  {
+   "s": "check_lp.gd",
+   "fn": "_s1c_feeders",
+   "h": "scripts/battle.gd",
+   "n": "\n\t\t\"",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lp.gd#325"
+  },
+  {
+   "s": "check_lp.gd",
+   "fn": "_s4_doors",
+   "h": "",
+   "n": null,
+   "p": "+",
+   "r": "missing-file",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_lp.gd#597",
+   "expr": "d"
   },
   {
    "s": "test_batch_ah.gd",

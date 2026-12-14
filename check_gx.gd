@@ -417,10 +417,14 @@ func _s1_the_predicate() -> void:
 	# **BATCH HP §2/§3 — 42 AND 37: THE CREST'S FOUR.** Empty Pulpit, Dead Air and
 	# Dirge are live crest runes that read no engine, and Fellowship is retired, so
 	# the crest's share is four: 17 + 1 + 15 + 4.
-	ok(_gated.size() == 42, "§1: %d gated runes — the table holds 42 (GV's 35, HC's Layered Aegis and HE's seven less Long Poison)" % _gated.size())
+	# **BATCH LP §4 — 41 AND 44: THE SLAUGHTERHOUSE LEFT THE TABLE, AND FOUR RUNES SIT OUT FOR WANT OF A BUILDER, NOT AN ENGINE.**
+	# It moved to Bleed's gate (`Runes.MECHANIC_READ`) with Red Sacrament, Seared Veins and Pale Prey: each sits out while no one
+	# here has a card or a core rune equipped that builds Bleed, which `sits_out` asks only when it is passed what is built
+	# (`check_lp` §4 drives it at every door). Asked with no builders, as below, none of the four sits out for any engine set.
+	ok(_gated.size() == 41, "§1: %d gated runes — the table holds 41 (GV's 35, HC's Layered Aegis and HE's seven less Long Poison and the Slaughterhouse)" % _gated.size())
 	# **BATCH JG §3 — 42 AND 38: COMMUNION.** Worn by the crest, so it sits out for no hero's engine: 17 + 1 + 15 + 5.
 	# **BATCH KB — 40: COMMON FOE AND POUNCE**, ordinary since KB and reading no engine: 17 + 1 + 15 + 2 + 5.
-	ok(_ungated.size() == 40, "§1: %d ungated live ordinary runes — 40 since KB (HE's 17, Long Poison, HF's fifteen, KB's two and the crest's five)" % _ungated.size())
+	ok(_ungated.size() == 44, "§1: %d ungated live ordinary runes — 44 since LP (HE's 17, Long Poison, HF's fifteen, KB's two, the crest's five and LP's four that feed on Bleed)" % _ungated.size())
 	# THE GATED FORTY-THREE: out without the engine, in with it. Both arms.
 	var out_without := 0
 	var in_with := 0

@@ -337,8 +337,11 @@ func _draw_screen() -> void:
 			for_whom = Run.rune_for_label(rune)
 			lands = "into the bag; equip it on the map"
 		var refused: String = Run.buy_refusal(rune, member)
-		label.text = "%s  (for %s)\n%s — %s%s" % [rune["name"], for_whom,
+		# BATCH LP §3 — A RUNE THAT FEEDS ON A SHARED MECHANIC says so, and who here builds it (`Run.mechanic_note`).
+		var mnote: Dictionary = Run.mechanic_note("", String(rune.get("id", "")))
+		label.text = "%s  (for %s)\n%s — %s%s%s" % [rune["name"], for_whom,
 			Runes.shown_desc(rune), lands,
+			("\n" + String(mnote["tile"])) if not mnote.is_empty() else "",
 			("\n" + refused.replace("\n", " ")) if refused != "" else ""]
 		label.add_theme_font_size_override("font_size", RUNE_WORDS_SIZE)
 		label.add_theme_color_override("font_color", Runes.RUNE_TINT)
@@ -390,7 +393,7 @@ func _draw_screen() -> void:
 			# left is core runes, which he does not sell (`Run.peddler_rune`). The
 			# shared sentence would say the hero carries every rune written for the
 			# class, which is false while a core rune is still to be found in play.
-			var spent_why := Runes.empty_offer_reason(Run.party[mi], Run.party_rune_names())
+			var spent_why := Runes.empty_offer_reason(Run.party[mi], Run.party_rune_names(), Run.party_builds())
 			if Run.peddler_withholds_only_core(Run.party[mi]):
 				spent_why = "the runes left for that class are core runes, which are found in play and never sold"
 			spent_label.text = "The Peddler has nothing for %s — %s." % [

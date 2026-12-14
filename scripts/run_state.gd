@@ -2755,7 +2755,7 @@ func generate_rune(member: Dictionary, exclude_names: Array = []) -> Dictionary:
 			return {}
 		"stats":
 			return Runes.template_rune(String(member["key"]), "", excl)
-	return _apply_rune_power(Runes.generate(member, zone_idx + 1, excl))
+	return _apply_rune_power(Runes.generate(member, zone_idx + 1, excl, party_builds()))
 
 
 # ══ BATCH HL §1 — THE PEDDLER NEVER SELLS A CORE RUNE (ruled) ═══════════════
@@ -2786,7 +2786,7 @@ func peddler_rune(member: Dictionary, exclude_names: Array = []) -> Dictionary:
 func peddler_withholds_only_core(member: Dictionary) -> bool:
 	if runes_mode() != "full":
 		return false
-	var left: Array = Runes.eligible_ids(member, Runes.owned_names(member, party_rune_names()))
+	var left: Array = Runes.eligible_ids(member, Runes.owned_names(member, party_rune_names()), party_builds())
 	if left.is_empty():
 		return false
 	for id in left:
@@ -2833,7 +2833,7 @@ func grant_rune(member: Dictionary) -> Dictionary:
 	# BATCH HK §2 — what the party holds, not only his pouch (`party_rune_names`).
 	var owned: Array = Runes.owned_names(member, party_rune_names())
 	var ordinary_ids: Array = []
-	for id in Runes.eligible_ids(member, owned):
+	for id in Runes.eligible_ids(member, owned, party_builds()):
 		if not Runes.is_engine_rune(String(id)):
 			ordinary_ids.append(id)
 	if ordinary_ids.is_empty():
@@ -2944,7 +2944,7 @@ func roll_fight_drop() -> Dictionary:
 			return generate_rune(party.pick_random())
 	var pool: Array = []
 	for m in party:
-		for id in Runes.eligible_ids(m, Runes.owned_names(m, held)):
+		for id in Runes.eligible_ids(m, Runes.owned_names(m, held), party_builds()):
 			if not pool.has(id):
 				pool.append(id)
 	if pool.is_empty():
@@ -2986,6 +2986,128 @@ func nameplate(member: Dictionary) -> String:
 	if Classes.SPEC_INFO.has(spec):
 		return String(Classes.SPEC_INFO[spec]["name"])
 	return String(member.get("key", "")).capitalize()
+
+
+# ══ BATCH LP §3–§4 — WHO HERE BUILDS A SHARED MECHANIC, AND WHO FEEDS ON IT ══════════════════════════════════════════════
+#
+# **WHAT THE NEXT FIGHT SEATS, NEVER WHAT HE OWNS** (`_fight_card_names`: the opening kit and the earned cards that do not sit
+# out; `check_es` §4 holds the opening-kit half): a benched builder builds nothing, and a lineage's opening cards leave with its engine; and
+# the core runes he has EQUIPPED (`held_engines`), for Volley's Bleed. THE ONE ANSWER for the party, which the rune gate's every door (`Runes.MECHANIC_READ`) and the picks screen's
+# note read; `battle._mech_builds` derives the fight's own off the units, and `check_lp` §4 holds the two
+# equal on a bare group and on one carrying a builder card.
+func party_builds() -> Array:
+	var names: Array = []
+	var engines: Array = []
+	for m in party:
+		names.append_array(_fight_card_names(m))
+		engines.append_array(held_engines(m))
+	return Classes.builds_of(names, engines)
+
+
+# The cards the next fight seats for this hero: his opening kit and his earned cards that do not sit out — the bar the spawn
+# builds (`check_es` §4 holds the two halves to it).
+func _fight_card_names(member: Dictionary) -> Array:
+	var out: Array = opening_kit_names(member)
+	for n in seated_ability_names(member):
+		if not out.has(n):
+			out.append(n)
+	return out
+
+
+# Each [the hero, the card or rune] here that builds (`want_builds`) or feeds on `mech`: a seated card, for a builder an equipped
+# core rune (named by its engine), for a feeder a worn rune.
+func _mech_holders(mech: String, want_builds: bool) -> Array:
+	var out: Array = []
+	for m in party:
+		var who := "the %s" % nameplate(m)
+		for n in _fight_card_names(m):
+			var roles: Array = Classes.mechanic_builds(String(n)) if want_builds else Classes.mechanic_feeds(String(n))
+			if roles.has(mech):
+				out.append([who, String(n)])
+		if want_builds:
+			for e in held_engines(m):
+				if Classes.engine_builds(String(e)).has(mech):
+					out.append([who, String((Classes.RULE_ENGINES.get(e, {}) as Dictionary).get("name", String(e).capitalize()))])
+		if not want_builds:
+			for r in m.get("runes", []):
+				var rd: Dictionary = r
+				if bool(rd.get("equipped", false)) and Runes.mechanic_read(String(rd.get("id", ""))) == mech:
+					out.append([who, String(rd.get("name", ""))])
+	return out
+
+
+# "a", "a and b", "a, b and c", and past three "a, b, c and 2 more".
+func _mech_join(items: Array) -> String:
+	if items.size() <= 1:
+		return "" if items.is_empty() else String(items[0])
+	var head: Array = items.slice(0, mini(items.size(), 3))
+	var more := items.size() - head.size()
+	if more > 0:
+		return "%s and %d more" % [", ".join(head), more]
+	return "%s and %s" % [", ".join(head.slice(0, head.size() - 1)), head[-1]]
+
+
+# **THE NOTE A CARD OR A RUNE CARRIES ON THE PICKS SCREEN** (the designer's *clearly saying it*): what it builds or feeds on, and
+# who here answers it — a feeder names whose seated card builds it, a builder whose seated card or worn rune feeds on it. `tile`
+# is the tile's one line, `tile_short` the same line without the names for a tile too narrow for them (the screen measures and
+# picks), `hover` the sentence the hover shows, `lit` whether someone here answers it (the tile draws it in gold, else grey). A card or rune that shares nothing returns {}. The player's words say *here*, never the group's
+# other name.
+func mechanic_note(card_name: String = "", rune_id: String = "") -> Dictionary:
+	var builds: Array = Classes.mechanic_builds(card_name) if card_name != "" else []
+	var feeds: Array = Classes.mechanic_feeds(card_name) if card_name != "" else []
+	if rune_id != "":
+		builds = Runes.mechanic_builds(rune_id)
+		feeds = [] if Runes.mechanic_read(rune_id) == "" else [Runes.mechanic_read(rune_id)]
+	if builds.is_empty() and feeds.is_empty():
+		return {}
+	var mech := String((builds + feeds)[0])
+	var word := String(Classes.MECHANICS.get(mech, mech))
+	var makers: Array = [] if feeds.is_empty() else _mech_holders(mech, true).filter(func(p): return String(p[1]) != card_name)
+	var eaters: Array = [] if builds.is_empty() else _mech_holders(mech, false).filter(func(p): return String(p[1]) != card_name)
+	var heroes_of := func(ps: Array) -> Array:
+		var hs: Array = []
+		for p in ps:
+			if not hs.has(String(p[0])):
+				hs.append(String(p[0]))
+		return hs
+	var named := func(ps: Array) -> Array:
+		return ps.map(func(p): return "%s's %s" % [String(p[0]), String(p[1])])
+	var who := func(hs: Array, one: String, many: String) -> String:
+		if hs.size() >= 3:
+			return "%d heroes %s" % [hs.size(), many]
+		return "%s %s" % [" and ".join(hs), one if hs.size() == 1 else many]
+	var tile := ""
+	var short := ""
+	var hover := ""
+	var lit := false
+	if not builds.is_empty() and not feeds.is_empty():
+		lit = not makers.is_empty() or not eaters.is_empty()
+		tile = "Builds and feeds on %s" % word
+		short = tile
+		hover = "Builds and feeds on %s: %s; %s." % [word,
+			("built here too by %s" % _mech_join(named.call(makers))) if not makers.is_empty() else "no one else here builds it",
+			("fed on by %s" % _mech_join(named.call(eaters))) if not eaters.is_empty() else "no one else here feeds on it"]
+	elif not feeds.is_empty():
+		lit = not makers.is_empty()
+		if lit:
+			tile = "Feeds on %s · %s" % [word, who.call(heroes_of.call(makers), "builds it", "build it")]
+			short = "Feeds on %s · built here" % word
+			hover = "Feeds on %s: %s %s it." % [word, _mech_join(named.call(makers)), "builds" if makers.size() == 1 else "build"]
+		else:
+			tile = "Feeds on %s · no one here builds it" % word
+			short = "Feeds on %s · not built here" % word
+			hover = "Feeds on %s: no one here has a card or core rune equipped that builds it yet." % word
+	else:
+		lit = not eaters.is_empty()
+		if lit:
+			tile = "Builds %s · %s" % [word, who.call(heroes_of.call(eaters), "feeds on it", "feed on it")]
+			short = "Builds %s · used here" % word
+			hover = "Builds %s: %s %s on it." % [word, _mech_join(named.call(eaters)), "feeds" if eaters.size() == 1 else "feed"]
+		else:
+			tile = "Builds %s" % word
+			short = tile
+			hover = "Builds %s: no one here feeds on it yet." % word
+	return {"tile": tile, "tile_short": short, "hover": hover, "lit": lit, "mechanic": mech}
 
 
 # ══ BATCH FD §1 — THE CACHE'S OFFER IS RE-ASKED AT PICK TIME, NOT ONLY ROLLED
@@ -3094,8 +3216,11 @@ func rune_choice(member: Dictionary) -> Array:
 # engine is gone and returns when it is slotted — applied to an offer.
 func _engine_seated(member: Dictionary, triple: Array) -> Array:
 	var equipped: Array = held_engines(member)
+	# BATCH LP §4 — AND A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS SITS OUT OF THE ANSWER THE SAME WAY: not written back,
+	# so equipping a card that builds it brings it back.
+	var builds: Array = party_builds()
 	return triple.filter(func(c): return Runes.offerable(
-		String((c as Dictionary).get("id", "")), equipped))
+		String((c as Dictionary).get("id", "")), equipped) and Runes.mechanic_ok(String((c as Dictionary).get("id", "")), builds))
 
 
 # The queued candidates the engine gate is holding back from the head triple, for
@@ -3819,7 +3944,7 @@ func sitting_out_rune_names(member: Dictionary) -> Array:
 	for r in member.get("runes", []) + member.get("engines", []):
 		var rd: Dictionary = r
 		if bool(rd.get("equipped", false)) \
-				and Runes.sits_out(String(rd.get("id", "")), held, worn):
+				and Runes.sits_out(String(rd.get("id", "")), held, worn, party_builds()):
 			out.append(String(rd.get("name", "")))
 	return out
 
@@ -3863,6 +3988,11 @@ func rune_sits_out_note(rune_id: String, engines: Array = [], worn: Array = []) 
 		return "Sits out of every fight while the\n%s is worn, which forbids\nthe damage it deals.\nStill worn: the slot stays filled.\nUnequipping the rune frees the slot." % String(
 			Runes.config(canc).get("name", "the rune that cancels it"))
 	var eng := Runes.engine_read(rune_id)
+	# BATCH LP §4 — A FOURTH CAUSE, ON THE SAME SENTENCE: it feeds on a mechanic nobody here has a card or core rune equipped to build. GX's
+	# opening clause and closing lines word for word; broken at 44 for the tooltip.
+	if (eng == "" or engines.has(eng)) and not Runes.mechanic_ok(rune_id, party_builds()):
+		return "Sits out of every fight while no\none here has a card or core rune\nequipped that builds %s.\nStill worn: the slot stays filled.\nUnequipping the rune frees the slot." % \
+			String(Classes.MECHANICS.get(Runes.mechanic_read(rune_id), "it"))
 	if (eng == "" or engines.has(eng)) and Runes.needs_companion(rune_id) \
 			and Classes.dismisses_pet(engines):
 		return "Sits out of every fight while the\n%s\nStill worn: the slot stays filled.\nUnequipping the rune frees the slot." % _dismisser_clause(engines)
@@ -6527,7 +6657,7 @@ func claim_reward() -> Dictionary:
 			# no longer draws: a hero with only crest runes left cannot be paid here.
 			var scoped_names: Array = held_names + crest_rune_names()
 			for m in party:
-				if not Runes.pool_empty_for(m, scoped_names):
+				if not Runes.pool_empty_for(m, scoped_names, party_builds()):
 					takers.append(m)
 			var looter: Dictionary = (takers if not takers.is_empty()
 				else party).pick_random()
@@ -6536,7 +6666,7 @@ func claim_reward() -> Dictionary:
 				if runes_mode() == "off":
 					return {"text": "", "shop": false}
 				return {"text": "RUNE (the bargain): nothing left to hand over — %s."
-					% Runes.empty_offer_reason(looter, held_names), "shop": false}
+					% Runes.empty_offer_reason(looter, held_names, party_builds()), "shop": false}
 			queue_rune_pick(looter, candidates)
 			# **AND THE COUNT IS READ OFF THE TRIPLE**, for the elite cache's
 			# reason: a short triple is ordinary now and "one of three" would be

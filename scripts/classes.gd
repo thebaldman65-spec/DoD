@@ -2565,6 +2565,9 @@ static func computed_block(ab: Ability, attack: int = 0,
 	# BATCH KV — THE DRAFT LABEL (HS §3e, the designer's *Yes, label next*): one line for each conjunction the
 	# card feeds (`conjunction_lines`), above the tell, which stays last.
 	lines.append_array(conjunction_lines(ab))
+	# BATCH LP §2 — SHARED MECHANICS (the designer's *Build it, Bleed first*): what the card builds or feeds on, said on the
+	# card (`mechanic_lines`), after the recipes and above the tell, which stays last.
+	lines.append_array(mechanic_lines(ab))
 	# BATCH CM §1 — THE TELL, third of three surfaces, and LAST IN THE BLOCK on
 	# purpose: it is the one line that is about whether the card resolves at all,
 	# so it reads after everything it can take away. The draft card is where the
@@ -2659,6 +2662,83 @@ static func conjunction_lines(ab: Ability) -> PackedStringArray:
 		if feeds.has(String(pair[0])) or feeds.has(String(pair[1])):
 			out.append("Conjunction: %s (%s + %s)" % [String(info[cid][0]), String(info[pair[0]][0]),
 				String(info[pair[1]][0])])
+	return out
+
+
+# ══ BATCH LP — SHARED MECHANICS: ONE HERO BUILDS, ANOTHER FEEDS ON IT ══════════════════════════════════════════════════
+#
+# **THE DESIGNER's WORDS (13 December)**: *"i want them to synergize with clearly saying it … a hero can cause bleed buildup and
+# another benefits from the bleed stacks or a blood loss"*, then *"Build it, Bleed first"*. A SHARED MECHANIC is a thing one
+# hero's cards make on an enemy and another hero's cards or runes cash in. One ships: BLEED (the meter `BattleUnit.bleed_buildup`,
+# its bleedout, and the Blood Loss a bleedout leaves). The next wait on the designer's playtest of this one.
+#
+# **A card BUILDS one when its own cast raises an enemy's Bleed meter or opens a bleedout** — `check_lp` §1 casts every card in
+# the corpus by its class on a clean board and on primed ones, the Hunter's refused cards on a board holding each companion
+# (`check_kv`'s drive), and asserts this table's
+# builders are exactly the cards that did, and that every card whose `bleed_build` field is set is one of them (the field the
+# source, this table the answer the screens ask). **AND A CARD THAT CALLS A BUILDER BUILDS THROUGH IT**: Summon Companion is
+# refused by that drive (its picker), and the companion it may call, Canis, opens Bleed with every blow — so it builds, and its
+# line names the call (`via`); `check_lp` §1 drives Canis's blow. **A CORE RUNE BUILDS ONE TOO** when its engine lays it on a
+# card's strike: Volley's share of Bleed (`MECHANIC_ENGINES`), so a Volley Hunter with no Bleed card still builds it. **A card FEEDS ON one when what it does reads the meter, a bleedout or Blood Loss**
+# (Gut Rip consumes the meter, Battle Shout reads it summed across the enemies, Blood Debt pays at a bleedout);
+# `check_lp` §1 holds each feeder's read site by its needle, and holds that no other card's handler reads the meter. The meter has no owner, so a feeder reads whatever any hero (or the wolf) built.
+# A rune that feeds on one is `Runes.MECHANIC_READ`'s row, offered only while someone here builds it (HE §1 overturned in part).
+const MECHANICS := {"bleed": "Bleed"}
+const MECHANIC_CARDS := {
+	"Hack and Slash": {"builds": ["bleed"]}, "Rampage": {"builds": ["bleed"]}, "Wildstrikes": {"builds": ["bleed"]},
+	"Gut Rip": {"builds": ["bleed"], "feeds": ["bleed"]},
+	"Summon Canis": {"builds": ["bleed"]}, "Kill Command": {"builds": ["bleed"]}, "Savage Sweep": {"builds": ["bleed"]},
+	"Summon Companion": {"builds": ["bleed"], "via": "Canis"},
+	"Call the Wilds": {"builds": ["bleed"]}, "Call of the Wild": {"builds": ["bleed"]},
+	"Battle Shout": {"feeds": ["bleed"]}, "Blood Debt": {"feeds": ["bleed"]},
+}
+# The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`).
+const MECHANIC_ENGINES := {"volley": ["bleed"]}
+
+
+# The mechanics card `card_name` builds / feeds on — THE ONE ANSWER each, so the card's line, the picks screen's note, the
+# party's builders and the gate cannot disagree.
+static func mechanic_builds(card_name: String) -> Array:
+	return (MECHANIC_CARDS.get(card_name, {}) as Dictionary).get("builds", [])
+
+
+static func mechanic_feeds(card_name: String) -> Array:
+	return (MECHANIC_CARDS.get(card_name, {}) as Dictionary).get("feeds", [])
+
+
+static func engine_builds(engine_id: String) -> Array:
+	return MECHANIC_ENGINES.get(engine_id, [])
+
+
+# The mechanics any of the cards `names` or the engines `engines` builds, in `MECHANICS`' order — what the heroes' seated
+# cards and held engines, or a fight's heroes, can make (`Run.party_builds`, `battle._mech_builds`).
+static func builds_of(names: Array, engines: Array = []) -> Array:
+	var out: Array = []
+	for m in MECHANICS:
+		var hit := false
+		for n in names:
+			if mechanic_builds(String(n)).has(m):
+				hit = true
+				break
+		for e in engines:
+			if not hit and engine_builds(String(e)).has(m):
+				hit = true
+		if hit:
+			out.append(m)
+	return out
+
+
+# **THE LINES**: *Builds: Bleed* and *Feeds on: Bleed*, in the block's own *Key: value* form, the name off `MECHANICS` —
+# one line each, builds first; a card that builds through a call names it (*Builds: Bleed (Canis)*).
+static func mechanic_lines(ab: Ability) -> PackedStringArray:
+	var out := PackedStringArray()
+	if ab == null:
+		return out
+	var via := String((MECHANIC_CARDS.get(ab.display_name, {}) as Dictionary).get("via", ""))
+	for m in mechanic_builds(ab.display_name):
+		out.append("Builds: %s" % String(MECHANICS.get(m, m)) + (" (%s)" % via if via != "" else ""))
+	for m2 in mechanic_feeds(ab.display_name):
+		out.append("Feeds on: %s" % String(MECHANICS.get(m2, m2)))
 	return out
 
 

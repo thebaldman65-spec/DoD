@@ -37,6 +37,7 @@ shieldwall	Shieldwall	SW	buff	helps its bearer; its words name no harm to it
 empower	Empower	+A	buff	helps its bearer; its words name no harm to it
 exposed	Exposed	E	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 cripple	Cripple	Cr	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
+blood_loss	Blood Loss	Lo	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 hexed	Hexed	Hx	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 retaliate	Retaliation	Rt	buff	helps its bearer; its words name no harm to it
 dazed	Dazed	Dz	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift

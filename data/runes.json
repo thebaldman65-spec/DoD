@@ -1152,5 +1152,23 @@
 		"price": 150, "engine": "field_kit",
 		"desc": "A Hunter engine.",
 		"payload": {}
+	},
+	"red_sacrament": {
+		"name": "Red Sacrament", "scope": "class:cleric",
+		"price": 150,
+		"desc": "Whenever an enemy bleeds out, every hero heals {=@payload.stat.rune_red_sacrament}% of maximum health.",
+		"payload": {"stat": {"rune_red_sacrament": 3}}
+	},
+	"seared_veins": {
+		"name": "Seared Veins", "scope": "class:mage",
+		"price": 150,
+		"desc": "The Mage's Burn deals {=@payload.stat.rune_seared_veins}% more to an enemy with Bleed on its meter.",
+		"payload": {"stat": {"rune_seared_veins": 25}}
+	},
+	"pale_prey": {
+		"name": "Pale Prey", "scope": "class:hunter",
+		"price": 150,
+		"desc": "+{=@payload.stat.rune_pale_prey}% crit chance against an enemy suffering Blood Loss.",
+		"payload": {"stat": {"rune_pale_prey": 20}}
 	}
 }

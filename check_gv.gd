@@ -138,7 +138,9 @@ const ROWS := {
 	# it is `STATUS` in the groups below and its read site asks no engine.
 	"long_fuse": "overburn", "killing_cold_fk": "permafrost", "deep_cold": "permafrost",
 	"mirror_guard": "seasoned",
-	"slaughterhouse_rune": "bloodrage", "bared_plate": "heavy_plating",
+	"bared_plate": "heavy_plating",
+	# BATCH LP §4 — THE SLAUGHTERHOUSE LEFT BLOOD FRENZY's ROW FOR THE `MECHANIC` GROUP (HE §1 overturned in part): it is
+	# gated on a builder of Bleed someone here has equipped, not on its wearer's engine.
 }
 
 # ── THE OTHER TWENTY-FIVE, AND WHAT EACH READS IN PLACE OF AN ENGINE ────────
@@ -233,6 +235,17 @@ const GROUPS := {
 	# BATCH JH §1 — A CREST RUNE THAT READS WHAT EVERY HERO WEARS, AND NAMES NO ENGINE: no `ENGINE_READ` row, because it
 	# reads no one engine and pays every party that builds for it (JG named a core here; the re-key took the exception out).
 	"communion": ["CREST", "every hero's damage dealt, while every hero who stands wears two or more core runes"],
+	# **BATCH LP §4 — `MECHANIC`: FOUR RUNES GATED ON A BUILDER SOMEONE HERE HAS EQUIPPED, NOT ON AN ENGINE.** Each feeds on
+	# Bleed (`Runes.MECHANIC_READ`) and is offered, kept worn and paid only while someone here has a card or a core rune
+	# equipped that builds it; the wearer's own engine is never asked, so the four-arm drive below (engine equipped, engine
+	# owned) has nothing to hold, and the Slaughterhouse's arm there retired with its row. **`check_lp` §4 AND §6 ARE THEIR
+	# ARM**: the gate at every door, and each rune driven worn with a builder seated and without. §2 and §3 here ask the
+	# pool with no builders passed — the census's reading, under which a caller that passes none is not asked — so there
+	# each reads as a rune no engine withholds, and a hero's offer in play holds it only while someone here builds Bleed.
+	"slaughterhouse_rune": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped (Blood Frenzy's row until LP)"],
+	"red_sacrament": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
+	"seared_veins": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
+	"pale_prey": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
 }
 
 # The cards a drive casts beyond the one `requires_ability` names, seated drafted
@@ -465,8 +478,12 @@ func _s0_the_population() -> void:
 					and String(e.get("scope", "")).begins_with("class:")
 				var is_crest: bool = String(GROUPS.get(id, [""])[0]) == "CREST" \
 					and Runes.is_party_scope(String(e.get("scope", "")))
-				ok(is_kit or is_crest,
-					"§0: the ordinary rune %s is written for no lineage and is neither a class-scoped KIT rune nor a crest rune (%s)"
+				# BATCH LP §4 — OR A CLASS-SCOPED `MECHANIC` RUNE, written for its class to feed on what another hero builds.
+				var is_mech: bool = String(GROUPS.get(id, [""])[0]) == "MECHANIC" \
+					and SEATS.has(String(e.get("scope", "")).trim_prefix("class:")) \
+					and String(e.get("scope", "")).begins_with("class:")
+				ok(is_kit or is_crest or is_mech,
+					"§0: the ordinary rune %s is written for no lineage and is neither a class-scoped KIT or MECHANIC rune nor a crest rune (%s)"
 						% [id, e.get("scope", "")])
 			else:
 				ok(String(e.get("scope", "")) == "class:" + Classes.class_of_spec(_lineage(String(id))),
@@ -493,6 +510,14 @@ func _s0_the_population() -> void:
 		ok(why.length() > 20, "§0: %s's row carries no reason" % id)
 	for id2 in Runes.ENGINE_READ:
 		ok(ROWS.has(id2), "§0: `Runes.ENGINE_READ` gates %s, which no ruling names" % id2)
+	# BATCH LP §4 — AND `Runes.MECHANIC_READ` IS THE MECHANIC GROUP, BOTH WAYS: every rune gated on a builder is sorted there,
+	# and nothing sorted there is ungated or gated on an engine as well.
+	for id2m in Runes.MECHANIC_READ:
+		ok(String(GROUPS.get(id2m, [""])[0]) == "MECHANIC", "§0: `Runes.MECHANIC_READ` gates %s, which is not in the MECHANIC group" % id2m)
+	for id2g in GROUPS:
+		if String(GROUPS[id2g][0]) == "MECHANIC":
+			ok(Runes.mechanic_read(String(id2g)) != "" and Runes.engine_read(String(id2g)) == "",
+				"§0: %s is in the MECHANIC group and `Runes.MECHANIC_READ` does not gate it, or an engine gates it too" % id2g)
 	# THE ROWS AND THE GROUPS PARTITION THE ORDINARY RUNES.
 	var sorted := {}
 	for id3 in _ordinary():
@@ -735,13 +760,6 @@ func _drive(id: String, s: Node) -> Dictionary:
 			seed(SEED)
 			await s._resolve(u, u.abilities[0], f0, "good")
 			return {"dealt": was3 - f0.hp}
-		"slaughterhouse_rune":
-			s._add_bleed_with_burst(f0, 100)
-			var first2 := true
-			for other3 in s.get("heroes") + s.get("enemies"):
-				if other3 != u and not other3.dead and other3.next_time <= u.next_time:
-					first2 = false
-			return {"first": first2}
 		# ── HEAVY PLATING ──
 		"standing_wall":
 			u.plating_bonus = 0.24
@@ -916,7 +934,9 @@ func _s1_every_rune_driven() -> void:
 	var others_ok := 0
 	var kit := 0
 	var crest := 0
+	var mech := 0
 	var hf_src := FileAccess.get_file_as_string("res://check_hf.gd")
+	var lp_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_lp.gd"))
 	var ho_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_ho.gd"))
 	var hp_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_hp.gd"))
 	for id in _ordinary():
@@ -948,6 +968,13 @@ func _s1_every_rune_driven() -> void:
 			ok(hf_src.contains('\t"%s": [' % id) and hf_src.contains("_s1_the_fifteen"),
 				"§1: %s reads no engine and `check_hf` §1 does not drive it — a KIT rune nobody drives" % id)
 			kit += 1
+			continue
+		# BATCH LP §4 — A `MECHANIC` RUNE IS GATED ON A BUILDER SOMEONE HERE HAS EQUIPPED, NOT ON ITS WEARER's ENGINE, SO THE
+		# FOUR ARMS BELOW HAVE NOTHING TO HOLD: `check_lp` §6 DRIVES IT WORN WITH A BUILDER SEATED AND WITHOUT (the group's comment).
+		if String(GROUPS.get(id, [""])[0]) == "MECHANIC":
+			ok(lp_src.contains('"%s"' % id) and lp_src.contains("const FEEDER_RUNES := [") and lp_src.contains("func _s6_runes("),
+				"§1: %s feeds on a shared mechanic and `check_lp` §6 does not drive it — a MECHANIC rune nobody drives" % id)
+			mech += 1
 			continue
 		var ew: Dictionary = await _arm(id, true, true)
 		var en: Dictionary = await _arm(id, true, false)
@@ -982,8 +1009,8 @@ func _s1_every_rune_driven() -> void:
 	for id6 in GROUPS:
 		if String(GROUPS[id6][0]) == "DEAD":
 			dead += 1
-	print("    %d of %d rows pay equipped and move nothing unequipped; %d of %d others pay unequipped (%d named DEAD); %d KIT runes driven by `check_hf` §1; %d CREST runes driven by `check_ho` §5 or `check_hp` §2" % [
-		rows_ok, ROWS.size(), others_ok, GROUPS.size() - dead - kit - crest, dead, kit, crest])
+	print("    %d of %d rows pay equipped and move nothing unequipped; %d of %d others pay unequipped (%d named DEAD); %d KIT runes driven by `check_hf` §1; %d CREST runes driven by `check_ho` §5 or `check_hp` §2; %d MECHANIC runes driven by `check_lp` §6" % [
+		rows_ok, ROWS.size(), others_ok, GROUPS.size() - dead - kit - crest - mech, dead, kit, crest, mech])
 	ok(rows_ok == ROWS.size(), "§1: only %d of %d rows read clean on both arms" % [rows_ok, ROWS.size()])
 	await _s1b_the_price()
 	await _s1c_the_half()

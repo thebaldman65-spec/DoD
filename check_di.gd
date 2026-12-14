@@ -175,7 +175,10 @@ const SRC_FLOOR := 107
 # **BATCH LB MOVED IT 231 -> 232, AND SAYS WHY. Net +1, one arrival.** Stand Together (`_resolve_call`, a move the heroes' Resolve
 # buys) lays `stand_together` on every standing hero, passing the hero who called it as the source, DI's rule, so `with_src` moves
 # with it. `SRC_FLOOR` did not move.
-const CALL_SITES := 232
+# **BATCH LP MOVED IT 232 -> 233, AND SAYS WHY. Net +1, one arrival.** Blood Loss, laid on an enemy that survives its bleedout,
+# passes no source: the meter has no owner — Bleed is built by any hero's cards — so its source is ambiguous, and DI's rule is to
+# report that, never to pick (`docs/reports/LP.md`; LP's RULINGS OWED, item 4). `with_src` did not move; `SRC_FLOOR` did not move.
+const CALL_SITES := 233
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

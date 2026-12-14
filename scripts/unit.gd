@@ -29,6 +29,8 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# BATCH KJ — the warband's four new afflictions on a hero, each one a cleanse lifts (the designer's picks); none is a hex (`HEX_IDS`).
 	"silenced", "branded", "doomed", "singled_out",
 	"bleed", "sunder", "mocked", "stunned", "exposed", "cripple", "dazed",
+	# BATCH LP §5 — Blood Loss, what a bleedout leaves on the body that survives it: an affliction a cleanse lifts.
+	"blood_loss",
 	"bewitch", "psychosis", "decay", "ruin", "hysteria",
 	"umbral_sigil", "elem_weak", "melted", "blind", "snared", "caught", "broken",
 	"slow_burn",
@@ -1675,6 +1677,9 @@ var rune_blood_debt := 0      # rune-owned: Blood Debt 1 (a FLAG)
 var rune_butchers_bill := 0   # rune-owned: the Butcher's Bill 50 (percent, the roll)
 var rune_open_vein := 0       # rune-owned: the Open Vein 1 (a FLAG)
 var rune_bleedout_action := 0  # rune-owned: the Slaughterhouse 1 (a FLAG)
+var rune_red_sacrament := 0    # rune-owned: Red Sacrament, % of maximum health every hero heals on a bleedout (LP)
+var rune_seared_veins := 0   # rune-owned: Seared Veins, % more on his Burn's tick at a body with Bleed on its meter (LP)
+var rune_pale_prey := 0   # rune-owned: Pale Prey, crit chance % against a body in Blood Loss (LP)
 # **NOT RUNE FIELDS, and deliberately not**: the Last Word's re-arm latch and
 # the Slaughterhouse's per-turn bound are ENGINE STATE — battle-scoped, written
 # by the battle, read by the battle, written by no payload (`ruin_shared_in`'s

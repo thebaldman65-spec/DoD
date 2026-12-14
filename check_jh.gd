@@ -548,8 +548,10 @@ func _s1g_the_draw() -> void:
 	_new_run(-1)
 	var held: Array = _run.party_rune_names()
 	var offered := 0
+	# BATCH LP §4 — ASKED AS THE DROP ASKS: `roll_fight_drop` passes what someone here builds (`Run.party_builds`), so a rune that
+	# feeds on Bleed is in the drop's union only while someone builds it (the close-read found this union the drop's no longer).
 	for m in _run.party:
-		if Runes.eligible_ids(m, Runes.owned_names(m, held)).has("communion"):
+		if Runes.eligible_ids(m, Runes.owned_names(m, held), _run.party_builds()).has("communion"):
 			offered += 1
 	ok(offered == 4, "§1g: the roll offers it to %d of the four" % offered)
 	var dealt := 0
