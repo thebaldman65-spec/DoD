@@ -3,3 +3,6 @@
 *.import
 .DS_Store
 *.tmp
+
+# Batch work backups (scratch copies, logs, lanes); kept outside version control
+save-backups/
