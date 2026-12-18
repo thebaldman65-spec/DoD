@@ -488,8 +488,10 @@ new block written here):
   `docs/` and BATCH FH BROUGHT IT BACK INTO THE REPO** at `res://DoD-archive/addendum.html`; it is
   not `docs/addendum.html` and it is not outside the repo any more.
 - User drops new assets in `../imported files/` — always check there.
-  New character sprites need the Soldier format: 100x100 frame strips named
-  `Name_Idle/Walk/Attack01-03/Hurt/Death.png`.
+  New character sprites follow the spec in `~/Documents/.claude/agents/sprite-artist.md`
+  (96x96 frame strips, ~72 px characters shown at 2x, named `Name_Idle/Walk/Attack01/Hurt/Death.png`);
+  the old Soldier-format 100x100 rule is RETIRED. Work-in-progress art lives in
+  `assets/sprites/test/` and is not wired into the game until the designer says so.
 - Commit AND PUSH (origin/main) after each change batch. **A MERGE BATCH PUSHES TO THE MERGE
   BRANCH INSTEAD, AND CONFIRMS THAT BRANCH'S REMOTE AGAINST LOCAL HEAD — the rule and the
   per-file conflict conventions live in `docs/ways-of-working.md` and are not restated here

@@ -6,3 +6,6 @@
 
 # Batch work backups (scratch copies, logs, lanes); kept outside version control
 save-backups/
+
+# Local MCP config (holds API keys)
+.mcp.json
