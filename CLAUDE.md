@@ -1585,7 +1585,7 @@ as a live decision.
 
 ## Architecture (all UI built in code, no editor scenes)
 - `scripts/run_state.gd` (autoload `Run`): party/items/gold/the LINE/zones,
-  save (user://run_save.bin v18, auto-saved at every step onto a node, at every
+  save (user://run_save.bin v19, auto-saved at every step onto a node, at every
   resolution, and inside a fight as each party loss lands — GH; `resume_scene` places
   a resumed run — GF), relic slots
   (max 3) and who holds each held one (KD), the offer table (MODIFIERS/REWARDS), merchant+event scheduling,
@@ -1656,13 +1656,14 @@ questions now; `can_equip`, `equipped_learned` and `Profile.equip_cell` are dele
 · **VERSIONS** — `Profile` is **v3** (FX: the ledger keys to the CLASS) and reads a **v2 profile
   by a one-step migration** that folds its twelve spec purses into four. **Its floor,
   `MIN_VERSION`, is 2 — the oldest version this build carries a migration for** — so a v1 profile
-  is REFUSED rather than silently zeroed. The run save is **v18** and **a pre-v10 save is REFUSED and
+  is REFUSED rather than silently zeroed. The run save is **v19** and **a pre-v10 save is REFUSED and
   cleared** (the final zone gained a 17th slot; a v9 map has no position after its boss).
   **v11 (CT), v12 (EG), v13 (GF), v14 (HK: the rune bag, the crest and the waiting drops), v15 (HR: the
   bag's class and core runes handed to their heroes on load), v16 (KB: two cards' names read by the save's version,
   two cores made ordinary runes), v17 (KD: who holds each held relic — a v16 save loads with its held relics owed,
-  handed at the next map arrival) AND v18 (LC: the Decay and its ward — a v17 save loads with the Decay at 0, unwarded)
-  ARE ALL TOLERANT AND NONE MOVED THE REFUSAL
+  handed at the next map arrival), v18 (LC: the Decay and its ward — a v17 save loads with the Decay at 0, unwarded)
+  AND v19 (the event engine: the run's flags, its returning events, the event in progress and the event a fight
+  interrupted — a v18 save loads with none of them) ARE ALL TOLERANT AND NONE MOVED THE REFUSAL
   THRESHOLD** — the
   threshold is a claim about a structure this build cannot walk, and a version bump for a field
   with a sane default is not one. **DO NOT RAISE THE THRESHOLD TO MATCH THE VERSION.** **AND A SAVE FROM A NEWER

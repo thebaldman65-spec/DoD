@@ -373,6 +373,11 @@ static func start_run(run: Node) -> void:
 # scene for it, so the walker keeps stepping until it finds a fight.
 static func walk_to_next_fight(run: Node) -> bool:
 	while true:  # non-combat nodes resolve in place and the walk carries on
+		# THE EVENT ENGINE — a returning event that came due is played on arrival, as the map opens it.
+		while run.arm_due_event():
+			if _play_event(run, String(run.pending_event)):
+				return true  # the event started a fight: it is armed, as a fight node's is
+			run.pending_event = ""
 		_rich_top_up(run)
 		var reach: Array = run.reachable()
 		if reach.is_empty():
@@ -416,6 +421,8 @@ static func walk_to_next_fight(run: Node) -> bool:
 		if ty == "event":
 			events_seen += 1
 			_resolve_event(run)
+			if not run.event_fight.is_empty() and run.encounter_pending():
+				return true  # THE EVENT ENGINE — the event started a fight: armed, as a fight node's is
 			continue
 		# §3: the offer, gated to elites and mini-bosses by Batch AO §2 — the
 		# harness must walk the road the player walks. The bot takes the SEVEREST
@@ -798,16 +805,23 @@ static func _roll_rune_offers(run: Node) -> Array:
 # The event screen boiled down to policy: draw at the door, take the first
 # choice whose requirements pass, apply every effect. Mirrors map_screen +
 # event_screen minus Profile.note_event (sims never write the chronicle).
-static func _resolve_event(run: Node) -> void:
-	var id := Events.pick(run)
+static func _resolve_event(run: Node, id: String = "", page: Dictionary = {}) -> Dictionary:
+	# THE EVENT ENGINE — called bare, it draws and plays the event (`_play_event`); called with an event and one of its
+	# pages, it takes that page's choice and returns it ({} when none was open). An event with no pages is one call of each.
 	if id == "":
-		return
-	run.seen_events.append(id)
-	event_counts[id] = int(event_counts.get(id, 0)) + 1
+		id = Events.pick(run)
+		if id == "":
+			return {}
+		run.seen_events.append(id)
+		event_counts[id] = int(event_counts.get(id, 0)) + 1
+		_play_event(run, id)
+		return {}
 	# BATCH LC — every choice read as the Decay makes it (`Events.choice_now`, the screen's door: no divergence, the player's
 	# price). Past a mark, an open choice that lowers the Decay first (a POLICY, DV43); otherwise the first open choice.
+	# THE EVENT ENGINE — each read as the party reads it first (`Events.reveal_choice`), as the screen draws it.
 	var choices: Array = []
-	for c in Events.config(id).get("choices", []):
+	for raw in page.get("choices", []):
+		var c: Dictionary = Events.reveal_choice(run, raw)
 		choices.append(Events.choice_now(run, c))
 	if run.decay_mark() > 0:
 		var pushes: Array = []
@@ -825,7 +839,35 @@ static func _resolve_event(run: Node) -> void:
 			wounds_treated_event += maxi(carried_before - _wounds_carried(run), 0)
 			# BATCH KD — a relic the event granted is handed now, as the player's next arrival would hand it.
 			hand_owed_relics(run)
-			return
+			return choice
+	return {}
+
+
+# THE EVENT ENGINE — the event played page by page through the screen's doors (`Events.session`, `Events.next_step`):
+# on each page the bot takes what it always took (`_resolve_event`), and a node pick takes the nearest node. Bounded, so
+# a page that leads back to itself cannot hold the sim.
+static func _play_event(run: Node, id: String) -> bool:
+	if String(run.event_state.get("id", "")) != id:
+		run.event_state = {}
+	for _page in 32:
+		var st: Dictionary = Events.session(run, id)
+		var choice := _resolve_event(run, id, Events.step_cfg(id, String(st.get("step", ""))))
+		if choice.is_empty():
+			break
+		var nxt := Events.next_step(run, id, choice)
+		if st.has("fight"):
+			run.pending_event = id
+			return bool(run.start_event_fight(String(choice.get("outcome", "")), []))
+		if st.has("choose"):
+			var opts: Array = (st["choose"] as Dictionary).get("options", [])
+			if not opts.is_empty():
+				run.schedule_at_node(String(st["choose"].get("event", "")), int(opts[0]["slot"]), int(opts[0]["node"]))
+			st.erase("choose")
+		if nxt == "":
+			break
+		st["step"] = nxt
+	run.event_state = {}
+	return false
 
 
 # BATCH LD — the wounds the line-up carries.

@@ -507,6 +507,21 @@ var debug_free_travel := false
 var debug_summon := false
 var pending_event := ""    # event id the event screen resolves (not saved:
                            # quitting mid-event forfeits it, node stays spent)
+# ══ THE EVENT ENGINE (feat/event-engine) — what an event leaves on the run ══════════════════════════════════════════
+# `run_flags`: named flags a choice sets (`flag`) or clears (`unflag`), held to the run's end; `flags` / `not_flags`
+# read them, on a choice or on a whole event. `scheduled_events`: returning events not yet due, each
+# {event, steps} (due after that many steps), {event, zone, slot} (any node of that column — the last before a boss)
+# or {event, zone, slot, node} (the node the player chose). `advance` counts them down and moves what comes due to
+# `events_due`, which the map opens one at a time when the party arrives back on it (`arm_due_event`).
+# `event_state`: the event in progress — its page, its counters, a node pick waiting (`Events.session`). All four ride
+# the save (v19); a resume puts the party back on the page it left.
+var run_flags := {}
+var scheduled_events: Array = []
+var events_due: Array = []
+var event_state := {}
+# The event a fight interrupted (`fight` verb): {id, step, counters, prev}, waiting for the fight to be won. The map's
+# arrival after the win reopens it on `step` (`arm_due_event`); a lost fight ends the run, and a new run clears it.
+var event_fight := {}
 # RunSim harness (Batch S): simulated runs live entirely in memory — while
 # set, save_run/clear_save are no-ops so a sim can never touch (or delete)
 # the player's real save file.
@@ -815,6 +830,11 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	encounter = {}
 	seen_events = []
 	pending_event = ""
+	run_flags = {}
+	scheduled_events = []
+	events_due = []
+	event_state = {}
+	event_fight = {}
 	pending_modifier = ""
 	pending_reward = {}
 	pending_item_offers = []
@@ -1148,6 +1168,160 @@ func advance(node: int) -> void:
 	# BATCH LC — EVERY STEP FEEDS THE DECAY, a blacksmith, a merchant and an event as much as a fight: this is the one
 	# mover, so the map, its debug walk and the sim all pay it.
 	add_decay(DECAY_PER_STEP)
+	# THE EVENT ENGINE — every step counts the returning events down, the one place a step is taken.
+	_tick_scheduled_events()
+
+
+# Each scheduled event, one step on: a count of steps falls by one and comes due at zero; a column comes due when the
+# party stands in it (on its node, when one was chosen) and is dropped once the party is past it on another branch or in
+# a later zone. What comes due waits in `events_due` for the next arrival on the map.
+func _tick_scheduled_events() -> void:
+	if scheduled_events.is_empty():
+		return
+	var keep: Array = []
+	for e in scheduled_events:
+		var due := false
+		var passed := false
+		if (e as Dictionary).has("steps"):
+			e["steps"] = int(e["steps"]) - 1
+			due = int(e["steps"]) <= 0
+		elif int(e.get("zone", -1)) == zone_idx:
+			if slot_idx == int(e.get("slot", -1)) and (not e.has("node") or node_idx == int(e["node"])):
+				due = true
+			elif slot_idx >= int(e.get("slot", -1)):
+				passed = true
+		elif int(e.get("zone", -1)) < zone_idx:
+			passed = true
+		if due:
+			events_due.append(String(e.get("event", "")))
+		elif not passed:
+			keep.append(e)
+	scheduled_events = keep
+
+
+# A choice's `schedule` verb (`Events.apply`). `at: "choose"` does not schedule yet: it puts the nodes ahead on
+# `event_state.choose`, the screen asks the player which (`schedule_at_node`), and with no node ahead it falls back to
+# the next step.
+func schedule_event(fx: Dictionary) -> void:
+	var ev := String(fx.get("event", ""))
+	if not Events.exists(ev):
+		push_warning("Run.schedule_event: no event '%s' — nothing scheduled" % ev)
+		return
+	match String(fx.get("at", "steps")):
+		"before_boss":
+			# The NEXT boss: this zone's while the party is short of its last column, the next zone's from there on.
+			var z := zone_idx if slot_idx < BOSS_SLOT - 1 else zone_idx + 1
+			scheduled_events.append({"event": ev, "zone": z, "slot": BOSS_SLOT - 1})
+		"choose":
+			var options := upcoming_nodes(int(fx.get("within", Events.CHOOSE_WITHIN)))
+			if options.is_empty():
+				scheduled_events.append({"event": ev, "steps": 1})
+			else:
+				event_state["choose"] = {"event": ev, "options": options}
+		_:
+			scheduled_events.append({"event": ev, "steps": maxi(int(fx.get("steps", 1)), 1)})
+
+
+# A choice's `fight` verb: the fight is decided now and put on `event_state.fight`; the screen (or the sim) starts it
+# once the choice is applied (`start_event_fight`). The group is the named kinds, else one composed from the zone's
+# roster at the party's depth — an elite's when `group` is "elite" or an `elite` is named, the named kind standing in
+# for the composed chief.
+func begin_event_fight(fx: Dictionary) -> void:
+	var named_elite := String(fx.get("elite", ""))
+	var ty := "elite" if named_elite != "" or String(fx.get("group", "")) == "elite" else "fight"
+	var kinds: Array = []
+	for k in fx.get("enemies", []):
+		if Enemies._load().has(String(Enemies.RETIRED.get(String(k), String(k)))):
+			kinds.append(String(k))
+	var theme := String(fx.get("theme", ""))
+	if kinds.is_empty():
+		kinds = compose(ty, maxi(slot_idx, 0) + 1)
+		if theme == "":
+			theme = last_theme
+		if named_elite != "" and Enemies._load().has(named_elite):
+			var at := -1
+			for i in kinds.size():
+				if ((Enemies._load()[String(kinds[i])] as Dictionary).get("roles", []) as Array).has("elite"):
+					at = i
+					break
+			if at >= 0:
+				kinds[at] = named_elite
+			else:
+				kinds.insert(0, named_elite)
+	event_state["fight"] = {"type": ty, "enemies": kinds, "theme": theme if theme != "" else "Warband",
+		"win_step": String(fx.get("win_step", "")), "win_text": String(fx.get("win_text", ""))}
+
+
+# The fight a choice decided, started: the event steps aside (it is no longer pending, so a quit resumes into the fight)
+# and waits on `event_fight`; the encounter is armed through the map's own doors. False when no fight was decided.
+func start_event_fight(outcome: String, lines: Array) -> bool:
+	var f: Dictionary = event_state.get("fight", {})
+	if f.is_empty():
+		return false
+	event_fight = {"id": pending_event, "step": String(f.get("win_step", "")),
+		"counters": (event_state.get("counters", {}) as Dictionary).duplicate(true),
+		"prev": {"outcome": String(f.get("win_text", "")) if String(f.get("win_text", "")) != "" else outcome,
+			"lines": lines}}
+	var ty := String(f.get("type", "fight"))
+	encounter = {"type": ty, "enemies": f.get("enemies", []), "theme": String(f.get("theme", "Warband")),
+		"from_event": pending_event}
+	pending_event = ""
+	event_state = {}
+	arm_fixed_modifier(ty)
+	arm_decay_twist(ty)
+	return true
+
+
+# The pick the screen took off `event_state.choose`: the event comes due on that node.
+func schedule_at_node(ev: String, slot: int, node: int) -> void:
+	scheduled_events.append({"event": ev, "zone": zone_idx, "slot": slot, "node": node})
+
+
+# The nodes the party can still reach in this zone's next `within` columns, as {slot, node, type}, nearest first.
+func upcoming_nodes(within: int) -> Array:
+	var reach := {}
+	if map.is_empty():
+		return []
+	if slot_idx < 0:
+		for j in (map[0] as Array).size():
+			reach.merge(reachable_from(0, j))
+	else:
+		reach = reachable_from(slot_idx, node_idx)
+	var out: Array = []
+	for key in reach:
+		var s := int(String(key).get_slice(",", 0))
+		var j := int(String(key).get_slice(",", 1))
+		if s > slot_idx and s <= slot_idx + within and s < map.size():
+			out.append({"slot": s, "node": j, "type": String(map[s][j].get("type", ""))})
+	out.sort_custom(func(a, b): return int(a["slot"]) < int(b["slot"]) \
+		or (int(a["slot"]) == int(b["slot"]) and int(a["node"]) < int(b["node"])))
+	return out
+
+
+# The next returning event that is due and whose requirement holds, armed as the event in progress. False when none is;
+# one whose requirement fails is dropped. The map calls this as the party arrives; the sim, at the top of its walk.
+func arm_due_event() -> bool:
+	# An event a won fight interrupted comes back first, on the page its choice named.
+	if not event_fight.is_empty() and not encounter_pending():
+		var f: Dictionary = event_fight
+		event_fight = {}
+		var back := String(f.get("id", ""))
+		if String(f.get("step", "")) != "" and Events.exists(back) \
+				and not Events.step_cfg(back, String(f["step"])).is_empty():
+			pending_event = back
+			event_state = {"id": back, "step": String(f["step"]), "counters": f.get("counters", {}),
+				"prev": f.get("prev", {})}
+			return true
+	while not events_due.is_empty():
+		var id := String(events_due.pop_front())
+		if not Events.exists(id) or not Events.requires_met(self, Events.config(id).get("requires", {})):
+			continue
+		pending_event = id
+		event_state = {}
+		if not sim_run and not Events.is_test(id):
+			Profile.note_event(id)
+		return true
+	return false
 
 
 func current_node() -> Dictionary:
@@ -4588,6 +4762,8 @@ func save_run() -> void:
 		"active_relics": active_relics, "relic_holders": relic_holders, "map": map,
 		"combat_wins": combat_wins,
 		"decay": decay, "decay_ward_slot": decay_ward_slot,
+		"run_flags": run_flags, "scheduled_events": scheduled_events,
+		"events_due": events_due, "event_state": event_state, "event_fight": event_fight,
 	}, true)
 
 
@@ -4621,7 +4797,11 @@ func has_save() -> bool:
 # **BATCH LC — v18: THE DECAY** (`decay`, `decay_ward_slot`). A v17 build would read the save and write the clock away on its
 # next save — a key an older build drops, the case a bump is for (IB §0.2). A v17 save loads here at 0, unwarded. The floor
 # does not move.
-const SAVE_VERSION := 18
+# **THE EVENT ENGINE — v19: THE RUN's FLAGS, ITS RETURNING EVENTS AND THE EVENT IN PROGRESS** (`run_flags`,
+# `scheduled_events`, `events_due`, `event_state`). A v18 build would write all four away on its next save — a key an older
+# build drops (IB §0.2). A v18 save loads here with none of them: no flags, nothing scheduled, and an event it was in the
+# middle of opened again on its first page. The floor does not move. (And `event_fight`, the event a fight interrupted.)
+const SAVE_VERSION := 19
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -4764,6 +4944,16 @@ func load_run() -> bool:
 	# BATCH LC — THE DECAY, read with defaults: a v17 save carries neither key and opens at 0, unwarded.
 	decay = clampi(int(data.get("decay", 0)), 0, DECAY_MAX)
 	decay_ward_slot = int(data.get("decay_ward_slot", -1))
+	# THE EVENT ENGINE — read with defaults: a v18 save carries none of the four. `_drop_stale_save_keys` drops what names
+	# an event this build does not hold.
+	var ee_flags: Variant = data.get("run_flags", {})
+	run_flags = ee_flags if ee_flags is Dictionary else {}
+	scheduled_events = _array_or_empty(data.get("scheduled_events", []))
+	events_due = _array_or_empty(data.get("events_due", []))
+	var ee_state: Variant = data.get("event_state", {})
+	event_state = ee_state if ee_state is Dictionary else {}
+	var ee_fight: Variant = data.get("event_fight", {})
+	event_fight = ee_fight if ee_fight is Dictionary else {}
 	var saved_reward: Variant = data.get("pending_reward", {})
 	pending_reward = saved_reward if saved_reward is Dictionary else {}
 	var saved_encounter: Variant = data.get("encounter", {})
@@ -4867,8 +5057,17 @@ func _drop_stale_save_keys() -> void:
 			reseeded = true
 	if reseeded:
 		_enter_zone()
-	if pending_event != "" and not Events.ids().has(pending_event):
+	if pending_event != "" and not Events.exists(pending_event):
 		pending_event = ""
+	# THE EVENT ENGINE — a returning event this build does not hold is dropped, and an event in progress is kept only while
+	# it is the pending one and its page still exists (otherwise the screen opens the pending event on its first page).
+	scheduled_events = scheduled_events.filter(func(e): return e is Dictionary and Events.exists(String((e as Dictionary).get("event", ""))))
+	events_due = events_due.filter(func(e): return Events.exists(String(e)))
+	if String(event_state.get("id", "")) != pending_event or pending_event == "" \
+			or Events.step_cfg(pending_event, String(event_state.get("step", ""))).is_empty():
+		event_state = {}
+	if not event_fight.is_empty() and not Events.exists(String(event_fight.get("id", ""))):
+		event_fight = {}
 	# BATCH LD — a member's lasting wounds: a list of this build's kinds, the oldest first, no longer than the limit.
 	for ld_m in party:
 		if not (ld_m is Dictionary) or not (ld_m as Dictionary).has(WOUNDS):
@@ -6641,7 +6840,7 @@ func resume_scene() -> String:
 		# BATCH IR §1a — the map's question, asked again: a node that armed its fixed modifier
 		# offers no bargain, so a resumed Ruin mini-boss goes back to its fight, not to an offer.
 		if offers_bargain(String(encounter.get("type", ""))) \
-				and not encounter.has("bargain"):
+				and not encounter.has("bargain") and not encounter.has("from_event"):
 			return "res://scenes/offer.tscn"
 		return "res://scenes/battle.tscn"
 	if pending_shop:

@@ -16,6 +16,28 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-18 &mdash; The event engine: EVENTS BUILT FROM DATA ALONE</h2>
+<p><b>No event a player meets has changed.</b> Every one of the twenty events reads, draws, greys and pays as before; what is
+new is what an event in <code>data/events.json</code> may now say. <b>Pages</b>: an event can be a set of named steps, each
+with its own text and choices, and a choice either leads to another step (<code>next</code>) or ends the event.
+<b>Counters</b>: an event can hold numbers for as long as it lasts (actions left, a storm timer, a budget), drawn under its
+text, moved by its choices, read as conditions on its choices, and able to send the party to a step whatever was chosen
+when they run out (<code>when</code>). <b>Run flags</b>: a choice can set or clear a named flag that lasts the run, and a
+choice or a whole event can require a flag or exclude one. <b>Returning events</b>: a choice can schedule another event to
+appear after a number of steps on the map, at the last node before the next boss, or on a node the player picks from the
+road ahead; it opens when the party lands back on the map. <b>Revealed text</b>: an event's text, a choice's label and its
+outcome can each read differently by a condition (a spec in the party, a flag), so a clue can be partial or full.
+<b>Fights</b>: a choice can start a fight against named enemies, a group composed from the zone's roster, or a named elite;
+a win brings the party back to the event at a named step, and a loss is any lost fight. An event fight offers no bargain.</p>
+<p><b>The run save is v19</b>: it carries the run's flags, the events scheduled and due, the event in progress (its step and
+counters, so a quit resumes on the same page) and the event a fight interrupted. A v18 save loads with none of them. A
+<b>test event</b>, <i>TEST &mdash; The Sunken Bell</i>, uses every feature; it lives in its own file,
+<code>data/events_test.json</code>, is never drawn and never counted, and the map's debug event picker lists it at the foot.
+The sim's bot plays an event page by page through the same doors, by the policy it always used.
+<b>A new gate, <code>check_event_engine</code>, holds all of it every battery</b>: every authored event read as before, a test
+event never drawn, the demo driven page by page on the screen, the save round trip and a pre-engine save, returning events,
+counters, a fight from a choice and the event coming back after the win, the bot, and the player's files.</p>
+
 <h2>2026-12-17 &mdash; Refactor battle-resolve, part 2: THE CAST IN ELEVEN STAGES</h2>
 <p><b>Nothing in the game changed.</b> <code>_resolve</code>, the function every cast runs through, was nearly 3,900
 lines in one body. It is eleven stage functions now, in the order the cast already ran: the target checks and guard

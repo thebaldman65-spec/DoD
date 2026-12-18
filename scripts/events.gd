@@ -57,13 +57,46 @@
 # greys the button): min_gold, max_gold, zone_slot [slots], zone [zone ids],
 # has_item {id}, spec_in_party [spec ids], fallen_hero (bool), fell_last_fight (bool),
 # wounded (a target selector: a hero it selects carries a wound — BATCH LD).
+#
+# ══ THE EVENT ENGINE (feat/event-engine) — AN EVENT BUILT FROM DATA ALONE ════════════════════════════════════════════
+# Every field below is optional, and an event that carries none of them reads exactly as it always did: one page of
+# `text` and `choices`, and a choice that ends the event on its `outcome`.
+#   steps        {step id: {text, choices}}   named pages. The top-level `text` and `choices` are the step "" — the
+#   start        step id                      page an event opens on unless `start` names another.
+#   choice.next  step id                      the page a choice leads to; a choice with no `next` ends the event.
+#   counters     {name: {label, start, min, max, hidden}}   numbers held for the event's own duration, drawn under
+#                                             its text, moved by the `counter` and `counter_set` verbs, and read by
+#                                             the `counter_min` and `counter_max` conditions.
+#   when         [{requires, next | end}]     checked after every choice, first match wins: a counter running out
+#                                             sends the party to a page (or ends the event) whatever was chosen.
+#   <field>_if   [{requires, text}]           `text_if`, `label_if`, `outcome_if`: the first variant whose requirement
+#                                             holds replaces the field, so a clue can read partial or full.
+#   test         true                         a TEST event: never drawn, never scheduled into a real run's chronicle;
+#                                             it lives in `data/events_test.json` and the debug picker reaches it.
+#   scheduled_only true                       never drawn; it appears only when a choice schedules it.
+# The run's own state is on `Run`: `run_flags` (named flags that last the run), `scheduled_events` and `events_due`
+# (returning events), `event_state` (the event in progress: its page, its counters, a pick of a node waiting). All four
+# ride the save (v19).
+# MORE VERBS: counter {name, amount} · counter_set {name, value} · flag {name} · unflag {name} ·
+#   schedule {event, steps: N} | {event, at: "before_boss"} | {event, at: "choose", within: N} ·
+#   fight {enemies: [kinds]} | {group: "fight" | "elite"} | {elite: kind}, + win_step, win_text, theme — the party fights
+#   (`Run.begin_event_fight`); a win reopens the event on `win_step` (or ends it, with none); a loss is any lost fight.
+# MORE CONDITIONS: flags [names] (all set) · not_flags [names] (none set) · counter_min {name: n} ·
+#   counter_max {name: n} · reason "text" (the greyed sentence for any of these four).
 class_name Events
 
 const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
-	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound"]
+	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight"]
+
+# The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
+# events — never holds one. `config` reads both files.
+const TEST_DATA_PATH := "res://data/events_test.json"
+# How far ahead `schedule {at: "choose"}` offers nodes when the choice names no `within`.
+const CHOOSE_WITHIN := 4
 
 # §4's own worked example — "health for a rune" — needs a rune the event can
 # hand over, and nothing in the vocabulary could hand one over. ONE new verb,
@@ -83,6 +116,7 @@ const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 const KIND_WEIGHTS := {"tradeoff": 60, "boon": 25, "bane": 15}
 
 static var _data := {}
+static var _test_data := {}
 
 
 static func _load() -> Dictionary:
@@ -92,12 +126,37 @@ static func _load() -> Dictionary:
 	return _data
 
 
+static func _load_test() -> Dictionary:
+	if _test_data.is_empty():
+		var f := FileAccess.open(TEST_DATA_PATH, FileAccess.READ)
+		if f != null:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				_test_data = parsed
+	return _test_data
+
+
 static func ids() -> Array:
 	return _load().keys()
 
 
+# The test events' ids, for the debug picker. Never part of `ids()`.
+static func test_ids() -> Array:
+	return _load_test().keys()
+
+
+static func exists(id: String) -> bool:
+	return _load().has(id) or _load_test().has(id)
+
+
+static func is_test(id: String) -> bool:
+	return _load_test().has(id) or bool(config(id).get("test", false))
+
+
 static func config(id: String) -> Dictionary:
-	return _load().get(id, {})
+	if _load().has(id):
+		return _load()[id]
+	return _load_test().get(id, {})
 
 
 # Weighted, requirement-filtered, non-repeating draw. Every event seen
@@ -156,7 +215,10 @@ static func kind(id: String) -> String:
 static func _eligible(run: Node, seen: Array) -> Array:
 	var out: Array = []
 	for id in _load():
-		if not seen.has(id) and requires_met(run, config(id).get("requires", {})):
+		var cfg := config(id)
+		if bool(cfg.get("test", false)) or bool(cfg.get("scheduled_only", false)):
+			continue
+		if not seen.has(id) and requires_met(run, cfg.get("requires", {})):
 			out.append(id)
 	return out
 
@@ -235,7 +297,140 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 	if req.has("wounded") and run.wound_to_treat(_targets(run, {"target": String(req["wounded"])})).is_empty():
 		return "Needs a hero carrying a wound." if String(req["wounded"]) != "fell" \
 			else "Needs a hero left down by the last fight who carries a wound."
+	# THE EVENT ENGINE — the run's flags and the event's own counters. A flag is hidden state, so its sentence is the
+	# requirement's own `reason` when it carries one, and a plain one when it does not.
+	if req.has("flags"):
+		for fl in req["flags"]:
+			if not run_flag(run, String(fl)):
+				return String(req.get("reason", "The way is not open yet."))
+	if req.has("not_flags"):
+		for fl in req["not_flags"]:
+			if run_flag(run, String(fl)):
+				return String(req.get("reason", "That way is closed now."))
+	if req.has("counter_min"):
+		for cn in req["counter_min"]:
+			var have := counter_value(run, String(cn))
+			if have < int(req["counter_min"][cn]):
+				return String(req.get("reason", "Needs %s at %d or more (it is %d)." % [
+					counter_label(run, String(cn)), int(req["counter_min"][cn]), have]))
+	if req.has("counter_max"):
+		for cn in req["counter_max"]:
+			var have := counter_value(run, String(cn))
+			if have > int(req["counter_max"][cn]):
+				return String(req.get("reason", "Needs %s at %d or less (it is %d)." % [
+					counter_label(run, String(cn)), int(req["counter_max"][cn]), have]))
 	return ""
+
+
+# ══ THE EVENT ENGINE — THE EVENT IN PROGRESS ═════════════════════════════════════════════════════════════════════════
+# `run.event_state` is the event being played: {id, step, counters, prev, choose, then}. It is opened for an id the
+# first time the screen (or the sim) asks, and kept while that id is the one in progress, so a resumed save goes back
+# to the page and the counters it left. An event with no steps and no counters opens a state that changes nothing.
+static func session(run: Node, id: String) -> Dictionary:
+	var st: Dictionary = run.get("event_state")
+	if String(st.get("id", "")) != id:
+		st.clear()
+		st["id"] = id
+		st["step"] = String(config(id).get("start", ""))
+		var counters := {}
+		var defs: Dictionary = config(id).get("counters", {})
+		for cn in defs:
+			counters[String(cn)] = int((defs[cn] as Dictionary).get("start", 0))
+		st["counters"] = counters
+	return st
+
+
+# The page `step` of event `id`: the event itself for the step "", an entry of its `steps` otherwise.
+static func step_cfg(id: String, step: String) -> Dictionary:
+	var cfg := config(id)
+	if step == "":
+		return cfg
+	return (cfg.get("steps", {}) as Dictionary).get(step, {})
+
+
+static func run_flag(run: Node, name: String) -> bool:
+	var flags: Variant = run.get("run_flags")
+	return flags is Dictionary and (flags as Dictionary).has(name)
+
+
+static func counter_value(run: Node, name: String) -> int:
+	var st: Variant = run.get("event_state")
+	if not (st is Dictionary):
+		return 0
+	return int(((st as Dictionary).get("counters", {}) as Dictionary).get(name, 0))
+
+
+static func _counter_def(run: Node, name: String) -> Dictionary:
+	var st: Dictionary = run.get("event_state")
+	return ((config(String(st.get("id", ""))).get("counters", {}) as Dictionary).get(name, {}) as Dictionary)
+
+
+static func counter_label(run: Node, name: String) -> String:
+	return String(_counter_def(run, name).get("label", name.capitalize()))
+
+
+# The counters line the screen draws under the text: every counter not marked hidden, in authored order. "" for none.
+static func counters_line(run: Node) -> String:
+	var st: Dictionary = run.get("event_state")
+	var defs: Dictionary = config(String(st.get("id", ""))).get("counters", {})
+	var parts := PackedStringArray()
+	for cn in defs:
+		if not bool((defs[cn] as Dictionary).get("hidden", false)):
+			parts.append("%s: %d" % [counter_label(run, String(cn)), counter_value(run, String(cn))])
+	return "   ·   ".join(parts)
+
+
+static func _set_counter(run: Node, name: String, value: int) -> String:
+	var st: Dictionary = run.get("event_state")
+	var def := _counter_def(run, name)
+	if def.has("min"):
+		value = maxi(value, int(def["min"]))
+	if def.has("max"):
+		value = mini(value, int(def["max"]))
+	if not (st.get("counters") is Dictionary):
+		st["counters"] = {}
+	st["counters"][name] = value
+	if bool(def.get("hidden", false)):
+		return ""
+	return "%s: %d" % [counter_label(run, name), value]
+
+
+# A text field as the party reads it: the first of its `<field>_if` variants whose requirement holds, or the field.
+static func reveal(run: Node, entry: Dictionary, field: String) -> String:
+	for v in entry.get(field + "_if", []):
+		if v is Dictionary and failed_reason(run, (v as Dictionary).get("requires", {})) == "":
+			return String((v as Dictionary).get("text", ""))
+	return String(entry.get(field, ""))
+
+
+# A choice with its label and outcome revealed. A choice with no variants is returned as it is, not a copy.
+static func reveal_choice(run: Node, choice: Dictionary) -> Dictionary:
+	if not (choice.has("label_if") or choice.has("outcome_if")):
+		return choice
+	var out: Dictionary = choice.duplicate(true)
+	out["label"] = reveal(run, choice, "label")
+	out["outcome"] = reveal(run, choice, "outcome")
+	return out
+
+
+# Where the event goes after `choice` was applied: a step id, or "" to end. The event's `when` list is read first, so a
+# counter that has run out decides the page whatever was chosen; a `when` that would send the party to the page it
+# stands on is skipped, so a page a trigger opened can be answered.
+static func next_step(run: Node, id: String, choice: Dictionary) -> String:
+	var here := String(session(run, id).get("step", ""))
+	for w in config(id).get("when", []):
+		if not (w is Dictionary) or failed_reason(run, (w as Dictionary).get("requires", {})) != "":
+			continue
+		if bool((w as Dictionary).get("end", false)):
+			return ""
+		var to := String((w as Dictionary).get("next", ""))
+		if to != "" and to != here:
+			return to
+	var nxt := String(choice.get("next", ""))
+	if nxt != "" and step_cfg(id, nxt).is_empty():
+		push_warning("Events: %s names a step '%s' it does not hold — the event ends" % [id, nxt])
+		return ""
+	return nxt
 
 
 # JSON arrays hold floats; slots are ints — compare loosely.
@@ -512,6 +707,25 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			# BATCH LC — the Decay moved by the choice's own figure, through the one writer (`Run.add_decay`).
 			var moved: int = run.add_decay(int(amount))
 			return "%+d Decay (%d of %d)" % [moved, int(run.get("decay")), int(run.DECAY_MAX)]
+		# THE EVENT ENGINE — the event's counters, the run's flags and a returning event. A flag is hidden state and says
+		# nothing; a schedule says nothing either, and the choice's own outcome is what tells the player.
+		"counter":
+			var cname := String(fx.get("name", ""))
+			return _set_counter(run, cname, counter_value(run, cname) + int(amount))
+		"counter_set":
+			return _set_counter(run, String(fx.get("name", "")), int(fx.get("value", 0)))
+		"flag":
+			(run.get("run_flags") as Dictionary)[String(fx.get("name", ""))] = true
+			return ""
+		"unflag":
+			(run.get("run_flags") as Dictionary).erase(String(fx.get("name", "")))
+			return ""
+		"schedule":
+			run.schedule_event(fx)
+			return ""
+		"fight":
+			run.begin_event_fight(fx)
+			return ""
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 
