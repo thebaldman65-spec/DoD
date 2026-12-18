@@ -70,6 +70,7 @@ func _draw_screen() -> void:
 		btn.position = Vector2(200 + c * 230, 108)
 		btn.tooltip_text = Classes.CLASS_BLURBS[key]
 		btn.pressed.connect(_toggle_hero.bind(key))
+		Look.skin_card_button(btn)  # ART PREVIEW — a card, not a bar, where the skin is worn
 		if picked:
 			_lit(btn)  # chosen: the lit box and gold, its place in the line on its name
 		add_child(btn)
