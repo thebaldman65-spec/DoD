@@ -837,7 +837,9 @@ func _s5_strike() -> void:
 	var fig := "+%d%%" % int(round(float(Relics.POOL["emberheart"]["hooks"]["dmg_type_mult"]["fire"]) * 100.0))
 	# RE-POINTED AT KD: the relic names its holder (a relic belongs to one hero), the words after it unchanged.
 	ok(String(texts["relic emberheart"]) == "The hero holding it: Fire and Holy\nstrike damage %s." % fig, "§5b: Emberheart reads '%s'" % texts["relic emberheart"])
-	var clar := _body("scripts/battle.gd", "_resolve")
+	# REFACTOR battle-resolve, part 2: `_resolve`'s body moved into stage functions it calls, so its text is read as
+	# itself and its stages (`battle_source.gd`'s `function_text`); this file's `_body` reads one function alone.
+	var clar := preload("res://battle_source.gd").function_text("_resolve")
 	ok(clar.contains("its strikes land") and not clar.contains("the spell lands")
 			and clar.contains("if (ab.special == \"\" or Ability.STRIKES_FIRST.has(ab.special)) and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity"),
 		"§5b: Clarity's line says its strikes land: %s; the old words are gone: %s; it is guarded to a spell that strikes: %s" % [

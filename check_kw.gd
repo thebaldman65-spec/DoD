@@ -317,10 +317,9 @@ func _s5_the_record() -> void:
 
 func _s6_the_source() -> void:
 	print("\n§6 — Frostbind's two lays sit inside the held carry")
-	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
-	var arm := src.find("\t\t\"frostbind\":\n")
-	var end := src.find("\t\t\"resonant_field\":", arm)
-	var body := src.substr(arm, end - arm) if arm >= 0 and end > arm else ""
+	# REFACTOR battle-resolve — THE ARM IS A FUNCTION NOW, `_special_frostbind` (`battle_specials_mage.gd`), read whole
+	# through the door. It was the text from its case label in `_resolve_special` to the next arm's (`resonant_field`).
+	var body := preload("res://battle_source.gd").function_text("_special_frostbind")
 	var hold := body.find("_carry_withheld = true")
 	var lay1 := body.find("_apply_status(fb_first, \"frostbind\"")
 	var lay2 := body.find("_apply_status(fb_second, \"frostbind\"")

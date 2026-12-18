@@ -666,7 +666,10 @@ func _source_rules() -> void:
 	# COVERS THE WRONG REGION IS A CHECK THAT HAS STOPPED ASKING ITS QUESTION,
 	# and it fails OPEN. Every one of these carries a length assertion beside it
 	# for the same reason.
-	var at_fg := code.find('\t\t"feigned_guard":')
+	# REFACTOR battle-resolve — RE-POINTED, EVERY ANCHOR BELOW: each arm of `_resolve_special` is its own function now
+	# (`_special_feigned_guard`, `_special_precision_strike`, `_special_feint`, `_special_vendetta`, in
+	# `battle_specials_warrior.gd`), so each is anchored at its `func` line and its block is that function.
+	var at_fg := code.find("func _special_feigned_guard(")
 	ok(at_fg > 0, "the Feigned Guard special exists at its own indent")
 	var fg_body := Gate.block(code, at_fg)
 	ok(Gate.within(code, at_fg, fg_body), "the Feigned Guard slice ends inside its case")
@@ -675,8 +678,8 @@ func _source_rules() -> void:
 	ok(not fg_body.contains("_swordmaster_switch"),
 		"Feigned Guard does NOT call the stance pivot")
 	# AND THE TWO READERS STILL DO — the pivot is what makes them readers.
-	var at_ps := code.find('\t\t"precision_strike":')
-	var at_ft := code.find('\t\t"feint":')
+	var at_ps := code.find("func _special_precision_strike(")
+	var at_ft := code.find("func _special_feint(")
 	var ps_body := Gate.block(code, at_ps)
 	var ft_body := Gate.block(code, at_ft)
 	ok(Gate.within(code, at_ps, ps_body) and Gate.within(code, at_ft, ft_body),
@@ -730,13 +733,13 @@ func _source_rules() -> void:
 		"Aegis Wall pays INSIDE the block branch, above the parry roll")
 	# VENDETTA REUSES THE TAUNT SYSTEM. A parallel targeting rule is the thing
 	# §4 named, and `mocked` at -1 turns is the shape The Whole Room installs.
-	var at_vd := code.find('\t\t"vendetta":')
+	var at_vd := code.find("func _special_vendetta(")
 	ok(at_vd > 0, "the Vendetta special exists at its own indent")
 	var vd_body := Gate.block(code, at_vd)
 	ok(Gate.within(code, at_vd, vd_body), "the Vendetta slice ends inside its case — it does not run into Aegis Wall's")
 	ok(vd_body.contains('"mocked", -1'),
 		"Vendetta taunts through the EXISTING system, battle-long")
-	ok(not vd_body.contains("func "),
+	ok(vd_body.count("func ") == 1,
 		"and the slice stops inside the case rather than sweeping the next function")
 	# BERSERK COUNTS HITS. The gate is the hit loop, not the cast — asserted by
 	# position, because a version that doubled `total_hits` outside the loop

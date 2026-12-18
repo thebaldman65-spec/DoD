@@ -288,11 +288,20 @@ func _sites() -> Array:
 	var fn := ""
 	var arm := ""
 	var arm_rx := RegEx.create_from_string("^\\t\\t(\"[a-z_0-9]+\"(?:, *\"[a-z_0-9]+\")*):\\s*$")
+	# REFACTOR battle-resolve — EACH ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW, `_special_<name>`, that `SPECIAL_ARMS`
+	# names: a site in one is `_resolve_special`'s, in the arm it names, as the match label above it said before.
+	var arm_of := {}
+	var arms: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"]
+	for nm in arms:
+		arm_of[String(arms[nm])] = String(nm)
 	for i in lines.size():
 		var line := String(lines[i])
 		if line.begins_with("func "):
 			fn = line.substr(5, line.find("(") - 5)
 			arm = ""
+			if arm_of.has(fn):
+				arm = arm_of[fn]
+				fn = "_resolve_special"
 		if fn == "_resolve_special":
 			var m := arm_rx.search(line)
 			if m != null:

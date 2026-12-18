@@ -875,7 +875,9 @@ func _s4_the_door_price() -> void:
 	ok(pb.contains("label += \"   %d %s\" % [_eff_cost(u, ab), u.resource_name]"), "§4: the ability button does not print `_eff_cost`")
 	ok(_body("scripts/battle.gd", "_open_summon_picker").contains("[ab.display_name, _eff_cost(u, ab), u.resource_name]"),
 		"§4: the summon picker does not print `_eff_cost`")
-	var rs := _body("scripts/battle.gd", "_resolve")
+	# REFACTOR battle-resolve, part 2: `_resolve`'s body moved into stage functions it calls, so its text is read as
+	# itself and its stages (`battle_source.gd`'s `function_text`); this file's `_body` reads one function alone.
+	var rs := preload("res://battle_source.gd").function_text("_resolve")
 	ok(rs.contains("var io_paid := _eff_cost(attacker, ab, target)") and rs.contains("attacker.resource + io_paid,"),
 		"§4: Through and Through does not refund the price the cast paid")
 	await _clear(s)

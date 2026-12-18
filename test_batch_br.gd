@@ -1456,7 +1456,11 @@ func _live_hits_not_casts() -> void:
 	# slices the loop to check WHERE charges are spent, and
 	# `ok(loop_start > 0, "the hit loop is locatable")` below is what caught the
 	# change, which is a pin doing its job.
-	var loop_start := battle_src.find("\t\tvar hit_i := -1\n\t\twhile true:")
+	# REFACTOR battle-resolve — THE LOCATOR MOVES AGAIN, AND THE CLAIM DOES NOT. `_resolve`'s strike lines moved into
+	# stage functions of their own, one tab shallower: `var hit_i := -1` is now the last local `_resolve_strike_setup`
+	# declares, and `while true:` opens `_resolve_strike_loop` after it unpacks the shared locals from `ctx`. So the
+	# loop is found by its own first two lines, which stand once.
+	var loop_start := battle_src.find("\n\twhile true:\n\t\thit_i += 1")
 	var loop_end := battle_src.find('if ab.display_name == "Ice Lance" and attacker.is_hero')
 	ok(loop_start > 0 and loop_end > loop_start, "§1: the hit loop is locatable")
 	var loop := battle_src.substr(loop_start, loop_end - loop_start)

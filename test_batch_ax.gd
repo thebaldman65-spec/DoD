@@ -797,7 +797,8 @@ func _negative_control_source() -> void:
 		"NEGATIVE CONTROL: nothing removes the Ruin status on detonation")
 	ok(det_body.contains('target.remove_status("ruin_primed")'),
 		"...only the PRIMER is consumed there")
-	ok(bsrc.contains('\t\t\t\ttarget.remove_status("ruin")\n'),
+	# REFACTOR battle-resolve — Requiem's arm moved two tabs shallower into `_special_requiem`, so the spend stands at two tabs.
+	ok(bsrc.contains('\t\ttarget.remove_status("ruin")\n'),
 		"...and Requiem's deliberate SPEND of the pile is a different site (Batch CE)")
 	ok(bsrc.contains('target.remove_status("ruin_primed")'),
 		"...only the PRIMER is consumed")

@@ -738,7 +738,9 @@ func _s1g_choose_three() -> void:
 	rx.compile("(?m)^var (choose_[a-z_]+)")
 	for m in rx.search_all(preload("res://battle_source.gd").get_file_as_string("res://scripts/ability.gd")):
 		kinds.append(m.get_string(1))
-	var res := _body("scripts/battle.gd", "_resolve")
+	# REFACTOR battle-resolve, part 2: `_resolve`'s body moved into stage functions it calls, so its text is read as
+	# itself and its stages (`battle_source.gd`'s `function_text`); this file's `_body` reads one function alone.
+	var res := preload("res://battle_source.gd").function_text("_resolve")
 	var at := res.find("elif not is_counter and not ab.aoe")
 	var guard := res.substr(at, res.find("_miss_chance(attacker, target)", at) - at) if at >= 0 else ""
 	var unnamed := kinds.filter(func(k): return not guard.contains("ab." + String(k)))

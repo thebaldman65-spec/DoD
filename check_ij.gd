@@ -860,7 +860,9 @@ const PINS := [
 	["passive:cleric", "by 15%", "scripts/battle.gd", "_spawn_units", "+ 0.15"],
 	["passive:mage", "10 Mana", "scripts/battle.gd", "_spawn_units", "cfg[\"mana_regen_bonus\"] = 10"],
 	["src:scripts/classes.gd:computed_block", "int(hit * 0.9)", "scripts/battle.gd", "_volley_floor", "return Classes.VOLLEY_RIDER_FLOOR if int(_volley_state[\"landed\"].get(t, 0)) >= 1 else 0.9"],
-	["src:scripts/classes.gd:computed_block", "round(hit * 1.1)", "scripts/battle.gd", "_resolve", "float(ab.damage) * 0.01 * attacker.attack) \\\n\t\t\t\t* randf_range(_volley_floor(attacker, strike_target), 1.1) * dmg_mult"],
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
+	["src:scripts/classes.gd:computed_block", "round(hit * 1.1)", "scripts/battle.gd", "_resolve", "float(ab.damage) * 0.01 * attacker.attack) \\\n\t\t\t* randf_range(_volley_floor(attacker, strike_target), 1.1) * dmg_mult"],
 	["src:scripts/battle.gd:_show_actions", "+1 Loyalty", "scripts/battle.gd", "_gain_loyalty", "amount := 1)"],
 	["src:scripts/battle.gd:_show_actions", "Spend +1 Mercy", "scripts/battle.gd", "_consume_empower", "attacker.second_resource -= 1"],
 	# BATCH IU §4 — the swap's words are built in `_swap_choice` since the bot and the picker share it.

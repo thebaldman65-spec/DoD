@@ -584,7 +584,10 @@ func _source_rules() -> void:
 	# its subject's block now (`Gate.block`, cut where the indentation returns) and says so.
 	var gp_body := Gate.block(code, at_gp)
 	ok(Gate.within(code, at_gp, gp_body), "the Ghostpack slice ends inside its block — it does not run into the living-beast loop")
-	ok(gp_body.length() > 300, "and the slice around it is a real region")
+	# REFACTOR battle-resolve: the floor was 300, and the block ran 308 characters. `_resolve`'s strike lines
+	# moved one tab shallower into stage functions, which took one character off each of the block's nine lines, and
+	# the same block now runs exactly 300 — not over it. The floor drops to 250: it still refuses a slice cut to a line or two.
+	ok(gp_body.length() > 250, "and the slice around it is a real region")
 	ok(gp_body.contains("_ghost_hit("),
 		"Ghostpack strikes through `_ghost_hit`, the credited door")
 	ok(gp_body.contains("kinds_summoned"),
@@ -612,7 +615,9 @@ func _source_rules() -> void:
 	ok(at_hunt > 0, "the Hunt scaling exists in the raw-damage block")
 	var hunt_if := code.rfind("\n", code.rfind("\n", at_hunt - 1) - 1) + 1 if at_hunt > 0 else -1
 	var hunt_body := Gate.block(code, hunt_if)
-	ok(hunt_body.begins_with("\t\t\tif ab.display_name == \"Hunt\":") and Gate.within(code, hunt_if, hunt_body),
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
+	ok(hunt_body.begins_with("\t\tif ab.display_name == \"Hunt\":") and Gate.within(code, hunt_if, hunt_body),
 		"the Hunt slice is Hunt's own block, whole and alone — not Cold Iron's line above it nor the Inferno set-up below")
 	ok(hunt_body.contains("_status_count(strike_target)"),
 		"Hunt reads `_status_count`, the Trapper passive's own function")

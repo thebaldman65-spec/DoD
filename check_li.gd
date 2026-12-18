@@ -199,15 +199,13 @@ func _s1_the_divert() -> void:
 # ── §2 — THE DOOR, BY SOURCE ────────────────────────────────────────────
 
 func _arms() -> Dictionary:
-	var body := Gate.fn_body("scripts/battle.gd", "_resolve_special", _cache)
-	var head := RegEx.new()
-	head.compile("\\n\\t\\t\"([a-z_0-9]+)\"(, \"[a-z_0-9]+\")*:")
-	var hits := head.search_all(body)
+	# REFACTOR battle-resolve — RE-POINTED: each arm of `_resolve_special` is its own function now, `_special_<name>`, that
+	# `SPECIAL_ARMS` names; an arm's text is its function's body, read whole, where it was the match's text from its case
+	# label to the next.
+	var arms: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"]
 	var out := {}
-	for i in hits.size():
-		var a: int = hits[i].get_start()
-		var b: int = hits[i + 1].get_start() if i + 1 < hits.size() else body.length()
-		out[hits[i].get_string(1)] = body.substr(a, b - a)
+	for id in arms:
+		out[String(id)] = Gate.fn_body("scripts/battle.gd", String(arms[id]), _cache)
 	return out
 
 

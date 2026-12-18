@@ -23,6 +23,9 @@
 #   §7  NEGATIVE CONTROLS: each detector above reds on a synthetic breach — a part out of order, a constant in a part, a
 #       function written twice, a direct read.
 #
+# REFACTOR battle-resolve: the five `battle_specials_*.gd` files (the arms of `_resolve_special`, by class pool) joined the
+# chain between `battle_cast.gd` and `battle_bot.gd`, so the eleven above are sixteen; every section reads `Src.PARTS`.
+#
 # What it cannot assert, said so it is not mistaken for coverage: that the split moved no behaviour. That is a run, not a
 # read — LR's seeded sims, HEAD's code against LR's, line for line (`docs/reports/LR.md` §3).
 extends SceneTree
@@ -39,7 +42,7 @@ func ok(cond: bool, what: String) -> void:
 
 func _initialize() -> void:
 	await process_frame
-	print("check_lr — the battle script is eleven files")
+	print("check_lr — the battle script is sixteen files")
 	var texts := {}
 	for part in Src.PARTS:
 		texts[part] = _own("res://scripts/%s.gd" % part)
@@ -126,7 +129,7 @@ func _direct_read(src: String) -> bool:
 
 func _s1_chain(texts: Dictionary) -> void:
 	var breaches := _chain_breaches(texts, Src.PARTS)
-	ok(Src.PARTS.size() == 11, "§1: the battle script is eleven files (%d)" % Src.PARTS.size())
+	ok(Src.PARTS.size() == 16, "§1: the battle script is sixteen files (%d)" % Src.PARTS.size())
 	ok(breaches.is_empty(), "§1: each part extends the one below it, in the door's order %s" % [breaches])
 	# The scene's text, split so `check_da` §3's needle for a hand-built battle does not read a file read as one.
 	var tscn := _own("res://scenes/bat" + "tle.tscn")
@@ -138,7 +141,7 @@ func _s1_chain(texts: Dictionary) -> void:
 	while s != null:
 		bases.push_front(s.resource_path.get_file().get_basename())
 		s = s.get_base_script()
-	ok(bases == Src.PARTS, "§1: the loaded chain is the eleven, lowest first %s" % [bases])
+	ok(bases == Src.PARTS, "§1: the loaded chain is the sixteen, lowest first %s" % [bases])
 
 
 # ── §2 ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -161,7 +164,7 @@ func _s3_definitions(texts: Dictionary) -> void:
 		var n := _functions(String(texts[part])).size()
 		ok(n > 0, "§3: `%s.gd` holds functions (%d)" % [part, n])
 		total += n
-	print("    functions across the eleven: %d" % total)
+	print("    functions across the sixteen: %d" % total)
 	var dup := _twice(texts, Src.PARTS)
 	ok(dup.is_empty(), "§3: no function is written in two parts %s" % [dup.slice(0, 5)])
 

@@ -6012,3 +6012,232 @@ var _resolve_count: Label = null
 var _resolve_hover: Control = null
 var _resolve_head_hover: Control = null
 var _resolve_drawn := -1
+
+
+# REFACTOR battle-resolve — THE SPECIALS' DISPATCH: each special `_resolve_special` resolves, to the function that holds
+# its arm (`battle_specials_<pool>.gd`), in the order the arms stood in its old `match`. A special not listed has no arm.
+const SPECIAL_ARMS := {
+	"rally": &"_special_rally",
+	"barrier": &"_special_barrier",
+	"focus": &"_special_focus",
+	"ashes": &"_special_ashes",
+	"surge": &"_special_surge",
+	"divine_shield": &"_special_divine_shield",
+	"quickdraw": &"_special_quickdraw",
+	"retaliate": &"_special_retaliate",
+	"phoenix": &"_special_phoenix",
+	"dawnbreak": &"_special_dawnbreak",
+	"hymn": &"_special_hymn",
+	"sanctuary": &"_special_sanctuary",
+	"unity": &"_special_unity",
+	"cons_ground": &"_special_cons_ground",
+	"zeal": &"_special_zeal",
+	"bulwark": &"_special_bulwark",
+	"bewitch": &"_special_bewitch",
+	"dark_pact": &"_special_dark_pact",
+	"hysteria": &"_special_hysteria",
+	"rampage": &"_special_rampage",
+	"mana_shield": &"_special_mana_shield",
+	"tripwire": &"_special_tripwire",
+	"summon": &"_special_summon",
+	"kill_command": &"_special_kill_command",
+	"snare_trap": &"_special_snare_trap",
+	"deadfall": &"_special_deadfall",
+	"cinderfall": &"_special_cinderfall",
+	"ember_debt": &"_special_ember_debt",
+	"winters_toll": &"_special_winters_toll",
+	"rimebinding": &"_special_rimebinding",
+	"null_field": &"_special_null_field",
+	"second_wind_holy": &"_special_second_wind_holy",
+	"rite_of_return": &"_special_rite_of_return",
+	"vow_suffering": &"_special_vow_suffering",
+	"aegis_reversal": &"_special_aegis_reversal",
+	"blight_well": &"_special_blight_well",
+	"covenant_ash": &"_special_covenant_ash",
+	"twin_hunt": &"_special_twin_hunt",
+	"call_wilds": &"_special_call_wilds",
+	"quarrys_mark": &"_special_quarrys_mark",
+	"choking_smoke": &"_special_choking_smoke",
+	"snare_line": &"_special_snare_line",
+	"blood_offering": &"_special_blood_offering",
+	"gut_rip": &"_special_gut_rip",
+	"reckless_abandon": &"_special_reckless_abandon",
+	"berserk": &"_special_berserk",
+	"precision_strike": &"_special_precision_strike",
+	"feint": &"_special_feint",
+	"battle_poise": &"_special_battle_poise",
+	"feigned_guard": &"_special_feigned_guard",
+	"covering_guard": &"_special_covering_guard",
+	"eye_of_storm": &"_special_eye_of_storm",
+	"shield_slam": &"_special_shield_slam",
+	"vendetta": &"_special_vendetta",
+	"aegis_wall": &"_special_aegis_wall",
+	"unslaked": &"_special_unslaked",
+	"spite": &"_special_spite",
+	"anvil": &"_special_anvil",
+	"recompense": &"_special_recompense",
+	"turn_the_blade": &"_special_turn_the_blade",
+	"discipline": &"_special_discipline",
+	"answering_steel": &"_special_answering_steel",
+	"formless": &"_special_formless",
+	"wheeling_cut": &"_special_wheeling_cut",
+	"counter_time": &"_special_counter_time",
+	"magic_barrier": &"_special_magic_barrier",
+	"mirror_image": &"_special_mirror_image",
+	"mana_well": &"_special_mana_well",
+	"dispel": &"_special_dispel",
+	"blink": &"_special_blink",
+	"kit_heal": &"_special_kit_heal",
+	"consecration": &"_special_consecration",
+	"unburden": &"_special_unburden",
+	"exhortation": &"_special_exhortation",
+	"undying_vigil": &"_special_undying_vigil",
+	"forsake": &"_special_forsake",
+	"field_dressing": &"_special_field_dressing",
+	"camouflage": &"_special_camouflage",
+	"bola": &"_special_bola",
+	"hunters_mark": &"_special_hunters_mark",
+	"arcane_arrows": &"_special_arcane_arrows",
+	"battle_trance": &"_special_battle_trance",
+	"rally_ally": &"_special_rally_ally",
+	"warcry": &"_special_warcry",
+	"ironclad": &"_special_ironclad",
+	"slow_burn": &"_special_slow_burn",
+	"funeral_pyre": &"_special_funeral_pyre",
+	"killing_frost": &"_special_killing_frost",
+	"hoarfrost_armor": &"_special_hoarfrost_armor",
+	"inner_arcane": &"_special_inner_arcane",
+	"firedraw": &"_special_firedraw",
+	"pyre_wake": &"_special_pyre_wake",
+	"emberkeep": &"_special_emberkeep",
+	"deep_winter": &"_special_deep_winter",
+	"frostbind": &"_special_frostbind",
+	"resonant_field": &"_special_resonant_field",
+	"threshold": &"_special_threshold",
+	"divine_presence": &"_special_divine_presence",
+	"alms": &"_special_alms",
+	"vespers": &"_special_vespers",
+	"elevation": &"_special_elevation",
+	"jubilee": &"_special_jubilee",
+	"mantle": &"_special_mantle",
+	"breaking_darkness": &"_special_breaking_darkness",
+	"requiem": &"_special_requiem",
+	"penance": &"_special_penance",
+	"last_howl": &"_special_last_howl",
+	"succession": &"_special_succession",
+	"unleash": &"_special_unleash",
+	"reacquire": &"_special_reacquire",
+	"fault_line": &"_special_fault_line",
+	"stalking_horse": &"_special_stalking_horse",
+	"downwind": &"_special_downwind",
+	"cull": &"_special_cull",
+	"bear_brunt": &"_special_bear_brunt",
+	"bring_it_down": &"_special_bring_it_down",
+	"dug_in": &"_special_dug_in",
+	"thick_hide": &"_special_thick_hide",
+	"salve": &"_special_salve",
+	"venom_coat": &"_special_venom_coat",
+	"harvest": &"_special_harvest",
+	"hold_breath": &"_special_hold_breath",
+	"instinct": &"_special_instinct",
+	"bestial": &"_special_bestial",
+	"spirit_bond": &"_special_spirit_bond",
+	"primal_surge": &"_special_primal_surge",
+	"call_wild": &"_special_call_wild",
+	"mark_hunt": &"_special_mark_hunt",
+	"blood_price": &"_special_blood_price",
+	"battle_shout": &"_special_battle_shout",
+	"guard_change": &"_special_guard_change",
+	"shield_block": &"_special_shield_block",
+	"interpose": &"_special_interpose",
+	"hold_the_line": &"_special_hold_the_line",
+	"resurrection": &"_special_resurrection",
+	"divine_wrath": &"_special_divine_wrath",
+	"umbral_sigil": &"_special_umbral_sigil",
+	"bodyguard": &"_special_bodyguard",
+	"brace": &"_special_brace",
+	"enrage": &"_special_enrage",
+	"enemy_shield": &"_special_enemy_shield",
+	"royal_edict": &"_special_royal_edict",
+	"wild_growth": &"_special_wild_growth",
+	"cleanse_allies": &"_special_cleanse_allies",
+	"windup": &"_special_windup",
+	"corpse_explosion": &"_special_corpse_explosion",
+	"submerge": &"_special_submerge",
+	"totem_pulse": &"_special_totem_pulse",
+	"malice_raise": &"_special_malice_raise",
+	"malice_rally": &"_special_malice_rally",
+	"malice_entrench": &"_special_malice_entrench",
+	"malice_overrun": &"_special_malice_overrun",
+	"wildfire": &"_special_wildfire",
+	"immolate": &"_special_immolate",
+	"backdraft": &"_special_backdraft",
+	"rime": &"_special_rime",
+	"glacial_prison": &"_special_glacial_prison",
+	"cryoclasm": &"_special_cryoclasm",
+	"stabilize": &"_special_stabilize",
+	"overcharge": &"_special_overcharge",
+	"holy_heal": &"_special_holy_heal",
+	"intercession": &"_special_intercession",
+	"divine_plea": &"_special_divine_plea",
+	"healing_wave": &"_special_healing_wave",
+	"renewal": &"_special_renewal",
+	"recant": &"_special_recant",
+	"shared_grief": &"_special_shared_grief",
+	"reprisal": &"_special_reprisal",
+	"ordination": &"_special_ordination",
+	"fortified_spirit": &"_special_fortified_spirit",
+	"reliquary": &"_special_reliquary",
+	"suffering": &"_special_suffering",
+	"transference": &"_special_transference",
+	"anointing": &"_special_anointing",
+	"bloodbond": &"_special_bloodbond",
+	"savage_sweep": &"_special_savage_sweep",
+	"ghostpack": &"_special_ghostpack",
+	"preparation": &"_special_preparation",
+}
+
+
+# REFACTOR battle-resolve — ONE CAST's SHARED LOCALS: `_resolve` makes one per call and hands it to each of its stages
+# (`battle_cast.gd`), so the locals two stages share are one object, never dozens of parameters; a recursive call (a
+# counter, an echo) makes its own. Each field is the local of the same name, with its type.
+class ResolveCtx extends RefCounted:
+	var attacker: BattleUnit
+	var ab: Ability
+	var target: BattleUnit
+	var grade: String
+	var is_counter: bool
+	var def_perfect: bool
+	var hf_clarity_mult: float
+	var hf_profligate_mult: float
+	var io_paid: int
+	var bo_dump: bool
+	var bo_spent: int
+	var echo_now: bool
+	var echo_saved: Dictionary
+	var volley_saved: Dictionary
+	var od_n: int
+	var dmg_mult: float
+	var pr_mult: float
+	var is_perfect: bool
+	var lunge_origin: Vector2
+	var walked: bool
+	var grade_tag: String
+	var strike_targets: Array
+	var total_hits: int
+	var seek_bodies: Array
+	var seek_from: int
+	var calib_missing: int
+	var total_dealt: int
+	var kj_braced: Array
+	var enemies_struck: int
+	var struck_before: BattleUnit
+	var _spread_struck: Dictionary
+	var any_crit: bool
+	var pity_landed: bool
+	var pity_crit: bool
+	var crit_mass_trips: int
+	var exhort_mult: float
+	var opening_mult: float
+	var butchers_paid: bool
+	var hit_i: int

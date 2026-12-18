@@ -16,6 +16,34 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-17 &mdash; Refactor battle-resolve, part 2: THE CAST IN ELEVEN STAGES</h2>
+<p><b>Nothing in the game changed.</b> <code>_resolve</code>, the function every cast runs through, was nearly 3,900
+lines in one body. It is eleven stage functions now, in the order the cast already ran: the target checks and guard
+redirect, the defensive brace, the cost and free-cast bookkeeping, the approach, the blow, the strike's set-up, the strike
+loop, the card riders, the after-effects, the engine riders and the close. The lines moved unchanged; the strike's five
+stages are one tab shallower, because they stood in the strike's <code>else:</code>. The locals two stages share travel in
+one small object, <code>ResolveCtx</code> in <code>battle.gd</code>, made new for every call, so a counter or an echo that
+calls <code>_resolve</code> again still gets state of its own.</p>
+<p><b>How it was checked.</b> Five seeded whole-run sims print the same combat logs as before, line for line. The
+instruments read <code>_resolve</code> as itself and its stages (<code>battle_source.gd</code>'s <code>composed_of</code>);
+nine needles into the strike lines lost the tab the lines lost, one locator re-pointed at the loop's own first lines, and
+one length floor that the shallower block sat on was lowered from 300 to 250. Five gates that read <code>_resolve</code>
+through a reader of their own, or a window from its <code>func</code> line to the next, read it as itself and its stages
+(<code>check_ic</code>, <code>check_ik</code>, <code>check_io</code>, <code>check_ir</code>, <code>test_batch_cb</code>), and
+two censuses keyed by function name count a stage as <code>_resolve</code> (<code>check_hy</code>, <code>check_is</code>).
+The pin manifest falls 2617 &rarr; 2608: all nine are <code>check_ic</code>'s needles, which it now reads through the stages.</p>
+
+<h2>2026-12-17 &mdash; Refactor battle-resolve, part 1: EVERY SPECIAL ITS OWN FUNCTION</h2>
+<p><b>Nothing in the game changed.</b> <code>_resolve_special</code> was one <code>match</code> of 178 arms, over five thousand
+lines. Each arm is its own function now, <code>_special_&lt;name&gt;</code>, moved whole and two tabs shallower, in five new
+files of the battle script's chain by class pool (<code>battle_specials_warrior.gd</code>, <code>_mage</code>,
+<code>_cleric</code>, <code>_hunter</code>, <code>_enemy</code>); <code>SPECIAL_ARMS</code> in <code>battle.gd</code> names the
+function for each special, and <code>_resolve_special</code> keeps what ran before the match and dispatches.</p>
+<p><b>How it was checked.</b> Five seeded whole-run sims print HEAD's combat logs line for line (35,979 lines). The instruments
+read <code>_resolve_special</code> as its dispatcher and every arm (<code>battle_source.gd</code>'s <code>composed_of</code>);
+the reads that walked case labels or tabs were re-pointed at the arms' functions. Two rows move: <code>check_parse</code>
+313 &rarr; 318 and <code>check_lr</code> 79 &rarr; 104, five more files each.</p>
+
 <h2>2026-12-17 &mdash; Batch LR: THE BATTLE SCRIPT IN ELEVEN FILES</h2>
 <p><b>Nothing in the game changed.</b> <code>scripts/battle.gd</code> had grown to 35,739 lines and 633 functions in one file.
 At the designer's yes on the shape (17 December), it is eleven files of one chain, each holding one subject: the base

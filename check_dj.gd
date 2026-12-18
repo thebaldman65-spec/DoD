@@ -209,8 +209,10 @@ func _sites_stamped(src: String) -> void:
 	var must := {
 		"Guardian's Roar taunts the roarer, not nobody":
 			'var gr_src: BattleUnit = body if body != null else hunter',
+		# REFACTOR battle-resolve: Bestial Wrath's arm moved two tabs shallower into `_special_bestial`, so its
+		# continuation line stands at seven tabs, where it stood at nine in `_resolve_special`'s `match`.
 		"the bear's Bestial Wrath taunt names the bear":
-			'_apply_status(bw_e, "mocked", 2, 100 + bw_idx,\n\t\t\t\t\t\t\t\t\t0, bw_comp)',
+			'_apply_status(bw_e, "mocked", 2, 100 + bw_idx,\n\t\t\t\t\t\t\t0, bw_comp)',
 		"the eagle's dive Dazes in its own name":
 			'_apply_status(d, "dazed", 2, 0, 0,\n\t\t\t\t\t\tbody if body != null else hunter)',
 	}

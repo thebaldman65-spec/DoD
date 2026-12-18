@@ -260,6 +260,10 @@ func _s6_doors() -> void:
 	door_re.compile("(\\w+)\\.(take_hit|take_tick_damage)\\(")
 	var brk_re := RegEx.new()
 	brk_re.compile("\\.take_hit\\(\\s*0\\s*,")
+	# REFACTOR battle-resolve — EACH ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`_special_<name>`), and a site in one
+	# is the census's `_resolve_special` site still: the walk names a piece by the function it was moved out of
+	# (`battle_source.gd`'s `piece_owners`).
+	var owners: Dictionary = preload("res://battle_source.gd").piece_owners()
 	var cur := ""
 	var seen := {}
 	var unlisted: Array = []
@@ -269,7 +273,7 @@ func _s6_doors() -> void:
 		var line := String(lines[i])
 		var fm := fn_re.search(line)
 		if fm != null:
-			cur = fm.get_string(2)
+			cur = owners.get(fm.get_string(2), fm.get_string(2))
 		var dm := door_re.search(line)
 		if dm == null or brk_re.search(line) != null:
 			continue

@@ -130,7 +130,9 @@ func _source_guard() -> void:
 		"§1: the flash-freeze threshold reads >= CHILLED_FREEZE_STACKS (AT the cap), not == (REACHING it)")
 	# Cryoclasm moves a hold and is deliberately not a release. The guard can
 	# only reach it if something in that branch sets the flag.
-	var cc := src.find("\"cryoclasm\":")
+	# REFACTOR battle-resolve — RE-POINTED: Cryoclasm's arm is its own function now, `_special_cryoclasm`
+	# (`battle_specials_mage.gd`), so the branch is anchored at its `func` line and its block is the function.
+	var cc := src.find("func _special_cryoclasm(")
 	ok(cc > 0, "§1: the Cryoclasm branch is where it was")
 	if cc > 0:
 		# BATCH IT §3b — RE-POINTED: 1800 characters ran 412 past the Cryoclasm arm into Stabilize's (the Vendetta shape), so

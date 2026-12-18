@@ -43,7 +43,9 @@ const Gate = preload("res://gate_fixture.gd")
 # THE PRESSURE CLAUSE, WIDENED. A fragment that stops matching is a REGRESSION
 # rather than a notice: DL ruled this, so a site that goes back to bare `heroes`
 # has undone the ruling.
-const PRESSURE_WALK := "for h in _hero_side():\n\t\t\t\th.pressure = maxi(h.pressure - pressure_cut, 0)"
+# REFACTOR battle-resolve: Rallying Shout's arm moved two tabs shallower into `_special_rally`, so its walks stand two
+# tabs shallower here too (the two below were four and five tabs deep in `_resolve_special`'s `match`).
+const PRESSURE_WALK := "for h in _hero_side():\n\t\th.pressure = maxi(h.pressure - pressure_cut, 0)"
 
 # AND THE RESOURCE CLAUSE, WHICH DELIBERATELY DID NOT MOVE. Both halves are
 # pinned, because the ruling is that they are DIFFERENT — a batch that widens
@@ -54,7 +56,7 @@ const PRESSURE_WALK := "for h in _hero_side():\n\t\t\t\th.pressure = maxi(h.pres
 # a `find` on the short fragment silently measures the wrong site. The `res_pct`
 # line is what names this clause. (`check_dk`'s two entries were extended the
 # same way and for the same reason.)
-const RESOURCE_WALK := "if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\t\t\tcontinue\n\t\t\t\tvar gain := int(h.max_resource * res_pct)"
+const RESOURCE_WALK := "if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\tcontinue\n\t\tvar gain := int(h.max_resource * res_pct)"
 
 var _g := Gate.new()
 
@@ -98,11 +100,13 @@ func _collections(src: String) -> void:
 	# walk that ran 617 past Rallying Shout's arm through `barrier` into `focus` — so a resource walk moved into the next arm
 	# would still have read as the same branch. The branch is the arm itself, cut where its indentation returns, and the
 	# pick names what it picked: Rallying Shout's arm, holding both walks.
+	# REFACTOR battle-resolve — RE-POINTED: Rallying Shout's arm is its own function now, `_special_rally`
+	# (`battle_specials_warrior.gd`), so the branch is that function, cut where its indentation returns.
 	var p_at := src.find(PRESSURE_WALK)
 	var r_at := src.find(RESOURCE_WALK)
-	var arm_at := src.rfind("\n\t\t\"", p_at) + 1 if p_at > 0 else -1
+	var arm_at := src.find("\nfunc _special_rally(") + 1
 	var arm := Gate.block(src, arm_at)
-	ok(p_at >= 0 and r_at > p_at and r_at < arm_at + arm.length() and arm.begins_with("\t\t\"rally\":"),
+	ok(p_at > arm_at and arm_at > 0 and r_at > p_at and r_at < arm_at + arm.length() and arm.begins_with("func _special_rally("),
 		"the two clauses are no longer two adjacent loops in one branch (%d, %d; Rallying Shout's arm ends %d)" % [p_at, r_at, arm_at + arm.length()])
 	# AND `dead` IS STILL EXCLUDED BY NAME on the widened half. `_hero_side()` is
 	# the authored name for "the union, living only" — the same decision DK took

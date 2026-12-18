@@ -626,40 +626,33 @@ func _s1d_the_stances() -> void:
 func _special_reads() -> Dictionary:
 	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var lines := src.split("\n")
-	var start := -1
+	# REFACTOR battle-resolve — RE-POINTED: each arm of `_resolve_special`'s `match` is its own function now,
+	# `_special_<name>`, that `SPECIAL_ARMS` names; an arm's body is its function's, from the line after its two-line
+	# signature (whose `target: BattleUnit` is a parameter, not a read) to where the indentation returns — the same rule
+	# BATCH JU §1 gave the window below, which was the arm's text from its case label to the next.
+	var arms_of: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"]
+	var at := {}
 	for i in lines.size():
-		if lines[i].begins_with("func _resolve_special("):
-			start = i
-			break
+		if lines[i].begins_with("func _special_"):
+			at[lines[i].substr(5, lines[i].find("(") - 5)] = i
 	var out := {}
-	if start < 0:
-		return out
-	# BATCH JU §1 — THE WINDOW ENDS WHERE THE FUNCTION DOES (IT §3b; the positional census's MISSES row, repaired at JU §1 by
-	# the touch that rolls §1c's counter again): the first line after the header that is neither blank nor indented closes
-	# `_resolve_special`, so the top-level const between it and the next `func` is no longer read as the last arm's body.
-	var end := start + 1
-	while end < lines.size() and (lines[end].strip_edges() == "" or lines[end].begins_with("\t") or lines[end].begins_with(" ")):
-		end += 1
-	var arm_re := RegEx.create_from_string("^\\t\\t((?:\"[a-z_]+\"(?:,\\s*)?)+):\\s*$")
-	var name_re := RegEx.create_from_string("\"([a-z_]+)\"")
 	var read_re := RegEx.create_from_string("(?<![A-Za-z0-9_.])target(?![A-Za-z0-9_])")
-	var arms: Array = []
-	for i in range(start + 1, end):
-		var m := arm_re.search(lines[i])
-		if m != null:
-			var names: Array = []
-			for nm in name_re.search_all(m.get_string(1)):
-				names.append(nm.get_string(1))
-			arms.append([i, names])
-	for k in arms.size():
-		var a0: int = arms[k][0]
-		var a1: int = arms[k + 1][0] if k + 1 < arms.size() else end
+	for nm in arms_of:
+		var start: int = at.get(String(arms_of[nm]), -1)
+		if start < 0:
+			continue
+		var i := start
+		while i < lines.size() and not lines[i].ends_with(") -> void:"):
+			i += 1
+		# BATCH JU §1 — THE WINDOW ENDS WHERE THE FUNCTION DOES (IT §3b; the positional census's MISSES row, repaired at JU §1 by
+		# the touch that rolls §1c's counter again): the first line after the header that is neither blank nor indented closes it.
+		var end := i + 1
+		while end < lines.size() and (lines[end].strip_edges() == "" or lines[end].begins_with("\t") or lines[end].begins_with(" ")):
+			end += 1
 		var body := ""
-		for j in range(a0 + 1, a1):
+		for j in range(i + 1, end):
 			body += _mask_strings(lines[j]) + "\n"
-		var reads := read_re.search(body) != null
-		for nm in arms[k][1]:
-			out[String(nm)] = reads
+		out[String(nm)] = read_re.search(body) != null
 	return out
 
 

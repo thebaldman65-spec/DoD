@@ -101,8 +101,10 @@ const STRUCTURE := {
 		"if attacker.has_status(\"wrath\"):\n\t\traw *= 1.15",
 	"Battle Shout — the damage term, the same loop and the same reason":
 		"raw *= 1.0 + attacker.status_power(\"battle_shout\") / 100.0",
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
 	"Sacred Resolve — the strike split gates AGAIN on is_hero and not is_companion":
-		"if strike_target.is_hero and not strike_target.is_companion \\\n\t\t\t\t\tand strike_target.has_status(\"unity\"):",
+		"if strike_target.is_hero and not strike_target.is_companion \\\n\t\t\t\tand strike_target.has_status(\"unity\"):",
 	"Sacred Resolve — and so does the bleedout split":
 		"if victim.is_hero and not victim.is_companion and victim.has_status(\"unity\"):",
 }
@@ -176,7 +178,17 @@ func _clause_in_walk(src: String, label: String, anchor: String, other: String,
 	# BATCH IT §3b — RE-POINTED: "its own read line" was read as a fixed gap from the clause, and for the two SELF clauses
 	# the gap ran past the clause's arm into the next one (the refund line they look for stands in FOUR arms). The read
 	# line must stand in the clause's OWN arm — the match arm the clause sits in, cut where its indentation returns.
-	var arm_at := src.rfind("\n\t\t\"", at) + 1
+	# REFACTOR battle-resolve — AND AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each), two tabs
+	# shallower, so a line at two tabs that opens with a quote is a string's continuation there, not a case label: a clause
+	# inside an arm's function is in that function, whole.
+	var fn_at := src.rfind("\nfunc ", at) + 1
+	var fn_name := src.substr(fn_at + 5, src.find("(", fn_at) - fn_at - 5)
+	var arm_fns: Array = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"].values()
+	var in_arm := false
+	for v in arm_fns:
+		if String(v) == fn_name:
+			in_arm = true
+	var arm_at := fn_at if in_arm else src.rfind("\n\t\t\"", at) + 1
 	var arm := Gate.block(src, arm_at)
 	ok(found >= arm_at and found < arm_at + arm.length() and absi(at - found) <= gap,
 		"%s — its own read line is not in the clause's own arm: %d characters from the clause (gap %d), the arm %d..%d" % [

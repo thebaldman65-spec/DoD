@@ -766,6 +766,12 @@ func _bodies(path: String) -> Dictionary:
 	var out := {}
 	var name := ""
 	var body: PackedStringArray = []
+	# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each), so its lines are
+	# read into `_resolve_special`'s body, after the dispatcher's, as they stood in its `match`: the census asks what the
+	# function deals and what it borrows, and the arms were that function.
+	# REFACTOR battle-resolve, part 2: `_resolve`'s stages are pieces too, so the walk asks `battle_source.gd`'s
+	# `piece_owners` for the function each piece was moved out of, arms and stages alike.
+	var arm_fns: Dictionary = preload("res://battle_source.gd").piece_owners()
 	for line in Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(path)).split("\n"):
 		if line.begins_with("func ") or line.begins_with("static func "):
 			if name != "":
@@ -773,6 +779,9 @@ func _bodies(path: String) -> Dictionary:
 			var at := line.find("func ") + 5
 			name = line.substr(at, line.find("(", at) - at)
 			body = []
+			if arm_fns.has(name):
+				name = String(arm_fns[name])
+				body = out.get(name, PackedStringArray())
 		elif name != "":
 			body.append(line)
 	if name != "":

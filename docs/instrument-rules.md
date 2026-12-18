@@ -2521,3 +2521,13 @@ NOT a wrapping problem.
   door. LR re-pointed every such read the battery showed (`docs/reports/LR.md` §4), and `check_lr` cannot see the next
   one: a read that lands on another occurrence and still passes is a check that stopped asking its question, so the batch
   that moves a function between parts re-reads the positional reads that name it.
+- **A FUNCTION SPLIT INTO PIECES IS READ AS ITSELF AND ITS PIECES (refactor/battle-resolve)**. `_resolve_special`'s arms
+  moved whole, each into a `_special_<name>` of its own in five files by class pool — `battle_specials_warrior.gd`,
+  `battle_specials_mage.gd`, `battle_specials_cleric.gd`, `battle_specials_hunter.gd` and `battle_specials_enemy.gd`
+  (sixteen parts now). A gate asking for `_resolve_special`'s text asks for the code that resolves a special, so `battle_source.gd`'s
+  `composed_of` lists the pieces (`SPECIAL_ARMS`'s values, in the old arm order) and both function readers —
+  `function_text` and `Gate.fn_body` — read the function and then each piece. A read that walks lines or names the
+  function holding a needle reads the arm's own name, and is repaired to say the arm belongs to `_resolve_special`.
+  **And `_resolve` the same way**: its body moved into stage functions it calls with the cast's `ResolveCtx`
+  (`_resolve_target(ctx)` … `_resolve_close(ctx)`), and `composed_of` lists them in the order the cast calls them, which is
+  the order their lines stood in `_resolve`.

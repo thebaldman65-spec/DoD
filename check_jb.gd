@@ -559,14 +559,11 @@ func _s2d_porous() -> void:
 		float(share), taken - through, face, abilities])
 
 
+# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW, `_special_<name>`, so the arm is read as
+# that function's text, its `func` line to the next (`battle_source.gd`'s `function_text`), not from its case label to
+# the next label.
 func _resolve_arm(special: String) -> String:
-	var src := _doc("res://scripts/battle.gd")
-	var marker := "\n\t\t\"%s\":\n" % special
-	var a := src.find(marker)
-	if a < 0:
-		return ""
-	var b := src.find("\n\t\t\"", a + marker.length())
-	return src.substr(a, b - a)
+	return preload("res://battle_source.gd").function_text("_special_" + special)
 
 
 # ── §3 — MEASURED AND PLACED ─────────────────────────────────────────────────

@@ -895,11 +895,13 @@ func _s5_the_read_sites() -> void:
 	# code and the "no detonation" arm read a body that was never the handler:
 	# green, and about nothing. **The paired POSITIVE arm is what exposed it**,
 	# which is the only reason it is not still passing.
-	var rq_key := "\n\t\t\"requiem\":"
+	# REFACTOR battle-resolve — RE-POINTED: the handler is its own function now, `_special_requiem`
+	# (`battle_specials_cleric.gd`), and it ends at the next function, where it ended at the next arm (`penance`).
+	var rq_key := "\nfunc _special_requiem("
 	ok(b_src.count(rq_key) == 1,
 		"§5: ...the handler's anchor names exactly one site (%d)" % b_src.count(rq_key))
 	var rq_at := b_src.find(rq_key)
-	var rq_end := b_src.find("\n\t\t\"penance\":", rq_at + 1)
+	var rq_end := b_src.find("\nfunc ", rq_at + 1)
 	ok(rq_at > 0 and rq_end > rq_at, "§5: ...Requiem's handler is findable and bounded")
 	var rq_body := b_src.substr(rq_at, rq_end - rq_at) if rq_end > rq_at else ""
 	ok(rq_body.contains("remove_status(\"ruin\")"),

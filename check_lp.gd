@@ -413,19 +413,17 @@ func _s1c_feeders() -> void:
 			if not special_names.has(ab.special):
 				special_names[ab.special] = []
 			(special_names[ab.special] as Array).append(ab.display_name)
-	var rs := Gate.fn_body("scripts/battle.gd", "_resolve_special", {})
+	var rs_cache := {}
+	var rs := Gate.fn_body("scripts/battle.gd", "_resolve_special", rs_cache)
 	ok(rs.length() > 10000, "§1: `_resolve_special` was not found to walk")
-	var i := rs.find("\n\t\t\"")
-	while i >= 0:
-		var close := rs.find("\":", i + 4)
-		var nl := rs.find("\n", i + 1)
-		if close > 0 and close < nl:
-			var id := rs.substr(i + 4, close - i - 4)
-			var next := rs.find("\n\t\t\"", i + 4)
-			var body := Gate.strip_comments(rs.substr(i, (next if next > 0 else rs.length()) - i))
-			if body.contains("bleed_buildup") and special_names.has(id):
-				reading.append(id)
-		i = rs.find("\n\t\t\"", i + 4)
+	# REFACTOR battle-resolve — RE-POINTED: each arm of `_resolve_special` is its own function now, `_special_<name>`, that
+	# `SPECIAL_ARMS` names, so an arm's body is its function's (comment-stripped, as `fn_body` reads it), where it was the
+	# match's text from its case label to the next; `rs` above is the dispatcher and every arm, through the door.
+	var arms: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"]
+	for id in arms:
+		var body := Gate.fn_body("scripts/battle.gd", String(arms[id]), rs_cache)
+		if body.contains("bleed_buildup") and special_names.has(String(id)):
+			reading.append(String(id))
 	reading.sort()
 	var want: Array = FEEDER_SPECIALS.duplicate()
 	want.sort()

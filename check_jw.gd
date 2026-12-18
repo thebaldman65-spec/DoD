@@ -518,13 +518,17 @@ func _sites() -> Dictionary:
 	word.compile("(?<![A-Za-z0-9_])enemies(?![A-Za-z0-9_])|_adjacent_enemies\\(")
 	var fn := RegEx.new()
 	fn.compile("^(static\\s+)?func\\s+(\\w+)\\s*\\(")
+	# REFACTOR battle-resolve — EACH ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`_special_<name>`), and a site in one
+	# is the census's `_resolve_special` site still: the walk names a piece by the function it was moved out of
+	# (`battle_source.gd`'s `piece_owners`).
+	var owners: Dictionary = preload("res://battle_source.gd").piece_owners()
 	for f in PICK_FILES:
 		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + String(f)))
 		var cur := ""
 		for line in src.split("\n"):
 			var m := fn.search(line)
 			if m != null:
-				cur = m.get_string(2)
+				cur = owners.get(m.get_string(2), m.get_string(2))
 			if word.search(_mask(String(line))) != null:
 				var key := "%s|%s|%s" % [f, cur, String(line).strip_edges().replace("\t", " ")]
 				out[key] = int(out.get(key, 0)) + 1

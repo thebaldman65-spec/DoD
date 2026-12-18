@@ -1,6 +1,6 @@
 # BATCH LR — ONE OF THE ELEVEN FILES `scripts/battle.gd` WAS SPLIT INTO, BY THE DESIGNER's SHAPE.
 # THE CARD's DOOR: whether a card may be cast (`_ability_usable`), the recast refusal, and who a card may be aimed at.
-# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
+# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_specials_warrior.gd <- battle_specials_mage.gd <- battle_specials_cleric.gd <- battle_specials_hunter.gd <- battle_specials_enemy.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
 # Every constant, variable and signal is declared in `battle.gd`; a function lives in the lowest file that can reach
 # what it calls (GDScript refuses a call to a function only a file above declares). Nothing inside a function moved.
 extends "res://scripts/battle_warband.gd"

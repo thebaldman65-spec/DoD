@@ -1,9 +1,9 @@
 # BATCH LR — ONE OF THE ELEVEN FILES `scripts/battle.gd` WAS SPLIT INTO, BY THE DESIGNER's SHAPE.
 # THE SIM BOT's ROTATION: what the bot casts and at whom (`_autoplay_pick` and its kin).
-# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
+# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_specials_warrior.gd <- battle_specials_mage.gd <- battle_specials_cleric.gd <- battle_specials_hunter.gd <- battle_specials_enemy.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
 # Every constant, variable and signal is declared in `battle.gd`; a function lives in the lowest file that can reach
 # what it calls (GDScript refuses a call to a function only a file above declares). Nothing inside a function moved.
-extends "res://scripts/battle_cast.gd"
+extends "res://scripts/battle_specials_enemy.gd"
 
 # Simple hero policy for automated battles: heal when hurt, spend when able,
 # focus the weakest (preferring Broken) enemy.

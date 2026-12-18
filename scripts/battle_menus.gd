@@ -1,7 +1,7 @@
 # BATCH LR — ONE OF THE ELEVEN FILES `scripts/battle.gd` WAS SPLIT INTO, BY THE DESIGNER's SHAPE.
 # THE PLAYER's MENUS: the action bar and the ability list, the pickers, the items and Resolve menus, the tooltips and
 # the restart, forfeit and settings windows.
-# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
+# The chain, lowest first: battle.gd <- battle_warband.gd <- battle_rules.gd <- battle_display.gd <- battle_statuses.gd <- battle_strike.gd <- battle_cast.gd <- battle_specials_warrior.gd <- battle_specials_mage.gd <- battle_specials_cleric.gd <- battle_specials_hunter.gd <- battle_specials_enemy.gd <- battle_bot.gd <- battle_end.gd <- battle_menus.gd <- battle_scene.gd.
 # Every constant, variable and signal is declared in `battle.gd`; a function lives in the lowest file that can reach
 # what it calls (GDScript refuses a call to a function only a file above declares). Nothing inside a function moved.
 extends "res://scripts/battle_end.gd"

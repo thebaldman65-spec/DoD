@@ -1597,17 +1597,22 @@ as a live decision.
   (Run.owned_ability_names forwards to it — autoloads don't resolve inside a
   class_name script).
 - `scripts/relics.gd`: permanent unlocks (user://relics.json), 1 per boss kill.
-- **THE BATTLE SCRIPT IS ELEVEN FILES SINCE LR (the designer's shape), ONE CHAIN OF `extends`, LOWEST FIRST**:
+- **THE BATTLE SCRIPT IS SIXTEEN FILES (ELEVEN SINCE LR, the designer's shape; FIVE MORE SINCE refactor/battle-resolve), ONE CHAIN OF `extends`, LOWEST FIRST**:
   `scripts/battle.gd` (every constant, variable, signal and static, the ledgers, the sim reports and the small helpers
   every layer calls) ← `battle_warband.gd` (the enemy's mind: intent, Malice and its spends, combos, the boss questions)
   ← `battle_rules.gd` (the card's door: `_ability_usable`, the recast refusal, who a card may aim at) ←
   `battle_display.gd` (the turn bar, the strips, the chips, the skill-check bar) ← `battle_statuses.gd` (the status
   door, conjunctions, holds, ticks, every engine's meter, heals) ← `battle_strike.gd` (the shared door's pieces, misses,
   damage taken and deaths, the rule engines, units entering the field, companions) ← `battle_cast.gd` (`_resolve` and
-  `_resolve_special`) ← `battle_bot.gd` (the sim bot's rotation) ← `battle_end.gd` (victory, defeat, spoils) ←
+  `_resolve_special`) ← `battle_specials_warrior.gd` ← `battle_specials_mage.gd` ← `battle_specials_cleric.gd` ←
+  `battle_specials_hunter.gd` ← `battle_specials_enemy.gd` (refactor/battle-resolve: each arm of `_resolve_special`'s old `match` is its own `_special_<name>`, by class pool, reached through `SPECIAL_ARMS` in
+  `battle.gd`; they sit above `battle_cast.gd` because five arms call what only it holds) ← `battle_bot.gd` (the sim bot's rotation) ← `battle_end.gd` (victory, defeat, spoils) ←
   `battle_menus.gd` (the action bar, pickers, items, tooltips, windows) ← `battle_scene.gd` (the one `scenes/battle.tscn`
-  attaches: the fight's start and the spawn, the turn loop, the debug menu and the keyboard). **Where a rule or a gate says `battle.gd` it means the eleven**:
-  the battle script, read as one text through `battle_source.gd` (`docs/instrument-rules.md`).
+  attaches: the fight's start and the spawn, the turn loop, the debug menu and the keyboard). **Where a rule or a gate says `battle.gd` it means the sixteen**:
+  the battle script, read as one text through `battle_source.gd` (`docs/instrument-rules.md`). **A function whose body moved into
+  pieces reads as itself and its pieces** through the door (`composed_of`): `_resolve_special` is its dispatcher and every
+  arm, in the old arm order; `_resolve` is itself and its stages (`_resolve_target` … `_resolve_close`, one `ResolveCtx`
+  a call carrying the locals they share), in the order the cast runs.
   · **A DECLARATION IS WRITTEN IN `battle.gd` AND NOWHERE ELSE** — a constant, a variable, a signal, a static — because
     `get_script_constant_map()` lists only a file's own, and `Classes.FIGURE_SOURCES` and the figure doors read `Battle`'s
     off that one file; a static function the sim calls on the script stays there too. `check_lr` §2 holds it.

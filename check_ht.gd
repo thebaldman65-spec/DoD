@@ -509,7 +509,9 @@ func _s3_the_document() -> void:
 	# arm read that copy green with the Flamewave sentence put back (HT's control T18).
 	ok(master.contains("lays 4 turns instead of 2 on every enemy not yet alight"),
 		"§3: master.html does not say Flamewave lays 4 only on an enemy not yet alight")
-	ok(bat.contains("strike_target.update_status(\"burn\", binfo[1], binfo[3], -1,\n\t\t\t\t\t\tint(fw.turns) + fw_turns)"),
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
+	ok(bat.contains("strike_target.update_status(\"burn\", binfo[1], binfo[3], -1,\n\t\t\t\t\tint(fw.turns) + fw_turns)"),
 		"§3: Flamewave's burning branch no longer writes through update_status — the window may now double it")
 	# 6 — WEAKNESSES ARE ASSIGNED: every enemy kind but one carries one.
 	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))

@@ -396,10 +396,17 @@ func _s1_the_shape(s: Node, free: bool) -> void:
 	var payers: Array = []
 	var choosers: Array = []
 	var buyers: Array = []
+	# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each): a payer that is
+	# an arm is `_resolve_special`, a move's own arm, as it was read while the arms stood in its `match`.
+	var arm_fns := {}
+	for v in (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"].values():
+		arm_fns[String(v)] = true
 	for chunk in src.split("\nfunc "):
 		var name := String(chunk.split("(")[0]).strip_edges()
 		if chunk.contains("_malice_pay("):
-			payers.append(name)
+			var who := "_resolve_special" if arm_fns.has(name) else name
+			if not payers.has(who):
+				payers.append(who)
 		if chunk.contains("_warband_spend(") and not chunk.begins_with("_warband_spend("):
 			choosers.append(name)
 		if chunk.contains("_warband_free_spend(") and not chunk.begins_with("_warband_free_spend("):

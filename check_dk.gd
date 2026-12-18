@@ -50,8 +50,10 @@ const Gate = preload("res://gate_fixture.gd")
 # matching is a REGRESSION here rather than a notice: DK ruled on these, so a
 # site that goes back to bare `heroes` has undone the ruling.
 const WIDENED := {
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
 	"wd_rally Rally":
-		"for h in _hero_side():\n\t\t\t\t\t\t\t\th.add_status(\"rally_heal\", rinfo[0], rinfo[1],",
+		"for h in _hero_side():\n\t\t\t\t\t\t\th.add_status(\"rally_heal\", rinfo[0], rinfo[1],",
 	# BATCH DM §2 — THIS ENTRY PINS ONE OF THIS CARD'S TWO GROUP CLAUSES, AND
 	# THE SECOND IS NOT PINNED HERE. `hold_bd` is the cut; `undying` is the
 	# no-death window, applied in the SAME loop and ruled `ally` by the same DK
@@ -62,10 +64,13 @@ const WIDENED := {
 	# two gates is DJ §3's rule; what this entry now carries is the fact that it
 	# is HALF of a split-clause card, so the next author does not read it as the
 	# whole of one.
+	# REFACTOR battle-resolve: this entry, Sanctuary's below and Rallying Shout's resource clause in NARROW stand in arms of
+	# `_resolve_special` that moved two tabs shallower into functions of their own (`_special_hold_the_line`,
+	# `_special_sanctuary`, `_special_rally`), so each fragment's indentation is two tabs shallower than it was.
 	"wd_hold_line Hold the Line (the BREAK-CUT clause; `undying` is check_dm §1)":
-		"for h in _hero_side():\n\t\t\t\t_apply_status(h, \"hold_bd\", 2, hl_cut)",
+		"for h in _hero_side():\n\t\t_apply_status(h, \"hold_bd\", 2, hl_cut)",
 	"sanctuary Sanctuary":
-		"for h in _hero_side():\n\t\t\t\tvar amt := int(h.max_hp * sanct_pct)",
+		"for h in _hero_side():\n\t\tvar amt := int(h.max_hp * sanct_pct)",
 	"sv_medic Field Medic":
 		"var fm_pool: Array = _hero_side().filter(\n\t\t\t\t\tfunc(h): return _status_count(h) > 0)",
 }
@@ -83,8 +88,10 @@ const NARROW := {
 	# fragment stopped being unique: it matched both loops, and either could have
 	# been deleted with this entry still green. Both entries now carry the line
 	# below the guard, which is the one that names the clause.
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
 	"War Stomp's resource rider":
-		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\t\t\tcontinue\n\t\t\t\tvar stomp_gain := maxi(int(h.max_resource * stomp_pct), 1)",
+		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\t\tcontinue\n\t\t\tvar stomp_gain := maxi(int(h.max_resource * stomp_pct), 1)",
 	# BATCH DL §1 — RE-POINTED AT THE CLAUSE DK ACTUALLY RULED ON. This entry used
 	# to pin the PRESSURE loop, which was the wrong half: DK ruled Rallying Shout
 	# a hero effect for its RESOURCE clause ("a beast has no resource bar"), and
@@ -93,7 +100,7 @@ const NARROW := {
 	# `check_dl` §1, not here, because two copies of one fact in two gates is DJ
 	# §3's own rule. What DK ruled is the line below, and it has not moved.
 	"rally Rallying Shout (the RESOURCE clause)":
-		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\t\t\tcontinue\n\t\t\t\tvar gain := int(h.max_resource * res_pct)",
+		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\tcontinue\n\t\tvar gain := int(h.max_resource * res_pct)",
 	"dv_devoutness Devoutness":
 		"for h in heroes:\n\t\t\t_apply_status(h, \"devotion\", -1, dvn_pct)",
 	"hl_last_hope Last Hope":
