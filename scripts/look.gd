@@ -75,11 +75,17 @@ static func skin_on() -> bool:
 
 
 # A panel in the skin, its words kept `margin` from its edge — or `flat`, the box it replaces, where the skin is not worn.
-static func skin_panel(margin: int, flat: StyleBox) -> StyleBox:
+static func skin_panel(margin: int, flat: StyleBox, inside_rim := false) -> StyleBox:
 	if not skin_on():
 		return flat
-	var sb := _skin_box(SKIN_PANEL, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, margin)
-	return sb if sb != null else flat
+	# `inside_rim`: a card's words stand inside the frame's rim, `margin` clear of it (the menu screens' cards). The fight's
+	# panels keep `margin` alone: their geometry is laid out by hand around it.
+	var pad := margin + (SKIN_PANEL_CORNER if inside_rim else 0)
+	var sb := _skin_box(SKIN_PANEL, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, pad)
+	if sb == null:
+		return flat
+	sb.texture = _panel_stretchable()
+	return sb
 
 
 # A button in the skin, in `state` ("normal", "hover", "pressed" or "disabled") — or `flat` where the skin is not worn.
@@ -118,6 +124,51 @@ static func _skin_box(path: String, side: int, top: int, foot: int, margin: int)
 	return sb
 
 
+# A button drawn as a card (the draft's tall hero picks): the panel frame for each state, where the skin is worn — the
+# button art is a bar, and pulled to a card's height its end ornaments streak. Brighter pointed at, brighter still pressed.
+static func skin_card_button(b: Button) -> void:
+	if not skin_on():
+		return
+	var states := {"normal": Color.WHITE, "hover": Color(1.2, 1.15, 1.05), "pressed": Color(1.35, 1.25, 1.05),
+		"hover_pressed": Color(1.35, 1.25, 1.05), "disabled": SKIN_DISABLED_TINT}
+	for state in states:
+		var sb := skin_panel(4, null)
+		if sb is StyleBoxTexture:
+			(sb as StyleBoxTexture).modulate_color = states[state]
+			b.add_theme_stylebox_override(state, sb)
+
+
+# The panel frame, made fit to stretch: its centre filled with the centre's mean colour and each edge's run between the
+# corners filled from the run's first column or row, so a stretch draws a flat ground and clean rails where it drew the
+# speckle as blotches and the rivets as streaks. The corners are the art's own. Built once.
+static var _panel_tex: Texture2D = null
+
+static func _panel_stretchable() -> Texture2D:
+	if _panel_tex != null:
+		return _panel_tex
+	var img: Image = (load(SKIN_PANEL) as Texture2D).get_image()
+	img.decompress()
+	var w := img.get_width()
+	var h := img.get_height()
+	var c := SKIN_PANEL_CORNER
+	var sum := Color(0, 0, 0, 0)
+	for y in range(c, h - c):
+		for x in range(c, w - c):
+			sum += img.get_pixel(x, y)
+	var mean := sum / float((w - 2 * c) * (h - 2 * c))
+	img.fill_rect(Rect2i(c, c, w - 2 * c, h - 2 * c), mean)
+	for y in range(0, c):
+		for x in range(c + 1, w - c):
+			img.set_pixel(x, y, img.get_pixel(c, y))
+			img.set_pixel(x, h - 1 - y, img.get_pixel(c, h - 1 - y))
+	for x in range(0, c):
+		for y in range(c + 1, h - c):
+			img.set_pixel(x, y, img.get_pixel(x, c))
+			img.set_pixel(w - 1 - x, y, img.get_pixel(w - 1 - x, c))
+	_panel_tex = ImageTexture.create_from_image(img)
+	return _panel_tex
+
+
 # The theme a screen of its own gives every Control laid on it: the fight's buttons, check boxes, menus and tooltips, and the
 # picks screen's card for a panel. Built once.
 static func theme() -> Theme:
@@ -141,9 +192,10 @@ static func theme() -> Theme:
 			var bare := StyleBoxEmpty.new()
 			bare.set_content_margin_all(4)
 			t.set_stylebox(state, kind, bare)
-	var card := skin_panel(CARD_PAD, box(CARD, CARD_EDGE, CARD_PAD))
-	card.content_margin_top = CARD_PAD_V
-	card.content_margin_bottom = CARD_PAD_V
+	var card := skin_panel(CARD_PAD, box(CARD, CARD_EDGE, CARD_PAD), true)
+	var rim := SKIN_PANEL_CORNER if card is StyleBoxTexture else 0
+	card.content_margin_top = CARD_PAD_V + rim
+	card.content_margin_bottom = CARD_PAD_V + rim
 	for kind in ["PanelContainer", "Panel"]:
 		t.set_stylebox("panel", kind, card)
 	t.set_stylebox("panel", "PopupMenu", box(CARD, CARD_EDGE, 4))
