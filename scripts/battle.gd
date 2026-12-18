@@ -1491,7 +1491,7 @@ const CLASS_ART := {
 	"warrior": {"sheet_dir": "res://assets/sprites/test/warrior", "sheet_prefix": "Warrior",
 		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
 }
-# ART PREVIEW — A CARD's EFFECT (`Ability.vfx`), drawn on the field as it is cast by `battle_display.gd`'s `_vfx_play`: a
+# ART PREVIEW — A CARD's EFFECT (its data's `"vfx"`, the Ability's `vfx` metadata), drawn on the field as it is cast by `battle_display.gd`'s `_vfx_play`: a
 # cast flash at the caster, a projectile flying to the target, an impact on it. Each beat is [strip, frames a second, scale];
 # a strip is one row of square frames, its frame size its height and its frame count its width over its height. `flight` is
 # the projectile's travel time in seconds. Display only: it reads two positions and nothing of the fight.
