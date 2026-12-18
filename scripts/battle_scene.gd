@@ -113,8 +113,10 @@ func _build_arena() -> void:
 	# Battle background art per zone, scaled uniformly to cover the view.
 	var bg_by_zone := {
 		"Forest of Old": "res://assets/backgrounds/battle_background_1.png",
-		# ART PREVIEW — the Scarlands fight on the new 640x360 painting, shown at exactly 2x (below).
-		"The Scarlands": "res://assets/backgrounds/test/scarlands_battle_v2.png",
+		# ART PREVIEW — the Scarlands fight on the new 640x360 painting, shown at exactly 2x (below), where a window
+		# draws it; headless (every gate) keeps the zone's own art.
+		"The Scarlands": "res://assets/backgrounds/test/scarlands_battle_v2.png" if Look.skin_on() \
+			else "res://assets/backgrounds/battle_background_scarlands.png",
 		# BATCH KM — THEIR OWN ART (the designer's images, 28 November), where JS §1 and JW §1 named the Forest's a placeholder.
 		"The Frozen Plains": "res://assets/backgrounds/battle_background_frozen_plains.png",
 		"The Drowned Barrow": "res://assets/backgrounds/battle_background_drowned_barrow.png",
@@ -569,8 +571,9 @@ func _spawn_units() -> void:
 		var hero_tint: Color = Classes.HERO_TINTS[i]
 		if SPEC_ART.has(spec):
 			hero_tint = Color.WHITE
-		# ART PREVIEW — a class with its own test art (`CLASS_ART`) wears it over any lineage's, untinted.
-		if CLASS_ART.has(hero_keys[i]):
+		# ART PREVIEW — a class with its own test art (`CLASS_ART`) wears it, untinted; a lineage with art of its own
+		# (`SPEC_ART`, the Berserker's) keeps it.
+		if CLASS_ART.has(hero_keys[i]) and not SPEC_ART.has(spec):
 			for art_key in CLASS_ART[hero_keys[i]]:
 				cfg[art_key] = CLASS_ART[hero_keys[i]][art_key]
 			hero_tint = Color.WHITE
@@ -3491,8 +3494,9 @@ func _live_kind(payload: Dictionary, pay_ctx: Dictionary) -> String:
 # (`battle_display.gd`'s `_vfx_play`). Display only, and only where somebody watches: a sim draws nothing, and neither does a run with no
 # screen. It starts the effect and returns; the cast resolves on its own clock.
 func _play_cast_vfx(u: BattleUnit, ab: Ability, target: BattleUnit) -> void:
-	if sim or ab.vfx == "" or u == null or target == null or not VFX_EFFECTS.has(ab.vfx):
+	var vfx := String(ab.get_meta("vfx", ""))
+	if sim or vfx == "" or u == null or target == null or not VFX_EFFECTS.has(vfx):
 		return
 	if DisplayServer.get_name() == "headless":
 		return
-	_vfx_play(ab.vfx, u.position, target.position)
+	_vfx_play(vfx, u.position, target.position)
