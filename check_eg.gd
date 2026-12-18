@@ -100,7 +100,7 @@ func _s0_premises() -> void:
 		"scripts/run_sim.gd"]
 	var stale: Array = []
 	for f in files:
-		var body := _strip_comments(FileAccess.get_file_as_string("res://" + f))
+		var body := _strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f))
 		if body.contains("ABILITY_SLOT_CAP"):
 			stale.append(f)
 	ok(stale.is_empty(),
@@ -109,7 +109,7 @@ func _s0_premises() -> void:
 	# (4) THE GRANT IS CALLED, AND FROM THE ZONE-BOSS BRANCH ONLY. §1 drives it;
 	# this is the cheap half that says WHERE, so a grant moved into the end
 	# boss's branch is a red here rather than a silent fourth slot.
-	var bs := _strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := _strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bs.count("Run.note_zone_boss_cleared()") == 1,
 		"§0: `battle.gd` grants the slot in exactly one place")
 	var head := bs.find("func _resolve_boss")
@@ -283,7 +283,7 @@ func _s2_pool_and_loadout() -> void:
 	for d in offered:
 		ok(run.draft_refused(m2).has(String(d)),
 			"§2: a DECLINED card is refused for the run (%s)" % d)
-	var rs := _strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var rs := _strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(rs.count("_refuse_draft(") == 2,
 		"§2: `_refuse_draft` has exactly one caller besides its own definition")
 	var decl := rs.find("func decline_draft")

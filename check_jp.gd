@@ -209,7 +209,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -544,7 +544,7 @@ func _s1_attacks_off() -> void:
 	var all_files := 0
 	for f2 in DirAccess.get_files_at("res://"):
 		if String(f2).ends_with(".gd") and (String(f2).begins_with("check_") or String(f2).begins_with("test_") or String(f2).ends_with("_fixture.gd")):
-			var n2 := Gate.strip_comments(FileAccess.get_file_as_string("res://" + String(f2))).count(OFF_LINE)
+			var n2 := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + String(f2))).count(OFF_LINE)
 			if n2 > 0:
 				all_sites += n2
 				all_files += 1

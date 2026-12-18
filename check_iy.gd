@@ -63,7 +63,7 @@ func _initialize() -> void:
 # off its initializer and every needle asserted against it is a pin.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -147,7 +147,7 @@ func _band(cost_points: float, z: float) -> int:
 
 
 func _konst(name: String) -> Variant:
-	return (_run.get_script() as Script).get_script_constant_map().get(name, null)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
 
 # ── §0 — THE RULINGS, EACH WHERE A FUTURE SESSION READS IT ──────────────────────────────────────────

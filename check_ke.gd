@@ -234,7 +234,7 @@ func _s2_doors() -> void:
 func _s6_doors() -> void:
 	print("\n§6 — every damage door call is in KE's census, and each that can reach a Rootbound body cuts first or asks")
 	var cen := {}
-	var rows := FileAccess.get_file_as_string(DOORS).split("\n", false)
+	var rows := preload("res://battle_source.gd").get_file_as_string(DOORS).split("\n", false)
 	ok(rows.size() > 1, "§6: the census of record %s is gone or empty" % DOORS)
 	if rows.size() <= 1:
 		return
@@ -253,7 +253,7 @@ func _s6_doors() -> void:
 		cen[key].append(c[ck])
 		if not DOOR_CLASSES.has(c[ck]):
 			bad_class.append(key)
-	var lines := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")).split("\n")
+	var lines := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")).split("\n")
 	var fn_re := RegEx.new()
 	fn_re.compile("^(static\\s+)?func\\s+(\\w+)\\s*\\(")
 	var door_re := RegEx.new()
@@ -432,7 +432,7 @@ func _s4_bot() -> void:
 
 func _s5_record() -> void:
 	print("\n§5 — CLAUDE.md names the Warden built to the boss-strategy value")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(BLOCK_HEAD)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""

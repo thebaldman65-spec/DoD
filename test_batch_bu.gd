@@ -229,7 +229,7 @@ func _pools() -> void:
 	# pin standing correctly; DY deletes the collection, so the strongest thing
 	# that can be said about it is that it is gone. Read off the SOURCE, in the
 	# shape `test_batch_an` uses for `roll_ability_offer`.
-	ok(not FileAccess.get_file_as_string("res://scripts/classes.gd").contains(
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd").contains(
 			"const CLASS_POOLS"),
 		"CLASS_POOLS is DELETED (DY §3) — the class-wide BOSS pool is gone, not zeroed")
 	# **BATCH DY §3 — `CLASS_POOLS` IS DELETED AND THE LEAK LOOP OVER IT GOES
@@ -310,7 +310,7 @@ func _synergy_rule() -> void:
 	# on, every ability NAMES what it builds with. A card nobody plans around is
 	# a card that fills a slot, and the cheapest way for that to creep back is
 	# for the next author to skip the line.
-	var src := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var at_block := src.find("BATCH BU: TRANCHE 2, THE CLERIC NINE")
 	ok(at_block > 0, "the BU block is anchored in classes.gd")
 	if at_block <= 0:
@@ -436,8 +436,8 @@ func _no_new_unit_fields() -> void:
 
 
 func _source_rules() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	# COMMENTS ARE STRIPPED FIRST (BS's rule): this batch's own comments name
 	# the things it forbids on purpose, and a bare `contains` would fail against
 	# working code and invite a later author to "fix" it by deleting the line
@@ -522,9 +522,12 @@ func _source_rules() -> void:
 	ok(rc_code != "" and not rc_code.contains("second_resource"),
 		"Recant never writes a spec meter")
 	# ANOINTING'S HOOK IS INSIDE THE HIT LOOP, beside Arcane Arrows'.
-	var at_hook := code.find('has_status("anointed")')
+	# BATCH LR: the battle script is eleven files, so the first occurrence in its text is no longer the one in
+	# `_resolve`; the needle is read inside the function it was about, through the source door.
+	var rcode := _strip_comments(preload("res://battle_source.gd").function_text("_resolve"))
+	var at_hook := rcode.find('has_status("anointed")')
 	ok(at_hook > 0, "the anointing hook exists")
-	var at_arrows := code.find("_arcane_arrow_splash(attacker")
+	var at_arrows := rcode.find("_arcane_arrow_splash(attacker")
 	ok(at_arrows > 0 and at_hook > at_arrows and at_hook - at_arrows < 600,
 		"it sits beside the splash, i.e. INSIDE the per-hit loop (BR §1)")
 
@@ -540,7 +543,7 @@ func _strip_comments(src: String) -> String:
 
 
 func _docs() -> void:
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# RE-POINTED BY BATCH CN, to the durable shape Batch CK gave this same gate in
 	# test_batch_br. It read `master.contains("Batch C?")`, a stamp assertion that
 	# has to be hand-bumped every batch — **A CHECK THAT MUST BE EDITED EVERY BATCH
@@ -584,13 +587,13 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var chlog := FileAccess.get_file_as_string(arch_path)
+	var chlog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(chlog.length() > 100000,
 		"the archive opens at %s (%d chars)" % [arch_path, chlog.length()])
 	ok(not live_log.contains("<h2>2026-08-14 &mdash; Batch BU"),

@@ -105,7 +105,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -236,7 +236,7 @@ func _fight(cores: Array, worn: bool, potion := false) -> Node:
 
 
 func _c(s: Node, name: String) -> String:
-	return String((s.get_script() as Script).get_script_constant_map().get(name, "<no %s>" % name))
+	return String(preload("res://battle_source.gd").constant_map(s.get_script()).get(name, "<no %s>" % name))
 
 
 func _heroes(s: Node) -> Array:
@@ -544,7 +544,7 @@ func _s3d_the_fight() -> void:
 	var rec: Node = await _fight(WORN, true)
 	print("    [record] JG's party, each hero one core and the Cleric Conviction: paying %s" % str(_paying(rec)))
 	ok(not _paying(rec), "§3d: worn by heroes wearing one core each, the rune pays: it reads a named core again")
-	ok(FileAccess.get_file_as_string("res://check_jh.gd").contains("func _s1f_the_fight"), "§3d: no gate drives the re-keyed rune through a real fall and rise")
+	ok(preload("res://battle_source.gd").get_file_as_string("res://check_jh.gd").contains("func _s1f_the_fight"), "§3d: no gate drives the re-keyed rune through a real fall and rise")
 	ok(String(rec._condition_words(_cond())).contains("every hero who stands wears"), "§3d: the chip's words are not the re-keyed condition's: %s" % rec._condition_words(_cond()))
 
 

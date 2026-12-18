@@ -220,7 +220,7 @@ func _initialize() -> void:
 # not, and twelve of those already passed a source. The real coverage before DI
 # was 63, not 53. A one-line count cannot see a call that wraps, so this walks.
 func _coverage() -> void:
-	var txt := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var txt := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(txt != "", "battle.gd is readable")
 	var sites := 0
 	var with_src := 0

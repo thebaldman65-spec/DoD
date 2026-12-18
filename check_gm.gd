@@ -240,7 +240,7 @@ func _s2_bound_cards() -> void:
 		if not brought.is_empty():
 			brings += 1
 	ok(brings >= 1, "§2: an engine brings a card to a real population of lineages (%d)" % brings)
-	var csrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	var csrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	for dead in ["ENGINE_" + "BOUND", "engine_" + "bound("]:
 		ok(not csrc.contains(dead), "§2: `%s` has code in `classes.gd` again — the bound table is back" % dead)
 	# THE CARDS IT NAMED, WHERE THEY ARE NOW. Death Ray and Resurrection are
@@ -426,8 +426,8 @@ func _s2_bound_cards() -> void:
 		"§2: ...while the member's next fight opens without %s, which left with its engine (%s)" % [enab, mg_spec])
 	run.toggle_engine(mg_member, 0)
 	await _clear(s3)
-	var bsrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
-	var rsrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var bsrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
+	var rsrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(not bsrc.contains('["equipped"] =') and not bsrc.contains(".equipped ="),
 		"§2: the battle writes no engine's slot state")
 	ok(rsrc.contains('r["equipped"] = false'),

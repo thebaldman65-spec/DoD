@@ -83,7 +83,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DS — BRING IT DOWN AND HEADS DOWN, DRIVEN THROUGH A REAL BATTLE")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 
 	_corpus()
@@ -120,7 +120,7 @@ func _initialize() -> void:
 # suppresses nothing while the chip says it did.
 func _corpus() -> void:
 	print("§0 — the enemy corpus, derived")
-	var txt := FileAccess.get_file_as_string("res://data/enemies.json")
+	var txt := preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json")
 	ok(txt != "", "data/enemies.json is readable")
 	var parsed = JSON.parse_string(txt)
 	ok(parsed is Dictionary, "data/enemies.json no longer parses as a Dictionary of kits")

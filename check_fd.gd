@@ -130,7 +130,7 @@ func _s1_the_offer_sites() -> void:
 	var missing: Array = []
 	for site in OFFER_SITES:
 		var path := String(site[0])
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 		if not src.contains(String(site[1])):
 			missing.append("%s: %s" % [path, site[1]])
 	ok(missing.is_empty(),
@@ -141,14 +141,14 @@ func _s1_the_offer_sites() -> void:
 	# none of the three. The doors and the two lists' writes are needles now.
 	var granting: Array = []
 	for path2 in NO_RUNE_GRANT:
-		var src2 := Gate.strip_comments(FileAccess.get_file_as_string("res://" + path2))
+		var src2 := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path2))
 		for needle in NO_GRANT_NEEDLES:
 			if src2.contains(String(needle)):
 				granting.append("%s (%s)" % [path2, needle])
 	ok(granting.is_empty(),
 		"§1a: a file that must grant no rune now grants one — %s" % [granting])
 	# ...and the needles are live: the file that DOES put runes down holds the doors.
-	var rs_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var rs_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var dead: Array = NO_GRANT_NEEDLES.filter(func(n): return not rs_src.contains(String(n)))
 	ok(dead.is_empty(),
 		"§1a: `run_state.gd` itself holds no %s — a needle that matches nothing there guards nothing here" % [dead])
@@ -479,7 +479,7 @@ func _button_labels(node: Node, out: Array) -> void:
 func _s1f_the_merchant_sells_no_draft() -> void:
 	print("\n§1f — the merchant sells no draft pick")
 	var shop := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/shop_screen.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/shop_screen.gd"))
 	ok(not shop.contains("Run.draft_price()"),
 		"§1f: the merchant still prices a draft")
 	ok(not shop.contains("Run.award_draft_pick("),
@@ -495,14 +495,14 @@ func _s1f_the_merchant_sells_no_draft() -> void:
 	for path in ["scripts/shop_screen.gd", "scripts/map_screen.gd",
 			"scripts/events.gd", "scripts/battle.gd", "scripts/run_sim.gd",
 			"scripts/run_state.gd"]:
-		var s := Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		var s := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 		if s.contains("draft_price()") and not s.contains("func draft_price()"):
 			callers.append(path)
 	ok(callers.is_empty(),
 		"§1f: `draft_price` has a game-side caller again — %s" % [callers])
 	# THE THREE SOURCES THAT REMAIN.
-	var bat := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
-	var ev := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/events.gd"))
+	var bat := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
+	var ev := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/events.gd"))
 	ok(bat.contains("Run.award_draft_pick(d_taker)"),
 		"§1f: an elite no longer offers a draft — the ruling took a source it did not name")
 	ok(ev.contains("\"ability_draft\""), "§1f: the event verb is gone too")

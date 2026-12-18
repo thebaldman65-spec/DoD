@@ -17,6 +17,18 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LR — 2026-12-17, FROM `docs/state.md` AS LQ LEFT IT (`1894a76`)
+
+*What LR closed: the `.gitignore` line FOUND AT GK asked for, committed on its own before LR's work (`1894a76`).*
+
+### FOUND AT GK AND NOT FIXED — ITS CLOSED ITEMS
+
+*Closed at LR by `1894a76`, which adds `save-backups/` to `.gitignore`: a `git add -A` no longer reaches it.*
+- **`save-backups/` is untracked and not ignored.** Every batch's player-save backup since FR sits there; each batch
+  staged by path, so none was ever committed, and a `git add -A` would commit them all. One `.gitignore` line.
+
+---
+
 ## ARCHIVED AT LQ — 2026-12-14, FROM `docs/state.md` AS LP LEFT IT (`489b8db`)
 
 *What LQ closed — LP's card lines and tile line, which the designer's keyword ask took off — and, for room, this file's ceiling not moving, what `docs/reports/LQ.md` names, each re-checked against every gate.*

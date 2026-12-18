@@ -386,7 +386,7 @@ func _s0_the_rows() -> void:
 		var st2: Dictionary = ((Runes.config(rid2).get("payload", {}) as Dictionary).get("stat", {}) as Dictionary)
 		ok(Runes.is_retired(rid2) and float(st2.get("rune_bd_bonus", 0.0)) > 0.0,
 			"§0: %s no longer writes `rune_bd_bonus` retired — the field Bared Plate left is still theirs" % rid2)
-	var unit_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var unit_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	ok(unit_src.contains("var rune_bared_plate_bd := 0.0"),
 		"§0: `BattleUnit` does not declare `rune_bared_plate_bd` as a float — 0.25 would round to nothing")
 
@@ -854,7 +854,7 @@ func _s5_the_draft() -> void:
 
 func _s6_the_band() -> void:
 	print("\n§6 — no scope band: the Peddler's row and a cache's button, on the real screens")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	ok(not src.contains("SCOPE_INFO") and not src.contains("func shown_scope"),
 		"§6: `Runes` still carries the band's table or its door")
 	var built: Dictionary = Runes.build("long_watch")

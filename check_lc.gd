@@ -106,7 +106,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -191,11 +191,11 @@ func _built() -> bool:
 			"arms_decay_twist", "arm_decay_twist", "is_decay_twist", "decay_ward_price", "ward_refusal", "ward_the_road", "decay_words"]:
 		if not _run.has_method(m):
 			return false
-	return _run.get_script().get_script_constant_map().has("DECAY_MAX") and Events.VERBS.has("decay")
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).has("DECAY_MAX") and Events.VERBS.has("decay")
 
 
 func _k(name: String) -> Variant:
-	return _run.get_script().get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name)
 
 
 func _ki(name: String) -> int:

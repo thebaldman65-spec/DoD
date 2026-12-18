@@ -335,7 +335,7 @@ func _magnitudes() -> void:
 # ---------- §5 the counters are ADDITIVE at their read sites ----------
 
 func _additive_units() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for pair in [
 			# BATCH EM — the rune's half is summed at the site now, so these
 			# literals carry the pair. THE QUESTION IS UNCHANGED: the counter is
@@ -388,8 +388,8 @@ func _additive_units() -> void:
 		ok(bsrc.contains(String(pair[0])),
 			"%s reads its counter additively (%s)" % [pair[1], pair[0]])
 	# No old ranked counter may survive anywhere.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var rsrc := FileAccess.get_file_as_string("res://data/runes.json")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	for dead in ["deep_hex_ranks", "soul_leech_ranks", "whispers_ranks",
 			"barter_ranks", "pleasure_ranks"]:
 		ok(not bsrc.contains(dead) and not usrc.contains(dead)
@@ -447,7 +447,7 @@ func _no_exclusive_pairs() -> void:
 		live_pairs += (t.get("exclusive_with", []) as Array).size()
 	# RE-POINTED (FX): the same walk, over the one tree the Occultist buys into.
 	ok(live_pairs == 0, "the one tree names no exclusive pair at all (%d)" % live_pairs)
-	var guide := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var guide := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(not guide.contains("oc_pact_flesh↔") and not guide.contains("oc_grim↔"),
 		"...and CLAUDE.md's prose list names none of his either")
 	_report.append("exclusive pairs on the one tree the Occultist buys: 0 (data and prose)")
@@ -472,7 +472,7 @@ func _boss_legibility() -> void:
 	# Prison and Cryoclasm are the two that reach that function now. Only the
 	# message moved, because a failure naming a card that no longer exists
 	# sends the next batch looking for the wrong thing.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains('if not force and id in ["stunned", "frozen", "psychosis", "bewitch", "hysteria"] \\'),
 		"the boss guard still refuses all three madness statuses")
 	# RE-POINTED 1 -> 2 (Batch BT), AND THE QUESTION IS UNCHANGED. What this
@@ -575,7 +575,7 @@ func _boss_legibility() -> void:
 
 func _rune_audit() -> void:
 	var data: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	# RE-POINTED, and — except for the one that could not be — each still pays
 	# exactly what it paid before this batch. Only the units moved.
 	var dr: Dictionary = data["deepening_ruin"]["payload"]["stat"]
@@ -617,7 +617,7 @@ func _rune_audit() -> void:
 		"...and its description was rewritten to the new units, not left lying")
 	# EVERY RUNE-WRITTEN COUNTER STILL HAS A LIVE READ SITE — this batch retires
 	# no node, so nothing may be left homeless.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for rid in ["deepening_ruin", "whispering_dark", "hollow_chalice"]:
 		for field in (data[rid]["payload"].get("stat", {}) as Dictionary):
 			if field == "healing_received_mult":
@@ -677,7 +677,7 @@ func _rune_audit() -> void:
 # ---------- §6 the bot ----------
 
 func _bot_policy_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# (1) FOCUS RUIN. The helper exists, it is the ONLY thing the Occultist
 	# branch aims, and the generic lowest-HP pick no longer reaches him.
 	ok(bsrc.count("func _ruin_focus") == 1, "the focus rule has one implementation")
@@ -731,7 +731,7 @@ func _fervor_unmoved() -> void:
 			% [deepens, dv_tree.size()])
 	ok(promises == 0,
 		"...and no node's text promises a deeper drip (%d of %d do)" % [promises, dv_tree.size()])
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# RE-POINTED AT BATCH DF, AND STRENGTHENED RATHER THAN FOLLOWED. DA §1 gave
 	# the drip a NAMED constant, so the literal `1` left the call site — but the
 	# question is "a flat 1", not "however battle.gd spells it". Both halves are
@@ -748,8 +748,8 @@ func _fervor_unmoved() -> void:
 # ---------- the negative controls, in source ----------
 
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	# (1) A DETONATION CLEARING THE STACKS. This is the whole batch, and it
 	# would look exactly like a working detonation if it regressed.
 	#

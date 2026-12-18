@@ -393,7 +393,7 @@ func _s0_the_data() -> void:
 	# LONG POISON, UN-GATED (HF §6): no row, and its read site asks no engine.
 	ok(Runes.engine_read("long_poison") == "" and not Runes.ENGINE_READ.has("long_poison"),
 		"§0: Long Poison is still an engine row (`%s`) — Snare Trap lays its Poison in every Hunter's kit" % Runes.engine_read("long_poison"))
-	var battle_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var battle_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(battle_src.contains("elif src.rune_long_poison > 0:")
 		and not battle_src.contains("src.rune_long_poison > 0 and src.has_engine"),
 		"§0: `_apply_poison` still asks an engine before Long Poison stops the clock")
@@ -451,7 +451,7 @@ func _s0_the_data() -> void:
 			in_pools = true
 	ok(not in_pools, "§0: Summon Aper is in a kit or a pool — the rune is its only door")
 	# THE FIELDS ARE FLOATS, OFF THE INT LIST.
-	var unit_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var unit_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var fields := ["rune_abundance", "rune_returned_burden", "rune_burning_ground", "rune_eleventh_hour",
 		"rune_vow_of_silence", "rune_unravel", "rune_seeking_missiles", "rune_detonating_ward",
 		"rune_clarity", "rune_profligate", "rune_goading_roar", "rune_rending_blows",

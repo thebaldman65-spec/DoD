@@ -319,7 +319,7 @@ func _kit_and_pool() -> void:
 	# EXACTLY ONE DEF (the AK resolver rule): the kit list calls
 	# pending_talent_ability rather than holding a second copy, so the rune
 	# grant, the pool resolver and the kit can never drift apart.
-	var csrc := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var csrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	ok(csrc.count("\"display_name\": \"Resurrection\"") == 1,
 		"exactly one Resurrection def exists in classes.gd")
 	ok(csrc.contains("pending_talent_ability(\"Resurrection\")"),
@@ -431,8 +431,8 @@ func _magnitudes() -> void:
 # Asserted against the SOURCE, because a read site that still multiplies by a
 # rank pays a node's 15 as 45 and nothing crashes.
 func _additive_units() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	for pair in [
 			# BATCH EM: the Triage Ward and the Open Hand write `rune_triage_heal`
 			# now, and the site sums the pair. Still a magnitude, still no rank.
@@ -519,7 +519,7 @@ func _authored_fallbacks() -> void:
 	# AU §1's rule reaching a RUNE grant needed no new machinery, and that is
 	# the finding: runes share Talents.apply_payload, so _collided already
 	# fires for them and Run.apply_upgrades already runs after the rune pass.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var rune_at := bsrc.find("Talents.apply_payload(cfg, rune[\"payload\"]")
 	var upg_at := bsrc.find("Run.apply_upgrades(Run.party[i]")
 	ok(rune_at > 0 and upg_at > rune_at,
@@ -605,7 +605,7 @@ func _rune_audit() -> void:
 # health to full would look like a generous capstone rather than a bug that
 # makes Empower pointless.
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(not bsrc.contains("0.5 + 0.03 *"),
 		"NEGATIVE CONTROL: no path leaves the Mercy window at 50 + 3 (the old 53%)")
 	# **BATCH FX — 5 CHECKS DELETED HERE, UNDER DG §2.** "Guardian Angel is 15
@@ -993,7 +993,7 @@ func _live_last_rites_rune() -> void:
 # ---------- §6 the bot ----------
 
 func _live_bot_policy() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains("var icept := _find_ability(u, \"Intercession\")"),
 		"the cleric policy knows Intercession exists")
 	ok(bsrc.count("func _holy_empower_ok") == 1,

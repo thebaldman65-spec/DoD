@@ -168,7 +168,7 @@ func _joined(src: String) -> String:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 func _devout(scene: Node) -> BattleUnit:
@@ -219,7 +219,7 @@ func _fx_tree(learned: Dictionary) -> Array:
 # threshold is, so it reads the constant rather than mirroring it — the Faith
 # suites that assert a rate keyed on the threshold (be to bi, bu, ce) mirror it.
 func _release_gain(scene: Node) -> int:
-	return int(scene.get_script().get_script_constant_map()["FAITH_RELEASE"])
+	return int(preload("res://battle_source.gd").constant_map(scene.get_script())["FAITH_RELEASE"])
 
 
 func _kill(scene: Node) -> void:

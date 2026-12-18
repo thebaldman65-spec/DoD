@@ -60,7 +60,7 @@ func _initialize() -> void:
 # report is stale, instead of the report quietly describing a game that moved.
 func _s0_premises() -> void:
 	print("\n§0 — the premises the §1 ruling rests on")
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	ok(rs != "", "run_state.gd is readable")
 	# (1) THE READER WAS DELETED, WHICH IS WHAT MAKES THIS AN ORPHANING.
 	# A structure whose reader was never written is scaffolding; one whose
@@ -79,7 +79,7 @@ func _s0_premises() -> void:
 	# (3) THE STRUCTURE IS GONE. **BATCH DY §3 RULED AND DELETED IT**, so the
 	# premise inverts: what would make §1 stale now is the container COMING
 	# BACK. Read off the source, because a deleted symbol cannot be sized.
-	var cs := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var cs := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	ok(not cs.contains("const CLASS_POOLS"),
 		"§0: `CLASS_POOLS` is BACK — the class-wide boss pool has returned and §1 is stale")
 	ok(not cs.contains("static func class_pool("),
@@ -126,7 +126,7 @@ func _s1_class_pools() -> void:
 	# THE VAULT, WALKED OFF ITS OWN SOURCE rather than off a name list. Every
 	# `match` arm in `vault_ability()` is a definition; every definition is
 	# owed a pool.
-	var cs := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var cs := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var vi := cs.find("static func vault_ability(display_name: String) -> Ability:")
 	ok(vi >= 0, "§1: `vault_ability()` is gone — the definitions the seven live in have moved")
 	var vend := cs.find("\nstatic func ", vi + 20)
@@ -377,7 +377,7 @@ func _s3_phoenix() -> void:
 # leads to the archive — which is the anchor fourteen suites follow.
 func _s4_the_cut() -> void:
 	print("\n§4 — the changelog cut")
-	var live := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	ok(live != "", "§4: the live changelog is readable")
 
 	# THE ARCHIVE IS REACHED THROUGH THE LIVE FILE'S OWN HEADER, NEVER
@@ -389,7 +389,7 @@ func _s4_the_cut() -> void:
 	var open_at := live.rfind("<code>", mark) + 6
 	var arch_path := live.substr(open_at,
 		mark + "/changelog-archive.html".length() - open_at)
-	var arch := FileAccess.get_file_as_string(arch_path)
+	var arch := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(arch.length() > 100000,
 		"§4: the archive at %s reads %d characters" % [arch_path, arch.length()])
 
@@ -683,7 +683,7 @@ func _s5_reported_not_fixed() -> void:
 
 # ── §6 — THE RULINGS ARE WRITTEN WHERE A LATER BATCH WILL READ THEM ─────────
 	print("\n§6 — the rulings are recorded")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm != "", "§6: CLAUDE.md is readable")
 	ok(cm.contains("ADDING A NAME TO A TABLE IS NOT A CHANGE UNTIL THE MACHINERY REACHES ITS SHAPE"),
 		"§6: CLAUDE.md does not carry DV §3's ruling about inert membership")

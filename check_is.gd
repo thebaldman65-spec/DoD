@@ -214,7 +214,7 @@ func _fresh_meta() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -298,14 +298,14 @@ func _billed(s: Node, before: Dictionary) -> int:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cl := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var pins := [
 		[cl, "CLAUDE.md", "A CARD REMOVED AFTER THE SAVE FLOOR ADDS A ROW TO THE LOAD DOOR's REMOVAL MAP, IN THE BATCH THAT REMOVES IT"],
 		[cl, "CLAUDE.md", "A PAYLOAD TODAY's GAME CANNOT READ IS REBUILT FROM TODAY's DEFINITION"],
 		[cl, "CLAUDE.md", "A SPLIT DISTRIBUTES WHAT IT IS GIVEN AND NEVER MULTIPLIES IT"],
 		[cl, "CLAUDE.md", "THE BOT's ALLY POOLS ARE A KNOWN CONSTANT BIAS"],
-		[FileAccess.get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A PICK IS OFFERED WHERE THE CAST PAYS"],
+		[preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A PICK IS OFFERED WHERE THE CAST PAYS"],
 		[ir, "docs/instrument-rules.md", "A CENSUS's OWN LESS-THAN-FULL-CONFIDENCE ROWS ARE DRIVEN BY THE NEXT BATCH THAT TOUCHES THAT CENSUS"],
 	]
 	for p in pins:
@@ -328,7 +328,7 @@ func _written_member_keys() -> Dictionary:
 
 func _s2_the_load_door() -> void:
 	print("\n§2 — the load door's five answers, as one population")
-	var consts: Dictionary = (_run.get_script() as Script).get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(_run.get_script())
 	var answers: Array = (consts.get("LOAD_DOOR_ANSWERS", {}) as Dictionary).keys()
 	answers.sort()
 	ok(answers == FIVE, "§2: the load door's answers are %s, not the five %s" % [str(answers), str(FIVE)])
@@ -693,7 +693,7 @@ func _s3b_the_three_rows() -> void:
 		var body := _body("scripts/battle.gd", fn)
 		ok(body.contains("next_time") and not body.contains("_resolve("), "§3b-1: `%s` acts inside the turn instead of re-entering the loop" % fn)
 	var writers := []
-	var data := FileAccess.get_file_as_string("res://data/runes.json") + FileAccess.get_file_as_string("res://scripts/talents.gd")
+	var data := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json") + preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
 	for fld in ["eternal_winter", "grasp_ranks", "rune_eternal_winter", "rune_grasp_ranks"]:
 		if data.contains("\"%s\"" % fld):
 			writers.append(fld)
@@ -770,7 +770,7 @@ func _s3b_the_three_rows() -> void:
 	# Every harmful effect an enemy lays on a hero carries a positive duration or a battle-long one, the door floors a positive one at 1 under
 	# Fleeting, and the clock removes a 0 the pass it reaches it — so a hero never carries a 0-turn effect to be lifted.
 	var zero := []
-	var enemies_json: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var enemies_json: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var applies := []
 	_collect_applies(enemies_json, applies)
 	# BATCH JW §3 — A NEGATIVE COUNT IS PERMANENCE, NOT A ZERO (Black Rot lays -1, battle-long): only a 0 is the defect.
@@ -858,7 +858,7 @@ func _s4_words_and_picks() -> void:
 		"§4: Split Shield's pick (HERO) offers %s" % str(ss_pool.map(func(x): return x.unit_name)))
 	var side: Array = s.call("_hero_side")
 	ok(comp != null and side.has(comp), "§4: the hero side (Dispel's ally half, the cleanse talent's pick — ALLY) offers no companion")
-	var talent := FileAccess.get_file_as_string("res://scripts/talents.gd")
+	var talent := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
 	var dispel: Ability = Classes.pool_ability("Dispel")
 	var unbuilt := []
 	for k in NONCARD_PICKS:
@@ -898,7 +898,7 @@ func _s4_words_and_picks() -> void:
 
 func _s5_the_index_pilot() -> void:
 	print("\n§5 — the index pilot, on docs/state.md alone")
-	var st := FileAccess.get_file_as_string("res://docs/state.md")
+	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var a := st.find(INDEX_BEGIN)
 	var b := st.find(INDEX_END)
 	ok(a > 0 and b > a and st.count(INDEX_BEGIN) == 1 and st.count(INDEX_END) == 1,
@@ -998,7 +998,7 @@ func _names_a_batch(m: RegExMatch) -> bool:
 
 func _s6_the_history_strip() -> void:
 	print("\n§6 — master.html says what the game is")
-	var html := FileAccess.get_file_as_string("res://docs/master.html")
+	var html := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var stamp_end := html.find("</p>", html.find("Last updated"))
 	ok(stamp_end > 0 and html.substr(0, stamp_end).contains("(Batch "), "§6: the stamp — the one batch the file names — is gone")
 	var body := html.substr(stamp_end) if stamp_end > 0 else html
@@ -1038,7 +1038,7 @@ func _s6_the_history_strip() -> void:
 		wasnow.append(body.substr(maxi(m.get_start() - 20, 0), 80).replace("\n", " "))
 	ok(wasnow.is_empty(), "§6: master.html says what the game WAS: %s" % str(wasnow.slice(0, 6)))
 	# THE POSITIVE ARM: the reasoning the strip moved stands in the design notes, under its subjects.
-	var dn := FileAccess.get_file_as_string("res://docs/design-notes.md")
+	var dn := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	var moved_at := dn.find(MOVED_HEADING)
 	var moved := dn.substr(moved_at, dn.find("\n## ", moved_at + 10) - moved_at) if moved_at >= 0 else ""
 	ok(moved_at >= 0 and moved.count("\n**") >= MOVED_FLOOR,

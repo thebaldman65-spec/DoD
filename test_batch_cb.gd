@@ -217,7 +217,7 @@ func _pools() -> void:
 	# pin standing correctly; DY deletes the collection, so the strongest thing
 	# that can be said about it is that it is gone. Read off the SOURCE, in the
 	# shape `test_batch_an` uses for `roll_ability_offer`.
-	ok(not FileAccess.get_file_as_string("res://scripts/classes.gd").contains(
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd").contains(
 			"const CLASS_POOLS"),
 		"CLASS_POOLS is DELETED (DY §3) — the class-wide BOSS pool is gone, not zeroed")
 	# **BATCH DY §3 — `CLASS_POOLS` IS DELETED AND THE LEAK LOOP OVER IT GOES
@@ -301,7 +301,7 @@ func _synergy_rule() -> void:
 	# tranche 2 onward NAMES what it builds with. A card nobody plans around is
 	# a card that fills a slot, and the cheapest way for that to creep back is
 	# for the next author to skip the line.
-	var src := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var start := src.find("BATCH CB: TRANCHE 3, THE MAGE NINE")
 	ok(start > 0, "the CB block is findable in classes.gd")
 	if start < 0:
@@ -463,7 +463,7 @@ func _status_lists() -> void:
 		ok(not BattleUnit.DEBUFF_IDS.has(sid),
 			"%s sits on a HERO and is not a debuff" % sid)
 	# Every one of the five is rendered, or its chip is a blank square.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for sid in ["emberkeep", "frostbind", "unmade", "resonant_field",
 			"threshold_lock"]:
 		ok(src.contains('"%s": [' % sid),
@@ -476,7 +476,7 @@ func _one_refund_door() -> void:
 	# 5 -> 6, which is BO's reason for pinning a count rather than the count
 	# decaying quietly.
 	var src := _strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var n := src.count("_overburn_refund(")
 	# One declaration plus six call sites.
 	ok(n == 7, "there is ONE refund door with SIX consumers (got %d mentions)" % n)
@@ -491,7 +491,7 @@ func _two_bypass_doors() -> void:
 	# later batch would introduce is deleting one of the two and leaving the
 	# ability's description promising both.
 	var src := _strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(src.contains('if ab.display_name == "Unmaking":') \
 			and src.contains("resist = 0.0"),
 		"Unmaking zeroes RESISTANCE at the resist block")
@@ -1208,7 +1208,7 @@ func _docs() -> void:
 	# housekeeping worse for no new information. What is NOT covered by those
 	# thirteen is whether the nine actually reached the player-facing table, and
 	# that is the question worth asking here.
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(master.length() > 1000, "master.html is readable")
 	for n in NINE:
 		ok(master.contains(n), "master.html documents %s" % n)
@@ -1292,13 +1292,13 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var chlog := FileAccess.get_file_as_string(arch_path)
+	var chlog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(chlog.length() > 100000,
 		"the archive opens at %s (%d chars)" % [arch_path, chlog.length()])
 	ok(not live_log.contains("<h2>2026-08-15 &mdash; Batch CB"),

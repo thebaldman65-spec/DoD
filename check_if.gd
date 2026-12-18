@@ -223,7 +223,7 @@ func _read_lines(path: String) -> Array:
 	var out: Array = []
 	if path == "" or not FileAccess.file_exists(path):
 		return out
-	for ln in FileAccess.get_file_as_string(path).split("\n"):
+	for ln in preload("res://battle_source.gd").get_file_as_string(path).split("\n"):
 		if String(ln).strip_edges() == "":
 			continue
 		var v: Variant = JSON.parse_string(String(ln))
@@ -663,7 +663,7 @@ func _s1d_the_longest_case() -> void:
 
 func _s1e_the_sweep() -> void:
 	print("\n§1e — the readout's source spends no die and writes nothing the game reads")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/readout.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/readout.gd"))
 	var banned := ["randf", "randi", "rand_range", "seed(", "shuffle(", "pick_random(", "add_status(", "update_status(",
 		"remove_status(", "_apply_status(", "float_text(", "_log(", "_stat(", "take_hit(", "heal_amount(",
 		"take_tick_damage(", "save_run(", "refresh_bars(", ".set(", "emit_signal("]
@@ -678,7 +678,7 @@ func _s1e_the_sweep() -> void:
 	ok(src.contains("FileAccess.open(") and src.contains("store_line("),
 		"§1e: the positive arm — the sweep reads the file that writes the readout")
 	# Every hook in battle.gd stands behind its null test, alone.
-	var lines := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")).split("\n")
+	var lines := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")).split("\n")
 	var calls := 0
 	var bare: Array = []
 	for i in lines.size():
@@ -697,7 +697,7 @@ func _s1e_the_sweep() -> void:
 			bare.append(t)
 	print("    %d hook calls in battle.gd" % calls)
 	ok(calls >= 12 and bare.is_empty(), "§1e: a readout hook in battle.gd does not stand behind its null test: %s (%d calls)" % [bare, calls])
-	var rs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var rs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var at := rs.find("func save_run()")
 	var body := rs.substr(at, rs.find("\nfunc ", at + 10) - at) if at >= 0 else ""
 	ok(body.contains("file.store_var(") and not body.contains("readout"),

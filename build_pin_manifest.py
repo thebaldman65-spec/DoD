@@ -48,7 +48,36 @@ arrives without an entry is RED.
 import re, os, glob, json, sys
 
 CALLS = r'(?:contains|containsn|begins_with|ends_with|count|find|rfind|findn)'
-RES = re.compile(r'"(res://[^"]*)"')
+# BATCH LR — `battle_source.gd` is the door a gate reads the battle script through, not a file it pins into: a holder
+# names the path handed to it, so the door's own path is skipped.
+RES = re.compile(r'"(res://(?!battle_source\.gd")[^"]*)"')
+# BATCH LR — THE BATTLE SCRIPT IS ELEVEN FILES, READ AS ONE TEXT (`battle_source.gd`'s `PARTS`, which `check_lr` holds
+# equal to this list). A pin into `scripts/battle.gd` resolves in their join, and its record names the part it is in.
+BATTLE_PARTS = ["battle", "battle_warband", "battle_rules", "battle_display", "battle_statuses", "battle_strike",
+                "battle_cast", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
+
+
+def read_source(p):
+    """What a gate reads at `p` through `battle_source.gd`: the join for the battle script, nothing for a part."""
+    if p == "scripts/battle.gd":
+        return "\n".join(open("scripts/%s.gd" % b, encoding="utf-8", errors="replace").read() for b in BATTLE_PARTS)
+    if p in ["scripts/%s.gd" % b for b in BATTLE_PARTS[1:]]:
+        return ""
+    return open(p, encoding="utf-8", errors="replace").read()
+
+
+def battle_part(needle):
+    """The part a battle pin's needle resolves in, code first: the file a reader opens to find it."""
+    if not needle:
+        return None
+    hits = []
+    for b in BATTLE_PARTS:
+        raw = open("scripts/%s.gd" % b, encoding="utf-8", errors="replace").read()
+        if needle in strip_comments(raw):
+            return b + ".gd"
+        if needle in raw:
+            hits.append(b + ".gd")
+    return hits[0] if hits else None
 FMT = re.compile(r'%[-0-9.]*[dsfxv%]')
 DOCS = {"CLAUDE.md", "docs/instrument-rules.md", "docs/combat-rules.md", "docs/master.html",
         "docs/changelog.html", "docs/design-notes.md"}   # EF §2 added the second, GR §2 the third
@@ -137,7 +166,8 @@ def unescape(l):
 
 def negated(stmt, pos):
     """`not` may sit behind a RECEIVER, not only behind whitespace."""
-    return bool(re.search(r'\bnot\s+[\w.\s]*$', stmt[:pos]))
+    # BATCH LR — the battle door reads as the call it replaced, so `not preload(...).get_file_as_string(` is negative too.
+    return bool(re.search(r'\bnot\s+[\w.\s]*$', stmt[:pos].replace('preload("res://battle_source.gd").', 'FileAccess.')))
 
 
 def polarity(stmt, start, after):
@@ -381,7 +411,7 @@ def main():
             # a `res://scripts/` DIRECTORY path is a holder for a walk, not a
             # file to read — it carries no literal and must not crash the sweep
             if os.path.isfile(p):
-                raws[p] = open(p, encoding="utf-8", errors="replace").read()
+                raws[p] = read_source(p)
                 strips[p] = strip_comments(raws[p]) if p.endswith(".gd") else raws[p]
             else:
                 raws[p] = strips[p] = None
@@ -412,6 +442,10 @@ def main():
                        how=pin["how"], g="%s#%d" % (pin["s"], pin["g"]))
             if pin.get("alt"):
                 rec["alt"] = True
+            if hp == "scripts/battle.gd" and rec["p"] == "+" and pin["n"] is not None:
+                part = battle_part(pin["n"])
+                if part:
+                    rec["part"] = part
             if pin["n"] is None and pin.get("expr"):
                 rec["expr"] = pin["expr"]
             out.append(rec)

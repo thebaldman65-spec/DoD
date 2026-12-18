@@ -64,7 +64,7 @@ func _initialize() -> void:
 # off its initializer and every needle asserted against it is a pin (IU §6: a helper that holds a needle is taught).
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -509,7 +509,7 @@ const MISSES_CEILING := 13
 
 
 func _stamp_of(path: String) -> String:
-	return FileAccess.get_file_as_string("res://" + path).md5_text().substr(0, 6)
+	return preload("res://battle_source.gd").get_file_as_string("res://" + path).md5_text().substr(0, 6)
 
 
 func _s5_the_standing_misses() -> void:
@@ -625,9 +625,9 @@ func _s7_the_bare_probe() -> void:
 	f.store_string("extends SceneTree\nfunc _initialize():\n\tquit()\n")
 	f.close()
 	var made: Array = _driver(["probe", base + "/made", "IU gate", scratch])
-	var made_name := FileAccess.get_file_as_string(base + "/made/project.godot")
+	var made_name := preload("res://battle_source.gd").get_file_as_string(base + "/made/project.godot")
 	ok(int(made[0]) == 0 and made_name.contains("config/name=\"DoD probe IU gate\"")
-			and FileAccess.get_file_as_string(base + "/made/.lane").begins_with("kind=probe name=DoD probe IU gate"),
+			and preload("res://battle_source.gd").get_file_as_string(base + "/made/.lane").begins_with("kind=probe name=DoD probe IU gate"),
 		"§7: `lane.sh probe` made no probe named and recorded inside the pattern: exit %d, '%s'" % [int(made[0]), made[1]])
 	var game_file := ProjectSettings.globalize_path("res://scripts/unit.gd")
 	var r_repo: Array = _driver(["probe", base + "/inrepo", "IU refused", game_file])

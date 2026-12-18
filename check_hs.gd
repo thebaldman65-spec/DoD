@@ -279,7 +279,7 @@ func _s0_the_rulings() -> void:
 
 func _s1_the_rules_file() -> void:
 	print("\n§1 — CLAUDE.md's two status rules, corrected")
-	var cl := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(not cl.contains("Faith, Mercy, Burn, Chilled, Frenzy, Block"),
 		"§1a: the engine list still names Burn and Chilled as engines exclusive to a class")
 	ok(cl.contains("Overburn and Glacial Hold are the engines; Burn and Chilled are statuses"),

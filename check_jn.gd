@@ -150,7 +150,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -466,7 +466,7 @@ func _s0_the_thinair() -> void:
 
 func _s0_boil_over(s: Node) -> void:
 	print("\n§0 — Boil Over: flat, a point of Rage at a time")
-	var per: Variant = _cls().get_script_constant_map().get("BOIL_OVER_DMG_PER_RAGE")
+	var per: Variant = preload("res://battle_source.gd").constant_map(_cls()).get("BOIL_OVER_DMG_PER_RAGE")
 	ok(per != null and float(per) > 0.0, "§0: Boil Over carries no flat damage a point of Rage")
 	if per == null:
 		return

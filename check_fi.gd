@@ -102,7 +102,7 @@ func _s2_the_file_operations() -> void:
 	# its first draft — the manifest went 1417 → 1417 and `--check` was the only
 	# thing that noticed.
 	var body := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(body.contains("FileAccess.open(save_path, FileAccess.WRITE)"),
 		"§2: the save is WRITTEN through the var")
 	ok(body.contains("FileAccess.file_exists(save_path)"),
@@ -214,7 +214,7 @@ func _s5_nobody_names_it() -> void:
 		if NAMES_IT_LEGALLY.has(f.trim_prefix("res://")):
 			continue
 		walked += 1
-		if FileAccess.get_file_as_string(f).contains(_player_path):
+		if preload("res://battle_source.gd").get_file_as_string(f).contains(_player_path):
 			offenders.append(f.trim_prefix("res://"))
 	print("  CHECKED %d of %d .gd files (%d exempt by name), needle `%s`"
 		% [walked, files.size(), files.size() - walked, _player_path])

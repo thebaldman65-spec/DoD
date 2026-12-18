@@ -553,9 +553,9 @@ func _s8_the_words() -> void:
 		"§8: a Blood in the Water body's taunt says it must attack the taunter: '%s'" % rc_tip.replace("\n", " / "))
 	await _end(s3)
 	# the glossary's taunt, and Goading Roar's words
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss.contains("A warband with Blood in the Water ignores taunts."), "§8: the glossary's taunt does not say Blood in the Water ignores it")
-	var runes := FileAccess.get_file_as_string("res://data/runes.json")
+	var runes := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	ok(runes.contains("Enemies Mocked by the Warrior deal") and runes.contains("less damage while the Warrior stands.") and not runes.contains("while they must attack him"),
 		"§8: Goading Roar's words do not say its cut pays while his taunt lasts and he stands")
 
@@ -843,7 +843,7 @@ func _s10_census() -> void:
 	for fn in DirAccess.get_files_at("res://scripts"):
 		if not String(fn).ends_with(".gd"):
 			continue
-		var lines := FileAccess.get_file_as_string("res://scripts/" + fn).split("\n")
+		var lines := preload("res://battle_source.gd").get_file_as_string("res://scripts/" + fn).split("\n")
 		var i := 0
 		while i < lines.size():
 			var ln := String(lines[i])

@@ -77,7 +77,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -391,7 +391,7 @@ func _s1_the_words() -> void:
 	print("\n§1 — the glossary and the rungs' own words, read against the bands")
 	var sev_e: String = String(Glossary.entry("severity").get("long", ""))
 	var raw_sev := ""
-	for e in JSON.parse_string(FileAccess.get_file_as_string("res://data/glossary.json")):
+	for e in JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")):
 		if String((e as Dictionary).get("id", "")) == "severity":
 			raw_sev = String((e as Dictionary).get("long", ""))
 	ok(not raw_sev.contains("severity_floor") and not raw_sev.to_upper().contains("SEVERITY FLOOR"),
@@ -816,7 +816,7 @@ func _s0_rulings() -> void:
 		"§0.5: the items entry does not state the pouch's one rule once")
 	ok(items.count("No one deals a bomb's damage") == 1, "§0.5: the bomb's line stands twice in the items entry")
 	# THE DAZE: the comment says nobody's, by DI §2's rule, and the call passes no source (IL §1a holds the call).
-	var raw := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var raw := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(not raw.contains("Occultist-attributed") and not raw.contains("the Daze is\n\t# the Occultist's work"),
 		"§0.5: `battle.gd` still calls the charmed Daze the Occultist's work")
 	var bw := _body("scripts/battle.gd", "_bewitched_strike")
@@ -836,7 +836,7 @@ func _s0_rulings() -> void:
 	ok(_body("scripts/battle.gd", "_apply_status").contains("_stat(\"st_hero_\" + st_name)"),
 		"§0.6: the door's tally is not where it was")
 	# THE THREE RULES, ONCE EACH, IN THE INSTRUMENT RULES.
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	for needle in ["A FACT ABOUT A FIELD's REACH IS READ AT THE FIELD's READ SITES, NEVER AT ITS WRITES",
 			"RETIRING A TRUE CLAIM IS THE SAME DEFECT AS KEEPING A FALSE ONE",
 			"A GATE THAT SELECTS ITS SUBJECT BY A SUPERLATIVE NAMES THE SUBJECT IT PICKED"]:

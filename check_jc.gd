@@ -61,7 +61,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -185,13 +185,15 @@ func _s1_the_retired_target() -> void:
 	var tight := "/".join(["5", "5", "5", "4", "4"])
 	var files := ["res://CLAUDE.md", "res://README.md", "res://docs/state.md", "res://docs/master.html", "res://docs/instrument-rules.md",
 		"res://docs/combat-rules.md", "res://docs/ways-of-working.md", "res://docs/text-standard.html", "res://data/glossary.json"]
+	# BATCH LR: the battle script's ten upper parts are read inside `battle.gd`'s text (the source door), so they are not
+	# listed apart — each would read empty, and the sweep would count it unread.
 	for f in DirAccess.get_files_at("res://scripts"):
-		if f.ends_with(".gd"):
+		if f.ends_with(".gd") and not (f != "battle.gd" and preload("res://battle_source.gd").PARTS.has(f.get_basename())):
 			files.append("res://scripts/" + f)
 	var stated: Array = []
 	var read := 0
 	for f in files:
-		var s := FileAccess.get_file_as_string(f)
+		var s := preload("res://battle_source.gd").get_file_as_string(f)
 		if s.length() > 0:
 			read += 1
 		# C01
@@ -361,7 +363,7 @@ func _s4_the_fallen_hero() -> void:
 	var unresolved: Array = []
 	for r in doors:
 		places[String(r["where"])] = int(places.get(String(r["where"]), 0)) + 1
-		if not FileAccess.get_file_as_string("res://" + String(r["file"])).contains("func %s(" % String(r["function"])):
+		if not preload("res://battle_source.gd").get_file_as_string("res://" + String(r["file"])).contains("func %s(" % String(r["function"])):
 			unresolved.append("%s: %s" % [r["file"], r["function"]])
 	ok(unresolved.is_empty(), "§4: %d doors name no function in their file: %s" % [unresolved.size(), str(unresolved)])
 	var unasked: Array = PLACES.filter(func(p): return not places.has(p))

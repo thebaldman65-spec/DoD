@@ -353,10 +353,10 @@ func ok(cond: bool, what: String) -> void:
 func _initialize() -> void:
 	await process_frame
 	print("BATCH HX — THE CHECKS A REFERENCE IS HELD BY, AND THE BIGGER FILE")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cr := FileAccess.get_file_as_string("res://docs/combat-rules.md")
-	var wow := FileAccess.get_file_as_string("res://docs/ways-of-working.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
+	var wow := preload("res://battle_source.gd").get_file_as_string("res://docs/ways-of-working.md")
 	ok(cm.length() > 100000, "§0: CLAUDE.md read back %d chars" % cm.length())
 	ok(ir.length() > 40000, "§0: docs/instrument-rules.md read back %d chars" % ir.length())
 	ok(cr.length() > 10000, "§0: docs/combat-rules.md read back %d chars" % cr.length())
@@ -739,7 +739,7 @@ func _corpora() -> Dictionary:
 			var f: String = f_any
 			var p: String = ("res://" + f) if at_root else dir_path.path_join(f)
 			if f.ends_with(".gd"):
-				var src := Gate.strip_comments(FileAccess.get_file_as_string(p))
+				var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(p))
 				whole += src + "\n"
 				if at_root:
 					instr += _mask_strings(src) + "\n"
@@ -747,13 +747,13 @@ func _corpora() -> Dictionary:
 					game += src + "\n"
 			elif f.ends_with(".sh") or f.ends_with(".py"):
 				var kept := ""
-				for line in FileAccess.get_file_as_string(p).split("\n"):
+				for line in preload("res://battle_source.gd").get_file_as_string(p).split("\n"):
 					if not String(line).strip_edges().begins_with("#"):
 						kept += line + "\n"
 				whole += kept
 				instr += kept
 			elif f.ends_with(".json") or f.ends_with(".tscn") or f == "project.godot":
-				var t := FileAccess.get_file_as_string(p) + "\n"
+				var t := preload("res://battle_source.gd").get_file_as_string(p) + "\n"
 				whole += t
 				if not at_root or f == "project.godot":
 					game += t
@@ -1029,7 +1029,7 @@ func _known(tag: String) -> Dictionary:
 # stands in both halves, so a section is in one place or the other, never both.
 func _s2_the_state_archive() -> void:
 	print("\n§2 — the state archive, reached through docs/state.md's own header")
-	var live := FileAccess.get_file_as_string("res://docs/state.md")
+	var live := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	ok(live.length() > 10000, "§2: docs/state.md read back %d chars" % live.length())
 	var stamp := live.find("Last rewritten")
 	var mark := live.find("/state-archive.md`")
@@ -1042,7 +1042,7 @@ func _s2_the_state_archive() -> void:
 		var open_at := live.rfind("`", mark - 1) + 1
 		arch_path = live.substr(open_at, mark + "/state-archive.md".length() - open_at)
 	ok(arch_path.begins_with("res://"), "§2: the archive is named as %s, not by its res:// path" % arch_path)
-	var arch := FileAccess.get_file_as_string(arch_path) if arch_path != "" else ""
+	var arch := preload("res://battle_source.gd").get_file_as_string(arch_path) if arch_path != "" else ""
 	ok(arch.length() > 10000, "§2: the archive at %s reads %d chars" % [arch_path, arch.length()])
 	ok(arch.contains("docs/state.md"), "§2: the archive does not name the live file it was cut from")
 	var live_heads := _h3_heads(live)
@@ -1081,8 +1081,8 @@ func _h3_heads(txt: String) -> Array:
 # with case set aside, which is the placement §1c exists to hold.
 func _s3_the_two_rules() -> void:
 	print("\n§3 — the two rules every brief wrote by hand, in the instrument rules")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(ir.contains("## STANDING RULE — WRITE THE DOCUMENTS BEFORE THE VERIFICATION RUN"),
 		"§3: the instrument rules carry no block for writing the documents before the run")
 	ok(ir.contains("A DOCUMENT EDITED AFTER THE RUN IS A TREE THE RUN DID NOT READ"),
@@ -1100,7 +1100,7 @@ func _s3_the_two_rules() -> void:
 # ── §5 — THE RULINGS, WHERE A FUTURE SESSION READS THEM ─────────────────────
 func _s5_the_rulings() -> void:
 	print("\n§5 — HV's rulings, recorded in CLAUDE.md")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.contains("THE ORDER IS NOT HV's: the checks a reference is held by first"),
 		"§5: the ceiling block does not record the shape ruling and its order")
 	ok(cm.contains("designer ruled its copy REFUSED, not routed (HX §0)"),

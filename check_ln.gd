@@ -241,7 +241,7 @@ func _s1_one_look() -> void:
 	var drawn := "_pk_box(Color(0.09, 0.08, 0.11), Color(0.26, 0.24, 0.3), 1)"
 	var pk_box: StyleBoxFlat = picks.call("_pk_box", Look.CARD, Look.CARD_EDGE, 1)
 	# The needle is written inline, not through `drawn`, so the pin manifest binds it (positional reader A's third soft spot).
-	ok(FileAccess.get_file_as_string("res://scripts/map_screen.gd").contains("_pk_box(Color(0.09, 0.08, 0.11), Color(0.26, 0.24, 0.3), 1)")
+	ok(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd").contains("_pk_box(Color(0.09, 0.08, 0.11), Color(0.26, 0.24, 0.3), 1)")
 		and _same_colour(Look.CARD, Color(0.09, 0.08, 0.11)) and _same_colour(Look.CARD_EDGE, Color(0.26, 0.24, 0.3))
 		and _is_look_box(pk_box, Look.CARD, Look.CARD_EDGE),
 		"§1: the look's card (%s, %s, corner %d) is not the picks screen's (%s)" % [str(Look.CARD), str(Look.CARD_EDGE), Look.CORNER, drawn])

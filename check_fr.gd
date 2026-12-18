@@ -80,7 +80,7 @@ func ok(cond: bool, what: String) -> void:
 func _initialize() -> void:
 	await process_frame
 	print("BATCH FR — ways-of-working.md HAS A READER")
-	var wow := FileAccess.get_file_as_string(WOW)
+	var wow := preload("res://battle_source.gd").get_file_as_string(WOW)
 	ok(wow.length() > 0, "§0: docs/ways-of-working.md is missing or empty")
 	if wow.length() == 0:
 		_g.report(self)
@@ -105,14 +105,14 @@ func _ref_exists(branch: String) -> bool:
 		return true
 	if FileAccess.file_exists("res://.git/refs/remotes/origin/%s" % branch):
 		return true
-	var packed := FileAccess.get_file_as_string("res://.git/packed-refs")
+	var packed := preload("res://battle_source.gd").get_file_as_string("res://.git/packed-refs")
 	return packed.contains("refs/heads/%s" % branch) \
 		or packed.contains("refs/remotes/origin/%s" % branch)
 
 
 # ── §1 — THE BRANCH RULE ────────────────────────────────────────────────────
 func _s1_the_branch(wow: String) -> void:
-	var cm := FileAccess.get_file_as_string(CM)
+	var cm := preload("res://battle_source.gd").get_file_as_string(CM)
 
 	# THE BRANCH NAME IS READ OUT OF THE RULE, NEVER PINNED HERE. The batch that
 	# renames the branch edits one file and this gate follows it; a literal here
@@ -137,7 +137,7 @@ func _s1_the_branch(wow: String) -> void:
 
 	# THE SECOND HALF OF THE CUT RULE, ASSERTED AS ITS OWN FACT. See the header:
 	# this is the guard being IN THE TREE, not the branch descending from it.
-	var prof := FileAccess.get_file_as_string("res://scripts/profile.gd")
+	var prof := preload("res://battle_source.gd").get_file_as_string("res://scripts/profile.gd")
 	ok(prof.contains("MIN_VERSION"),
 		"§1: the profile version guard the branch was cut to carry is not in the tree")
 	ok(prof.contains("refusal_message"),
@@ -168,9 +168,9 @@ func _s1_the_branch(wow: String) -> void:
 # deleted. Sixty is about a line of prose: long enough that a match is a
 # COPIED SENTENCE rather than a shared phrase.
 func _s2_no_second_copy(wow: String) -> void:
-	var cm := FileAccess.get_file_as_string(CM)
-	var ir := FileAccess.get_file_as_string(IR)
-	var cr := FileAccess.get_file_as_string(CR)
+	var cm := preload("res://battle_source.gd").get_file_as_string(CM)
+	var ir := preload("res://battle_source.gd").get_file_as_string(IR)
+	var cr := preload("res://battle_source.gd").get_file_as_string(CR)
 	var dupes: Array = []
 	var compared := 0
 	for raw in wow.split("\n"):

@@ -98,7 +98,7 @@ func _initialize() -> void:
 	if String(_run.save_path) == String(_run.SAVE_PATH):
 		_g.report(self)
 		return
-	_data = JSON.parse_string(FileAccess.get_file_as_string(ENEMIES_JSON))
+	_data = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(ENEMIES_JSON))
 	_fresh_meta()
 	_s1_data()
 	await _s2_moves()
@@ -338,7 +338,7 @@ func _s2_moves() -> void:
 	if has_close:
 		s.call("_kj_close_span", h)
 	h.beasts.erase(pal)
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var rb_at := bsrc.find("func _run_battle(")
 	var rb_end := bsrc.find("\nfunc ", rb_at + 1)
 	var rb_calls := rb_at >= 0 and bsrc.substr(rb_at, rb_end - rb_at).contains("_kj_close_span(u)")
@@ -735,7 +735,7 @@ func _s3_combos() -> void:
 
 func _s4_record() -> void:
 	print("\n§4 — the master document names the tiers, the new moves and the combos; the state says built")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var missing: Array = []
 	for kind in NEW_MOVES:
 		for mv in NEW_MOVES[kind]:
@@ -744,7 +744,7 @@ func _s4_record() -> void:
 	for elite_move in ["War Cry"]:
 		if not master.contains(String(elite_move)):
 			missing.append(elite_move)
-	var battle_src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var combo_names: Array = []
 	var at := battle_src.find("const KJ_COMBOS")
 	var block := battle_src.substr(at, battle_src.find("\n}", at) - at)
@@ -758,7 +758,7 @@ func _s4_record() -> void:
 		if not master.to_lower().contains(String(c).to_lower()):
 			missing.append(c)
 	ok(combo_names.size() == 12 and missing.is_empty(), "§4: the master document does not name: %s (%d combos read)" % [missing, combo_names.size()])
-	var state := FileAccess.get_file_as_string("res://docs/state.md")
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	ok(not state.contains("THE ENEMY TIERS AND THE RECIPES' COMBOS — RULED, NOT BUILT") and state.contains("BUILT AT KJ FROM THE DESIGNER"),
 		"§4: the state still marks the enemy half RULED, NOT BUILT, or does not say it is built")
 

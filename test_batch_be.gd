@@ -131,7 +131,7 @@ func _run() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 # `_node()` read dv_communion out of the Devout's tree; it went with the seven
@@ -411,7 +411,7 @@ func _communion_dormant() -> bool:
 	for node in Talents.tree():
 		if JSON.stringify(node.get("payload", {})).contains("communion_ranks"):
 			return false
-	return not FileAccess.get_file_as_string("res://data/runes.json").contains("communion_ranks")
+	return not preload("res://battle_source.gd").get_file_as_string("res://data/runes.json").contains("communion_ranks")
 
 
 # §2, PINNED AS A NUMBER RATHER THAN AS PROSE. Communion read the recipient's

@@ -196,7 +196,7 @@ func _stat_of(id: String, field: String):
 # that setup() pushes straight into). set() SILENTLY DROPS an unknown name, so
 # "something actually reads it" is the honest question either way.
 func _cfg_consumed(field: String) -> bool:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	return bsrc.contains(field)
 
 
@@ -238,7 +238,7 @@ func _spawn(learned: Dictionary, member_patch := {},
 # threshold is, so it reads the constant rather than mirroring it — the Faith
 # suites that assert a rate keyed on the threshold (be to bi, bu, ce) mirror it.
 func _release_gain(scene: Node) -> int:
-	return int(scene.get_script().get_script_constant_map()["FAITH_RELEASE"])
+	return int(preload("res://battle_source.gd").constant_map(scene.get_script())["FAITH_RELEASE"])
 
 
 func _kill(scene: Node) -> void:
@@ -341,7 +341,7 @@ func _magnitudes() -> void:
 # Asserted against the SOURCE, because a read site that still multiplies by a
 # rank pays a node's 20 as 400 and nothing crashes.
 func _additive_units() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for pair in [
 			# BATCH EM — the rune's half is summed at the site now, so these
 			# literals carry the pair. THE QUESTION IS UNCHANGED: the counter is
@@ -371,8 +371,8 @@ func _additive_units() -> void:
 		ok(bsrc.contains(String(pair[0])),
 			"%s reads its counter additively (%s)" % [pair[1], pair[0]])
 	# No old ranked counter may survive anywhere.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var rsrc := FileAccess.get_file_as_string("res://data/runes.json")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	# BATCH BH §2 ADDED `fervor_step` AND `oath_ranks` to this sweep: both were
 	# live AW counters and both are deleted now, so the same rule that keeps an
 	# old ranked name from surviving keeps these from surviving either.
@@ -428,7 +428,7 @@ func _dissolved_pair() -> void:
 	# The prose list in CLAUDE.md is the last place the pair survived, and it
 	# has to stop claiming it (test_runes._exclusives has been a bare `pass`
 	# since Batch AI, so nothing else was watching).
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# BATCH DG §2 — ASSERTIONS DELETED HERE, AND IT IS A DELIBERATE EXCEPTION TO
 	# "NEVER DELETE AN ASSERTION", RECORDED AS ONE. They pinned CLAUDE.md's
 	# EXCLUSIVE-PAIR LIST. CW §1 removed that list along with Batch AA's
@@ -616,7 +616,7 @@ func _rune_audit() -> void:
 	# A RUNE WHOSE NODE IS GONE KEEPS ITS READ SITE AND IS FLAGGED, never
 	# silently deleted. AW retires no Devout node, so there is nothing to
 	# vault — asserted so a later batch that DOES retire one has to say so.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# BATCH BH §2: `oath_ranks` -> `oath_opening`, the field the rune writes now.
 	for still_live in ["blessed_barrier_ranks", "warded_ranks", "oath_opening",
 			"faithful_step", "righteous_step", "lifewell_ranks",
@@ -628,7 +628,7 @@ func _rune_audit() -> void:
 # ---------- §7 the bot ----------
 
 func _bot_policy_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# The ground is the Faith engine now, so the old "3+ foes" mitigation gate
 	# is gone and it comes BEFORE the shield in the policy.
 	var ground_at := bsrc.find("var ground_ab := _find_ability(u, \"Consecrated Ground\")")
@@ -661,7 +661,7 @@ func _holy_rename() -> void:
 	# `test_batch_av` drives the retired payload through them live.
 	# THE COUNTER AND EVERY READ SITE STAY EXACTLY AS THEY ARE — this is a
 	# label only, and a rename that moved a counter would be a silent re-tune.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains("0.01 * hv_c.holy_vigil_pct"),
 		"...against an untouched read site")
 	ok(bsrc.contains("const HOLY_VIGIL_AT := 0.30"),
@@ -692,8 +692,8 @@ func _holy_rename() -> void:
 # still needs Fervor looks exactly like a spec whose party-wide source is
 # simply not very good.
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_sim.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd")
 	# RE-POINTED BY BATCH AY, with the reason in the file: §9 put the
 	# percentage in a local (`pct`) so a no-consume release can halve it, so
 	# the literal expression moved. THE QUESTION IS UNCHANGED — the growth
@@ -710,7 +710,7 @@ func _negative_control_source() -> void:
 	# UNCHANGED — the growth must come off the saved maximum — but there is
 	# only one site to ask it of now, plus the requirement that BOTH old
 	# callers still route through it.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(usrc.contains("- conviction_hp_gained"),
 		"NEGATIVE CONTROL: the shared victory sync subtracts the growth")
 	ok(bsrc.contains("heroes[i].sync_victory_state(Run.party[i])"),
@@ -918,7 +918,7 @@ func _live_ground_drip() -> void:
 	bare._ground_faith_tick(ally)
 	ok(ally.faith_stacks == 2, "...and again on the next turn (got %d)" % ally.faith_stacks)
 	# It is one clause in one place, and the turn-start block calls it.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.count("func _ground_faith_tick") == 1
 		and bsrc.count("_ground_faith_tick(u)") == 1,
 		"the drip has one implementation and one caller")

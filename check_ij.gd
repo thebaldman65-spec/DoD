@@ -67,7 +67,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -93,9 +93,9 @@ const STRUCK := [
 
 func _s02_struck() -> void:
 	print("\n§0.2 — the four closed blocks no reference holds, each struck to one line naming its record")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# RE-POINTED AT JE: the four lines went to the archive when the rule file needed the room; what each says is unchanged, and it is gone from the rule file.
-	var lines := FileAccess.get_file_as_string("res://DoD-archive/state-archive.md").split("\n")
+	var lines := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md").split("\n")
 	for s in STRUCK:
 		var at := -1
 		var n := 0
@@ -136,8 +136,8 @@ const NEW_GATE_ROW := "| A NEW GATE's OWN SOURCE IS READ BY THE GATE-SOURCE READ
 
 func _s04_new_gate_rule() -> void:
 	print("\n§0.4 — a new gate's own source is read by the gate-source readers before the acceptance")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(ir.count(NEW_GATE_RULE) == 1 and not cm.contains(NEW_GATE_RULE),
 		"§0.4: the rule does not stand once in the instrument rules and nowhere in CLAUDE.md")
 	ok(cm.count(NEW_GATE_ROW) == 1, "§0.4: the rule's row is not in CLAUDE.md's instrument index, once")
@@ -153,7 +153,7 @@ func _s04_new_gate_rule() -> void:
 	if dir != null:
 		for f in dir.get_files():
 			if f.ends_with(".gd") and (f.begins_with("check_") or f.begins_with("test_")):
-				var tsrc := FileAccess.get_file_as_string("res://" + f)
+				var tsrc := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 				var opens_root := tsrc.contains("\"res://\"")
 				var reads_list := tsrc.contains("res://run_battery.sh") and tsrc.contains("\"res://%s.gd\"")
 				if opens_root:
@@ -232,7 +232,7 @@ func _s2b_no_token_on_a_surface() -> void:
 		if Relics.desc_of(String(rel)).contains("{="):
 			left.append("relic %s" % rel)
 	var bs: Script = load("res://scripts/battle.gd")
-	var st: Dictionary = bs.get_script_constant_map()["STATUS_INFO"]
+	var st: Dictionary = preload("res://battle_source.gd").constant_map(bs)["STATUS_INFO"]
 	for sid in st:
 		read += 1
 		if str(st[sid]).contains("{="):
@@ -261,7 +261,7 @@ func _s2c_every_token_resolves() -> void:
 	var total := 0
 	var dead: Array = []
 	for path in TOKEN_SOURCES:
-		var raw := FileAccess.get_file_as_string("res://" + path)
+		var raw := preload("res://battle_source.gd").get_file_as_string("res://" + path)
 		var n := 0
 		for m in rx.search_all(raw):
 			n += 1
@@ -312,7 +312,7 @@ func _lit_stream(path: String, fn: String) -> String:
 	if _lit_rx == null:
 		_lit_rx = RegEx.new()
 		_lit_rx.compile("\"((?:[^\"\\\\\\n]|\\\\.)*)\"")
-	var src := FileAccess.get_file_as_string("res://" + path) if fn == "" else _body(path, fn)
+	var src := preload("res://battle_source.gd").get_file_as_string("res://" + path) if fn == "" else _body(path, fn)
 	var parts: Array = []
 	for m in _lit_rx.search_all(src):
 		parts.append(m.get_string(1).replace("\\n", " "))
@@ -1173,8 +1173,8 @@ const SWEEP_ROW := "| PLAYER-FACING TEXT THAT STATES A NUMBER READS IT OFF THE C
 
 func _s4_rules() -> void:
 	print("\n§4 — the figure rule names every door the resolver is read at; II §0.7's rule stands built, its row current")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(cm.count(FIGURE_RULE) == 1 and not ir.contains(FIGURE_RULE),
 		"§4: the figure rule does not stand once in CLAUDE.md's text standard, and nowhere in the instrument rules")
 	var bullet := ""

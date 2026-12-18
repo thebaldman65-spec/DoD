@@ -443,7 +443,7 @@ func _s3_inertness() -> void:
 	var found := {}
 	var walked := 0
 	for path in _all_gd():
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 		if src == "":
 			continue
 		walked += 1
@@ -486,7 +486,7 @@ func _s3_inertness() -> void:
 	# failure the third category exists to catch and the one a bare membership
 	# test would bless.
 	for fc in TAG_CONSUMERS:
-		var cbody := Gate.strip_comments(FileAccess.get_file_as_string("res://" + fc))
+		var cbody := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + fc))
 		var cnamed: Array = []
 		for cw in TAG_SURFACE:
 			if cbody.contains(String(cw)):
@@ -503,7 +503,7 @@ func _s3_inertness() -> void:
 				% [fc, ", ".join(ctagged)])
 
 	for f in NO_TAG_FILES:
-		var body := Gate.strip_comments(FileAccess.get_file_as_string("res://" + f))
+		var body := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f))
 		var hits: Array = []
 		for w2 in TAG_SURFACE:
 			if body.contains(String(w2)):
@@ -523,7 +523,7 @@ func _s3_inertness() -> void:
 	# population is `TAG_ORDER` itself rather than a list, so an eighth tag is
 	# covered by doing nothing.
 	for f2 in ["scripts/map_screen.gd"]:
-		var disp := Gate.strip_comments(FileAccess.get_file_as_string("res://" + f2))
+		var disp := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f2))
 		var named: Array = []
 		for tw in Classes.TAG_ORDER:
 			if disp.contains('"%s"' % String(tw)):
@@ -534,7 +534,7 @@ func _s3_inertness() -> void:
 	# The builder is still called exactly once, which is what stops a second
 	# copy of the draft card's line.
 	var ms := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	var reads: int = ms.count("card_tag_line")
 	ok(reads == 1, "map_screen builds the draft line once (%d)" % reads)
 	for w3 in ["CARD_TAGS", "card_tags(", "TAG_INFO", "card_tag_primary"]:
@@ -648,7 +648,7 @@ const CLASH_EXEMPT := {
 
 func _s4_name_sweep() -> void:
 	print("--- EK §4: the BR §1 name sweep ---")
-	var battle_src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var labels: Array = _status_labels(battle_src)
 	ok(labels.size() >= 150,
 		"the status-label arm read a real population (%d labels)" % labels.size())
@@ -840,6 +840,6 @@ func _s5_one_builder() -> void:
 		"a single-tag card carries no separator (%s -> '%s')" % [
 			one_tag, Classes.card_tag_line(one_tag)])
 	var cs := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/classes.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	ok(cs.count("\" · \"") == 1,
 		"the separator is authored once in classes.gd (%d)" % cs.count("\" · \""))

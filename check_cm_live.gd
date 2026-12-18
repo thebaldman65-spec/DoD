@@ -171,7 +171,7 @@ func _initialize() -> void:
 	# leave the blow whole — read off the bar's grades and off the one line.
 	var sloppy := await _bar(scene, 0.99)
 	var good := await _bar(scene, 0.6)
-	var body := _func_body(FileAccess.get_file_as_string("res://scripts/battle.gd"), "_defensive_brace")
+	var body := _func_body(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"), "_defensive_brace")
 	# The window ends inside its own function (IT §3b): it opens on the header,
 	# returns a boolean, and its last line is the brace's own return — the window
 	# closes on the first line after the header that is neither blank nor indented.

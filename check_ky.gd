@@ -211,8 +211,8 @@ func _s1_data() -> void:
 	ok(not (consts.get("TICK_BREAK", {}) as Dictionary).has("foxglove") and not (consts.get("TICK_DEEPEN", {}) as Dictionary).has("foxglove")
 		and not (consts.get("FORM_LAYS", {}) as Dictionary).has("foxglove"),
 		"§1: Foxglove also deals Break, deepens a Sunder or lays a status as it forms")
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var unit := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var unit := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(bat.contains("if TICK_GROW.has(String(comp.id)):") and bat.contains("_dot_tick_rider(body, u, \"poison\")")
 		and bat.contains("_dot_tick_rider(u, null, \"poison\")"),
 		"§1: Foxglove's half has no dealer in `_dot_tick_rider`, or the maker's walk or the bearer's pass passes it by")
@@ -228,13 +228,13 @@ func _s1_data() -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		var at := 0
-		for l in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for l in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			at += 1
 			var cut := String(l).split("#")[0]
 			if cut.contains("slow_acting") and not cut.begins_with("var slow_acting") and not cut.contains("if src.slow_acting > 0:"):
 				sa_seen.append("%s %d" % [f, at])
 	for f in DirAccess.get_files_at("res://data"):
-		if FileAccess.get_file_as_string("res://data/" + f).contains("slow_acting"):
+		if preload("res://battle_source.gd").get_file_as_string("res://data/" + f).contains("slow_acting"):
 			sa_seen.append("data/" + f)
 	print("    `slow_acting` beyond its declaration and the Poison door's two reads: %s" % [sa_seen])
 	ok(sa_seen.is_empty(), "§1: something live names `slow_acting` beyond its declaration and the Poison door's two reads — a Slow Acting Poison is `sticky`, and `poison_grow` and the rider word a sticky one as Perfected Toxin's: %s" % [sa_seen])
@@ -364,7 +364,7 @@ func _s2_forms() -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		read_n += 1
-		for ln2 in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for ln2 in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			var code := String(ln2).split("#")[0]
 			for sid in ["poison", "mocked"]:
 				if code.contains("add_status(\"%s\"" % sid) or code.contains("add_status('%s'" % sid) \
@@ -528,7 +528,7 @@ func _s4_no_maker() -> void:
 	ok(standing == 1 and fallen == 1 + DESIGN_STACKS, "§4: with its maker fallen the bearer's pass did not add the stack (x%d, then x%d)" % [
 		standing, fallen])
 	# THE REACH TODAY (KY's reading): nothing lays a Mocked on a hero, so a Foxglove stands on enemies alone.
-	var en: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var en: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var taunters: Array = []
 	for kind in en:
 		for fa in (en[kind] as Dictionary).get("abilities", []):
@@ -635,7 +635,7 @@ func _s7_the_label() -> void:
 		pop.append(["ability", (ab as Ability).display_name])
 	for n in Talents.tree():
 		pop.append(["node", String((n as Dictionary).get("name", ""))])
-	var foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	for kind in foes:
 		pop.append(["enemy", String((foes[kind] as Dictionary).get("unit_name", ""))])
 		for fa in (foes[kind] as Dictionary).get("abilities", []):
@@ -719,18 +719,18 @@ func _flat(t: String) -> String:
 
 func _s8_record() -> void:
 	print("\n§8 — the documents say Foxglove is built, and Reckoning since KZ")
-	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
+	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
 	# BATCH KZ — five are in the game since Reckoning; the row is still Foxglove's.
 	ok(master.contains("<tr><td>Foxglove</td>") and master.contains("are in the game"),
 		"§8: master.html has no Foxglove row, or its conjunction block does not say which are in the game")
-	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
 	ok(cblk.contains("Foxglove is the fourth, built at KY") and cblk.contains("Reckoning is the fifth, built at KZ")
 		and not cblk.contains("Contagion and Reckoning are designed"),
 		"§8: CLAUDE.md's conjunction block does not say Foxglove is built, or that Reckoning is")
-	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
+	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
 	ok(state.contains("FOXGLOVE BUILT AT KY") and not state.contains("Contagion and Reckoning are designed"),
 		"§8: docs/state.md's conjunction block does not say Foxglove is built, or still holds Contagion designed")
 

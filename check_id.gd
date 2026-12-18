@@ -361,12 +361,12 @@ func _s1a_the_overlay_is_gone() -> void:
 	var dir := DirAccess.open("res://scripts")
 	for f in dir.get_files():
 		if f.ends_with(".gd"):
-			var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f))
+			var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 			for needle in ["_open_pick_overlay", "_finish_take", "_pick_group"]:
 				if src.contains(needle):
 					named.append("%s: %s" % [f, needle])
 	ok(named.is_empty(), "§1a: the game's scripts still name the retired overlay: %s" % [named])
-	var map_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+	var map_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	ok(map_src.count("func _open_hero_draft(") == 1 and map_src.contains("pick_btn.pressed.connect(_open_hero_draft.bind(idx))"),
 		"§1a: the card's CHOOSE does not open the hero's own screen")
 	# THE CENSUS AT THE DELETION: the kinds a pick can be are the four, and each opens his screen with its
@@ -1062,8 +1062,8 @@ func _s2_the_words() -> void:
 		"§2: an upgrade-and-cache screen's Confirm reads '%s'" % (_confirm(mp3).text if _confirm(mp3) != null else ""))
 	mp3.call("_shut_hero_draft")
 	# THE HOUSE WORD FOR AN UPGRADE IS THE GAME's OWN: the victory card and the corner's tooltip say it.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var msrc := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var msrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd")
 	# BATCH LK §1 — the victory card's upgrade is a row now, its label the word: ABILITY UPGRADE beside who may choose one.
 	ok(bsrc.contains("rows.append([\"ABILITY UPGRADE\", _may_choose(mb_names, \"one\")])") and msrc.contains("\"Ability upgrades\\n%s\""),
 		"§2: the game no longer says *ability upgrade* where a player reads one — UPGRADES is not its word")
@@ -1089,7 +1089,7 @@ func _s3a_the_sweep() -> void:
 	for f in dir.get_files():
 		if not f.ends_with(".gd"):
 			continue
-		var raw := FileAccess.get_file_as_string("res://scripts/" + f)
+		var raw := preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f)
 		if raw.contains(DIAMOND) or raw.contains(ARROW):
 			census["scripts/" + f] = [raw.count(DIAMOND), raw.count(ARROW)]
 		var lines := Gate.strip_comments(raw).split("\n")
@@ -1108,7 +1108,7 @@ func _s3a_the_sweep() -> void:
 	var data_hits: Array = []
 	var dd := DirAccess.open("res://data")
 	for f2 in dd.get_files():
-		var raw2 := FileAccess.get_file_as_string("res://data/" + f2)
+		var raw2 := preload("res://battle_source.gd").get_file_as_string("res://data/" + f2)
 		if raw2.contains(DIAMOND) or raw2.contains(ARROW) or raw2.contains(STAR) or raw2.contains(CIRCLE):
 			data_hits.append(f2)
 	print("    per script [◆, ↑] including comments: %s" % [census])
@@ -1319,7 +1319,7 @@ func _s3c_the_passive_and_the_relics() -> void:
 		if String((l as RichTextLabel).get_parsed_text() if l is RichTextLabel else (l as Label).text).contains("Class: %s — %s" % [cp["name"], cp["desc"]]):
 			line_seen = true
 	ok(line_seen, "§3c: the hero sheet does not read the class passive ('Class: %s — …')" % cp["name"])
-	ok(FileAccess.get_file_as_string("res://scripts/spec_choice_screen.gd").contains("\"Class Passive — "),
+	ok(preload("res://battle_source.gd").get_file_as_string("res://scripts/spec_choice_screen.gd").contains("\"Class Passive — "),
 		"§3c: the class-selection card no longer reads the class passive")
 	# THE RELIC SHELF AND THE PICKER: the word, no glyph; the picker's widest row against its button.
 	var rares: Array = Relics.POOL.keys().filter(func(id): return String(Relics.POOL[id].get("tier", "common")) == "rare")
@@ -1431,7 +1431,7 @@ func _s4b_mirrorbound() -> void:
 	ok(desc.contains("a quarter of the damage it deals") and desc.contains("at least 1, even when it deals none")
 			and desc.contains("On both sides") and desc.contains("does not miss") and not desc.contains(" you"),
 		"§4b: the card does not say the quarter, the floor, both sides and the miss, without a pronoun: '%s'" % desc)
-	var bsrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bsrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bsrc.contains("var recoil := maxi(int(round(total_dealt * recoil_pct)), 1)") and bsrc.contains("u.mod_recoil = 0.25"),
 		"§4b: the code's floor or its quarter moved — the card is read against them")
 	# BOTH SIDES, ON A REAL BOARD UNDER THE BARGAIN; THE FLOOR, DRIVEN: a vowed Smite deals nothing and pays 1.

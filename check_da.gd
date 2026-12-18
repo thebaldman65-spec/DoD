@@ -306,7 +306,7 @@ func _s2_table(battle_gd) -> void:
 		"`glacial_prison` is not in RECAST_GATED — §2 is not wired in")
 	# It must come through CO's ONE door. A second path is what §2 forbids by
 	# name, and the cheapest way to notice one is to count the doors.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# ONE DEFINITION AND TWO CALL SITES: `_ability_usable` (the door) and the
 	# tooltip that must agree with it. A fourth occurrence is a second path,
 	# which is precisely what §2 forbids by name.
@@ -334,7 +334,7 @@ func _s3_enumeration_rule() -> void:
 	var spawn_files: Array = []
 	var fixture_users: Array = []
 	for f in gates:
-		var s := FileAccess.get_file_as_string("res://" + f)
+		var s := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		var hand := true
 		for mark in _walk_marks():
 			if not s.contains(mark):
@@ -355,7 +355,7 @@ func _s3_enumeration_rule() -> void:
 		ok(false, "%s hand-rolls the ability corpus — `Classes.ability_corpus()` is the walk (BATCH DA §3)" % f)
 	ok(rolled.is_empty(), "every gate enumerates abilities through `Classes.ability_corpus()`")
 	for f in WALK_EXEMPT:
-		var s2 := FileAccess.get_file_as_string("res://" + f)
+		var s2 := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		var still := true
 		for mark in _walk_marks():
 			if not s2.contains(mark):
@@ -384,7 +384,7 @@ func _s3_enumeration_rule() -> void:
 	var suite_users: Array = []
 	var hand: Dictionary = {}
 	for f in suites:
-		var src := FileAccess.get_file_as_string("res://" + f)
+		var src := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		var has_spawn := src.contains(_fixture_marks()[0])
 		var uses := src.contains(SUITE_FIXTURE)
 		if uses:
@@ -430,7 +430,7 @@ func _s3b_returning_walks(gates: Array, suites: Array) -> void:
 	var exempt_seen := {}
 	var scanned := 0
 	for f in files:
-		var src := FileAccess.get_file_as_string("res://" + f)
+		var src := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		if src == "":
 			continue
 		var bodies := Gate.returning_bodies(src)

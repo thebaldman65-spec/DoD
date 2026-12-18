@@ -55,7 +55,7 @@ func _initialize() -> void:
 # off its initializer and every needle asserted against it is a pin.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -149,7 +149,7 @@ func _s01_the_names() -> void:
 	var rx := RegEx.new()
 	rx.compile("(?i)proposed")
 	for path in files:
-		var txt := _flat(FileAccess.get_file_as_string(path))
+		var txt := _flat(preload("res://battle_source.gd").get_file_as_string(path))
 		if txt == "":
 			continue
 		read += 1
@@ -474,7 +474,7 @@ func _s2_the_grades() -> void:
 			handle = handle.get_slice("@", 0)
 		if handle.begins_with("Run."):
 			var c := handle.trim_prefix("Run.")
-			var cmap: Dictionary = _run.get_script().get_script_constant_map()
+			var cmap: Dictionary = preload("res://battle_source.gd").constant_map(_run.get_script())
 			if not body_for.contains(handle) or not cmap.has(c):
 				lost.append("%s's %s" % [r["modifier"], handle])
 			else:

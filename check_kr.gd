@@ -336,7 +336,7 @@ func _s4_spent() -> void:
 	ok(int(t.cooldowns.get("Cinder Cleave", 0)) == 0, "§4: a Break spent Cinder Cleave, which does not overheat")
 	_declare(s, t, null)
 	# THE BROKEN BRANCH CALLS THE DOOR, as written: the source line the turn loop reaches when a Broken body's turn comes.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := src.find("if u.broken_pending:\n\t\t\tu.broken_pending = false")
 	ok(at >= 0 and src.substr(at, 400).contains("_discard_intent(u, \"broken\")"), "§4: the turn loop's Broken branch no longer calls _discard_intent(u, \"broken\")")
 	print("    CHECKED a stun unspent, a Break spent, the re-declaration, a move that does not overheat, the branch's call")
@@ -416,7 +416,7 @@ func _s6_bot() -> void:
 
 func _s7_record() -> void:
 	print("\n§7 — CLAUDE.md names the Tyrant built to the boss-strategy value")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(BLOCK_HEAD)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""

@@ -117,7 +117,7 @@ func _s1_rarity_is_gone() -> void:
 	var carriers: Array = []
 	var walked := 0
 	for path in _all_gd():
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 		if src == "":
 			continue
 		walked += 1
@@ -134,7 +134,7 @@ func _s1_rarity_is_gone() -> void:
 	# **THE DATA, AND BOTH RETIRED KEYS.** A key nothing reads is a key a later
 	# batch re-keys something to.
 	var data: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var with_rarity: Array = []
 	var with_scarred: Array = []
 	for id in data:
@@ -290,7 +290,7 @@ func _s1_rarity_is_gone() -> void:
 	# signature makes. A parameter that had quietly started being read again
 	# would show as a spread above and as a non-empty body here.
 	var rsrc := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/runes.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	ok(rsrc.contains("static func generate(member: Dictionary, _zone_slot: int,"),
 		"§1: `generate` still takes the zone slot as an UNREAD parameter")
 
@@ -310,7 +310,7 @@ func _s1_rarity_is_gone() -> void:
 func _s2_scope_is_the_axis() -> void:
 	print("\n§2 — scope is the surviving axis")
 	var data: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	# **BATCH HC §1 — TWO BANDS, AND THE SPEC BAND IS GONE WITH ITS SCOPE.** Every
 	# rune a spec scoped is its class's now (the lineage kept in `written_for`,
 	# history the game never reads), and `_scope_ok` resolves `universal` and
@@ -507,7 +507,7 @@ const COST_WITHOUT_A_TERM := "exsanguination"
 func _s3_costs_survived_the_label() -> void:
 	print("\n§3 — the label went, the costs stayed")
 	var data: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var costed: Array = []
 	for id in data:
 		var pay: Dictionary = (data[id] as Dictionary).get("payload", {})
@@ -824,7 +824,7 @@ func _s4_documents_agree(met_at_two: Dictionary) -> void:
 	var checked := 0
 	var total_windows := 0
 	for path in CENSUS_DOCS_REQUIRED + CENSUS_DOCS_SWEPT:
-		var raw := FileAccess.get_file_as_string(String(path))
+		var raw := preload("res://battle_source.gd").get_file_as_string(String(path))
 		ok(raw.length() > 0, "§4: %s is missing or empty, so its census claims are unread" % path)
 		if raw.length() == 0:
 			continue
@@ -886,7 +886,7 @@ func _s4_documents_agree(met_at_two: Dictionary) -> void:
 func _s5_breadth() -> void:
 	print("\n§5 — a splash pays for breadth")
 	var data: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	# ── BATCH EZ RE-POINTED THIS DERIVATION AND THE OLD ONE WAS STALE, NOT
 	# BROKEN ────────────────────────────────────────────────────────────────
 	# **A SPLASH USED TO BE "A SPEC RUNE WITH NO `lane`"**, which was exact

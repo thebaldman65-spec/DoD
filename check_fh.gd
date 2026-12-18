@@ -1281,7 +1281,7 @@ func _s3_the_rune_offer() -> void:
 	# invisible to the manifest and to `check_ed` until these two lines were
 	# rewritten. Measured: 1412 pins before, 1418 after.
 	var src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var at := src.find("func _resolve_boss")
 	# BATCH IT §3b — RE-POINTED: 4000 characters ran 1806 past `_resolve_boss` through seven functions, so 45% of what the
 	# absence below read was not the function it names. The slice is the function's own block, and it says so.
@@ -2369,7 +2369,7 @@ func _s10_the_observations() -> void:
 	# and 15 s for the same ten with it re-asserted every frame, because the
 	# first Break of the run silently cancelled it.
 	var battle_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var hits := battle_src.count("Engine.time_scale = 1.0")
 	print("    (1) `Engine.time_scale = 1.0` is written %d time(s) in battle.gd —" % hits)
 	print("        a hitstop that RESETS rather than restores. Invisible in play;")
@@ -2408,7 +2408,7 @@ func _s10_the_observations() -> void:
 	for f in ["res://scripts/events.gd", "res://scripts/run_sim.gd",
 			"res://scripts/shop_screen.gd", "res://scripts/battle.gd",
 			"res://scripts/map_screen.gd", "res://scripts/run_state.gd"]:
-		var body: String = Gate.strip_comments(FileAccess.get_file_as_string(String(f)))
+		var body: String = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(String(f)))
 		var n2 := body.count("grant_rune(")
 		if String(f).ends_with("run_state.gd"):
 			n2 -= 1   # the declaration itself

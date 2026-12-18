@@ -168,11 +168,11 @@ func _frame_at(u: BattleUnit, chip: ColorRect) -> ReferenceRect:
 func _s1_plates() -> void:
 	print("\n§1 — the plates: a debuff and a cost framed red and thick, a buff green and thin, on the hero side alone")
 	var s: Node = await _battle()
-	var info: Dictionary = (s.get_script() as Script).get_script_constant_map().get("STATUS_INFO", {})
+	var info: Dictionary = preload("res://battle_source.gd").constant_map(s.get_script()).get("STATUS_INFO", {})
 	ok(info.size() > 100, "§1: the battle's STATUS_INFO read %d statuses" % info.size())
 	# THE CENSUS OF RECORD: every status the battle knows is classed, and the class is the one `status_cut` draws.
 	var census := {}
-	for line in FileAccess.get_file_as_string(CUTS).split("\n", false).slice(1):
+	for line in preload("res://battle_source.gd").get_file_as_string(CUTS).split("\n", false).slice(1):
 		var c := String(line).split("\t")
 		if c.size() >= 5:
 			census[c[0]] = c[3]
@@ -197,7 +197,7 @@ func _s1_plates() -> void:
 	var laid := {}
 	var re_laid := RegEx.create_from_string("(?:add_status\\(\\s*|_apply_status\\([^,\\n]+,\\s*)\"([a-z0-9_]+)\"")
 	for f in ["res://scripts/unit.gd", "res://scripts/battle.gd"]:
-		for m in re_laid.search_all(FileAccess.get_file_as_string(f)):
+		for m in re_laid.search_all(preload("res://battle_source.gd").get_file_as_string(f)):
 			laid[m.get_string(1)] = true
 	var outside: Array = laid.keys().filter(func(k): return not info.has(k))
 	outside.sort()
@@ -309,7 +309,7 @@ func _roster_of(zone: String) -> int:
 
 func _s2_rosters() -> void:
 	print("\n§2 — the rosters: every zone past the Forest and the Scarlands fields its own kinds")
-	var order: Array = (_run.get_script() as Script).get_script_constant_map().get("ZONE_ORDER", [])
+	var order: Array = preload("res://battle_source.gd").constant_map(_run.get_script()).get("ZONE_ORDER", [])
 	ok(ZONES_OLD.all(func(z): return order.has(z)) and order.size() >= 4, "§2: Run.ZONE_ORDER %s does not hold the two old zones and a new one" % str(order))
 	var ZONES_OWN: Array = order.filter(func(z): return not ZONES_OLD.has(z))
 	print("    the zones, off Run.ZONE_ORDER: old %s, new %s" % [str(ZONES_OLD), str(ZONES_OWN)])
@@ -434,7 +434,7 @@ func _s2_rosters() -> void:
 
 func _s3_record() -> void:
 	print("\n§3 — the record: CLAUDE.md holds the zone rule's block and the chip bullet")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(ZONE_BLOCK)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""

@@ -187,7 +187,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -397,7 +397,7 @@ func _s0_what_stands() -> void:
 	var moved: Array = []
 	if absf(_unit_f("CLERIC_MANA_CUT") - CLERIC_CUT) > 0.0001:
 		moved.append("the Cleric's cut %s" % str(_unit_f("CLERIC_MANA_CUT")))
-	var per: Variant = _cls().get_script_constant_map().get("BOIL_OVER_DMG_PER_RAGE")
+	var per: Variant = preload("res://battle_source.gd").constant_map(_cls()).get("BOIL_OVER_DMG_PER_RAGE")
 	if per == null or absf(float(per) - BOIL_PER_RAGE) > 0.0001:
 		moved.append("Boil Over's figure %s" % str(per))
 	for k in SANCTITY:

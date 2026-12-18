@@ -103,7 +103,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -441,8 +441,8 @@ const WIDE_DERIVATION := "the targets that read the battery's own list off `run_
 
 func _s06_the_derivation() -> void:
 	print("\n§0.6 — the gate-source readers are every target that reads another target's source, by either route")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(ir.count(WIDE_DERIVATION) == 1, "§0.6: the instrument rules state the battery-list route %d times, want once" % ir.count(WIDE_DERIVATION))
 	ok(not cm.contains(WIDE_DERIVATION), "§0.6: CLAUDE.md carries the rule's words — the index names it, the reference holds it")
 
@@ -527,7 +527,7 @@ func _s1a_partition() -> void:
 		var writers := 0
 		for f in ["scripts/talents.gd", "scripts/runes.gd"]:
 			writers += _src(f).count("\"%s\"" % fld)
-		var data := FileAccess.get_file_as_string("res://data/runes.json")
+		var data := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 		writers += data.count("\"%s\"" % fld)
 		ok(writers == 0, "§1a: `%s`, which keeps %s sourceless, has %d writers now — pass the Cleric there" % [fld, sp2, writers])
 

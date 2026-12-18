@@ -206,7 +206,7 @@ func _in_scroller(c: Node) -> bool:
 # A constant of the screen's own script, or null where that script has none (HEAD's has no `CARD_W`), so a missing one reds
 # a check rather than stopping the gate.
 func _const(n: Node, name: String) -> Variant:
-	return n.get_script().get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(n.get_script()).get(name)
 
 
 func _press(b: Button) -> void:
@@ -398,13 +398,13 @@ func _s2_the_core_rune_draft() -> void:
 
 func _s3_the_source() -> void:
 	print("\n§3 — the source: no tint on a chosen pick, both screens wear the look from their _ready")
-	ok(not FileAccess.get_file_as_string("res://scripts/draft_screen.gd").contains("modulate = Color(1.0, 0.9, 0.5)"),
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/draft_screen.gd").contains("modulate = Color(1.0, 0.9, 0.5)"),
 		"§3: the draft still washes a chosen pick in a tint")
-	ok(not FileAccess.get_file_as_string("res://scripts/draft_screen.gd").contains("modulate = Color(0.45, 0.45, 0.45)"),
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/draft_screen.gd").contains("modulate = Color(0.45, 0.45, 0.45)"),
 		"§3: the draft still greys a chosen hero")
-	ok(FileAccess.get_file_as_string("res://scripts/draft_screen.gd").contains("func _ready() -> void:\n\tLook.wear(self)"),
+	ok(preload("res://battle_source.gd").get_file_as_string("res://scripts/draft_screen.gd").contains("func _ready() -> void:\n\tLook.wear(self)"),
 		"§3: the draft does not wear the look from its _ready")
-	ok(FileAccess.get_file_as_string("res://scripts/spec_choice_screen.gd").contains("func _ready() -> void:\n\tLook.wear(self)"),
+	ok(preload("res://battle_source.gd").get_file_as_string("res://scripts/spec_choice_screen.gd").contains("func _ready() -> void:\n\tLook.wear(self)"),
 		"§3: the core rune draft does not wear the look from its _ready")
 
 

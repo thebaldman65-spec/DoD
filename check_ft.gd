@@ -109,7 +109,7 @@ func _sources(dir_path: String) -> Dictionary:
 				out.merge(_sources(full))
 		elif f.ends_with(".gd"):
 			out[full] = Gate.strip_comments(
-				FileAccess.get_file_as_string(full))
+				preload("res://battle_source.gd").get_file_as_string(full))
 		f = d.get_next()
 	return out
 
@@ -123,9 +123,12 @@ func _fn_body(src: String, head: String) -> String:
 		return ""
 	var out := ""
 	var first := true
+	# REPAIRED AT LR §4 (IT's positional census, its STANDING row on this helper, owed by LR's touch of the file): the window
+	# ran to the next `func`, so the members declared after a function read as its body. It ends at the first line at the
+	# left margin — the next function, or a declaration.
 	for raw in src.substr(at + 1).split("\n"):
 		var line := String(raw)
-		if not first and (line.begins_with("func ") or line.begins_with("static func ")):
+		if not first and line != "" and not line.begins_with("\t") and not line.begins_with(" "):
 			break
 		first = false
 		out += line + "\n"
@@ -302,7 +305,7 @@ func _s1_channel() -> void:
 	# prove this: a function that reads the ability and happens not to branch on
 	# it today passes every drive.
 	var unit_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var lines := unit_src.split("\n")
 	var body := ""
 	var inside := false
@@ -610,7 +613,7 @@ func _s2_momentum() -> void:
 	ok(wd.note_momentum_turn() and wd.momentum_exchanges == 1,
 		"§2c: the Warden books the same exchange off the same span the Berserker did")
 	var u_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var step_body := ""
 	var in_fn := false
 	for raw in u_src.split("\n"):
@@ -713,12 +716,12 @@ func _s2_momentum() -> void:
 	# the count is asserted rather than described. The three are the post-cast
 	# schedule, the gated-failure schedule and the initiative PREVIEW.
 	var battle_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var reads := battle_src.count("momentum_delay_mult()")
 	ok(reads == 3,
 		"§2g: `momentum_delay_mult()` is read at exactly 3 sites in battle.gd (found %d)" % reads)
 	var unit_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var eff := ""
 	var inside := false
 	for raw in unit_src.split("\n"):
@@ -939,7 +942,7 @@ func _s3_sanctity() -> void:
 	# asserted rather than described. **CHECKED n OF m**, because a
 	# walk that silently matched nothing prints exactly like a clean one.
 	var battle_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var tally := _apply_status_sites(battle_src)
 	var total: int = int(tally["total"])
 	var with_src: int = int(tally["with_src"])
@@ -955,12 +958,18 @@ func _s3_sanctity() -> void:
 	ok(not battle_src.contains("func add_status") ,
 		"§3i: `add_status` is not declared in battle.gd — the funnel is unit.gd's")
 	var unit_src2 := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var sig := ""
+	# REPAIRED AT LR §4: the read stopped at the signature's first line, three of its eight parameters unread; it reads the
+	# whole signature, to the line that closes it with `:`.
+	var in_sig := false
 	for raw in unit_src2.split("\n"):
 		if String(raw).begins_with("func add_status"):
-			sig = String(raw)
-			break
+			in_sig = true
+		if in_sig:
+			sig += String(raw) + "\n"
+			if String(raw).strip_edges().ends_with(":"):
+				break
 	ok(sig != "" and not sig.contains("src"),
 		"§3i: ...and the funnel takes NO source, which is why the payout cannot live there")
 	scene.queue_free()
@@ -1123,7 +1132,7 @@ func _s4_anti_inert() -> void:
 	# guard was deleted would still return the identity value on a fresh hero
 	# and pass every driven arm in §0.
 	var unit_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var lines := unit_src.split("\n")
 	var guarded := 0
 	for fn in PAYOUTS:
@@ -1135,7 +1144,9 @@ func _s4_anti_inert() -> void:
 				inside = true
 				continue
 			if inside:
-				if line.begins_with("func ") or line.begins_with("static func "):
+				# REPAIRED AT LR §4: the window ran to the next `func` and took the members declared after `sanctity_turn_bonus`;
+				# it ends at the first line at the left margin.
+				if line != "" and not line.begins_with("\t") and not line.begins_with(" "):
 					break
 				body += line + "\n"
 		var want := ""
@@ -1602,7 +1613,7 @@ func _s6_blow_met() -> void:
 	# sits below the per-hit miss and above the Block roll — a door below the
 	# Block roll would miss every blocked blow, and one above the miss would pay
 	# for a swing that never connected.
-	var bsrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bsrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bsrc.count("note_blow_met()") == 1,
 		"§6c: `note_blow_met()` is called at exactly 1 site in battle.gd (found %d)" % bsrc.count("note_blow_met()"))
 	# A CALL, NOT A NAME. The door's own `func note_blow_met()` declaration in

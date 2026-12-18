@@ -59,7 +59,7 @@ func ok(cond: bool, what: String) -> void:
 
 
 func _const(name: String, fallback: Variant) -> Variant:
-	return (_run.get_script() as Script).get_script_constant_map().get(name, fallback)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, fallback)
 
 
 func _initialize() -> void:
@@ -83,8 +83,8 @@ func _initialize() -> void:
 # ── §0 — THE RECORD ────────────────────────────────────────────────────────
 func _s0_the_record() -> void:
 	print("\n§0 — JW's eight rulings stand archived; the WHERE names the lane")
-	var state := FileAccess.get_file_as_string(STATE)
-	var arch := FileAccess.get_file_as_string(ARCHIVE)
+	var state := preload("res://battle_source.gd").get_file_as_string(STATE)
+	var arch := preload("res://battle_source.gd").get_file_as_string(ARCHIVE)
 	print("    JW's RULINGS OWED in the open queue: %s; struck in the archive: %s" % [str(state.contains(OWED_LIVE)), str(arch.contains(OWED_STRUCK))])
 	ok(state.length() > 1000 and not state.contains(OWED_LIVE), "§0: JW's RULINGS OWED is still in the open queue")
 	ok(arch.contains(OWED_STRUCK), "§0: the archive does not hold JW's RULINGS OWED struck")
@@ -103,7 +103,7 @@ func _s1_the_stages(order: Array) -> void:
 	keys.sort()
 	print("    ZONE_ORDER %s; %d stages" % [str(order), stages])
 	ok(sorted_order == keys and order.size() == keys.size(), "§1: ZONE_ORDER %s does not hold every zone def once (%s)" % [str(order), str(keys)])
-	ok(not (_run.get_script() as Script).get_script_constant_map().has("SLOT_POOLS"), "§1: a per-stage pool (SLOT_POOLS) still stands")
+	ok(not preload("res://battle_source.gd").constant_map(_run.get_script()).has("SLOT_POOLS"), "§1: a per-stage pool (SLOT_POOLS) still stands")
 	ok(stages < order.size(), "§1: %d stages and %d zones — the draw cannot deal a different zone a stage with room to vary" % [stages, order.size()])
 	# ONE ROSTER A ZONE, AND EVERY TAG A ZONE's.
 	var rosters := {}
@@ -246,9 +246,9 @@ func _s1_the_stages(order: Array) -> void:
 # ── §2 — JK's FLOOR IS GONE ────────────────────────────────────────────────
 func _s2_the_floor() -> void:
 	print("\n§2 — JK's floor removed: no gate asserts it, the record no longer says it, and the kinds holding neither are printed")
-	var jk := Gate.strip_comments(FileAccess.get_file_as_string("res://check_jk.gd"))
+	var jk := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_jk.gd"))
 	ok(jk.length() > 1000 and not jk.contains("no_floor.is_empty()"), "§2: check_jk still asserts that every kind holds a Rally or an Entrench")
-	var state := FileAccess.get_file_as_string(STATE)
+	var state := preload("res://battle_source.gd").get_file_as_string(STATE)
 	ok(not state.contains("- **EVERY KIND HOLDS ONE**"), "§2: the state still says every kind holds a spend of the pair")
 	var data: Dictionary = Enemies._load()
 	var neither: Array = []
@@ -303,8 +303,8 @@ func _s3_the_shepherd() -> void:
 # ── §4 — THE TEXTS ─────────────────────────────────────────────────────────
 func _s4_the_texts() -> void:
 	print("\n§4 — the texts: a zone stands at any stage; none still says the old shape")
-	var files := {"docs/master.html": FileAccess.get_file_as_string(MASTER), "docs/state.md": FileAccess.get_file_as_string(STATE),
-		"scripts/run_state.gd": FileAccess.get_file_as_string("res://scripts/run_state.gd")}
+	var files := {"docs/master.html": preload("res://battle_source.gd").get_file_as_string(MASTER), "docs/state.md": preload("res://battle_source.gd").get_file_as_string(STATE),
+		"scripts/run_state.gd": preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")}
 	var found: Array = []
 	for f in files:
 		var t := String(files[f]).replace("\n", " ")

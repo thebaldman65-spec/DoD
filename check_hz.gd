@@ -76,7 +76,7 @@ func _cls() -> Script:
 
 
 func _const(name: String, fallback: Variant) -> Variant:
-	return _cls().get_script_constant_map().get(name, fallback)
+	return preload("res://battle_source.gd").constant_map(_cls()).get(name, fallback)
 
 
 func _call(obj: Object, method: String, args: Array, fallback: Variant) -> Variant:
@@ -476,7 +476,7 @@ func _s0_the_carried_half() -> void:
 func _all_enemy_abilities() -> Array:
 	var out: Array = []
 	var f := FileAccess.open("res://data/enemies.json", FileAccess.READ)
-	var kinds: Dictionary = JSON.parse_string(f.get_as_text())
+	var kinds: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	f.close()
 	var names: Array = kinds.keys()
 	names.sort()
@@ -1090,7 +1090,7 @@ func _s2_the_rage_dump() -> void:
 	if rows.has("with the core") and rows.has("without"):
 		print("  THE NUMBER THAT DECIDES IT: a full bar reads %d without the Berserker's core and %d with it" % [
 			rows["without"]["full"], rows["with the core"]["full"]])
-		var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+		var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 		# THE RULE's OWN WORDS, NEVER ITS BATCH CODE (EA §2; the new text's reader, M4): the head and the sentence that says why.
 		ok(rules.contains("SUPERSEDED FOR BOIL OVER") and rules.contains("a full bar beats two of the best ordinary turn and a cast at the floor beats an ordinary card"),
 			"§2: the dump rule's shape is no longer asserted here and the rule file does not record its supersession")

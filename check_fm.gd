@@ -141,7 +141,7 @@ func _s1_out_of_the_offer() -> void:
 	var tpl_sites: Array = []
 	for f in files:
 		var src := Gate.strip_comments(
-			FileAccess.get_file_as_string("res://scripts/" + String(f)))
+			preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		for _i in src.count("Runes.generate("):
 			gen_sites.append(String(f))
 		for _j in src.count("Runes.template_rune("):
@@ -155,7 +155,7 @@ func _s1_out_of_the_offer() -> void:
 	# **AND THE ONE CALL IS INSIDE THE SIM BRANCH**, which is the difference
 	# between "reachable by a flag" and "reachable by a player".
 	var rs := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(rs.contains("\t\t\"stats\":\n\t\t\treturn Runes.template_rune("),
 		"§1a: the surviving `template_rune` call is no longer the `\"stats\"` sim branch")
 
@@ -214,7 +214,7 @@ func _s1_out_of_the_offer() -> void:
 			and not (kept.get("payload", {}) as Dictionary).is_empty(),
 		"§1c: the kept generator no longer builds a well-formed rune — %s" % [kept])
 	var runes_src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/runes.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	ok(runes_src.contains("static func _template_markers("),
 		"§1c: `_template_markers` was deleted — restoring a floor now costs a re-author")
 	# **AND IT HAS NO CALLER, WHICH IS THE OTHER HALF OF THE SAME CLAIM.** One

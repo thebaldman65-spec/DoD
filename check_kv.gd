@@ -631,8 +631,8 @@ func _s3_place() -> void:
 		"§3: on a gated feed the label does not sit just above the tell, which stays last")
 	# THE THREE SURFACES read the one block (CK §1): the draft card and the Kit panel's hover call it, and the upgrade preview
 	# diffs it.
-	var map_src := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
-	var run_src := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var map_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd")
+	var run_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	ok(map_src.contains("Classes.computed_block(ab, 0, res_name)") and run_src.contains("Classes.computed_block(ab, int(cfg.get(\"attack\", 100)),")
 		and run_src.contains("Classes.computed_block(now, 0, res)"),
 		"§3: the draft card, the Kit panel's hover or the upgrade preview no longer reads the block")
@@ -663,10 +663,10 @@ func _s4_width() -> void:
 
 func _s5_record() -> void:
 	print("\n§5 — the documents say the label is built")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(master.contains("Conjunction: Rupture (Burn + Chilled)") and master.contains("Every draft card that feeds a conjunction names it"),
 		"§5: master.html does not show the label's words")
-	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
 	ok(cblk.contains("The draft label naming a card's conjunction is built") and not cblk.contains("card's conjunction ships with the second and third — RULED, NOT BUILT"),

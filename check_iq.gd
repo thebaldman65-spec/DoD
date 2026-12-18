@@ -68,7 +68,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -243,7 +243,7 @@ func _s4b_the_other_keys() -> void:
 	_run.zone_idx = 1
 	_run.zone_name = "iq nowhere"
 	ok(_roundtrip(), "§4b zone: the save did not load")
-	var order: Array = (_run.get_script() as Script).get_script_constant_map().get("ZONE_ORDER", ["forest"])
+	var order: Array = preload("res://battle_source.gd").constant_map(_run.get_script()).get("ZONE_ORDER", ["forest"])
 	var slot1 := String(order.filter(func(z): return z != "forest")[0])
 	ok(String(_run.zone_draw[1]) == slot1 and String(_run.zone_name) == String(_run.ZONE_DEFS[slot1]["name"]),
 		"§4b zone: the load kept %s / '%s' — not the order's first zone the draw lacks, %s" % [str(_run.zone_draw), _run.zone_name, slot1])
@@ -309,8 +309,8 @@ func _s4b_the_other_keys() -> void:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(ir.count("A TIE THAT SURVIVES ITS SECOND BLOCK IS A MEASUREMENT THAT SUCCEEDED") == 1,
 		"§0.2: `docs/instrument-rules.md` does not state once that a tie surviving its second block is a measurement that succeeded")
 	ok(ir.contains("Two modifiers that cost the same belong in the same grade"),
@@ -341,8 +341,8 @@ const MOVED := ["### THE LOYALTY CURVE", "### THE FOUR RUNE ITEMS", "### THE FLA
 
 func _s1_the_cut() -> void:
 	print("\n§1 — the closed blocks stand in the archive, and not in the live file")
-	var live := FileAccess.get_file_as_string("res://docs/state.md")
-	var arch := FileAccess.get_file_as_string("res://DoD-archive/state-archive.md")
+	var live := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
+	var arch := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md")
 	ok(live.length() > 100000 and arch.length() > 100000, "§1: the live file or the archive did not read")
 	for h in MOVED:
 		ok(arch.contains("\n" + String(h)), "§1: the archive does not hold '%s'" % h)
@@ -388,7 +388,7 @@ func _price(wrong: Array, where: String, name: String, what: String, said: float
 
 func _s2_master_figures() -> void:
 	print("\n§2 — master.html's figures that have a door, read on both sides")
-	var doc := FileAccess.get_file_as_string("res://docs/master.html")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var cards := _corpus_by_name()
 	ok(cards.size() > 200, "§2: the ability corpus read %d cards" % cards.size())
 	var wrong: Array = []

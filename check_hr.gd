@@ -356,7 +356,7 @@ func _s0_the_rulings() -> void:
 	_run.pending_rune_drops = []
 	# THE NET STAYS: a worn refused rune still meets the spawn's refused tail (HQ §1.5),
 	# which `check_hp` §1c drives; here only that the source still carries it.
-	var bat := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bat := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bat.contains("it cannot work as written, so it pays nothing this fight"),
 		"§0a: the roll call's refused tail is gone — the net for a rune worn before a build refused it")
 	data.erase(REFUSED_FX)
@@ -384,7 +384,7 @@ func _s0b_the_read_site() -> void:
 	# THE OTHER READING, AND IT IS A DIFFERENT HERO: by points the Mage is lowest.
 	ok(int(mag.get("hp")) < int(war.get("hp")) and pick != mag,
 		"§0b: the pair does not tell share from points — the arm above read nothing")
-	var tal := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/talents.gd"))
+	var tal := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd"))
 	var t_at := tal.find("\"id\": \"tn_break_heal\"")
 	var t_line := tal.substr(t_at, tal.find("\n\t{", t_at + 5) - t_at) if t_at >= 0 else ""
 	var tithe := String(Runes.config("tithe").get("desc", "")).replace("\n", " ")
@@ -706,7 +706,7 @@ func _s1f_the_surfaces() -> void:
 	ok(Gate.has_text(s, "held by him; equip it on the map"), "§1f: no Peddler row says the rune goes to its hero")
 	ok(Gate.has_text(s, "SELL A RUNE NOBODY WEARS") and Gate.has_text(s, "held by %s" % s.call("_hero_label", mi)),
 		"§1f: the Sell rows do not list the Mage's held runes under his name")
-	var bat := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bat := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bat.contains("\"\\n    Held, not worn: %s\""), "§1f: the run summary has no line for the runes a hero holds unworn")
 
 

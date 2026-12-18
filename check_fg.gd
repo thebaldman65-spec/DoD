@@ -117,7 +117,7 @@ func _bar_from_rule(text: String, pattern: String) -> Array:
 # Both figures are printed so a reader never has to guess which is meant.
 func _s1_the_changelog() -> void:
 	print("\n§1 — docs/changelog.html against the threshold the rule states")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(ir.length() > 40000, "§1: docs/instrument-rules.md read back %d chars" % ir.length())
 	# THE FORM IS ASSERTED BY THE PATTERN THAT PARSES THE NUMBER (FU §1). This
 	# arm was `contains()` on the sentence with its number in it, which is a
@@ -135,7 +135,7 @@ func _s1_the_changelog() -> void:
 		"§1: the threshold parsed out of the rule reads %.1f KB, which is not a credible bar" % kb)
 	var bar := int(kb * 1000.0)
 
-	var live := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var size := _bytes("res://docs/changelog.html")
 	ok(size > 1000, "§1: docs/changelog.html read back %d bytes" % size)
 
@@ -177,7 +177,7 @@ func _s1_the_changelog() -> void:
 # ── §2 — `CLAUDE.md` AGAINST EE §1's CEILING ───────────────────────────────
 func _s2_the_required_read() -> void:
 	print("\n§2 — CLAUDE.md against the ceiling the rule states")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.length() > 100000, "§2: CLAUDE.md read back %d chars" % cm.length())
 	# THE FORM IS ASSERTED BY THE PATTERN THAT PARSES THE NUMBER (FU §1). This
 	# arm was `contains("THE CEILING IS 290 KiB")` — the old ceiling, copied —
@@ -241,8 +241,8 @@ func _s2_the_required_read() -> void:
 # row could carry proves the rule itself is there rather than only its title.
 func _s3_the_rule_and_the_gate() -> void:
 	print("\n§3 — the standing rule, and the rule points at its instrument")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 
 	var heads := 0
 	var rows := 0
@@ -293,7 +293,7 @@ func _s3_the_rule_and_the_gate() -> void:
 # is a WARNING, and over it by more than the largest single-batch growth on record is a FAILURE.
 func _s4_the_state_file() -> void:
 	print("\n§4 — docs/state.md against the ceiling it states")
-	var st_raw := FileAccess.get_file_as_string("res://docs/state.md")
+	var st_raw := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	ok(st_raw.length() > 10000, "§4: docs/state.md read back %d chars" % st_raw.length())
 	# READ FLATTENED: the file is rewritten every batch and reflowed with it, so a sentence this arm reads must not
 	# be lost to a line break falling inside it (a wrap is what hid one needle from this arm on its first run).

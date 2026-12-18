@@ -132,7 +132,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -479,7 +479,7 @@ func _s2_the_cleanse() -> void:
 	var hex: Variant = uc.get("HEX_IDS")
 	ok(hex is Array and (hex as Array) == HEXES and HEXES.all(func(x): return (uc.get("DEBUFF_IDS", []) as Array).has(x)),
 		"§2: the four hexes are not the list the cleanse reads, or one is no affliction")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var said := Gate.comment_above(usrc, usrc.find("\nconst HEX_IDS") + 1) if usrc.contains("\nconst HEX_IDS") else ""
 	var said_flat := _flat(said.replace("#", " "))
 	ok(said_flat.contains(LIST_SAID) and not said_flat.to_lower().contains("derived"),
@@ -512,7 +512,7 @@ func _s2_the_cleanse() -> void:
 	var calls := {}
 	for fn in CLEANSE_CALLS:
 		calls[fn] = Gate.fn_body("scripts/battle.gd", String(fn), _cache).count("dispel_one_debuff()")
-	var total := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")).count("dispel_one_debuff()")
+	var total := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")).count("dispel_one_debuff()")
 	print("    the calls: %s, %d in all" % [str(calls), total])
 	ok(calls == CLEANSE_CALLS and total == 6, "§2: the single-pick cleanse's six calls moved: %s, %d in all" % [str(calls), total])
 	# THE LIVE ONES, DRIVEN: Field Dressing on its caster, Dispel on a hero (three picks), the Rune of the Medic on the lowest hero.
@@ -592,8 +592,8 @@ func _s3_the_punish() -> void:
 		and def.description.contains("%d%% more" % pct) and _flat(def.description).contains(_flat(RULE_PUNISH)),
 		"§3: no card on the Warrior's shelf is the punish — an ordinary blow whose words state its figure and its condition")
 	# NOT A TALENT's AND NOT A RUNE's: no node, no rune, no condition reads a declaration (premise 2).
-	var tal := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/talents.gd"))
-	var runes := FileAccess.get_file_as_string("res://data/runes.json") + Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
+	var tal := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd"))
+	var runes := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json") + Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	var cond := Gate.fn_body("scripts/talents.gd", "condition_met", _cache)
 	ok(not tal.contains(PUNISH_CARD) and not runes.contains(PUNISH_CARD) and not tal.contains("intent") and not runes.contains("intent")
 		and not cond.contains("intent") and not cond.contains("cooldown"),
@@ -671,9 +671,9 @@ func _s3_the_punish() -> void:
 	# A MOVE's WORTH IS NOT IN THE GAME: the line stays a gate's.
 	var in_game: Array = []
 	for f in DirAccess.get_files_at("res://scripts"):
-		if String(f).ends_with(".gd") and Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f))).contains("line_blow"):
+		if String(f).ends_with(".gd") and Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f))).contains("line_blow"):
 			in_game.append(String(f))
-	ok(in_game.is_empty() and FileAccess.get_file_as_string("res://check_ji.gd").contains("func line_blow"),
+	ok(in_game.is_empty() and preload("res://battle_source.gd").get_file_as_string("res://check_ji.gd").contains("func line_blow"),
 		"§3: a move's worth moved into the game, or left its gate: %s" % [in_game])
 
 
@@ -831,7 +831,7 @@ func _s4_the_kept_count() -> void:
 
 func _s5_not_done() -> void:
 	print("\n§5 — no drain in the strike loop, no dial pulled, the deck at twenty-five")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var pays := src.count("_malice_pay(") - 1
 	var heal := Gate.fn_body("scripts/battle.gd", "_warband_heal", _cache).count("_malice_pay(")
 	var spends := Gate.fn_body("scripts/battle.gd", "_resolve_special", _cache).count("_malice_pay(")

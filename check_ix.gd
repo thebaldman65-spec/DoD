@@ -51,7 +51,7 @@ func _initialize() -> void:
 # off its initializer and every needle asserted against it is a pin.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 

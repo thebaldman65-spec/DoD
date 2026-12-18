@@ -142,7 +142,7 @@ func _run() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 # ── BATCH FX — THE FAITH NODES THIS SUITE LEARNS ARE DELETED; THEIR FIELDS ARE NOT ──

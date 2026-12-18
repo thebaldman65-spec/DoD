@@ -117,7 +117,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -199,7 +199,7 @@ func _has_pool(s: Node) -> bool:
 
 
 func _const(s: Node, name: String) -> Variant:
-	return (s.get_script() as Script).get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(s.get_script()).get(name)
 
 
 # A constant as a whole number, -1 where the tree holds none — HEAD's has no pool, and a throw would hide the arms below it.
@@ -346,9 +346,9 @@ func _s2_the_fill(s: Node, pool: bool) -> void:
 	ok(int(s.get("malice")) == cap, "§2: the pool banks past its cap: %d of %d" % [int(s.get("malice")), cap])
 	ok(w1 - w0 == 25, "§2: what the cap refused was not counted as wasted (%d, not 25)" % (w1 - w0))
 	# 6 — IT IS THE FIGHT's: declared empty on the battle, and the run carries none of it.
-	ok(Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")).contains("var malice := 0"),
+	ok(Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")).contains("var malice := 0"),
 		"§2: the battle does not open its pool empty")
-	ok(not Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd")).contains("malice"),
+	ok(not Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")).contains("malice"),
 		"§2: the run carries the warband's pool — a quit fight restarts with the warband, and the pool is the warband's")
 	_pool(s, 0)
 	s.call("_dmg_frame", null, "")
@@ -564,7 +564,7 @@ func _s3_the_door() -> void:
 			second.append(fn)
 	ok(second.is_empty(), "§3: the pool is asked beside the selection's door — a second gate in %s" % [second])
 	# EVERY FUNCTION THAT ASKS WHAT THE POOL HOLDS, by name: its own definition, the selection's door and the heal's payment.
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var askers: Array = []
 	for chunk in src.split("\nfunc "):
 		if chunk.contains("_malice_free("):
@@ -758,7 +758,7 @@ func _s5_the_bellow() -> void:
 	# in the sum the rule gives it a longer band than the hand did. The hand's figure is the record of JJ §0; the data's band is the
 	# rule's, whatever it reads, as `JO-hexes.tsv` states it and `check_ji` §1a holds it.
 	var rule := 0
-	for line in FileAccess.get_file_as_string("res://docs/reports/JO-hexes.tsv").split("\n", false):
+	for line in preload("res://battle_source.gd").get_file_as_string("res://docs/reports/JO-hexes.tsv").split("\n", false):
 		var c := String(line).split("\t")
 		if c.size() >= 17 and c[0] == "behemoth" and c[6] == "Wretched Bellow":
 			rule = int(c[16])
@@ -766,7 +766,7 @@ func _s5_the_bellow() -> void:
 	# JN §1 RAISED THE BELLOW TO THE LINE (14 → 15, an area blow on four heroes, 1.46 of its basic), so the rule gave the 2 the hand
 	# gave, and the hand-tune went with its reason: `check_ji` §1a derives the band and holds no tune for it (`check_jn` §1 the raise);
 	# since JO §2 Fester rides the Bellow and the rule gives it 3, read above off the hexes' table.
-	var tuned := Gate.strip_comments(FileAccess.get_file_as_string("res://check_ji.gd"))
+	var tuned := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_ji.gd"))
 	# BATCH KG §1 — REPAIRED TO ITS INTENT: the table held none from JN until KG, which put the designer's two Maul copies in it
 	# (`check_ji`'s `TUNED`); the arm asks what JN decided — the table stands, and the Bellow's hand-tune is not in it.
 	ok(tuned.contains("const TUNED := {") and not tuned.contains("behemoth/Wretched Bellow"),

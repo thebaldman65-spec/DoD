@@ -2500,3 +2500,24 @@ NOT a wrapping problem.
   reported with no element named cannot feed this rule, so a report names the step of the floor that found each finding.
   JT §2's audit over JI–JS is the first count (`docs/reports/JT-floor.tsv`) and says which catches the reports left
   unattributable.
+
+## STANDING RULE — AN INSTRUMENT READS THE BATTLE SCRIPT AS ONE TEXT, THROUGH `battle_source.gd` (Batch LR, the designer's split)
+> **Since LR the battle script is eleven files, and every gate and suite reads it through one door:
+> `preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")` is the eleven joined, lowest first, and
+> a part read by its own path is empty.** LR swapped every `FileAccess.get_file_as_string(` at the root for the door, one
+> for one, so a pin into `battle.gd` still resolves into the battle script, and `build_pin_manifest.py` reads the same
+> join (its `BATTLE_PARTS` is the door's `PARTS`; `check_lr` §5 holds the two lists equal).
+
+- **WHY A PART READS EMPTY**: a gate that walks `scripts/` and reads every file would otherwise read the battle script
+  twice, once joined and once in parts. **A reader that needs one part's own text reads it with `FileAccess` itself and
+  says why** — the door and `check_lr` are the two, and `check_lr` §6 reds on any other root script that does.
+- **A CONSTANT MAP IS ASKED OF THE DOOR**: `get_script_constant_map()` lists a file's own constants and none it inherits,
+  so on the battle node, whose script is `battle_scene.gd`, it lists none. `battle_source.gd`'s `constant_map(script)`
+  merges the chain, lowest first. A constant read off the node, or off the loaded script, needs no door.
+- **A WINDOW NAMES ITS FUNCTIONS (`battle_source.gd`'s `function_text`)**. Text from `func A` to `func B` was the
+  functions between them while the script was one file; once A and B sit in two of the eleven, it is everything in
+  between. And a needle's FIRST occurrence in the joined text is not the one it was: a function a lower file holds comes
+  first now. **A gate that asks where a needle sits asks it inside the function it is about**, read whole through the
+  door. LR re-pointed every such read the battery showed (`docs/reports/LR.md` §4), and `check_lr` cannot see the next
+  one: a read that lands on another occurrence and still passes is a check that stopped asking its question, so the batch
+  that moves a function between parts re-reads the positional reads that name it.

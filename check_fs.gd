@@ -125,7 +125,7 @@ func _initialize() -> void:
 	print("  IT CANNOT ASSERT THAT EITHER IS TRUE — a sentence and a table that")
 	print("  are BOTH wrong agree, and this gate is silent on them. The header")
 	print("  of this file states the boundary in full.")
-	var doc := FileAccess.get_file_as_string(DOC)
+	var doc := preload("res://battle_source.gd").get_file_as_string(DOC)
 	ok(doc.length() > 0, "§0: docs/master.html is missing or empty")
 	if doc.length() == 0:
 		_g.report(self)

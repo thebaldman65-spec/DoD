@@ -766,7 +766,7 @@ func _bodies(path: String) -> Dictionary:
 	var out := {}
 	var name := ""
 	var body: PackedStringArray = []
-	for line in Gate.strip_comments(FileAccess.get_file_as_string(path)).split("\n"):
+	for line in Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(path)).split("\n"):
 		if line.begins_with("func ") or line.begins_with("static func "):
 			if name != "":
 				out[name] = body
@@ -869,7 +869,7 @@ func _s6_the_census() -> void:
 # ── §7 — THE RULE, WHERE A FIGHT'S RULES LIVE ───────────────────────────────
 func _s7_the_rule() -> void:
 	print("\n§7 — the frame's rule in the combat rules")
-	var cr := FileAccess.get_file_as_string("res://docs/combat-rules.md")
+	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
 	ok(cr.contains("THE FRAME NAMES WHOEVER THE SITE CREDITS, AND ONLY WHILE IT DEALS"),
 		"§7: docs/combat-rules.md does not state the frame's rule")
 	ok(cr.contains("A SITE THAT BORROWS THE FRAME INSIDE ANOTHER UNIT'S ACTION PUTS BACK THE ONE IT FOUND"),
@@ -878,7 +878,7 @@ func _s7_the_rule() -> void:
 	# file the strike points at. Read flattened, because a struck sentence is reflowed with its block.
 	var flat := RegEx.new()
 	flat.compile("\\s+")
-	var ir := flat.sub(FileAccess.get_file_as_string("res://docs/instrument-rules.md"), " ", true)
+	var ir := flat.sub(preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md"), " ", true)
 	ok(ir.contains("~~**THE ONE EXCEPTION, AND IT IS NARROW"),
 		"§7: the instrument rules do not strike DG §2's exception")
 	ok(ir.contains("SO THIS TEXT IS STALE. DO NOT APPLY IT."),

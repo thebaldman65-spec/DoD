@@ -482,7 +482,7 @@ func _s6_bot() -> void:
 
 func _s7_record() -> void:
 	print("\n§7 — CLAUDE.md names the Titan built to the boss-strategy value")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(BLOCK_HEAD)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""

@@ -339,7 +339,7 @@ static func fn_body(path: String, fn: String, cache: Dictionary) -> String:
 		return cache[key]
 	var skey := "src:" + path
 	if not cache.has(skey):
-		cache[skey] = strip_comments(FileAccess.get_file_as_string("res://" + path))
+		cache[skey] = strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	var lines := String(cache[skey]).split("\n")
 	var head := RegEx.new()
 	head.compile("^(static\\s+)?func\\s+" + fn + "\\s*\\(")
@@ -423,7 +423,7 @@ static func rosters_at_jx(raw: Dictionary) -> int:
 
 static func _rosters_jx(raw: Dictionary, col: int) -> int:
 	var n := 0
-	for r in FileAccess.get_file_as_string(JX_ROSTERS).split("\n", false).slice(1):
+	for r in preload("res://battle_source.gd").get_file_as_string(JX_ROSTERS).split("\n", false).slice(1):
 		var c := String(r).split("\t")
 		if c.size() < 4 or not raw.has(c[0]) or not (raw[c[0]] as Dictionary).has("zones"):
 			continue
@@ -579,7 +579,7 @@ static func definition_sites() -> Dictionary:
 			"res://scripts/runes.gd", "res://scripts/run_state.gd",
 			"res://scripts/battle.gd", "res://scripts/unit.gd"]:
 		_definition_sites_in(path, sites)
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var parsed = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	if parsed is Dictionary:
 		for rid in parsed:
 			var row = parsed[rid]
@@ -592,7 +592,7 @@ static func _definition_sites_in(path: String, sites: Dictionary) -> void:
 	var file := path.get_file()
 	var fn := ""
 	var arm := ""
-	for raw in strip_comments(FileAccess.get_file_as_string(path)).split("\n"):
+	for raw in strip_comments(preload("res://battle_source.gd").get_file_as_string(path)).split("\n"):
 		var line := String(raw)
 		if line.begins_with("static func ") or line.begins_with("func "):
 			var head := line.substr(line.find("func ") + 5)
@@ -1142,5 +1142,5 @@ const KJ_WARBAND_BEFORE := "res://docs/reports/KJ-warband-before.json"
 
 
 static func warband_before_kj() -> Dictionary:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(KJ_WARBAND_BEFORE))
+	var parsed: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(KJ_WARBAND_BEFORE))
 	return parsed if parsed is Dictionary else {}

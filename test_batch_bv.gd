@@ -418,7 +418,7 @@ func _synergy_rule() -> void:
 	# on, every ability NAMES what it builds with. A card nobody plans around is
 	# a card that fills a slot, and the cheapest way for that to creep back is
 	# for the next author to skip the line.
-	var src := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var at_block := src.find("BATCH BV: TRANCHE 2, THE HUNTER NINE")
 	ok(at_block > 0, "the BV block is anchored in classes.gd")
 	if at_block <= 0:
@@ -537,7 +537,7 @@ func _status_registry() -> void:
 			"`%s` is a BUFF on the hunter and is not in DEBUFF_IDS" % id)
 	# AND THEY ARE REGISTERED, or `_apply_status` and the chips have no label to
 	# read and the effect lands invisibly.
-	var battle_src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for id in ["bloodbond", "ghostpack", "crossfire"]:
 		ok(battle_src.contains('"%s": [' % id),
 			"`%s` has a STATUS_INFO row" % id)
@@ -565,7 +565,7 @@ func _unit_state() -> void:
 
 
 func _source_rules() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# COMMENTS ARE STRIPPED FIRST (BS's rule): this batch's own comments name the
 	# things it forbids on purpose, and a bare `contains` would fail against
 	# working code and invite a later author to "fix" it by deleting the line
@@ -673,7 +673,9 @@ func _source_rules() -> void:
 	# in the usability gate. Both are structural and both are load-bearing.
 	var at_pt := code.find("func _player_turn")
 	ok(at_pt > 0, "the hero turn function is anchored")
-	var pt_body := code.substr(at_pt, code.find("func _autoplay_pick") - at_pt)
+	# BATCH LR: `_autoplay_pick` stood right after `_player_turn` in the one file; since LR it is in another of the
+	# eleven, so the body is `_player_turn` read whole through the source door.
+	var pt_body := _strip_comments(preload("res://battle_source.gd").function_text("_player_turn"))
 	ok(pt_body.contains("_preparation_tick(u)"),
 		"the extra turn is granted at the END of the hero's turn")
 	var at_gate := code.find('if ab.special == "preparation" and u.prep_pending > 0:')
@@ -690,7 +692,7 @@ func _source_rules() -> void:
 	# BLOODBOND'S REFUSAL IS ABOVE THE SUBTRACTION, with Event Horizon and
 	# Kiln-Forged, so nothing downstream ever sees a lethal number.
 	var unit_code := _strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var at_th := unit_code.find("func take_hit")
 	var at_bb := unit_code.find("bloodbond_cb.is_valid()")
 	var at_sub := unit_code.find("hp = maxi(hp - amount, 0)")
@@ -712,7 +714,7 @@ func _strip_comments(src: String) -> String:
 
 
 func _docs() -> void:
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# RE-POINTED BY BATCH CN, to the durable shape Batch CK gave this same gate in
 	# test_batch_br. It read `master.contains("Batch C?")`, a stamp assertion that
 	# has to be hand-bumped every batch — **A CHECK THAT MUST BE EDITED EVERY BATCH
@@ -758,13 +760,13 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var chlog := FileAccess.get_file_as_string(arch_path)
+	var chlog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(chlog.length() > 100000,
 		"the archive opens at %s (%d chars)" % [arch_path, chlog.length()])
 	ok(not live_log.contains("<h2>2026-08-14 &mdash; Batch BV"),
@@ -773,7 +775,7 @@ func _docs() -> void:
 		"...and the archive carries the Batch BV entry")
 	# THE GLOSSARY OWES THE EXTRA TURN AN ENTRY: a player meets Preparation
 	# before anything else in the game explains what an extra turn re-ticks.
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss.to_lower().contains("extra turn"),
 		"the glossary explains the extra turn")
 

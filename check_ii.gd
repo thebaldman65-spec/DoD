@@ -331,7 +331,7 @@ func _s03_one_kind_of_face() -> void:
 	# THE MAP CARD: the shared crop, tinted by seat, for every lineage.
 	_new_run(specs)
 	var mp: Node = await _to_map()
-	var consts: Dictionary = mp.get_script().get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(mp.get_script())
 	var cards := 0
 	for c3 in mp.get_children():
 		if not (c3 is TextureRect) or (c3 as TextureRect).size != Vector2(44, 44) \
@@ -352,9 +352,9 @@ func _s03_one_kind_of_face() -> void:
 	ok(bust != "" and FileAccess.file_exists(bust), "§0.3: the Berserker's bust is not kept in the repo (%s)" % bust)
 	var drawn_by: Array = []
 	for f in DirAccess.get_files_at("res://scripts"):
-		if f.ends_with(".gd") and Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f)).contains("Berserker_Portrait"):
+		if f.ends_with(".gd") and Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f)).contains("Berserker_Portrait"):
 			drawn_by.append(f)
-	var src_cl := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	var src_cl := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	# BATCH IT §3b — RE-POINTED: a fixed 400 characters from the head ran past `class_icon`'s own body into the
 	# functions below it; the window is the function's block now, cut where its indentation returns.
 	var icon_body := Gate.block(src_cl, src_cl.find("static func class_icon("))
@@ -501,7 +501,7 @@ func _s06_the_stats() -> void:
 		if sh == null:
 			ok(false, "§0.6: the sheet did not open for seat %d" % idx)
 			continue
-		var consts: Dictionary = sh.get_script().get_script_constant_map()
+		var consts: Dictionary = preload("res://battle_source.gd").constant_map(sh.get_script())
 		var stat_font := int(consts.get("STAT_FONT", 0))
 		var board_x := float((consts.get("TREE_BACK_POS", Vector2.ZERO) as Vector2).x)
 		var rows: Array = []
@@ -1085,9 +1085,9 @@ const RULE_HEADS := [
 
 func _s4_the_documents() -> void:
 	print("\n§4 — the archive pass and §0.7's rules, each where it lives")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cr := FileAccess.get_file_as_string("res://docs/combat-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
 	# THE PRACTICE, IN THE FILE IT BINDS (§0.7's third rule is `CLAUDE.md`'s own).
 	ok(cm.contains("WHAT A BATCH CLOSES HERE MOVES OUT, AS WHAT `docs/state.md` CLOSES DOES")
 		and cm.contains("Every batch that writes a standing rule here asks")

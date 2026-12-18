@@ -107,12 +107,12 @@ func _initialize() -> void:
 # ── §0 — THE RECORD ────────────────────────────────────────────────────────
 func _s0_the_record() -> void:
 	print("\n§0 — JV's rulings stand archived; the standing value stands where a gate reaches it")
-	var state := FileAccess.get_file_as_string(STATE)
-	var arch := FileAccess.get_file_as_string(ARCHIVE)
+	var state := preload("res://battle_source.gd").get_file_as_string(STATE)
+	var arch := preload("res://battle_source.gd").get_file_as_string(ARCHIVE)
 	print("    JV's RULINGS OWED in the open queue: %s; struck in the archive: %s" % [str(state.contains(OWED_LIVE)), str(arch.contains(OWED_STRUCK))])
 	ok(state.length() > 1000 and not state.contains(OWED_LIVE), "§0: JV's RULINGS OWED is still in the open queue")
 	ok(arch.contains(OWED_STRUCK), "§0: the archive does not hold JV's RULINGS OWED struck")
-	var cm := FileAccess.get_file_as_string(CLAUDE)
+	var cm := preload("res://battle_source.gd").get_file_as_string(CLAUDE)
 	var at := cm.find("\n" + VALUE_HEAD)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := _flat(cm.substr(at, end - at)) if at >= 0 and end > at else ""
@@ -163,7 +163,7 @@ func _s1_the_zone(data: Dictionary) -> void:
 	# BATCH JX §1 — REPAIRED TO ITS INTENT (a zone stands at any stage, the designer's ruling; one roster a zone, JX's ruling 3, accepted). JW
 	# asked that the Barrow be slot 2's second candidate with a roster of its own; the arm asks that it is a zone of the order, drawn
 	# at every stage, and that its roster is its own.
-	var order: Array = (_run.get_script() as Script).get_script_constant_map().get("ZONE_ORDER", [])
+	var order: Array = preload("res://battle_source.gd").constant_map(_run.get_script()).get("ZONE_ORDER", [])
 	print("    %s: '%s', boss %s, roster %s; the order %s" % [ZONE, String(zd["name"]), String(zd["boss"]), str(zd.get("roster", "—")), str(order)])
 	ok(String(zd["name"]) == ZONE_NAME and String(zd["boss"]) == BOSS, "§1: the zone def names '%s' and boss %s, not '%s' and %s" % [String(zd["name"]), String(zd["boss"]), ZONE_NAME, BOSS])
 	ok(order.has(ZONE) and order.has(OLD), "§1: the order %s does not hold both the Barrow and the Scarlands" % str(order))
@@ -244,7 +244,7 @@ func _s1_the_zone(data: Dictionary) -> void:
 	ok(boss_seen >= 20, "§1: the Barrow's boss node fields the Shepherd on %d of 20 maps" % boss_seen)
 	_run.active = false
 	# THE BACKDROPS, read where each screen names a zone's art.
-	var named: Array = BACKDROPS.filter(func(f): return FileAccess.get_file_as_string("res://" + String(f)).contains("\"%s\": \"res://assets/backgrounds/" % ZONE_NAME))
+	var named: Array = BACKDROPS.filter(func(f): return preload("res://battle_source.gd").get_file_as_string("res://" + String(f)).contains("\"%s\": \"res://assets/backgrounds/" % ZONE_NAME))
 	ok(named.size() == BACKDROPS.size(), "§1: a screen names no backdrop for the Barrow — read %s of %s" % [str(named), str(BACKDROPS)])
 	# THE SCARLAND MIRAGE IS THE SCARLANDS': refused in the Barrow at slot 2, offered in the Scarlands.
 	var cfg := Events.config("scarland_mirage")
@@ -519,7 +519,7 @@ func _sites() -> Dictionary:
 	var fn := RegEx.new()
 	fn.compile("^(static\\s+)?func\\s+(\\w+)\\s*\\(")
 	for f in PICK_FILES:
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + String(f)))
 		var cur := ""
 		for line in src.split("\n"):
 			var m := fn.search(line)
@@ -533,7 +533,7 @@ func _sites() -> Dictionary:
 
 func _census() -> Dictionary:
 	var out := {}
-	var lines := FileAccess.get_file_as_string(CENSUS).split("\n", false)
+	var lines := preload("res://battle_source.gd").get_file_as_string(CENSUS).split("\n", false)
 	if lines.is_empty():
 		return out
 	var head := String(lines[0]).split("\t")
@@ -651,7 +651,7 @@ func _s5_advance_zone() -> void:
 	for f in dir.get_files():
 		if not String(f).ends_with(".gd"):
 			continue
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		var cur := ""
 		var body := ""
 		for line in src.split("\n"):

@@ -260,7 +260,7 @@ func _s3_the_positive_half() -> void:
 	print("    [record] a Frostbind laid through the door by no card: %d copies, bound to %s — the defect the ruling refused, which no card makes" % [
 		others.size(), str(others.map(func(f): return String(f.get_status("frostbind").get("partner", ""))))])
 	await _clear(s)
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := src.find("if not _downwind_spreading and not _carry_withheld")
 	var cond := src.substr(at, src.find(":\n", at) - at) if at >= 0 else ""
 	ok(cond.length() > 40 and not cond.contains("frostbind"),
@@ -290,7 +290,7 @@ func _s4_the_words() -> void:
 	ok(_log_text(s).substr(lw).contains("nor Vendetta's lock, nor a Frostbind"),
 		"§4: the cast's line does not name the Frostbind")
 	await _clear(s)
-	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
+	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
 	ok(master.contains("and a Frostbind chains only the two enemies it was laid on"),
 		"§4: master.html's Downwind row does not name the Frostbind")
 
@@ -305,10 +305,10 @@ func _flat(t: String) -> String:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the rule files say the refusal is built")
-	var cm := _flat(FileAccess.get_file_as_string("res://CLAUDE.md"))
+	var cm := _flat(preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md"))
 	ok(cm.contains("its binding is laid with the carry held off") and not cm.contains("a copied Frostbind is still carried as a chip with no partner"),
 		"§5: CLAUDE.md's carrier bullet does not say the Frostbind's refusal is built, or still says a copy is carried")
-	var st := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
+	var st := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
 	ok(st.contains("its last item, the copied Frostbind's refusal, is built") and not st.contains("A COPIED FROSTBIND IS REFUSED, NOT ROUTED — RULED, NOT BUILT"),
 		"§5: docs/state.md still holds the Frostbind's refusal ruled and not built, or does not say it is built")
 
@@ -317,7 +317,7 @@ func _s5_the_record() -> void:
 
 func _s6_the_source() -> void:
 	print("\n§6 — Frostbind's two lays sit inside the held carry")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var arm := src.find("\t\t\"frostbind\":\n")
 	var end := src.find("\t\t\"resonant_field\":", arm)
 	var body := src.substr(arm, end - arm) if arm >= 0 and end > arm else ""

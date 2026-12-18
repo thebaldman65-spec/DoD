@@ -250,7 +250,7 @@ func _screen_y(scene: Node, c: Control) -> float:
 func _widest_normal_menu() -> Dictionary:
 	var cap: int = int(_run.ABILITY_SLOTS_BY_BOSS[(_run.ABILITY_SLOTS_BY_BOSS as Array).size() - 1])
 	var by_class := {"warrior": [], "mage": [], "cleric": [], "hunter": []}
-	var rj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var rj: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	for rid in rj:
 		var row = rj[rid]
 		if typeof(row) == TYPE_DICTIONARY and row.has("engine") and not row.has("retired"):
@@ -714,8 +714,8 @@ func _s2_every_route() -> void:
 
 # §2a — the status door is the one writer of a Burn or a Chill. Comments stripped, literals kept.
 func _s2a_the_source() -> void:
-	var b := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
-	var u := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var b := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
+	var u := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var lit_writes := 0
 	for src in [b, u]:
 		for id in ["burn", "chilled"]:
@@ -1198,7 +1198,7 @@ func _counter_families() -> Dictionary:
 	var re_upd := RegEx.new()
 	re_upd.compile("(?<!func )(?:update_status|update_display_chip)\\(\\s*\"(\\w+)\"\\s*,\\s*\"([^\"]*)\"")
 	for path in ["res://scripts/battle.gd", "res://scripts/unit.gd"]:
-		var src := Gate.strip_comments(FileAccess.get_file_as_string(path))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(path))
 		for re in [re_add, re_upd]:
 			for m in (re as RegEx).search_all(src):
 				var sid := m.get_string(1)
@@ -1210,7 +1210,7 @@ func _counter_families() -> Dictionary:
 				if not (out[sid] as Array).has(st):
 					out[sid].append(st)
 	# unit.gd's own four, written by the status's own branch: `s.short = "P%d"` and kin.
-	var usrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var usrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	for pair in [["poison", "P"], ["chilled", "C"], ["ruin", "R"], ["bleed", "Bl"]]:
 		if usrc.contains("\"%s%%d\"" % pair[1]):
 			if not out.has(pair[0]):
@@ -1224,7 +1224,7 @@ func _counter_families() -> Dictionary:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the ruling recorded where the rules live")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.contains("A METER STATE IS NOT A CONJUNCTION HALF"),
 		"§5: CLAUDE.md does not record that a meter state is not a conjunction half")
 

@@ -35,10 +35,8 @@ func _run() -> void:
 	for id in Runes.ids():
 		data[id] = Runes.config(id)
 
-	var unit_src := FileAccess.open("res://scripts/unit.gd",
-		FileAccess.READ).get_as_text()
-	var battle_src := FileAccess.open("res://scripts/battle.gd",
-		FileAccess.READ).get_as_text()
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 
 	# Every declared property on BattleUnit, so a mistyped stat field is a
 	# FAILURE rather than a rune that quietly does nothing.
@@ -436,7 +434,7 @@ func _written_for_is_history(data: Dictionary) -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		files += 1
-		var src := GateFixture.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := GateFixture.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		if src.contains("written_for"):
 			readers.append(String(f))
 	ok(files > 20, "the scripts/ sweep read %d files" % files)

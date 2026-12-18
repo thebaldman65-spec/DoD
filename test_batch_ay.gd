@@ -307,7 +307,7 @@ func _summon(scene: Node, hunter: BattleUnit, kind: String) -> void:
 # threshold is, so it reads the constant rather than mirroring it — the Faith
 # suites that assert a rate keyed on the threshold (be to bi, bu, ce) mirror it.
 func _release_gain(scene: Node) -> int:
-	return int(scene.get_script().get_script_constant_map()["FAITH_RELEASE"])
+	return int(preload("res://battle_source.gd").constant_map(scene.get_script())["FAITH_RELEASE"])
 
 
 func _kill(scene: Node) -> void:
@@ -457,7 +457,7 @@ func _magnitudes() -> void:
 # ---------- §6 the counters are ADDITIVE at their read sites ----------
 
 func _additive_units() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# The magnitude lives in the payload; the read site applies no step.
 	var pairs := {
 		# BATCH EM — the rune half is summed at each site now. The question is
@@ -535,7 +535,7 @@ func _counter_name_trap() -> void:
 	# THE DEVOUT'S SPEC ID IS "inquisitor" — the rename never reached the id.
 	var dv_fields := _writer_fields(Talents.generate_tree("inquisitor", "cleric"), pool,
 		"inquisitor")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains("devout.communion_ranks"),
 		"the Devout still owns communion_ranks — battle.gd reads it off the Devout")
 	ok(not dv_fields.has("wild_communion_step")
@@ -610,7 +610,7 @@ func _learn_all() -> Dictionary:
 # ---------- §6 the rune audit ----------
 
 func _rune_audit() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var pool := {}
 	for rid in Runes.ids():
 		pool[rid] = Runes.config(rid)
@@ -689,7 +689,7 @@ func _rune_audit() -> void:
 # ---------- §7 the bot's rules, at the source ----------
 
 func _bot_policy_source() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("if bot_beasts.size() < _beast_cap(u):"),
 		"BOT: it fills every free slot — under The Pack that is two")
 	ok(src.contains("func _bot_boon_worth"),
@@ -732,7 +732,7 @@ func _exclusive_pairs() -> void:
 	# and nothing in the one tree is exclusive. That the two halves of the dead
 	# pair COMPOSE is still driven live (`_live_vengeance_and_steadfast`).
 	# ...and no prose list still claims otherwise.
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(not claude.contains("steadfast_bond/vengeance"),
 		"CLAUDE.md's exclusive-pair prose does not list steadfast_bond/vengeance")
 
@@ -740,7 +740,7 @@ func _exclusive_pairs() -> void:
 # ---------- NEGATIVE CONTROLS, at the source ----------
 
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# (1) A boon that still STEPS at 5 rather than curving.
 	ok(not bsrc.contains("if int(hunter.loyalty.get(kind, 0)) >= 5:"),
 		"NEGATIVE CONTROL: no path steps the boon at 5 — it is a curve")
@@ -1046,7 +1046,7 @@ func _live_taunt_encoding() -> void:
 			pull = tb
 	ok(pull != null and pull.companion_kind == "ursus",
 		"...and the pull lands on the BEAR of the two")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("var tm_beasts: Array = _beasts(heroes[taunt_master_idx])"),
 		"the decode reads the hunter's LIVING beasts, so two is a list not a fork")
 	await _kill(scene)
@@ -1132,7 +1132,7 @@ func _live_companion_credit() -> void:
 		"COMPANION DAMAGE IS CREDITED TO THE HUNTER (%s rose)" % hunter_key)
 	ok(not stats.has(beast_key) or stats.get(beast_key, 0.0) == 0.0,
 		"...and NOT to the beast (%s is empty)" % beast_key)
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("var comp_credit: BattleUnit = pm if pm != null else comp"),
 		"...at one named site, so it cannot drift")
 	_report.append("§0 VERIFIED: _companion_hit credits `pack_master`, so every Beastmaster damage row ever measured is READABLE")

@@ -709,7 +709,7 @@ func _source_has(path: String, needle: String, msg: String) -> void:
 	if f == null:
 		ok(false, "%s (cannot open %s)" % [msg, path])
 		return
-	ok(f.get_as_text().contains(needle), msg)
+	ok(preload("res://battle_source.gd").get_file_as_string(path).contains(needle), msg)
 
 
 # The other half of `_source_has`, added by Batch CD: this file's whole §5
@@ -719,7 +719,7 @@ func _source_lacks(path: String, needle: String, msg: String) -> void:
 	if f == null:
 		ok(false, "%s (cannot open %s)" % [msg, path])
 		return
-	ok(not f.get_as_text().contains(needle), msg)
+	ok(not preload("res://battle_source.gd").get_file_as_string(path).contains(needle), msg)
 
 
 func _spawn_battle(run: Node, mod_id: String,

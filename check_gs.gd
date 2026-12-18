@@ -400,7 +400,7 @@ func _s1_nothing_lost() -> void:
 			ok(not Classes.draft_pool(cls).has(n5), "§1: the enabler %s is in the %s draft pool" % [n5, cls])
 	# DELETED, NOT ZEROED — and the names that replaced them are live. The names are
 	# split so this file's own source never spells them whole.
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	for dead in ["ENGINE_" + "BOUND", "engine_" + "bound(", "apply_kit_" + "overrides(", "_carry_" + "enablers("]:
 		ok(not src.contains(dead), "§1: `%s` still has code in `classes.gd`" % dead)
 	for live in ["static func lineage_opening(", "static func basic_override_ability("]:
@@ -662,7 +662,7 @@ func _s4_the_rule_everywhere() -> void:
 	# BATCH IH §3 — the hero sheet's rune block left it, and the kit preview — which shows a rune's
 	# text read-only, as that block did — is the fourth screen swept in its place.
 	for f in ["shop_screen.gd", "map_screen.gd", "kit_preview.gd", "spec_choice_screen.gd"]:
-		var code := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f))
+		var code := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 		calls += code.count("Runes.shown_desc(")
 		for needle in ['rune["desc"]', 'er["desc"]', 'rune.get("desc"', 'er.get("desc"']:
 			ok(not code.contains(needle), "§4: `%s` reads a rune's desc around the door (%s)" % [f, needle])

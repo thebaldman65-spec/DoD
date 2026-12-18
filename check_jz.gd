@@ -247,7 +247,7 @@ func _s1_rupture() -> void:
 	# (d) THE CHIP SAYS SO, OFF THE CONSTANT.
 	var desc := String(a.get_status("rupture").get("desc", ""))
 	ok(desc.contains(RIDER % fig), "§1d: the Rupture's chip does not carry the maker's-turn rider off the constant")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.count("_conj_maker_tick(u)") == 1 and src.contains("and _conj_maker(dot_comp) == null"),
 		"§1d: the turn loop does not call the maker's tick once, or the pass does not stand aside for a standing maker")
 	await _clear(s)
@@ -262,14 +262,14 @@ func _s2_texts() -> void:
 		"§2: Mark of the Hunt's card is not HF's proposal B, word for word")
 	var info: Dictionary = load("res://scripts/battle.gd").STATUS_INFO
 	ok(String(info["bulwark_line"][0]) == "Split Shield", "§2: the covered ally's chip is called %s, not Split Shield" % info["bulwark_line"][0])
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("plate_label = \"Split Shield\"") and not src.contains("plate_label = \"Bulwark Line\""),
 		"§2: the block line still labels the Split Shield's block with the deleted talent's name")
 	var at := src.find("func _recast_refusal_note(")
 	var body := src.substr(at, src.find("\nfunc ", at + 10) - at) if at >= 0 else ""
 	ok(body.contains("if sid == \"frozen\" and _is_held(t):") and body.contains("nm = \"Held\""),
 		"§2: the recast refusal does not name a Cryomancer's hold Held")
-	var sc := FileAccess.get_file_as_string("res://scripts/spec_choice_screen.gd")
+	var sc := preload("res://battle_source.gd").get_file_as_string("res://scripts/spec_choice_screen.gd")
 	ok(not sc.contains("PROPOSED WORDS (GQ)") and sc.count("GQ's words, accepted as they read") == 3,
 		"§2: the class-selection screen still marks GQ's three lines PROPOSED")
 	var kc: Ability = Classes.pool_ability("Kill Command")
@@ -411,7 +411,7 @@ func _s4_meters() -> void:
 		"§4: Momentum's hover does not keep the rule text first, or does not say the steps built")
 	ok(hunt.engine_chip("momentum").is_empty() and hunt.engine_chip("channel").is_empty() and hunt.engine_chip("sanctity").is_empty(),
 		"§4: a hero holding none of the three engines carries one of their chips")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("u.note_momentum_turn()\n\t\tu.refresh_meter_chips()"),
 		"§4: the count is not re-read at the turn's start, after the step is booked")
 	await _clear(s)

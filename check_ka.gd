@@ -125,7 +125,7 @@ func _ready_to_cast(u: BattleUnit) -> void:
 
 # A constant of the battle script, read off the script's own constant map (never a second copy).
 func _k(s: Node, n: String) -> float:
-	var m: Dictionary = (s.get_script() as Script).get_script_constant_map()
+	var m: Dictionary = preload("res://battle_source.gd").constant_map(s.get_script())
 	return float(m.get(n, -1.0))  # a missing name reads -1, which every figure check reds on
 
 

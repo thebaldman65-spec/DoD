@@ -194,7 +194,7 @@ func _whole(r: RichTextLabel) -> bool:
 func _s1_door() -> void:
 	print("\n§1 — the door")
 	var red: Color = Keywords.FAMILIES["bleed"]["color"]
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(unit_src.contains("float_text(\"Bleed %d\" % bleed_buildup, Color(0.85, 0.3, 0.3))") and red.is_equal_approx(Color(0.85, 0.3, 0.3)),
 		"§1: the family's red (%s) is not the colour Bleed's meter floats in" % red)
 	var forms := ["Bleed", "bleed", "bleeds", "bleeding", "bleedout", "bleedouts", "bled", "Blood Loss", "blood loss", "BLEEDS"]
@@ -430,13 +430,13 @@ func _s4_gone() -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		files += 1
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		for k in ["mechanic_note", "mechanic_lines", "_mech_tip", "tile_synergy", "\"Builds: ", "\"Feeds on: "]:
 			if src.contains(k):
 				named.append("%s: %s" % [f, k])
 	print("    CHECKED %d table cards' blocks, %d scripts" % [Classes.MECHANIC_CARDS.size(), files])
 	ok(files > 20 and named.is_empty(), "§4: a script still names LP's words: %s" % [named])
-	var gl: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/glossary.json"))
+	var gl: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json"))
 	var entry: Dictionary = {}
 	for e in (gl as Array):
 		if String((e as Dictionary).get("id", "")) == "shared_mechanics":
@@ -559,7 +559,7 @@ func _s7_sources() -> void:
 	for f in DirAccess.get_files_at("res://scripts"):
 		if not String(f).ends_with(".gd"):
 			continue
-		var lines := FileAccess.get_file_as_string("res://scripts/" + String(f)).split("\n")
+		var lines := preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)).split("\n")
 		var fn := "(top)"
 		for ln in lines:
 			var l := String(ln)

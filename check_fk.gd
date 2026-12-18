@@ -270,11 +270,11 @@ func _s2_no_threshold_no_breadth() -> void:
 # toward the alarming answer, which is why it is worth stating.
 func _s3_every_field_declared_and_read() -> void:
 	print("\n§3 — every FK payload field is declared, and every one is read")
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var sources: Array = []
 	for f in ["res://scripts/battle.gd", "res://scripts/unit.gd",
 			"res://scripts/run_state.gd", "res://scripts/runes.gd"]:
-		sources.append(_strip_comments(FileAccess.get_file_as_string(f)))
+		sources.append(_strip_comments(preload("res://battle_source.gd").get_file_as_string(f)))
 	var undeclared: Array = []
 	var unread: Array = []
 	var fields: Array = []
@@ -414,7 +414,7 @@ func _s6_the_standing_ground_is_absent() -> void:
 	ok(named.is_empty(),
 		"§6: a Rune of the Standing Ground is in the pool — %s" % [named])
 	var battle := _strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	# The ground is laid on EVERY hero — the loop, not a single `_apply_status`.
 	ok(battle.contains('_apply_status(h, "cons_ground", 3, 0, 0, attacker)'),
 		"§6: Consecrated Ground no longer stamps the whole party — the rune is authorable now")

@@ -270,7 +270,7 @@ func _battle(payload: Dictionary, real := "", fallen := -1, relics: Array = [], 
 
 # A constant of the battle script, read off the script's own map.
 func _c(s: Node, name: String) -> String:
-	return String((s.get_script() as Script).get_script_constant_map().get(name, "<no %s>" % name))
+	return String(preload("res://battle_source.gd").constant_map(s.get_script()).get(name, "<no %s>" % name))
 
 func _heroes(s: Node) -> Array:
 	var out: Array = []
@@ -381,7 +381,7 @@ func _s1a_the_keys_and_the_doors() -> void:
 	for f in DirAccess.get_files_at("res://scripts"):
 		if not String(f).ends_with(".gd"):
 			continue
-		var code := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var code := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		for m in rx.search_all(code):
 			var line_at := code.rfind("\n", m.get_start()) + 1
 			writers.append("%s: %s" % [f, code.substr(line_at, code.find("\n", m.get_start()) - line_at).strip_edges()])
@@ -389,14 +389,14 @@ func _s1a_the_keys_and_the_doors() -> void:
 	print("    CHECKED every script: `dead` is written at %s" % [writers])
 	ok(writers == ["unit.gd: dead = false", "unit.gd: dead = true"],
 		"§1a: `dead` is written somewhere but `_die()` and `revive()`: %s — a door the live read does not hear" % [writers])
-	var us := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var us := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var die_at := us.find("func _die() -> void:")
 	var rev_at := us.find("func revive(pct: float) -> void:")
 	var die_body := us.substr(die_at, us.find("\nfunc ", die_at + 5) - die_at) if die_at >= 0 else ""
 	var rev_body := us.substr(rev_at, us.find("\nfunc ", rev_at + 5) - rev_at) if rev_at >= 0 else ""
 	ok(die_body.contains("died_cb.call(self)") and rev_body.contains("revived_cb.call(self)"),
 		"§1a: `_die()` or `revive()` no longer calls the battle's door")
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bs.contains("u.died_cb = _on_unit_died") and bs.contains("u.revived_cb = _on_unit_revived"),
 		"§1a: a spawned unit is not wired to both doors")
 	var od_at := bs.find("func _on_unit_died(u: BattleUnit) -> void:")
@@ -428,11 +428,11 @@ func _s1a_the_keys_and_the_doors() -> void:
 		"§1a: a hero's `engines` are no longer `Runes.held_engines` of his member — the re-read and the spawn may disagree")
 	# BATCH IH §5 — the sheet's prologue is `Run.hero_live_config` now (moved, unchanged), read by its own
 	# body; the sheet calling it is the positive half.
-	var _rs_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var _rs_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var _hl_at := _rs_src.find("func hero_live_config(")
 	var hlc := _rs_src.substr(_hl_at, _rs_src.find("\nfunc ", _hl_at + 5) - _hl_at) if _hl_at >= 0 else ""
 	ok(hlc != "" and not hlc.contains("LIVE_DOOR")
-			and Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/party_screen.gd")).contains("Run.hero_live_config(member)"),
+			and Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/party_screen.gd")).contains("Run.hero_live_config(member)"),
 		"§1a: the hero sheet's prologue hands `LIVE_DOOR`, so it would show a live rune paying nothing at the opening")
 
 
@@ -487,8 +487,8 @@ func _s1b_the_fields() -> void:
 	# A LIVE FIELD IS WRITTEN BY NOTHING AFTER THE SPAWN. Swept over the battle and the
 	# unit, comments stripped: an assignment to `.field` is a writer, and the spawn's
 	# own hand-over from the config is the one allowed.
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
-	var us := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
+	var us := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var written: Array = []
 	for f3 in Talents.LIVE_FIELDS:
 		var rx := RegEx.new()
@@ -625,7 +625,7 @@ func _s1c_the_refusal() -> void:
 		"§1c: a refused entry is offered by the roll (%s) — HR §0 withholds a rune the game cannot pay" % rolled)
 	ok(twin, "§1c: ...and its payable twin is not offered either — the withholding is not the refusal's")
 	# THE FILE HOLDS NONE, AND THE TABLE ASKS THE ONE DOOR AS IT LOADS.
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var data: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var bad: Array = []
 	var live_n := 0
 	for id in data:
@@ -636,7 +636,7 @@ func _s1c_the_refusal() -> void:
 			live_n += 1
 	print("    CHECKED %d entries: %d carry a live condition, %d refused" % [data.size(), live_n, bad.size()])
 	ok(data.size() > 100 and live_n >= 3 and bad.is_empty(), "§1c: the file holds refused payloads: %s" % [bad])
-	var rs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
+	var rs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	var load_at := rs.find("static func _load() -> Dictionary:")
 	var load_body := rs.substr(load_at, rs.find("\nstatic func ", load_at + 5) - load_at) if load_at >= 0 else ""
 	ok(load_body.contains("Talents.live_refusal(") and load_body.contains("push_error("),
@@ -830,7 +830,7 @@ func _s1f_hold_core_is_read_as_the_fight_runs() -> void:
 		"§1f: with no Pack Bond held the crest opened paying %s against %s bare, or the roll call did not say it waits" % [
 			unpaid, bare2_row])
 	# NOTHING IN THE BATTLE WRITES AN ENGINE'S SLOT (GM §2) — the premise both rulings rest on.
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(not bs.contains("[\"equipped\"] = ") and not bs.contains("toggle_engine("),
 		"§1f: the battle writes an engine's slot — `heroes_hold_core` can change inside a fight")
 
@@ -856,7 +856,7 @@ func _battle_on(payload: Dictionary, engines: Array) -> Node:
 func _s1g_the_sheet() -> void:
 	print("\n§1g — the hero sheet stamps a live payload as the opening would")
 	# BATCH IH §5 — the sheet's prologue moved, unchanged, to `Run.hero_live_config`, which the sheet calls.
-	var _rs_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var _rs_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var _hl_at := _rs_src.find("func hero_live_config(")
 	var hlc := _rs_src.substr(_hl_at, _rs_src.find("\nfunc ", _hl_at + 5) - _hl_at) if _hl_at >= 0 else ""
 	ok(hlc.contains("var pay_ctx := {\"learned\": member.get(\"talents\", {}), \"member\": member, \"party\": party}")
@@ -1070,7 +1070,7 @@ func _s2e_the_words_say_while() -> void:
 	# `LIVE_KEYS`), so the second half has no population: the arm that asked a
 	# `heroes_hold_core` rune for *as the fight opens* is gone with the key's read-once,
 	# and such a rune now owes *while* like the rest.
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var data: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var live_n := 0
 	var unsaid: Array = []
 	for id in data:
@@ -1103,14 +1103,14 @@ func _s2f_the_names() -> void:
 		pop.append(["ability", (ab as Ability).display_name])
 	for n in Talents.tree():
 		pop.append(["node", String((n as Dictionary).get("name", ""))])
-	var foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	for kind in foes:
 		pop.append(["enemy", String((foes[kind] as Dictionary).get("unit_name", ""))])
 		for fa in (foes[kind] as Dictionary).get("abilities", []):
 			var fan := String((fa as Dictionary).get("display_name", ""))
 			if not pop.has(["enemy ability", fan]):
 				pop.append(["enemy ability", fan])
-	for ge in JSON.parse_string(FileAccess.get_file_as_string("res://data/glossary.json")):
+	for ge in JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")):
 		pop.append(["glossary", String((ge as Dictionary).get("term", ""))])
 	for item_id in _run.ITEM_INFO:
 		pop.append(["item", String((_run.ITEM_INFO[item_id] as Array)[0])])
@@ -1225,13 +1225,13 @@ func _s3_fellowship() -> void:
 			on += 1
 	ok(on == 4, "§3: a saved Fellowship reached %d of the four heroes at the spawn" % on)
 	# ITS FIELD HAS ONE WRITER — THE RETIRED ENTRY — AND ITS READ SITE AND ITS LOG NAME STAND.
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var data: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var writers: Array = []
 	for id in data:
 		if (((data[id] as Dictionary).get("payload", {}) as Dictionary).get("stat", {}) as Dictionary).has("rune_field_medic"):
 			writers.append(String(id))
 	ok(writers == ["fellowship"], "§3: `rune_field_medic` is written by %s" % [writers])
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bs.contains("u.rune_field_medic + u.field_medic > 0") and bs.contains("_crest_name_for(\"rune_field_medic\")"),
 		"§3: the retired rune's read site or its log name was deleted")
 
@@ -1249,7 +1249,7 @@ func _s4_tithe() -> void:
 	ok(longest <= 44, "§4: a line of Tithe's words is %d characters" % longest)
 	# THE READ SITE THE WORDS DESCRIBE, AND IT IS NOT WIDENED: one sum, on the Break the
 	# blow applied, inside the strike loop's hero-on-enemy branch.
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	# BATCH IR §1d — RE-POINTED: the share is still of the Break the blow applied, now read once into `bc_bd` and
 	# paid only when it is above zero (a blow that lands no Break heals nobody — the floor below no longer pays it).
 	ok(bs.count("attacker.blood_communion + attacker.rune_blood_communion") == 1
@@ -1270,8 +1270,8 @@ func _s4_tithe() -> void:
 	print("    Breaking Heals a Hero (%d%%): '%s'" % [node_pct, node_desc])
 	ok(node_pct > 0 and node_desc == TALENT_WORDS % node_pct,
 		"§4: Breaking Heals a Hero reads '%s', not the read site's words" % node_desc)
-	var ts := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/talents.gd"))
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var ts := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd"))
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(ts.contains("tn_break_heal") and not ts.contains(TALENT_WAS),
 		"§4: '%s' still stands in the talent's own source" % TALENT_WAS)
 	ok(master.length() > 100000 and master.contains("Breaking Heals a Hero") and not master.contains(TALENT_WAS),
@@ -1298,7 +1298,7 @@ func _s4_tithe() -> void:
 
 func _s5_the_records() -> void:
 	print("\n§5 — the rulings recorded where a future session reads them")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.length() > 100000 and cm.contains("A CONDITIONED RUNE PAYS MORE THAN THE BARE EQUIVALENT"),
 		"§5: CLAUDE.md does not carry FN's reconciliation")
 	ok(cm.contains("HERO-SIDE DEBUFF SUPPLY IS 0.296 A ROUND"), "§5: CLAUDE.md does not carry the cleanse finding")
@@ -1315,7 +1315,7 @@ func _s5_the_records() -> void:
 		"§5: CLAUDE.md does not carry the CONDITIONAL rule beside the relation it binds")
 	ok(cm.contains("AND THE BRIEF WAS THE ERROR") and cm.contains("four live keys beside one stale one is a trap"),
 		"§5: CLAUDE.md does not record a brief's line as the error, or why the fifth key is live")
-	var st := FileAccess.get_file_as_string("res://docs/state.md")
+	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	# BATCH KB — BUILT: the ruling recorded here as ruled and unbuilt since HP §7 was built at KB, so the record it reads is the build.
 	ok(st.contains("### THE SKIRMISHER AND THE TRACKER — **RULED INTO ORDINARY RUNES") and st.contains("BUILT AT KB: COMMON FOE AND POUNCE"),
 		"§5: docs/state.md does not record the Skirmisher and Tracker ruling as built at KB")
@@ -1355,8 +1355,8 @@ func _s6_the_small_things() -> void:
 				cores += 1
 	print("    the sim's counter over 60 counters: %d runes stocked, %d core" % [stocked, cores])
 	ok(stocked >= 200 and cores == 0, "§6: the sim's counter stocked %d core runes of %d" % [cores, stocked])
-	var sim := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_sim.gd"))
-	var shop := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/shop_screen.gd"))
+	var sim := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd"))
+	var shop := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/shop_screen.gd"))
 	ok(sim.contains("run.peddler_rune(member, on_counter)") and not sim.contains("run.generate_rune(member, on_counter)"),
 		"§6: the sim's counter does not roll through the Peddler's door")
 	ok(not shop.contains("for attempt in 4:") and not sim.contains("for attempt in 4:")
@@ -1369,7 +1369,7 @@ func _s6_the_small_things() -> void:
 	for pair in FAITH_STALE:
 		var f := String(pair[0])
 		if not files.has(f):
-			files[f] = FileAccess.get_file_as_string("res://" + f)
+			files[f] = preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		if String(files[f]).contains(String(pair[1])):
 			stale.append("%s: %s" % [f, pair[1]])
 	print("    CHECKED %d phrases in %d files" % [FAITH_STALE.size(), files.size()])

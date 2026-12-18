@@ -322,7 +322,7 @@ func _s1a_worn_in_a_fight() -> void:
 
 func _s1b_one_question() -> void:
 	print("\n§1b — the vow is asked once a strike, above the computation; one branch zeroes a refused blow")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var a := src.find("\nfunc _resolve(")
 	var b := src.find("\nfunc ", a + 10)
 	var body := src.substr(a, b - a) if a >= 0 and b > a else ""
@@ -865,7 +865,7 @@ func _hold_upgrades(i: int, n: int) -> int:
 
 
 func _card_at(mp: Node, y: float) -> int:
-	var consts: Dictionary = mp.get_script().get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(mp.get_script())
 	return int(floor((y - float(consts["CARD_Y"]) + 1.0) / float(consts["CARD_STEP"])))
 
 

@@ -239,7 +239,7 @@ func _s1_the_scope() -> void:
 	# runes read-only as the sheet's block did, is the third screen read for a band in its place. It
 	# draws its lines in their state's colours (HZ §1b), so the tint is the two others'.
 	for f in ["scripts/shop_screen.gd", "scripts/map_screen.gd", "scripts/kit_preview.gd"]:
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + String(f)))
 		ok(src != "", "§1: %s read back empty" % f)
 		if src.contains("[\"scope_label\"]") or src.contains("[\"scope_color\"]") \
 				or src.contains(".get(\"scope_label\"") or src.contains(".get(\"scope_color\""):

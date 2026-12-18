@@ -229,7 +229,7 @@ func _read_lines(path: String) -> Array:
 	var out: Array = []
 	if path == "" or not FileAccess.file_exists(path):
 		return out
-	for ln in FileAccess.get_file_as_string(path).split("\n"):
+	for ln in preload("res://battle_source.gd").get_file_as_string(path).split("\n"):
 		if String(ln).strip_edges() == "":
 			continue
 		var v: Variant = JSON.parse_string(String(ln))
@@ -1040,9 +1040,9 @@ func _s5_the_hover() -> void:
 	else:
 		ok(false, "§5: the premise — a Hunter card that sits out without its engine")
 	# THE BUILDER IS ONE: the sheet and the preview build no hover of their own.
-	var ps := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/party_screen.gd"))
-	var kps := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/kit_preview.gd"))
-	var ms := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+	var ps := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/party_screen.gd"))
+	var kps := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/kit_preview.gd"))
+	var ms := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	ok(not ps.contains("computed_block(") and not kps.contains("computed_block(") and kps.contains("Run.ability_hover(")
 			and ms.contains("Run.ability_hover(") and not ps.contains("tooltip_text = tip"),
 		"§5: the hero sheet or the kit preview builds an ability hover of its own, or the panel does not ask the one builder")
@@ -1219,7 +1219,7 @@ func _s6_nothing_over_anything() -> void:
 	await _s6_the_walker_bites()
 	_fresh_meta()
 	# EVERY ENEMY KIND, six to a warband (`ENEMY_LAYOUTS`' largest).
-	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var raw: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var kinds: Array = raw.keys()
 	var groups: Array = []
 	for k in range(0, kinds.size(), 6):
@@ -1402,7 +1402,7 @@ func _walk_field(s: Node) -> void:
 	# BATCH JJ §2 — THE WARBAND's POOL, at its cap (its widest count): since KI §1 its words on a row under the combat log's foot
 	# and its column down the warband's stack, so it is held from the log's foot to the screen's (`check_jj` §4 holds where).
 	if s.has_method("_draw_malice_strip"):
-		s.set("malice", int((s.get_script() as Script).get_script_constant_map().get("MALICE_CAP", 0)))
+		s.set("malice", int(preload("res://battle_source.gd").constant_map(s.get_script()).get("MALICE_CAP", 0)))
 		s.call("_draw_malice_strip")
 		await Gate.frames(self, 1)
 		var mstrip: Node = s.get("_malice_strip")
@@ -1414,7 +1414,7 @@ func _walk_field(s: Node) -> void:
 	# column down the heroes' stack at the screen's left edge, Malice's mirror — so it is held from the forfeit line's foot to
 	# the screen's, from the edge to the plates' far side (`check_lb` §6 holds where: the column left of the plates).
 	if s.has_method("_draw_resolve_strip"):
-		var rmap := (s.get_script() as Script).get_script_constant_map()
+		var rmap := preload("res://battle_source.gd").constant_map(s.get_script())
 		s.set("resolve", int(rmap.get("RESOLVE_CAP", 0)))
 		s.call("_draw_resolve_strip")
 		await Gate.frames(self, 1)

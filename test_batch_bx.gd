@@ -88,7 +88,7 @@ func ok(cond: bool, msg: String) -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return f.get_as_text() if f != null else ""
+	return preload("res://battle_source.gd").get_file_as_string(path) if f != null else ""
 
 
 # Comments are stripped before every source-level check (BS's rule). This

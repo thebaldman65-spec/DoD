@@ -404,7 +404,7 @@ func _s1b_the_call() -> void:
 # THE FEEDERS: each feeding card's handler reads the meter (Blood Debt's mark pays at the bleedout), and no other card's arm
 # of `_resolve_special` does.
 func _s1c_feeders() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var reading: Array = []
 	var at := src.find("\n\t\t\"")
 	var special_names := {}
@@ -612,7 +612,7 @@ func _s4_doors() -> void:
 	var missing: Array = []
 	var calls := 0
 	for f in ["scripts/run_state.gd", "scripts/battle.gd", "scripts/map_screen.gd", "scripts/shop_screen.gd", "scripts/events.gd"]:
-		var txt := Gate.strip_comments(FileAccess.get_file_as_string("res://" + f))
+		var txt := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f))
 		for d in doors:
 			var i := txt.find(d)
 			while i >= 0:
@@ -677,7 +677,7 @@ func _s5_blood_loss() -> void:
 		if (m["CONJUNCTIONS"][cid] as Array).has("blood_loss"):
 			in_conj.append(cid)
 	ok(in_conj.is_empty(), "§5: Blood Loss joins a conjunction: %s" % [in_conj])
-	var gl: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/glossary.json"))
+	var gl: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json"))
 	var entry: Dictionary = {}
 	var shared: Dictionary = {}
 	for e in (gl as Array):

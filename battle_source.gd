@@ -1,0 +1,77 @@
+extends RefCounted
+# BATCH LR — THE BATTLE SCRIPT IS ELEVEN FILES, AND AN INSTRUMENT READS IT AS ONE TEXT, THROUGH THIS DOOR.
+#
+# `scripts/battle.gd` was split at LR, by the designer's shape, into a chain of `extends`: `battle.gd` (every constant,
+# variable and signal, the ledgers and the reports) at the bottom, `battle_scene.gd` (the script `scenes/battle.tscn`
+# attaches) at the top, and nine files between. Nothing inside a function moved, so a needle a gate pins into
+# `battle.gd` is still in the battle script: it is in one of its eleven files.
+#
+# **SO `get_file_as_string("res://scripts/battle.gd")` IS THE ELEVEN FILES JOINED, LOWEST FIRST**, and every gate and suite reads the
+# battle script through here: LR replaced each `FileAccess.get_file_as_string(` with
+# `preload("res://battle_source.gd").get_file_as_string(`, one for one, so no line of any instrument moved, and the
+# name the pin manifest and `check_ed` find a read by is still the name they find. **A PART READ BY ITS OWN PATH IS EMPTY**: its text is already inside `battle.gd`'s,
+# and a sweep that walks `scripts/` and reads every file would otherwise see the battle script twice. Every other path
+# is the file, as `FileAccess.get_file_as_string` reads it.
+#
+# **A gate that needs one part's own text reads it with `FileAccess` directly, and says why.** `build_pin_manifest.py`
+# reads the battle script the same way (`BATTLE_PARTS` there is this list), and `check_lr` holds the two lists equal
+# and holds this list to the chain the files themselves declare.
+
+const BATTLE := "res://scripts/battle.gd"
+const PARTS := ["battle", "battle_warband", "battle_rules", "battle_display", "battle_statuses", "battle_strike",
+	"battle_cast", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
+
+
+static func get_file_as_string(path: String) -> String:
+	var p := path if path.begins_with("res://") else "res://" + path
+	if p == BATTLE:
+		var out := PackedStringArray()
+		for part in PARTS:
+			out.append(FileAccess.get_file_as_string("res://scripts/%s.gd" % part))
+		return "\n".join(out)
+	for part in PARTS:
+		if part != "battle" and p == "res://scripts/%s.gd" % part:
+			return ""
+	return FileAccess.get_file_as_string(path)
+
+
+# **AND A SCRIPT's CONSTANTS ARE ITS OWN AND EVERY FILE's BELOW IT.** `get_script_constant_map()` lists the constants a
+# file declares and none it inherits, so on the battle node — whose script is `battle_scene.gd` since LR — it lists none:
+# they are all `battle.gd`'s. An instrument asks this instead, which walks the chain lowest first; a script that extends
+# nothing of the game's reads exactly what `get_script_constant_map()` reads. (`node.CONST` and `Script.CONST` already
+# reach an inherited constant: only the map is a file's own.)
+static func constant_map(script: Script) -> Dictionary:
+	var chain: Array = []
+	var s := script
+	while s != null:
+		chain.push_front(s)
+		s = s.get_base_script()
+	var out := {}
+	for c in chain:
+		out.merge((c as Script).get_script_constant_map(), true)
+	return out
+
+
+# **AND A WINDOW BETWEEN TWO FUNCTIONS IS NO LONGER A REGION OF ONE FILE.** A gate that took the text from `func A` to
+# `func B` read the functions that stood between them in the one file; since LR the two can sit in two files, and the
+# window would take everything between. Such a gate names the functions it means and reads each here: the text from
+# its `func` line to the next top-level `func` or `static func` of its own file, or to that file's end. A name the
+# battle script does not define reads "".
+static func function_text(fn_name: String) -> String:
+	for part in PARTS:
+		var src := FileAccess.get_file_as_string("res://scripts/%s.gd" % part)
+		var at := -1
+		for head in ["\nfunc %s(" % fn_name, "\nstatic func %s(" % fn_name]:
+			at = src.find(head)
+			if at >= 0:
+				break
+		if at < 0:
+			continue
+		at += 1
+		var stop := src.length()
+		for head in ["\nfunc ", "\nstatic func "]:
+			var n := src.find(head, at + 1)
+			if n >= 0 and n < stop:
+				stop = n
+		return src.substr(at, stop - at)
+	return ""

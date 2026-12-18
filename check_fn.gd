@@ -185,7 +185,7 @@ func _initialize() -> void:
 
 func _s1_the_eight_are_ungated() -> void:
 	print("\n§1 — the eight are ungated: payload, label and desc")
-	var raw: String = FileAccess.get_file_as_string("res://data/runes.json")
+	var raw: String = preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	var data: Dictionary = JSON.parse_string(raw) as Dictionary
 	ok(data != null and data.size() >= 120,
 		"§1: the rune file did not parse — the census below would read a clean tree")
@@ -409,7 +409,7 @@ func _s1_the_eight_are_ungated() -> void:
 		"§1d: Bracing Line's SURVIVING gate came off its card too — reads `%s`" % bl)
 	# THE CODE HALF OF THAT SAME GATE, so the card and the fight agree.
 	var bsrc := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bsrc.contains("BRACING_LINE_LEVEL := 32"),
 		"§1d: ...and `BRACING_LINE_LEVEL` no longer reads 32 in the fight")
 	print("    8 ungated, 0 of %d entries gated, THRESHOLD 0 / BREADTH 0 / TRADEOFF %d / CONDITIONAL %d"
@@ -424,7 +424,7 @@ func _s2_the_machinery_is_gone() -> void:
 	for path in ["scripts/runes.gd", "scripts/classes.gd", "scripts/talents.gd",
 			"scripts/party_screen.gd", "scripts/map_screen.gd"]:
 		bodies[path] = Gate.strip_comments(
-			FileAccess.get_file_as_string("res://" + String(path)))
+			preload("res://battle_source.gd").get_file_as_string("res://" + String(path)))
 		ok(String(bodies[path]).length() > 1000,
 			"§2: `%s` read as %d characters — the sweep read nothing"
 				% [path, String(bodies[path]).length()])
@@ -472,7 +472,7 @@ func _s2_the_machinery_is_gone() -> void:
 	var callers: Array = []
 	for f2 in files:
 		var body := Gate.strip_comments(
-			FileAccess.get_file_as_string("res://scripts/" + String(f2)))
+			preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f2)))
 		for row3 in REMOVED:
 			if _names_call(body, String(row3[1])):
 				callers.append("%s names %s" % [f2, row3[1]])
@@ -485,7 +485,7 @@ func _s2_the_machinery_is_gone() -> void:
 		var n := 0
 		for f3 in files:
 			var body2 := Gate.strip_comments(
-				FileAccess.get_file_as_string("res://scripts/" + String(f3)))
+				preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f3)))
 			for line in body2.split("\n"):
 				if _names_call(String(line), String(name)) \
 						and not String(line).contains("func %s(" % String(name)):

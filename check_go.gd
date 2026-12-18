@@ -397,7 +397,7 @@ func _float_sweep() -> void:
 	var rx := RegEx.new()
 	rx.compile('float_text\\("((?:[^"\\\\]|\\\\.)*)"')
 	for path in ["res://scripts/battle.gd", "res://scripts/unit.gd"]:
-		for line in FileAccess.get_file_as_string(path).split("\n"):
+		for line in preload("res://battle_source.gd").get_file_as_string(path).split("\n"):
 			if line.strip_edges().begins_with("#"):
 				continue
 			for m in rx.search_all(line):

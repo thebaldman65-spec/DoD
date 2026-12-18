@@ -95,7 +95,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -231,7 +231,7 @@ func _fight(short: int, worn: bool) -> Node:
 
 
 func _c(s: Node, name: String) -> String:
-	return String((s.get_script() as Script).get_script_constant_map().get(name, "<no %s>" % name))
+	return String(preload("res://battle_source.gd").constant_map(s.get_script()).get(name, "<no %s>" % name))
 
 
 func _heroes(s: Node) -> Array:
@@ -482,7 +482,7 @@ func _s1e_the_flag_gone() -> void:
 	print("\n§1e — JG's flag and its constant are gone, beside the field the payload writes")
 	var stripped := ""
 	for f in ["unit.gd", "battle.gd", "talents.gd", "runes.gd", "run_state.gd", "run_sim.gd", "classes.gd"]:
-		stripped += Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f))
+		stripped += Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 	var flag := "rune_core" + "_strike"
 	var konst := "COMMUNION" + "_STRIKE"
 	ok(not stripped.contains(flag), "§1e: the game's scripts still name the flag")
@@ -741,7 +741,7 @@ func _s4_not_done() -> void:
 	ok(int(_run.PARTY_RUNE_SLOTS) == 1, "§4: the crest's cap moved to %d" % int(_run.PARTY_RUNE_SLOTS))
 	ok(_run.MODIFIERS.size() == DECK_CLOSED_AT, "§4: the deck holds %d, and it is closed at %d" % [_run.MODIFIERS.size(), DECK_CLOSED_AT])
 	for p in KEPT:
-		ok(FileAccess.get_file_as_string(String(p)).md5_text() == String(KEPT[p]), "§4: %s was rewritten: a crest reading before JH stands as its batch wrote it" % p)
+		ok(preload("res://battle_source.gd").get_file_as_string(String(p)).md5_text() == String(KEPT[p]), "§4: %s was rewritten: a crest reading before JH stands as its batch wrote it" % p)
 
 
 # ── §5 — THE PLAYER's FILES ───────────────────────────────────────────────────

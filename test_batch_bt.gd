@@ -221,7 +221,7 @@ func _pools() -> void:
 	# pin standing correctly; DY deletes the collection, so the strongest thing
 	# that can be said about it is that it is gone. Read off the SOURCE, in the
 	# shape `test_batch_an` uses for `roll_ability_offer`.
-	ok(not FileAccess.get_file_as_string("res://scripts/classes.gd").contains(
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd").contains(
 			"const CLASS_POOLS"),
 		"CLASS_POOLS is DELETED (DY §3) — the class-wide BOSS pool is gone, not zeroed")
 	# **BATCH DY §3 — `CLASS_POOLS` IS DELETED AND THE LEAK LOOP OVER IT GOES
@@ -297,8 +297,13 @@ func _synergy_rule() -> void:
 	# a slot, and the cheapest way for that to creep back is for the next author
 	# to skip the line. Each of the nine must carry a SYNERGY comment naming at
 	# least one other thing in the game.
-	var src := FileAccess.get_file_as_string("res://scripts/classes.gd")
-	var block := src.substr(src.find("BATCH BT: TRANCHE 2, THE MAGE NINE"))
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
+	# REPAIRED AT LR §4 (IT's positional census, its STANDING row on this pick): the block ran to the end of the file, so a
+	# card of the nine defined in any later tranche still sat "inside the BT block". It ends at the next tranche's header.
+	var at_block := src.find("BATCH BT: TRANCHE 2, THE MAGE NINE")
+	var end_block := src.find("BATCH CB: TRANCHE 3, THE MAGE NINE", at_block)
+	ok(at_block > 0 and end_block > at_block, "the BT block ends at the next tranche's header")
+	var block := src.substr(at_block, (end_block - at_block) if end_block > at_block else -1)
 	ok(block.contains("SYNERGY RULE STARTS HERE AND IS STANDING"),
 		"the synergy rule is recorded with the content it governs")
 	for n in BT_CARDS:
@@ -385,7 +390,7 @@ func _names() -> void:
 	var run := root.get_node("/root/Run")
 	ok(run.MODIFIERS.has("hoarfrost"),
 		"`hoarfrost` is a battle modifier — the adjacency this batch reports")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains('_apply_status(attacker, "rimeguard"'),
 		"...and Hoarfrost Armor's status is `rimeguard`, not `hoarfrost`")
 	# What must NOT exist is a STATUS registered under the modifier's word: the
@@ -402,14 +407,14 @@ func _no_new_unit_fields() -> void:
 	# duration is a STATUS — they expire by themselves and cannot leak past a
 	# battle — and nothing here banks a count. A new field is where an effect
 	# starts surviving a fight it was not meant to.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	for f in ["var slow_burn", "var rimeguard", "var arcane_echo",
 			"var funeral_pyre", "var stoke", "var inner_arcane"]:
 		ok(not usrc.contains(f),
 			"no unit field `%s` — the nine ride statuses alone" % f)
 	# The three new statuses are REGISTERED, or `_apply_status` has no label,
 	# colour or tooltip for them and the chip renders blank.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for id in ["slow_burn", "rimeguard", "arcane_echo"]:
 		ok(bsrc.contains('"%s": [' % id), "STATUS_INFO registers `%s`" % id)
 	# ARCANE ECHO IS A MARK AND IS DELIBERATELY NOT A DEBUFF — the
@@ -428,7 +433,7 @@ func _one_shield_door() -> void:
 	# §2'S EXPLICIT INSTRUCTION: use the existing shield door, do not write a
 	# third. Magic Barrier and Divine Shield both go through the `barrier`
 	# status, and so does Funeral Pyre.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# ANCHORED ON THE MATCH CASE AT ITS OWN INDENT, not on the bare name: the
 	# bot's targeting refinement reads `ab.special == "funeral_pyre":` and would
 	# otherwise start the slice hundreds of lines early, sweeping in every
@@ -470,7 +475,7 @@ func _one_shield_door() -> void:
 
 
 func _docs() -> void:
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# RE-POINTED BY BATCH CK. THIS CHECK WAS ALREADY RED WHEN CK ARRIVED AND CK
 	# DID NOT BREAK IT: it asserted a HARDCODED batch stamp, which has to be
 	# hand-bumped every batch to keep passing. **FIVE SUITES CARRIED THE SAME
@@ -506,13 +511,13 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var chlog := FileAccess.get_file_as_string(arch_path)
+	var chlog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(chlog.length() > 100000,
 		"the archive opens at %s (%d chars)" % [arch_path, chlog.length()])
 	ok(not live_log.contains("<h2>2026-08-14 &mdash; Batch BT"),

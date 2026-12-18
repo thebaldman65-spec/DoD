@@ -184,7 +184,7 @@ func _foes(s: Node) -> Array:
 # itself the day a rune field is declared.
 func _rune_fields() -> Array:
 	var out: Array = []
-	for raw in FileAccess.get_file_as_string("res://scripts/unit.gd").split("\n"):
+	for raw in preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd").split("\n"):
 		var line := String(raw)
 		if not line.begins_with("var rune_"):
 			continue
@@ -404,7 +404,7 @@ func _s2_the_shape() -> void:
 		if not FileAccess.file_exists(path):
 			continue
 		read += 1
-		var src := Gate.strip_comments(FileAccess.get_file_as_string(path))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(path))
 		for raw in src.split("\n"):
 			var line := String(raw)
 			for f in fields:
@@ -452,7 +452,7 @@ func _s2_the_shape() -> void:
 		if not FileAccess.file_exists(p2):
 			continue
 		for raw2 in Gate.strip_comments(
-				FileAccess.get_file_as_string(p2)).split("\n"):
+				preload("res://battle_source.gd").get_file_as_string(p2)).split("\n"):
 			var line2 := String(raw2)
 			var at2 := line2.find(needle)
 			if at2 < 0:
@@ -467,7 +467,7 @@ func _s2_the_shape() -> void:
 func _talent_fields() -> Array:
 	var out: Array = []
 	var src := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/talents.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd"))
 	var base := ["attack", "armor", "speed", "crit_bonus", "max_hp_pct",
 		"max_resource", "no_cover", "parry_bonus", "deflection", "dmg_bonus",
 		"dmg_taken_bonus", "pierce_bonus"]
@@ -491,7 +491,7 @@ func _talent_fields() -> Array:
 # nothing, which is the whole reason the list is not copied.
 func _battery_targets() -> Array:
 	var out: Array = []
-	var src := FileAccess.get_file_as_string("res://run_battery.sh")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://run_battery.sh")
 	for key in ["SUITES=(", "GATES=("]:
 		var at := src.find(key)
 		if at < 0:

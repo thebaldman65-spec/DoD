@@ -377,7 +377,7 @@ func _s2a_a_chip_is_not_a_status() -> void:
 		ok(war.engine_chip_id("seasoned") == "spec_passive_2", "§2a: the second engine's chip id is %s" % war.engine_chip_id("seasoned"))
 	print("    %d engine chips across the four, none a status, none booked" % chips_seen)
 	# THE SOURCE: the spawn lays them through their own writer, and nothing lays one through the status door.
-	var b := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var b := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(b.contains("u.set_engine_chip(String(pid)") and not b.contains("add_status(u.engine_chip_id"),
 		"§2a: the spawn does not lay the engine chips through `set_engine_chip`, or still lays one as a status")
 	await _clear(s)
@@ -392,7 +392,7 @@ func _s2b_the_sweep() -> void:
 	var dir := DirAccess.open("res://scripts")
 	for f in dir.get_files():
 		if f.ends_with(".gd"):
-			srcs[f] = Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f))
+			srcs[f] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 	var ids := {}
 	for f2 in srcs:
 		for m in rx.search_all(String(srcs[f2])):

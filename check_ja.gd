@@ -58,7 +58,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -103,7 +103,7 @@ func _block(doc: String, head: String) -> String:
 
 
 func _konst(name: String) -> Variant:
-	return (_run.get_script() as Script).get_script_constant_map().get(name, null)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
 
 # The scale's cuts, read off IZ's kept table — the scale JA's reading is graded on (re-derived and held by `check_iz` §1).
@@ -241,7 +241,7 @@ func _s1_leaden() -> void:
 	var leaden_in := 0
 	var nip := OLD + " Nip"
 	for p in files:
-		var src := FileAccess.get_file_as_string(String(p))
+		var src := preload("res://battle_source.gd").get_file_as_string(String(p))
 		if src.contains("Leaden"):
 			leaden_in += 1
 		for line in src.split("\n"):

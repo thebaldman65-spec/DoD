@@ -72,7 +72,7 @@ func _code_order(a: String, b: String) -> bool:
 # ── §0 — THE RULE, AND THE POPULATION ──────────────────────────────────────
 func _s0_the_rule_and_the_population() -> Array:
 	print("\n§0 — the rule names the block this gate reads for, and the reports are listed")
-	var wow := FileAccess.get_file_as_string(WOW)
+	var wow := preload("res://battle_source.gd").get_file_as_string(WOW)
 	ok(wow.contains(HEADING),
 		"§0: docs/ways-of-working.md no longer names `%s` — the gate reads for a block no rule asks for" % HEADING)
 	var codes: Array = []
@@ -93,7 +93,7 @@ func _s1_the_closing_block(codes: Array) -> void:
 		ok(false, "§1: no report to read")
 		return
 	var newest := String(codes[-1])
-	var text := FileAccess.get_file_as_string("%s/%s.md" % [REPORTS, newest])
+	var text := preload("res://battle_source.gd").get_file_as_string("%s/%s.md" % [REPORTS, newest])
 	print("    the newest report: %s.md (%d B)" % [newest, text.length()])
 	var lines := text.split("\n")
 	var last_head := -1

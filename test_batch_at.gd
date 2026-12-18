@@ -660,8 +660,8 @@ func _kit() -> void:
 # ---------- §2's trap, and §1's read sites, asserted against the SOURCE ----------
 
 func _source_audit() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	# THE SQUARING TRAP. These are the two exact expressions Batch AT removed;
 	# either one back in the source multiplies a curve by a slope.
 	ok(not src.contains("0.075 + 0.025 * attacker.cannoneer_ranks"),
@@ -723,8 +723,8 @@ func _rune_audit() -> void:
 	for n in _tree():
 		for f in n.get("payload", {}).get("stat", {}):
 			node_fields[String(f)] = true
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	for id in arcanist_runes:
 		for f in Runes.config(id).get("payload", {}).get("stat", {}):
 			var field := String(f)
@@ -809,7 +809,7 @@ func _rune_audit() -> void:
 
 
 func _claude_md() -> void:
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# §5: the ar_ward <-> ar_still pair dissolves with the two designs, and the
 	# prose is the only place it ever lived (Batch AI retired the test to a
 	# bare `pass`). The entry must be GONE, and the other four left alone.
@@ -829,15 +829,11 @@ func _claude_md() -> void:
 	# fail meaningfully, and cannot be repointed at anything. The live half of
 	# the question survives above, asserted off the TREE, where "these two nodes
 	# share a lane and sit in different rows" is true and checkable.
-	# CARRIED AND NAMED: the assertion below now passes VACUOUSLY — `at` is -1,
-	# so `active` is the empty string and every substring is absent from it. It
-	# is left standing rather than deleted because DG's sanctioned fall is the
-	# six REDS and nothing else, and it is recorded as owed in docs/state.md
-	# with its two siblings in `as` and `aw`.
-	var at := claude.find("EXCLUSIVE talent pair (")
-	var active := claude.substr(at, claude.find(" — cold_snap", at) - at) if at >= 0 else ""
-	ok(not active.contains("arcane_ward/still_mind"),
-		"the arcane_ward/still_mind pair is gone from the ACTIVE list")
+	# It passed VACUOUSLY from DG to LR, recorded as owed in docs/state.md with its siblings in `as` and `aw`.
+	# REPAIRED AT LR §4 (IT's positional census, its STANDING row on this read): the ACTIVE list is gone since CW §1, so the
+	# window read "" and the check could not fail. The pair is asked of the whole file: it names it nowhere.
+	ok(not claude.contains("EXCLUSIVE talent pair (") and not claude.contains("arcane_ward/still_mind"),
+		"the arcane_ward/still_mind pair is gone from CLAUDE.md, and so is the ACTIVE list it stood in")
 
 
 # ---------- live ----------
@@ -997,7 +993,7 @@ func _live_curve() -> void:
 			"...by roughly the table's +59%% (ratio %.2f)" % tratio)
 	# CLAUSE 3, live: +1% crit per stack, LINEAR. Read off the source's own
 	# expression rather than sampled, because a crit rate is a coin.
-	var csrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var csrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(csrc.contains("(0.01 + 0.01 * attacker.arcane_mastery_ranks) \\\n\t\t\t\t\t* attacker.second_resource"),
 		"crit is +1% per stack, linear and off the raw stack count")
 	scene.queue_free()
@@ -1341,7 +1337,7 @@ func _live_shatter() -> void:
 				"SHATTER SCALES ON TURNS HELD: 10 turns vs 2 is %.2fx (want ~5x)" % r)
 		ok(scene.get("_holds").is_empty(), "...and every prison broke")
 	# The bot prefers Shatter once the oldest hold has charged 5 turns.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bsrc.contains("SHATTER_BOT_TURNS := 5"),
 		"the bot's Shatter/Lance crossover is 5 turns held")
 	ok(bsrc.find("var shat := _find_ability(u, \"Shatter\")")

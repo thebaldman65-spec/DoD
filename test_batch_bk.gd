@@ -36,10 +36,10 @@ func ok(cond: bool, msg: String) -> void:
 
 
 func _initialize() -> void:
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_state.gd")
-	var ssrc := FileAccess.get_file_as_string("res://scripts/run_sim.gd")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var msrc := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
+	var ssrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var msrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd")
 
 	run = load("res://scripts/run_state.gd").new()
 	run.sim_run = true
@@ -453,7 +453,7 @@ func _section_blacksmith(rsrc: String) -> void:
 	ok(FileAccess.file_exists("res://scenes/blacksmith.tscn")
 		and FileAccess.file_exists("res://scripts/blacksmith_screen.gd"),
 		"§3: the blacksmith screen exists")
-	var bs := FileAccess.get_file_as_string("res://scripts/blacksmith_screen.gd")
+	var bs := preload("res://battle_source.gd").get_file_as_string("res://scripts/blacksmith_screen.gd")
 	ok(bs.contains("_leave()") and not bs.contains("_draw_screen()\n\n\nfunc _leave"),
 		"§3: buying ENDS the visit — not a shop you clear")
 	ok(not bs.contains("damage_pct") and not bs.contains("max_hp"),
@@ -496,7 +496,7 @@ func _section_events() -> void:
 
 	# ONE ICON. The map screen must never branch on kind — the whole design of
 	# the untelegraphed node is that a bane looks like a boon on the board.
-	var msrc := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
+	var msrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd")
 	ok(not msrc.contains("Events.kind") and not msrc.contains("\"bane\""),
 		"§4: the map screen cannot see an event's kind — one icon, untelegraphed")
 	ok(msrc.contains("\"event\": \"???\""), "§4: ...and it draws as ???")
@@ -606,7 +606,7 @@ func _section_removals(rsrc: String, ssrc: String, bsrc: String, msrc: String) -
 # ---------- §6: the save ----------
 
 func _section_save() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	# BATCH BL re-pointed this line IN PLACE rather than deleting it. It used to
 	# pin the literal `"version": 8`, which broke the moment BL's recap ledgers
 	# raised it to 9 — and that is the wrong thing for a sibling batch's suite to

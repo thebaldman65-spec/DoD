@@ -160,7 +160,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DK — FOUR ALLY-WORDED EFFECTS REACH THE BEAST")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 	_collections(src)
 	_texts()
@@ -413,8 +413,8 @@ func _hold_arm(scene: Node, caster: BattleUnit, hold, comp: BattleUnit,
 # for the first time. **BOTH HALVES ARE ASSERTED**: a batch that widens a
 # narrow loop without moving its word, or narrows a wide one, breaks one half.
 func _texts() -> void:
-	var tal := FileAccess.get_file_as_string("res://scripts/talents.gd")
-	var cls := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var tal := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
+	var cls := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	ok(tal != "" and cls != "", "talents.gd and classes.gd are readable")
 	# BATCH IJ §2 — READ AS A SURFACE SHOWS THEM: IJ wrote the figures as tokens, resolved at `Ability.make`
 	# and `Talents.desc_for`, so each needle is looked for in the shown words (line breaks in source form).
@@ -478,18 +478,18 @@ func _shown() -> String:
 # `hero_vs_ally` entry named five effects as examples of what "ally" pays, and
 # four of the five were false when it was written.
 func _prose() -> void:
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss != "", "data/glossary.json is readable")
 	# The two examples that were WRONG and are now named on the other side.
 	ok(not gloss.contains("Tank and Spank's Empower, Rally's healing bonus"),
 		"the glossary still lists Tank and Spank's Empower as an `ally` effect — it pays a beast nothing")
 	ok(gloss.contains("hero_vs_ally"), "the glossary still carries the hero_vs_ally entry")
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(claude != "", "CLAUDE.md is readable")
 	# CV's test, which is the sentence a future author would actually apply.
 	ok(not claude.contains("moved to *ally* on the reading that their read sites include companions"),
 		"CLAUDE.md still records CV §4's false test as the rule for a new node")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(master != "", "docs/master.html is readable")
 	ok(not master.contains("companions NOT included"),
 		"master.html still flags Hold the Line as excluding companions — DK included them")

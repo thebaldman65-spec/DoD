@@ -990,7 +990,7 @@ func _s4_the_word() -> void:
 
 func _s5_the_claim() -> void:
 	print("\n§5 — the shared-walk sentence points at its instrument and carries no number")
-	var doc := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var at := doc.find("- **ANCHOR ON THE CLAUSE LINE AND SEARCH BACKWARD FOR THE WALK.**")
 	var para := doc.substr(at, 900) if at >= 0 else ""
 	var walk := "heroes.filter(func(he): return not he.dead and not he.is_companion)"
@@ -1002,7 +1002,7 @@ func _s5_the_claim() -> void:
 	re.compile("(?i)\\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[0-9]+) sites\\b")
 	ok(re.search(cut) == null, "§5: the shared-walk sentence states a count of sites again: %s" % (re.search(cut).get_string() if re.search(cut) != null else ""))
 	# THE CLAIM'S SUBJECT STILL STANDS: the walk is spelled at more than one site.
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(src.count(walk) > 1, "§5: the walk is spelled at %d site(s) — the hazard the sentence warns of is gone" % src.count(walk))
 	print("  the walk is spelled at %d sites of `battle.gd` (check_dm §1 prints it every battery)" % src.count(walk))
 

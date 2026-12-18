@@ -162,7 +162,7 @@ func _run() -> void:
 # ---------- §2: the deletion, as non-existence ----------
 
 func _deletions() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for gone in ["func _overburn_drain", "func _overburn_tick",
 			"func _overburn_capped", "func _drain_burn_turns"]:
 		ok(not src.contains(gone), "%s is DELETED, not zeroed" % gone)
@@ -212,7 +212,7 @@ func _deletions() -> void:
 			turn_code += line + "\n"
 	ok(not turn_code.to_lower().contains("overburn"),
 		"...and no CODE in it reads the passive at turn start any more")
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	for dead in ["var fire_walker", "var invigorating_ranks", "var heat_haze_ranks",
 			"var kiln_forged :", "var ash_lung :", "var cauterise :",
 			"var forge_body :", "var ember_debt :"]:
@@ -351,7 +351,7 @@ func _rune_audit() -> void:
 		"no Pyromancer or Mage rune rides a re-specced field (%s)" % str(touched))
 	# ...and the ones that DO ride a Pyromancer counter still read a LIVE field.
 	# §4 names three by name because they are already known to be fragile.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# BATCH EM RE-KEYED TWO OF THESE SIX AND THE QUESTION IS UNCHANGED: does a
 	# rune still write this counter, and does battle.gd still read it? The Long
 	# Burn's `accelerant_ranks` and the Cinder Trail's `conflagration_ranks` are
@@ -375,7 +375,7 @@ func _rune_audit() -> void:
 
 
 func _docs() -> void:
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# RE-POINTED BY BATCH CN, to the durable shape Batch CK gave this same gate in
 	# test_batch_br. It read `master.contains("Batch C?")`, a stamp assertion that
 	# has to be hand-bumped every batch — **A CHECK THAT MUST BE EDITED EVERY BATCH
@@ -436,22 +436,22 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "§5: the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var changelog := FileAccess.get_file_as_string(arch_path)
+	var changelog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(changelog.length() > 100000,
 		"§5: the archive opens at %s (%d chars)" % [arch_path, changelog.length()])
 	ok(not live_log.contains("<h2>2026-08-14 &mdash; Batch BS"),
 		"§5: CX moved this batch's entry OUT of the live changelog")
 	ok(changelog.contains("<h2>2026-08-14 &mdash; Batch BS"),
 		"§5: ...and the archive carries the Batch BS entry")
-	var notes := FileAccess.get_file_as_string("res://docs/design-notes.md")
+	var notes := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	ok(notes.contains("Batch BS"), "§5: design-notes has a Batch BS entry")
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# **RE-POINTED AT BATCH EA §2, AND THIS ONE WAS ALREADY ON RECORD AS
 	# PASSING BY ACCIDENT.** It read `claude.contains("BATCH BS")` with the
 	# message "CLAUDE.md has a Batch BS block". There is no such block; the
@@ -478,7 +478,7 @@ func _docs() -> void:
 		"§5: CLAUDE.md's governor row still states Overburn is a ceiling, not a cost")
 	ok(not claude.contains("`_overburn_drain` (uncapped cost)"),
 		"§5: ...and no longer points at _overburn_drain as a live governor")
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss.contains("\"id\": \"overburn\""), "§5: the glossary describes Overburn")
 
 
@@ -688,7 +688,7 @@ func _live_ashen_skin() -> void:
 	ok(got == expect, "10%% of a %d tick is %d (got %d)" % [tick, expect, got])
 	# ...and the SOURCE RULE itself, asserted against the read site, because
 	# that is the clause a broken implementation would drop.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("h.unit_name == dot_src"),
 		"the heal is gated on the burn's own applier, not on any Pyromancer")
 	# ...and the applier is captured ABOVE the tick, so a KILLING tick still
@@ -885,7 +885,7 @@ func _live_kiln_forged() -> void:
 		"at THREE the same blow leaves him on exactly 1 (got %d)" % py.hp)
 	# It is a HIT rule, not a damage rule: a Burn tick is deliberately not
 	# covered, and that is stated rather than assumed.
-	var src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	# GUARDED, for the reason EC §2 recorded: a missing anchor gives an empty
 	# slice and the negative below passes while reading nothing.
 	var tick_at := src.find("func take_tick_damage")
@@ -987,7 +987,7 @@ func _live_ash_lung() -> void:
 	ok(py.ash_lung_pct == 4, "the shipped magnitude is put back after the measurement")
 	# UNCAPPED, asserted at the read sites rather than by piling on bodies: a
 	# `minf` on either term would be a ceiling the card does not name.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("raw *= 1.0 + 0.01 * attacker.ash_lung_pct * al_n"),
 		"the dealt half is uncapped")
 	scene.queue_free()
@@ -1056,7 +1056,7 @@ func _live_forge_body() -> void:
 	ok(cut2 >= 0.40, "...and the cap is REACHED at that load (%.0f%%)" % (cut2 * 100.0))
 	# ...and the frame is restored, so a later hit in the same cast is not
 	# booked against Forge Body (BL §2's rule, through a new door).
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("_dmg_frame(was_src, was_label, was_name)"),
 		"the throw restores the damage frame it borrowed")
 	scene.queue_free()

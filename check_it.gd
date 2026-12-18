@@ -51,7 +51,7 @@ func _initialize() -> void:
 
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string("res://" + path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string("res://" + path)
 	return _docs[path]
 
 
@@ -59,7 +59,7 @@ func _doc(path: String) -> String:
 func _plain(path: String) -> String:
 	var key := "plain:" + path
 	if not _docs.has(key):
-		var s := FileAccess.get_file_as_string("res://" + path)
+		var s := preload("res://battle_source.gd").get_file_as_string("res://" + path)
 		if path.ends_with(".html"):
 			s = RegEx.create_from_string("<[^>]+>").sub(s, "", true)
 		_docs[key] = _flat(s.replace("*", "").replace("`", ""))
@@ -740,8 +740,8 @@ func _s2_the_figures_named() -> void:
 	ok(read >= 181 and bad.is_empty(), "§2: %d of %d figures read against their constants" % [read, FIGURES.size()])
 	print("    CHECKED %d figures: each text's figure its constant's, each deciding line reading it" % read)
 	# §2b — every constant IT named is declared once and read where a fight decides it.
-	var fight := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")) + "\n" \
-		+ Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var fight := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")) + "\n" \
+		+ Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var unread: Array = []
 	for r in NAMED:
 		var decl := RegEx.create_from_string("(?m)^const " + String(r[1]) + "\\b").search_all(fight).size()
@@ -758,7 +758,7 @@ func _s2_the_figures_named() -> void:
 	# comment stating a DERIVED figure (a Perfect's 23% off a 0.20) or another unit's (a quarter off a 25) passes it.
 	var raw := {}
 	for p in ["scripts/battle.gd", "scripts/unit.gd"]:
-		raw[p] = FileAccess.get_file_as_string("res://" + p)
+		raw[p] = preload("res://battle_source.gd").get_file_as_string("res://" + p)
 	var commented := 0
 	var undeclared: Array = []
 	var restated: Array = []
@@ -864,7 +864,7 @@ func _s3_the_positional_family() -> void:
 		"§3: the census reads %d rows and %s — IT kept 489, 53 windows and IS's five repaired, 20 picks reported" % [lines.size() - 1, str(tally)])
 	var silent: Array = []
 	for t in repaired:
-		if not FileAccess.get_file_as_string("res://" + String(t)).contains("IT §3b"):
+		if not preload("res://battle_source.gd").get_file_as_string("res://" + String(t)).contains("IT §3b"):
 			silent.append(t)
 	ok(repaired.size() >= 30 and silent.is_empty(), "§3: %d repaired targets, and these do not say so in their source: %s" % [repaired.size(), str(silent)])
 	print("    CHECKED %d census rows: %s; %d repaired targets say so" % [lines.size() - 1, str(tally), repaired.size()])

@@ -151,7 +151,7 @@ func _fresh_meta() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -217,13 +217,13 @@ func _words(t: String) -> String:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cl := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var st := FileAccess.get_file_as_string("res://docs/state.md")
+	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var pins := [
 		[cl, "CLAUDE.md", "A RENAME THAT CROSSES THE SAVE FLOOR ADDS A ROW TO THE LOAD DOOR's RENAME MAP, IN THE BATCH THAT RENAMES"],
 		[cl, "CLAUDE.md", "A NODE THAT ARMS A FIXED MODIFIER OFFERS NO BARGAIN"],
-		[FileAccess.get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A CARD WHOSE WORDS SAY <i>HERO</i> OFFERS ONLY THE HEROES"],
+		[preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A CARD WHOSE WORDS SAY <i>HERO</i> OFFERS ONLY THE HEROES"],
 		[ir, "docs/instrument-rules.md", "A CLOSE THAT IS GATED ON ITS OWN INSTRUMENT CAN DEADLOCK, AND A BATCH IS NOT DONE UNTIL ITS CLOSE HAS RUN"],
 		[st, "docs/state.md", "THE INDEX PILOT IS IS's"],
 	]
@@ -664,7 +664,7 @@ func _s1e_glossary() -> void:
 				bad.append("%s says '%s'" % [id, w.strip_edges()])
 		if String(e.get("category", "")) != "statuses" or Glossary.is_retired("status_" + id):
 			bad.append("%s is not a live status entry" % id)
-	var src := FileAccess.get_file_as_string("res://data/glossary.json")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	for tok in ["{=Battle.BREAKING_DARKNESS_BD_PCT}", "{=Battle.PENANCE_MIRROR*100}", "{=Battle.UNMAKING_LOCK_TURNS}"]:
 		if not src.contains(tok):
 			bad.append("no %s" % tok)
@@ -736,7 +736,7 @@ func _s1g_choose_three() -> void:
 	var kinds := ["aoe", "multi_hits", "random_hits"]
 	var rx := RegEx.new()
 	rx.compile("(?m)^var (choose_[a-z_]+)")
-	for m in rx.search_all(FileAccess.get_file_as_string("res://scripts/ability.gd")):
+	for m in rx.search_all(preload("res://battle_source.gd").get_file_as_string("res://scripts/ability.gd")):
 		kinds.append(m.get_string(1))
 	var res := _body("scripts/battle.gd", "_resolve")
 	var at := res.find("elif not is_counter and not ab.aoe")
@@ -790,7 +790,7 @@ func _roundtrip() -> bool:
 
 func _s2_rename_map() -> void:
 	print("\n§2 — the rename map: a card a save names by its old name is read by today's")
-	var rows: Dictionary = (_run.get_script() as Script).get_script_constant_map().get("RENAMED_CARDS", {})
+	var rows: Dictionary = preload("res://battle_source.gd").constant_map(_run.get_script()).get("RENAMED_CARDS", {})
 	ok(rows == RENAMES, "§2: the load door's rename map is %s, not the five renames since the floor %s" % [str(rows), str(RENAMES)])
 	var corpus := {}
 	for ab in Classes.ability_corpus():

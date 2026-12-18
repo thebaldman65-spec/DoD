@@ -426,14 +426,14 @@ func _s8_bot() -> void:
 	_run.active_relics.append("ironbark")
 	RunSim.hand_owed_relics(_run)
 	ok(_run.relic_holders == {"oxheart": 0, "ironbark": 1}, "§8: an event's grant went to %s" % str(_run.relic_holders))
-	var b_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var b_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	# The branch that arms a standalone sim's loadout, to the statement after it (the full-kit arm): the bot's hand-out is in it.
 	var arm := b_src.find("Run.active_relics = OS.get_environment(\"DOD_SIM_RELICS\").split(\",\")")
 	var arm_end := b_src.find("if sim and OS.get_environment(\"DOD_SIM_GRANT_ALL\")", arm)
 	var arm_body := b_src.substr(arm, arm_end - arm) if arm >= 0 and arm_end > arm else ""
 	ok(arm_body.contains("Run.relic_holders = {}") and arm_body.contains("RunSim.hand_owed_relics(Run)") and arm_body.length() < 400,
 		"§8: a standalone sim's loadout is not handed by the bot's policy (%d chars read)" % arm_body.length())
-	var s_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_sim.gd"))
+	var s_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd"))
 	ok(s_src.count("hand_owed_relics(run)") == 2, "§8: the run sim hands relics at %d places — want the class selection and the event" % s_src.count("hand_owed_relics(run)"))
 
 

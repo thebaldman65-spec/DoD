@@ -61,7 +61,7 @@ func _initialize() -> void:
 
 
 func _data() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	return JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 
 
 # **BATCH EZ — "IS THIS ID RETIRED", ASKED OF THE DATA RATHER THAN OF THE ID's
@@ -598,7 +598,7 @@ func _s5_the_stranded_read_sites() -> void:
 	ok(sources.size() >= 15, "§5: the sweep read %d scripts — too few" % sources.size())
 	var blobs: Array = []
 	for p in sources:
-		blobs.append(Gate.strip_comments(FileAccess.get_file_as_string(p)))
+		blobs.append(Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(p)))
 
 	var only_runes: Array = []
 	var shared := 0

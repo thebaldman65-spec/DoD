@@ -180,7 +180,7 @@ func ok(cond: bool, msg: String) -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 # §2's half of the same problem, from the documentation side: CD's own

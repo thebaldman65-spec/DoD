@@ -262,7 +262,7 @@ func _ability_needle() -> String:
 
 
 func _a_rune_field() -> String:
-	var runes: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var runes: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	if not (runes is Dictionary):
 		return ""
 	for rid in runes:
@@ -405,7 +405,7 @@ func _s3_cells_and_terms() -> void:
 	var srcs := {}
 	for f in ["talents.gd", "battle.gd", "unit.gd", "runes.gd", "classes.gd"]:
 		var body := ""
-		for line in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for line in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			if not String(line).strip_edges().begins_with("#"):
 				body += line + "\n"
 		srcs[f] = body
@@ -503,7 +503,7 @@ func _s4_status_sweep() -> void:
 	# Cleric's: a bet for those two the day a node writes the field. It is held
 	# here, named, while NO node of the tree writes `precision_ranks` — asserted,
 	# not assumed — and the day one does, this arm reds on it.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var reads_at: Array = []
 	for stmt in _statements_of(bsrc):
 		if String(stmt).contains("precision_ranks"):
@@ -616,7 +616,7 @@ func _open_brackets(t: String) -> int:
 # ---------------- §5 — THE STANDING RULE IS WRITTEN DOWN ----------------
 func _s5_recorded() -> void:
 	print("\n§5 — the rule is recorded where a later batch will read it")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# BATCH FX — BOTH CLAUDE.md PINS RE-POINTED, NEITHER DELETED. The first read
 	# DO's charter sentence ("A talent may not grant an ability"); the rule this
 	# gate asserts is the designer's line now, and it lives in the standing rule
@@ -630,7 +630,7 @@ func _s5_recorded() -> void:
 		"CLAUDE.md does not carry the designer's line — a talent may not touch a rune, an ability, a passive or an engine")
 	ok(cm.contains("its PROTECTED CORE and the cross-row conditional do not"),
 		"CLAUDE.md does not record that the protected-core permission was superseded")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# **BATCH DY §1 — THE NEEDLE IS RENDERED FROM THE LIVE POOLS, NOT AUTHORED.**
 	# It read the literal "149 of 149". That is a SECOND COPY OF A COUNT inside the check
 	# written to catch a stale one, which is this project's oldest recurring

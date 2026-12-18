@@ -4,6 +4,22 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The battle script in eleven files (Batch LR) — 2026-12-17
+
+**Why split it, and why now.** One file of 35,739 lines is read by every batch that touches a fight, and the cost of reading
+it grows with it. CLAUDE.md had recorded since early on that a file that size wants splitting, and that doing it on purpose
+is far cheaper than doing it when it becomes unworkable. The designer chose the shape: eleven files by subject.
+
+**Why a chain of `extends` and not separate helper objects.** GDScript has no partial classes. A chain keeps every function a
+method of the battle node, so `self`, every field and every call reads exactly as before, and no line inside a function had
+to change. Helper objects would have meant rewriting thousands of calls, which is how behaviour moves by accident.
+
+**Why every constant stays in the bottom file.** A script's constant map lists only its own constants, and the figure doors
+and many gates read the battle script's constants off one file. Keeping them together keeps one answer.
+
+**Why a door for the instruments.** Hundreds of gates pin text into `battle.gd`. Joining the eleven files into one text for
+them meant no pin had to be rewritten to name a new file; only the reads that assumed an order between two functions did.
+
 ## Keywords: Bleed bold and red (Batch LQ) — 2026-12-14
 
 **Why a word and not a sentence.** LP said who answers whom on the card and the tile (*Builds: Bleed*, *Feeds on Bleed · the

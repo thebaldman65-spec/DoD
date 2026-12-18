@@ -129,7 +129,7 @@ func _s1_the_bell() -> void:
 
 func _s2_the_floor() -> void:
 	print("\n§2 — the floor: a recon on the frozen tree that lands, holding every line, is the pre-run")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var a := ir.find("\n- **LANE A, STRUCTURAL")
 	var b := ir.find("\n- **LANE B, ", a + 5)
 	var lane_a := ir.substr(a, b - a) if a >= 0 and b > a else ""
@@ -148,7 +148,7 @@ func _s2_the_floor() -> void:
 
 func _s3_the_watchdog() -> void:
 	print("\n§3 — the watchdog: a poll under a second, the bound counted in seconds")
-	var sh := FileAccess.get_file_as_string("res://run_battery.sh")
+	var sh := preload("res://battle_source.gd").get_file_as_string("res://run_battery.sh")
 	var a := sh.find("\nrun_one() {")
 	var b := sh.find("\n}\n", a)
 	var body := sh.substr(a, b - a) if a >= 0 and b > a else ""
@@ -171,7 +171,7 @@ func _s3_the_watchdog() -> void:
 
 func _s4_the_rows() -> void:
 	print("\n§4 — the rows: no band where the battery audit found one, no red carried")
-	var j = JSON.parse_string(FileAccess.get_file_as_string("res://baselines.json"))
+	var j = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://baselines.json"))
 	var rows: Dictionary = (j as Dictionary).get("targets", {}) if j is Dictionary else {}
 	var banded: Array = []
 	for t in EXACT_CHECKS:

@@ -283,7 +283,7 @@ func _s2_forms() -> void:
 	for f in DirAccess.get_files_at("res://scripts"):
 		if not String(f).ends_with(".gd"):
 			continue
-		for ln2 in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for ln2 in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			var code := String(ln2).split("#")[0]
 			if code.contains("add_status(\"cripple\"") or code.contains("add_status('cripple'"):
 				around.append("%s: %s" % [f, code.strip_edges()])
@@ -563,7 +563,7 @@ func _s8_cleanse_and_hero() -> void:
 
 func _s9_record() -> void:
 	print("\n§9 — the documents say Seize is built and the designed ones are not")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var row_at := master.find("<tr><td>Seize</td>")
 	var row := master.substr(row_at, master.find("</tr>", row_at) - row_at) if row_at >= 0 else ""
 	ok(row.contains("Chilled and Cripple, joined") and row.contains("second-degree") and row.contains("<b>Sz</b>")
@@ -574,7 +574,7 @@ func _s9_record() -> void:
 	# BATCH KX — three are in the game since Marrowfire; the block still names Seize.
 	ok(blk.contains("are in the game") and blk.contains("Seize</b> (Chilled + Cripple") and not blk.contains("One is in the game"),
 		"§9: master.html's conjunction block does not say Seize is in the game")
-	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
 	# BATCH KX — Marrowfire ships too (*the three that ship*), and the two still designed are Contagion and Reckoning.
@@ -583,7 +583,7 @@ func _s9_record() -> void:
 	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("that ship")
 		and cblk.contains("Reckoning is the fifth, built at KZ") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
 		"§9: CLAUDE.md's conjunction block does not say Seize ships and Reckoning is built")
-	var state := FileAccess.get_file_as_string("res://docs/state.md")
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	# The block keeps its name (`check_is` §5 holds IS's measurement by it); its heading says Seize is built, and the bullet
 	# that called Seize designed is gone from it.
 	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT")

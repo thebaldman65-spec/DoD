@@ -139,7 +139,7 @@ func _s0_census() -> void:
 	# not reach reds here instead of passing as a table with nothing in it. The one
 	# qualified call, the talent tree's grant resolver, is `talents.gd`'s and holds
 	# no card since FX; §1 reaches it as a route.
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	var at0 := src.find("static func pool_ability(")
 	var at1 := src.find("\nstatic func ", at0 + 1)
 	var chain: Array = []
@@ -201,7 +201,7 @@ func _s1_routes() -> void:
 		var call := Classes.companion_call(String(kind))
 		if call != null:
 			add.call(call.display_name, "companion_call(%s)" % kind, call)
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var parsed = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var rune_routes := 0
 	if parsed is Dictionary:
 		for rid in parsed:
@@ -320,7 +320,7 @@ func _s2_labels() -> void:
 	print("\n§2 — a hero card's name on an enemy ability is a named label collision")
 	var sites: Dictionary = Gate.definition_sites()
 	var enemy_names := {}
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var parsed = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	if parsed is Dictionary:
 		for kind in parsed:
 			var cfg = parsed[kind]

@@ -98,7 +98,7 @@ func _initialize() -> void:
 
 func _s1_data() -> void:
 	print("\n§1 — Deepening Hex: the payload, the field and the floor")
-	var raw: String = FileAccess.get_file_as_string("res://data/runes.json")
+	var raw: String = preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	var data: Dictionary = JSON.parse_string(raw) as Dictionary
 	ok(data != null and data.has("deepening_hex"),
 		"§1a: `deepening_hex` is not in the rune file — every arm below is vacuous")
@@ -122,7 +122,7 @@ func _s1_data() -> void:
 	ok(not stat.has("rune_hex_threshold"),
 		"§1a: the payload still writes the RETIRED `rune_hex_threshold`")
 	var usrc: String = Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	ok(usrc.contains("var rune_hex_deepen"),
 		"§1a: `rune_hex_deepen` is not declared on BattleUnit — the payload lands nowhere")
 	ok(not usrc.contains("var rune_hex_threshold"),
@@ -165,7 +165,7 @@ func _s1_data() -> void:
 	# relation is broken and the floor is answering a question nobody asked — so
 	# all three are asserted together, and the relation is asserted as one.
 	var bsrc: String = Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bsrc.contains("const RUIN_FLOOR := %d" % FLOOR),
 		"§1c: `RUIN_FLOOR` is not %d in the source" % FLOOR)
 	ok(bsrc.contains("const RUIN_THRESHOLD := %d" % BASE_THRESHOLD),
@@ -279,7 +279,7 @@ func _s1_driven() -> void:
 	# asserted on every step, and it is the arm that reds the day anything lowers
 	# the threshold onto the floor.
 	var steps: Array = [BASE_THRESHOLD]
-	var raw_r: String = FileAccess.get_file_as_string("res://data/runes.json")
+	var raw_r: String = preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	var runes_d: Dictionary = JSON.parse_string(raw_r) as Dictionary
 	for nd in Talents.TREE:
 		for v in _values_of_key((nd as Dictionary).get("payload", {}), "avatar_ruin"):
@@ -382,7 +382,7 @@ func _s1_driven() -> void:
 
 func _s2_data() -> void:
 	print("\n§2 — the Wide Watch retired, the Shared Mark authored")
-	var raw: String = FileAccess.get_file_as_string("res://data/runes.json")
+	var raw: String = preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	var data: Dictionary = JSON.parse_string(raw) as Dictionary
 	ok(data != null and data.has("wide_watch") and data.has("shared_mark"),
 		"§2a: one of the two entries is missing from the rune file")
@@ -444,11 +444,11 @@ func _s2_data() -> void:
 		"§2a: the retired entry lost its `RUNE_SHAPES` row — it reads as a lane-rule entry (check_et §1)")
 	# THE READ SITE, WHICH NO DATA SWEEP CAN SEE.
 	var bsrc: String = Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(bsrc.contains("attacker.rune_wide_watch > 0"),
 		"§2a: the Wide Watch's read site came out with its offer — a saved run holding it now pays NOTHING")
 	var usrc: String = Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/unit.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	ok(usrc.contains("var rune_wide_watch"),
 		"§2a: `rune_wide_watch` is no longer declared — the retired payload lands nowhere")
 
@@ -786,7 +786,7 @@ func _s2_driven() -> void:
 
 func _s3_the_collision() -> void:
 	print("\n§3 — the node the Wide Watch's retirement names, asked of the one tree")
-	var raw: String = FileAccess.get_file_as_string("res://data/runes.json")
+	var raw: String = preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	var runes: Dictionary = JSON.parse_string(raw) as Dictionary
 	var carriers: Array = []
 	for nd in Talents.TREE:

@@ -58,7 +58,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DU — THE COMPANION DAMAGE PATH READS TWO MORE TERMS")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 
 	_s5_corpus()
@@ -156,7 +156,7 @@ func _live(scene: Node) -> void:
 	# Cripple today; what matters is that the number is not zero, because a
 	# malus nothing applies is not an exploit.
 	var edata: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/enemies.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var crip_ab: Array = []
 	for kind in edata:
 		for ab in (edata[kind].get("abilities", []) as Array):
@@ -436,7 +436,7 @@ func _s5_corpus() -> void:
 # ── §6 — THE RULINGS ARE WRITTEN DOWN ───────────────────────────────────────
 func _s6_recorded() -> void:
 	print("\n§6 — the two rulings are recorded where a later batch will read them")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm != "", "CLAUDE.md is readable")
 	ok(cm.contains("A REPEATABLE DRAFT CARD IS A LEGITIMATE SHAPE WHEN IT IS PRICED ELSEWHERE"),
 		"CLAUDE.md does not carry DU §1's ruling")

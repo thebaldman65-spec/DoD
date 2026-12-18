@@ -169,7 +169,7 @@ static func line_blow(a: Dictionary, dot: Dictionary, atk: float, price: float) 
 # THE BREAK PRICE's TWO FIGURES, READ WHERE THEY STAND: {turn, dealt, turns, meter, meters, price}; -1 where one cannot be read.
 static func break_figures() -> Dictionary:
 	var out := {"turn": -1.0, "meter": -1.0, "price": -1.0, "meters": {}}
-	var lines := FileAccess.get_file_as_string(BREAK_CENSUS).split("\n", false)
+	var lines := preload("res://battle_source.gd").get_file_as_string(BREAK_CENSUS).split("\n", false)
 	if lines.is_empty():
 		return out
 	var head := String(lines[0]).split("\t")
@@ -242,7 +242,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -373,7 +373,7 @@ func _figure(m: float) -> int:
 func _s1a_the_population(s: Node) -> void:
 	print("\n§1a — the population, derived from the data: each move against its own basic")
 	var data: Dictionary = Enemies._load()
-	var dot: Dictionary = (s.get_script() as Script).get_script_constant_map().get("DOT_STATUSES", {})
+	var dot: Dictionary = preload("res://battle_source.gd").constant_map(s.get_script()).get("DOT_STATUSES", {})
 	ok(dot.has("burn") and dot.has("poison"), "§1a: the damage a Burn and a Poison tick could not be read off the battle")
 	var bf := break_figures()
 	var price := float(bf["price"])
@@ -489,7 +489,7 @@ func _s1a_the_population(s: Node) -> void:
 
 func _s1b_the_tick(s: Node) -> void:
 	print("\n§1b — a cooldown ticks in the enemy's own turns, and a move is back after exactly its cooldown of them")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(src.count("tick_cooldowns()") == 3, "§1b: battle.gd ticks a unit's cooldowns at %d sites, not the turn loop's three" % src.count("tick_cooldowns()"))
 	var loop := Gate.fn_body("scripts/battle.gd", "_run_battle", _cache)
 	ok(loop.contains("\t\tu.tick_statuses()\n\t\tu.tick_cooldowns()\n"), "§1b: the loop does not tick every unit's cooldowns at its own turn's start")
@@ -532,7 +532,7 @@ func _support_board(f: BattleUnit, others: Array) -> void:
 # A tree with no pool is left as it is.
 func _full_pool(s: Node) -> void:
 	if s.get("malice") != null:
-		s.set("malice", int((s.get_script() as Script).get_script_constant_map().get("MALICE_CAP", 0)))
+		s.set("malice", int(preload("res://battle_source.gd").constant_map(s.get_script()).get("MALICE_CAP", 0)))
 
 
 func _picks(s: Node, f: BattleUnit, name: String, n: int, ticks := -1) -> int:
@@ -627,7 +627,7 @@ func _s1c_the_selection(s: Node) -> void:
 # declares one of the unit's ticks ahead, a lost turn two (it declares before its own tick), re-validation none — held at source,
 # and the two that a break most plausibly moves driven: the declaration's default, and re-validation of an empty intent.
 func _s1c_the_callers(s: Node, f: BattleUnit, others: Array) -> void:
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var loop := Gate.fn_body("scripts/battle.gd", "_run_battle", _cache)
 	ok(loop.count("_declare_intent(u, 2)") == 2, "§1c: the stunned and the frozen turn do not declare two of the unit's ticks ahead")
 	ok(src.contains("func _declare_intent(u: BattleUnit, ticks_ahead := 1) -> void:"), "§1c: a declaration no longer reads one tick ahead by default")
@@ -711,7 +711,7 @@ func _s1d_every_kind_keeps_a_move(s: Node) -> void:
 
 func _s1e_the_plate(s: Node) -> void:
 	print("\n§1e — the plate: a cast lays the chip, each of its own turns counts it down, and it is gone when the move is back")
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var start := Gate.fn_body("scripts/unit.gd", "start_cooldown", _cache)
 	var tick := Gate.fn_body("scripts/unit.gd", "tick_cooldowns", _cache)
 	ok(start.contains("sync_cooldown_chip()") and tick.contains("sync_cooldown_chip()"), "§1e: the two doors that move a cooldown do not write the plate's chip")

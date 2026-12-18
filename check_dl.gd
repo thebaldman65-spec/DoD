@@ -67,7 +67,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DL — RALLYING SHOUT SHEDS PRESSURE ON THE BEAST TOO")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 	_collections(src)
 	_texts()
@@ -219,8 +219,8 @@ func _fed_a_hero(scene: Node, caster: BattleUnit) -> bool:
 # **THIS IS THE RULING**, and both halves are asserted: a batch that flattens the
 # card back to a single word has undone it, whichever word it picks.
 func _texts() -> void:
-	var cls := FileAccess.get_file_as_string("res://scripts/classes.gd")
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var cls := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(cls != "" and bat != "", "classes.gd and battle.gd are readable")
 	# BATCH LG — RE-POINTED to the card's new words (the Break meter, not *Pressure*; no pronoun).
 	ok(cls.contains("Raise the line: every ally's Break meter\\nfalls by 30"),
@@ -238,7 +238,7 @@ func _texts() -> void:
 	# the hero/ally block's bullet and IJ struck the heading to a line naming its
 	# record, so the needle is the bullet that binds — never the struck line.
 	# RE-POINTED AT JE: the law moved to the text standard, where a card is written.
-	var claude := FileAccess.get_file_as_string("res://docs/text-standard.html")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html")
 	ok(claude.contains("THE UNIT OF A RULING IS THE CLAUSE, NOT THE ABILITY"),
 		"the text standard no longer carries DL §1's standing rule")
 

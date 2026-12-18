@@ -146,7 +146,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -217,7 +217,7 @@ func _board() -> Node:
 
 
 func _const(s: Node, name: String) -> Variant:
-	return (s.get_script() as Script).get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(s.get_script()).get(name)
 
 
 func _const_f(s: Node, name: String) -> float:
@@ -392,7 +392,7 @@ func _s0_the_rulings() -> void:
 # C04: the shape — the spends are chosen by the declaration, bought by the body's own turn, and paid by their arms; no side's action.
 func _s1_the_shape(s: Node, free: bool) -> void:
 	print("\n§1 — the shape: a spend rides its body's declaration and is bought on its body's turn")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var payers: Array = []
 	var choosers: Array = []
 	var buyers: Array = []

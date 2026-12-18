@@ -444,7 +444,7 @@ func _s2f_the_words() -> void:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the rule recorded where the rules live")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.contains("NEVER A CARD'S OWN BOOKKEEPING"),
 		"§5: CLAUDE.md does not record that a carrier never carries a card's own bookkeeping")
 

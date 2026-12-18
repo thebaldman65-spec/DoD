@@ -121,7 +121,7 @@ func _esc(s: String) -> String:
 # Every line of a source file that is not a comment. See RETIRED.
 func _code_of(path: String) -> String:
 	var body := ""
-	for line in FileAccess.get_file_as_string(path).split("\n"):
+	for line in preload("res://battle_source.gd").get_file_as_string(path).split("\n"):
 		if not String(line).strip_edges().begins_with("#"):
 			body += line + "\n"
 	return body
@@ -308,7 +308,7 @@ func _s3_read_sites() -> void:
 func _s4_rune_coupling() -> void:
 	print("\n§4 — a re-pointed node must not leave a rune paying nothing")
 	var runes: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var wd: Dictionary = runes.get("whispering_dark", {})
 	ok(not wd.is_empty(), "the Rune of the Whispering Dark is gone")
 	var wd_stat: Dictionary = wd.get("payload", {}).get("stat", {})
@@ -358,7 +358,7 @@ func _s4_rune_coupling() -> void:
 func _s5_rune_grants() -> void:
 	print("\n§5 — the grants: DO's move resolved two duplications and created a state")
 	var runes: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var overlaps := 0
 	for rid in runes:
 		var pay: Dictionary = runes[rid].get("payload", {})
@@ -400,7 +400,7 @@ func _s5_rune_grants() -> void:
 # ---------------- §6 — THE STANDING RULE IS WRITTEN DOWN ----------------
 func _s6_recorded() -> void:
 	print("\n§6 — the rule is recorded where a later batch will read it")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.contains("A talent may not read a status the spec has no guaranteed way to apply"),
 		"CLAUDE.md does not carry the status half of the charter sentence")
 	ok(cm.contains("The ability rule and the status rule are the same rule"),

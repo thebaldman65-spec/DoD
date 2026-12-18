@@ -407,7 +407,7 @@ func _magnitudes() -> void:
 # ---------- §6 the counters are ADDITIVE at their read sites ----------
 
 func _additive_units() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# The magnitude lives in the payload; the read site applies no step.
 	var pairs := {
 		# BATCH EM — the rune half is summed at the site. Still a magnitude, and
@@ -556,8 +556,8 @@ func _learn_all() -> Dictionary:
 # ---------- §6 the rune audit ----------
 
 func _rune_audit() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var pool := {}
 	for rid in Runes.ids():
 		pool[rid] = Runes.config(rid)
@@ -698,7 +698,7 @@ func _rune_audit() -> void:
 # ---------- §7 the bot's rules, at the source ----------
 
 func _bot_policy_source() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("func _focus_mark"),
 		"BOT: the marksman's target is decided in ONE place")
 	ok(src.contains("target_foe = _focus_mark(u, target_foe)"),
@@ -735,7 +735,7 @@ func _exclusive_pairs() -> void:
 	# one tree is exclusive. That the dissolved pair COMPOSES to x2.0 is still
 	# driven live (`_live_crit_mult_pair`).
 	# ...and no prose list still claims the dissolved one.
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(not claude.contains("ss_exec_eye↔"),
 		"CLAUDE.md's exclusive-pair prose no longer lists ss_exec_eye as a fork")
 
@@ -743,12 +743,12 @@ func _exclusive_pairs() -> void:
 # ---------- §8 the documentation agrees with the code ----------
 
 func _docs() -> void:
-	var doc := FileAccess.get_file_as_string("res://docs/master.html")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(not doc.contains("cap rises from 100 to 150"),
 		"master.html no longer documents the Focus cap Deep Focus used to raise")
 	ok(not doc.contains("0&ndash;100 as Sharpshooter"),
 		"master.html no longer calls Focus a 0-100 meter")
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss.contains("no ceiling") or gloss.contains("NO ceiling"),
 		"the glossary's Focus entry says the meter has no ceiling")
 	ok(not gloss.contains("base cap 100"),
@@ -763,8 +763,8 @@ func _docs() -> void:
 # ---------- NEGATIVE CONTROLS, at the source ----------
 
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	# (1) Focus past the split still buying CHANCE — the whole of §1 undone,
 	# and it would look exactly like the old code working.
 	ok(not bsrc.contains("crit_chance += attacker.second_resource * 0.005"),

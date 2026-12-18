@@ -317,7 +317,7 @@ func _s3_the_record() -> void:
 			", ".join(PackedStringArray(slotted)), walked])
 	print("    [record] EG's disagreement, retired at HH §1: %d of the twelve disagree between `core_slots` and `protected_names`, by construction since GS §1" % disagree)
 	var rs := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var used := rs.find("func ability_slots_used")
 	ok(used >= 0, "§3: `ability_slots_used` is gone — the cap has moved")
 	var ubody := rs.substr(used, 220)
@@ -355,7 +355,7 @@ func _s3_the_record() -> void:
 			if not f.ends_with(".gd"):
 				continue
 			var src := Gate.strip_comments(
-				FileAccess.get_file_as_string("res://scripts/" + f))
+				preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 			if src.contains("protected_names("):
 				readers.append(f)
 	readers.sort()
@@ -418,7 +418,7 @@ func _s3_the_record() -> void:
 			enablers, enabler_lineages])
 	# REASON ONE: Heal is one of FIVE Mercy outlets, not Mercy's only outlet.
 	var bs := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var emp := bs.find("func _consume_empower")
 	ok(emp >= 0, "§3: `_consume_empower` is gone — the Mercy-outlet count is unmeasured")
 	var ebody := bs.substr(emp, 900)
@@ -483,7 +483,7 @@ func _s3_the_record() -> void:
 # what a gate would have to wade through rather than a count of today's bugs.
 func _s4_sweep_instrument() -> void:
 	print("\n§4 — the `master.html` sweep as a candidate instrument (REPORT ONLY)")
-	var doc := FileAccess.get_file_as_string("res://docs/master.html")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(doc != "", "§4: `master.html` is readable")
 	# Every ability display name in the game, so "does this claim name something
 	# the code knows about" can be asked at all.

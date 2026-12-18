@@ -102,11 +102,11 @@ func _code_only(src: String) -> String:
 
 
 func _battle_code() -> String:
-	return _code_only(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	return _code_only(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 
 
 func _classes_code() -> String:
-	return _code_only(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	return _code_only(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 
 
 # BATCH HB — the class kits holding a card, read through the kit's own door.
@@ -319,7 +319,7 @@ func _s4_retired() -> void:
 	# AND THE SUSPENSION COMMENT IS DELETED RATHER THAN UPDATED. Its two stated
 	# reasons — the acquisition channel and the Perfect — died at DO and CR, and
 	# a documented exception outliving its justifications reads as deliberate.
-	var craw := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var craw := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	ok(not craw.contains("REPORTED, NOT RE-TUNED: on every number this is a strictly worse"),
 		"the suspension comment is still in classes.gd — DR §2 deletes it, it does not update it")
 	# THE MECHANIC IT WAS NOT: four Chilled stacks still flash-freeze, which is
@@ -498,7 +498,7 @@ func _s7_names_and_total() -> void:
 # ---------------- §8 — THE FRAMEWORK IS WRITTEN DOWN ----------------
 func _s8_recorded() -> void:
 	print("\n§8 — the framework and the trap are recorded where a later batch reads them")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# BATCH GK — THE DEFINITION WAS REWRITTEN BY THE CHARTER: an engine is a rule
 	# a hero holds as a rune now, not a spec's own currency.
 	ok(cm.contains("An ENGINE is a rule that changes how a hero fights"),

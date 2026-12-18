@@ -162,7 +162,7 @@ func _run() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 # `_node(id)` read a node out of the Devout's tree; it went with the six checks

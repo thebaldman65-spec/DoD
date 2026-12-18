@@ -163,7 +163,7 @@ func _initialize() -> void:
 	print("check_em — the runes are off the talent tree")
 	var node_fields := _node_stat_fields()
 	var runes: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	_s1_charter(node_fields, runes)
 	_s2_read_beside(node_fields, runes)
 	_s3_types(runes)
@@ -541,7 +541,7 @@ func _read_beside_count(bare: String) -> int:
 # a string literal survives and a comment naming a field cannot be read as a
 # read site (DO's scar — prose recording a removal necessarily names it).
 func _code_of(path: String) -> String:
-	var raw := FileAccess.get_file_as_string(path)
+	var raw := preload("res://battle_source.gd").get_file_as_string(path)
 	var out := ""
 	for line in raw.split("\n"):
 		var quote := ""

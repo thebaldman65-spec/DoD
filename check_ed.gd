@@ -63,7 +63,7 @@ func ok(cond: bool, msg: String) -> void:
 func _load(path: String) -> void:
 	if _raw.has(path):
 		return
-	var txt := FileAccess.get_file_as_string("res://" + path)
+	var txt := preload("res://battle_source.gd").get_file_as_string("res://" + path)
 	_raw[path] = txt
 	_stripped[path] = _strip_comments(txt) if path.ends_with(".gd") else txt
 
@@ -278,7 +278,9 @@ func _s2_completeness(man: Dictionary) -> void:
 
 	var calls := "|".join(CALL_PARTS)
 	var lit := "\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'"
-	var re_hold := RegEx.create_from_string("var\\s+(\\w+)\\s*:?=\\s*[^\\n]*\"res://[^\"]*\"")
+	# BATCH LR: `battle_source.gd` is the door a read goes through, not a file a holder holds — the generator's RES skips
+	# it the same way — so a `var` that reads a path through the door is a holder only if it names a path of its own.
+	var re_hold := RegEx.create_from_string("var\\s+(\\w+)\\s*:?=\\s*[^\\n]*\"res://(?!battle_source\\.gd\")[^\"]*\"")
 	var re_inline := RegEx.create_from_string(
 		"(?:get_file_as_string|_src|_read)\\s*\\(\\s*\"res://[^\"]*\"\\s*\\)"
 		+ "(?:\\s*\\.\\s*\\w+\\s*\\([^()]*\\))*\\s*\\.\\s*(?:" + calls + ")\\s*\\(\\s*(" + lit + ")")
@@ -295,7 +297,7 @@ func _s2_completeness(man: Dictionary) -> void:
 	var seen := 0
 	var missing := []
 	for f in names:
-		var body := _strip_comments(FileAccess.get_file_as_string("res://" + f))
+		var body := _strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f))
 		# HOLDERS ARE SCOPED PER FUNCTION, THE WAY THE GENERATOR SCOPES THEM. A
 		# file-scoped sweep binds `src` in one function and then reads every
 		# `src.contains(...)` in the file as a pin into THAT file — `src` is
@@ -383,7 +385,7 @@ func _s4_discrimination() -> void:
 
 func _initialize() -> void:
 	print("check_ed — THE SOURCE-PIN MANIFEST, ENFORCED")
-	var man = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	var man = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(MANIFEST))
 	if typeof(man) != TYPE_DICTIONARY:
 		printerr("check_ed: pin-manifest.json did not parse")
 		quit(1)

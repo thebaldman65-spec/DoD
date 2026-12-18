@@ -131,7 +131,7 @@ func _ready_to_cast(u: BattleUnit) -> void:
 
 
 func _k(s: Node, n: String) -> float:
-	var m: Dictionary = (s.get_script() as Script).get_script_constant_map()
+	var m: Dictionary = preload("res://battle_source.gd").constant_map(s.get_script())
 	return float(m.get(n, -1.0))
 
 
@@ -167,7 +167,7 @@ func _s1_heal() -> void:
 	var s: Node = await Gate.spawn(self, NO_LINEAGE, {"deterministic": true, "party": over})
 	ok(is_equal_approx(_k(s, "HEAL_PCT"), 0.20), "§1: Heal heals 20%% of the Cleric's maximum (%s)" % str(_k(s, "HEAL_PCT")))
 	ok(is_equal_approx(_k(s, "HEAL_PERFECT_PCT"), 0.26), "§1: Heal's Perfect heals 26%% (%s)" % str(_k(s, "HEAL_PERFECT_PCT")))
-	var cmap: Dictionary = (s.get_script() as Script).get_script_constant_map()
+	var cmap: Dictionary = preload("res://battle_source.gd").constant_map(s.get_script())
 	ok(not cmap.has("MINISTRATION_PCT") and not cmap.has("MINISTRATION_PERFECT_PCT"),
 		"§1: no constant still carries the reserved name Ministration")
 	var heal: Ability = Classes.pool_ability("Heal")
@@ -212,7 +212,7 @@ func _s1_heal() -> void:
 
 func _s2_bot_picks() -> void:
 	print("\n§2 — the bot's Cleric picks follow their cards")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(_fn_body(src, "_bot_class_kit_pick").contains("_bot_kit_card(u, \"Heal\")"),
 		"§2: the kit branch asks for Heal")
 	ok(_fn_body(src, "_autoplay_pick_kit").contains("_find_ability(u, \"Greater Heal\")")
@@ -356,7 +356,7 @@ func _s4_s5_volley_and_overdraw() -> void:
 			and is_equal_approx(float(s._overdraw_preview_delay(H, qs)), 4.0),
 		"§5: the turn bar adds what the cast will, clamped per card")
 	s.set("overdraw_armed", 0)
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(_fn_body(bsrc, "_rebuild_turn_bar").contains("_overdraw_preview_delay(preview_unit, preview_ability)"),
 		"§5: the turn bar's preview asks the same clamp the cast pays")
 	_reset_foe(e0)
@@ -484,7 +484,7 @@ func _passage(src: String, head: String, tail: String) -> String:
 func _s8_masters_figures() -> void:
 	print("\n§8 — master.html's figures for the two new cores and the two new runes, read against their constants")
 	const WORDS := ["no", "one", "two", "three", "four", "five", "six"]
-	var page := FileAccess.get_file_as_string("res://docs/master.html")
+	var page := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var vo := _passage(page, "<li><b>Volley</b> (Hunter):", "</li>")
 	var am := _passage(page, "<li><b>Ambusher</b> (Hunter):", "</li>")
 	var cf := _passage(page, "<b>Common Foe</b> &mdash;", "<b>Pounce</b>")

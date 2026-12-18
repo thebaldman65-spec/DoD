@@ -96,7 +96,7 @@ func _run() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 # BATCH FX — THE PAYLOADS THE RETIRED NODES CARRIED. FX deleted the twelve spec
@@ -194,7 +194,7 @@ func _the_spec() -> void:
 		"§1: and the old clause is gone from the text, not merely reworded")
 	ok(ab.perfect_id == "", "§1: it carries no magnitude perfect_id")
 	var battle_script: GDScript = load("res://scripts/battle.gd")
-	var cmap := battle_script.get_script_constant_map()
+	var cmap := preload("res://battle_source.gd").constant_map(battle_script)
 	ok(int(cmap["DEADFALL_CHARGES"]) == 3, "§1: three springs from one cast")
 	ok(int(cmap["DEADFALL_DORMANCY"]) == 2, "§1: two turns dormant between them")
 	ok(abs(float(cmap["DEADFALL_SPRING_PCT"]) - 0.20) < 0.0001,

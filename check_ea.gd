@@ -71,7 +71,7 @@ func _initialize() -> void:
 # that has changed underneath it.
 func _s0_premises() -> void:
 	print("\n§0 — the premises the fallback rests on")
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	ok(rs != "", "§0: run_state.gd is readable")
 	# (1) THE BOSS POOL IS STILL THE FIRST THING THE AWARD REACHES FOR. The
 	# fallback is a SECOND draw, not a replacement — if this inverts, every
@@ -148,7 +148,7 @@ func _s0_premises() -> void:
 	ok(not fbody.contains("draft_refused"),
 		"§0: the fallback now filters on the no-return ledger — that is the defect the chain exists to close")
 	# (3) THE SILENT ARM IS GONE FROM THE VICTORY CARD'S LOOP.
-	var bs := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bs := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bs.contains("func _award_ability_picks() -> Array:"),
 		"§0: `_award_ability_picks` is gone — §2 is driving a loop that moved")
 	# BATCH GF — RE-POINTED, NOT DELETED. The card said a hero may choose one
@@ -230,7 +230,7 @@ func _s1_depth() -> void:
 	var granted_by_class := {}
 	var granting := 0
 	var parsed = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var rune_rows: Array = []
 	if parsed is Dictionary:
 		for k in parsed:
@@ -570,7 +570,7 @@ func _s3_no_batch_code_pins() -> void:
 	var readers := 0
 	for f2 in files:
 		var src := Gate.strip_comments(
-			FileAccess.get_file_as_string("res://" + f2))
+			preload("res://battle_source.gd").get_file_as_string("res://" + f2))
 		var names: Array = []
 		for m in assign.search_all(src):
 			var nm := m.get_string(1)

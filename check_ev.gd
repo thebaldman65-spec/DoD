@@ -60,7 +60,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH EV — A CONVERTED STACK NEVER PAYS NOTHING")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 	_s0_source(src)
 

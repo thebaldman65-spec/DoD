@@ -413,7 +413,7 @@ func _synergy_rule() -> void:
 	# BT/BU/BV with a reason: this tranche's nine are INTERLEAVED with BP's six
 	# (each spec's tranche-2 entries sit directly under its tranche-1 ones), so
 	# there is no single contiguous BW region to slice.
-	var src := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	for n in NINE:
 		var at := src.find('"%s":\n' % n)
 		if at <= 0:
@@ -531,7 +531,7 @@ func _names() -> void:
 				n, node_names.get(n, "")])
 	# AND AGAINST EVERY LIVE STATUS LABEL, so two chips can never read the same
 	# word (BT's Hoarfrost rule).
-	var battle_src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for n in NINE:
 		ok(not battle_src.contains('["%s", "' % n)
 			or n in ["Berserk", "Battle Poise", "Blood Debt", "Vendetta",
@@ -554,7 +554,7 @@ func _status_registry() -> void:
 	for id in ["blood_debt", "vendetta"]:
 		ok(not BattleUnit.DEBUFF_IDS.has(id),
 			"`%s` is a MARK and is not in DEBUFF_IDS" % id)
-	var battle_src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var battle_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var dn_at := battle_src.find("const DISPEL_NEVER")
 	ok(dn_at > 0, "DISPEL_NEVER exists")
 	# RE-POINTED BY BATCH CH, AND THE CHECK IS STRICTLY BETTER FOR IT. This read
@@ -602,7 +602,7 @@ func _unit_state() -> void:
 
 
 func _source_rules() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# COMMENTS ARE STRIPPED FIRST (BS's rule): this batch's own comments name the
 	# things it forbids on purpose, and a bare `contains` would fail against
 	# working code and invite a later author to "fix" it by deleting the line
@@ -741,10 +741,13 @@ func _source_rules() -> void:
 	# BERSERK COUNTS HITS. The gate is the hit loop, not the cast — asserted by
 	# position, because a version that doubled `total_hits` outside the loop
 	# would still read as working on a single-target ability.
-	var at_bk := code.find("attacker.berserk_strikes > 0")
+	# BATCH LR: the battle script is eleven files, so the first occurrence in its text is no longer the one in
+	# `_resolve`; the needle is read inside the function it was about, through the source door.
+	var rcode := _strip_comments(preload("res://battle_source.gd").function_text("_resolve"))
+	var at_bk := rcode.find("attacker.berserk_strikes > 0")
 	ok(at_bk > 0, "the Berserk doubling hook exists")
-	var bk_body := Gate.block(code, at_bk)
-	ok(Gate.within(code, at_bk, bk_body), "the Berserk slice ends inside the doubling block")
+	var bk_body := Gate.block(rcode, at_bk)
+	ok(Gate.within(rcode, at_bk, bk_body), "the Berserk slice ends inside the doubling block")
 	ok(bk_body.contains("mini(total_hits, attacker.berserk_strikes)"),
 		"it spends one charge PER HIT, capped by what he is holding")
 	ok(bk_body.contains("bk_expanded"),
@@ -762,7 +765,7 @@ func _strip_comments(src: String) -> String:
 
 
 func _docs() -> void:
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# RE-POINTED BY BATCH CN, to the durable shape Batch CK gave this same gate in
 	# test_batch_br. It read `master.contains("Batch C?")`, a stamp assertion that
 	# has to be hand-bumped every batch — **A CHECK THAT MUST BE EDITED EVERY BATCH
@@ -808,13 +811,13 @@ func _docs() -> void:
 	# moves this with it. See test_batch_bn for the full reasoning and the one
 	# consequence — this suite now depends on a file that is NOT IN VERSION CONTROL
 	# and FAILS LOUDLY without it, which is correct.
-	var live_log := FileAccess.get_file_as_string("res://docs/changelog.html")
+	var live_log := preload("res://battle_source.gd").get_file_as_string("res://docs/changelog.html")
 	var arch_mark := live_log.find("/changelog-archive.html</code>")
 	ok(arch_mark > 0, "the live changelog names the archive's full path")
 	var arch_open := live_log.rfind("<code>", arch_mark) + 6
 	var arch_path := live_log.substr(arch_open,
 		arch_mark + "/changelog-archive.html".length() - arch_open)
-	var chlog := FileAccess.get_file_as_string(arch_path)
+	var chlog := preload("res://battle_source.gd").get_file_as_string(arch_path)
 	ok(chlog.length() > 100000,
 		"the archive opens at %s (%d chars)" % [arch_path, chlog.length()])
 	ok(not live_log.contains("<h2>2026-08-14 &mdash; Batch BW"),
@@ -824,7 +827,7 @@ func _docs() -> void:
 	# THE GLOSSARY OWES THE STANCE GATE AN ENTRY: "requires Aggressive" is a rule
 	# the game has never had before, and a player meeting a greyed-out card needs
 	# to know why.
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(gloss.to_lower().contains("stance-gated")
 		or gloss.to_lower().contains("stance gate"),
 		"the glossary explains a stance-gated ability")

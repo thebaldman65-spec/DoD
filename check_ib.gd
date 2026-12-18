@@ -543,7 +543,7 @@ func _s1e_once_an_arrival() -> void:
 # ── §1f — IT NEVER COVERS ANOTHER CHOICE ─────────────────────────────────────
 func _s1f_never_covers() -> void:
 	print("\n§1f — after the map is drawn, never over an open overlay, never over the framing card")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	var ready_at := src.find("func _ready() -> void:")
 	var body := src.substr(ready_at, src.find("\nfunc ", ready_at + 10) - ready_at) if ready_at >= 0 else ""
 	ok(body.find("_draw_screen()") >= 0 and body.find("_begin_arrival()") > body.find("_draw_screen()"),
@@ -661,7 +661,7 @@ func _s1g_the_mark() -> void:
 		"§1g: the premise — both drafts dismissed")
 	# BATCH LJ §3 — the ✦ mark is the card's *✦ n held, not worn* line (a Label at the card's row under the slots), and
 	# the pick's mark is *◆ Choose — n waiting*: each read off its own meta, its card by where it is drawn.
-	var consts: Dictionary = mp.get_script().get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(mp.get_script())
 	var marks := {}
 	for n in _with_meta(mp, "held_marker"):
 		var at := int(floor(((n as Control).position.y - float(consts["CARD_Y"])) / float(consts["CARD_STEP"])))

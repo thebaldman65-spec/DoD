@@ -16,6 +16,19 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-17 &mdash; Batch LR: THE BATTLE SCRIPT IN ELEVEN FILES</h2>
+<p><b>Nothing in the game changed.</b> <code>scripts/battle.gd</code> had grown to 35,739 lines and 633 functions in one file.
+At the designer's yes on the shape (17 December), it is eleven files of one chain, each holding one subject: the base
+(every constant and variable, the ledgers, the reports), the warband, the rules hooks, the display, the statuses, the
+strike, the cast, the bot, the end of a fight, the menus, and the scene the battle attaches. No line inside a function
+moved, and every function is written once.</p>
+<p><b>How it was checked.</b> Seeded whole-run sims of the old file and the new eleven, across all twelve lineages and the
+three rungs, printed the same combat logs line for line (five runs, 35,978 lines). Every gate and suite reads the battle
+script through one new door, <code>battle_source.gd</code>, which joins the eleven; a new gate, <code>check_lr</code>, holds the
+chain, one home for every constant, one definition a function and the door. The gates whose reads had assumed one file
+were re-pointed at the functions they meant.</p>
+<p><b>Also.</b> <code>save-backups/</code> is ignored by git now (its own commit, <code>1894a76</code>).</p>
+
 <h2>2026-12-14 &mdash; Batch LQ: KEYWORDS &mdash; BLEED BOLD AND RED</h2>
 <p><b>The word is the tip now, not a sentence.</b> The designer asked that cards and runes stop spelling out which hero they
 work with: wherever the word Bleed appears in an ability's or a rune's text, it is drawn <b>bold and red</b>, so a card that

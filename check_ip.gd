@@ -91,7 +91,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -158,7 +158,7 @@ func _s1a_the_dark_removed() -> void:
 		if not String(df).ends_with(".json"):
 			continue
 		read += 1
-		var dsrc := FileAccess.get_file_as_string("res://data/" + String(df))
+		var dsrc := preload("res://battle_source.gd").get_file_as_string("res://data/" + String(df))
 		for w2 in DARK_WORDS:
 			if dsrc.contains(String(w2)):
 				left.append("%s in data/%s" % [w2, df])
@@ -270,7 +270,7 @@ func _s1b_the_cut() -> void:
 	# together). `master.html`'s ladder says how many bargains Ruin alone deals, in the band's own number; the glossary's two
 	# entries say it with no number, a count no constant holds being a count no text should type.
 	var words := ["none", "one", "two", "three", "four", "five", "six"]
-	var mh := FileAccess.get_file_as_string("res://docs/master.html")
+	var mh := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var said := "%s bargains no other rung deals" % words[mini(gb.size(), 6)]
 	ok(mh.contains(said), "§1b: `master.html`'s ladder does not say '%s' — Ruin's gamble band holds %d" % [said, gb.size()])
 	var bad_g: Array = []
@@ -411,9 +411,9 @@ func _s2_the_potion() -> void:
 
 func _s0_rulings() -> void:
 	print("\n§0 — the rulings recorded where they bind")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var dn := FileAccess.get_file_as_string("res://docs/design-notes.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var dn := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	# RE-POINTED AT JB §0.2: IP's rule was replaced where it stood; the rule that replaced it is the one held once.
 	ok(cm.count("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE") == 1, "§0.2: `CLAUDE.md` does not state what costs the party once")
 	ok(not ir.contains("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE"), "§0.2: the rule stands in the instrument rules too")
@@ -439,7 +439,7 @@ func _s0_rulings() -> void:
 
 func _s7_the_archive() -> void:
 	print("\n§7 — the archive's newest cut stands at its top")
-	var arch := FileAccess.get_file_as_string("res://DoD-archive/state-archive.md")
+	var arch := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md")
 	var codes: Array = []
 	var rx := RegEx.new()
 	rx.compile("(?m)^## ARCHIVED AT ([A-Z]{2})")

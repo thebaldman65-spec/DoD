@@ -83,7 +83,7 @@ func _initialize() -> void:
 	if String(_run.save_path) == String(_run.SAVE_PATH):
 		_g.report(self)
 		return
-	_data = JSON.parse_string(FileAccess.get_file_as_string(ENEMIES_JSON))
+	_data = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(ENEMIES_JSON))
 	_fresh_meta()
 	_s1_kinds()
 	_s2_rosters()
@@ -358,7 +358,7 @@ func _s3_fight() -> void:
 
 func _s4_record() -> void:
 	print("\n§4 — the record: CLAUDE.md's zone block names each zone's own elite and the Barrow's mender")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(ZONE_BLOCK)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""

@@ -155,7 +155,7 @@ func _cleanup() -> void:
 
 
 func _on_disk() -> Dictionary:
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(SCRATCH))
+	var raw: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(SCRATCH))
 	return raw if raw is Dictionary else {}
 
 
@@ -343,7 +343,7 @@ func _s2_gates_and_ledger() -> void:
 			Profile.talent_points_available("warrior"), earned])
 	# ── THE HANDOFF READS THE CLASS. Run is an autoload and does not resolve
 	# under --script, so the one line is read off the source.
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	# BATCH GK — keyed to `member["key"]`: the class, with no spec in the way.
 	ok(rs.contains("Profile.worn_talents(key)"),
 		"§2: the run handoff does not read the CLASS's worn cells")
@@ -765,7 +765,7 @@ func _drive(scene: Node, fields: Dictionary) -> void:
 	scene._apply_status(mage, "dazed", 3)
 	var pool: Array = scene._hero_side().filter(func(h): return scene._status_count(h) > 0)
 	var washed: String = mage.dispel_one_debuff() if pool.has(mage) else ""
-	var up := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var up := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var gi := up.find("u.field_medic > 0")
 	var guard := up.substr(up.rfind("\n", gi), up.find("\n", gi) - up.rfind("\n", gi)) if gi >= 0 else ""
 	ok(pool.has(mage) and washed != "" and gi >= 0 and not guard.contains("passive_id")
@@ -1098,7 +1098,7 @@ func _node_reads(x: Variant) -> int:
 
 func _s5_nothing_reads_a_node() -> void:
 	print("\n§5 — nothing reads a node but the tree's own door")
-	var runes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var runes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var conds := 0
 	var reads := 0
 	for rid in runes:
@@ -1115,7 +1115,7 @@ func _s5_nothing_reads_a_node() -> void:
 		files += 1
 		if String(f) == "talents.gd":
 			continue
-		var code := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var code := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		if code.contains("has_node("):
 			callers.append(String(f))
 	ok(callers.is_empty(), "§5: `has_node(` is called outside the tree's own file: %s" % str(callers))

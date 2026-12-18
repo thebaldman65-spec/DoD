@@ -282,7 +282,7 @@ func _blow(s: Node, atk: BattleUnit, victim: BattleUnit, sd: int) -> int:
 
 func _s1_the_ceiling() -> void:
 	print("\n§1 — the ceiling: the ruling beside the figure")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.length() > 100000, "§1: CLAUDE.md read back %d chars" % cm.length())
 	var head := cm.find("## THIS FILE IS MEASURED IN KiB, AND THE CEILING IS ")
 	var next := cm.find("\n## ", head + 10)
@@ -355,7 +355,7 @@ func _s2a_forbearance() -> void:
 			if not (fn.ends_with(".gd") or fn.ends_with(".json")):
 				continue
 			files += 1
-			var body := FileAccess.get_file_as_string(path)
+			var body := preload("res://battle_source.gd").get_file_as_string(path)
 			if fn.ends_with(".gd"):
 				body = Gate.strip_comments(body)
 			var n2 := body.to_lower().count("forbear")
@@ -437,7 +437,7 @@ func _label_with(n: Node, text: String) -> Control:
 
 func _s2b_the_empty_pouch() -> void:
 	print("\n§2b — the pouch's empty line, on the real screen")
-	var ms := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+	var ms := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	ok(ms.contains("\"%s\"" % POUCH_EMPTY), "§2b: map_screen.gd does not carry the ruled line")
 	ok(not ms.contains("Core runes come with"), "§2b: map_screen.gd still carries HL's line")
 	# THE MAGE HOLDS NO CORE RUNE AND THE BAG HOLDS NONE: the line is drawn.
@@ -501,7 +501,7 @@ func _s2c_the_markers() -> void:
 	ok(Array(row["enablers"]) == ["Guard Change"], "§2c: the Stances bring %s" % [row["enablers"]])
 	ok(String(row["why"]).contains("ruled at HN §2") and not String(row["why"]).contains("PROPOSED"),
 		"§2c: Guard Change's row still reads as proposed: %s" % row["why"])
-	var cls := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/classes.gd"))
+	var cls := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd"))
 	ok(cls.contains("Guard Change is the unconditional swap (found in play at HL §1, ruled at HN §2)"),
 		"§2c: classes.gd's row does not carry the ruling")
 
@@ -524,7 +524,7 @@ func _unit_props() -> Dictionary:
 # their `also` halves), the one tree, and the generated family.
 func _authored_fields() -> Array:
 	var out: Array = []
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var data: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var stack: Array = []
 	for id in (data as Dictionary):
 		stack.append(((data as Dictionary)[id] as Dictionary).get("payload", {}))
@@ -742,7 +742,7 @@ func _s3a_stat_fields() -> void:
 		if ks < regen_w.size():
 			regen_up.append(int(regen_w[ks]) - int(d_o._mana_regen(u9)))
 		ks += 1
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	# The drip's own guard is the nearest one ABOVE the drip, never the first in the
 	# file — `resource_name == "Mana"` is asked in dozens of places.
 	var regen_at := bs.find("u.resource = mini(u.resource + _mana_regen(u), u.max_resource)")
@@ -906,7 +906,7 @@ func _s3_the_file_and_the_table() -> void:
 	# fixtures themselves — by id and by the name every one of them wears.
 	var authored := 0
 	var leaked: Array = []
-	var file_data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var file_data: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	for id in (file_data as Dictionary):
 		var fe: Dictionary = (file_data as Dictionary)[id]
 		if String(fe.get("scope", "")) == "party":
@@ -927,7 +927,7 @@ func _s3_the_file_and_the_table() -> void:
 
 func _s4_ordination() -> void:
 	print("\n§4 — Ordination's comment names the threshold")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var anchor := "\n\t\t\"ordination\":\n"
 	ok(bsrc.count(anchor) == 1, "§4: Ordination's arm is written %d times" % bsrc.count(anchor))
 	var at := bsrc.find(anchor)

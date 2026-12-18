@@ -585,7 +585,7 @@ func _ability_nodes() -> void:
 	if phoenix != null:
 		ok(not phoenix.description.contains("Empower"),
 			"Phoenix Rebirth's text no longer promises Empower")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(not src.contains('_apply_status(attacker, "empower", 3)'),
 		"the phoenix special no longer applies the Empower status")
 
@@ -639,7 +639,7 @@ func _kit() -> void:
 			"...and its text states the new 250%% (%s)" % det.description)
 	# THE MULTIPLIER ITSELF, at its read site — a description saying 250% over
 	# code saying 150% is exactly the drift this batch exists to correct.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("(2.5 + 0.75 * attacker.focused_flame)"),
 		"Detonation's Burn bonus reads 250%, +75 points from Focused Flame")
 	ok(not src.contains("* 1.5 \\\n"), "the old 150% multiplier is gone")
@@ -790,7 +790,7 @@ func _no_defence() -> void:
 			"Immolate mitigates now (%s)" % imm.description)
 		ok(not imm.description.to_lower().contains("drain"),
 			"...and names no drain (%s)" % imm.description)
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(not src.contains("Flame Shield: the fire barrier"),
 		"the 50%-less-damage branch is still deleted, not left unreachable")
 
@@ -798,7 +798,7 @@ func _no_defence() -> void:
 # ---------- §4: the rune audit, as a fact rather than a note ----------
 
 func _rune_audit() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var stat_fields := {}
 	for n in _tree():
 		for f in n["payload"].get("stat", {}):
@@ -1005,14 +1005,14 @@ func _live_no_bill() -> void:
 	# RETURNING ZERO. A drain that returns 0 is a drain a later batch revives by
 	# flipping a constant; a drain that does not exist has to be re-authored,
 	# which is a decision somebody makes on purpose.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for gone in ["func _overburn_drain", "func _overburn_tick",
 			"func _drain_burn_turns", "func _overburn_capped"]:
 		ok(not src.contains(gone), "%s is DELETED, not zeroed" % gone)
 	ok(src.count("_overburn_tick(u)") == 0, "...and _player_turn no longer calls it")
 	ok(not src.contains("var turns := _drain_burn_turns()"),
 		"the second denominator is gone with it")
-	var unit_src := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(not unit_src.contains("var ember_debt := false"),
 		"BattleUnit.ember_debt went with the exemption it served")
 	# THE LIVE HALF: a real Pyromancer, a real turn start, a heavy field.
@@ -1059,7 +1059,7 @@ func _live_refund() -> void:
 	# Clause 3: ONE rule, ONE implementation. Detonation and Wildfire both go
 	# through _overburn_refund, so the assertion is that the SAME helper pays
 	# both — not that each ability happens to refund.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.count("func _overburn_refund") == 1,
 		"the refund has exactly one implementation")
 	# RE-POINTED IN PLACE A SECOND TIME BY BATCH BS §4, 3 -> 4, AND THAT IS THE
@@ -1327,7 +1327,7 @@ func _live_kit_nodes() -> void:
 		if blast != null:
 			ok(blast.damage == 55, "Pyroblast hits for 55% of Attack")
 			ok(is_equal_approx(blast.delay, 6.0), "...and arrives 6.0 down the bar")
-			var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+			var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 			ok(src.contains('ab.display_name == "Pyroblast" and strike_target.has_status("burn")'),
 				"its +50% reads the target's Burn at the damage site")
 	pb.queue_free()

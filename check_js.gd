@@ -227,7 +227,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -318,7 +318,7 @@ func _band(m: float) -> int:
 func _dot(s: Node) -> Dictionary:
 	if s == null:
 		return (load("res://scripts/battle.gd") as Script).get_script_constant_map().get("DOT_STATUSES", {})
-	return (s.get_script() as Script).get_script_constant_map().get("DOT_STATUSES", {})
+	return preload("res://battle_source.gd").constant_map(s.get_script()).get("DOT_STATUSES", {})
 
 
 # ── §0 — THE RECORD ───────────────────────────────────────────────────────────
@@ -820,7 +820,7 @@ func _zones_js(k: String, kd: Dictionary) -> Array:
 # BATCH JX §1 — THE POOLS AS THE RUN HOLDS THEM NOW: every stage draws among every zone of `ZONE_ORDER`, and a sim's flag holds the
 # order's first three — so a stage's pool is the whole order, the zone the flag holds there first.
 func _jx_pools() -> Array:
-	var order: Array = (_run.get_script() as Script).get_script_constant_map().get("ZONE_ORDER", [])
+	var order: Array = preload("res://battle_source.gd").constant_map(_run.get_script()).get("ZONE_ORDER", [])
 	var out: Array = []
 	for st in int(_run.SLOT_COUNT):
 		var p: Array = [order[st]] if st < order.size() else []

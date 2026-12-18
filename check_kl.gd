@@ -76,7 +76,7 @@ func _initialize() -> void:
 	if String(_run.save_path) == String(_run.SAVE_PATH):
 		_g.report(self)
 		return
-	_data = JSON.parse_string(FileAccess.get_file_as_string(ENEMIES_JSON))
+	_data = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(ENEMIES_JSON))
 	_fresh_meta()
 	_s1_data()
 	await _s2_tribute()

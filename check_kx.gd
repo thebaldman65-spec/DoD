@@ -216,8 +216,8 @@ func _s1_data() -> void:
 	print("    the floor: %d deep (%d%% a step)" % [fl, int(round(BattleUnit.SUNDER_STEP * 100))])
 	ok(fl >= 1 and BattleUnit.SUNDER_STEP * fl >= 1.0 and BattleUnit.SUNDER_STEP * (fl - 1) < 1.0,
 		"§1: the floor (%d) is not the first depth that leaves no armor" % fl)
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var unit := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var unit := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(unit.contains("return ceili(1.0 / SUNDER_STEP)"), "§1: the floor is not read off Sunder's own figure")
 	ok(Glossary.entry("status_marrowfire").size() > 0 and String(Glossary.entry("status_marrowfire").get("term", "")) == "Marrowfire",
 		"§1: the glossary has no Marrowfire at the id its chip reads")
@@ -286,7 +286,7 @@ func _s2_forms() -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		read_n += 1
-		for ln2 in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for ln2 in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			var code := String(ln2).split("#")[0]
 			if code.contains("add_status(\"sunder\"") or code.contains("add_status('sunder'"):
 				around.append("%s: %s" % [f, code.strip_edges()])
@@ -350,7 +350,7 @@ func _s3_the_fire_eats_the_armor() -> void:
 	_lay(scene, e, "sunder", war, 9)
 	ok(e.sunder_depth() == BattleUnit.sunder_floor_depth() and _ids(e).count("marrowfire") == 1 and is_zero_approx(e.effective_armor()),
 		"§3: a Sunder laid again made the Marrowfire's shallower, or a second chip (%d deep, %s)" % [e.sunder_depth(), _ids(e)])
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(bat.contains("if rb_to > rb_depth:"), "§3: Rending Blows no longer deepens only where the depth would rise")
 	# THE OTHER MAKER: the Mage's Burn completing it makes the Mage its maker — his turn deepens it, the Warrior's does not.
 	var e2: BattleUnit = foes[1]
@@ -419,7 +419,7 @@ func _s4_no_maker() -> void:
 	print("    its maker standing, the bearer's pass: %d deep; fallen: %d deep" % [standing, fallen])
 	ok(standing == 1 and fallen == 1 + DESIGN_STEPS, "§4: with its maker fallen the bearer's pass did not take the step (%d, then %d)" % [standing, fallen])
 	# THE REACH ON HEROES TODAY (the blocks' reader's H3; KX's reading 3, TO WATCH IN PLAY): which enemies lay each half on a hero.
-	var en: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var en: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var both: Array = []
 	for kind in en:
 		var lays := {}
@@ -548,7 +548,7 @@ func _s7_the_label() -> void:
 		pop.append(["ability", (ab as Ability).display_name])
 	for n in Talents.tree():
 		pop.append(["node", String((n as Dictionary).get("name", ""))])
-	var foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	for kind in foes:
 		pop.append(["enemy", String((foes[kind] as Dictionary).get("unit_name", ""))])
 		for fa in (foes[kind] as Dictionary).get("abilities", []):
@@ -632,11 +632,11 @@ func _flat(t: String) -> String:
 
 func _s8_record() -> void:
 	print("\n§8 — the documents say Marrowfire is built, and the designed ones are not")
-	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
+	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
 	# BATCH KY — four are in the game since Foxglove; the row is still Marrowfire's.
 	ok(master.contains("<tr><td>Marrowfire</td>") and master.contains("are in the game"),
 		"§8: master.html has no Marrowfire row, or its conjunction block does not say which are in the game")
-	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	# BATCH KY — Contagion's re-cut is built as Foxglove, so the one still designed is Reckoning.
@@ -644,7 +644,7 @@ func _s8_record() -> void:
 	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Reckoning is the fifth, built at KZ")
 		and not cblk.contains("Marrowfire becomes Sunder + Burn, pending the design pass"),
 		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built, or that Reckoning is")
-	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
+	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
 	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT") and state.contains("MARROWFIRE BUILT AT KX")
 		and not state.contains("**Sunder + Burn, pending the design pass**"),
 		"§8: docs/state.md's conjunction block does not say Marrowfire is built, or still holds it pending")

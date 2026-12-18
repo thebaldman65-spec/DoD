@@ -112,7 +112,7 @@ func _sources() -> Dictionary:
 	var out := {}
 	for f in DirAccess.get_files_at("res://scripts"):
 		if String(f).ends_with(".gd"):
-			out[String(f)] = Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+			out[String(f)] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 	return out
 
 
@@ -212,7 +212,14 @@ func _s1b_the_nineteen() -> void:
 	var at := u.find("func set_display_chip(")
 	var body := u.substr(at, u.find("\nfunc ", at + 5) - at) if at >= 0 else ""
 	var door_at := u.find("func add_status(")
-	var door := u.substr(door_at, u.find("\nfunc ", door_at + 5) - door_at) if door_at >= 0 else ""
+	# REPAIRED AT LR §4 (IT's positional census): the window ran to the next `func` and was blind to `static func`, so it took
+	# two static helpers past the door; it ends at the first line at the left margin after the door's own.
+	var door_end := u.length()
+	if door_at >= 0:
+		var rx := RegEx.create_from_string("\n[^\t \n]")
+		var m := rx.search(u, door_at + 5)
+		door_end = m.get_start() if m != null else u.length()
+	var door := u.substr(door_at, door_end - door_at) if door_at >= 0 else ""
 	ok(body != "" and not body.contains("note_status_event") and not body.contains("float_text"),
 		"§1b: `set_display_chip` books a Sanctity event or floats a label")
 	ok(door.contains("note_status_event(self, id)") and door.contains("float_text(label, color)"),

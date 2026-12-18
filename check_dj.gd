@@ -64,7 +64,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DJ — THE ALLY LOOP READS `companions` TOO")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 	_loop_collection(src)
 	_sites_stamped(src)
@@ -381,7 +381,7 @@ func _prose() -> void:
 		"res://docs/talent-audit.html": "docs/talent-audit.html",
 	}
 	for path in live:
-		var txt := FileAccess.get_file_as_string(path)
+		var txt := preload("res://battle_source.gd").get_file_as_string(path)
 		ok(txt != "", "%s is readable" % live[path])
 		if txt == "":
 			continue
@@ -389,7 +389,7 @@ func _prose() -> void:
 				and not txt.contains("beast stands in <code>heroes</code>"),
 			"%s still says a Beastmaster's beast stands in `heroes` — it does not" % live[path])
 	# AND THE SOURCE COMMENT DH LEFT, which is the one DI quoted.
-	var bg := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bg := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(not bg.contains("`heroes` CARRIES THE COMPANIONS"),
 		"battle.gd still asserts that `heroes` carries the companions")
 	# THE COVERAGE FIGURE IS NOT RE-WRITTEN INTO THE COMMENT EITHER. It carried

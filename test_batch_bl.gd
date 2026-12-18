@@ -57,9 +57,9 @@ func _run() -> void:
 	Profile.loaded = false
 	Profile.data = {}
 
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 
 	await _section_declaration()
 	await _section_revalidation()
@@ -582,10 +582,12 @@ func _section_negative_controls(bsrc: String, usrc: String) -> void:
 	# form: prove the intent code does no damage arithmetic at all. A future
 	# batch that adds a preview by reimplementing the maths trips this.
 	var intent_block := ""
-	var start := bsrc.find("func _intent_category")
-	var stop := bsrc.find("func _enemy_turn")
-	if start >= 0 and stop > start:
-		intent_block = bsrc.substr(start, stop - start)
+	# BATCH LR: the window `func _intent_category` .. `func _enemy_turn` was the intent functions while the battle
+	# script was one file; since LR the two ends sit in two of its eleven, so the block is the nine functions that
+	# stood between them, each read whole through the source door.
+	for fn in ["_intent_category", "_intent_detail", "_declare_intent", "_declare_all_intents", "_intent_hijacked",
+			"_discard_intent", "_revalidate_intent", "_intent_ability_usable", "_refresh_intent_plate"]:
+		intent_block += preload("res://battle_source.gd").function_text(fn)
 	ok(intent_block != "", "control 1: the intent block was located")
 	for forbidden in ["attacker.attack", ".attack *", "effective_armor",
 			"randf_range", "* 0.01 * ", "resists.get"]:

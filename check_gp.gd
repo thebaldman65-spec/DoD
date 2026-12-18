@@ -253,8 +253,8 @@ func _s1_the_draw() -> void:
 		"§1: a member who has not been through class selection is offered cards")
 	_run.party[0]["awakened"] = true
 	# THE ONE-IN-FOUR SEAM IS GONE FROM THE SOURCE, not merely unused.
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
-	var cs := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
+	var cs := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var rs_code := Gate.strip_comments(rs)
 	var cs_code := Gate.strip_comments(cs)
 	ok(not rs_code.contains("draft_card_is_class"),
@@ -824,7 +824,7 @@ func _s2d_the_later_event() -> void:
 
 func _s3_the_fallback() -> void:
 	print("\n§3 — the zone-boss fallback: two tiers, not three")
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	var bodies: Dictionary = Gate.returning_bodies(rs)
 	var fb := String(bodies.get("roll_draft_fallback_offer", ""))
 	ok(fb != "", "§3: `roll_draft_fallback_offer` is gone")

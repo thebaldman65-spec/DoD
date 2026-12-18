@@ -70,7 +70,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -203,9 +203,9 @@ func _turn(scene: Node, u: BattleUnit, ab: Ability, setup: Callable = Callable()
 
 func _s0_rulings() -> void:
 	print("\n§0 — the rulings, written where each binds")
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var rules := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var std := FileAccess.get_file_as_string("res://docs/text-standard.html")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var std := preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html")
 	ok(claude.length() > 100000 and rules.length() > 100000 and std.length() > 10000,
 		"§0: the rule files did not read (%d / %d / %d chars)" % [claude.length(), rules.length(), std.length()])
 	# §0.2 — the seven over-read runes, beside GX's sentence: in the block that holds the sentence, once.
@@ -735,7 +735,7 @@ func _s4_names() -> void:
 		["tn_refuse_death", "Undying Rage", "Refuse death once. ", "Refuse Death Once", "undying_rage"]]
 	var bat := _src("scripts/battle.gd")
 	var unit := _src("scripts/unit.gd")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	for p in pairs:
 		var node: Dictionary = Talents.node_in_tree(tree_nodes, String(p[0]))
 		var nm := String(node.get("name", ""))
@@ -843,7 +843,7 @@ func _s5_strike() -> void:
 		"§5b: Clarity's line says its strikes land: %s; the old words are gone: %s; it is guarded to a spell that strikes: %s" % [
 			clar.contains("its strikes land"), not clar.contains("the spell lands"),
 			clar.contains("if (ab.special == \"\" or Ability.STRIKES_FIRST.has(ab.special)) and ab.heal <= 0:\n\t\t\t_log(\"   → Rune: Clarity")])
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# BATCH IY §2 — Tinderbox's figure is a `Run` constant now: the row is read at the constant's figure.
 	# RE-POINTED AT IZ §5: Tinderbox is removed, and its row with it; the other two rows still say *strike damage*.
 	ok(not master.contains("<td>Tinderbox</td>"), "§5b: master.html still lists Tinderbox, which IZ §5 removed")

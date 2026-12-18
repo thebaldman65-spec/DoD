@@ -54,7 +54,7 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH EU — LOYALTY CONVERTS AT 8, DRIVEN THROUGH A REAL BATTLE")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src != "", "battle.gd is readable")
 	_s0_one_place(src)
 
@@ -306,7 +306,7 @@ func _s2_raw_stack_readers(scene: Node, bm: BattleUnit) -> void:
 	# pierce or Canis's Bleed. A single `l` serving both would have converted
 	# the gift silently, so the two names are asserted apart at their source.
 	var stripped := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var ghost: String = stripped.split("func _ghost_hit(")[1].split("\nfunc ")[0]
 	# BATCH EV §1 gave `_bond_paid` the KIND, because saturation is a property
 	# of which boon the stack would feed. The assertion is unchanged in what it
@@ -371,7 +371,7 @@ func _s3_constraints(scene: Node, bm: BattleUnit) -> void:
 	# and `_loyalty_cap` must not have learned about the split at all — that is
 	# the property `CLAUDE.md` calls "the whole reason the shape was ruled".
 	var stripped := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/battle.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	for fn in ["_gain_loyalty(", "_loyalty_cap("]:
 		var body: String = stripped.split("func " + fn)[1].split("\nfunc ")[0]
 		ok(not body.contains("_bond_paid") and not body.contains("_bond_converted")

@@ -84,7 +84,7 @@ func ok(cond: bool, msg: String) -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return f.get_as_text() if f != null else ""
+	return preload("res://battle_source.gd").get_file_as_string(path) if f != null else ""
 
 
 func _run() -> void:
@@ -339,7 +339,7 @@ func _pools() -> void:
 	ok(overlap.size() == 16,
 		"§4+DO: exactly sixteen of DO's twenty-two sit in both draws (%d: %s)" % [
 			overlap.size(), ", ".join(overlap)])
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	ok(rsrc.contains("var blocked: Array = owned_ability_names(member)"),
 		"§4+DO: the DRAFT roller filters what the hero already owns")
 	ok(rsrc.contains("var owned: Array = owned_ability_names(member)"),

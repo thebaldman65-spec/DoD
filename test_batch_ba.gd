@@ -394,7 +394,7 @@ func _magnitudes() -> void:
 # multiplies by 0.10 pays 350%, and nothing crashes.
 
 func _additive_units() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var must := {
 		"0.01 * fn_h.force_of_nature * sv_n": "Force of Nature reads percentage points",
 		# BATCH EM — the rune half is summed at each site now, so these literals
@@ -460,7 +460,7 @@ func _additive_units() -> void:
 # reserved spec's idea a second time.
 
 func _contagion_reserved() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# Nothing in his tree names the retired designs.
 	for t in _tree():
 		var text := String(t["name"]) + " " + String(t["desc"])
@@ -475,7 +475,7 @@ func _contagion_reserved() -> void:
 		ok(not src.contains(needle),
 			"the retired site is DELETED, not left gated (still present: %s)" % needle)
 	# The fields themselves no longer exist, so a later batch cannot write one.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(not usrc.contains("var plague_bearer"),
 		"BattleUnit has no plague_bearer field — the concept is gone, not renamed in place")
 	ok(not usrc.contains("var epidemic"),
@@ -483,7 +483,7 @@ func _contagion_reserved() -> void:
 	ok(usrc.contains("var quartermaster"), "...and quartermaster exists in its place")
 	ok(usrc.contains("var perfected_toxin"), "...and perfected_toxin exists in its place")
 	# The standing rule, in the file a later batch actually reads.
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.contains("CONTAGION"),
 		"CLAUDE.md records the reservation as a standing design rule")
 	ok(cm.to_lower().contains("self-propagating"),
@@ -590,7 +590,7 @@ func _rune_audit() -> void:
 	ok(pool["quick_spring"]["payload"].has("ability"),
 		"the Quick Spring is an ability payload and needed no re-point")
 	# Every rune-written counter still has a LIVE read site.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	for f in ["potent_ranks", "cruel_ranks", "wire_ranks", "scavenger_ranks",
 			"vulture", "coated_blades"]:
 		ok(bsrc.contains(f), "the rune-written counter %s still has a read site" % f)
@@ -662,7 +662,7 @@ func _meaning_changed_audit() -> void:
 		+ "rune ever rode plague_bearer, epidemic or creeping_death, so nothing "
 		+ "needed flagging for re-authoring. Recorded rather than assumed.")
 	# And the replacement is not silently wearing the old one's clothes.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("Quartermaster is NOT Plague Bearer"),
 		"the code says in as many words that Quartermaster is not a renamed Plague Bearer")
 
@@ -670,7 +670,7 @@ func _meaning_changed_audit() -> void:
 # ---------- §8 the bot ----------
 
 func _bot_policy_source() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# BREADTH BEFORE DEPTH: the two breadth options are gated on the target
 	# LACKING the status they would add.
 	ok(src.contains("_ability_usable(u, snare) and not target_foe.has_status(\"snared\")"),
@@ -702,7 +702,7 @@ func _exclusive_pairs() -> void:
 	# deleted node's row and lane; FX deleted the rows, the lanes and the nodes,
 	# and nothing in the one tree is exclusive.
 	# The prose list in CLAUDE.md must not name either.
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(not cm.contains("plague_bearer/deadfall") and not cm.contains("virulence/slow_acting"),
 		"CLAUDE.md's prose pair list names neither retired pair")
 	_report.append("§4: with this batch the prose exclusive-pair list is EMPTY. "
@@ -714,7 +714,7 @@ func _exclusive_pairs() -> void:
 # ---------- §9 the documentation ----------
 
 func _docs() -> void:
-	var doc := FileAccess.get_file_as_string("res://docs/master.html")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	for banned in ["Plague Bearer", "Epidemic", "Virulence"]:
 		ok(not doc.contains(banned),
 			"master.html no longer documents %s" % banned)
@@ -727,7 +727,7 @@ func _docs() -> void:
 		"master.html still states Trapper's rate — the one ceiling that stays")
 	ok(doc.contains("bounded by how many distinct debuffs exist"),
 		"...and says WHY that ceiling is correct rather than an oversight")
-	var gloss := FileAccess.get_file_as_string("res://data/glossary.json")
+	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(not gloss.contains("Epidemic"),
 		"the glossary's Poison entry no longer names Epidemic")
 	# RE-POINTED AND INVERTED (FX). BA's pin said the Poison entry names Perfected
@@ -752,7 +752,7 @@ func _docs() -> void:
 # runs, nothing logs an error, and the spec quietly becomes the one §1 forbids.
 
 func _negative_control_source() -> void:
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# (1) Creeping Death still firing on death — the corpse transfer §1 reserves.
 	ok(not bsrc.contains("_living_hero_with(\"creeping_death\") != null"),
 		"NEG 1: no death-path site reads creeping_death any more")

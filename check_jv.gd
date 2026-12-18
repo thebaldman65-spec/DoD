@@ -268,7 +268,7 @@ func _s3_no_game_path_lists() -> void:
 		if not f.ends_with(".gd"):
 			continue
 		files += 1
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("%s/%s" % [dir, f]))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("%s/%s" % [dir, f]))
 		var at := src.find("_theme_combos(")
 		while at >= 0:
 			var line_start := src.rfind("\n", at) + 1
@@ -364,20 +364,20 @@ func _flat(text: String) -> String:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the rulings answered stand archived; the recon clause and the two habits stand where they landed")
-	var state := FileAccess.get_file_as_string(STATE)
-	var arch := FileAccess.get_file_as_string(ARCHIVE)
+	var state := preload("res://battle_source.gd").get_file_as_string(STATE)
+	var arch := preload("res://battle_source.gd").get_file_as_string(ARCHIVE)
 	var live: Array = OWED_LIVE.filter(func(h): return state.contains(String(h)))
 	var struck: Array = OWED_STRUCK.filter(func(h): return arch.contains(String(h)))
 	print("    rulings blocks still owed: %d; struck in the archive: %d of %d" % [live.size(), struck.size(), OWED_STRUCK.size()])
 	ok(state.length() > 1000 and live.is_empty(), "§5: an answered rulings block is still in the open queue: %s" % str(live))
 	ok(arch.length() > 1000 and struck.size() == OWED_STRUCK.size(), "§5: the archive does not hold both answered rulings blocks struck (%d)" % struck.size())
-	var rules := FileAccess.get_file_as_string(RULES)
+	var rules := preload("res://battle_source.gd").get_file_as_string(RULES)
 	var b := rules.find(LANE_B)
 	var c := rules.find(LANE_C, b)
 	var floor_b := _flat(rules.substr(b, c - b)) if b >= 0 and c > b else ""
 	print("    the Lane B floor: %d chars read; the recon clause in it: %s" % [floor_b.length(), str(floor_b.contains(RECON_CLAUSE))])
 	ok(floor_b.contains(RECON_CLAUSE), "§5: docs/instrument-rules.md's Lane B floor no longer owes a recon when content reaches a gate's ADDED_SINCE or the composer")
-	var wow := _flat(FileAccess.get_file_as_string(WOW))
+	var wow := _flat(preload("res://battle_source.gd").get_file_as_string(WOW))
 	var missing: Array = HABITS.filter(func(h): return not wow.contains(String(h)))
 	print("    the record's habits in docs/ways-of-working.md: %d of %d" % [HABITS.size() - missing.size(), HABITS.size()])
 	ok(wow.length() > 1000 and missing.is_empty(), "§5: docs/ways-of-working.md no longer holds the record's habits: %s" % str(missing))

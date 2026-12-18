@@ -213,7 +213,7 @@ func _s1b_nothing_reads_a_rune_primary() -> void:
 		if fa == null:
 			continue
 		read += 1
-		var src: String = Gate.strip_comments(fa.get_as_text())
+		var src: String = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + String(f)))
 		# The DEFINITION is not a call. Everything else that names it is.
 		var body := src.replace("static func rune_tag_line(id: String) -> String:", "")
 		if body.contains("rune_tag_line"):
@@ -238,7 +238,7 @@ func _s1b_nothing_reads_a_rune_primary() -> void:
 	# THIS SECTION HONEST.** The table is still there, still populated, and
 	# still reaches nothing — a gate that only asserted "no condition reads it"
 	# would pass just as well on a table somebody had deleted.
-	var rsrc := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
+	var rsrc := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	ok(rsrc != "", "§1b: runes.gd read back empty — the sweep read nothing")
 	ok(not rsrc.contains("func threshold_met(")
 			and not rsrc.contains("func breadth_met_fraction("),
@@ -289,8 +289,8 @@ func _s2_the_idiom_population() -> void:
 	# WRAPPING the call hides the holder just as completely. Both were measured
 	# on this file rather than assumed — it read 18 / 0 green through two
 	# separate armings before the pins became visible.
-	var r := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
-	var m := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/map_screen.gd"))
+	var r := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
+	var m := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd"))
 	ok(r != "" and m != "", "§2: a script read back empty — the sweep read nothing")
 
 	# THE FOUR MEMBER QUEUES ARE STILL FOUR. A fifth appearing is a queue
@@ -356,8 +356,8 @@ func _s2_the_idiom_population() -> void:
 
 	# **THE SHOP AND THE BLACKSMITH ROLL AT THE OFFER.** Named so the census
 	# cannot quietly grow to include a screen that never had the fault.
-	var ss := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/shop_screen.gd"))
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/blacksmith_screen.gd"))
+	var ss := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/shop_screen.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/blacksmith_screen.gd"))
 	ok(ss != "" and bs != "", "§2: a shop script read back empty")
 	ok(ss.contains("_roll_offers()") and not ss.contains('"shop_offers"'),
 		"§2: the Peddler's offers are STORED now — it has joined the idiom")

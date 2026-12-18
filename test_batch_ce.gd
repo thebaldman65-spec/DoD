@@ -268,7 +268,7 @@ func _pools() -> void:
 	# pin standing correctly; DY deletes the collection, so the strongest thing
 	# that can be said about it is that it is gone. Read off the SOURCE, in the
 	# shape `test_batch_an` uses for `roll_ability_offer`.
-	ok(not FileAccess.get_file_as_string("res://scripts/classes.gd").contains(
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd").contains(
 			"const CLASS_POOLS"),
 		"CLASS_POOLS is DELETED (DY §3) — the class-wide BOSS pool is gone, not zeroed")
 	# **BATCH DY §3 — `CLASS_POOLS` IS DELETED AND THE LEAK LOOP OVER IT GOES
@@ -791,7 +791,7 @@ func _docs() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 func _card(n: String) -> Ability:

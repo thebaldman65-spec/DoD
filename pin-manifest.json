@@ -2,22 +2,22 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2624,
-  "source": 1557,
-  "other": 397,
-  "document": 670
+  "total": 2631,
+  "source": 1556,
+  "other": 401,
+  "document": 674
  },
  "floor": {
-  "pins": 2624
+  "pins": 2631
  },
  "falls": [],
  "source_residency": {
-  "code": 982,
+  "code": 980,
   "narrow": 51,
   "absent": 337,
   "runtime": 122,
   "unresolved": 6,
-  "comment": 51,
+  "comment": 52,
   "missing-file": 5,
   "alt-sibling": 3
  },
@@ -31,7 +31,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_cm_live.gd#88"
+   "g": "check_cm_live.gd#88",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_cm_live.gd",
@@ -42,7 +43,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cm_live.gd#88"
+   "g": "check_cm_live.gd#88",
+   "part": "battle.gd"
   },
   {
    "s": "check_cm_live.gd",
@@ -53,7 +55,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cm_live.gd#95"
+   "g": "check_cm_live.gd#95",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_cm_live.gd",
@@ -64,7 +67,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cm_live.gd#88"
+   "g": "check_cm_live.gd#88",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_cs.gd",
@@ -86,7 +90,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cs.gd#241"
+   "g": "check_cs.gd#241",
+   "part": "battle_display.gd"
   },
   {
    "s": "check_cs.gd",
@@ -97,7 +102,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cs.gd#252"
+   "g": "check_cs.gd#252",
+   "part": "battle_display.gd"
   },
   {
    "s": "check_cs.gd",
@@ -108,7 +114,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_cs.gd#243"
+   "g": "check_cs.gd#243",
+   "part": "battle.gd"
   },
   {
    "s": "check_da.gd",
@@ -119,7 +126,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_da.gd#59"
+   "g": "check_da.gd#59",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_da.gd",
@@ -201,7 +209,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_di.gd#32"
+   "g": "check_di.gd#32",
+   "part": "battle.gd"
   },
   {
    "s": "check_di.gd",
@@ -212,7 +221,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_di.gd#28"
+   "g": "check_di.gd#28",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_dj.gd",
@@ -223,7 +233,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dj.gd#28"
+   "g": "check_dj.gd#28",
+   "part": "battle.gd"
   },
   {
    "s": "check_dj.gd",
@@ -234,7 +245,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dj.gd#34"
+   "g": "check_dj.gd#34",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dj.gd",
@@ -245,7 +257,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dj.gd#24"
+   "g": "check_dj.gd#24",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dj.gd",
@@ -256,7 +269,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dj.gd#31"
+   "g": "check_dj.gd#31",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dj.gd",
@@ -325,7 +339,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dk.gd#30"
+   "g": "check_dk.gd#30",
+   "part": "battle.gd"
   },
   {
    "s": "check_dk.gd",
@@ -336,7 +351,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dk.gd#29"
+   "g": "check_dk.gd#29",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dk.gd",
@@ -347,7 +363,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dk.gd#28"
+   "g": "check_dk.gd#28",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dk.gd",
@@ -604,7 +621,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dl.gd#25"
+   "g": "check_dl.gd#25",
+   "part": "battle.gd"
   },
   {
    "s": "check_dl.gd",
@@ -615,7 +633,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_dl.gd#28"
+   "g": "check_dl.gd#28",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dl.gd",
@@ -637,7 +656,8 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_dl.gd#95"
+   "g": "check_dl.gd#95",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_dl.gd",
@@ -947,7 +967,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_do.gd#248"
+   "g": "check_do.gd#248",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_do.gd",
@@ -1047,7 +1068,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_dp.gd#105"
+   "g": "check_dp.gd#105",
+   "part": "battle.gd"
   },
   {
    "s": "check_dp.gd",
@@ -1158,7 +1180,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_ds.gd#252"
+   "g": "check_ds.gd#252",
+   "part": "battle.gd"
   },
   {
    "s": "check_ds.gd",
@@ -1169,7 +1192,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_ds.gd#248"
+   "g": "check_ds.gd#248",
+   "part": "battle_warband.gd"
   },
   {
    "s": "check_ds.gd",
@@ -1191,7 +1215,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_ds.gd#247"
+   "g": "check_ds.gd#247",
+   "part": "battle_warband.gd"
   },
   {
    "s": "check_du.gd",
@@ -1479,7 +1504,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ea.gd#47"
+   "g": "check_ea.gd#47",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_ea.gd",
@@ -1490,7 +1516,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ea.gd#48"
+   "g": "check_ea.gd#48",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_ec.gd",
@@ -1546,7 +1573,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_eg.gd#48"
+   "g": "check_eg.gd#48",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_eg.gd",
@@ -1557,7 +1585,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_eg.gd#50"
+   "g": "check_eg.gd#50",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_eg.gd",
@@ -1568,7 +1597,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_eg.gd#51"
+   "g": "check_eg.gd#51",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_eg.gd",
@@ -1579,7 +1609,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_eg.gd#49"
+   "g": "check_eg.gd#49",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_eg.gd",
@@ -1700,7 +1731,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#168"
+   "g": "check_eh.gd#168",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_eh.gd",
@@ -1711,7 +1743,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_eh.gd#176"
+   "g": "check_eh.gd#176",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_eh.gd",
@@ -1834,7 +1867,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_ek.gd#265"
+   "g": "check_ek.gd#265",
+   "part": "battle.gd"
   },
   {
    "s": "check_ek.gd",
@@ -1845,7 +1879,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_ek.gd#262"
+   "g": "check_ek.gd#262",
+   "part": "battle.gd"
   },
   {
    "s": "check_el.gd",
@@ -1981,7 +2016,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_eu.gd#29"
+   "g": "check_eu.gd#29",
+   "part": "battle.gd"
   },
   {
    "s": "check_eu.gd",
@@ -1992,7 +2028,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_eu.gd#30"
+   "g": "check_eu.gd#30",
+   "part": "battle.gd"
   },
   {
    "s": "check_eu.gd",
@@ -2003,7 +2040,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_eu.gd#30"
+   "g": "check_eu.gd#30",
+   "part": "battle.gd"
   },
   {
    "s": "check_eu.gd",
@@ -2014,7 +2052,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_eu.gd#30"
+   "g": "check_eu.gd#30",
+   "part": "battle.gd"
   },
   {
    "s": "check_ez.gd",
@@ -2093,7 +2132,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ez.gd#395"
+   "g": "check_ez.gd#395",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_ez.gd",
@@ -2115,7 +2155,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ez.gd#398"
+   "g": "check_ez.gd#398",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ez.gd",
@@ -2126,7 +2167,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ez.gd#391"
+   "g": "check_ez.gd#391",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_fd.gd",
@@ -2195,7 +2237,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fd.gd#244"
+   "g": "check_fd.gd#244",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_fd.gd",
@@ -2239,7 +2282,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fd.gd#247"
+   "g": "check_fd.gd#247",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_fd.gd",
@@ -2742,7 +2786,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#1461"
+   "g": "check_fh.gd#1461",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_fh.gd",
@@ -2753,7 +2798,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#792"
+   "g": "check_fh.gd#792",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_fh.gd",
@@ -2775,7 +2821,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#796"
+   "g": "check_fh.gd#796",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_fh.gd",
@@ -2786,7 +2833,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#796"
+   "g": "check_fh.gd#796",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_fi.gd",
@@ -2896,7 +2944,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_fk.gd#200"
+   "g": "check_fk.gd#200",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_fk.gd",
@@ -2907,7 +2956,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "check_fk.gd#201"
+   "g": "check_fk.gd#201",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_fm.gd",
@@ -2973,7 +3023,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fn.gd#157"
+   "g": "check_fn.gd#157",
+   "part": "battle.gd"
   },
   {
    "s": "check_fq.gd",
@@ -3052,7 +3103,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#378"
+   "g": "check_ft.gd#378",
+   "part": "battle_display.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3074,7 +3126,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_ft.gd#934"
+   "g": "check_ft.gd#938",
+   "part": "battle.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3085,7 +3138,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#919"
+   "g": "check_ft.gd#923",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3096,7 +3150,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#930"
+   "g": "check_ft.gd#934",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3107,7 +3162,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#932"
+   "g": "check_ft.gd#936",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3118,7 +3174,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#934"
+   "g": "check_ft.gd#938",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ft.gd",
@@ -3129,7 +3186,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ft.gd#931"
+   "g": "check_ft.gd#935",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_fx.gd",
@@ -3140,7 +3198,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#448"
+   "g": "check_fx.gd#448",
+   "part": "battle.gd"
   },
   {
    "s": "check_fx.gd",
@@ -3151,7 +3210,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#448"
+   "g": "check_fx.gd#448",
+   "part": "battle.gd"
   },
   {
    "s": "check_fx.gd",
@@ -3206,7 +3266,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fx.gd#447"
+   "g": "check_fx.gd#447",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_fx.gd",
@@ -3766,7 +3827,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hf.gd#204"
+   "g": "check_hf.gd#204",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_hf.gd",
@@ -3777,7 +3839,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hf.gd#203"
+   "g": "check_hf.gd#203",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_hf.gd",
@@ -3832,7 +3895,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_hk.gd#101"
+   "g": "check_hk.gd#101",
+   "part": "battle.gd"
   },
   {
    "s": "check_hk.gd",
@@ -3854,7 +3918,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#237"
+   "g": "check_hk.gd#237",
+   "part": "battle.gd"
   },
   {
    "s": "check_hk.gd",
@@ -3876,7 +3941,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#234"
+   "g": "check_hk.gd#234",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_hk.gd",
@@ -3887,7 +3953,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#238"
+   "g": "check_hk.gd#238",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_hk.gd",
@@ -3898,7 +3965,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#237"
+   "g": "check_hk.gd#237",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_hk.gd",
@@ -3997,7 +4065,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hl.gd#472"
+   "g": "check_hl.gd#472",
+   "part": "battle.gd"
   },
   {
    "s": "check_hl.gd",
@@ -4008,7 +4077,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hl.gd#471"
+   "g": "check_hl.gd#471",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hl.gd",
@@ -4019,7 +4089,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hl.gd#470"
+   "g": "check_hl.gd#470",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hl.gd",
@@ -4195,7 +4266,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#498"
+   "g": "check_hn.gd#498",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hn.gd",
@@ -4206,7 +4278,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#497"
+   "g": "check_hn.gd#497",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hn.gd",
@@ -4241,7 +4314,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hn.gd#617"
+   "g": "check_hn.gd#617",
+   "part": "battle.gd"
   },
   {
    "s": "check_hn.gd",
@@ -4252,7 +4326,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_hn.gd#613"
+   "g": "check_hn.gd#613",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_hn.gd",
@@ -4263,7 +4338,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#611"
+   "g": "check_hn.gd#611",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ho.gd",
@@ -4362,7 +4438,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#734"
+   "g": "check_ho.gd#734",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_ho.gd",
@@ -4562,7 +4639,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1093"
+   "g": "check_ho.gd#1093",
+   "part": "battle.gd"
   },
   {
    "s": "check_ho.gd",
@@ -4573,7 +4651,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ho.gd#1090"
+   "g": "check_ho.gd#1090",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ho.gd",
@@ -4584,7 +4663,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ho.gd#1088"
+   "g": "check_ho.gd#1088",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_ho.gd",
@@ -4639,7 +4719,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#215"
+   "g": "check_hp.gd#215",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4650,7 +4731,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#216"
+   "g": "check_hp.gd#216",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4683,7 +4765,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#208"
+   "g": "check_hp.gd#208",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4716,7 +4799,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hp.gd#220"
+   "g": "check_hp.gd#220",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4727,7 +4811,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#217"
+   "g": "check_hp.gd#217",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4749,7 +4834,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hp.gd#211"
+   "g": "check_hp.gd#211",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4771,7 +4857,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#221"
+   "g": "check_hp.gd#221",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4782,7 +4869,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hp.gd#220"
+   "g": "check_hp.gd#220",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4804,7 +4892,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#212"
+   "g": "check_hp.gd#212",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4815,7 +4904,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#218"
+   "g": "check_hp.gd#218",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4826,7 +4916,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#207"
+   "g": "check_hp.gd#207",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4837,7 +4928,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#209"
+   "g": "check_hp.gd#209",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4881,7 +4973,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hp.gd#214"
+   "g": "check_hp.gd#214",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4892,7 +4985,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#206"
+   "g": "check_hp.gd#206",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4903,7 +4997,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#206"
+   "g": "check_hp.gd#206",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4937,7 +5032,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#289"
+   "g": "check_hp.gd#289",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4948,7 +5044,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#291"
+   "g": "check_hp.gd#291",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4971,7 +5068,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#281"
+   "g": "check_hp.gd#281",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -4982,7 +5080,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#290"
+   "g": "check_hp.gd#290",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5081,7 +5180,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#811"
+   "g": "check_hp.gd#811",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5092,7 +5192,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#811"
+   "g": "check_hp.gd#811",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5151,7 +5252,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#822"
+   "g": "check_hp.gd#822",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5162,7 +5264,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#822"
+   "g": "check_hp.gd#822",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5173,7 +5276,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#844"
+   "g": "check_hp.gd#844",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5184,7 +5288,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hp.gd#846"
+   "g": "check_hp.gd#846",
+   "part": "battle.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5207,7 +5312,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#822"
+   "g": "check_hp.gd#822",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5229,7 +5335,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#822"
+   "g": "check_hp.gd#822",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_hp.gd",
@@ -5405,7 +5512,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hr.gd#235"
+   "g": "check_hr.gd#235",
+   "part": "battle.gd"
   },
   {
    "s": "check_hr.gd",
@@ -5449,7 +5557,8 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_hr.gd#498"
+   "g": "check_hr.gd#498",
+   "part": "battle.gd"
   },
   {
    "s": "check_hs.gd",
@@ -5548,7 +5657,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#298"
+   "g": "check_ht.gd#298",
+   "part": "battle.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5670,7 +5780,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#324"
+   "g": "check_ht.gd#324",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5681,7 +5792,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#357"
+   "g": "check_ht.gd#357",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5692,7 +5804,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#334"
+   "g": "check_ht.gd#334",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5703,7 +5816,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#320"
+   "g": "check_ht.gd#320",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5791,7 +5905,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#337"
+   "g": "check_ht.gd#337",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5802,7 +5917,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#330"
+   "g": "check_ht.gd#330",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5813,7 +5929,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ht.gd#426"
+   "g": "check_ht.gd#426",
+   "part": "battle.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5824,7 +5941,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_ht.gd#425"
+   "g": "check_ht.gd#425",
+   "part": "battle.gd"
   },
   {
    "s": "check_ht.gd",
@@ -5835,7 +5953,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ht.gd#422"
+   "g": "check_ht.gd#422",
+   "part": "battle.gd"
   },
   {
    "s": "check_hu.gd",
@@ -5857,7 +5976,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hu.gd#523"
+   "g": "check_hu.gd#523",
+   "part": "battle.gd"
   },
   {
    "s": "check_hu.gd",
@@ -5868,7 +5988,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hu.gd#522"
+   "g": "check_hu.gd#522",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_hu.gd",
@@ -5879,7 +6000,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_hu.gd#526"
+   "g": "check_hu.gd#526",
+   "part": "battle.gd"
   },
   {
    "s": "check_hu.gd",
@@ -5934,7 +6056,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hu.gd#521"
+   "g": "check_hu.gd#521",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_hu.gd",
@@ -5945,7 +6068,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hu.gd#520"
+   "g": "check_hu.gd#520",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_hu.gd",
@@ -6376,7 +6500,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ic.gd#220"
+   "g": "check_ic.gd#220",
+   "part": "battle.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6387,7 +6512,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ic.gd#219"
+   "g": "check_ic.gd#219",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6398,7 +6524,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#228"
+   "g": "check_ic.gd#228",
+   "part": "battle.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6409,7 +6536,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#226"
+   "g": "check_ic.gd#226",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6420,7 +6548,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#227"
+   "g": "check_ic.gd#227",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6431,7 +6560,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#225"
+   "g": "check_ic.gd#225",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6442,7 +6572,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#223"
+   "g": "check_ic.gd#223",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6453,7 +6584,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#224"
+   "g": "check_ic.gd#224",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ic.gd",
@@ -6464,7 +6596,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ic.gd#222"
+   "g": "check_ic.gd#222",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_id.gd",
@@ -6541,7 +6674,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#728"
+   "g": "check_id.gd#728",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_id.gd",
@@ -6665,7 +6799,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#991"
+   "g": "check_id.gd#991",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_id.gd",
@@ -6676,7 +6811,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_id.gd#991"
+   "g": "check_id.gd#991",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_ie.gd",
@@ -6698,7 +6834,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ie.gd#233"
+   "g": "check_ie.gd#233",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_if.gd",
@@ -7606,7 +7743,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_im.gd#587"
+   "g": "check_im.gd#587",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_im.gd",
@@ -7639,7 +7777,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_im.gd#590"
+   "g": "check_im.gd#590",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_im.gd",
@@ -8683,7 +8822,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320"
+   "g": "check_iu.gd#320",
+   "part": "battle.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8694,7 +8834,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320"
+   "g": "check_iu.gd#320",
+   "part": "battle.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8705,7 +8846,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320"
+   "g": "check_iu.gd#320",
+   "part": "battle.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8716,7 +8858,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326"
+   "g": "check_iu.gd#326",
+   "part": "battle_bot.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8727,7 +8870,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326"
+   "g": "check_iu.gd#326",
+   "part": "battle_bot.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8738,7 +8882,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#324"
+   "g": "check_iu.gd#324",
+   "part": "battle_bot.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8749,7 +8894,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#321"
+   "g": "check_iu.gd#321",
+   "part": "battle_menus.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8760,7 +8906,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#317"
+   "g": "check_iu.gd#317",
+   "part": "battle.gd"
   },
   {
    "s": "check_iu.gd",
@@ -8771,7 +8918,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326"
+   "g": "check_iu.gd#326",
+   "part": "battle_bot.gd"
   },
   {
    "s": "check_iu.gd",
@@ -9317,7 +9465,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#332"
+   "g": "check_iv.gd#332",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_iv.gd",
@@ -9328,7 +9477,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#332"
+   "g": "check_iv.gd#332",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_iv.gd",
@@ -10402,7 +10552,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jb.gd#441"
+   "g": "check_jb.gd#441",
+   "part": "battle.gd"
   },
   {
    "s": "check_jb.gd",
@@ -10569,7 +10720,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#166"
+   "g": "check_jc.gd#166",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_jc.gd",
@@ -10691,7 +10843,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#498"
+   "g": "check_jd.gd#498",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_je.gd",
@@ -11245,7 +11398,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#258"
+   "g": "check_jf.gd#258",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_jf.gd",
@@ -11256,7 +11410,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#259"
+   "g": "check_jf.gd#259",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_jf.gd",
@@ -11267,7 +11422,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#257"
+   "g": "check_jf.gd#257",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_jf.gd",
@@ -11618,7 +11774,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#260"
+   "g": "check_jg.gd#260",
+   "part": "battle_strike.gd"
   },
   {
    "s": "check_jg.gd",
@@ -11684,7 +11841,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#453",
+   "part": "battle.gd"
   },
   {
    "s": "check_jg.gd",
@@ -11695,7 +11853,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#453",
+   "part": "battle.gd"
   },
   {
    "s": "check_jg.gd",
@@ -11706,7 +11865,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#453",
+   "part": "battle.gd"
   },
   {
    "s": "check_jg.gd",
@@ -12220,7 +12380,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#310"
+   "g": "check_ji.gd#310",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_ji.gd",
@@ -12231,7 +12392,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#420"
+   "g": "check_ji.gd#420",
+   "part": "battle_warband.gd"
   },
   {
    "s": "check_ji.gd",
@@ -12582,7 +12744,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jk.gd#493"
+   "g": "check_jk.gd#493",
+   "part": "battle_warband.gd"
   },
   {
    "s": "check_jk.gd",
@@ -13357,7 +13520,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jq.gd#645"
+   "g": "check_jq.gd#645",
+   "part": "battle_warband.gd"
   },
   {
    "s": "check_jr.gd",
@@ -13528,7 +13692,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jr.gd#521"
+   "g": "check_jr.gd#521",
+   "part": "battle.gd"
   },
   {
    "s": "check_jr.gd",
@@ -13687,7 +13852,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#165"
+   "g": "check_jz.gd#165",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13698,7 +13864,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#165"
+   "g": "check_jz.gd#165",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13709,7 +13876,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#176"
+   "g": "check_jz.gd#176",
+   "part": "battle.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13742,7 +13910,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#175"
+   "g": "check_jz.gd#175",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13753,7 +13922,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_jz.gd#177"
+   "g": "check_jz.gd#177",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13764,7 +13934,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_jz.gd#177"
+   "g": "check_jz.gd#177",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13786,7 +13957,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#174"
+   "g": "check_jz.gd#174",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_jz.gd",
@@ -13797,7 +13969,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jz.gd#293"
+   "g": "check_jz.gd#293",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kb.gd",
@@ -13808,7 +13981,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_kb.gd#92"
+   "g": "check_kb.gd#92",
+   "part": "battle.gd"
   },
   {
    "s": "check_kb.gd",
@@ -13865,7 +14039,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kd.gd#308"
+   "g": "check_kd.gd#308",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kd.gd",
@@ -13876,7 +14051,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kd.gd#311"
+   "g": "check_kd.gd#311",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kd.gd",
@@ -13887,7 +14063,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kd.gd#311"
+   "g": "check_kd.gd#311",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kd.gd",
@@ -13909,7 +14086,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kd.gd#309"
+   "g": "check_kd.gd#309",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_ke.gd",
@@ -14112,7 +14290,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kj.gd#301"
+   "g": "check_kj.gd#301",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14123,7 +14302,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kj.gd#235"
+   "g": "check_kj.gd#235",
+   "part": "battle.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14134,7 +14314,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_kj.gd#236"
+   "g": "check_kj.gd#236",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14145,7 +14326,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kj.gd#302"
+   "g": "check_kj.gd#302",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14156,7 +14338,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kj.gd#234"
+   "g": "check_kj.gd#234",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14179,7 +14362,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kj.gd#570"
+   "g": "check_kj.gd#570",
+   "part": "battle.gd"
   },
   {
    "s": "check_kj.gd",
@@ -14212,7 +14396,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kj.gd#569"
+   "g": "check_kj.gd#569",
+   "part": "battle.gd"
   },
   {
    "s": "check_km.gd",
@@ -14267,7 +14452,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_kr.gd#253"
+   "g": "check_kr.gd#253",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kr.gd",
@@ -14278,7 +14464,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kr.gd#252"
+   "g": "check_kr.gd#252",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kr.gd",
@@ -14359,7 +14546,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#214"
+   "g": "check_kt.gd#214",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kt.gd",
@@ -14370,7 +14558,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#213"
+   "g": "check_kt.gd#213",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kt.gd",
@@ -14381,7 +14570,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#215"
+   "g": "check_kt.gd#215",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kt.gd",
@@ -14734,7 +14924,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kw.gd#186"
+   "g": "check_kw.gd#186",
+   "part": "battle.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14756,7 +14947,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kw.gd#185"
+   "g": "check_kw.gd#185",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14822,7 +15014,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kw.gd#222"
+   "g": "check_kw.gd#222",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14833,7 +15026,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kw.gd#223"
+   "g": "check_kw.gd#223",
+   "part": "battle_rules.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14844,7 +15038,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kw.gd#226"
+   "g": "check_kw.gd#226",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14855,7 +15050,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kw.gd#227"
+   "g": "check_kw.gd#227",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14866,7 +15062,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kw.gd#228"
+   "g": "check_kw.gd#228",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kw.gd",
@@ -14877,7 +15074,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kw.gd#225"
+   "g": "check_kw.gd#225",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kx.gd",
@@ -14888,7 +15086,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kx.gd#146"
+   "g": "check_kx.gd#146",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_kx.gd",
@@ -14899,7 +15098,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kx.gd#146"
+   "g": "check_kx.gd#146",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_kx.gd",
@@ -14921,7 +15121,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kx.gd#240"
+   "g": "check_kx.gd#240",
+   "part": "battle_cast.gd"
   },
   {
    "s": "check_kx.gd",
@@ -15009,7 +15210,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#129"
+   "g": "check_ky.gd#129",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_ky.gd",
@@ -15020,7 +15222,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#129"
+   "g": "check_ky.gd#129",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_ky.gd",
@@ -15053,7 +15256,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#129"
+   "g": "check_ky.gd#129",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_ky.gd",
@@ -15165,7 +15369,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#137"
+   "g": "check_kz.gd#137",
+   "part": "battle.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15176,7 +15381,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#138"
+   "g": "check_kz.gd#138",
+   "part": "battle.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15187,7 +15393,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#141"
+   "g": "check_kz.gd#141",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15198,7 +15405,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#141"
+   "g": "check_kz.gd#141",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15209,7 +15417,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#330"
+   "g": "check_kz.gd#330",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15220,7 +15429,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#325"
+   "g": "check_kz.gd#325",
+   "part": "battle.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15231,7 +15441,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kz.gd#324"
+   "g": "check_kz.gd#324",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15242,7 +15453,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#328"
+   "g": "check_kz.gd#328",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15253,7 +15465,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#332"
+   "g": "check_kz.gd#332",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15264,7 +15477,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#331"
+   "g": "check_kz.gd#331",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15275,7 +15489,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#327"
+   "g": "check_kz.gd#327",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15286,7 +15501,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kz.gd#329"
+   "g": "check_kz.gd#329",
+   "part": "battle_scene.gd"
   },
   {
    "s": "check_kz.gd",
@@ -15374,7 +15590,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lb.gd#79"
+   "g": "check_lb.gd#79",
+   "part": "battle.gd"
   },
   {
    "s": "check_lb.gd",
@@ -15430,7 +15647,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lc.gd#233"
+   "g": "check_lc.gd#233",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_lc.gd",
@@ -15672,7 +15890,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lp.gd#321"
+   "g": "check_lp.gd#321",
+   "part": "battle.gd"
   },
   {
    "s": "check_lp.gd",
@@ -15764,6 +15983,107 @@
    "g": "check_lq.gd#310"
   },
   {
+   "s": "check_lr.gd",
+   "fn": "_s1_chain",
+   "h": "scenes/bat",
+   "n": "path=\"res://scripts/%s.gd\"",
+   "p": "+",
+   "r": "missing-file",
+   "k": "format",
+   "how": "read",
+   "g": "check_lr.gd#76"
+  },
+  {
+   "s": "check_lr.gd",
+   "fn": "_s1_chain",
+   "h": "scenes/bat",
+   "n": "path=\"res://scripts/battle.gd\"",
+   "p": "-",
+   "r": "missing-file",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lr.gd#77"
+  },
+  {
+   "s": "check_lr.gd",
+   "fn": "_s5_lists",
+   "h": "build_pin_manifest.py",
+   "n": "BATTLE_PARTS = [",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lr.gd#125"
+  },
+  {
+   "s": "check_lr.gd",
+   "fn": "_s5_lists",
+   "h": "build_pin_manifest.py",
+   "n": "]",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lr.gd#127"
+  },
+  {
+   "s": "test_batch_ah.gd",
+   "fn": "_test_doc_matches_code",
+   "h": "docs/master.html",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "test_batch_ah.gd#320",
+   "expr": "listed"
+  },
+  {
+   "s": "test_batch_ah.gd",
+   "fn": "_test_doc_matches_code",
+   "h": "docs/master.html",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "test_batch_ah.gd#326",
+   "expr": "ab"
+  },
+  {
+   "s": "test_batch_ah.gd",
+   "fn": "_test_doc_matches_code",
+   "h": "docs/master.html",
+   "n": "(Batch ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "test_batch_ah.gd#315"
+  },
+  {
+   "s": "test_batch_ah.gd",
+   "fn": "_test_doc_matches_code",
+   "h": "docs/master.html",
+   "n": "Class pool (earnable by all three specs)",
+   "p": "-",
+   "r": "absent",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_ah.gd#321"
+  },
+  {
+   "s": "test_batch_ah.gd",
+   "fn": "_test_doc_matches_code",
+   "h": "docs/master.html",
+   "n": "Last updated:",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_ah.gd#312"
+  },
+  {
    "s": "test_batch_ah.gd",
    "fn": "_test_perfects",
    "h": "scripts/battle.gd",
@@ -15772,7 +16092,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ah.gd#297"
+   "g": "test_batch_ah.gd#297",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ah.gd",
@@ -15783,7 +16104,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ah.gd#296"
+   "g": "test_batch_ah.gd#296",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ah.gd",
@@ -15816,7 +16138,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ar.gd#191"
+   "g": "test_batch_ar.gd#191",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ar.gd",
@@ -15838,7 +16161,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ar.gd#557"
+   "g": "test_batch_ar.gd#557",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ar.gd",
@@ -15926,7 +16250,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ar.gd#368"
+   "g": "test_batch_ar.gd#368",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ar.gd",
@@ -15937,7 +16262,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ar.gd#367"
+   "g": "test_batch_ar.gd#367",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ar.gd",
@@ -16028,7 +16354,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_as.gd#136"
+   "g": "test_batch_as.gd#136",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_as.gd",
@@ -16039,7 +16366,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_as.gd#135"
+   "g": "test_batch_as.gd#135",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_as.gd",
@@ -16083,7 +16411,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_as.gd#139"
+   "g": "test_batch_as.gd#139",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_as.gd",
@@ -16107,26 +16436,16 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_as.gd#207"
-  },
-  {
-   "s": "test_batch_at.gd",
-   "fn": "_claude_md",
-   "h": "CLAUDE.md",
-   "n": " — cold_snap",
-   "p": "+",
-   "r": "unresolved",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_at.gd#292"
+   "g": "test_batch_as.gd#207",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_at.gd",
    "fn": "_claude_md",
    "h": "CLAUDE.md",
    "n": "EXCLUSIVE talent pair (",
-   "p": "+",
-   "r": "unresolved",
+   "p": "-",
+   "r": "absent",
    "k": "literal",
    "how": "read",
    "g": "test_batch_at.gd#291"
@@ -16139,8 +16458,8 @@
    "p": "-",
    "r": "absent",
    "k": "literal",
-   "how": "derived",
-   "g": "test_batch_at.gd#293"
+   "how": "read",
+   "g": "test_batch_at.gd#291"
   },
   {
    "s": "test_batch_at.gd",
@@ -16151,7 +16470,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#369"
+   "g": "test_batch_at.gd#367",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16162,7 +16482,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#610"
+   "g": "test_batch_at.gd#608",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16173,7 +16494,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#612"
+   "g": "test_batch_at.gd#610"
   },
   {
    "s": "test_batch_at.gd",
@@ -16184,7 +16505,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#611"
+   "g": "test_batch_at.gd#609",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16195,7 +16517,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#611"
+   "g": "test_batch_at.gd#609",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16243,7 +16566,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#221"
+   "g": "test_batch_at.gd#221",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16265,7 +16589,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#222"
+   "g": "test_batch_at.gd#222",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16298,7 +16623,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#226"
+   "g": "test_batch_at.gd#226",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16320,7 +16646,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#227"
+   "g": "test_batch_at.gd#227",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16331,7 +16658,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#225"
+   "g": "test_batch_at.gd#225",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16342,7 +16670,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_at.gd#225"
+   "g": "test_batch_at.gd#225",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_at.gd",
@@ -16540,7 +16869,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_au.gd#193"
+   "g": "test_batch_au.gd#193",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_au.gd",
@@ -16551,7 +16881,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_au.gd#191"
+   "g": "test_batch_au.gd#191",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_au.gd",
@@ -16628,7 +16959,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_au.gd#192"
+   "g": "test_batch_au.gd#192",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_au.gd",
@@ -16684,7 +17016,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#153"
+   "g": "test_batch_av.gd#153",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -16717,7 +17050,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_av.gd#156"
+   "g": "test_batch_av.gd#156",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -16739,7 +17073,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_av.gd#156"
+   "g": "test_batch_av.gd#156",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -16805,7 +17140,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#154"
+   "g": "test_batch_av.gd#154",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -16816,7 +17152,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#153"
+   "g": "test_batch_av.gd#153",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17069,7 +17406,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#169"
+   "g": "test_batch_av.gd#169",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17080,7 +17418,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#168"
+   "g": "test_batch_av.gd#168",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17113,7 +17452,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#420"
+   "g": "test_batch_av.gd#420",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17124,7 +17464,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#419"
+   "g": "test_batch_av.gd#419",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17146,7 +17487,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#198"
+   "g": "test_batch_av.gd#198",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_av.gd",
@@ -17179,7 +17521,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_av.gd#197"
+   "g": "test_batch_av.gd#197",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17345,7 +17688,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#127"
+   "g": "test_batch_aw.gd#127",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17356,7 +17700,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#128"
+   "g": "test_batch_aw.gd#128",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17367,7 +17712,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#127"
+   "g": "test_batch_aw.gd#127",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17400,7 +17746,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#192"
+   "g": "test_batch_aw.gd#192",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17411,7 +17758,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#193"
+   "g": "test_batch_aw.gd#193",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17422,7 +17770,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#191"
+   "g": "test_batch_aw.gd#191",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17433,7 +17782,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#186"
+   "g": "test_batch_aw.gd#186",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17444,7 +17794,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#187"
+   "g": "test_batch_aw.gd#187",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17455,7 +17806,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#190"
+   "g": "test_batch_aw.gd#190",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17500,7 +17852,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#196"
+   "g": "test_batch_aw.gd#196",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17511,7 +17864,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#197"
+   "g": "test_batch_aw.gd#197",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17522,7 +17876,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#318"
+   "g": "test_batch_aw.gd#318",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17533,7 +17888,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#318"
+   "g": "test_batch_aw.gd#318",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17555,7 +17911,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#218"
+   "g": "test_batch_aw.gd#218",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17566,7 +17923,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#220"
+   "g": "test_batch_aw.gd#220",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17588,7 +17946,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#220"
+   "g": "test_batch_aw.gd#220",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17599,7 +17958,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#210"
+   "g": "test_batch_aw.gd#210",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17610,7 +17970,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#219"
+   "g": "test_batch_aw.gd#219",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17665,7 +18026,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_aw.gd#215"
+   "g": "test_batch_aw.gd#215",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17687,7 +18049,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17698,7 +18061,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17709,7 +18073,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_display.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17720,7 +18085,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17731,7 +18097,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17742,7 +18109,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17753,7 +18121,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_aw.gd",
@@ -17764,7 +18133,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_aw.gd#183"
+   "g": "test_batch_aw.gd#183",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -17952,7 +18322,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#135"
+   "g": "test_batch_ax.gd#135",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -17963,7 +18334,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#134"
+   "g": "test_batch_ax.gd#134",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18007,7 +18379,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#128"
+   "g": "test_batch_ax.gd#128",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18117,7 +18490,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#148"
+   "g": "test_batch_ax.gd#148",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18139,7 +18513,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#147"
+   "g": "test_batch_ax.gd#147",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18150,7 +18525,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#146"
+   "g": "test_batch_ax.gd#146",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18161,7 +18537,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#151"
+   "g": "test_batch_ax.gd#151",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18195,7 +18572,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#218"
+   "g": "test_batch_ax.gd#218",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18206,7 +18584,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#213"
+   "g": "test_batch_ax.gd#213",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18228,7 +18607,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#217"
+   "g": "test_batch_ax.gd#217",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18239,7 +18619,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#214"
+   "g": "test_batch_ax.gd#214",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18250,7 +18631,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#232"
+   "g": "test_batch_ax.gd#232",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18261,7 +18643,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#232"
+   "g": "test_batch_ax.gd#232",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18283,7 +18666,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#246"
+   "g": "test_batch_ax.gd#246",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18294,7 +18678,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#239"
+   "g": "test_batch_ax.gd#239",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18317,7 +18702,8 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_ax.gd#249",
-   "alt": true
+   "alt": true,
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18329,7 +18715,8 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_ax.gd#248",
-   "alt": true
+   "alt": true,
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18363,7 +18750,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#237"
+   "g": "test_batch_ax.gd#237",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18374,7 +18762,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ax.gd#243"
+   "g": "test_batch_ax.gd#243",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18385,7 +18774,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#253"
+   "g": "test_batch_ax.gd#253",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18407,7 +18797,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ax.gd#251"
+   "g": "test_batch_ax.gd#251",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18429,7 +18820,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ax.gd#245"
+   "g": "test_batch_ax.gd#245",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ax.gd",
@@ -18551,7 +18943,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#251"
+   "g": "test_batch_ay.gd#251",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18562,7 +18955,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#248"
+   "g": "test_batch_ay.gd#248",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18573,7 +18967,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#250"
+   "g": "test_batch_ay.gd#250",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18584,7 +18979,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#247"
+   "g": "test_batch_ay.gd#247",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18595,7 +18991,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#246"
+   "g": "test_batch_ay.gd#246",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18606,7 +19003,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ay.gd#254"
+   "g": "test_batch_ay.gd#254",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18617,7 +19015,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#249"
+   "g": "test_batch_ay.gd#249",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18628,7 +19027,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ay.gd#255"
+   "g": "test_batch_ay.gd#255",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18639,7 +19039,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#172"
+   "g": "test_batch_ay.gd#172",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18661,7 +19062,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#467"
+   "g": "test_batch_ay.gd#467",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18672,7 +19074,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#410"
+   "g": "test_batch_ay.gd#410",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18683,7 +19086,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#268"
+   "g": "test_batch_ay.gd#268",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18705,7 +19109,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#272"
+   "g": "test_batch_ay.gd#272",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18716,7 +19121,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#276"
+   "g": "test_batch_ay.gd#276",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18728,7 +19134,8 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_ay.gd#275",
-   "alt": true
+   "alt": true,
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18751,7 +19158,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#269"
+   "g": "test_batch_ay.gd#269",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18762,7 +19170,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#274"
+   "g": "test_batch_ay.gd#274",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18773,7 +19182,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#271"
+   "g": "test_batch_ay.gd#271",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18784,7 +19194,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#267"
+   "g": "test_batch_ay.gd#267",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18795,7 +19206,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#270"
+   "g": "test_batch_ay.gd#270",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18817,7 +19229,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#271"
+   "g": "test_batch_ay.gd#271",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18828,7 +19241,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#273"
+   "g": "test_batch_ay.gd#273",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18839,7 +19253,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#268"
+   "g": "test_batch_ay.gd#268",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18850,7 +19265,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ay.gd#267"
+   "g": "test_batch_ay.gd#267",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ay.gd",
@@ -18898,7 +19314,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#248"
+   "g": "test_batch_az.gd#248",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18909,7 +19326,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#247"
+   "g": "test_batch_az.gd#247",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18920,7 +19338,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#243"
+   "g": "test_batch_az.gd#243",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18931,7 +19350,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#244"
+   "g": "test_batch_az.gd#244",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18942,7 +19362,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_az.gd#251"
+   "g": "test_batch_az.gd#251",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18964,7 +19385,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#245"
+   "g": "test_batch_az.gd#245",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -18975,7 +19397,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_az.gd#252"
+   "g": "test_batch_az.gd#252",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19076,7 +19499,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#275"
+   "g": "test_batch_az.gd#275",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19087,7 +19511,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#277"
+   "g": "test_batch_az.gd#277",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19098,7 +19523,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#271"
+   "g": "test_batch_az.gd#271",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19131,7 +19557,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#278"
+   "g": "test_batch_az.gd#278",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19142,7 +19569,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_az.gd#276"
+   "g": "test_batch_az.gd#276",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_az.gd",
@@ -19203,7 +19631,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#230"
+   "g": "test_batch_ba.gd#230",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19214,7 +19643,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#227"
+   "g": "test_batch_ba.gd#227",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19225,7 +19655,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#232"
+   "g": "test_batch_ba.gd#232",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19247,7 +19678,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#234"
+   "g": "test_batch_ba.gd#234",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19258,7 +19690,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#228"
+   "g": "test_batch_ba.gd#228",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19269,7 +19702,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#229"
+   "g": "test_batch_ba.gd#229",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19511,7 +19945,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#224"
+   "g": "test_batch_ba.gd#224",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19533,7 +19968,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#262"
+   "g": "test_batch_ba.gd#262",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19544,7 +19980,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#256"
+   "g": "test_batch_ba.gd#256",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19577,7 +20014,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#254"
+   "g": "test_batch_ba.gd#254",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19588,7 +20026,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#255"
+   "g": "test_batch_ba.gd#255",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19599,7 +20038,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ba.gd#260"
+   "g": "test_batch_ba.gd#260",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19632,7 +20072,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19643,7 +20084,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19654,7 +20096,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19665,7 +20108,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19676,7 +20120,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19687,7 +20132,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ba.gd",
@@ -19698,7 +20144,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_ba.gd#188"
+   "g": "test_batch_ba.gd#188",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -19742,7 +20189,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#160"
+   "g": "test_batch_bb.gd#160",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -19753,7 +20201,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#152"
+   "g": "test_batch_bb.gd#152",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -19764,7 +20213,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#152"
+   "g": "test_batch_bb.gd#152",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -19775,7 +20225,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#153"
+   "g": "test_batch_bb.gd#153",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -19786,7 +20237,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#159"
+   "g": "test_batch_bb.gd#159",
+   "part": "battle_display.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20017,7 +20469,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#315"
+   "g": "test_batch_bb.gd#315",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20028,7 +20481,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#315"
+   "g": "test_batch_bb.gd#315",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20061,7 +20515,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#264"
+   "g": "test_batch_bb.gd#264",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20094,7 +20549,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#267"
+   "g": "test_batch_bb.gd#267",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20116,7 +20572,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#265"
+   "g": "test_batch_bb.gd#265",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20127,7 +20584,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#80"
+   "g": "test_batch_bb.gd#80",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20138,7 +20596,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#77"
+   "g": "test_batch_bb.gd#77",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20149,7 +20608,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#81"
+   "g": "test_batch_bb.gd#81",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20171,7 +20631,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#75"
+   "g": "test_batch_bb.gd#75",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20193,7 +20654,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#73"
+   "g": "test_batch_bb.gd#73",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20204,7 +20666,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#81"
+   "g": "test_batch_bb.gd#81",
+   "part": "battle_menus.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20237,7 +20700,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#78"
+   "g": "test_batch_bb.gd#78",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20248,7 +20712,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#74"
+   "g": "test_batch_bb.gd#74",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20270,7 +20735,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#173"
+   "g": "test_batch_bc.gd#173",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20292,7 +20758,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bc.gd#177"
+   "g": "test_batch_bc.gd#177",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20303,7 +20770,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#174"
+   "g": "test_batch_bc.gd#174",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20314,7 +20782,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#180"
+   "g": "test_batch_bc.gd#180",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20325,7 +20794,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#175"
+   "g": "test_batch_bc.gd#175",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20336,7 +20806,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bc.gd#178"
+   "g": "test_batch_bc.gd#178",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20347,7 +20818,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#112"
+   "g": "test_batch_bc.gd#112",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20358,7 +20830,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#110"
+   "g": "test_batch_bc.gd#110",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20369,7 +20842,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "test_batch_bc.gd#113"
+   "g": "test_batch_bc.gd#113",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20380,7 +20854,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#108"
+   "g": "test_batch_bc.gd#108",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20391,7 +20866,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#111"
+   "g": "test_batch_bc.gd#111",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20402,7 +20878,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#107"
+   "g": "test_batch_bc.gd#107",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20413,7 +20890,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#109"
+   "g": "test_batch_bc.gd#109",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20424,7 +20902,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#105"
+   "g": "test_batch_bc.gd#105",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20435,7 +20914,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#106"
+   "g": "test_batch_bc.gd#106",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20446,7 +20926,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#153"
+   "g": "test_batch_bc.gd#153",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20501,7 +20982,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#152"
+   "g": "test_batch_bc.gd#152",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20512,7 +20994,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#150"
+   "g": "test_batch_bc.gd#150",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20523,7 +21006,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#151"
+   "g": "test_batch_bc.gd#151",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20545,7 +21029,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#185"
+   "g": "test_batch_bc.gd#185",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20556,7 +21041,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#186"
+   "g": "test_batch_bc.gd#186",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20591,7 +21077,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#165"
+   "g": "test_batch_bc.gd#165",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20602,7 +21089,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#163"
+   "g": "test_batch_bc.gd#163",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20613,7 +21101,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#162"
+   "g": "test_batch_bc.gd#162",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20624,7 +21113,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#159"
+   "g": "test_batch_bc.gd#159",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20635,7 +21125,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#161"
+   "g": "test_batch_bc.gd#161",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20646,7 +21137,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#164"
+   "g": "test_batch_bc.gd#164",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20657,7 +21149,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#160"
+   "g": "test_batch_bc.gd#160",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20690,7 +21183,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bc.gd#170"
+   "g": "test_batch_bc.gd#170",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bc.gd",
@@ -20723,7 +21217,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#131"
+   "g": "test_batch_bd.gd#131",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20734,7 +21229,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#126"
+   "g": "test_batch_bd.gd#126",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20745,7 +21241,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#127"
+   "g": "test_batch_bd.gd#127",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20756,7 +21253,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#125"
+   "g": "test_batch_bd.gd#125",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20778,7 +21276,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#114"
+   "g": "test_batch_bd.gd#114",
+   "part": "battle_display.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20789,7 +21288,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#113"
+   "g": "test_batch_bd.gd#113",
+   "part": "battle_display.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20800,7 +21300,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#120"
+   "g": "test_batch_bd.gd#120",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20811,7 +21312,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#121"
+   "g": "test_batch_bd.gd#121",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20822,7 +21324,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#119"
+   "g": "test_batch_bd.gd#119",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bd.gd",
@@ -20833,7 +21336,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bd.gd#118"
+   "g": "test_batch_bd.gd#118",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20855,7 +21359,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#97"
+   "g": "test_batch_be.gd#97",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20866,7 +21371,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#98"
+   "g": "test_batch_be.gd#98",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20877,7 +21383,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#103"
+   "g": "test_batch_be.gd#103",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20888,7 +21395,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_be.gd#106"
+   "g": "test_batch_be.gd#106",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20899,7 +21407,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#100"
+   "g": "test_batch_be.gd#100",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20910,7 +21419,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#102"
+   "g": "test_batch_be.gd#102",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20921,7 +21431,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_be.gd#106"
+   "g": "test_batch_be.gd#106",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20932,7 +21443,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#101"
+   "g": "test_batch_be.gd#101",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20943,7 +21455,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_be.gd#107"
+   "g": "test_batch_be.gd#107",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20965,7 +21478,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#99"
+   "g": "test_batch_be.gd#99",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20987,7 +21501,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#80"
+   "g": "test_batch_be.gd#80",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -20998,7 +21513,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#81"
+   "g": "test_batch_be.gd#81",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -21009,7 +21525,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#94"
+   "g": "test_batch_be.gd#94",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -21020,7 +21537,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#94"
+   "g": "test_batch_be.gd#94",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -21031,7 +21549,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#93"
+   "g": "test_batch_be.gd#93",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_be.gd",
@@ -21042,7 +21561,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_be.gd#92"
+   "g": "test_batch_be.gd#92",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21053,7 +21573,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#100"
+   "g": "test_batch_bf.gd#100",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21064,7 +21585,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#104"
+   "g": "test_batch_bf.gd#104",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21075,7 +21597,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#101"
+   "g": "test_batch_bf.gd#101",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21086,7 +21609,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#102"
+   "g": "test_batch_bf.gd#102",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21097,7 +21621,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#103"
+   "g": "test_batch_bf.gd#103",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21174,7 +21699,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#93"
+   "g": "test_batch_bf.gd#93",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21185,7 +21711,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#94"
+   "g": "test_batch_bf.gd#94",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21196,7 +21723,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bf.gd#92"
+   "g": "test_batch_bf.gd#92",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21207,7 +21735,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bf.gd#91"
+   "g": "test_batch_bf.gd#91",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21229,7 +21758,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#87"
+   "g": "test_batch_bf.gd#87",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21240,7 +21770,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#88"
+   "g": "test_batch_bf.gd#88",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21251,7 +21782,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#97"
+   "g": "test_batch_bf.gd#97",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21262,7 +21794,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#163"
+   "g": "test_batch_bf.gd#163",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21273,7 +21806,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#164"
+   "g": "test_batch_bf.gd#164",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21284,7 +21818,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#161"
+   "g": "test_batch_bf.gd#161",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21295,7 +21830,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#161"
+   "g": "test_batch_bf.gd#161",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21306,7 +21842,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#162"
+   "g": "test_batch_bf.gd#162",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21317,7 +21854,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#110"
+   "g": "test_batch_bf.gd#110",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21328,7 +21866,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#111"
+   "g": "test_batch_bf.gd#111",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21361,7 +21900,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#113"
+   "g": "test_batch_bf.gd#113",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21372,7 +21912,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bf.gd#108"
+   "g": "test_batch_bf.gd#108",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bf.gd",
@@ -21394,7 +21935,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#124"
+   "g": "test_batch_bg.gd#124",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21427,7 +21969,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#125"
+   "g": "test_batch_bg.gd#125",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21438,7 +21981,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#126"
+   "g": "test_batch_bg.gd#126",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21449,7 +21993,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#126"
+   "g": "test_batch_bg.gd#126",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21460,7 +22005,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#123"
+   "g": "test_batch_bg.gd#123",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21482,7 +22028,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#130"
+   "g": "test_batch_bg.gd#130",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21537,7 +22084,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bg.gd#134"
+   "g": "test_batch_bg.gd#134",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21548,7 +22096,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bg.gd#134"
+   "g": "test_batch_bg.gd#134",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21570,7 +22119,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#116"
+   "g": "test_batch_bg.gd#116",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21581,7 +22131,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bg.gd#114"
+   "g": "test_batch_bg.gd#114",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21614,7 +22165,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bg.gd#119"
+   "g": "test_batch_bg.gd#119",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bg.gd",
@@ -21636,7 +22188,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#461"
+   "g": "test_batch_bh.gd#461",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21647,7 +22200,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#475"
+   "g": "test_batch_bh.gd#475",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21658,7 +22212,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#289"
+   "g": "test_batch_bh.gd#289",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21669,7 +22224,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#291"
+   "g": "test_batch_bh.gd#291",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21680,7 +22236,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#292"
+   "g": "test_batch_bh.gd#292",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21691,7 +22248,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#290"
+   "g": "test_batch_bh.gd#290",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21702,7 +22260,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#288"
+   "g": "test_batch_bh.gd#288",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21713,7 +22272,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#293"
+   "g": "test_batch_bh.gd#293",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21779,7 +22339,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#280"
+   "g": "test_batch_bh.gd#280",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21812,7 +22373,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#215"
+   "g": "test_batch_bh.gd#215",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21823,7 +22385,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#216"
+   "g": "test_batch_bh.gd#216",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21834,7 +22397,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bh.gd#217"
+   "g": "test_batch_bh.gd#217",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bh.gd",
@@ -21889,7 +22453,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#144"
+   "g": "test_batch_bi.gd#144",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21900,7 +22465,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#145"
+   "g": "test_batch_bi.gd#145",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21911,7 +22477,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#147"
+   "g": "test_batch_bi.gd#147",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21922,7 +22489,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#147"
+   "g": "test_batch_bi.gd#147",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21945,7 +22513,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#181"
+   "g": "test_batch_bi.gd#181",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21956,7 +22525,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#181"
+   "g": "test_batch_bi.gd#181",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21978,7 +22548,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#177"
+   "g": "test_batch_bi.gd#177",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -21989,7 +22560,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#174"
+   "g": "test_batch_bi.gd#174",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22000,7 +22572,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#182"
+   "g": "test_batch_bi.gd#182",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22011,7 +22584,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#139"
+   "g": "test_batch_bi.gd#139",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22022,7 +22596,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#140"
+   "g": "test_batch_bi.gd#140",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22033,7 +22608,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#134"
+   "g": "test_batch_bi.gd#134",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22044,7 +22620,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#132"
+   "g": "test_batch_bi.gd#132",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22066,7 +22643,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#135"
+   "g": "test_batch_bi.gd#135",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22077,7 +22655,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#133"
+   "g": "test_batch_bi.gd#133",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22088,7 +22667,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#138"
+   "g": "test_batch_bi.gd#138",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22099,7 +22679,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#138"
+   "g": "test_batch_bi.gd#138",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22110,7 +22691,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#131"
+   "g": "test_batch_bi.gd#131",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22121,7 +22703,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#129"
+   "g": "test_batch_bi.gd#129",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22143,7 +22726,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#156"
+   "g": "test_batch_bi.gd#156",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22154,7 +22738,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#156"
+   "g": "test_batch_bi.gd#156",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22165,7 +22750,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#152"
+   "g": "test_batch_bi.gd#152",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22176,7 +22762,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#150"
+   "g": "test_batch_bi.gd#150",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22198,7 +22785,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#153"
+   "g": "test_batch_bi.gd#153",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22209,7 +22797,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#154"
+   "g": "test_batch_bi.gd#154",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22220,7 +22809,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#155"
+   "g": "test_batch_bi.gd#155",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22231,7 +22821,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#188"
+   "g": "test_batch_bi.gd#188",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22253,7 +22844,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#191"
+   "g": "test_batch_bi.gd#191",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22264,7 +22856,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#192"
+   "g": "test_batch_bi.gd#192",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22275,7 +22868,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#191"
+   "g": "test_batch_bi.gd#191",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22286,7 +22880,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#191"
+   "g": "test_batch_bi.gd#191",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22297,7 +22892,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#186"
+   "g": "test_batch_bi.gd#186",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22319,7 +22915,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bi.gd#159"
+   "g": "test_batch_bi.gd#159",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22352,7 +22949,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bi.gd#163"
+   "g": "test_batch_bi.gd#163",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bi.gd",
@@ -22554,7 +23152,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#32"
+   "g": "test_batch_bj.gd#32",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -22587,7 +23186,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#90"
+   "g": "test_batch_bj.gd#90",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -22686,7 +23286,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#45"
+   "g": "test_batch_bj.gd#45",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -22697,7 +23298,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#95"
+   "g": "test_batch_bj.gd#95",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -22708,7 +23310,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#90"
+   "g": "test_batch_bj.gd#90",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -22719,7 +23322,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bj.gd#92"
+   "g": "test_batch_bj.gd#92",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bj.gd",
@@ -23314,7 +23918,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bl.gd#182"
+   "g": "test_batch_bl.gd#182",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23325,7 +23930,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bl.gd#180"
+   "g": "test_batch_bl.gd#180",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23336,7 +23942,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bl.gd#180"
+   "g": "test_batch_bl.gd#180",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23347,7 +23954,8 @@
    "r": "code",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bl.gd#180"
+   "g": "test_batch_bl.gd#180",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23358,7 +23966,8 @@
    "r": "comment",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bl.gd#181"
+   "g": "test_batch_bl.gd#181",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23380,7 +23989,8 @@
    "r": "comment",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bl.gd#332"
+   "g": "test_batch_bl.gd#330",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23391,29 +24001,8 @@
    "r": "comment",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bl.gd#330"
-  },
-  {
-   "s": "test_batch_bl.gd",
-   "fn": "_section_negative_controls",
-   "h": "scripts/battle.gd",
-   "n": "func _enemy_turn",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "test_batch_bl.gd#324"
-  },
-  {
-   "s": "test_batch_bl.gd",
-   "fn": "_section_negative_controls",
-   "h": "scripts/battle.gd",
-   "n": "func _intent_category",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "test_batch_bl.gd#323"
+   "g": "test_batch_bl.gd#328",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23424,7 +24013,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bl.gd#331"
+   "g": "test_batch_bl.gd#329",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_bl.gd",
@@ -23623,7 +24213,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bm.gd#112"
+   "g": "test_batch_bm.gd#112",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bm.gd",
@@ -23634,7 +24225,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bm.gd#114"
+   "g": "test_batch_bm.gd#114",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bm.gd",
@@ -23646,7 +24238,8 @@
    "k": "literal",
    "how": "derived",
    "g": "test_batch_bm.gd#118",
-   "alt": true
+   "alt": true,
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bm.gd",
@@ -23668,7 +24261,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bm.gd#111"
+   "g": "test_batch_bm.gd#111",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bm.gd",
@@ -23987,7 +24581,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bm.gd#415"
+   "g": "test_batch_bm.gd#415",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bm.gd",
@@ -24155,7 +24750,8 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#281"
+   "g": "test_batch_bn.gd#281",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24223,7 +24819,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#56"
+   "g": "test_batch_bn.gd#56",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24234,7 +24831,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bn.gd#62"
+   "g": "test_batch_bn.gd#62",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24256,7 +24854,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#45"
+   "g": "test_batch_bn.gd#45",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24267,7 +24866,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#44"
+   "g": "test_batch_bn.gd#44",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24278,7 +24878,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#46"
+   "g": "test_batch_bn.gd#46",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24289,7 +24890,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#63"
+   "g": "test_batch_bn.gd#63",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24300,7 +24902,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#48"
+   "g": "test_batch_bn.gd#48",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24311,7 +24914,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#47"
+   "g": "test_batch_bn.gd#47",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24322,7 +24926,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bn.gd#52"
+   "g": "test_batch_bn.gd#52",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24333,7 +24938,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bn.gd#53"
+   "g": "test_batch_bn.gd#53",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24344,7 +24950,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#55"
+   "g": "test_batch_bn.gd#55",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24355,7 +24962,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#43"
+   "g": "test_batch_bn.gd#43",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bn.gd",
@@ -24366,7 +24974,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bn.gd#42"
+   "g": "test_batch_bn.gd#42",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24581,7 +25190,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#645"
+   "g": "test_batch_bo.gd#645",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24592,7 +25202,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#660"
+   "g": "test_batch_bo.gd#660",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24647,7 +25258,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bo.gd#266"
+   "g": "test_batch_bo.gd#266",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24735,7 +25347,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#292"
+   "g": "test_batch_bo.gd#292",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24801,7 +25414,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#262"
+   "g": "test_batch_bo.gd#262",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24867,7 +25481,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#291"
+   "g": "test_batch_bo.gd#291",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bp.gd",
@@ -24878,7 +25493,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#111"
+   "g": "test_batch_bp.gd#111",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bp.gd",
@@ -24889,7 +25505,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#110"
+   "g": "test_batch_bp.gd#110",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bp.gd",
@@ -24900,7 +25517,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#109"
+   "g": "test_batch_bp.gd#109",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25069,7 +25687,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#432"
+   "g": "test_batch_bp.gd#432",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25080,7 +25699,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#432"
+   "g": "test_batch_bp.gd#432",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25224,7 +25844,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#398"
+   "g": "test_batch_bq.gd#398",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25235,7 +25856,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#397"
+   "g": "test_batch_bq.gd#397",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25246,7 +25868,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#352"
+   "g": "test_batch_bq.gd#352",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25257,7 +25880,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#351"
+   "g": "test_batch_bq.gd#351",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25268,7 +25892,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#302"
+   "g": "test_batch_bq.gd#302",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25279,7 +25904,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#301"
+   "g": "test_batch_bq.gd#301",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25301,7 +25927,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#581"
+   "g": "test_batch_bq.gd#581",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25323,7 +25950,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bq.gd#119"
+   "g": "test_batch_bq.gd#119",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25522,7 +26150,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#362"
+   "g": "test_batch_br.gd#362",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25533,7 +26162,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#363"
+   "g": "test_batch_br.gd#363",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25544,7 +26174,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#494"
+   "g": "test_batch_br.gd#494",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25555,7 +26186,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#493"
+   "g": "test_batch_br.gd#493",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25588,7 +26220,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#397"
+   "g": "test_batch_br.gd#397",
+   "part": "battle_warband.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25599,7 +26232,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#648"
+   "g": "test_batch_br.gd#648",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25610,7 +26244,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_br.gd#653"
+   "g": "test_batch_br.gd#653",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25621,7 +26256,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#649"
+   "g": "test_batch_br.gd#649",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25632,7 +26268,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#654"
+   "g": "test_batch_br.gd#654",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25643,7 +26280,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#653"
+   "g": "test_batch_br.gd#653",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25676,7 +26314,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_br.gd#652"
+   "g": "test_batch_br.gd#652",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25687,7 +26326,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#318"
+   "g": "test_batch_br.gd#318",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25698,7 +26338,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#606"
+   "g": "test_batch_br.gd#606",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25720,7 +26361,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#610"
+   "g": "test_batch_br.gd#610",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25742,7 +26384,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#529"
+   "g": "test_batch_br.gd#529",
+   "part": "battle_bot.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25753,7 +26396,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#527"
+   "g": "test_batch_br.gd#527",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25764,7 +26408,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#530"
+   "g": "test_batch_br.gd#530",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25775,7 +26420,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#528"
+   "g": "test_batch_br.gd#528",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25786,7 +26432,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#527"
+   "g": "test_batch_br.gd#527",
+   "part": "battle_rules.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25797,7 +26444,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#527"
+   "g": "test_batch_br.gd#527",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25808,7 +26456,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#536"
+   "g": "test_batch_br.gd#536",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25819,7 +26468,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#455"
+   "g": "test_batch_br.gd#455",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25830,7 +26480,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#185"
+   "g": "test_batch_br.gd#185",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25841,7 +26492,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#182"
+   "g": "test_batch_br.gd#182",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25863,7 +26515,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#184"
+   "g": "test_batch_br.gd#184",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25874,7 +26527,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#181"
+   "g": "test_batch_br.gd#181",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25896,7 +26550,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#136"
+   "g": "test_batch_br.gd#136",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25907,7 +26562,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#162"
+   "g": "test_batch_br.gd#162",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25918,7 +26574,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#163"
+   "g": "test_batch_br.gd#163",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25929,7 +26586,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#165"
+   "g": "test_batch_br.gd#165",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25940,7 +26598,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#164"
+   "g": "test_batch_br.gd#164",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_br.gd",
@@ -25962,7 +26621,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#66"
+   "g": "test_batch_bs.gd#66",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -25973,7 +26633,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bs.gd#55"
+   "g": "test_batch_bs.gd#55",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -25984,7 +26645,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#52"
+   "g": "test_batch_bs.gd#52",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26039,7 +26701,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#53"
+   "g": "test_batch_bs.gd#53",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26050,7 +26713,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#51"
+   "g": "test_batch_bs.gd#51",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26072,7 +26736,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#54"
+   "g": "test_batch_bs.gd#54",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26083,7 +26748,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#50"
+   "g": "test_batch_bs.gd#50",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26105,7 +26771,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bs.gd#56"
+   "g": "test_batch_bs.gd#56",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26405,7 +27072,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#456"
+   "g": "test_batch_bs.gd#456",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26416,7 +27084,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bs.gd#283"
+   "g": "test_batch_bs.gd#283",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26427,7 +27096,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#280"
+   "g": "test_batch_bs.gd#280",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26438,7 +27108,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bs.gd#282"
+   "g": "test_batch_bs.gd#282",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26449,7 +27120,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#281"
+   "g": "test_batch_bs.gd#281",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26460,7 +27132,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bs.gd#504"
+   "g": "test_batch_bs.gd#504",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26493,7 +27166,8 @@
    "r": "runtime",
    "k": "composed",
    "how": "read",
-   "g": "test_batch_bs.gd#126"
+   "g": "test_batch_bs.gd#126",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26515,7 +27189,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_bt.gd#156",
+   "g": "test_batch_bt.gd#159",
    "expr": "n"
   },
   {
@@ -26527,7 +27201,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#152"
+   "g": "test_batch_bt.gd#155"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26538,7 +27212,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#159"
+   "g": "test_batch_bt.gd#162"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26549,7 +27223,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#161"
+   "g": "test_batch_bt.gd#164"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26560,7 +27234,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#165"
+   "g": "test_batch_bt.gd#168"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26571,7 +27245,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#157"
+   "g": "test_batch_bt.gd#160"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26582,7 +27256,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#149"
+   "g": "test_batch_bt.gd#152"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26593,7 +27267,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#124"
+   "g": "test_batch_bt.gd#127"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26604,7 +27278,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#125"
+   "g": "test_batch_bt.gd#128"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26615,7 +27289,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#123"
+   "g": "test_batch_bt.gd#126",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26626,7 +27301,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "test_batch_bt.gd#132"
+   "g": "test_batch_bt.gd#135"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26637,7 +27312,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26648,7 +27323,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26659,7 +27334,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26670,7 +27345,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26681,7 +27356,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26692,7 +27367,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "read",
-   "g": "test_batch_bt.gd#129"
+   "g": "test_batch_bt.gd#132"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26703,7 +27378,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bt.gd#137"
+   "g": "test_batch_bt.gd#140",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26714,7 +27390,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#138"
+   "g": "test_batch_bt.gd#141",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26725,7 +27402,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#140"
+   "g": "test_batch_bt.gd#143",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26747,7 +27425,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "test_batch_bt.gd#91"
+   "g": "test_batch_bt.gd#94"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26758,7 +27436,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#98"
+   "g": "test_batch_bt.gd#101"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26775,12 +27453,23 @@
    "s": "test_batch_bt.gd",
    "fn": "_synergy_rule",
    "h": "scripts/classes.gd",
+   "n": "BATCH CB: TRANCHE 3, THE MAGE NINE",
+   "p": "+",
+   "r": "comment",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bt.gd#89"
+  },
+  {
+   "s": "test_batch_bt.gd",
+   "fn": "_synergy_rule",
+   "h": "scripts/classes.gd",
    "n": "SYNERGY RULE STARTS HERE AND IS STANDING",
    "p": "+",
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#89"
+   "g": "test_batch_bt.gd#92"
   },
   {
    "s": "test_batch_bt.gd",
@@ -26791,7 +27480,7 @@
    "r": "alt-sibling",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#97",
+   "g": "test_batch_bt.gd#100",
    "alt": true
   },
   {
@@ -26803,7 +27492,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bt.gd#97",
+   "g": "test_batch_bt.gd#100",
    "alt": true
   },
   {
@@ -26815,7 +27504,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_bu.gd#220",
+   "g": "test_batch_bu.gd#221",
    "expr": "n"
   },
   {
@@ -26827,7 +27516,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "test_batch_bu.gd#226"
+   "g": "test_batch_bu.gd#227"
   },
   {
    "s": "test_batch_bu.gd",
@@ -26838,7 +27527,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bu.gd#216"
+   "g": "test_batch_bu.gd#217"
   },
   {
    "s": "test_batch_bu.gd",
@@ -26849,7 +27538,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bu.gd#228"
+   "g": "test_batch_bu.gd#229"
   },
   {
    "s": "test_batch_bu.gd",
@@ -26860,7 +27549,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bu.gd#230"
+   "g": "test_batch_bu.gd#231"
   },
   {
    "s": "test_batch_bu.gd",
@@ -26871,7 +27560,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bu.gd#234"
+   "g": "test_batch_bu.gd#235"
   },
   {
    "s": "test_batch_bu.gd",
@@ -26882,7 +27571,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bu.gd#213"
+   "g": "test_batch_bu.gd#214"
   },
   {
    "s": "test_batch_bu.gd",
@@ -27169,7 +27858,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_bw.gd#276",
+   "g": "test_batch_bw.gd#277",
    "expr": "n"
   },
   {
@@ -27181,7 +27870,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "test_batch_bw.gd#282"
+   "g": "test_batch_bw.gd#283"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27192,7 +27881,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_bw.gd#272"
+   "g": "test_batch_bw.gd#273"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27203,7 +27892,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#285"
+   "g": "test_batch_bw.gd#286"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27214,7 +27903,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#287"
+   "g": "test_batch_bw.gd#288"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27225,7 +27914,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#291"
+   "g": "test_batch_bw.gd#292"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27236,7 +27925,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#283"
+   "g": "test_batch_bw.gd#284"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27247,7 +27936,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#269"
+   "g": "test_batch_bw.gd#270"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27258,7 +27947,7 @@
    "r": "alt-sibling",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#294",
+   "g": "test_batch_bw.gd#295",
    "alt": true
   },
   {
@@ -27270,7 +27959,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#294",
+   "g": "test_batch_bw.gd#295",
    "alt": true
   },
   {
@@ -27316,7 +28005,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#181"
+   "g": "test_batch_bw.gd#181",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27327,7 +28017,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bw.gd#179"
+   "g": "test_batch_bw.gd#179",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bw.gd",
@@ -27382,7 +28073,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#388"
+   "g": "test_batch_bx.gd#388",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27393,7 +28085,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#387"
+   "g": "test_batch_bx.gd#387",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27630,7 +28323,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#217"
+   "g": "test_batch_bx.gd#217",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27641,7 +28335,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#216"
+   "g": "test_batch_bx.gd#216",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27696,7 +28391,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#74"
+   "g": "test_batch_bx.gd#74",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27718,7 +28414,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#74"
+   "g": "test_batch_bx.gd#74",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_batch_bx.gd",
@@ -28073,7 +28770,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#175"
+   "g": "test_batch_cb.gd#175",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28084,7 +28782,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#177"
+   "g": "test_batch_cb.gd#177",
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28172,7 +28871,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#183"
+   "g": "test_batch_cb.gd#183",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28183,7 +28883,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#181"
+   "g": "test_batch_cb.gd#181",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28194,7 +28895,8 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "test_batch_cb.gd#186"
+   "g": "test_batch_cb.gd#186",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28205,7 +28907,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#184"
+   "g": "test_batch_cb.gd#184",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28216,7 +28919,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#182"
+   "g": "test_batch_cb.gd#182",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28227,7 +28931,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#180"
+   "g": "test_batch_cb.gd#180",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28238,7 +28943,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#181"
+   "g": "test_batch_cb.gd#181",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cb.gd",
@@ -28249,7 +28955,8 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#180"
+   "g": "test_batch_cb.gd#180",
+   "part": "battle_strike.gd"
   },
   {
    "s": "test_batch_cd.gd",
@@ -28617,7 +29324,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#205"
+   "g": "test_batch_ce.gd#205",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28639,7 +29347,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ce.gd#210"
+   "g": "test_batch_ce.gd#210",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28650,7 +29359,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ce.gd#209"
+   "g": "test_batch_ce.gd#209",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28661,7 +29371,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#214"
+   "g": "test_batch_ce.gd#214",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28683,7 +29394,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ce.gd#608"
+   "g": "test_batch_ce.gd#608",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28694,7 +29406,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#604"
+   "g": "test_batch_ce.gd#604",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28804,7 +29517,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cp.gd#100"
+   "g": "test_batch_cp.gd#100",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -28815,7 +29529,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cp.gd#101"
+   "g": "test_batch_cp.gd#101",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -28826,7 +29541,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cp.gd#96"
+   "g": "test_batch_cp.gd#96",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -28837,7 +29553,8 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "test_batch_cp.gd#220"
+   "g": "test_batch_cp.gd#220",
+   "part": "battle.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -28894,7 +29611,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cp.gd#228"
+   "g": "test_batch_cp.gd#228",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -28905,7 +29623,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_cp.gd#229"
+   "g": "test_batch_cp.gd#229",
+   "part": "battle_cast.gd"
   },
   {
    "s": "test_batch_cp.gd",
@@ -29048,7 +29767,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_run_harness.gd#180"
+   "g": "test_run_harness.gd#180",
+   "part": "battle.gd"
   },
   {
    "s": "test_run_harness.gd",
@@ -29059,7 +29779,8 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "test_run_harness.gd#182"
+   "g": "test_run_harness.gd#182",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_run_harness.gd",
@@ -29081,7 +29802,8 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_run_harness.gd#186"
+   "g": "test_run_harness.gd#186",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_run_harness.gd",
@@ -29114,7 +29836,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_run_harness.gd#179"
+   "g": "test_run_harness.gd#179",
+   "part": "battle_end.gd"
   },
   {
    "s": "test_run_harness.gd",
@@ -29170,7 +29893,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_runes.gd#275"
+   "g": "test_runes.gd#275",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_runes.gd",
@@ -29214,7 +29938,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_runes.gd#284"
+   "g": "test_runes.gd#284",
+   "part": "battle_scene.gd"
   },
   {
    "s": "test_runes.gd",
@@ -29225,7 +29950,8 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_runes.gd#282"
+   "g": "test_runes.gd#282",
+   "part": "battle.gd"
   },
   {
    "s": "test_runes.gd",

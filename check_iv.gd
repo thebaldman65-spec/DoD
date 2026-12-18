@@ -67,7 +67,7 @@ func _initialize() -> void:
 # off its initializer and every needle asserted against it is a pin (IU §6).
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -416,7 +416,7 @@ func _env_population() -> Dictionary:
 	for f in DirAccess.get_files_at("res://scripts"):
 		if not String(f).ends_with(".gd"):
 			continue
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		var cur := "(file)"
 		for line in src.split("\n"):
 			var fm := fn.search(line)
@@ -438,7 +438,7 @@ func _env_calls() -> Array:
 	for f in DirAccess.get_files_at("res://scripts"):
 		if not String(f).ends_with(".gd"):
 			continue
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		calls += src.count("get_environment(") + src.count("has_environment(")
 		named += rx.search_all(src).size()
 	return [calls, named]
@@ -511,7 +511,7 @@ func _s2_the_environment() -> void:
 	# THE LATENT ARM, AND THE WRITER ARRIVED WITH ITS DOOR (JS §1). BATCH JX §1 — every stage draws among every zone of the order now
 	# (the designer's ruling), three different zones a run (JX's ruling 2, accepted as taken) (`Run.draw_zones`). The arm asks the door, driven: a player's run, the flag
 	# exported in each of its spellings or not at all, meets every zone at every stage.
-	var order: Array = (_run.get_script() as Script).get_script_constant_map().get("ZONE_ORDER", [])
+	var order: Array = preload("res://battle_source.gd").constant_map(_run.get_script()).get("ZONE_ORDER", [])
 	var pools: Array = []
 	for st in int(_run.SLOT_COUNT):
 		pools.append(order)

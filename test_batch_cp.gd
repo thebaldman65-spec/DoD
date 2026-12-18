@@ -301,7 +301,7 @@ func _anvil_recompense_source() -> void:
 	# BY that reset. A Warden holding both gets nothing from the second while
 	# the first holds — and that falls out of the ORDERING at one site rather
 	# than from a carve-out, so what has to be asserted is the ordering.
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := src.find("if strike_target.has_status(\"anvil\"):")
 	ok(at >= 0, "the Anvil branch exists at the plating reset")
 	if at < 0:
@@ -345,7 +345,7 @@ func _cleric_inversions_survive() -> void:
 	# Elevation grants NO Faith and that Blessing of the Faithful does NOT drop
 	# the peak; CG made both answers move, and both checks had to be INVERTED
 	# in place with their setups intact.
-	var ce := FileAccess.get_file_as_string("res://test_batch_ce.gd")
+	var ce := preload("res://battle_source.gd").get_file_as_string("res://test_batch_ce.gd")
 	ok(ce != "", "test_batch_ce.gd is readable")
 	ok(ce.contains("_live_elevation"), "ce still drives Elevation")
 	ok(ce.contains("ELEVATION_STACKS_TEST"),
@@ -402,7 +402,7 @@ func _ironclad_rename() -> void:
 					% n_name)
 	ok(found_node, "the `tn_iron_will` node (wd_iron_will's field and magnitude) exists")
 	# master.html carries BOTH rows — §4.6 held one where it now holds two.
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(master.contains("Ironclad"), "master.html documents Ironclad")
 	ok(master.contains("Iron Will"), "master.html still documents Iron Will")
 
@@ -418,8 +418,8 @@ func _computed_block() -> void:
 	# BATCH IH §5 — the hero sheet's chips left it at IH §3, and their hover moved, builder and all, to
 	# `Run.ability_hover` (the Kit panel's rows and the kit preview read it): the live-Attack caller is
 	# that function now, read by its own body.
-	var map_src := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
-	var rs_src := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var map_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/map_screen.gd")
+	var rs_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	var hv_at := rs_src.find("func ability_hover(")
 	var hover_src := rs_src.substr(hv_at, rs_src.find("\nfunc ", hv_at + 10) - hv_at) if hv_at >= 0 else ""
 	ok(map_src.contains("Classes.computed_block("),
@@ -558,7 +558,7 @@ func _authored_digits() -> void:
 
 func _clamp_source() -> void:
 	print("\n§0 the clamp is at all three sites")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# `update_status` ASSIGNS where `add_status` MAXES, so each of the three
 	# reads what stands BEFORE `_apply_status` and writes the chip only when the
 	# new value is at least as strong. Asserted by NAME at each site, because a
@@ -583,7 +583,7 @@ func _clamp_source() -> void:
 	# census in CP's changelog entry. `held_breath` and `instinct` compute
 	# `status_power(...) - 1` and write it back, so a global max would freeze
 	# those counters forever.
-	var unit := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var unit := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var uf := unit.find("func update_status(")
 	ok(uf >= 0, "update_status exists")
 	if uf >= 0:

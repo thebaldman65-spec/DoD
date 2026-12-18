@@ -325,17 +325,17 @@ func _arcanist_authored() -> void:
 	ok(opt_outs.is_empty(),
 		"...and no node carries the `no_fallback` opt-out that went with the grants (%s)" % \
 			", ".join(opt_outs))
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(usrc.count("wrath_step_double") == 2,
 		"`wrath_step_double` still has exactly its field and its one read site")
 	# THE MACHINERY SURVIVES FOR RUNES. Deleting it would have been the tidy
 	# edit and the wrong one — four runes reach these branches.
-	var tsrc := FileAccess.get_file_as_string("res://scripts/talents.gd")
+	var tsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
 	ok(tsrc.contains("static func _collided("),
 		"the collision site is still authored, for the runes that reach it")
 	var rune_grants := 0
 	var runes_raw = JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	for key in runes_raw:
 		var pay3: Dictionary = (runes_raw[key] as Dictionary).get("payload", {})
 		if pay3.has("grant_ability") or pay3.has("new_ability"):
@@ -469,10 +469,10 @@ func _capstone_payloads() -> void:
 # ---------- source audits: the things a live test cannot see ----------
 
 func _source_audit() -> void:
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var tsrc := FileAccess.get_file_as_string("res://scripts/talents.gd")
-	var psrc := FileAccess.get_file_as_string("res://scripts/party_screen.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var tsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
+	var psrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/party_screen.gd")
 	# §4: exactly ONE field moves the damage step, and it is Magi's Wrath's.
 	ok(usrc.contains("if wrath_step_double > 0:"),
 		"the damage step reads wrath_step_double")
@@ -494,7 +494,7 @@ func _source_audit() -> void:
 	# second one is what makes the first permanent.
 	ok(not bsrc.contains("+ Classes.class_pool(Classes.class_of_spec(spec))"),
 		"the debug grant does not walk a class-wide boss pool")
-	ok(not FileAccess.get_file_as_string("res://scripts/classes.gd").contains(
+	ok(not preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd").contains(
 			"static func class_pool("),
 		"...and `class_pool()` itself is DELETED (DY §3), so it cannot come back by accident")
 	# §1: the grant site records a fallback rather than doing nothing.
@@ -524,7 +524,7 @@ func _source_audit() -> void:
 	# it named the node holding its row. The capstone shelf's stricter rule has
 	# NO successor, so its pin moves to the sheet's own record that the shelf
 	# and exclusivity went with FX, which is where the retirement is written.
-	var build_src := FileAccess.get_file_as_string("res://scripts/talents_screen.gd")
+	var build_src := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents_screen.gd")
 	ok(psrc.contains("const LOCK_GLYPH"), "an unworn node wears a lock glyph")
 	ok(psrc.contains("not bought"),
 		"...and its tooltip NAMES why it is unworn — not bought (FX: no row holds it instead)")
@@ -539,8 +539,8 @@ func _source_audit() -> void:
 # NEGATIVE CONTROLS, as source assertions for the two shapes that would
 # otherwise pass silently. A test that cannot fail proves nothing.
 func _negative_control_source() -> void:
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	# (1) putting the step-doubling back on Singularity.
 	ok(not usrc.contains("singularity > 0")
 		and not usrc.contains("singularity_crit_build > 0:\n\t\tstep"),

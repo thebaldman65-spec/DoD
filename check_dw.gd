@@ -84,7 +84,7 @@ func _s0_walks_are_delegations() -> void:
 	for f in REPAIRED_WALKS:
 		var fname: String = REPAIRED_WALKS[f][0]
 		var reached: int = REPAIRED_WALKS[f][1]
-		var src := FileAccess.get_file_as_string("res://" + f)
+		var src := preload("res://battle_source.gd").get_file_as_string("res://" + f)
 		ok(src != "", "§0: %s is unreadable" % f)
 		var bodies := Gate.returning_bodies(src)
 		ok(bodies.has(fname), "§0: %s::%s no longer exists — the walk was renamed, not repaired" % [f, fname])
@@ -110,7 +110,7 @@ func _s0_walks_are_delegations() -> void:
 	# than the violation, so the SIZE of that table is a claim worth pinning: it
 	# is ONE, and a batch that adds a second has to move this line and say why.
 	var da := load("res://check_da.gd")
-	var consts: Dictionary = da.get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(da)
 	var exempt: Dictionary = consts.get("RETURN_WALK_EXEMPT", {})
 	ok(exempt.size() == 1,
 		"§0: the widened sweep carries %d exemptions, not the ONE DW left it with — %s"
@@ -138,7 +138,7 @@ func _s1_digit_population() -> void:
 				live.append(ab.display_name)
 	live.sort()
 	var cp := load("res://test_batch_cp.gd")
-	var named: Array = Array(cp.get_script_constant_map().get("AUTHORED_DIGIT_ABILITIES", []))
+	var named: Array = Array(preload("res://battle_source.gd").constant_map(cp).get("AUTHORED_DIGIT_ABILITIES", []))
 	named.sort()
 	ok(live == named,
 		"§1: the live literal-digit population is %d and `test_batch_cp.AUTHORED_DIGIT_ABILITIES` names %d — %s against %s"
@@ -162,7 +162,7 @@ func _s2_perfectless_population() -> void:
 			live.append(ab.display_name)
 	live.sort()
 	var cp := load("res://test_batch_cp.gd")
-	var named: Array = Array(cp.get_script_constant_map().get("CHECK_WITHOUT_PERFECT", []))
+	var named: Array = Array(preload("res://battle_source.gd").constant_map(cp).get("CHECK_WITHOUT_PERFECT", []))
 	named.sort()
 	ok(live == named,
 		"§2: the live checked-but-Perfectless population is %d and `test_batch_cp.CHECK_WITHOUT_PERFECT` names %d — %s against %s"

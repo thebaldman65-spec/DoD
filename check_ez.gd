@@ -47,7 +47,7 @@ func _initialize() -> void:
 
 func _data() -> Dictionary:
 	return JSON.parse_string(
-		FileAccess.get_file_as_string("res://data/runes.json"))
+		preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 
 
 # Every LIVE id — DERIVED as "not retired", never listed, so a twenty-second
@@ -348,7 +348,7 @@ func _s1_the_conditions_are_retired() -> void:
 	# function left standing is the thing a later batch wires back up without
 	# a ruling, and `check_fn` §2 owns the whole census; this is EZ's own two.
 	var rsrc := Gate.strip_comments(
-		FileAccess.get_file_as_string("res://scripts/runes.gd"))
+		preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
 	ok(rsrc.length() > 1000, "§1: runes.gd read back short — the sweep read nothing")
 	ok(not rsrc.contains("func threshold_met(")
 			and not rsrc.contains("func breadth_met_fraction("),
@@ -575,7 +575,7 @@ func _s4_the_payloads() -> void:
 			for path in ["scripts/battle.gd", "scripts/unit.gd", "scripts/talents.gd",
 					"scripts/classes.gd", "scripts/run_state.gd"]:
 				var src := Gate.strip_comments(
-					FileAccess.get_file_as_string("res://" + path))
+					preload("res://battle_source.gd").get_file_as_string("res://" + path))
 				for raw4 in src.split("
 "):
 					var line4 := String(raw4)
@@ -884,7 +884,7 @@ func _s5_the_read_sites() -> void:
 	# wrapped, `check_ed` read **18 / 0 against a manifest missing five
 	# entries**; written flat, it named all five. **The gate is not widened here**
 	# — that is a change to its population — and the finding is in FC's report.
-	var b_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var b_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(b_src.count("rune_shared_ruin") == 1,
 		"§5: the Shared Ruin has exactly ONE read site in battle.gd (%d)"
 			% b_src.count("rune_shared_ruin"))

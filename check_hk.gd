@@ -425,7 +425,7 @@ func _s1_the_drop() -> void:
 	# repaired at LF §3 by the touch that gave §5 and §8 one figure): each window ran on to the next `func` line and so
 	# carried the next function's header comment, where a word this asks after could stand. `_fn_end` closes it on the
 	# first line after the header that is neither blank nor indented.
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var ce := bat.find("func _check_end() -> void:")
 	var ce_end := _fn_end(bat, ce)
 	var body := bat.substr(ce, ce_end - ce)
@@ -935,7 +935,7 @@ func _s4_the_crest() -> void:
 	# `check_ho` §1 drives the same doors with the two the file holds.
 	var authored := 0
 	var leaked: Array = []
-	var file_data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var file_data: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	for id in (file_data as Dictionary):
 		var fe: Dictionary = (file_data as Dictionary)[id]
 		if String(fe.get("scope", "")) == "party":
@@ -952,7 +952,7 @@ func _s4_the_crest() -> void:
 	var bare: Array = []
 	for f in ["res://scripts/run_state.gd", "res://scripts/map_screen.gd", "res://scripts/party_screen.gd",
 			"res://scripts/battle.gd", "res://scripts/shop_screen.gd", "res://scripts/run_sim.gd"]:
-		for ln in Gate.strip_comments(FileAccess.get_file_as_string(f)).split("\n"):
+		for ln in Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(f)).split("\n"):
 			if ln.contains("party_runes.size()") and (ln.contains(" < ") or ln.contains(" >= ")):
 				if ln.contains("PARTY_RUNE_SLOTS"):
 					readers += 1
@@ -1112,7 +1112,7 @@ func _s5_the_save() -> void:
 	ok(loaded and _names(_run.rune_bag) == bag_names and _names(_run.pending_rune_drops) == wait_names
 			and held_back == held_names,
 		"§5: the bag, the waiting drops or a hero's held runes did not round-trip")
-	var rs := FileAccess.get_file_as_string("res://scripts/run_state.gd")
+	var rs := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
 	var lr := rs.find("func load_run() -> bool:")
 	var lr_body := rs.substr(lr, rs.find("\nfunc ", lr + 10) - lr)
 	ok(lr_body.contains("if save_version < 10:"), "§5: the refusal floor moved off v10")
@@ -1223,7 +1223,7 @@ func _s5_the_save() -> void:
 
 func _s6_the_sim() -> void:
 	print("\n§6 — the sim: the bot takes the drop through the game's own door")
-	var sim := FileAccess.get_file_as_string("res://scripts/run_sim.gd")
+	var sim := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd")
 	var ob := sim.find("static func on_battle_end(")
 	var ob_body := sim.substr(ob, sim.find("\nstatic func ", ob + 10) - ob)
 	ok(ob_body.contains("if node_type == \"fight\":\n\t\t_sim_take_drop(run)"),

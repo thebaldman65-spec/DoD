@@ -75,7 +75,7 @@ func ok(cond: bool, what: String) -> void:
 func _initialize() -> void:
 	print("BATCH EC — THE GROUP BOUNDARY")
 	for res in DOCS:
-		_docs[DOCS[res]] = FileAccess.get_file_as_string(res)
+		_docs[DOCS[res]] = preload("res://battle_source.gd").get_file_as_string(res)
 	_re_str = RegEx.create_from_string("\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'")
 	_re_fmt = RegEx.create_from_string("%[-0-9.]*[dsfxv%]")
 	_re_not = RegEx.create_from_string("\\bnot\\s+[\\w.\\s]*$")
@@ -291,7 +291,7 @@ func _sweep() -> Array:
 	files.sort()
 	var rows: Array = []
 	for f in files:
-		var raw := FileAccess.get_file_as_string("res://" + (f as String))
+		var raw := preload("res://battle_source.gd").get_file_as_string("res://" + (f as String))
 		var reads := false
 		for res in DOCS:
 			if raw.contains(res as String):
@@ -402,7 +402,7 @@ func _s2_satisfaction(rows: Array) -> void:
 	# seam. The needles are unchanged word for word: what moved is the file
 	# they are asserted against, which is CW's split discipline — every suite
 	# whose pin moved is re-pointed in the SAME batch.
-	var cm := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(cm.contains("A GROUP OF LITERALS IS EVALUATED AS THE OPERATOR JOINS IT"),
 		"§2: docs/instrument-rules.md does not carry the rule this gate enforces")
 	ok(cm.contains("AN INSTRUMENT'S TERRITORY IS A CLAIM"),

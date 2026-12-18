@@ -123,7 +123,7 @@ block stood and never a new file.
 the equality rule travel with their parent. **Eight of the rows are FF §2's**, and they are the
 residue: rules written into this file AFTER the seam was taken, which the seam's own test puts on
 the other side of it. **Every row after those eight was written straight into the reference rather
-than moved there** — FG's, FH's, FI's, FR §5a's as FS §1 closed it, GZ §6's as HA §5 recorded it, HO's two, HP's one, HQ's one, HR's two, HS's one, HX's two, HY's two, ID's one, IE's two, II's two, IJ's one, IK's one, IM's three, IN's one, IO's two, IP's two, IQ's two, IR's one, IS's one, IT's three, IV's two and JT's two —
+than moved there** — FG's, FH's, FI's, FR §5a's as FS §1 closed it, GZ §6's as HA §5 recorded it, HO's two, HP's one, HQ's one, HR's two, HS's one, HX's two, HY's two, ID's one, IE's two, II's two, IJ's one, IK's one, IM's three, IN's one, IO's two, IP's two, IQ's two, IR's one, IS's one, IT's three, IV's two, JT's two and LR's one —
 and GW §2's, written there at GW and given its row only at HX (HV §3e found it missing; `check_hx` §1a now reds on one) —
 and four more are MOVED, FF §2's way: HG–HJ's census and supersession blocks, written back into this file after the seam
 was taken and sent over at HY §4 by the designer's ruling, and II §4's two, the archive practice's first pass — CP §3's
@@ -212,6 +212,7 @@ new block written here):
 | A BATCH READS `docs/state.md` AGAINST ITS FINISHED WORK: THE CLOSE-READ | IV §0.1 |
 | A BATCH RUNS THE FLOOR OF ITS LANE | JT §1 |
 | A CHECK THAT HAS PASSED EVERY BATCH FOR TEN BATCHES IS A CANDIDATE FOR RETIREMENT, AND EVERY REPORT NAMES ITS CANDIDATES | JT §1 |
+| AN INSTRUMENT READS THE BATTLE SCRIPT AS ONE TEXT, THROUGH `battle_source.gd` | LR |
 
 ## THE COMBAT RULES LIVE IN `docs/combat-rules.md` (STANDING, SET AT GR §2, RULED BY THE DESIGNER)
 > **THIS FILE IS STILL THE ONE A BATCH MUST READ. `docs/combat-rules.md` IS A REFERENCE IT POINTS AT,
@@ -782,10 +783,10 @@ them** — they move every batch.
 - **THE TEST SUITES ARE AT THE REPO ROOT, NOT IN `scripts/`.** `scripts/` is game code and stays
   selected in full. **Deselecting "the scripts folder" would drop `battle.gd` and keep every
   suite — the exact inverse of the intent.** Check a path before acting on a size figure.
-- **`scripts/battle.gd` IS THE LARGEST SCRIPT IN THE PROJECT AND IS NOT A SYNC PROBLEM THAT CAN BE
-  SOLVED**, because it is read constantly. **Recorded as a CODE-HEALTH observation: a file that
-  size wants splitting eventually, and doing it deliberately is far cheaper than doing it when it
-  becomes unworkable.**
+- **THE BATTLE SCRIPT IS THE LARGEST CODE IN THE PROJECT AND IS NOT A SYNC PROBLEM THAT CAN BE
+  SOLVED**, because it is read constantly. **It was split deliberately at LR, into eleven files by
+  subject** (the Architecture block below), before it became unworkable; the split moved no line
+  inside a function, so it is the same text in the sync, in eleven files of `scripts/`.
 - `addendum.html` is RETIRED (frozen history; do not update it) and lives in the archive folder,
   not in `docs/`.
 - **THE SHARE OF THE SYNC IS NOT A TARGET AND IS NOT TRACKED (RULED AT EE §1).** `CLAUDE.md` is
@@ -1596,9 +1597,23 @@ as a live decision.
   (Run.owned_ability_names forwards to it — autoloads don't resolve inside a
   class_name script).
 - `scripts/relics.gd`: permanent unlocks (user://relics.json), 1 per boss kill.
-- `scripts/battle.gd`: the big one — initiative timeline, Pressure/Break,
-  skill checks, statuses, AoE/random-hits, damage types + resists, items,
-  sim/autoplay modes, victory/defeat flow.
+- **THE BATTLE SCRIPT IS ELEVEN FILES SINCE LR (the designer's shape), ONE CHAIN OF `extends`, LOWEST FIRST**:
+  `scripts/battle.gd` (every constant, variable, signal and static, the ledgers, the sim reports and the small helpers
+  every layer calls) ← `battle_warband.gd` (the enemy's mind: intent, Malice and its spends, combos, the boss questions)
+  ← `battle_rules.gd` (the card's door: `_ability_usable`, the recast refusal, who a card may aim at) ←
+  `battle_display.gd` (the turn bar, the strips, the chips, the skill-check bar) ← `battle_statuses.gd` (the status
+  door, conjunctions, holds, ticks, every engine's meter, heals) ← `battle_strike.gd` (the shared door's pieces, misses,
+  damage taken and deaths, the rule engines, units entering the field, companions) ← `battle_cast.gd` (`_resolve` and
+  `_resolve_special`) ← `battle_bot.gd` (the sim bot's rotation) ← `battle_end.gd` (victory, defeat, spoils) ←
+  `battle_menus.gd` (the action bar, pickers, items, tooltips, windows) ← `battle_scene.gd` (the one `scenes/battle.tscn`
+  attaches: the fight's start and the spawn, the turn loop, the debug menu and the keyboard). **Where a rule or a gate says `battle.gd` it means the eleven**:
+  the battle script, read as one text through `battle_source.gd` (`docs/instrument-rules.md`).
+  · **A DECLARATION IS WRITTEN IN `battle.gd` AND NOWHERE ELSE** — a constant, a variable, a signal, a static — because
+    `get_script_constant_map()` lists only a file's own, and `Classes.FIGURE_SOURCES` and the figure doors read `Battle`'s
+    off that one file; a static function the sim calls on the script stays there too. `check_lr` §2 holds it.
+  · **A FUNCTION GOES IN THE LOWEST FILE THAT CAN SEE EVERYTHING IT CALLS**: a file cannot call a function written only in
+    a file above it (Godot refuses it at parse time), so a helper a lower layer needs moves down, never up. Nothing is
+    written twice (`check_lr` §3): a child's copy would override the base's in silence.
 - `scripts/unit.gd`: combatant node (sheet animations, bars, status chips,
   bleed buildup meter, outline shader hover).
 - Screens: main_menu → draft (pick 4 + relics) → class selection (`spec_choice.tscn`: three engine runes dealt, one taken — GK) →

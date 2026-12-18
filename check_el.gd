@@ -84,7 +84,7 @@ const NOT_A_MARK := ["ruin_primed", "charging", "spec_passive", "spec_passive_2"
 
 func _s1_mark_population() -> void:
 	print("--- EL §1: MARK is derived, not listed ---")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# `battle.gd` is a Node2D with no `class_name`, so its consts are reached
 	# through the loaded script (check_ct's idiom).
 	var battle_gd := load("res://scripts/battle.gd")
@@ -258,7 +258,7 @@ func _sorted(a: Array) -> Array:
 # nineteen batches.
 func _s2_document_table() -> void:
 	print("--- EL §2: master.html §6c is the code's table ---")
-	var doc := FileAccess.get_file_as_string("res://docs/master.html")
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var start := doc.find("6c. ARCHETYPE TAGS")
 	ok(start > 0, "master.html still carries a §6c ARCHETYPE TAGS section")
 	if start <= 0:
@@ -336,7 +336,7 @@ func _s3_widest_line() -> void:
 	ok(possible < 44,
 		"the widest possible tag line is under the 44-character ceiling (%d)" % possible)
 
-	var std := FileAccess.get_file_as_string("res://docs/text-standard.html")
+	var std := preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html")
 	ok(std.contains("<code>%s</code> at %d characters" % [longest, longest.length()]),
 		"§4.8a states the live longest word (%s at %d)" % [longest, longest.length()])
 	# ONE ARM, NOT TWO. A second `or` arm is a second way to pass, and the one

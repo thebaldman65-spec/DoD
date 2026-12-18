@@ -143,7 +143,7 @@ func _write_text(path: String, text: String) -> void:
 func _json(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
-	return JSON.parse_string(FileAccess.get_file_as_string(path))
+	return JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(path))
 
 
 func _profile_on_disk() -> Dictionary:

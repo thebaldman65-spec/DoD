@@ -96,8 +96,8 @@ func _initialize() -> void:
 	# The literal is written out on the assignment line on purpose: `check_ea`
 	# §3 sweeps every identifier ASSIGNED from `res://CLAUDE.md`, and a const
 	# path would hand it a holder it cannot see.
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	_cm = cm
 	_ir = ir
 	ok(_cm.length() > 100000, "CLAUDE.md read back %d chars" % _cm.length())
@@ -202,8 +202,8 @@ func _s3_the_tiebreak() -> void:
 	# tracked document that the manifest could not see, and `check_ed` could not
 	# enforce. **AN INSTRUMENT'S TERRITORY IS A CLAIM** (EC §2), and this gate
 	# is not exempt from it.
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(cm.contains("THIS FILE IS THE REQUIRED READ"),
 		"§3: CLAUDE.md no longer declares itself the required read")
 	ok(cm.contains("docs/instrument-rules.md"),
@@ -251,7 +251,7 @@ func _s4_no_pin_lives_only_in_the_index() -> void:
 	var scanned := 0
 	var accused: Array = []
 	for f2 in files:
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://" + f2))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + f2))
 		var names: Array = []
 		for m in assign.search_all(src):
 			var nm := m.get_string(1)
@@ -318,8 +318,8 @@ func _s5_the_subject_seam() -> void:
 	print("\n§5 — the subject seam: each combat index row names one rule, and no rule stands in both files")
 	# The holders are read from the path literal HERE, on the assignment line,
 	# so `build_pin_manifest.py` and `check_ea` §3 both see them (FF §2e).
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var cr := FileAccess.get_file_as_string("res://docs/combat-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
 	ok(cr.length() > 10000, "§5: docs/combat-rules.md read back %d chars" % cr.length())
 	# THE TWO FILES DECLARE THE SEAM, EACH FROM ITS OWN SIDE.
 	ok(cm.contains("docs/combat-rules.md"),

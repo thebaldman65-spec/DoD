@@ -482,7 +482,7 @@ func _ability_nodes() -> void:
 		"Glacial Prison carries its special")
 	var cc: Ability = Classes.spec_pool_ability("cryomancer", "Cryoclasm")
 	ok(cc != null and cc.special == "cryoclasm", "Cryoclasm carries its special")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# RE-POINTED 1 -> 3 AT BATCH DF, AND THE QUESTION IS THE SAME QUESTION. What
 	# this refuses is a SECOND COPY of a handler that could drift from the first.
 	# DA §2 put Glacial Prison into `RECAST_GATED` and said so in writing —
@@ -499,7 +499,7 @@ func _ability_nodes() -> void:
 # ---------- 4. §0: the initiative audit ----------
 
 func _initiative_audit() -> void:
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# THE HOLE, CLOSED. The opening roll seeds off effective speed now.
 	ok(src.contains("u.next_time = (100.0 / maxf(u.effective_speed(), 0.1))"),
 		"§0: the opening initiative roll seeds off effective_speed()")
@@ -524,7 +524,7 @@ func _initiative_audit() -> void:
 	ok(bad == 0, "§0: every next_time divisor is effective_speed() (%d are not)" % bad)
 	# Frigid Grip is the node §0 exists for, so its arithmetic is pinned too:
 	# PER STACK, and floored so a deep pile can never produce a zero divisor.
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(usrc.contains("maxf(0.5 - frigid_bonus * chill, 0.1)"),
 		"Frigid Grip slows PER STACK, floored")
 	# A bare BattleUnit has no nameplate, so the status list is built by hand
@@ -550,7 +550,7 @@ func _rune_audit() -> void:
 	var pool := {}
 	for id in Runes.ids():
 		pool[id] = Runes.config(id)
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var cryo := []
 	var mage := []
 	var mage_hf := []
@@ -668,7 +668,7 @@ func _dissolved_pair() -> void:
 	# dormant with their read sites (cold_snap_ranks and bitter_cold_ranks, §3).
 	# The sentence in the DG block below that points "above" at the pair is
 	# therefore history: what it pointed at is the check FX deleted here.
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# BATCH DG §2 — ASSERTIONS DELETED HERE, AND IT IS A DELIBERATE EXCEPTION TO
 	# "NEVER DELETE AN ASSERTION", RECORDED AS ONE. They pinned CLAUDE.md's
 	# EXCLUSIVE-PAIR LIST. CW §1 removed that list along with Batch AA's

@@ -103,7 +103,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -189,11 +189,11 @@ func _built() -> bool:
 			"treat_refusal", "treat_words", "treat_wound", "wound_chip_desc", "wound_words"]:
 		if not _run.has_method(m):
 			return false
-	return _run.get_script().get_script_constant_map().has("WOUND_KINDS") and Events.VERBS.has("treat_wound")
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).has("WOUND_KINDS") and Events.VERBS.has("treat_wound")
 
 
 func _k(name: String) -> Variant:
-	return _run.get_script().get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name)
 
 
 func _ki(name: String) -> int:
@@ -644,7 +644,7 @@ func _s5_card() -> void:
 	_controls(mp, all)
 	var marks: Array = all.filter(func(c): return (c as Control).has_meta("wound_mark"))
 	ok(marks.size() == 2, "§5: the map shows %d wound marks — want two" % marks.size())
-	var mk_consts: Dictionary = mp.get_script().get_script_constant_map()
+	var mk_consts: Dictionary = preload("res://battle_source.gd").constant_map(mp.get_script())
 	var room: float = float(mk_consts.get("WOUND_MARK_W", 0.0))
 	for mk in marks:
 		var i := int((mk as Control).get_meta("wound_mark"))

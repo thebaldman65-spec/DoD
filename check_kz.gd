@@ -219,7 +219,7 @@ func _s1_data() -> void:
 	ok(not lays.is_empty() and lays.values().all(func(v): return String((v as Array)[0]) == "stunned"),
 		"§1: a `FORM_LAYS` row lays something other than a Stun: %s" % [lays])
 	# THE PRIMER's ONE WRITER: the one line that lays it is `_prime_ruin`'s, and the Ruin's gain and the forming both call it.
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var lay_line := "_apply_status(target, \"ruin_primed\", 1)"
 	var at := bat.find(lay_line)
 	var owner := bat.rfind("\nfunc ", at)
@@ -331,7 +331,7 @@ func _s2_forms() -> void:
 		if not String(f).ends_with(".gd"):
 			continue
 		read_n += 1
-		for ln2 in FileAccess.get_file_as_string("res://scripts/" + f).split("\n"):
+		for ln2 in preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f).split("\n"):
 			var code := String(ln2).split("#")[0]
 			for sid in ["ruin", "stunned"]:
 				if code.contains("add_status(\"%s\"" % sid) or code.contains("add_status('%s'" % sid) \
@@ -467,7 +467,7 @@ func _s3_the_bill() -> void:
 
 func _s4_the_blast() -> void:
 	print("\n§4 — the blast at its body's next turn start, above the Stun's branch; the stacks stay")
-	var bat := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bat := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var rb := bat.find("\nfunc _run_battle(")
 	var rb_end := bat.find("\nfunc ", rb + 10)
 	var body := bat.substr(rb, rb_end - rb)
@@ -664,7 +664,7 @@ func _s7_the_label() -> void:
 		pop.append(["ability", (ab as Ability).display_name])
 	for n in Talents.tree():
 		pop.append(["node", String((n as Dictionary).get("name", ""))])
-	var kinds_foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var kinds_foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	for kind in kinds_foes:
 		pop.append(["enemy", String((kinds_foes[kind] as Dictionary).get("unit_name", ""))])
 		for fa in (kinds_foes[kind] as Dictionary).get("abilities", []):
@@ -748,10 +748,10 @@ func _flat(t: String) -> String:
 
 func _s8_record() -> void:
 	print("\n§8 — the documents say Reckoning is built")
-	var master := _flat(FileAccess.get_file_as_string("res://docs/master.html"))
+	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
 	ok(master.contains("<tr><td>Reckoning</td>") and master.contains("Five are in the game"),
 		"§8: master.html has no Reckoning row, or its conjunction block does not say five are in the game")
-	var rules := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	ok(cblk.contains("Reckoning is the fifth, built at KZ") and not cblk.contains("Reckoning is designed")
@@ -759,7 +759,7 @@ func _s8_record() -> void:
 		"§8: CLAUDE.md's conjunction block does not say Reckoning is built, or still carries the marker")
 	ok(cblk.contains("A Reckoning's primer is the Ruin's own") and cblk.contains("A trap's Reckoning blasts as it springs"),
 		"§8: CLAUDE.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")
-	var state := _flat(FileAccess.get_file_as_string("res://docs/state.md"))
+	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
 	ok(state.contains("RECKONING BUILT AT KZ"), "§8: docs/state.md's conjunction block does not say Reckoning is built")
 
 

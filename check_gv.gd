@@ -300,7 +300,7 @@ func _initialize() -> void:
 
 func _data() -> Dictionary:
 	var f := FileAccess.open("res://data/runes.json", FileAccess.READ)
-	return JSON.parse_string(f.get_as_text())
+	return JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 
 
 # Every live ordinary rune, by id, in the file's order.
@@ -619,7 +619,7 @@ func _drive(id: String, s: Node) -> Dictionary:
 			# `battle.gd`: the rune's stack is the one above it, so with the rune the
 			# ally peaks one higher before he releases. The literal 5 reached one past
 			# CZ's three; at eight it reached neither arm's release, and both read 5.
-			s._gain_faith(ally, int(s.get_script().get_script_constant_map()["FAITH_RELEASE"]) + 1, "gv")
+			s._gain_faith(ally, int(preload("res://battle_source.gd").constant_map(s.get_script())["FAITH_RELEASE"]) + 1, "gv")
 			return {"peak": ally.faith_peak}
 		"layered_aegis":
 			# BATCH HC §2 — OFF THE BAR ONLY. Divine Shield is the Devout's enabler:
@@ -935,10 +935,10 @@ func _s1_every_rune_driven() -> void:
 	var kit := 0
 	var crest := 0
 	var mech := 0
-	var hf_src := FileAccess.get_file_as_string("res://check_hf.gd")
-	var lp_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_lp.gd"))
-	var ho_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_ho.gd"))
-	var hp_src := Gate.strip_comments(FileAccess.get_file_as_string("res://check_hp.gd"))
+	var hf_src := preload("res://battle_source.gd").get_file_as_string("res://check_hf.gd")
+	var lp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lp.gd"))
+	var ho_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_ho.gd"))
+	var hp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_hp.gd"))
 	for id in _ordinary():
 		# BATCH HO §3 — A `CREST` RUNE HAS NO ENGINE AND NO HERO TO SEAT IT ON, AND
 		# `check_ho` §5 DRIVES IT WORN THROUGH THE CREST AND BARE (the group's
@@ -955,7 +955,7 @@ func _s1_every_rune_driven() -> void:
 			var by_hp: bool = hp_src.contains("const THREE := {") and hp_src.contains('"%s": {' % id) \
 				and hp_src.contains("func _s2c_each_through_a_fall_and_a_revive")
 			# BATCH JH §1 — OR `check_jh` §1f DOES: Communion, through a real fall and a real revive (`check_jg` §3d did until the re-key).
-			var by_jh: bool = String(id) == "communion" and FileAccess.get_file_as_string("res://check_jh.gd").contains("func _s1f_the_fight")
+			var by_jh: bool = String(id) == "communion" and preload("res://battle_source.gd").get_file_as_string("res://check_jh.gd").contains("func _s1f_the_fight")
 			ok(by_ho or by_hp or by_jh,
 				"§1: %s is worn by the crest and neither `check_ho` §5 nor `check_hp` §2 drives it — a CREST rune nobody drives" % id)
 			crest += 1

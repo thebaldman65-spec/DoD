@@ -97,7 +97,7 @@ func _run() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return "" if f == null else f.get_as_text()
+	return "" if f == null else preload("res://battle_source.gd").get_file_as_string(path)
 
 
 func _hero(scene: Node, idx: int) -> BattleUnit:
@@ -108,7 +108,7 @@ func _hero(scene: Node, idx: int) -> BattleUnit:
 # them — read the constant map instead. The test asserts against the named
 # constants rather than repeating 25 and 40, or it is a mirror of the code.
 func _const(scene: Node, name: String) -> int:
-	return int(scene.get_script().get_script_constant_map()[name])
+	return int(preload("res://battle_source.gd").constant_map(scene.get_script())[name])
 
 
 # BATCH FX — THE PAYLOADS THE RETIRED NODES CARRIED. FX deleted the twelve spec

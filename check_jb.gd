@@ -60,7 +60,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -97,7 +97,7 @@ func _tsv(path: String, need: Array) -> Array:
 
 
 func _konst(name: String) -> Variant:
-	return (_run.get_script() as Script).get_script_constant_map().get(name, null)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
 
 func _cuts() -> Array:
@@ -165,7 +165,7 @@ func _s1_the_two_rules() -> void:
 	var hits: Array = []
 	var replaced_in := 0
 	for p in files:
-		var src := FileAccess.get_file_as_string(String(p))
+		var src := preload("res://battle_source.gd").get_file_as_string(String(p))
 		var flat := _flat(src).to_lower()
 		if flat.contains("costs your heroes"):
 			replaced_in += 1
@@ -175,7 +175,7 @@ func _s1_the_two_rules() -> void:
 	ok(hits.is_empty(), "§1: %d living lines still promise one-sidedness: %s" % [hits.size(), str(hits.slice(0, 6))])
 	ok(files.size() > 25 and replaced_in >= 2,
 		"§1: the sweep read %d files and %d state what replaced the promise — its positive arm reads nothing" % [files.size(), replaced_in])
-	ok(_flat(FileAccess.get_file_as_string("res://scripts/offer_screen.gd")).contains("the condition costs your heroes"),
+	ok(_flat(preload("res://battle_source.gd").get_file_as_string("res://scripts/offer_screen.gd")).contains("the condition costs your heroes"),
 		"§1: the offer screen's line does not say what replaced the promise")
 	# THE GLOSSARY, THROUGH ITS OWN DOOR: what a player reads, its tokens resolved.
 	var entry: Dictionary = Glossary.entry("modifier")
@@ -697,7 +697,7 @@ func _s5_the_cut() -> void:
 	# neither may red a closed batch. So the cut is found by its own heading, and the size holds while the stamp names JB.
 	var at := arch.find("\n## ARCHIVED AT JB")
 	ok(at >= 0 and arch.substr(at, 100).contains("48837df"), "§5: the archive holds no cut of JB's, taken from JA's commit")
-	var state := FileAccess.get_file_as_string("res://docs/state.md")
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var live := state.to_utf8_buffer().size()
 	var stamp := RegEx.create_from_string("Last rewritten: [^\\n]*\\(Batch ([A-Z]{2})").search(state)
 	var writer := stamp.get_string(1) if stamp != null else "none"

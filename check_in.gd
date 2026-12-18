@@ -96,7 +96,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -564,7 +564,7 @@ func _s1i_the_words() -> void:
 	ok(lad.contains("severity 5"), "§1i: the ladder entry does not say Ruin's gambles are severity 5")
 	# RE-POINTED AT IO §2: each of IN's two that stayed has its row at the grade the table gives it now, and the two removed
 	# have none.
-	var mh := FileAccess.get_file_as_string("res://docs/master.html")
+	var mh := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var missing: Array = []
 	for id2 in FOUR:
 		if not mh.contains("<td>%s</td><td>%d</td>" % [String(FOUR[id2][0]), int(_run.modifier_severity(String(id2)))]):
@@ -724,7 +724,7 @@ func _s3_the_bots_price() -> void:
 		ok(false, "§3: the enemy board did not spawn")
 	await _clear(s2)
 	# WHICH ENEMIES PAY A PRICE AT ALL: read off the data.
-	var foes_d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes_d: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var costed: Array = []
 	for kind in foes_d:
 		for fa in (foes_d[kind] as Dictionary).get("abilities", []):
@@ -800,8 +800,8 @@ func _s4_the_picks_named() -> void:
 
 func _s0_rulings() -> void:
 	print("\n§0 — §0.7's note and the merchant's rule, recorded")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var note := "## STANDING RULE — A DRIVE IS A PROOF OF THE PREDICATE ONLY WHEN THE PREDICATE CHOOSES WHAT IT DRIVES (Batch IN §0.7"
 	ok(ir.count(note) == 1, "§0.7: `docs/instrument-rules.md` heads the note %d times, want once" % ir.count(note))
 	# Its index row in `CLAUDE.md` is `check_hx` §1a's to hold: a needle on an index row is satisfied by the index alone

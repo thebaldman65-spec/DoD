@@ -432,7 +432,7 @@ func _s7_the_long_draw_miss(scene: Node, ss: BattleUnit, battle) -> void:
 	# cancel, and the bot's roll. The bot never runs the bar (§5 says why it is
 	# not driven here), so its record is asserted as a property of every writer:
 	# a writer without the key hands the sim a Long Draw with no cost.
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var writers := 0
 	var bad: Array = []
 	var at := src.find("sc_sequence = {")

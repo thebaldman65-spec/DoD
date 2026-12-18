@@ -99,7 +99,7 @@ func _initialize() -> void:
 
 func _src(path: String) -> String:
 	if not _strip.has(path):
-		_strip[path] = Gate.strip_comments(FileAccess.get_file_as_string("res://" + path))
+		_strip[path] = Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
 	return _strip[path]
 
 
@@ -224,7 +224,7 @@ func _s1a_the_deck() -> void:
 	for df in DirAccess.get_files_at("res://data"):
 		if not String(df).ends_with(".json"):
 			continue
-		var dsrc := FileAccess.get_file_as_string("res://data/" + String(df))
+		var dsrc := preload("res://battle_source.gd").get_file_as_string("res://data/" + String(df))
 		for w2 in ["famine", "Famine", "cruel_order", "Cruel Order", "hungering_dark", "Hungering Dark"]:
 			if dsrc.contains(String(w2)):
 				left.append("%s in data/%s" % [w2, df])
@@ -591,7 +591,7 @@ func _s1f_the_words() -> void:
 	var sev := String(Glossary.entry("severity").get("long", ""))
 	ok(sev.contains("severity of 1 to 5") and sev.contains("A SEVERITY IS A RANK BY WHAT A MODIFIER COSTS"),
 		"§1f: the severity entry does not say a severity is a rank by what the modifier costs")
-	var mh := FileAccess.get_file_as_string("res://docs/master.html")
+	var mh := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var rows_bad: Array = []
 	for id3 in _run.MODIFIERS:
 		var cfg: Dictionary = _run.MODIFIERS[id3]
@@ -895,7 +895,7 @@ func _s5_the_chip() -> void:
 			shared.append("%s '%s'" % [id, tg])
 		seen[tg.to_lower()] = id
 	ok(shared.is_empty(), "§5: modifiers with no letters or shared letters: %s" % str(shared))
-	ok(FileAccess.get_file_as_string("res://check_hu.gd").contains("letters[\"modifier:\" + String(mid)] = [mst]"),
+	ok(preload("res://battle_source.gd").get_file_as_string("res://check_hu.gd").contains("letters[\"modifier:\" + String(mid)] = [mst]"),
 		"§5: `check_hu` §4a does not walk the modifiers' letters")
 	var s: Node = await _board(["warden", "pyromancer", "holy", "mystic"], {})
 	ok(s != null, "§5: the board spawned")
@@ -1055,7 +1055,7 @@ func _s6_the_picks_named() -> void:
 
 func _s7_the_archive() -> void:
 	print("\n§7 — `DoD-archive/state-archive.md` takes the newest cut first")
-	var arch := FileAccess.get_file_as_string("res://DoD-archive/state-archive.md")
+	var arch := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md")
 	var codes: Array = []
 	var rx := RegEx.new()
 	rx.compile("(?m)^## ARCHIVED AT ([A-Z]{2})")
@@ -1075,8 +1075,8 @@ func _s7_the_archive() -> void:
 
 func _s0_rulings() -> void:
 	print("\n§0 — the class passive outranks a modifier; the census is re-run after its repair; the archive's order")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(cm.count("A CLASS PASSIVE OUTRANKS A MODIFIER WHERE THEY CONTRADICT") >= 1, "§0.5: `CLAUDE.md` does not state the class passive's rule")
 	ok(ir.count("## STANDING RULE — A CENSUS BUILT FROM A SWEEP IS BOUNDED BY THE SWEEP's PATTERNS") == 1,
 		"§0.10: `docs/instrument-rules.md` does not head the census note once")

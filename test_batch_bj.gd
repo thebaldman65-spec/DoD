@@ -28,12 +28,12 @@ func ok(cond: bool, msg: String) -> void:
 
 
 func _initialize() -> void:
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var rsrc := FileAccess.get_file_as_string("res://scripts/run_state.gd")
-	var ssrc := FileAccess.get_file_as_string("res://scripts/run_sim.gd")
-	var nsrc := FileAccess.get_file_as_string("res://scripts/runes.gd")
-	var csrc := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd")
+	var ssrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/run_sim.gd")
+	var nsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd")
+	var csrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 
 	# ---------- §1: the five dead fields DO NOT EXIST ----------
 	ok(not usrc.contains("var below_half_last"),
@@ -258,7 +258,7 @@ func _initialize() -> void:
 	ok(csrc.contains("each living\\ncompanion makes its own strike"),
 		"§2: Call of the Wild no longer claims 15% for present companions")
 	# The rune descs corrected toward their payloads.
-	var runes_json := FileAccess.get_file_as_string("res://data/runes.json")
+	var runes_json := preload("res://battle_source.gd").get_file_as_string("res://data/runes.json")
 	ok(runes_json.contains("leaves Poison AND Cripple behind"),
 		"§2: the Weeping Wound states its Cripple carrier")
 	ok(runes_json.contains("swells his maximum Mana 10%"),
@@ -276,7 +276,7 @@ func _initialize() -> void:
 	ok(runes_json.contains("her instant heals can CRIT"),
 		"§2: the Open Hand states the heal-crit gate it unlocks")
 	# The glossary corrected toward the code.
-	var glossary := FileAccess.get_file_as_string("res://data/glossary.json")
+	var glossary := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	# BATCH BM RE-POINTED THESE TWO. BJ's question — does the glossary describe
 	# the LIVE economy rather than a dead one — is exactly the right question
 	# and is unchanged; BM replaced the economy underneath it, so the strings

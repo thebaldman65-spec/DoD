@@ -148,7 +148,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -226,7 +226,7 @@ func _has_spends(s: Node) -> bool:
 
 
 func _const(s: Node, name: String) -> Variant:
-	return (s.get_script() as Script).get_script_constant_map().get(name)
+	return preload("res://battle_source.gd").constant_map(s.get_script()).get(name)
 
 
 # A constant as a number, -1 where the tree holds none — HEAD's has no spend, and a throw would hide the arms below it.
@@ -679,7 +679,7 @@ func _s1_entrench(s: Node, spends: bool) -> void:
 	print("\n§1 — Entrench: the warband's armor multiplied, at its one door")
 	ok(Gate.fn_body("scripts/unit.gd", "effective_armor", _cache).contains("if has_status(\"warband_entrench\"):\n\t\ta *= MALICE_ENTRENCH_MULT\n"),
 		"§1: Entrench is not read at the armor's one door, `effective_armor()`")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")) + Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")) + Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
 	var reads := src.count("has_status(\"warband_entrench\")")
 	print("    the reads of an Entrench in the code: %d (the door, and the policy's one ask)" % reads)
 	ok(reads == 2, "§1: Entrench is read at %d sites, not the armor's door and the policy that asks whether one stands" % reads)
@@ -739,7 +739,7 @@ func _s1_entrench(s: Node, spends: bool) -> void:
 # append, since that is the Overrun's — the kinds holding one are the elites and the zone bosses, and the record says it is built.
 func _s1_overrun() -> void:
 	print("\n§1 — Overrun: a body joins the warband at the opening's door and the Overrun's alone, and the record says so")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var into := RegEx.new()
 	into.compile("enemies\\[[^\\]]+\\]\\s*=[^=]")
 	var adders: Array = []
@@ -774,7 +774,7 @@ func _s1_overrun() -> void:
 # THE SHAPE (C09): a spend is a move on a list, chosen by the support half and paid in its own arm, never a side's action.
 func _s1_the_shape(spends: bool) -> void:
 	print("\n§1 — the shape: a spend is a move on a kind's list")
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var payers: Array = []
 	for chunk in src.split("\nfunc "):
 		if chunk.contains("_malice_pay("):

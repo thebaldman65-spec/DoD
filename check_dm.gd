@@ -121,8 +121,8 @@ func _initialize() -> void:
 	await process_frame
 	print("BATCH DM — THE SIX SPLIT-CLAUSE CARDS, CLAUSE BY CLAUSE")
 
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
-	var usrc := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
+	var usrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	ok(src != "" and usrc != "", "battle.gd and unit.gd are readable")
 	_pins(src, usrc)
 	_texts()
@@ -352,10 +352,10 @@ func _cast_narrow(scene: Node, caster: BattleUnit, comp: BattleUnit,
 
 # ── §4 — THE SIX CARDS' WORDS, AND THE FOUR SURFACES DM CORRECTED ───────────
 func _texts() -> void:
-	var tal := FileAccess.get_file_as_string("res://scripts/talents.gd")
-	var cls := FileAccess.get_file_as_string("res://scripts/classes.gd")
-	var mas := FileAccess.get_file_as_string("res://docs/master.html")
-	var glo := FileAccess.get_file_as_string("res://data/glossary.json")
+	var tal := preload("res://battle_source.gd").get_file_as_string("res://scripts/talents.gd")
+	var cls := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
+	var mas := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
+	var glo := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")
 	ok(tal != "" and cls != "" and mas != "" and glo != "",
 		"talents.gd, classes.gd, master.html and glossary.json are readable")
 
@@ -429,15 +429,15 @@ func _texts() -> void:
 # A ruling with no rule behind it is re-litigated by the next author who trips
 # on it — the sentence this thread has proved over nine batches.
 func _closed() -> void:
-	var claude := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(claude != "", "CLAUDE.md is readable")
 	# RE-POINTED AT JE: the block left the rule file for the archive, whole, under II §4's rule.
-	var arch := FileAccess.get_file_as_string("res://DoD-archive/state-archive.md")
+	var arch := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md")
 	ok(arch.contains("THE ALLY/HERO THREAD IS CLOSED"),
 		"the archive no longer records that the ally/hero thread is closed")
 	ok(arch.contains("RULE ON CLAUSES, NOT ON ABILITIES"),
 		"the archive no longer carries the rule the thread produced")
-	var ts := FileAccess.get_file_as_string("res://docs/text-standard.html")
+	var ts := preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html")
 	ok(ts.contains("CLOSED AT DM"),
 		"text-standard.html §4.9 no longer records the close")
 

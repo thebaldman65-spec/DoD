@@ -73,7 +73,7 @@ func _fresh() -> void:
 
 func _src(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
-	return f.get_as_text() if f != null else ""
+	return preload("res://battle_source.gd").get_file_as_string(path) if f != null else ""
 
 
 func _initialize() -> void:
@@ -497,7 +497,7 @@ func _persistence() -> void:
 	# THE TEETH: a write attempted after a refusal is a no-op, so the file on
 	# disk is the file that was refused, byte for byte.
 	Profile.note_end_boss(3)
-	var after_v1 := FileAccess.get_file_as_string(SCRATCH)
+	var after_v1 := preload("res://battle_source.gd").get_file_as_string(SCRATCH)
 	_check(after_v1 == v1,
 		"…while its OTHER buckets survive intact ON DISK — a refused profile is never written")
 	_check(int((JSON.parse_string(after_v1) as Dictionary).get("version", 0)) == 1,
@@ -528,7 +528,7 @@ func _persistence() -> void:
 	_check(Profile.talent_tier() == 2 and Profile.flag("framing"),
 		"…while the global tier and every other bucket carry")
 	Profile.award_zone_boss_points(["warden"])
-	var on_disk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SCRATCH))
+	var on_disk: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(SCRATCH))
 	var class_keyed := true
 	for key in on_disk.get("talent_points", {}):
 		if not class_keys.has(String(key)):

@@ -624,7 +624,7 @@ func _s1d_the_stances() -> void:
 # comments stripped and its strings masked, so a log line saying "target" is not
 # a read. And the list the hero's turn takes as needing no target.
 func _special_reads() -> Dictionary:
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var lines := src.split("\n")
 	var start := -1
 	for i in lines.size():
@@ -689,7 +689,7 @@ func _mask_strings(line: String) -> String:
 
 
 func _no_target_list() -> Array:
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var at := src.find("func _player_turn(")
 	var open := src.find("elif ab.special in [", at)
 	var close := src.find("]:", open)
@@ -876,7 +876,7 @@ func _script_literals() -> Array:
 	for f in dir.get_files():
 		if not String(f).ends_with(".gd"):
 			continue
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + String(f)))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)))
 		for m in lit_re.search_all(src):
 			out.append([String(f), m.get_string(1)])
 	return out
@@ -1189,7 +1189,7 @@ func _s5_the_ceiling() -> void:
 	var newer := int(_run.SAVE_VERSION) + 1
 	ok(int(_run.SAVE_VERSION) >= 14 and int(_run.MIN_SAVE_VERSION) == 10,
 		"§5: this build writes v%d and reads from v%d" % [int(_run.SAVE_VERSION), int(_run.MIN_SAVE_VERSION)])
-	var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(src.contains("\"version\": SAVE_VERSION") and src.contains("if save_version < 10:"),
 		"§5: the save does not write SAVE_VERSION, or the floor at ten moved")
 	# (a) A NEWER BUILD'S SAVE (SAVE_VERSION + 1): this build's own save, stamped a version
@@ -1383,7 +1383,7 @@ func _s6_party_condition() -> void:
 	# condition, so every drive below is still of a fixture (`check_ho` §2d).
 	var authored := 0
 	var leaked: Array = []
-	var file_data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var file_data: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	for id in (file_data as Dictionary):
 		var fe: Dictionary = (file_data as Dictionary)[id]
 		if String(fe.get("scope", "")) == "party":
@@ -1441,11 +1441,11 @@ func _s6_party_condition() -> void:
 	ok(not Talents.condition_met({"heroes_include_class": "cleric"}, {"member": {}}),
 		"§6: a party key with no party read true")
 	ok(Talents.condition_met({}, {}), "§6: an empty condition read false")
-	ok(Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd")).contains("\"party\": Run.party"),
+	ok(Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")).contains("\"party\": Run.party"),
 		"§6: res://scripts/battle.gd does not hand the party to the payload's condition")
 	# BATCH IH §5 — the hero sheet's prologue is `Run.hero_live_config` now, inside the run node, so the
 	# party it hands is the node's own.
-	var _rs_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var _rs_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var _hl_at := _rs_src.find("func hero_live_config(")
 	var hlc := _rs_src.substr(_hl_at, _rs_src.find("\nfunc ", _hl_at + 5) - _hl_at) if _hl_at >= 0 else ""
 	ok(hlc.contains("\"party\": party}"),

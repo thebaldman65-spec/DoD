@@ -145,7 +145,7 @@ func _test_pools() -> void:
 	# assertion is replaced by the ABSENCE assertion, in the shape
 	# `test_batch_an` already uses for `roll_ability_offer` — a suite that
 	# built a thing is the right place to record that it is gone.
-	var csrc_dy := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var csrc_dy := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	ok(not csrc_dy.contains("const CLASS_POOLS"),
 		"CLASS_POOLS is DELETED (DY §3) — AH's second pool is gone, not zeroed")
 	var seen := {}
@@ -662,7 +662,7 @@ func _test_perfects() -> void:
 	ok(wild != null and wild.perfect_text == "Bleed lands on every target",
 		"Wildstrikes keeps its Batch AG wording")
 	# The boss-immunity escape exists and is opt-in.
-	var src := FileAccess.open("res://scripts/battle.gd", FileAccess.READ).get_as_text()
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains("src: BattleUnit = null, force := false"),
 		"_apply_status takes an explicit force flag")
 	ok(src.contains("if not force and id in [\"stunned\""),
@@ -689,7 +689,7 @@ func _test_doc_matches_code() -> void:
 	if f == null:
 		ok(false, "docs/master.html is readable")
 		return
-	var doc := f.get_as_text()
+	var doc := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# The stamp moves with every batch that touches the doc; what this line
 	# is really guarding is that the doc was touched AT ALL when the code
 	# below it changed. Bump it, do not delete it.

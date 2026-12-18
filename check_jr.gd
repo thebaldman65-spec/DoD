@@ -213,7 +213,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -675,7 +675,7 @@ func _s2_the_citations() -> void:
 	for f in scripts.get_files():
 		if String(f).ends_with(".gd"):
 			n_scripts += 1
-			for c in _citations(FileAccess.get_file_as_string("res://scripts/" + String(f)), names):
+			for c in _citations(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + String(f)), names):
 				if not String(c).begins_with(":") and not String(c).begins_with("`:"):
 					code_found.append("scripts/%s: %s" % [f, c])
 	print("    CHECKED %d game scripts; %d citations" % [n_scripts, code_found.size()])
@@ -688,7 +688,7 @@ func _s2_the_citations() -> void:
 	var st_flat := _flat(_doc("res://docs/state.md"))
 	for q in STATE_QUOTES:
 		var path := "res://" + String(q[0])
-		var body := FileAccess.get_file_as_string(path) if String(q[1]) == "" else Gate.fn_body(String(q[0]), String(q[1]), _cache)
+		var body := preload("res://battle_source.gd").get_file_as_string(path) if String(q[1]) == "" else Gate.fn_body(String(q[0]), String(q[1]), _cache)
 		if not body.contains(String(q[2])):
 			gone.append("%s %s: %s" % [q[0], q[1], q[2]])
 		if String(q[3]) != "" and not st_flat.contains(_flat(String(q[3]))):
@@ -749,7 +749,7 @@ func _s3_the_index() -> void:
 	print("    blocks the index names that do not exist: %s" % str(dead))
 	ok(dead.is_empty(), "§3: the index names a block that does not exist: %s" % str(dead))
 	# C13 — THE LEDGER's COMMENT.
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := bsrc.find("\nvar malice_ledger")
 	var above := bsrc.substr(maxi(at - 400, 0), 400)
 	var reads := Gate.fn_body("scripts/battle.gd", "_resolve_special", _cache).count("int(malice_ledger[\"spent\"])")
@@ -757,7 +757,7 @@ func _s3_the_index() -> void:
 	ok(not above.contains(LEDGER_STALE) and above.contains(LEDGER_SAYS) and reads == 6,
 		"§3: the Malice ledger's comment does not say what reads it (%d reads in the heals)" % reads)
 	# C13 — RELICS' HEADER.
-	var rsrc := FileAccess.get_file_as_string("res://scripts/relics.gd")
+	var rsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/relics.gd")
 	var head_txt := rsrc.substr(0, maxi(rsrc.find("class_name"), 0))
 	var unlocks := Gate.fn_body("scripts/battle.gd", "_resolve_boss", _cache)
 	ok(not head_txt.contains(RELICS_STALE) and head_txt.contains(RELICS_SAYS) and unlocks.find("Relics.unlock_random()") >= 0

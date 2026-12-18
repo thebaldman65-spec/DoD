@@ -443,8 +443,8 @@ func _s1a_the_scope() -> void:
 	ok(asked == CRESTS.size() * 4, "§1a: the scope walk asked %d of %d" % [asked, CRESTS.size() * 4])
 	# THE DOORS, NAMED OFF THE SOURCE: every roll reaches the pool through
 	# `eligible_ids`, which asks `_scope_ok`, which passes the crest's scope.
-	var rs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/runes.gd"))
-	var st := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var rs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/runes.gd"))
+	var st := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	ok(rs.contains("if is_party_scope(scope):\n\t\treturn true"), "§1a: `_scope_ok` no longer passes the crest's scope")
 	# BATCH LP §4 — the drop passes what someone here builds as well (`party_builds`), as every door of the game does.
 	ok(st.contains("Runes.eligible_ids(m, Runes.owned_names(m, held), party_builds())"),
@@ -744,7 +744,7 @@ func _begin_button(d: Node) -> Button:
 func _s2a_the_draft() -> void:
 	print("\n§2a — the draft: four heroes picked from a roster of four, one of each")
 	var d := await _to("res://scenes/draft.tscn")
-	var consts: Dictionary = (d.get_script() as Script).get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(d.get_script())
 	var roster: Array = consts.get("ROSTER", [])
 	# THE PREMISE, AS A FACT THE GATE HOLDS: the roster is the four classes. The day
 	# a fifth stands here a party CAN lack one, and the two crest runes that read a
@@ -881,7 +881,7 @@ func _s2c_what_the_three_would_pay() -> void:
 
 func _s2d_the_three_are_authored() -> void:
 	print("\n§2d — the file holds the three under their ruled names, each on the condition HO specified")
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/runes.json"))
+	var data: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/runes.json"))
 	var crest_ids: Array = []
 	var live_ids: Array = []
 	var conditioned := {}
@@ -1139,12 +1139,12 @@ func _s4d_a_saved_run() -> void:
 
 func _s4e_the_sources() -> void:
 	print("\n§4e — Holy Conduit adds, and the clamp's comment says what is true")
-	var bs := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var bs := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(not bs.contains("cfg[\"healing_received_mult\"] = 1.15"),
 		"§4e: Holy Conduit SETS the Cleric's healing again — a payload before it is thrown away")
 	ok(bs.contains("cfg[\"healing_received_mult\"] = float(cfg.get(\"healing_received_mult\", 1.0))"),
 		"§4e: Holy Conduit does not add its share to what the config carries")
-	var raw := FileAccess.get_file_as_string("res://scripts/unit.gd")
+	var raw := preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd")
 	var at := raw.find("mult = maxf(mult, 0.0)")
 	# BATCH IT §3b — RE-POINTED: the 1400 characters BEFORE the clamp started 564 inside the code above its comment (the
 	# covenant branch and the Last Hope comment), so the negative below was asked of them too. The read is the clamp's own
@@ -1395,8 +1395,8 @@ func _s5c_fellowship() -> void:
 func _s5d_the_sheet() -> void:
 	print("\n§5d — the hero sheet applies the crest as the spawn does")
 	# BATCH IH §5 — the sheet's prologue moved, unchanged, to `Run.hero_live_config`, which the sheet calls.
-	var ps := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/party_screen.gd"))
-	var _rs_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/run_state.gd"))
+	var ps := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/party_screen.gd"))
+	var _rs_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
 	var _hl_at := _rs_src.find("func hero_live_config(")
 	var hlc := _rs_src.substr(_hl_at, _rs_src.find("\nfunc ", _hl_at + 5) - _hl_at) if _hl_at >= 0 else ""
 	ok(ps.contains("Run.hero_live_config(member)") and hlc.contains("for pr in party_runes:")
@@ -1429,14 +1429,14 @@ func _s5e_the_names() -> void:
 		pop.append(["ability", (ab as Ability).display_name])
 	for n in Talents.tree():
 		pop.append(["node", String((n as Dictionary).get("name", ""))])
-	var foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	for kind in foes:
 		pop.append(["enemy", String((foes[kind] as Dictionary).get("unit_name", ""))])
 		for fa in (foes[kind] as Dictionary).get("abilities", []):
 			var fan := String((fa as Dictionary).get("display_name", ""))
 			if not pop.has(["enemy ability", fan]):
 				pop.append(["enemy ability", fan])
-	for ge in JSON.parse_string(FileAccess.get_file_as_string("res://data/glossary.json")):
+	for ge in JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")):
 		pop.append(["glossary", String((ge as Dictionary).get("term", ""))])
 	for item_id in _run.ITEM_INFO:
 		pop.append(["item", String((_run.ITEM_INFO[item_id] as Array)[0])])
@@ -1499,7 +1499,7 @@ func _s5e_the_names() -> void:
 		var shipped := Runes.display_name(Runes.config(String(id2)))
 		var found: Array = []
 		for f2 in scripts:
-			for lit in _literals(Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f2))):
+			for lit in _literals(Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f2))):
 				if _has_word(String(lit), shipped) and not found.has("%s: %s" % [f2, lit]):
 					found.append("%s: %s" % [f2, lit])
 		found.sort()
@@ -1611,7 +1611,7 @@ func _s6_the_blacksmith_arm() -> void:
 	# AND A COUNTER OF LONE PAIRINGS ONLY HAS NOTHING TO ASK, AND SAYS SO.
 	ok(SuiteFx.pairing_with_another_home(_run, [bad]) == -1, "§6: a counter holding only the lone pairing was given a pairing to buy — %s" % up_pick)
 	# The suite itself calls the helper where it bought the first pairing.
-	var bk := Gate.strip_comments(FileAccess.get_file_as_string("res://test_batch_bk.gd"))
+	var bk := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://test_batch_bk.gd"))
 	ok(bk.contains("var buy_at: int = SuiteFx.pairing_with_another_home(run, offer)")
 			and bk.contains("var bought: Dictionary = offer[maxi(buy_at, 0)]") and bk.contains("run.buy_blacksmith(bought)")
 			and not bk.contains("var buyer: Dictionary = run.party[int(offer[0][\"member_idx\"])]\n\tvar before"),
@@ -1629,7 +1629,7 @@ func _s7_elevation() -> void:
 	for ln in ELEVATION_WORDS.split("\n"):
 		longest = maxi(longest, String(ln).length())
 	ok(longest <= 44, "§7: a line of the card is %d characters, over the 44 it is broken to" % longest)
-	var bsrc := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	# THE ONE FIGURE IT KEEPS IS THE CARD'S OWN, and the constant still holds it.
 	var bs := Gate.strip_comments(bsrc)
 	var rx := RegEx.new()
@@ -1654,13 +1654,13 @@ func _s7_elevation() -> void:
 	stale.compile("(?i)holding 3|reaches 5|at three")
 	ok(win != "" and stale.search(win) == null and win.contains("FAITH_RELEASE"),
 		"§7: Elevation's handler comment still speaks the threshold as a number")
-	var csrc := FileAccess.get_file_as_string("res://scripts/classes.gd")
+	var csrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/classes.gd")
 	var c_at := csrc.find("\t\t\"Elevation\":\n\t\t\treturn Ability.make")
 	var c_win := csrc.substr(maxi(c_at - 1500, 0), 1500) if c_at > 0 else ""
 	ok(c_at > 0 and c_win.contains("BINDING OATH swears him a stack") and stale.search(c_win) == null,
 		"§7: the comment above Elevation's definition still speaks the threshold as a number")
 	# THE RULE, WHERE A FUTURE SESSION READS IT.
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	ok(cm.length() > 100000 and cm.contains("CARD TEXT AND COMMENTS DO NOT NAME A MAGNITUDE A CONSTANT HOLDS"),
 		"§7: CLAUDE.md does not carry the standing rule the ruling set")
 
@@ -1671,7 +1671,7 @@ func _s8_the_policy() -> void:
 	print("\n§8 — the isolated copies' policy, in the file the rule lives in")
 	# PINNED AGAINST THE REFERENCE, NEVER AGAINST THE INDEX ROW THAT NAMES IT (EF §2:
 	# a row is heading text, and a pin it satisfies has stopped asking).
-	var ir := FileAccess.get_file_as_string("res://docs/instrument-rules.md")
+	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var head := ir.find("## STANDING RULE — A BATCH CLEARS THE PREVIOUS BATCH'S ISOLATED COPIES WHEN IT FINISHES")
 	# BATCH IT §3b — RE-POINTED: 2400 characters over a 2288-character section ran 112 into the next STANDING RULE heading.
 	# The section is read to its own end — the next `## ` heading — and says so.

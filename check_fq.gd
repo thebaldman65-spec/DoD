@@ -307,7 +307,7 @@ func _s2_a_refused_profile_is_never_written() -> void:
 	# save is one run and a refused profile is every run ever finished.
 	ok(FileAccess.file_exists(SCRATCH),
 		"§2f: the refused profile was DELETED — the guard resolved the problem by destroying exactly what it exists to protect")
-	var raw: Variant = JSON.parse_string(FileAccess.open(SCRATCH, FileAccess.READ).get_as_text())
+	var raw: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(SCRATCH))
 	ok(raw is Dictionary and int((raw as Dictionary).get("talent_points", {}).get("berserker", 0)) == 68,
 		"§2f: the refused profile's purse is no longer 68 on disk")
 	print("  md5 %s unchanged across 5 write paths; 68 points still on disk" % before.substr(0, 12))
@@ -347,7 +347,7 @@ func _s3_round_trip() -> void:
 
 	# EVERY KEY, not only the ones an accessor reaches. A bucket that no
 	# accessor asks about is exactly the one a migration drops silently.
-	var on_disk: Variant = JSON.parse_string(FileAccess.open(SCRATCH, FileAccess.READ).get_as_text())
+	var on_disk: Variant = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string(SCRATCH))
 	ok(on_disk is Dictionary, "§3: the saved profile does not parse back as a dictionary")
 	var missing: Array = []
 	for k in written:
@@ -399,7 +399,7 @@ func _s4_what_decays() -> void:
 	# source as well as of the behaviour, because the tempting repair on the day
 	# a player is stuck behind a refusal is to make it clear the file the way
 	# `load_run()` does.
-	var src := FileAccess.open("res://scripts/profile.gd", FileAccess.READ).get_as_text()
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/profile.gd")
 	ok(not src.contains("DirAccess.remove_absolute"),
 		"§4c: `profile.gd` now deletes a file — the profile refusal must never clear what it refuses, which is the one difference from `run_state.load_run()`")
 	ok(src.contains("MIN_VERSION"),

@@ -154,7 +154,8 @@ func _hero(s: Node, key: String) -> BattleUnit:
 
 
 func _pct(s: Node) -> float:
-	return float((s.get_script() as GDScript).get_script_constant_map().get("EDICT_PCT", -1.0))
+	# BATCH LR: the battle node's script is `battle_scene.gd`, whose own constant map is empty; the door merges the chain.
+	return float(preload("res://battle_source.gd").constant_map(s.get_script()).get("EDICT_PCT", -1.0))
 
 
 # The toll a hero of `max_hp` pays — the door's own arithmetic, held here to read the door against.
@@ -276,7 +277,7 @@ func _s3_toll() -> void:
 	await s.call("_resolve", mg, ward, mg, "good")
 	ok(mg.hp == 1 and not mg.dead, "§3: the toll from 2 health left %d, dead %s — want 1, standing (the price never fells)" % [mg.hp, str(mg.dead)])
 	# A Branded hero pays both prices, each the share of the same maximum.
-	var brand := float((s.get_script() as GDScript).get_script_constant_map().get("BRAND_PCT", 0.0))
+	var brand := float(preload("res://battle_source.gd").constant_map(s.get_script()).get("BRAND_PCT", 0.0))
 	mg.hp = mg.max_hp
 	s.call("_apply_status", mg, "branded", 3, 0, 0, c)
 	await s.call("_resolve", mg, ward, mg, "good")
@@ -296,7 +297,7 @@ func _s3_toll() -> void:
 
 func _s4_lapse() -> void:
 	print("\n§4 — the Edict ends at its issuer's next turn, in the turn-start block, and with its issuer's fall")
-	var src := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var src := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := src.find(LAPSE_CALL)
 	var stun_at := src.find("is stunned and loses their turn")
 	var froze_at := src.find("is frozen solid and loses their turn")
@@ -408,7 +409,7 @@ func _s6_bot() -> void:
 
 func _s7_record() -> void:
 	print("\n§7 — CLAUDE.md names the Crown built to the boss-strategy value")
-	var cm := FileAccess.get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var at := cm.find(BLOCK_HEAD)
 	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""

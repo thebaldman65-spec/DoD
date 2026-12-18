@@ -223,7 +223,7 @@ func _code_only(line: String) -> String:
 
 # Every function body in a file, comments stripped: [[name, body], …].
 func _bodies(path: String) -> Array:
-	return _windows(Gate.strip_comments(FileAccess.get_file_as_string(path)))
+	return _windows(Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string(path)))
 
 
 # BATCH KJ §1 — A FUNCTION's BODY ENDS WHERE THE FUNCTION DOES (IT §3b; the positional census's MISSES row on `_bodies`,
@@ -397,7 +397,7 @@ func _s2_degree() -> void:
 			"§2: the glossary's %s does not say degree" % gid)
 		ok(not _says_tier(txt), "§2: the glossary's %s still says tier" % gid)
 	# THE DOCUMENT: the Rupture row and the CONJUNCTIONS block.
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var row_at := master.find("<tr><td>Rupture</td>")
 	var row := master.substr(row_at, master.find("</tr>", row_at) - row_at) if row_at >= 0 else ""
 	var blk_at := master.find("<p><b>CONJUNCTIONS")
@@ -438,8 +438,8 @@ func _s2_degree() -> void:
 	ok(strays.is_empty(), "§2: a literal of the composition machinery still says tier (%d: %s)" % [strays.size(), ", ".join(PackedStringArray(strays.slice(0, 3)))])
 	# THE IDENTIFIERS ARE UNMOVED (HL §2's split): `tier_of` is declared and read, and no
 	# code token — comments and string literals stripped — names a degree.
-	var unit_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/unit.gd"))
-	var bat_src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var unit_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/unit.gd"))
+	var bat_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	ok(unit_src.contains("static func tier_of(") and bat_src.contains("BattleUnit.tier_of("),
 		"§2: `tier_of` was renamed or is no longer read — the code's word does not move")
 	var degree_tokens: Array = []
@@ -447,7 +447,7 @@ func _s2_degree() -> void:
 	for f in dir.get_files():
 		if not f.ends_with(".gd"):
 			continue
-		var src := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/" + f))
+		var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/" + f))
 		var n := 0
 		for ln3 in src.split("\n"):
 			if _code_only(String(ln3)).to_lower().contains("degree"):
@@ -461,10 +461,10 @@ func _s2_degree() -> void:
 
 func _s3_the_document() -> void:
 	print("\n§3 — master.html's seven fire-and-ice sentences, each held to its code fact")
-	var master := FileAccess.get_file_as_string("res://docs/master.html")
-	var bat := Gate.strip_comments(FileAccess.get_file_as_string("res://scripts/battle.gd"))
+	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
+	var bat := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var bat_script := load("res://scripts/battle.gd") as Script
-	var consts: Dictionary = bat_script.get_script_constant_map()
+	var consts: Dictionary = preload("res://battle_source.gd").constant_map(bat_script)
 	# 1 — SHATTER PAYS PER TURN HELD, capped, as its card says.
 	# ONE ok() A PROPERTY: the old sentence gone and the new one there are two claims, and a
 	# control that breaks one must not read as the other.
@@ -512,7 +512,7 @@ func _s3_the_document() -> void:
 	ok(bat.contains("strike_target.update_status(\"burn\", binfo[1], binfo[3], -1,\n\t\t\t\t\t\tint(fw.turns) + fw_turns)"),
 		"§3: Flamewave's burning branch no longer writes through update_status — the window may now double it")
 	# 6 — WEAKNESSES ARE ASSIGNED: every enemy kind but one carries one.
-	var foes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json"))
+	var foes: Dictionary = JSON.parse_string(preload("res://battle_source.gd").get_file_as_string("res://data/enemies.json"))
 	var none_weak: Array = []
 	for kind in foes:
 		var res: Dictionary = (foes[kind] as Dictionary).get("resists", {})
@@ -630,7 +630,7 @@ func _s4_the_census_facts() -> void:
 
 func _s5_the_record() -> void:
 	print("\n§5 — Rupture's watch condition sits on its constant")
-	var raw := FileAccess.get_file_as_string("res://scripts/battle.gd")
+	var raw := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := raw.find("const RUPTURE_BREAK_PER_TICK")
 	# BATCH IT §3b — RE-POINTED: the 2400 characters BEFORE the constant started 974 above its comment, inside the
 	# CONJUNCTIONS table and its header, so "recorded beside it" was read over the table too. The read is the constant's

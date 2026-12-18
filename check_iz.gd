@@ -60,7 +60,7 @@ func _initialize() -> void:
 # A FILE READ ONCE, BY ITS FULL `res://` PATH — written at the call, so `build_pin_manifest.py` binds the holder.
 func _doc(path: String) -> String:
 	if not _docs.has(path):
-		_docs[path] = FileAccess.get_file_as_string(path)
+		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
 
 
@@ -105,7 +105,7 @@ func _block(doc: String, head: String) -> String:
 
 
 func _konst(name: String) -> Variant:
-	return (_run.get_script() as Script).get_script_constant_map().get(name, null)
+	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
 
 # The scale's cuts, as IZ §1 re-derived them — read off the kept table (§1 re-derives them and holds the table to them).
@@ -354,7 +354,7 @@ func _s3_the_removal() -> void:
 	var named: Array = []
 	var beside := 0
 	for p in files:
-		var src := FileAccess.get_file_as_string(String(p))
+		var src := preload("res://battle_source.gd").get_file_as_string(String(p))
 		if String(p).ends_with(".gd"):
 			src = Gate.strip_comments(src)
 		for w in REMOVED_WORDS:
@@ -638,7 +638,7 @@ func _s6_the_band_and_the_cut() -> void:
 	var open_at := live.rfind("<code>", mark) + 6 if mark > 0 else -1
 	var arch_path := live.substr(open_at, mark + "/changelog-archive.html".length() - open_at) if mark > 0 else ""
 	ok(arch_path.begins_with("res://"), "§6: the live changelog no longer leads to its archive ('%s')" % arch_path)
-	var archive := FileAccess.get_file_as_string(arch_path) if arch_path != "" else ""
+	var archive := preload("res://battle_source.gd").get_file_as_string(arch_path) if arch_path != "" else ""
 	var aheads := RegEx.create_from_string("<h2>[^<]*?Batch ([A-Z]{2})").search_all(archive)
 	ok(heads.size() > 0 and heads[heads.size() - 1].get_string(1) == "HS" and aheads.size() > 0 and aheads[0].get_string(1) == "HR",
 		"§6: the live file's oldest entry is not Batch HS, or the archive's newest is not Batch HR — the boundary is not the cut's")
