@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2617,
-  "source": 1542,
+  "total": 2608,
+  "source": 1533,
   "other": 401,
   "document": 674
  },
  "floor": {
-  "pins": 2617
+  "pins": 2608
  },
  "falls": [
   {
@@ -16,10 +16,16 @@
    "came_from": 2631,
    "went_to": 2617,
    "reason": "fourteen needles fewer — the reads that sliced an arm of _resolve_special from its case label to the next (check_kw 6, test_batch_bt 3, test_batch_ce 3, check_jb 2) now read the arm's own function through battle_source.gd's function_text, a window this builder does not follow; four more (check_dl, check_ez, test_batch_ax, test_batch_bn) traded a case-label needle for the arm's func line, one for one"
+  },
+  {
+   "batch": "refactor/battle-resolve part 2",
+   "came_from": 2617,
+   "went_to": 2608,
+   "reason": "nine needles fewer — check_ic §1b windowed _resolve from its func line to the next and read seven needles in that window; _resolve's lines are in its stages now, so it reads _resolve as itself and its stages through battle_source.gd's function_text, a window this builder does not follow, and the two window anchors are gone"
   }
  ],
  "source_residency": {
-  "code": 967,
+  "code": 958,
   "narrow": 51,
   "absent": 337,
   "runtime": 121,
@@ -5907,7 +5913,7 @@
    "s": "check_ht.gd",
    "fn": "_s3_the_document",
    "h": "scripts/battle.gd",
-   "n": "strike_target.update_status(\"burn\", binfo[1], binfo[3], -1,\n\t\t\t\t\t\tint(fw.turns) + fw_turns)",
+   "n": "strike_target.update_status(\"burn\", binfo[1], binfo[3], -1,\n\t\t\t\t\tint(fw.turns) + fw_turns)",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6296,7 +6302,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hy.gd#632"
+   "g": "check_hy.gd#630"
   },
   {
    "s": "check_hy.gd",
@@ -6307,7 +6313,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hy.gd#626"
+   "g": "check_hy.gd#624"
   },
   {
    "s": "check_hy.gd",
@@ -6318,7 +6324,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hy.gd#631"
+   "g": "check_hy.gd#629"
   },
   {
    "s": "check_hy.gd",
@@ -6329,7 +6335,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hy.gd#625"
+   "g": "check_hy.gd#623"
   },
   {
    "s": "check_hy.gd",
@@ -6340,7 +6346,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hy.gd#630"
+   "g": "check_hy.gd#628"
   },
   {
    "s": "check_hz.gd",
@@ -6497,114 +6503,6 @@
    "k": "literal",
    "how": "derived",
    "g": "check_ib.gd#351"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "\nfunc ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ic.gd#220",
-   "part": "battle.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "\nfunc _resolve(",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ic.gd#219",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "_vow_silences(",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#228",
-   "part": "battle.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "strike_target.has_status(\"ruin\") and not attacker.dead",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#226",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "strike_target.take_hit(final, pr)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#227",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "total_dealt += final",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#225",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "var final := 0 if wall_parry",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#223",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "var refused := silenced and final > 0",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#224",
-   "part": "battle_cast.gd"
-  },
-  {
-   "s": "check_ic.gd",
-   "fn": "_s1b_one_question",
-   "h": "scripts/battle.gd",
-   "n": "var silenced := _vow_silences(strike_target)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ic.gd#222",
-   "part": "battle_cast.gd"
   },
   {
    "s": "check_id.gd",
@@ -8400,6 +8298,30 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
+   "g": "check_is.gd#656",
+   "expr": "INDEX_BEGIN"
+  },
+  {
+   "s": "check_is.gd",
+   "fn": "_s5_the_index_pilot",
+   "h": "docs/state.md",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_is.gd#657",
+   "expr": "INDEX_END"
+  },
+  {
+   "s": "check_is.gd",
+   "fn": "_s5_the_index_pilot",
+   "h": "docs/state.md",
+   "n": null,
+   "p": "+",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
    "g": "check_is.gd#658",
    "expr": "INDEX_BEGIN"
   },
@@ -8412,31 +8334,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#659",
-   "expr": "INDEX_END"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#660",
-   "expr": "INDEX_BEGIN"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#660",
+   "g": "check_is.gd#658",
    "expr": "INDEX_END"
   },
   {
@@ -8448,7 +8346,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#674"
+   "g": "check_is.gd#672"
   },
   {
    "s": "check_is.gd",
@@ -8459,7 +8357,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#676"
+   "g": "check_is.gd#674"
   },
   {
    "s": "check_is.gd",
@@ -8470,7 +8368,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#676"
+   "g": "check_is.gd#674"
   },
   {
    "s": "check_is.gd",
@@ -8481,7 +8379,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#676"
+   "g": "check_is.gd#674"
   },
   {
    "s": "check_is.gd",
@@ -8492,7 +8390,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_is.gd#676"
+   "g": "check_is.gd#674"
   },
   {
    "s": "check_is.gd",
@@ -8503,7 +8401,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#771",
+   "g": "check_is.gd#769",
    "expr": "MOVED_HEADING"
   },
   {
@@ -8515,7 +8413,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#772"
+   "g": "check_is.gd#770"
   },
   {
    "s": "check_is.gd",
@@ -8526,7 +8424,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_is.gd#773"
+   "g": "check_is.gd#771"
   },
   {
    "s": "check_is.gd",
@@ -8537,7 +8435,7 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_is.gd#736"
+   "g": "check_is.gd#734"
   },
   {
    "s": "check_is.gd",
@@ -8548,7 +8446,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#735"
+   "g": "check_is.gd#733"
   },
   {
    "s": "check_is.gd",
@@ -8559,7 +8457,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#735"
+   "g": "check_is.gd#733"
   },
   {
    "s": "check_is.gd",
@@ -8570,7 +8468,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#774"
+   "g": "check_is.gd#772"
   },
   {
    "s": "check_is.gd",
@@ -8581,7 +8479,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#774"
+   "g": "check_is.gd#772"
   },
   {
    "s": "check_iu.gd",
@@ -16376,7 +16274,7 @@
    "s": "test_batch_at.gd",
    "fn": "_live_curve",
    "h": "scripts/battle.gd",
-   "n": "(0.01 + 0.01 * attacker.arcane_mastery_ranks) \\\n\t\t\t\t\t* attacker.second_resource",
+   "n": "(0.01 + 0.01 * attacker.arcane_mastery_ranks) \\\n\t\t\t\t* attacker.second_resource",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -20478,7 +20376,7 @@
    "s": "test_batch_bb.gd",
    "fn": "_rot_sync_source",
    "h": "scripts/battle.gd",
-   "n": "var unkill_base: int = strike_target.max_hp \\\n\t\t\t\t\t\t\t- strike_target.tenacity_hp_gained",
+   "n": "var unkill_base: int = strike_target.max_hp \\\n\t\t\t\t\t\t- strike_target.tenacity_hp_gained",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -26138,7 +26036,7 @@
    "s": "test_batch_br.gd",
    "fn": "_live_hits_not_casts",
    "h": "scripts/battle.gd",
-   "n": "\t\tvar hit_i := -1\n\t\twhile true:",
+   "n": "\n\twhile true:\n\t\thit_i += 1",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -28746,7 +28644,7 @@
    "r": "code",
    "k": "literal",
    "how": "stripped",
-   "g": "test_batch_cb.gd#183",
+   "g": "test_batch_cb.gd#185",
    "part": "battle.gd"
   },
   {

@@ -101,8 +101,10 @@ const STRUCTURE := {
 		"if attacker.has_status(\"wrath\"):\n\t\traw *= 1.15",
 	"Battle Shout — the damage term, the same loop and the same reason":
 		"raw *= 1.0 + attacker.status_power(\"battle_shout\") / 100.0",
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
 	"Sacred Resolve — the strike split gates AGAIN on is_hero and not is_companion":
-		"if strike_target.is_hero and not strike_target.is_companion \\\n\t\t\t\t\tand strike_target.has_status(\"unity\"):",
+		"if strike_target.is_hero and not strike_target.is_companion \\\n\t\t\t\tand strike_target.has_status(\"unity\"):",
 	"Sacred Resolve — and so does the bleedout split":
 		"if victim.is_hero and not victim.is_companion and victim.has_status(\"unity\"):",
 }

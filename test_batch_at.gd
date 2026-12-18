@@ -994,7 +994,9 @@ func _live_curve() -> void:
 	# CLAUSE 3, live: +1% crit per stack, LINEAR. Read off the source's own
 	# expression rather than sampled, because a crit rate is a coin.
 	var csrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
-	ok(csrc.contains("(0.01 + 0.01 * attacker.arcane_mastery_ranks) \\\n\t\t\t\t\t* attacker.second_resource"),
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
+	ok(csrc.contains("(0.01 + 0.01 * attacker.arcane_mastery_ranks) \\\n\t\t\t\t* attacker.second_resource"),
 		"crit is +1% per stack, linear and off the raw stack count")
 	scene.queue_free()
 	await process_frame

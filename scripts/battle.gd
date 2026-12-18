@@ -6196,3 +6196,48 @@ const SPECIAL_ARMS := {
 	"ghostpack": &"_special_ghostpack",
 	"preparation": &"_special_preparation",
 }
+
+
+# REFACTOR battle-resolve — ONE CAST's SHARED LOCALS: `_resolve` makes one per call and hands it to each of its stages
+# (`battle_cast.gd`), so the locals two stages share are one object, never dozens of parameters; a recursive call (a
+# counter, an echo) makes its own. Each field is the local of the same name, with its type.
+class ResolveCtx extends RefCounted:
+	var attacker: BattleUnit
+	var ab: Ability
+	var target: BattleUnit
+	var grade: String
+	var is_counter: bool
+	var def_perfect: bool
+	var hf_clarity_mult: float
+	var hf_profligate_mult: float
+	var io_paid: int
+	var bo_dump: bool
+	var bo_spent: int
+	var echo_now: bool
+	var echo_saved: Dictionary
+	var volley_saved: Dictionary
+	var od_n: int
+	var dmg_mult: float
+	var pr_mult: float
+	var is_perfect: bool
+	var lunge_origin: Vector2
+	var walked: bool
+	var grade_tag: String
+	var strike_targets: Array
+	var total_hits: int
+	var seek_bodies: Array
+	var seek_from: int
+	var calib_missing: int
+	var total_dealt: int
+	var kj_braced: Array
+	var enemies_struck: int
+	var struck_before: BattleUnit
+	var _spread_struck: Dictionary
+	var any_crit: bool
+	var pity_landed: bool
+	var pity_crit: bool
+	var crit_mass_trips: int
+	var exhort_mult: float
+	var opening_mult: float
+	var butchers_paid: bool
+	var hit_i: int

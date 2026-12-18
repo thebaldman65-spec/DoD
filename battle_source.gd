@@ -74,17 +74,31 @@ static func function_text(fn_name: String) -> String:
 # the five `battle_specials_*.gd` files; a gate that asks for `_resolve_special`'s text is asking for the code that resolves
 # a special, so it reads the dispatcher and then every arm `SPECIAL_ARMS` names, in the order the arms stood in the match.
 # This lists the pieces; `function_text` here and `Gate.fn_body` join them. A function not split reads only itself.
+# `_resolve` is read the same way since its stages (below).
 static func composed_of(fn_name: String) -> Array:
 	if fn_name == "_resolve_special":
 		return (load(BATTLE) as Script).get_script_constant_map()["SPECIAL_ARMS"].values()
-	return []
+	# AND `_resolve` HANDS ITS CAST TO STAGES, each a function called with the cast's `ResolveCtx` (`_resolve_cost(ctx)`), in
+	# the order the cast runs: its pieces are those, in the order its code calls them, a stage that calls stages of its own
+	# (the blow, which hands on to the strike's five) followed by them — which is the order their lines stood in `_resolve`.
+	var out: Array = []
+	var rx := RegEx.create_from_string("\\b(_\\w+)\\(ctx\\)")
+	for line in _function_text_own(fn_name).split("\n"):
+		if line.strip_edges().begins_with("#"):
+			continue
+		for m in rx.search_all(line):
+			var piece := m.get_string(1)
+			if piece != fn_name and not out.has(piece):
+				out.append(piece)
+				out.append_array(composed_of(piece))
+	return out
 
 
 # **AND THE OTHER WAY ROUND: A PIECE IS COUNTED AS THE FUNCTION IT WAS MOVED OUT OF.** A census keyed by function names a
 # site by the function it stood in when it was taken, and a site in an arm of `_resolve_special` stood in
 # `_resolve_special`. A gate that walks the battle's lines and names each line's function asks here what the function
 # was: `{piece: whole}` for every piece of every function in `WHOLES`, so a walk says `owners.get(name, name)`.
-const WHOLES := ["_resolve_special"]
+const WHOLES := ["_resolve_special", "_resolve"]
 
 
 static func piece_owners() -> Dictionary:

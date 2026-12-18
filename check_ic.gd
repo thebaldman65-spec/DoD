@@ -322,10 +322,11 @@ func _s1a_worn_in_a_fight() -> void:
 
 func _s1b_one_question() -> void:
 	print("\n§1b — the vow is asked once a strike, above the computation; one branch zeroes a refused blow")
-	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
-	var a := src.find("\nfunc _resolve(")
-	var b := src.find("\nfunc ", a + 10)
-	var body := src.substr(a, b - a) if a >= 0 and b > a else ""
+	# REFACTOR battle-resolve, part 2: `_resolve`'s body moved into stage functions it calls, in the order the cast runs,
+	# so the window from its `func` line to the next holds only the calls; it is read as itself and its stages
+	# (`battle_source.gd`'s `function_text`), whose order is the order the lines stood in, and every position below
+	# keeps its meaning.
+	var body := Gate.strip_comments(preload("res://battle_source.gd").function_text("_resolve"))
 	var ask := body.find("var silenced := _vow_silences(strike_target)")
 	var comp := body.find("var final := 0 if wall_parry")
 	var branch := body.find("var refused := silenced and final > 0")

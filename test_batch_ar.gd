@@ -826,8 +826,10 @@ func _rune_audit() -> void:
 	# the read site still sums it beside the rune's own field.
 	var shared := {
 		"accelerant_ranks": "applier.accelerant_ranks + applier.rune_accelerant_ranks",
+		# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+		# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
 		"conflagration_ranks":
-			"attacker.conflagration_ranks \\\n\t\t\t\t\t+ attacker.rune_conflagration_ranks",
+			"attacker.conflagration_ranks \\\n\t\t\t\t+ attacker.rune_conflagration_ranks",
 	}
 	for field in shared:
 		ok(not stat_fields.has(field),

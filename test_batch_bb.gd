@@ -596,7 +596,9 @@ func _rot_sync_source() -> void:
 		"§5: both victory paths route through the ONE shared sync")
 	# ALL THREE STAY SEPARATE. Folding either of the others into
 	# tenacity_hp_gained would change what Unkillable's mend heals for.
-	ok(bsrc.contains("var unkill_base: int = strike_target.max_hp \\\n\t\t\t\t\t\t\t- strike_target.tenacity_hp_gained"),
+	# REFACTOR battle-resolve: `_resolve`'s strike lines moved into stage functions of their own (`_resolve_strike_setup` …
+	# `_resolve_engine_riders`), one tab shallower than they stood in the strike's `else:`, so this needle is one tab shallower.
+	ok(bsrc.contains("var unkill_base: int = strike_target.max_hp \\\n\t\t\t\t\t\t- strike_target.tenacity_hp_gained"),
 		"§5: Unkillable's mend still reads tenacity_hp_gained ALONE — its second consumer")
 	ok(not bsrc.contains("tenacity_hp_gained += heroes[i].rot_hp_lost")
 		and not bsrc.contains("conviction_hp_gained + heroes[i].tenacity"),

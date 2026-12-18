@@ -1611,7 +1611,8 @@ as a live decision.
   attaches: the fight's start and the spawn, the turn loop, the debug menu and the keyboard). **Where a rule or a gate says `battle.gd` it means the sixteen**:
   the battle script, read as one text through `battle_source.gd` (`docs/instrument-rules.md`). **A function whose body moved into
   pieces reads as itself and its pieces** through the door (`composed_of`): `_resolve_special` is its dispatcher and every
-  arm, in the old arm order.
+  arm, in the old arm order; `_resolve` is itself and its stages (`_resolve_target` … `_resolve_close`, one `ResolveCtx`
+  a call carrying the locals they share), in the order the cast runs.
   · **A DECLARATION IS WRITTEN IN `battle.gd` AND NOWHERE ELSE** — a constant, a variable, a signal, a static — because
     `get_script_constant_map()` lists only a file's own, and `Classes.FIGURE_SOURCES` and the figure doors read `Battle`'s
     off that one file; a static function the sim calls on the script stays there too. `check_lr` §2 holds it.

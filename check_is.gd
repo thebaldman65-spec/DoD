@@ -875,14 +875,14 @@ func _s4_words_and_picks() -> void:
 	var cur := ""
 	# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each): a pool an arm
 	# builds is `_resolve_special`'s, as it was while the arms stood in its `match` (Rallying Shout, Sanctuary, Hold the Line).
-	var arm_fns := {}
-	for v in (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"].values():
-		arm_fns[String(v)] = true
+	# REFACTOR battle-resolve, part 2: `_resolve`'s stages are pieces too, so the walk asks `battle_source.gd`'s
+	# `piece_owners` for the function each piece was moved out of, arms and stages alike.
+	var arm_fns: Dictionary = preload("res://battle_source.gd").piece_owners()
 	for line in b.split("\n"):
 		if line.begins_with("func "):
 			cur = line.substr(5, line.find("(") - 5)
 			if arm_fns.has(cur):
-				cur = "_resolve_special"
+				cur = String(arm_fns[cur])
 			if cur.ends_with("_allies"):
 				found[cur] = true
 		if line.contains("_hero_side()") and not line.begins_with("func "):

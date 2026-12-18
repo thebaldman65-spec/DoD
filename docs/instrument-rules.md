@@ -2528,3 +2528,6 @@ NOT a wrapping problem.
   `composed_of` lists the pieces (`SPECIAL_ARMS`'s values, in the old arm order) and both function readers —
   `function_text` and `Gate.fn_body` — read the function and then each piece. A read that walks lines or names the
   function holding a needle reads the arm's own name, and is repaired to say the arm belongs to `_resolve_special`.
+  **And `_resolve` the same way**: its body moved into stage functions it calls with the cast's `ResolveCtx`
+  (`_resolve_target(ctx)` … `_resolve_close(ctx)`), and `composed_of` lists them in the order the cast calls them, which is
+  the order their lines stood in `_resolve`.
