@@ -465,11 +465,14 @@ func _source_rules() -> void:
 		"NO FOURTH FIELD was added at the sync — the loan is unwound instead")
 	# SUFFERING'S HEAL IS NOT THE RUIN LEECH. The cap constant must appear
 	# exactly once as a clamp, and never inside the Suffering branch.
-	var at_su := code.find('\t\t"suffering":')
+	# REFACTOR battle-resolve — RE-POINTED, THE THREE BRANCHES BELOW: each arm of `_resolve_special` is its own function now
+	# (`_special_suffering`, `_special_transference`, `_special_recant`, in `battle_specials_cleric.gd`), so each is
+	# anchored at its `func` line, and its block is the function, cut where the indentation returns.
+	var at_su := code.find("func _special_suffering(")
 	ok(at_su > 0, "the Suffering branch is anchored at its own match case")
 	var su_body := Gate.block(code, at_su)
 	ok(Gate.within(code, at_su, su_body), "the Suffering slice ends inside its case — it does not run into Transference's")
-	ok(su_body.begins_with('\t\t"suffering":'),
+	ok(su_body.begins_with("func _special_suffering("),
 		"the slice starts AT the match case, not at the STATUS_INFO entry")
 	ok(not su_body.contains("RUIN_LEECH_CAP"),
 		"Suffering's heal does NOT go through the 40% lifesteal door")
@@ -479,7 +482,7 @@ func _source_rules() -> void:
 		and su_body.contains("var su_land := _landed(target, su_final)"),
 		"Suffering heals off the damage THIS cast landed")
 	# TRANSFERENCE MOVES, IT DOES NOT GAIN.
-	var at_tf := code.find('\t\t"transference":')
+	var at_tf := code.find("func _special_transference(")
 	ok(at_tf > 0, "the Transference branch is anchored at its own match case")
 	var tf_body := Gate.block(code, at_tf)
 	ok(Gate.within(code, at_tf, tf_body), "the Transference slice ends inside its case — it does not run into Anointing's")
@@ -495,7 +498,7 @@ func _source_rules() -> void:
 	ok(tick_body.contains("_gain_ruin("),
 		"the drip GAINS stacks, so they arm the threshold like any other")
 	# RECANT NEVER TOUCHES THE SECOND METER.
-	var at_rc := code.find('\t\t"recant":')
+	var at_rc := code.find("func _special_recant(")
 	ok(at_rc > 0, "the Recant branch is anchored at its own match case")
 	# BATCH CQ §3 — THE COMMENT WAS TRIPPING THE CHECK ON ITS OWN CARD. This
 	# read the raw branch text for `second_resource`, and the branch OPENS with
@@ -509,13 +512,15 @@ func _source_rules() -> void:
 	# explanation of the rule cannot be mistaken for a breach of it.
 	var rc_code := ""
 	var rc_started := false
+	# REFACTOR battle-resolve — RE-POINTED: Recant's branch is its own function now, `_special_recant`
+	# (`battle_specials_cleric.gd`), so the walk starts at its `func` line and stops at the next function's.
 	for rc_line in code.split("\n"):
-		if rc_line == "\t\t\"recant\":":
+		if rc_line.begins_with("func _special_recant("):
 			rc_started = true
 			continue
 		if not rc_started:
 			continue
-		if rc_line.begins_with("\t\t\"") and rc_line.ends_with("\":"):
+		if rc_line.begins_with("func "):
 			break
 		if not rc_line.strip_edges().begins_with("#"):
 			rc_code += rc_line + "\n"

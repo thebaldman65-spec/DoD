@@ -16,10 +16,15 @@ extends RefCounted
 # **A gate that needs one part's own text reads it with `FileAccess` directly, and says why.** `build_pin_manifest.py`
 # reads the battle script the same way (`BATTLE_PARTS` there is this list), and `check_lr` holds the two lists equal
 # and holds this list to the chain the files themselves declare.
+#
+# **REFACTOR battle-resolve — AND SIXTEEN SINCE.** The arms of `_resolve_special`'s `match ab.special:` moved, each whole and
+# two tabs shallower, into functions `_special_<name>` in five files by class pool, `battle_specials_warrior.gd` to
+# `battle_specials_enemy.gd`, which sit between `battle_cast.gd` and `battle_bot.gd`; `SPECIAL_ARMS` (battle.gd) names each.
 
 const BATTLE := "res://scripts/battle.gd"
 const PARTS := ["battle", "battle_warband", "battle_rules", "battle_display", "battle_statuses", "battle_strike",
-	"battle_cast", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
+	"battle_cast", "battle_specials_warrior", "battle_specials_mage", "battle_specials_cleric", "battle_specials_hunter",
+	"battle_specials_enemy", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
 
 
 static func get_file_as_string(path: String) -> String:
@@ -58,6 +63,39 @@ static func constant_map(script: Script) -> Dictionary:
 # its `func` line to the next top-level `func` or `static func` of its own file, or to that file's end. A name the
 # battle script does not define reads "".
 static func function_text(fn_name: String) -> String:
+	var out := _function_text_own(fn_name)
+	for piece in composed_of(fn_name):
+		out += "\n" + _function_text_own(String(piece))
+	return out
+
+
+# **REFACTOR battle-resolve — A FUNCTION WHOSE BODY WAS MOVED INTO PIECES IS READ AS ITSELF AND ITS PIECES, IN ORDER.**
+# `_resolve_special`'s arms were its text, one `match` arm each, until they moved whole into `_special_<name>` functions in
+# the five `battle_specials_*.gd` files; a gate that asks for `_resolve_special`'s text is asking for the code that resolves
+# a special, so it reads the dispatcher and then every arm `SPECIAL_ARMS` names, in the order the arms stood in the match.
+# This lists the pieces; `function_text` here and `Gate.fn_body` join them. A function not split reads only itself.
+static func composed_of(fn_name: String) -> Array:
+	if fn_name == "_resolve_special":
+		return (load(BATTLE) as Script).get_script_constant_map()["SPECIAL_ARMS"].values()
+	return []
+
+
+# **AND THE OTHER WAY ROUND: A PIECE IS COUNTED AS THE FUNCTION IT WAS MOVED OUT OF.** A census keyed by function names a
+# site by the function it stood in when it was taken, and a site in an arm of `_resolve_special` stood in
+# `_resolve_special`. A gate that walks the battle's lines and names each line's function asks here what the function
+# was: `{piece: whole}` for every piece of every function in `WHOLES`, so a walk says `owners.get(name, name)`.
+const WHOLES := ["_resolve_special"]
+
+
+static func piece_owners() -> Dictionary:
+	var out := {}
+	for whole in WHOLES:
+		for piece in composed_of(whole):
+			out[String(piece)] = whole
+	return out
+
+
+static func _function_text_own(fn_name: String) -> String:
 	for part in PARTS:
 		var src := FileAccess.get_file_as_string("res://scripts/%s.gd" % part)
 		var at := -1

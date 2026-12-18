@@ -221,7 +221,11 @@ func _apply_sites(src: String, sid: String) -> Array:
 # arm may also appear above.
 func _owning_card(src: String, at: int) -> String:
 	var name_re := RegEx.create_from_string('ab\\.display_name == "([^"]+)"')
-	var arm_re := RegEx.create_from_string('\\n\\t\\t"([a-z0-9_]+)":\\n')
+	# REFACTOR battle-resolve — RE-POINTED: each arm of `_resolve_special` is its own function now, `_special_<name>`, so
+	# the arm's anchor is its `func` line, where it was its case label; a `_special_` function `SPECIAL_ARMS` does not
+	# name (the shared door's `_special_raw`, `_special_bd`, `_special_landed`) is no arm and no anchor.
+	var arm_re := RegEx.create_from_string('\\nfunc _special_([a-z0-9_]+)\\(')
+	var arms: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"]
 	var best := -1
 	var card := ""
 	for m in name_re.search_all(src.substr(0, at)):
@@ -229,7 +233,7 @@ func _owning_card(src: String, at: int) -> String:
 			best = m.get_start()
 			card = m.get_string(1)
 	for m2 in arm_re.search_all(src.substr(0, at)):
-		if m2.get_start() > best:
+		if m2.get_start() > best and arms.has(m2.get_string(1)):
 			best = m2.get_start()
 			card = _card_for_special(m2.get_string(1))
 	return card

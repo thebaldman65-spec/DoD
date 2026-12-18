@@ -440,14 +440,16 @@ func _one_shield_door() -> void:
 	# Divine Shield in the file. A slice that quietly covers the wrong region is
 	# a check that has stopped asking its question (BE's changelog-anchor
 	# lesson, through a source-code door).
-	var pyre := src.substr(src.find('\n\t\t"funeral_pyre":'))
+	# REFACTOR battle-resolve — THE CASE IS A FUNCTION NOW, `_special_funeral_pyre` (`battle_specials_mage.gd`), and the
+	# slice is it, read whole through the door: from its `func` line to the next function's, which is the case body and
+	# the comment heading the arm after it, which is what the case-to-case slice read (its end, DR §2's below, is that `func`).
+	var pyre := preload("res://battle_source.gd").function_text("_special_funeral_pyre")
 	# BATCH DR §2 — RE-POINTED, AND THE QUESTION IS UNCHANGED. The anchor was
 	# the case that used to follow this one; DR retired that ability, so the
 	# slice now ends at the case that follows it NOW. It would have failed
 	# LOUDLY rather than silently — `find` returns -1 and the length assertion
 	# below catches a slice that ran to the end of the file — which is what an
 	# anchored slice is for.
-	pyre = pyre.substr(0, pyre.find('\n\t\t"killing_frost":'))
 	ok(pyre.length() > 200 and pyre.length() < 4000,
 		"the Funeral Pyre slice is the case body and nothing else (%d chars)" % pyre.length())
 	ok(pyre.contains('_apply_status(attacker, "barrier"'),

@@ -16,6 +16,17 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-17 &mdash; Refactor battle-resolve, part 1: EVERY SPECIAL ITS OWN FUNCTION</h2>
+<p><b>Nothing in the game changed.</b> <code>_resolve_special</code> was one <code>match</code> of 178 arms, over five thousand
+lines. Each arm is its own function now, <code>_special_&lt;name&gt;</code>, moved whole and two tabs shallower, in five new
+files of the battle script's chain by class pool (<code>battle_specials_warrior.gd</code>, <code>_mage</code>,
+<code>_cleric</code>, <code>_hunter</code>, <code>_enemy</code>); <code>SPECIAL_ARMS</code> in <code>battle.gd</code> names the
+function for each special, and <code>_resolve_special</code> keeps what ran before the match and dispatches.</p>
+<p><b>How it was checked.</b> Five seeded whole-run sims print HEAD's combat logs line for line (35,979 lines). The instruments
+read <code>_resolve_special</code> as its dispatcher and every arm (<code>battle_source.gd</code>'s <code>composed_of</code>);
+the reads that walked case labels or tabs were re-pointed at the arms' functions. Two rows move: <code>check_parse</code>
+313 &rarr; 318 and <code>check_lr</code> 79 &rarr; 104, five more files each.</p>
+
 <h2>2026-12-17 &mdash; Batch LR: THE BATTLE SCRIPT IN ELEVEN FILES</h2>
 <p><b>Nothing in the game changed.</b> <code>scripts/battle.gd</code> had grown to 35,739 lines and 633 functions in one file.
 At the designer's yes on the shape (17 December), it is eleven files of one chain, each holding one subject: the base

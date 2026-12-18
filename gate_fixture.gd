@@ -333,8 +333,63 @@ static func holder_text(holder: String, cache: Dictionary) -> Variant:
 
 
 # A function's comment-stripped body: from its `func` line to the next top-level declaration.
+# REFACTOR battle-resolve: a battle function whose body moved into pieces (`battle_source.gd`'s `composed_of`) reads as its
+# own body and then each piece's, in order — `_resolve_special` as its dispatcher and every arm it dispatches to.
 static func fn_body(path: String, fn: String, cache: Dictionary) -> String:
 	var key := "body:" + path + "::" + fn
+	if cache.has(key):
+		return cache[key]
+	if path == "scripts/battle.gd":
+		var pieces: Array = preload("res://battle_source.gd").composed_of(fn)
+		if not pieces.is_empty():
+			var index := _fn_index(path, cache)
+			var joined := _fn_body_own(path, fn, cache)
+			var lines := String(cache["src:" + path]).split("\n")
+			for piece in pieces:
+				var span: Array = index.get(String(piece), [])
+				if not span.is_empty():
+					joined += "\n" + "\n".join(lines.slice(span[0], span[1]))
+			cache[key] = joined
+			return joined
+	var own := _fn_body_own(path, fn, cache)
+	cache[key] = own
+	return own
+
+
+# Every function's span in one comment-stripped source, by name, read in one pass (`fn_body`'s own rule for where a body
+# ends): the pieces of a split function are a hundred and more, and a scan of the whole text for each is minutes.
+static func _fn_index(path: String, cache: Dictionary) -> Dictionary:
+	var ikey := "index:" + path
+	if cache.has(ikey):
+		return cache[ikey]
+	if not cache.has("src:" + path):
+		cache["src:" + path] = strip_comments(preload("res://battle_source.gd").get_file_as_string("res://" + path))
+	var lines := String(cache["src:" + path]).split("\n")
+	var top := RegEx.new()
+	top.compile("^((static\\s+)?func\\s+\\w+\\s*\\(|const\\b|var\\b|static var\\b|class_name\\b|extends\\b)")
+	var name_rx := RegEx.new()
+	name_rx.compile("^(static\\s+)?func\\s+(\\w+)\\s*\\(")
+	var out := {}
+	var open_name := ""
+	var open_at := -1
+	for i in lines.size():
+		if top.search(lines[i]) == null:
+			continue
+		if open_at >= 0 and not out.has(open_name):
+			out[open_name] = [open_at, i]
+		open_at = -1
+		var m := name_rx.search(lines[i])
+		if m != null:
+			open_name = m.get_string(2)
+			open_at = i
+	if open_at >= 0 and not out.has(open_name):
+		out[open_name] = [open_at, lines.size()]
+	cache[ikey] = out
+	return out
+
+
+static func _fn_body_own(path: String, fn: String, cache: Dictionary) -> String:
+	var key := "own:" + path + "::" + fn
 	if cache.has(key):
 		return cache[key]
 	var skey := "src:" + path

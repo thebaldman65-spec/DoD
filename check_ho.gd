@@ -1644,7 +1644,9 @@ func _s7_elevation() -> void:
 		found.append((d as RegExMatch).get_string())
 	ok(m != null and found == [m.get_string(1)], "§7: the card names the figures %s — only its own grant may stand" % [found])
 	# THE HANDLER'S COMMENT, in its own window (the positive arm first).
-	var anchor := "\n\t\t\"elevation\":\n"
+	# REFACTOR battle-resolve — RE-POINTED: Elevation's arm is its own function now, `_special_elevation`
+	# (`battle_specials_cleric.gd`); the window runs from its `func` line, through its signature, to the release.
+	var anchor := "\nfunc _special_elevation("
 	var at := bsrc.find(anchor)
 	var end := bsrc.find("if _living_devout() == null:", at)
 	var win := bsrc.substr(at, end - at) if at >= 0 and end > at else ""

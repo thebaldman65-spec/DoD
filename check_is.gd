@@ -873,9 +873,16 @@ func _s4_words_and_picks() -> void:
 	var b := _src("scripts/battle.gd")
 	var found := {}
 	var cur := ""
+	# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each): a pool an arm
+	# builds is `_resolve_special`'s, as it was while the arms stood in its `match` (Rallying Shout, Sanctuary, Hold the Line).
+	var arm_fns := {}
+	for v in (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"].values():
+		arm_fns[String(v)] = true
 	for line in b.split("\n"):
 		if line.begins_with("func "):
 			cur = line.substr(5, line.find("(") - 5)
+			if arm_fns.has(cur):
+				cur = "_resolve_special"
 			if cur.ends_with("_allies"):
 				found[cur] = true
 		if line.contains("_hero_side()") and not line.begins_with("func "):

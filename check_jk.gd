@@ -776,9 +776,18 @@ func _s1_the_shape(spends: bool) -> void:
 	print("\n§1 — the shape: a spend is a move on a kind's list")
 	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var payers: Array = []
+	# REFACTOR battle-resolve — AN ARM OF `_resolve_special` IS ITS OWN FUNCTION NOW (`SPECIAL_ARMS` names each): a payer that is
+	# an arm is `_resolve_special`, a move's own arm, as it was read while the arms stood in its `match`.
+	var arm_fns := {}
+	for v in (load("res://scripts/battle.gd") as Script).get_script_constant_map()["SPECIAL_ARMS"].values():
+		arm_fns[String(v)] = true
 	for chunk in src.split("\nfunc "):
 		if chunk.contains("_malice_pay("):
-			payers.append(String(chunk.split("(")[0]).strip_edges())
+			var who := String(chunk.split("(")[0]).strip_edges()
+			if arm_fns.has(who):
+				who = "_resolve_special"
+			if not payers.has(who):
+				payers.append(who)
 	payers.sort()
 	print("    the functions that pay out of the pool: %s" % str(payers))
 	ok(payers == ["_malice_pay", "_resolve_special", "_warband_heal"], "§1: the pool is paid by %s, not its definition, a move's own arm and the heal's payment — a side's action" % str(payers))

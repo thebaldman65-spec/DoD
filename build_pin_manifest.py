@@ -54,7 +54,8 @@ RES = re.compile(r'"(res://(?!battle_source\.gd")[^"]*)"')
 # BATCH LR — THE BATTLE SCRIPT IS ELEVEN FILES, READ AS ONE TEXT (`battle_source.gd`'s `PARTS`, which `check_lr` holds
 # equal to this list). A pin into `scripts/battle.gd` resolves in their join, and its record names the part it is in.
 BATTLE_PARTS = ["battle", "battle_warband", "battle_rules", "battle_display", "battle_statuses", "battle_strike",
-                "battle_cast", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
+                "battle_cast", "battle_specials_warrior", "battle_specials_mage", "battle_specials_cleric",
+                "battle_specials_hunter", "battle_specials_enemy", "battle_bot", "battle_end", "battle_menus", "battle_scene"]
 
 
 def read_source(p):

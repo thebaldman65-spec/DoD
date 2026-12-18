@@ -206,8 +206,9 @@ func _s2_revival() -> void:
 	# revival is still the Cleric's alone; beside it stand the Revive Potion and now Rise Again, which are no ability, and the
 	# report says so.
 	ok(n == 4, "`.revive(` has %d call sites in battle.gd code, not 4 (Resurrection, the Revive Potion, the warband's Raise, the heroes' Rise Again)" % n)
-	var mr_at := code.find("\"malice_raise\":")
-	var mr_arm := code.substr(mr_at, code.find("\"malice_rally\":", mr_at) - mr_at) if mr_at >= 0 else ""
+	# REFACTOR battle-resolve — RE-POINTED: the Raise's arm is its own function now, `_special_malice_raise`
+	# (`battle_specials_enemy.gd`), read whole through the door; it was the text from its case label to the Rally's.
+	var mr_arm := preload("res://battle_source.gd").function_text("_special_malice_raise")
 	ok(mr_arm.contains(".revive("), "the warband's Raise is not the third caller — a third reviving hero ability would read the same count")
 	ok(code.contains("\"resurrection\":"),
 		"the `resurrection` handler is gone — the one ABILITY that revives")
@@ -393,11 +394,12 @@ func _s5_new_axes() -> void:
 	# BATCH IT §3b — RE-POINTED: the first `"counter_time":` in the file is `_recast_writes`' status-table row, eleven
 	# thousand lines above the cast, so the slice was the table's one line and the absence below was asked of it. The arm
 	# is taken inside `_resolve_special`, cut at its own end, and the pick names what it picked: the cast that lays the stun.
-	var rs_at := code.find("func _resolve_special(")
-	var ct_at := code.find("\n\t\t\"counter_time\":", rs_at) if rs_at >= 0 else -1
-	ok(ct_at > rs_at and rs_at >= 0, "the `counter_time` CAST arm is findable in `_resolve_special`, so the slice below is real")
-	var ct := Gate.subject(code, ct_at + 1 if ct_at >= 0 else -1, "\n\t\t\"")
-	ok(ct.contains("_apply_status(target, \"stunned\", COUNTER_TIME_TURNS") and Gate.ends_inside(ct, "\n\t\t\""),
+	# REFACTOR battle-resolve — RE-POINTED: the arm is a function now, `_special_counter_time` (`battle_specials_warrior.gd`),
+	# that `_resolve_special` dispatches to; it is read whole through the door, comments stripped, and cut at its own end.
+	var ct := Gate.strip_comments(preload("res://battle_source.gd").function_text("_special_counter_time"))
+	var ct_at := ct.find("func _special_counter_time(")
+	ok(ct_at == 0, "the `counter_time` CAST arm is findable, `_resolve_special`'s arm `_special_counter_time`, so the slice below is real")
+	ok(ct.contains("_apply_status(target, \"stunned\", COUNTER_TIME_TURNS") and ct.count("\nfunc ") == 0,
 		"the slice is not Counter Time's cast arm, whole and alone (it does not lay the stun, or runs past the arm): %d chars at %d" % [ct.length(), ct_at])
 	ok(not ct.contains("_swordmaster_switch"),
 		"Counter Time SWITCHES the stance — it is a GATED card and must require and stay")

@@ -552,12 +552,14 @@ func _empower_split() -> void:
 	# and perfect 25%, so the Empowered share must be written LAST or the card
 	# would quietly DOWNGRADE the cast it just charged a second Mercy for.
 	var src := _src("res://scripts/battle.gd")
-	var hymn_at := src.find("\t\t\"hymn\":")
-	ok(hymn_at > 0, "the hymn special is findable")
-	if hymn_at > 0:
-		var hymn := src.substr(hymn_at, 700)
-		var perfect_at := hymn.find("if is_perfect:\n\t\t\t\tpct = 0.25")
-		var emp_at := hymn.find("if empowered:\n\t\t\t\tpct = 0.35")
+	# REFACTOR battle-resolve — THE HYMN's ARM IS A FUNCTION NOW, `_special_hymn` (`battle_specials_cleric.gd`), read whole
+	# through the door; its lines moved two tabs shallower, so the two shares sit two tabs in, not four.
+	var hymn := preload("res://battle_source.gd").function_text("_special_hymn")
+	var hymn_at := hymn.find("func _special_hymn(")
+	ok(hymn_at >= 0, "the hymn special is findable")
+	if hymn_at >= 0:
+		var perfect_at := hymn.find("if is_perfect:\n\t\tpct = 0.25")
+		var emp_at := hymn.find("if empowered:\n\t\tpct = 0.35")
 		ok(perfect_at > 0 and emp_at > 0,
 			"the Hymn sets both shares independently")
 		ok(perfect_at < emp_at,

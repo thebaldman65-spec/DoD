@@ -62,10 +62,13 @@ const WIDENED := {
 	# two gates is DJ §3's rule; what this entry now carries is the fact that it
 	# is HALF of a split-clause card, so the next author does not read it as the
 	# whole of one.
+	# REFACTOR battle-resolve: this entry, Sanctuary's below and Rallying Shout's resource clause in NARROW stand in arms of
+	# `_resolve_special` that moved two tabs shallower into functions of their own (`_special_hold_the_line`,
+	# `_special_sanctuary`, `_special_rally`), so each fragment's indentation is two tabs shallower than it was.
 	"wd_hold_line Hold the Line (the BREAK-CUT clause; `undying` is check_dm §1)":
-		"for h in _hero_side():\n\t\t\t\t_apply_status(h, \"hold_bd\", 2, hl_cut)",
+		"for h in _hero_side():\n\t\t_apply_status(h, \"hold_bd\", 2, hl_cut)",
 	"sanctuary Sanctuary":
-		"for h in _hero_side():\n\t\t\t\tvar amt := int(h.max_hp * sanct_pct)",
+		"for h in _hero_side():\n\t\tvar amt := int(h.max_hp * sanct_pct)",
 	"sv_medic Field Medic":
 		"var fm_pool: Array = _hero_side().filter(\n\t\t\t\t\tfunc(h): return _status_count(h) > 0)",
 }
@@ -93,7 +96,7 @@ const NARROW := {
 	# `check_dl` §1, not here, because two copies of one fact in two gates is DJ
 	# §3's own rule. What DK ruled is the line below, and it has not moved.
 	"rally Rallying Shout (the RESOURCE clause)":
-		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\t\t\tcontinue\n\t\t\t\tvar gain := int(h.max_resource * res_pct)",
+		"if h.dead or h == attacker or h.resource_name == \"\":\n\t\t\tcontinue\n\t\tvar gain := int(h.max_resource * res_pct)",
 	"dv_devoutness Devoutness":
 		"for h in heroes:\n\t\t\t_apply_status(h, \"devotion\", -1, dvn_pct)",
 	"hl_last_hope Last Hope":

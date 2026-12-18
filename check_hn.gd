@@ -928,7 +928,9 @@ func _s3_the_file_and_the_table() -> void:
 func _s4_ordination() -> void:
 	print("\n§4 — Ordination's comment names the threshold")
 	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
-	var anchor := "\n\t\t\"ordination\":\n"
+	# REFACTOR battle-resolve — RE-POINTED: Ordination's arm is its own function now, `_special_ordination`
+	# (`battle_specials_cleric.gd`); the window runs from its `func` line, through its signature, to the grant.
+	var anchor := "\nfunc _special_ordination("
 	ok(bsrc.count(anchor) == 1, "§4: Ordination's arm is written %d times" % bsrc.count(anchor))
 	var at := bsrc.find(anchor)
 	var end := bsrc.find("var od_grant :=", at)
