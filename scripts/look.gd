@@ -41,6 +41,82 @@ const RULE := Color(0.3, 0.28, 0.34)
 
 static var _theme: Theme = null
 
+# ART PREVIEW (branch art/preview) — THE PIXEL-ART SKIN: a 9-slice frame for a panel and three button states, drawn at 1:1
+# with nearest-neighbour filtering. Every theme of the game takes its panels and buttons from here — this file's `theme()`
+# for a screen of its own and the fight's (`battle_display.gd`'s `_fight_theme`) — so one edit here reskins both. A skinned
+# box keeps the content margins of the flat box it replaces, so nothing laid out moves; a hand-set style still wins.
+# **IT IS WORN WHERE THERE IS A SCREEN TO SEE IT** (`skin_on`): a headless run — every gate of the battery — keeps the flat
+# look the gates that hold this file's colours assert, so the skin moves no count.
+const SKIN_DIR := "res://assets/ui/test/"
+const SKIN_PANEL := SKIN_DIR + "panel_frame/panel_frame_9slice_v3.png"
+const SKIN_PANEL_CORNER := 12
+const SKIN_BUTTON := {
+	"normal": SKIN_DIR + "button/button_normal_v3.png",
+	"hover": SKIN_DIR + "button/button_hover_v3.png",
+	"pressed": SKIN_DIR + "button/button_pressed_v3.png",
+}
+# The button art's slices: its end ornaments are 15 px wide, its rim 5 px above and 6 below.
+const SKIN_BUTTON_SIDE := 15
+const SKIN_BUTTON_TOP := 5
+const SKIN_BUTTON_FOOT := 6
+# A shut button wears the rest state, darkened.
+const SKIN_DISABLED_TINT := Color(0.55, 0.55, 0.6, 0.9)
+# The three status chips drawn as icons; every other status keeps its letters.
+const SKIN_STATUS_ICONS := {
+	"bleed": SKIN_DIR + "status_icons/icon_bleed_v3.png",
+	"slow": SKIN_DIR + "status_icons/icon_slowed_v3.png",
+	"stunned": SKIN_DIR + "status_icons/icon_stunned_v3.png",
+}
+
+
+# Whether the skin is worn: wherever a screen shows the game, never in a headless run.
+static func skin_on() -> bool:
+	return DisplayServer.get_name() != "headless"
+
+
+# A panel in the skin, its words kept `margin` from its edge — or `flat`, the box it replaces, where the skin is not worn.
+static func skin_panel(margin: int, flat: StyleBox) -> StyleBox:
+	if not skin_on():
+		return flat
+	var sb := _skin_box(SKIN_PANEL, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, margin)
+	return sb if sb != null else flat
+
+
+# A button in the skin, in `state` ("normal", "hover", "pressed" or "disabled") — or `flat` where the skin is not worn.
+static func skin_button(state: String, margin: int, flat: StyleBox) -> StyleBox:
+	if not skin_on():
+		return flat
+	var path: String = SKIN_BUTTON.get(state, SKIN_BUTTON["normal"])
+	var sb := _skin_box(path, SKIN_BUTTON_SIDE, SKIN_BUTTON_TOP, SKIN_BUTTON_FOOT, margin)
+	if sb == null:
+		return flat
+	if state == "disabled":
+		sb.modulate_color = SKIN_DISABLED_TINT
+	return sb
+
+
+# The icon a status's chip wears in place of its letters, or null where it keeps them (and wherever the skin is not worn).
+static func status_icon(id: String) -> Texture2D:
+	if not skin_on() or not SKIN_STATUS_ICONS.has(id) or not ResourceLoader.exists(SKIN_STATUS_ICONS[id]):
+		return null
+	return load(SKIN_STATUS_ICONS[id])
+
+
+static func _skin_box(path: String, side: int, top: int, foot: int, margin: int) -> StyleBoxTexture:
+	if not ResourceLoader.exists(path):
+		return null
+	var tex: Texture2D = load(path)
+	if tex == null:
+		return null
+	var sb := StyleBoxTexture.new()
+	sb.texture = tex
+	sb.texture_margin_left = side
+	sb.texture_margin_right = side
+	sb.texture_margin_top = top
+	sb.texture_margin_bottom = foot
+	sb.set_content_margin_all(margin)
+	return sb
+
 
 # The theme a screen of its own gives every Control laid on it: the fight's buttons, check boxes, menus and tooltips, and the
 # picks screen's card for a panel. Built once.
@@ -48,11 +124,11 @@ static func theme() -> Theme:
 	if _theme != null:
 		return _theme
 	var t := Theme.new()
-	t.set_stylebox("normal", "Button", box(FILL, EDGE, 4))
-	t.set_stylebox("hover", "Button", box(FILL_HOVER, EDGE_HOVER, 4))
-	t.set_stylebox("pressed", "Button", box(FILL_LIT, GOLD, 4))
-	t.set_stylebox("hover_pressed", "Button", box(FILL_LIT, GOLD, 4))
-	t.set_stylebox("disabled", "Button", box(FILL_DARK, EDGE_DARK, 4))
+	t.set_stylebox("normal", "Button", skin_button("normal", 4, box(FILL, EDGE, 4)))
+	t.set_stylebox("hover", "Button", skin_button("hover", 4, box(FILL_HOVER, EDGE_HOVER, 4)))
+	t.set_stylebox("pressed", "Button", skin_button("pressed", 4, box(FILL_LIT, GOLD, 4)))
+	t.set_stylebox("hover_pressed", "Button", skin_button("pressed", 4, box(FILL_LIT, GOLD, 4)))
+	t.set_stylebox("disabled", "Button", skin_button("disabled", 4, box(FILL_DARK, EDGE_DARK, 4)))
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_color("font_color", "Button", TEXT)
 	t.set_color("font_hover_color", "Button", TEXT_HOVER)
@@ -65,7 +141,7 @@ static func theme() -> Theme:
 			var bare := StyleBoxEmpty.new()
 			bare.set_content_margin_all(4)
 			t.set_stylebox(state, kind, bare)
-	var card := box(CARD, CARD_EDGE, CARD_PAD)
+	var card := skin_panel(CARD_PAD, box(CARD, CARD_EDGE, CARD_PAD))
 	card.content_margin_top = CARD_PAD_V
 	card.content_margin_bottom = CARD_PAD_V
 	for kind in ["PanelContainer", "Panel"]:
