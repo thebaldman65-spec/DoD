@@ -101,7 +101,8 @@ const NEAR_MISSES := {
 # ...and the strings in the game's own scripts that spell one of the two that ship
 # (§5e): a log line of a field nothing writes since the twelve trees went (FX).
 const LITERAL_MISSES := {
-	"Tithe": ["battle.gd:    → Blood Tithe: %s collects %d Rage"],
+	# Blood Tithe's log line went with the dormant talent code (fix/twin-hunt-and-dormant, `docs/rune-seeds.md`).
+	"Tithe": [],
 	"Fellowship": [],
 	# BATCH JG §3 — the Devout's deleted node: its log line and the sim's Faith term, neither reachable by a player, named.
 	"Communion": ["battle.gd:    → Talent: Communion — %s's fervor spreads to %s", "battle.gd: Communion"],

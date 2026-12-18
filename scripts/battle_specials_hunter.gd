@@ -197,11 +197,14 @@ func _special_twin_hunt(attacker: BattleUnit, ab: Ability, target: BattleUnit, g
 			var th_pct := TWIN_HUNT_COMPANION_PERFECT_PCT if is_perfect else TWIN_HUNT_COMPANION_PCT
 			await _companion_hit(th_b, target,
 				th_pct * attacker.attack * _bestial_dmg_mult(th_b), 0)
+			# The kill hook is NOT called here: `_companion_hit` books the
+			# death and runs `_on_enemy_death` when its blow lands the kill,
+			# so a second call would pay every kill hook twice
+			# (test_batch_bx §3 counts it).
 			if target.dead:
 				attacker.free_ability += 1
 				_log("   → Twin Hunt: %s made the kill — the hunter's next ability is free" % \
 					th_b.unit_name, "#e0a050")
-				_on_enemy_death(target)
 
 
 func _special_call_wilds(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,

@@ -1676,10 +1676,6 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# and reported rather than deleted, the AR vault pattern.
 		if ab.display_name == "Ice Lance" and attacker.icy_veins_charge > 0.0:
 			raw *= 1.0 + attacker.icy_veins_charge
-		# Freezing Advance — same: unreachable but kept.
-		if attacker.freezing_ranks > 0 and strike_target.freezing_adv_mark \
-				and ab.damage > 0:
-			raw *= 1.0 + 0.10 * attacker.freezing_ranks
 		if is_perfect and ab.display_name == "Explosive Shot":
 			raw = 0.12 * attacker.attack * randf_range(0.9, 1.1)
 		# Fireball perfect: the bolt hits at 25% of Attack instead of 20%.
@@ -1919,9 +1915,8 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# resistance-and-armor bypass already existed, on the strength of
 		# BP's Precision Strike bypassing armor. IT DOES NOT: this file has
 		# TWO SEPARATE SITES and nothing has ever crossed both. Neither
-		# existing resist hook would have served either — `avatar_flame` is
-		# FIRE-ONLY and positive-only, and `rune_resist_pierce` THINS a
-		# resistance by a fraction rather than removing it.
+		# existing resist hook would have served either — `rune_resist_pierce`
+		# THINS a resistance by a fraction rather than removing it.
 		#
 		# IT ZEROES RATHER THAN CLAMPING, so a WEAKNESS (a negative resist)
 		# is destroyed along with a resistance. That is the honest reading of
@@ -3631,14 +3626,6 @@ func _resolve_engine_riders(ctx: ResolveCtx) -> void:
 	var kj_braced: Array = ctx.kj_braced
 	var any_crit: bool = ctx.any_crit
 	var crit_mass_trips: int = ctx.crit_mass_trips
-	# Freezing Advance: the whole attack rode the opening — spend the mark.
-	if attacker.is_hero and attacker.freezing_ranks > 0 and ab.damage > 0 \
-			and not is_counter:
-		for fa_t in strike_targets:
-			if fa_t.freezing_adv_mark:
-				fa_t.freezing_adv_mark = false
-				_log("   → Talent: Freezing Advance — the opening is taken (+%d%%)" % (
-					10 * attacker.freezing_ranks), "#b0a8e0")
 	# Survivalist on-hit package: Shrapnel's poison (perfect adds Slowed),
 	# Hamstring's trio, Coated Blades on basics, Venom Coating on all.
 	if attacker.is_hero and attacker.has_engine("trapper") \

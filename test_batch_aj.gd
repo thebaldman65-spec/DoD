@@ -37,6 +37,12 @@
 # read site in battle.gd / unit.gd, so every MECHANIC question above still has
 # a true answer, and each is now driven off the EXACT payload the retired node
 # carried (`RETIRED`, below — copied out of the deleted table, never re-typed).
+# fix/twin-hunt-and-dormant SINCE TOOK SIX OF THEM OFF THE UNIT, read site and
+# all (`docs/rune-seeds.md`): `hemorrhage_ranks`, `crushing_blows_ranks`,
+# `arterial_ranks`, `scent_ranks`, `bloodcraze` and `blood_tithe_ranks`. Nothing
+# had granted them since FX. Their `RETIRED` payloads stay, and this file still
+# asks what it always asked of them: that the payload writes its field at its
+# magnitude into the applied dict. The battle no longer reads those six.
 # The questions about the deleted tree ITSELF — a node's row, lane, name,
 # capstone flag, scale text, and its id surviving a re-author — have no
 # subject left anywhere, so they are deleted AT THEIR SITES (DG §2), each with
@@ -120,8 +126,9 @@ const PRECEDENT := {"bz_undying": "tn_refuse_death"}
 # out of the deleted `Talents.LANE_TREES["berserker"]` (ints stay ints, floats
 # stay floats, `also` halves and their `has_node` conditions included). The
 # nodes are deleted; every field they wrote and every read site those fields
-# pay through still stands, so what this file asked of the nodes it asks of
-# these. The ids are the retired ids because the conditions name them. Only
+# pay through still stands — six excepted since fix/twin-hunt-and-dormant, whose
+# fields left the unit (the header names them) — so what this file asked of the
+# nodes it asks of these. The ids are the retired ids because the conditions name them. Only
 # the fourteen SCALE_VALUES nodes carry their desc and scale, for §3.
 const RETIRED := {
 	"bz_savagery": {"payload": {"stat": {"bleed_bonus": 15}},
@@ -339,7 +346,9 @@ func _node_table() -> void:
 # ---------- 3. the magnitudes, payload AND tooltip ----------
 #
 # BATCH FX. THE PAYLOAD HALF is a MECHANIC question — does the payload write its
-# field at its magnitude — and every field kept its read site, so each PAYLOADS
+# field at its magnitude — and every field kept its read site (six left the unit
+# at fix/twin-hunt-and-dormant; the header names them, and their rows still ask
+# the payload, which is all a row here asks), so each PAYLOADS
 # row is asked of the exact payload the retired node carried, applied through
 # `Talents.apply_payload` as the spawn applies it. The ctx is empty, so an
 # `also` half stays dark and only the base half is read — which is what the row

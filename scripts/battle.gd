@@ -221,7 +221,6 @@ const STATUS_INFO := {
 	"quickdraw": ["Quick Draw", "QD", Color(0.55, 0.85, 0.40), "All abilities act 50% faster;\nturns arrive sooner."],
 	"parry_up": ["Parry Up", "P+", Color(0.4, 0.9, 1.0), "+%d%% parry chance." % [PRECISION_PARRY_PCT]],
 	"mana_shield": ["Mana Shield", "MS", Color(0.35, 0.6, 1.0), "Regains Mana equal to 50% of the\nhealth damage of each hit taken."],
-	"rampage": ["Rampage", "Rp", Color(0.9, 0.3, 0.3), "+1% damage per 10 Bleed buildup\non the enemy warband (at cast time)."],
 	"unity": ["Unity", "Un", Color(0.95, 0.85, 0.4), "Souls bound: the damage of every blow,\nrecoil and bleedout is split evenly\namong the heroes."],
 	"bewitch": ["Bewitched", "Bw", Color(0.75, 0.35, 0.85), "Charmed: basic-attacks its own\nallies, Dazing them with every\nstrike."],
 	"psychosis": ["Psychosis", "Py", Color(0.82, 0.42, 0.92), "Madness: 50% each turn to turn on\nits own — attacking a fellow, or\ncasting its helpful magic on the\nenemy side."],
@@ -297,7 +296,6 @@ const STATUS_INFO := {
 	# lists all three tiers; it was deliberately left alone.
 	"battle_shout": ["Battle Shout", "BS", Color(0.95, 0.45, 0.30), "More damage dealt, to every hero and\nno companion. The more Bleed the enemy\nwarband carried when the shout went up,\nthe larger the bonus."],
 	"blood_price": ["Blood Price", "Pr", Color(0.85, 0.25, 0.25), "Paid in his own blood:\n+25% damage dealt."],
-	"scent": ["Scent of Blood", "So", Color(0.85, 0.3, 0.3), "Fed by bleedouts: bonus damage for\neach enemy bled out this battle."],
 	"deathwish": ["Deathwish", "Dh", Color(0.9, 0.3, 0.3), "Below 35% health: bonus damage —\nnothing left to lose."],
 	"undying_rage": ["Undying Rage", "UR", Color(0.95, 0.25, 0.2), "Below 25% health: cannot die and\n+50% damage. The hit that would have\nkilled him ends it at 1 HP\n(once per battle)."],
 	# Interpose is the only source of guaranteed charges since Batch AB, so
@@ -2278,15 +2276,6 @@ func _max_hero_rank(field: String, rune_field: String = "") -> int:
 				v += int(h.get(rune_field))
 			best = maxi(best, v)
 	return best
-
-
-# Crushing Blows' step: how much enemy-party bloodloss buys one 9% slice of
-# armor penetration. The counter is an INDEX, not a rank — Batch AJ's
-# cross-row condition adds a second point when Savagery was taken too, and
-# the wounds pay out a third faster. Shared by the damage calc and the chip
-# so the readout can never disagree with the number it describes.
-func _crushing_step(u: BattleUnit) -> int:
-	return 15 if u.crushing_blows_ranks >= 2 else 20
 
 
 # ADJACENT (keyword): the enemies DIRECTLY beside the target in formation
@@ -6036,7 +6025,6 @@ const SPECIAL_ARMS := {
 	"bewitch": &"_special_bewitch",
 	"dark_pact": &"_special_dark_pact",
 	"hysteria": &"_special_hysteria",
-	"rampage": &"_special_rampage",
 	"mana_shield": &"_special_mana_shield",
 	"tripwire": &"_special_tripwire",
 	"summon": &"_special_summon",
