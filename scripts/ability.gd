@@ -14,6 +14,7 @@ var heal := 0            # if > 0 this is a healing ability
 var delay := 2.0         # initiative delay added after use (basic = 2)
 var target := Target.ENEMY
 var anim := "attack01"
+var vfx := ""            # ART PREVIEW — an effect the field draws when the card is cast ("" for none; `battle.gd`'s `VFX_EFFECTS`)
 var resource_gain := 0   # resource generated on use (e.g. basic attacks build Rage)
 var delay_push := 0.0    # pushes the target's next turn back
 var recoil_base := 0.0   # self-damage: this fraction of the total damage dealt

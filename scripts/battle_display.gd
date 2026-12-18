@@ -295,14 +295,15 @@ func _card_box(bg: Color, border: Color) -> StyleBoxFlat:
 
 
 # The bar's, the lists' and the target line's panel: opaque, so nothing of the field reads through a card's words.
-func _bar_box() -> StyleBoxFlat:
+# ART PREVIEW — in `look.gd`'s pixel-art frame, whose centre is opaque, at the bar's own margin, where the skin is worn.
+func _bar_box() -> StyleBox:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = LOOK_PANEL
 	sb.border_color = LOOK_PANEL_EDGE
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(LOOK_CORNER)
 	sb.set_content_margin_all(BAR_PAD)
-	return sb
+	return Look.skin_panel(int(BAR_PAD), sb)
 
 
 # The top of the bar: the lists and the detail box stand on it.
@@ -314,11 +315,12 @@ func _fight_theme() -> Theme:
 	if _the_fight_theme != null:
 		return _the_fight_theme
 	var t := Theme.new()
-	t.set_stylebox("normal", "Button", _look_box(LOOK_FILL, LOOK_EDGE, 4))
-	t.set_stylebox("hover", "Button", _look_box(LOOK_FILL_HOVER, LOOK_EDGE_HOVER, 4))
-	t.set_stylebox("pressed", "Button", _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4))
-	t.set_stylebox("hover_pressed", "Button", _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4))
-	t.set_stylebox("disabled", "Button", _look_box(LOOK_FILL_DARK, LOOK_EDGE_DARK, 4))
+	# ART PREVIEW — the fight's buttons and panels wear `look.gd`'s pixel-art skin, at the flat boxes' margins.
+	t.set_stylebox("normal", "Button", Look.skin_button("normal", 4, _look_box(LOOK_FILL, LOOK_EDGE, 4)))
+	t.set_stylebox("hover", "Button", Look.skin_button("hover", 4, _look_box(LOOK_FILL_HOVER, LOOK_EDGE_HOVER, 4)))
+	t.set_stylebox("pressed", "Button", Look.skin_button("pressed", 4, _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4)))
+	t.set_stylebox("hover_pressed", "Button", Look.skin_button("pressed", 4, _look_box(LOOK_FILL_LIT, UPGRADE_GOLD, 4)))
+	t.set_stylebox("disabled", "Button", Look.skin_button("disabled", 4, _look_box(LOOK_FILL_DARK, LOOK_EDGE_DARK, 4)))
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	t.set_color("font_color", "Button", LOOK_TEXT)
 	t.set_color("font_hover_color", "Button", LOOK_TEXT_HOVER)
@@ -333,7 +335,7 @@ func _fight_theme() -> Theme:
 			bare.set_content_margin_all(4)
 			t.set_stylebox(state, kind, bare)
 	for kind in ["PanelContainer", "Panel"]:
-		t.set_stylebox("panel", kind, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0))
+		t.set_stylebox("panel", kind, Look.skin_panel(0, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0)))
 	t.set_stylebox("panel", "PopupMenu", _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 4))
 	t.set_stylebox("hover", "PopupMenu", _look_box(LOOK_FILL_LIT, LOOK_EDGE_HOVER, 4))
 	t.set_color("font_color", "PopupMenu", LOOK_TEXT)
@@ -1446,3 +1448,73 @@ func _resolve_words() -> String:
 		lines.append_array(_resolve_move_words(move))
 	lines.append_array(_wrap_words("It is empty at every fight's start."))
 	return "\n".join(lines)
+
+
+# ART PREVIEW — THE EFFECT PLAYER: plays `VFX_EFFECTS[vfx_name]` on the field from `from` to `to` (the field's coordinates)
+# and returns at once; the beats run on the field's own tweens and timers and every sprite frees itself. A beat whose strip
+# is missing is skipped. It reads and writes nothing of the fight.
+func _vfx_play(vfx_name: String, from: Vector2, to: Vector2) -> void:
+	if not VFX_EFFECTS.has(vfx_name):
+		return
+	var fx: Dictionary = VFX_EFFECTS[vfx_name]
+	var dir := (to - from).normalized() if to != from else Vector2.RIGHT
+	var cast := _vfx_sprite(fx.get("cast", []), false)
+	if cast != null:
+		cast.position = from + dir * VFX_CAST_REACH
+		cast.flip_h = dir.x < 0.0
+	var proj_beat: Array = fx.get("projectile", [])
+	var impact_beat: Array = fx.get("impact", [])
+	var flight := float(fx.get("flight", 0.35))
+	get_tree().create_timer(VFX_CAST_LEAD).timeout.connect(func() -> void:
+		if not is_inside_tree():
+			return
+		var proj := _vfx_sprite(proj_beat, true)
+		if proj == null:
+			_vfx_impact(impact_beat, to)
+			return
+		proj.position = from + dir * VFX_CAST_REACH
+		proj.rotation = dir.angle()
+		var tw := create_tween()
+		tw.tween_property(proj, "position", to, flight)
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(proj):
+				proj.queue_free()
+			_vfx_impact(impact_beat, to)))
+
+
+func _vfx_impact(beat: Array, at: Vector2) -> void:
+	var hit := _vfx_sprite(beat, false)
+	if hit != null:
+		hit.position = at
+
+
+# One beat as an animated sprite on the field: it loops (the projectile, freed by its flight) or plays once and frees itself.
+func _vfx_sprite(beat: Array, loops: bool) -> AnimatedSprite2D:
+	if beat.size() < 3 or not ResourceLoader.exists(String(beat[0])):
+		return null
+	var tex: Texture2D = load(String(beat[0]))
+	if tex == null or tex.get_height() <= 0:
+		return null
+	var edge := tex.get_height()
+	var count := int(tex.get_width() / edge)
+	if count <= 0:
+		return null
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed("default", float(beat[1]))
+	frames.set_animation_loop("default", loops)
+	for i in count:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = tex
+		atlas.filter_clip = true
+		atlas.region = Rect2(i * edge, 0, edge, edge)
+		frames.add_frame("default", atlas)
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = frames
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.scale = Vector2(float(beat[2]), float(beat[2]))
+	s.z_index = VFX_Z
+	add_child(s)
+	if not loops:
+		s.animation_finished.connect(s.queue_free)
+	s.play("default")
+	return s

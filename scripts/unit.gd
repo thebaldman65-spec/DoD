@@ -9,6 +9,7 @@ signal clicked
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 # BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): an engine chip's hover draws Bleed bold and red.
 const Keywords := preload("res://scripts/keywords.gd")
+const Look := preload("res://scripts/look.gd")  # ART PREVIEW — the status icons a chip may wear (`_draw_chip`)
 const OUTLINE_SHADER := preload("res://shaders/outline.gdshader")
 
 # Weakness mechanic: a unit WEAK to a damage type takes 25% extra damage
@@ -2708,7 +2709,7 @@ static func hero_spawn_defaults() -> Dictionary:
 
 func setup(config: Dictionary) -> void:
 	for key in config:
-		if key != "sheet_dir" and key != "sprite_scale":
+		if key != "sheet_dir" and key != "sprite_scale" and key != "sheet_prefix" and key != "sprite_offset_y":
 			set(key, config[key])
 	_sync_engine_switches()
 	# BATCH GO — Pounce (the Skirmisher's rule, an ordinary rune since KB) opens every fight with the attack armed.
@@ -2718,13 +2719,16 @@ func setup(config: Dictionary) -> void:
 		resists[weak_type] = float(resists.get(weak_type, 0.0)) - WEAKNESS_EXTRA
 	hp = max_hp
 	# Default scale sized for the 1:1 full-scene camera.
-	_build_sprite(config["sheet_dir"], config.get("sprite_scale", 3.2))
+	_build_sprite(config["sheet_dir"], config.get("sprite_scale", 3.2), String(config.get("sheet_prefix", "")),
+		float(config.get("sprite_offset_y", 0.0)))
 	_build_target_zone()
 	# Bars/name/chips live on an off-sprite nameplate: the battle scene calls
 	# build_plate() with a root it positions in the party's plate stack.
 
 
-func _build_sprite(sheet_dir: String, sprite_scale: float) -> void:
+# ART PREVIEW — `prefix` names the strips' files where the folder's name would not (`OrcArcher_Idle.png` in `orc_archer/`),
+# and `offset_y` lifts the frame in its own pixels. A strip's frame count is its width over the unit's `frame_size`.
+func _build_sprite(sheet_dir: String, sprite_scale: float, prefix := "", offset_y := 0.0) -> void:
 	# Companions use a procedurally drawn sphere until real beast art exists;
 	# a single white circle frame backs every animation so the rest of the
 	# unit machinery (tint, highlight, hit flash) works unchanged.
@@ -2732,7 +2736,8 @@ func _build_sprite(sheet_dir: String, sprite_scale: float) -> void:
 		_build_sphere_sprite(sprite_scale)
 		return
 	var frames := SpriteFrames.new()
-	var prefix: String = sheet_dir.get_file().capitalize()
+	if prefix == "":
+		prefix = sheet_dir.get_file().capitalize()
 	# Animation name -> [file suffix, fps, loops]
 	var anims := {
 		"idle": ["Idle", 8, true],
@@ -2758,6 +2763,7 @@ func _build_sprite(sheet_dir: String, sprite_scale: float) -> void:
 		for i in count:
 			var atlas := AtlasTexture.new()
 			atlas.atlas = tex
+			atlas.filter_clip = true
 			atlas.region = Rect2(i * frame_size, 0, frame_size, frame_size)
 			frames.add_frame(anim_name, atlas)
 		if anim_name == "idle":
@@ -2781,6 +2787,8 @@ func _build_sprite(sheet_dir: String, sprite_scale: float) -> void:
 	frames.remove_animation("default")
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.offset = Vector2(0.0, offset_y)
 	var outline_mat := ShaderMaterial.new()
 	outline_mat.shader = OUTLINE_SHADER
 	sprite.material = outline_mat
@@ -3199,7 +3207,7 @@ func idle_body_rect() -> Rect2:
 		return fallback
 	var frame := Vector2(img.get_width(), img.get_height())
 	var sc: Vector2 = sprite.scale
-	var pos := (Vector2(used.position) - frame / 2.0) * sc
+	var pos := (Vector2(used.position) - frame / 2.0 + sprite.offset) * sc
 	if sprite.flip_h:
 		pos.x = -(pos.x + used.size.x * sc.x)
 	return Rect2(pos, Vector2(used.size) * sc)
@@ -4538,7 +4546,9 @@ func _refresh_chips() -> void:
 		# BATCH KN — a Mocked body that nothing pulls says so in its own words, which the glossary's *must attack* would deny
 		if gl_short != "" and gl_short != String(s.desc) and String(s.desc) != MOCKED_UNPULLED_DESC:
 			tip += "\n— %s (see Glossary)" % gl_short
+		_chip_icon_id = String(s.id)
 		x += _draw_chip(String(s.short), s.color, tip, x, float(widths[i]), cut, i < first_cut) + 2.0
+	_chip_icon_id = ""
 	if shown < count:
 		var hidden := PackedStringArray()
 		for i2 in range(shown, count):
@@ -4625,6 +4635,13 @@ func _chip_width(tag: String) -> float:
 # BATCH KF §1 — `cut` ("debuff", "cost" or "buff"; "" for none) frames the box: a `ReferenceRect` between the fill and the
 # tag, never a second `ColorRect` (the row's readers count a chip as one), and it takes no mouse, so a click is the chip's.
 # BATCH LQ — `keywords`: the chip is an engine's (a core rune's rule), so its hover draws its keywords (`Keywords.give_tip`).
+# ART PREVIEW — `_chip_icon_id`, set by `_refresh_chips` for the chip it is drawing: a status `look.gd` holds an icon for
+# (Bleed, Slowed, Stunned) shows the icon in place of its letters wherever the skin is worn. The chip keeps every node, its
+# colour, its tag and its hover — the box and the letters are only drawn clear, and the icon is the box's own child, at the
+# chip's height.
+var _chip_icon_id := ""
+
+
 func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float, cut := "", keywords := false) -> float:
 	var chip := ColorRect.new()
 	chip.color = color
@@ -4653,6 +4670,19 @@ func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float,
 	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tag.text = tag_text
 	_put(_chips_root, tag, Vector2(x, 0), Vector2(w, PLATE_CHIP_H))
+	var icon_tex := Look.status_icon(_chip_icon_id)
+	if icon_tex != null:
+		chip.self_modulate = Color(1, 1, 1, 0)
+		tag.self_modulate = Color(1, 1, 1, 0)
+		var icon := TextureRect.new()
+		icon.texture = icon_tex
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_child(icon)
+		icon.position = Vector2(0, 0)
+		icon.size = Vector2(w, PLATE_CHIP_H)
 	return w
 
 

@@ -8,6 +8,7 @@ signal _skill_done(grade)
 
 # BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): the ability box's words draw Bleed bold and red.
 const Keywords := preload("res://scripts/keywords.gd")
+const Look := preload("res://scripts/look.gd")  # ART PREVIEW — the pixel-art skin the fight's theme wears (`_fight_theme`)
 
 # BATCH CY §1 — ONE BASELINE, AND IT LIVES ON THE ABILITY. The delay is an
 # ability's property, and `Ability` is where the pure-buff cap has to be written
@@ -1479,6 +1480,35 @@ const SPEC_ART := {
 		"walks_to_target": true},
 	"pyromancer": {"sheet_dir": "res://assets/sprites/pyromancer", "frame_size": 236,
 		"sprite_scale": 1.0},
+}
+
+# ART PREVIEW (branch art/preview) — THE NEW 96x96 STRIPS, SHOWN AT 2x. A CLASS's art dresses every hero of that class,
+# whatever lineage he took (it is applied after `SPEC_ART`); an ENEMY's art dresses every body of that kind. Display only:
+# each key here is read by `BattleUnit._build_sprite` and nothing else. `sheet_prefix` names the strips' file prefix where
+# the folder's own name would not (`orc_archer` holds `OrcArcher_*.png`); `sprite_offset_y` lifts the frame, in its own
+# pixels, so a body's feet stand where the stock sheets' do.
+const CLASS_ART := {
+	"warrior": {"sheet_dir": "res://assets/sprites/test/warrior", "sheet_prefix": "Warrior",
+		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
+}
+# ART PREVIEW — A CARD's EFFECT (`Ability.vfx`), drawn on the field as it is cast by `battle_display.gd`'s `_vfx_play`: a
+# cast flash at the caster, a projectile flying to the target, an impact on it. Each beat is [strip, frames a second, scale];
+# a strip is one row of square frames, its frame size its height and its frame count its width over its height. `flight` is
+# the projectile's travel time in seconds. Display only: it reads two positions and nothing of the fight.
+const VFX_EFFECTS := {
+	"fireball": {
+		"cast": ["res://assets/sprites/test/mage_fireball/Fireball_Cast_v3.png", 20.0, 2.0],
+		"projectile": ["res://assets/sprites/test/mage_fireball/Fireball_Projectile_v3.png", 20.0, 2.0],
+		"impact": ["res://assets/sprites/test/mage_fireball/Fireball_Impact_v3.png", 20.0, 2.0],
+		"flight": 0.35,
+	},
+}
+const VFX_Z := 50              # an effect draws above every body on the field
+const VFX_CAST_REACH := 40.0   # the flash stands this far from the caster, toward the target
+const VFX_CAST_LEAD := 0.15    # the projectile leaves this long after the flash begins
+const ENEMY_ART := {
+	"archer": {"sheet_dir": "res://assets/sprites/test/orc_archer", "sheet_prefix": "OrcArcher",
+		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
 }
 
 

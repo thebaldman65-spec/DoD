@@ -6854,7 +6854,7 @@ static func basic_override_ability(display_name: String) -> Ability:
 		"Fireball":
 			return Ability.make({"display_name": "Fireball",
 				"dmg_type": "fire", "cost": 15, "damage": 20, "pressure": 15,
-				"delay": 2.0, "cooldown": 2, "anim": "attack01",
+				"delay": 2.0, "cooldown": 2, "anim": "attack01", "vfx": "fireball",
 				"applies_status": {"id": "burn", "turns": 3},
 				"perfect_id": "", "perfect_text": "Deals {atk:25}",
 				"description": "A crackling bolt of flame: applies\n{=@applies_status.turns} turns of Burn. Reapplying extends\nthe Burn."})

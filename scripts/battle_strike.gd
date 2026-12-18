@@ -84,6 +84,12 @@ func _field_enemy(kind: String, spot: Vector2, idx: int) -> BattleUnit:
 	if Run.active and Run.zone_idx > 0:
 		# Deeper zones keep their scorched warpaint.
 		tint = tint.lerp(Color(1.0, 0.6, 0.45), 0.35)
+	# ART PREVIEW — a kind with its own test art (`ENEMY_ART`) wears it, at its own colours.
+	var art_kind := String(Enemies.RETIRED.get(String(cfg.get("enemy_kind", kind)), String(cfg.get("enemy_kind", kind))))
+	if ENEMY_ART.has(art_kind):
+		for art_key in ENEMY_ART[art_kind]:
+			cfg[art_key] = ENEMY_ART[art_kind][art_key]
+		tint = Color.WHITE
 	var eu := _make_unit(cfg, spot, tint,
 		Vector2(ENEMY_PLATE_X, ENEMY_PLATE_TOP + idx * ENEMY_PLATE_STEP))
 	# BATCH FK — the Glass Prison's shatter hook. Wired on every enemy at
