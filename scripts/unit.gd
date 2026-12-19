@@ -158,6 +158,20 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 const HEX_IDS := ["gall", "sap", "mire", "fester"]
 
 var frame_size := 100      # square frame edge of this unit's sprite strips
+# THE WAY A SPRITE SET IS DRAWN FACING: "right" or "left". A unit is flipped only when its set is drawn facing
+# away from its side (heroes face right, the warband faces left). Read off the config's `drawn_facing`, else
+# `SHEET_FACING` by sheet folder; a set in neither is new art, drawn facing its own side, and is never flipped.
+var drawn_facing := ""
+# The old placeholder sheets are all drawn facing right, so the warband's are flipped as they always were.
+# New art (the sprite-artist's) is drawn facing its own side: heroes right, enemies left.
+const SHEET_FACING := {
+	"res://assets/sprites/soldier": "right",
+	"res://assets/sprites/orc": "right",
+	"res://assets/sprites/berserker": "right",
+	"res://assets/sprites/pyromancer": "right",
+	"res://assets/sprites/test/warrior": "right",
+	"res://assets/sprites/test/orc_archer": "left",
+}
 var portrait_path := ""    # dedicated portrait art (falls back to a sheet crop)
 var hero_key := ""         # class id ("warrior"...) — display name may be the spec
 # {ability display_name: [upgrade names]} — the mini-boss upgrades that landed
@@ -2717,6 +2731,8 @@ func setup(config: Dictionary) -> void:
 	for weak_type in config.get("weak", []):
 		resists[weak_type] = float(resists.get(weak_type, 0.0)) - WEAKNESS_EXTRA
 	hp = max_hp
+	if drawn_facing == "":
+		drawn_facing = SHEET_FACING.get(String(config.get("sheet_dir", "")), "right" if is_hero else "left")
 	# Default scale sized for the 1:1 full-scene camera.
 	_build_sprite(config["sheet_dir"], config.get("sprite_scale", 3.2))
 	_build_target_zone()
@@ -2786,10 +2802,20 @@ func _build_sprite(sheet_dir: String, sprite_scale: float) -> void:
 	sprite.material = outline_mat
 	_base_scale = sprite_scale
 	sprite.scale = Vector2(sprite_scale, sprite_scale)
-	sprite.flip_h = not is_hero
+	sprite.flip_h = home_flip()
 	add_child(sprite)
 	sprite.animation_finished.connect(_on_anim_finished)
 	sprite.play("idle")
+
+
+# Whether this unit's art must be mirrored to face right (`face_right`) or left.
+func flip_to_face(face_right: bool) -> bool:
+	return face_right != (drawn_facing == "right")
+
+
+# The flip that faces this unit toward the other side, where it stands at home.
+func home_flip() -> bool:
+	return flip_to_face(is_hero)
 
 
 func _build_sphere_sprite(sprite_scale: float) -> void:
@@ -2932,7 +2958,7 @@ func build_plate(root: Node2D) -> void:
 	face.position = PLATE_FACE_POS
 	face.custom_minimum_size = PLATE_FACE
 	face.size = PLATE_FACE
-	face.flip_h = not is_hero
+	face.flip_h = home_flip()
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	face.set_meta("plate_portrait", true)
 	_plate_panel.add_child(face)
