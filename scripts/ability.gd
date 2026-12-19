@@ -350,6 +350,11 @@ func runs_skill_check() -> bool:
 static func make(d: Dictionary):
 	var a = new()
 	for key in d:
+		# ART PREVIEW — `"vfx"` (the effect the field draws as the card is cast, `battle.gd`'s `VFX_EFFECTS`) is display
+		# data and rides as metadata, not as a field: a field on Ability is what a blow carries into the strike loop.
+		if key == "vfx":
+			a.set_meta("vfx", String(d[key]))
+			continue
 		a.set(key, d[key])
 	# BATCH CY §1 — THE CAP, AT THE ONE PLACE AN ABILITY IS EVER BUILT. Every
 	# definition in the game reaches this function, so there is exactly one

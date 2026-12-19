@@ -113,7 +113,10 @@ func _build_arena() -> void:
 	# Battle background art per zone, scaled uniformly to cover the view.
 	var bg_by_zone := {
 		"Forest of Old": "res://assets/backgrounds/battle_background_1.png",
-		"The Scarlands": "res://assets/backgrounds/battle_background_scarlands.png",
+		# ART PREVIEW — the Scarlands fight on the new 640x360 painting, shown at exactly 2x (below), where a window
+		# draws it; headless (every gate) keeps the zone's own art.
+		"The Scarlands": "res://assets/backgrounds/test/scarlands_battle_v2.png" if Look.skin_on() \
+			else "res://assets/backgrounds/battle_background_scarlands.png",
 		# BATCH KM — THEIR OWN ART (the designer's images, 28 November), where JS §1 and JW §1 named the Forest's a placeholder.
 		"The Frozen Plains": "res://assets/backgrounds/battle_background_frozen_plains.png",
 		"The Drowned Barrow": "res://assets/backgrounds/battle_background_drowned_barrow.png",
@@ -129,6 +132,11 @@ func _build_arena() -> void:
 	# smaller would show void at the edges. The real fix for oversized
 	# scenery is background art authored to the Berserker resolution template.
 	var cover := maxf(1296.0 / tex.get_width(), 736.0 / tex.get_height())
+	# ART PREVIEW — pixel art authored at half the view (640x360) is drawn at exactly 2x, never at the cover's 2.025x,
+	# so every source pixel is a 2x2 block; the screen shake may then show the dark ground at the edges.
+	if tex.get_size() * 2.0 == Vector2(1280, 720):
+		cover = 2.0
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.scale = Vector2(cover, cover)
 	art.position = Vector2(640, 360)
 	add_child(art)
@@ -562,6 +570,12 @@ func _spawn_units() -> void:
 		# Heroes with their own art keep original colors — no slot tint.
 		var hero_tint: Color = Classes.HERO_TINTS[i]
 		if SPEC_ART.has(spec):
+			hero_tint = Color.WHITE
+		# ART PREVIEW — a class with its own test art (`CLASS_ART`) wears it, untinted; a lineage with art of its own
+		# (`SPEC_ART`, the Berserker's) keeps it.
+		if CLASS_ART.has(hero_keys[i]) and not SPEC_ART.has(spec):
+			for art_key in CLASS_ART[hero_keys[i]]:
+				cfg[art_key] = CLASS_ART[hero_keys[i]][art_key]
 			hero_tint = Color.WHITE
 		var u := _make_unit(cfg, HERO_SLOTS[i], hero_tint, _hero_plate_pos(i))
 		u.crit_bonus = cfg.get("crit_bonus", 0.0)
@@ -2656,6 +2670,7 @@ func _player_turn(u: BattleUnit) -> void:
 	if ab.gated and grade == "fail":
 		await _gated_failure(u, ab)
 	else:
+		_play_cast_vfx(u, ab, target)
 		await _resolve(u, ab, target, grade)
 	# BATCH CS §3 — THE SEQUENCE PAYS, AND IT PAYS AFTER `_resolve` FOR A REASON
 	# THE FOCUS ENGINE MAKES CONCRETE. `_sharpshooter_focus` runs inside
@@ -3473,3 +3488,15 @@ func _live_kind(payload: Dictionary, pay_ctx: Dictionary) -> String:
 	if not Talents.condition_met(Talents.spawn_half(payload.get("condition", {})), pay_ctx):
 		return "spawn"
 	return "live"
+
+
+# ART PREVIEW — A CARD THAT CARRIES A `vfx` IS DRAWN ON THE FIELD AS IT IS CAST: the flash, the flight and the impact
+# (`battle_display.gd`'s `_vfx_play`). Display only, and only where somebody watches: a sim draws nothing, and neither does a run with no
+# screen. It starts the effect and returns; the cast resolves on its own clock.
+func _play_cast_vfx(u: BattleUnit, ab: Ability, target: BattleUnit) -> void:
+	var vfx := String(ab.get_meta("vfx", ""))
+	if sim or vfx == "" or u == null or target == null or not VFX_EFFECTS.has(vfx):
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	_vfx_play(vfx, u.position, target.position)
