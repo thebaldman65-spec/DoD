@@ -41,6 +41,9 @@ const AUTHORED_SINCE := {"abilities": ["Forsake", "Read the Tell"], "statuses": 
 	"seize", "marrowfire", "foxglove", "reckoning",  # BATCH KU — Seize, the second conjunction, a status built after this gate landed; KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
 	"stand_together",  # BATCH LB — Stand Together, a move the heroes' Resolve buys
 	"blood_loss"]}  # BATCH LP — Blood Loss, what an enemy that survives its bleedout suffers (the designer's *a blood loss*)
+# fix/twin-hunt-and-dormant — AND WHAT A LATER BATCH RETIRED, put back into the digest: Rampage and Scent of Blood, whose entries
+# left STATUS_INFO with the dormant talent code that alone could lay them (docs/design-rules.md, Rune seeds).
+const RETIRED_SINCE := {"statuses": ["rampage", "scent"]}
 # BATCH KB — TWO CARDS RENAMED AND FOUR RUNE ROWS MOVED AFTER THIS GATE LANDED, PUT BACK (the designer's renames and the
 # conversion): the names read as JP's tree held them, both at once, and the rune rows as they stood, the two cores KB added out.
 const RENAMED_SINCE := {"Greater Heal": "Heal", "Heal": "Ministration"}
@@ -301,6 +304,9 @@ func _content() -> Dictionary:
 	out["runes"] = JSON.stringify(_runes_as_landed(), "", true).md5_text()
 	var st: Array = (_consts("res://scripts/battle.gd")["STATUS_INFO"] as Dictionary).keys().filter(
 		func(k): return not (AUTHORED_SINCE["statuses"] as Array).has(String(k)))
+	for r in RETIRED_SINCE["statuses"]:
+		if not st.has(r):
+			st.append(r)
 	st.sort()
 	out["statuses"] = ("%d|" % st.size() + "|".join(st)).md5_text()
 	var deck: Array = (_run.MODIFIERS as Dictionary).keys()

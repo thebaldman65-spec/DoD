@@ -602,14 +602,11 @@ func _spawn_units() -> void:
 		# events and four `randf_range` a battle), so its going moves the Hierophant's count and
 		# every seeded die by those four — measured and reported at ID, not compensated.
 		# Always-on talent buffs carry permanent chips with live counters
-		# (Iron Will refreshes in unit.gd, Crushing Blows in _update_talent_chips).
-		# BATCH IG §1 — both are display chips: drawn, never laid through the status door.
+		# (Iron Will refreshes in unit.gd).
+		# BATCH IG §1 — a display chip: drawn, never laid through the status door.
 		if u.iron_will_ranks > 0:
 			u.set_display_chip("iron_will", "Iron Will", "-0%",
 				Color(0.82, 0.58, 0.36), "")
-		if u.crushing_blows_ranks > 0:
-			u.set_display_chip("crushing_blows", "Crushing Blows", "+0%",
-				Color(0.86, 0.44, 0.30), "")
 		# BATCH LD — a chip for each kind of wound the hero carries: drawn, never laid through the status door (IE §2a).
 		if Run.active and i < Run.party.size():
 			_lay_wound_chips(u, Run.party[i])
@@ -1077,12 +1074,8 @@ func _dot_pass(u: BattleUnit) -> void:
 					stack_tag += " (resisted)" if nat_resist > 0.0 else " (WEAK!)"
 			if dot_id == "burn":
 				# Burn is fire damage: fire resists shrug the tick the same
-				# way nature resists shrug poison (fire-proof stays true —
-				# unless the Avatar of Flame stands; weaknesses still count).
+				# way nature resists shrug poison (weaknesses still count).
 				var fire_resist := float(u.resists.get("fire", 0.0))
-				if fire_resist > 0.0 and not u.is_hero \
-						and _living_hero_with("avatar_flame") != null:
-					fire_resist = 0.0
 				if fire_resist != 0.0:
 					dot_dmg = maxi(int(round(dot_dmg * (1.0 - fire_resist))), 0)
 					stack_tag += " (resisted)" if fire_resist > 0.0 else " (WEAK!)"

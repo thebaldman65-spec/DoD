@@ -507,9 +507,6 @@ var rage_spent := 0      # Blood Frenzy v3 (Batch CZ §1): Rage that has LEFT
                          # `frenzy_floor`, because units are built each battle.
 var scar_tissue_ranks := 0    # Scar Tissue: floor keeps 85% of the peak; 2 =
                               # Unstoppable was taken too, so it keeps 100%
-var scent_ranks := 0          # Scent of Blood: +10% damage per bleedout
-var blood_tithe_ranks := 0    # Blood Tithe: 45 Rage per enemy bleedout
-var arterial_ranks := 0       # Arterial Spray: full buildup transfer
 var deathwish_ranks := 0      # Deathwish: +25% damage below 35% health
 var bloodied_momentum_ranks := 0  # Bloodied Momentum: 40 Rage per kill
 var second_wind := 0          # Second Wind: first drop below 25% grants 60 Rage
@@ -544,17 +541,14 @@ var rune_resist_pierce := 0.0 # White Flame rune: thins a target's POSITIVE
 var exsanguination := 0       # capstone: 35% bleedouts, full buildup chains on
 var undying_rage := 0         # capstone: below 25% cannot die, +50% damage
 var undying_rage_used := false
-var bleedouts_this_battle := 0  # enemies bled out so far (Scent of Blood)
+var bleedouts_this_battle := 0  # enemies bled out so far
 var pierce_bonus := 0.0       # flat armor penetration from talents
 var dmg_taken_bonus := 0.0    # Reckless Fury: takes more damage
 var enraged_ranks := 0        # Enraged: stacks when dropping below 50% HP
 var enraged_stacks := 0       # current Enraged stacks (max 3)
 var enraged_timer := 0        # turns left on the Enraged buff
-var bloodcraze := 0           # Bloodcraze ranks: heal % max HP on enemy bleedout
 var unrelenting_ranks := 0    # Unrelenting Assault: +con when dropping below 25%
 var unrelenting_cd := 0
-var hemorrhage_ranks := 0     # Hemorrhage: cripple at high bleed buildup
-var crushing_blows_ranks := 0 # Crushing Blows: armor pen per enemy-party bleed
 var precision_ranks := 0      # Precision Strikes: crit vs dazed/crippled/exposed
 var opportunist := 0          # Opportunist: counter enemy misses AND parries with Overpower
 var blade_crit_ranks := 0     # Seasoned Fighter node: crit for Lunge/Overpower
@@ -705,7 +699,6 @@ var living_flame_ranks := 0   # no node: Living Flame
 var implosion_ranks := 0      # no node: Implosion
 var fuse_ranks := 0           # no node: Fuse
 var white_heat_ranks := 0     # no node: White Heat
-var avatar_flame := 0         # no node: Avatar of Flame
 # Cryomancer tree (Batch AS lanes: Winter / Deep Freeze / Thaw).
 # EVERY COUNTER BELOW IS ADDITIVE, not ranked: the node writes its own
 # magnitude in the units the read site sums, so a rune writing the same field
@@ -750,8 +743,6 @@ var numbing_ranks := 0        # Chilled enemies miss N% more often
 var icy_veins_ranks := 0      # no node: Icy Veins
 var icy_veins_charge := 0.0   # no node: Icy Veins' armed bonus
 var emp_frostbolt_ranks := 0  # no node: Empowered Frostbolt
-var freezing_ranks := 0       # no node: Freezing Advance
-var freezing_adv_mark := false # no node: Freezing Advance's victim mark
 var frost_ward_ranks := 0     # no node: Frost Ward
 # Arcanist rework + tree (07-20). See talents.gd for the node text.
 var overcharge_uses := 0      # Overcharge casts spent this battle
