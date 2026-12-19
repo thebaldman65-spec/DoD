@@ -506,13 +506,13 @@ func _s8_recorded() -> void:
 	# BATCH GK — THE DEFINITION WAS REWRITTEN BY THE CHARTER: an engine is a rule
 	# a hero holds as a rune now, not a spec's own currency.
 	ok(cm.contains("ENGINE: a rule that changes how a hero fights"),
-		"CLAUDE.md does not carry the ENGINE half of the framework")
+		"docs/design-rules.md does not carry the ENGINE half of the framework")
 	ok(cm.contains("AXIS: an effect type"),
-		"CLAUDE.md does not carry the AXIS half of the framework")
+		"docs/design-rules.md does not carry the AXIS half of the framework")
 	ok(cm.contains("Adding axes to a spec does not dilute its identity"),
-		"CLAUDE.md does not carry the sentence the whole framework exists to license")
+		"docs/design-rules.md does not carry the sentence the whole framework exists to license")
 	ok(cm.contains("is deleted when its reasons are, never re-justified"),
-		"CLAUDE.md does not carry DR §2's trap")
+		"docs/design-rules.md does not carry DR §2's trap")
 
 
 

@@ -88,7 +88,7 @@ func _s0_the_rulings() -> void:
 			"a figure stated there with no door reds"]:
 		var at := dr.find(n)
 		ok(dr.count(n) == 1 and fig > 0 and at > fig,
-			"§2a: CLAUDE.md does not say '%s' once, beside the rule that a figure the code holds is read" % n.replace("\n", " "))
+			"§2a: docs/design-rules.md does not say '%s' once, beside the rule that a figure the code holds is read" % n.replace("\n", " "))
 	# The three instrument rules: a block each in the reference, and the block in no other rule file.
 	for r in RULE_HEADS:
 		var head := String(r[0])

@@ -687,8 +687,8 @@ func _s3e_thin_blood() -> void:
 func _s5_the_record() -> void:
 	print("\n§5 — the rulings recorded where they are read")
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
-	ok(cm.contains("ranked and thawed by the chill"), "§5: CLAUDE.md does not record the rite's rank as confirmed")
-	ok(cm.contains("never in a hero's own pick of three"), "§5: CLAUDE.md does not record that a hero's own pick holds no crest rune")
+	ok(cm.contains("ranked and thawed by the chill"), "§5: docs/design-rules.md does not record the rite's rank as confirmed")
+	ok(cm.contains("never in a hero's own pick of three"), "§5: docs/design-rules.md does not record that a hero's own pick holds no crest rune")
 	var ww := preload("res://battle_source.gd").get_file_as_string("res://docs/ways-of-working.md")
 	ok(ww.contains("EVERY RULING LANDS IN THE NEXT BRIEF"), "§5: docs/ways-of-working.md does not hold the rule that every ruling reaches a brief")
 

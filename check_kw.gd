@@ -306,7 +306,7 @@ func _s5_the_record() -> void:
 	print("\n§5 — the design rules say the refusal is built")
 	var cm := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md"))
 	ok(cm.contains("Frostbind's binding are laid with the carry held off (`battle._carry_withheld`)"),
-		"§5: CLAUDE.md's carrier bullet does not say the Frostbind's refusal is built, or still says a copy is carried")
+		"§5: docs/design-rules.md's carrier bullet does not say the Frostbind's refusal is built, or still says a copy is carried")
 
 
 # ── §6 — THE SOURCE ─────────────────────────────────────────────────────────

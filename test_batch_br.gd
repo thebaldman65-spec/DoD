@@ -411,9 +411,9 @@ func _weaker_half() -> void:
 	# docs/design-rules.md now.
 	var claude_r := _src("res://docs/design-rules.md")
 	ok(claude_r.contains("The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)"),
-		"§4: CLAUDE.md does not record the class-wide 'weaker' rule as retired (HD §1)")
+		"§4: docs/design-rules.md does not record the class-wide 'weaker' rule as retired (HD §1)")
 	ok(not claude_r.contains("**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**"),
-		"§4: CLAUDE.md still states the class-wide 'weaker' rule as a live rule")
+		"§4: docs/design-rules.md still states the class-wide 'weaker' rule as a live rule")
 	# BOLA AGAINST THE SURVIVALIST'S OWN STATUS APPLIERS — §2's named flag,
 	# checked as arithmetic rather than asserted as prose. It lands TWO
 	# afflictions; Hamstring lands THREE and damage and Break for 10 more Mana,
@@ -1607,7 +1607,7 @@ func _docs() -> void:
 	# sentence is there; the seam's is gone; and the game makes the merged sentence
 	# true — every class-wide card is in its class's one pool.
 	ok(claude.contains("A class's three lineage shelves and class-wide shelf are ONE pool"),
-		"§5: ...and CLAUDE.md carries the class-seam rule the twelve paid for, in its merged form")
+		"§5: ...and docs/design-rules.md carries the class-seam rule the twelve paid for, in its merged form")
 	ok(not claude.contains("THE ONE-IN-FOUR CLASS SEAM DRAWS A REAL ENTRY FOR"),
 		"§5: ...and no longer carries the seam GP deleted as a live rule")
 	var outside_pool: Array = []

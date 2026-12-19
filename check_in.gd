@@ -806,7 +806,7 @@ func _s0_rulings() -> void:
 	ok(ir.count(note) == 1, "§0.7: `docs/instrument-rules.md` heads the note %d times, want once" % ir.count(note))
 	# The merchant's rule, pinned where it lives (`docs/design-rules.md`).
 	ok(cm.count("The merchant is the reward of a rung's MILDEST DEALT severity") >= 1,
-		"§2: `CLAUDE.md` does not state the merchant's rule")
+		"§2: `docs/design-rules.md` does not state the merchant's rule")
 
 
 # ── §9 — THE PLAYER's FILES ─────────────────────────────────────────────────

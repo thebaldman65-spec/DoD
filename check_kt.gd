@@ -411,7 +411,7 @@ func _s7_record() -> void:
 	var at := cm.find(BLOCK_HEAD)
 	var end := cm.find("\n### ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
-	ok(block.length() > 500, "§7: CLAUDE.md's boss-strategy block is gone")
+	ok(block.length() > 500, "§7: docs/design-rules.md's boss-strategy block is gone")
 	var name := Enemies.unit_name(BOSS).to_upper()
 	var bare := name.trim_prefix("THE ")
 	var built := false

@@ -362,9 +362,9 @@ func _weaker_half() -> void:
 	# docs/design-rules.md now.
 	var claude := _src("res://docs/design-rules.md")
 	ok(claude.contains("The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)"),
-		"§2: CLAUDE.md does not record the class-wide 'weaker' rule as retired (HD §1)")
+		"§2: docs/design-rules.md does not record the class-wide 'weaker' rule as retired (HD §1)")
 	ok(not claude.contains("**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**"),
-		"§2: CLAUDE.md still states the class-wide 'weaker' rule as a live rule")
+		"§2: docs/design-rules.md still states the class-wide 'weaker' rule as a live rule")
 	# THE KIT HEAL AGAINST HOLY'S. Greater Heal (Holy's Heal until KB) is 40% of the CLERIC's maximum; the kit's Heal
 	# (Ministration until KB) read 35% of the TARGET's at KA and reads 20% of the CLERIC's since KB (the designer's), so
 	# on any one Cleric it is the smaller of the two whatever the ally.
@@ -1241,7 +1241,7 @@ func _docs() -> void:
 		"§5: glossary.json has an entry for class-wide draft abilities")
 	var claude := _src("res://docs/design-rules.md")
 	ok(claude.contains("CLASS_DRAFT_POOLS"),
-		"§5: CLAUDE.md records CLASS_DRAFT_POOLS")
+		"§5: docs/design-rules.md records CLASS_DRAFT_POOLS")
 	# RETIRED AT docs/cleanup: the check that CLAUDE.md stated CW §1's "no batch
 	# block" line policed the old file's wording.
 

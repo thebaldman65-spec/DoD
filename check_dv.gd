@@ -687,10 +687,10 @@ func _s5_reported_not_fixed() -> void:
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm != "", "§6: docs/design-rules.md is readable")
 	ok(cm.contains("does nothing unless the machinery reaches its shape"),
-		"§6: CLAUDE.md does not carry DV §3's ruling about inert membership")
+		"§6: docs/design-rules.md does not carry DV §3's ruling about inert membership")
 	ok(cm.contains("The bot's refusal list is an oracle for player-door gaps"),
-		"§6: CLAUDE.md does not carry DV §3's oracle rule")
+		"§6: docs/design-rules.md does not carry DV §3's oracle rule")
 	ok(cm.contains("Establish why a structure is dead before deleting it"),
-		"§6: CLAUDE.md does not carry DV §1's provenance rule")
+		"§6: docs/design-rules.md does not carry DV §1's provenance rule")
 	ok(cm.contains("derive the exact condition from the handler"),
 		"§6: the oracle rule is recorded without the half that stops it being over-applied")

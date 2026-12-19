@@ -757,9 +757,9 @@ func _s8_record() -> void:
 	var f_at := rules.find("### What a conjunction does as it forms goes through the status door [")
 	var fblk := _flat(rules.substr(f_at, rules.find("\n### ", f_at + 10) - f_at)) if f_at >= 0 else ""
 	ok(cblk.contains("Five ship") and cblk.contains("Reckoning (Ruin + Stunned)"),
-		"§8: CLAUDE.md's conjunction block does not say Reckoning is built, or still carries the marker")
+		"§8: docs/design-rules.md's conjunction block does not say Reckoning is built, or still carries the marker")
 	ok(fblk.contains("A Reckoning's primer is the Ruin's own") and fblk.contains("A trap's Reckoning blasts as it springs"),
-		"§8: CLAUDE.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")
+		"§8: docs/design-rules.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")
 	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var st_at := state.find("\n- **Conjunctions** — ")
 	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""

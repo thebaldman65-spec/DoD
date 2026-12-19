@@ -446,7 +446,7 @@ func _s5_the_record() -> void:
 	print("\n§5 — the rule recorded where the rules live")
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("never an engine's hold or a card's bookkeeping"),
-		"§5: CLAUDE.md does not record that a carrier never carries a card's own bookkeeping")
+		"§5: docs/design-rules.md does not record that a carrier never carries a card's own bookkeeping")
 
 
 # ── §9 — THE PLAYER'S FILES ────────────────────────────────────────────────

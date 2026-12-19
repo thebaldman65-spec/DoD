@@ -1304,8 +1304,8 @@ func _s5_the_records() -> void:
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("### Tag conditions (THRESHOLD, BREADTH) are retired; a conditioned rune pays more")
 			and cm.contains("strictly exceeds the largest figure any BARE writer"),
-		"§5: CLAUDE.md does not carry FN's reconciliation")
-	ok(cm.contains("Hero-side debuff supply is 0.296 a round"), "§5: CLAUDE.md does not carry the cleanse finding")
+		"§5: docs/design-rules.md does not carry FN's reconciliation")
+	ok(cm.contains("Hero-side debuff supply is 0.296 a round"), "§5: docs/design-rules.md does not carry the cleanse finding")
 	ok(cm.contains("A card stating its own cost and payout is what a card is"),
 		"§5: the magnitudes rule does not record the distinction ruled at HP §0")
 	# HQ §1-§2's records, where a future session reads them: why the three ruled figures
@@ -1313,9 +1313,9 @@ func _s5_the_records() -> void:
 	# fight) and the word the taxonomy gained.
 	ok(cm.contains("### A rune paid while a hero is missing is priced by what it replaces")
 			and cm.contains("so Dirge farms nothing"),
-		"§5: CLAUDE.md does not carry why the three crest figures stand")
+		"§5: docs/design-rules.md does not carry why the three crest figures stand")
 	ok(cm.contains("Any condition earns the secondary CONDITIONAL"),
-		"§5: CLAUDE.md does not carry the CONDITIONAL rule beside the relation it binds")
+		"§5: docs/design-rules.md does not carry the CONDITIONAL rule beside the relation it binds")
 
 
 # ── §6 — THE SMALL THINGS ───────────────────────────────────────────────────

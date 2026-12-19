@@ -415,7 +415,7 @@ func _s0_rulings() -> void:
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var dn := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	# RE-POINTED AT JB §0.2: IP's rule was replaced where it stood; the rule that replaced it is the one held once.
-	ok(cm.count("A rule costs the party when it adds to the warband's pressure") == 1, "§0.2: `CLAUDE.md` does not state what costs the party once")
+	ok(cm.count("A rule costs the party when it adds to the warband's pressure") == 1, "§0.2: `docs/design-rules.md` does not state what costs the party once")
 	ok(not ir.contains("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE"), "§0.2: the rule stands in the instrument rules too")
 	ok(ir.count("## STANDING RULE — A CUT INSIDE TWO STANDARD ERRORS IS NOT A MEASUREMENT, IT IS A TIE") == 1,
 		"§0.4: `docs/instrument-rules.md` does not head the tie rule once")

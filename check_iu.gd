@@ -107,17 +107,17 @@ func _s0_the_rulings() -> void:
 	var cm := _doc("res://docs/design-rules.md")
 	var ir := _doc("res://docs/instrument-rules.md")
 	ok(cm.contains("A constant a text reads holds the figure the text states"),
-		"§0.1: CLAUDE.md does not carry the nine's ruling — a constant a text reads holds the figure the text states")
+		"§0.1: docs/design-rules.md does not carry the nine's ruling — a constant a text reads holds the figure the text states")
 	ok(cm.contains("no `+ 1` between constant and text"),
-		"§0.1: CLAUDE.md does not say why — every `+ 1` between a constant and its text is a second copy of one rule")
+		"§0.1: docs/design-rules.md does not say why — every `+ 1` between a constant and its text is a second copy of one rule")
 	ok(cm.contains("The bot may play worse than a player, never by different rules"),
-		"§0.2: CLAUDE.md does not carry the swap price's ruling — the bot may play worse, never by different rules")
+		"§0.2: docs/design-rules.md does not carry the swap price's ruling — the bot may play worse, never by different rules")
 	ok(ir.contains("THE CENSUS's MISSES COUNT IS A CEILING THAT DOES NOT RISE"),
 		"§0.3: the instrument rules do not hold the positional census's MISSES count to a ceiling")
 	ok(ir.contains("TOUCHES A TARGET CARRYING A MISSES ROW REPAIRS THAT ROW"),
 		"§0.3: the instrument rules do not say a batch touching a MISSES row's target repairs the row")
 	ok(cm.contains("a figure a batch re-tunes gets a constant then"),
-		"§0.4: CLAUDE.md does not say a pinned figure gets its constant when it is re-tuned")
+		"§0.4: docs/design-rules.md does not say a pinned figure gets its constant when it is re-tuned")
 	# §0.5 (the state index's purpose and its routing sentence) retired at the docs cleanup: state.md holds no index.
 	ok(ir.contains("A NEW STALE CLAIM IS A RED, NOT A ROW IN A CENSUS"),
 		"§1b: the instrument rules do not carry the claims ratchet")
@@ -270,7 +270,7 @@ func _s2_the_rules_census() -> void:
 	ok(unheld.is_empty(),
 		"§2: %d rows say a gate holds the rule and that gate's source does not hold the row's needle — a rule given a gate it does not have: %s" % [unheld.size(), str(unheld.slice(0, 6))])
 	ok(anchored >= ANCHOR_FLOOR,
-		"§2: only %d of %d rules' words are found in CLAUDE.md — the census no longer reads the file it records" % [anchored, rows.size()])
+		"§2: only %d of %d rules' words are found in the archived CLAUDE.md — the census no longer reads the file it records" % [anchored, rows.size()])
 	print("    CHECKED %d rules: HELD %d, PARTLY %d, NONE %d, NO-RULE %d; %d of the PARTLY and NONE a gate could cheaply hold; %d anchors found in the archived CLAUDE.md" % [
 		rows.size(), tally.get("HELD", 0), tally.get("PARTLY", 0), tally.get("NONE", 0), tally.get("NO-RULE", 0), cheap, anchored])
 

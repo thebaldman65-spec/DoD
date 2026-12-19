@@ -440,8 +440,8 @@ func _s6_recorded() -> void:
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm != "", "docs/design-rules.md is readable")
 	ok(cm.contains("A repeatable draft card is legitimate when priced elsewhere"),
-		"CLAUDE.md does not carry DU §1's ruling")
+		"docs/design-rules.md does not carry DU §1's ruling")
 	ok(cm.contains("A cooldown is not the only rate limiter"),
-		"CLAUDE.md carries the ruling without the REASONING, which is the half a later batch needs")
+		"docs/design-rules.md carries the ruling without the REASONING, which is the half a later batch needs")
 	ok(cm.contains("A dead player card is a dead card; a dead enemy debuff is an exploit"),
-		"CLAUDE.md does not carry DU §2's distinction — the reason this widening was taken where DK's was not")
+		"docs/design-rules.md does not carry DU §2's distinction — the reason this widening was taken where DK's was not")

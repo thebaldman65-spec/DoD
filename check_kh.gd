@@ -410,7 +410,7 @@ func _s4_record() -> void:
 	var end := cm.find("\n### ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
 	for n in ["Antlered Huntmaster", "Grove Tender", "Orc kinds, the Wolfrider and the Ash Hurler stand in the Scarlands alone"]:
-		ok(block.contains(n), "§4: CLAUDE.md's zone block does not name %s" % n)
+		ok(block.contains(n), "§4: docs/design-rules.md's zone block does not name %s" % n)
 	print("    CHECKED the block (%d B)" % block.length())
 
 

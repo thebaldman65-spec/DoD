@@ -1665,7 +1665,7 @@ func _s7_elevation() -> void:
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("### Card text and comments do not name a magnitude another constant holds")
 			and cm.contains("Elevation's *gains 2 stacks* = `ELEVATION_STACKS`"),
-		"§7: CLAUDE.md does not carry the standing rule the ruling set")
+		"§7: docs/design-rules.md does not carry the standing rule the ruling set")
 
 
 # ── §8 — THE COPIES' POLICY ─────────────────────────────────────────────────

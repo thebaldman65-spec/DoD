@@ -1594,7 +1594,7 @@ func _docs() -> void:
 	# is unchanged.
 	ok(claude.contains("ABILITY_SLOTS_BY_BOSS") or claude.contains("cap at 7")
 			or claude.contains("SEVEN"),
-		"§6: CLAUDE.md carries the cap")
+		"§6: docs/design-rules.md carries the cap")
 	# RETIRED AT docs/cleanup: four checks that CLAUDE.md recorded the Warrior
 	# pools, the class-wide tranche and depth tranches 2 and 3 as PAID. They
 	# policed records of payment; the docs now hold rules and current state only.

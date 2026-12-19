@@ -1168,7 +1168,7 @@ func _docs() -> void:
 	# the check that it noted stance-GATED abilities as a future direction (history;
 	# the gated cards are built and their rule stands in docs/design-rules.md).
 	ok(claude.contains("### The arriving-stance principle ["),
-		"§6: CLAUDE.md states the arriving-stance principle as a standing rule")
+		"§6: docs/design-rules.md states the arriving-stance principle as a standing rule")
 	# THE GLOSSARY KNOWS ABOUT THE STANCE, and now that abilities read AND
 	# change it, the entry has to say so.
 	ok(glossary.contains("stance"),

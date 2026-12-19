@@ -555,7 +555,7 @@ func _docs() -> void:
 	# rule is still there.** What BN §2 actually put in `CLAUDE.md` is a
 	# STANDING REFERENCE, and that heading is what is asserted now.
 	ok(claude.contains("### The difficulty ladder ["),
-		"CLAUDE.md still carries the difficulty ladder as a STANDING REFERENCE")
+		"docs/design-rules.md still carries the difficulty ladder as a STANDING REFERENCE")
 	# RE-POINTED AT BATCH DF. CLAUDE.md STILL SAYS THIS — in other words. CW §1
 	# dropped the narrative that carried the phrase, but the difficulty ladder
 	# survived as a STANDING REFERENCE and says the same thing twice over: rung 1
@@ -571,7 +571,7 @@ func _docs() -> void:
 	# presence check.
 	ok(claude.contains("| 1 | Wanderer | x0.50 |")
 			and claude.contains("| 2 | Warden | x1.00 | present balance byte for byte"),
-		"CLAUDE.md still says rung 1 alone moved and rung 2 is untouched")
+		"docs/design-rules.md still says rung 1 alone moved and rung 2 is untouched")
 	# The mechanism is kept after the fix, because the guard is the only thing
 	# preventing it and a later batch could remove it for looking redundant.
 	# RE-POINTED AT BATCH DF, FROM THE DOCUMENT TO THE SITE, AND THE QUESTION IS

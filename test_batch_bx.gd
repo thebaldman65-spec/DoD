@@ -1141,7 +1141,7 @@ func _retired_word() -> void:
 	# RE-POINTED AT docs/cleanup: the rule lives in docs/design-rules.md now.
 	ok(_src("res://docs/design-rules.md").contains(
 		"\"Party\" is retired from player-facing text"),
-		"§4b: CLAUDE.md still carries the standing rule this check keeps")
+		"§4b: docs/design-rules.md still carries the standing rule this check keeps")
 	ok(_src("res://docs/text-standard.html").contains(
 		"MUST NOT APPEAR IN ANY"),
 		"§4b: text-standard.html §4.9 still carries it too")

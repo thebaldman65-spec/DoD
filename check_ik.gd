@@ -210,7 +210,7 @@ func _s0_rulings() -> void:
 		"§0: the rule files did not read (%d / %d / %d chars)" % [claude.length(), rules.length(), std.length()])
 	# §0.2 — the seven over-read runes, beside GX's sentence: in the block that holds the sentence, once.
 	var seven := "### A rune whose branch needs an engine"
-	ok(claude.count(seven) == 1, "§0.2: CLAUDE.md does not say once why a rune that needs an engine is never drafted dead (%d)" % claude.count(seven))
+	ok(claude.count(seven) == 1, "§0.2: docs/design-rules.md does not say once why a rune that needs an engine is never drafted dead (%d)" % claude.count(seven))
 	var gx_at := claude.find("### A rune that cannot pay without its engine sits out")
 	var gx_end := claude.find("\n## ", gx_at + 10)
 	var at7 := claude.find(seven)
@@ -235,7 +235,7 @@ func _s0_rulings() -> void:
 	var head := "AN INSTRUMENT THAT CANNOT READ A DEFECT IS NOT AN INSTRUMENT"
 	var blk_head := "## STANDING RULE — " + head
 	ok(rules.count(blk_head) == 1, "§0.12: the instrument rules do not hold the rule's block once")
-	ok(not claude.contains(blk_head), "§0.12: the rule's block is in CLAUDE.md too — a rule stands in one file")
+	ok(not claude.contains(blk_head), "§0.12: the rule's block is in docs/design-rules.md too — a rule stands in one file")
 	# BATCH IT §3b — RE-POINTED: a fixed 2600 characters from the heading; the window is the block now, cut at the next
 	# `## ` heading, so a half carried by the block below cannot satisfy it.
 	var blk := Gate.subject(rules, rules.find(blk_head), "\n## ")

@@ -629,9 +629,9 @@ func _s5_recorded() -> void:
 	# and each sits on ONE line of the file: the sentences around them wrap, and
 	# a raw `contains` cannot see across a line break.
 	ok(cm.contains("A talent may not touch a rune, an ability"),
-		"CLAUDE.md does not carry the designer's line — a talent may not touch a rune, an ability, a passive or an engine")
+		"docs/design-rules.md does not carry the designer's line — a talent may not touch a rune, an ability, a passive or an engine")
 	ok(cm.contains("protected core and cross-row conditional do not"),
-		"CLAUDE.md does not record that the protected-core permission was superseded")
+		"docs/design-rules.md does not record that the protected-core permission was superseded")
 	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# **BATCH DY §1 — THE NEEDLE IS RENDERED FROM THE LIVE POOLS, NOT AUTHORED.**
 	# It read the literal "149 of 149". That is a SECOND COPY OF A COUNT inside the check

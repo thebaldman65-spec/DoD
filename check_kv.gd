@@ -671,7 +671,7 @@ func _s5_record() -> void:
 	var c_at := rules.find("### Draft label names a card's conjunction [")
 	var cblk := rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at) if c_at >= 0 else ""
 	ok(cblk.contains("Every draft card that feeds a conjunction shows its recipe (`Classes.conjunction_lines`)"),
-		"§5: CLAUDE.md's conjunction block still marks the draft label unbuilt")
+		"§5: docs/design-rules.md's conjunction block still marks the draft label unbuilt")
 
 
 # ── §6 — THE PLAYER's FILES ──────────────────────────────────────────────────

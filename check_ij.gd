@@ -125,7 +125,7 @@ func _s04_new_gate_rule() -> void:
 	print("\n§0.4 — a new gate's own source is read by the gate-source readers before the acceptance")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(ir.count(NEW_GATE_RULE) == 1,
-		"§0.4: the rule does not stand once in the instrument rules and nowhere in CLAUDE.md")
+		"§0.4: the rule does not stand once in the instrument rules")
 	# THE POPULATION, DERIVED HERE AS THE RULE SAYS — BY EVERY ROUTE A TARGET READS ANOTHER's SOURCE
 	# (BATCH IL §0.6, IJ §0.4's own defect): the targets whose source opens the root ("res://"), and the
 	# targets that read the battery's own list off `run_battery.sh` and open each target it names
@@ -1162,7 +1162,7 @@ func _s4_rules() -> void:
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(cm.count(FIGURE_RULE) == 1 and ir.findn("a figure the code holds is read, never retyped") < 0,
-		"§4: the figure rule does not stand once in CLAUDE.md's text standard, and nowhere in the instrument rules")
+		"§4: the figure rule does not stand once in the design rules, and nowhere in the instrument rules")
 	var bullet := ""
 	var at := cm.find(FIGURE_RULE)
 	if at >= 0:

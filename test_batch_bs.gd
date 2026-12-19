@@ -462,7 +462,7 @@ func _docs() -> void:
 	# What BS put in `CLAUDE.md` is a row in a standing table, so the table is
 	# what this asserts — nothing else in the tree pins that heading.
 	ok(claude.contains("### Uncapped-meter governor table ["),
-		"§5: CLAUDE.md still carries the uncapped-meter governor table BS's row lives in")
+		"§5: docs/design-rules.md still carries the uncapped-meter governor table BS's row lives in")
 	# THE GOVERNOR TABLE'S OVERBURN ROW WAS REWRITTEN, NOT AMENDED — its central
 	# claim (a capped reward against an uncapped cost) is false now. It is NOT
 	# checked by grepping for the old sentence: the rewrite QUOTES that sentence
@@ -477,7 +477,7 @@ func _docs() -> void:
 	# the sentence it reads now.
 	ok(claude.contains("| Overburn field total (burn turns) | flat cap:")
 			and claude.contains("to +40%; no drain |"),
-		"§5: CLAUDE.md's governor row still states Overburn is a ceiling, not a cost")
+		"§5: docs/design-rules.md's governor row still states Overburn is a ceiling, not a cost")
 	ok(not claude.contains("`_overburn_drain` (uncapped cost)"),
 		"§5: ...and no longer points at _overburn_drain as a live governor")
 	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")

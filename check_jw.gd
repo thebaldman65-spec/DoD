@@ -117,7 +117,7 @@ func _s0_the_record() -> void:
 	var block := _flat(raw_block)
 	var missing: Array = VALUE_NEEDLES.filter(func(n): return not block.contains(String(n)))
 	print("    the standing value's block: %d chars; its needles %d of %d" % [block.length(), VALUE_NEEDLES.size() - missing.size(), VALUE_NEEDLES.size()])
-	ok(block.length() > 500 and missing.is_empty(), "§0: CLAUDE.md's standing value block is gone or lost its words: %s" % str(missing))
+	ok(block.length() > 500 and missing.is_empty(), "§0: docs/design-rules.md's standing value block is gone or lost its words: %s" % str(missing))
 	# EVERY ZONE BOSS IS BUILT TO IT OR NAMED AS OWED — derived off ZONE_DEFS, so a zone added later is read by doing nothing.
 	var unplaced: Array = []
 	var bosses: Array = []

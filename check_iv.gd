@@ -112,9 +112,9 @@ func _s0_the_rulings() -> void:
 	ok(ir.contains("A RULE AND ITS OWN GATE ARE TWO DESCRIPTIONS OF ONE BEHAVIOUR. WHEN THEY DISAGREE, THE BEHAVIOUR IS THE ARBITER"),
 		"§0.4: the instrument rules do not say the code decides between a rule and its gate")
 	ok(cm.contains("A sim-family flag is read by a sim only"),
-		"§2: CLAUDE.md does not say a sim-family flag is read by a sim only")
+		"§2: docs/design-rules.md does not say a sim-family flag is read by a sim only")
 	ok(cm.contains("rune caches go through `Run.take_rune_pick` after the draft"),
-		"§1a: CLAUDE.md does not say the bot answers a cache through the player's door, in his order")
+		"§1a: docs/design-rules.md does not say the bot answers a cache through the player's door, in his order")
 	ok(ir.contains("THE DIVERGENCE CENSUS's RULE COUNT IS A CEILING OF ZERO"),
 		"§3: the instrument rules do not hold the bot's RULE rows to a ceiling of zero")
 	ok(ir.contains("A KNOWN-MOVED FIGURE LEFT UNMARKED IS THE STALE CLAIM"),

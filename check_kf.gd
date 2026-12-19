@@ -438,9 +438,9 @@ func _s3_record() -> void:
 	var block := _rule_block(cm, ZONE_BLOCK)
 	# The rule names the Barrow's own kinds as the Barrow's ("Drowned Thane (Barrow elite)").
 	ok(block.length() > 400 and block.contains("Frozen Plains") and block.contains("Barrow"),
-		"§3: CLAUDE.md's zone block is gone or names neither new zone")
+		"§3: docs/design-rules.md's zone block is gone or names neither new zone")
 	var chip := _rule_block(cm, CHIP_BLOCK)
-	ok(chip.contains("`BattleUnit.status_cut`") and chip.contains("framed red"), "§3: CLAUDE.md's chip block holds no bullet for the frame")
+	ok(chip.contains("`BattleUnit.status_cut`") and chip.contains("framed red"), "§3: docs/design-rules.md's chip block holds no bullet for the frame")
 	print("    CHECKED the block (%d B) and the bullet" % block.length())
 
 

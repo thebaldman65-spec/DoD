@@ -404,9 +404,9 @@ func _s6_recorded() -> void:
 	# where the ability half and the status half are one sentence.
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("status the hero is not guaranteed to have"),
-		"CLAUDE.md does not carry the status half of the charter sentence")
+		"docs/design-rules.md does not carry the status half of the charter sentence")
 	ok(cm.contains("depend on an ability or status the hero"),
-		"CLAUDE.md does not say the two rules are one — the instrument could not see `sm_precision`")
+		"docs/design-rules.md does not say the two rules are one — the instrument could not see `sm_precision`")
 
 
 func _initialize() -> void:

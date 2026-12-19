@@ -643,7 +643,7 @@ func _s8_record() -> void:
 	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
 	# DOCS CLEANUP — the rule moved to docs/design-rules.md; the block names the five that ship.
 	ok(cblk.contains("Marrowfire (Sunder + Burn)") and cblk.contains("Reckoning (Ruin + Stunned)"),
-		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built, or that Reckoning is")
+		"§8: docs/design-rules.md's conjunction block does not say Marrowfire is built, or that Reckoning is")
 	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var st_at := state.find("\n- **Conjunctions** — ")
 	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""

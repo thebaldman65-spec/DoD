@@ -1079,7 +1079,7 @@ func _s0_rulings() -> void:
 	print("\n§0 — the class passive outranks a modifier; the census is re-run after its repair; the archive's order")
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
-	ok(cm.count("### A class passive outranks a modifier") >= 1 and cm.contains("Where they contradict, the class passive wins"), "§0.5: `CLAUDE.md` does not state the class passive's rule")
+	ok(cm.count("### A class passive outranks a modifier") >= 1 and cm.contains("Where they contradict, the class passive wins"), "§0.5: `docs/design-rules.md` does not state the class passive's rule")
 	ok(ir.count("## STANDING RULE — A CENSUS BUILT FROM A SWEEP IS BOUNDED BY THE SWEEP's PATTERNS") == 1,
 		"§0.10: `docs/instrument-rules.md` does not head the census note once")
 	ok(ir.count("## STANDING RULE — THE STATE ARCHIVE TAKES THE NEWEST CUT FIRST") == 1,

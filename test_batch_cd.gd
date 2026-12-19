@@ -340,7 +340,7 @@ func _target() -> void:
 	var cm := _src("res://docs/design-rules.md")
 	var anchor := "### Draft pool reference and floors ["
 	var at := cm.find(anchor)
-	ok(at >= 0, "CLAUDE.md carries the standing draft reference")
+	ok(at >= 0, "docs/design-rules.md carries the standing draft reference")
 	# End the slice at the next standing block, so a later batch's prose cannot
 	# quietly extend what this check is reading (the BE anchor lesson).
 	# REPAIRED BY BATCH DG §5, AND IT HAD NEVER ONCE BITTEN. It searched for

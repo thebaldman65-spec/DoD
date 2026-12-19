@@ -485,7 +485,7 @@ func _contagion_reserved() -> void:
 	# The standing rule, in the file a later batch actually reads.
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("The contagion space is reserved"),
-		"CLAUDE.md records the reservation as a standing design rule")
+		"docs/design-rules.md records the reservation as a standing design rule")
 	ok(cm.to_lower().contains("self-propagating"),
 		"...and names what is off-limits, so a later batch cannot re-add it innocently")
 	# SNARES and GUERILLA were never disease and are untouched by the rule.
@@ -704,7 +704,7 @@ func _exclusive_pairs() -> void:
 	# The standing rules (docs/design-rules.md) must not name either.
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(not cm.contains("plague_bearer/deadfall") and not cm.contains("virulence/slow_acting"),
-		"CLAUDE.md's prose pair list names neither retired pair")
+		"docs/design-rules.md's prose pair list names neither retired pair")
 	_report.append("§4: with this batch the prose exclusive-pair list is EMPTY. "
 		+ "Every pair ever authored has either dissolved under Batch AI's row "
 		+ "exclusivity or is a same-row pair row exclusivity already enforces. "

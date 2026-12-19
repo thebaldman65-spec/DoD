@@ -105,9 +105,9 @@ func _s0_the_rulings() -> void:
 	var ir := _doc("res://docs/instrument-rules.md")
 	var lane := _doc("res://lane.sh")
 	ok(claude.contains("A name the project's own prose already uses as the thing's noun has passed."),
-		"§0.1: CLAUDE.md's name-sweep block does not carry the names' ruling — a name the prose took up as the noun has passed the test")
+		"§0.1: docs/design-rules.md's name-sweep block does not carry the names' ruling — a name the prose took up as the noun has passed the test")
 	ok(claude.contains("that changes what a run contains is the sim's unless the player chooses that content elsewhere"),
-		"§0.3: CLAUDE.md's debug table does not say whose a flag that changes what a run contains is")
+		"§0.3: docs/design-rules.md's debug table does not say whose a flag that changes what a run contains is")
 	ok(ir.contains("A REFUSAL WITH NO WAY FORWARD IS A RULE WEARING A LOCK's CLOTHES."),
 		"§0.2: the instrument rules' lane block does not carry the lock's ruling — a refusal with no way forward is a rule wearing a lock's clothes")
 	ok(lane.contains("ONE PROCESS A LANE, AND A LANE IN USE HANDS OUT ANOTHER (IW §0.2, the designer's)"),
@@ -172,7 +172,7 @@ func _s01_the_names() -> void:
 		ok(runes.contains("\"%s (core)\"" % nm), "§0.1: %s (core) is not a rune's name in data/runes.json — the confirmed name is the data's" % nm)
 		ok(recon.contains(String(nm)), "§0.1: docs/kit-recon.html no longer names %s" % nm)
 	ok(claude.contains("Vanguard, Invoker, Hierophant confirmed [IW §0.1]"),
-		"§0.1: CLAUDE.md's class-core block does not say the three names are confirmed — the parenthetical goes with the ruling")
+		"§0.1: docs/design-rules.md's class-core block does not say the three names are confirmed — the parenthetical goes with the ruling")
 	# THE LEDGER: ISN04 and ISF12, the two claims that stood on the names, repaired in place, IW in their tree.
 	var rows := _tsv("res://" + LEDGER, ["id", "disposition", "stands", "gone", "tree"])
 	var standing: Array = []

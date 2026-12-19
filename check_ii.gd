@@ -1107,7 +1107,7 @@ func _s4_the_documents() -> void:
 		"§4: the sweep's bullet does not name the gate that holds it")
 	# §0.4 — FOUR GLYPHS.
 	ok(dr.contains("### Glyphs: ◆ ↑ ✦ ○") and dr.contains("○ a thing you wear pays nothing") and dr.contains("Four glyphs, four meanings"),
-		"§4: CLAUDE.md's glyph rule does not name ○ as the fourth")
+		"§4: docs/design-rules.md's glyph rule does not name ○ as the fourth")
 	# THE COMBAT RULES, RE-READ (HY §6): the two frames, the tick's credit, the partition closed.
 	ok(cr.contains("two more borrow under a LAYER's frame")
 		and cr.contains("damage-over-time tick's line, Blight the Well's line and credit, the bleedout burst's float and line")
