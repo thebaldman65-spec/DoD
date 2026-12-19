@@ -1276,7 +1276,7 @@ The pouch's swap offer and the full holding's panel are rows (`map_screen._pk_ro
 
 ### Save and profile versions [BM; FX; GH; HL §5, designer; HR; IB §0.2, designer; KB; KD; LC; LD]
 - `Profile` is v3 (ledger keyed to the class) and migrates v2 in one step; `MIN_VERSION` 2 (oldest with a migration), so v1 is refused, not zeroed. A v3 file is refused, not deleted, by a v2 build.
-- Run save is v18 (`Run.SAVE_VERSION`, the one constant `save_run` writes); a pre-v10 save is refused and cleared (`MIN_SAVE_VERSION` 10). v11–v18 (CT, EG, GF, HK, HR, KB, KD, LC) are tolerant; do not raise the threshold to match the version.
+- Run save is v19 (`Run.SAVE_VERSION`, the one constant `save_run` writes); a pre-v10 save is refused and cleared (`MIN_SAVE_VERSION` 10). v11–v19 (CT, EG, GF, HK, HR, KB, KD, LC, the event engine) are tolerant; do not raise the threshold to match the version.
 - A save from a newer build is refused and kept (HL §5): above `SAVE_VERSION`, `load_run` refuses and `save_run`/`clear_save` are no-ops while the file is on disk (`new_run` clears through `clear_save`); main menu says so, Continue dark.
 - Bump only for a key an older build would write away, never for a value it would read generously (IB §0.2). New member keys with sane defaults (`companions_standing` GH, `wounds` LD) move no version; guard them at load.
 
@@ -1350,7 +1350,7 @@ A payload branch used by two abilities must log `ab.display_name`; `_resolve_spe
 
 ### Architecture reference [GH; GF; KD; FX; GK; LR, designer; refactor/battle-resolve]
 All UI built in code, no editor scenes.
-- `scripts/run_state.gd` (autoload `Run`): party, items, gold, the line, zones; save `user://run_save.bin` v18, auto-saved at every step onto a node, every resolution, and inside a fight as each party loss lands (GH); `resume_scene` places a resumed run (GF); relic slots (max 3) and who holds each held one (KD); the offer table (MODIFIERS/REWARDS); merchant and event scheduling; the ability-upgrade pool.
+- `scripts/run_state.gd` (autoload `Run`): party, items, gold, the line, zones; save `user://run_save.bin` v19, auto-saved at every step onto a node, every resolution, and inside a fight as each party loss lands (GH); `resume_scene` places a resumed run (GF); relic slots (max 3) and who holds each held one (KD); the offer table (MODIFIERS/REWARDS); merchant and event scheduling; the ability-upgrade pool.
 - `scripts/settings.gd` (autoload `Settings`): volume/fullscreen.
 - `scripts/classes.gd`: hero configs, core kits, spec info/abilities, passives.
 - `scripts/talents.gd`: one tree of 27 nodes, three tiers of nine, bought per CLASS (FX); `{id: ranks}` learned dicts (ranks always 1); `apply_payload` shared with shop runes and the one read site for a payload's `condition`; owns `ability_names` (`Run.owned_ability_names` forwards to it).

@@ -122,6 +122,11 @@ func _ready() -> void:
 	# Every summoned node that leaves the map comes back HERE, so this is
 	# where the summon flag is put down.
 	Run.debug_summon = false
+	# THE EVENT ENGINE — a returning event that came due on the way here opens before the map does (`Run.arm_due_event`).
+	if not Run.sim_run and Run.pending_event == "" and Run.arm_due_event():
+		Run.save_run()
+		get_tree().change_scene_to_file.call_deferred("res://scenes/event.tscn")
+		return
 	Music.play("map")
 	_draw_screen()
 	_announce_arrival()
@@ -4601,7 +4606,10 @@ func _event_picker_ids() -> Array:
 	var ids: Array = Events.ids().duplicate()
 	ids.sort_custom(func(a, b): return String(Events.config(a).get("title", a)) \
 		< String(Events.config(b).get("title", b)))
-	return ids
+	# THE EVENT ENGINE — the test events (`data/events_test.json`) at the foot: the picker is the one door to them.
+	var tests: Array = Events.test_ids().duplicate()
+	tests.sort()
+	return ids + tests
 
 
 func _open_event_picker() -> void:

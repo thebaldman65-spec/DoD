@@ -2,6 +2,11 @@
 # requirements fail, applies the chosen effects through the Events
 # dispatch table, then shows the outcome + effect summary and returns to
 # the map. All UI built in code like every other screen.
+#
+# THE EVENT ENGINE (feat/event-engine): the screen draws the page the event stands on (`Events.session`), with the
+# counters line under its text and the last choice's outcome above it; a choice with a `next` turns the page and saves,
+# one with none ends the event as every event always ended. A `schedule {at: "choose"}` puts a pick of the nodes ahead
+# up instead of the choices. An event with no pages and no counters draws exactly what it drew before.
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
@@ -20,6 +25,8 @@ func _ready() -> void:
 
 func _draw_screen() -> void:
 	var cfg := Events.config(Run.pending_event)
+	var st := Events.session(Run, Run.pending_event)
+	var page := Events.step_cfg(Run.pending_event, String(st.get("step", "")))
 
 	var bg := ColorRect.new()
 	bg.size = Vector2(1280, 720)
@@ -67,12 +74,38 @@ func _draw_screen() -> void:
 	vbox.add_theme_constant_override("separation", 18)
 	panel.add_child(vbox)
 
+	# THE EVENT ENGINE — what the last choice did, when it turned a page rather than ending the event.
+	var prev: Dictionary = st.get("prev", {})
+	if not prev.is_empty():
+		var was := Label.new()
+		var said := PackedStringArray([String(prev.get("outcome", ""))])
+		for ln in prev.get("lines", []):
+			said.append(String(ln))
+		was.text = "\n".join(said).strip_edges()
+		was.add_theme_font_size_override("font_size", 14)
+		was.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
+		was.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		was.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		was.custom_minimum_size = Vector2(560, 0)
+		was.set_meta("event_prev", true)
+		if was.text != "":
+			vbox.add_child(was)
 	var text := Label.new()
-	text.text = String(cfg.get("text", ""))
+	text.text = Events.reveal(Run, page, "text")
 	text.add_theme_font_size_override("font_size", 17)
 	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(text)
+	# THE EVENT ENGINE — the event's own counters, every one not marked hidden.
+	var counted := Events.counters_line(Run)
+	if counted != "":
+		var cl := Label.new()
+		cl.text = counted
+		cl.add_theme_font_size_override("font_size", 15)
+		cl.add_theme_color_override("font_color", Color(0.7, 0.82, 0.9))
+		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cl.set_meta("event_counters", true)
+		vbox.add_child(cl)
 	# BATCH LC — THE DECAY GROWS THIS ROAD's COSTS, said once above the choices; each choice below is drawn as the Decay
 	# makes it (`Events.choice_now`), its figure, its requirement and its greyed reason the grown ones.
 	var mult: float = Run.decay_event_mult()
@@ -88,7 +121,10 @@ func _draw_screen() -> void:
 		dk.set_meta("decay_line", true)
 		vbox.add_child(dk)
 
-	for choice in cfg.get("choices", []):
+	if st.has("choose"):
+		_draw_node_pick(vbox, st["choose"])
+	for raw in ([] if st.has("choose") else page.get("choices", [])):
+		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)
 		var btn := Button.new()
 		btn.text = String(now["label"])
@@ -123,9 +159,76 @@ func _choose(choice: Dictionary) -> void:
 		var line := Events.apply(Run, fx)
 		if line != "":
 			lines.append(line)
+	_go_on(Events.next_step(Run, Run.pending_event, choice), String(choice.get("outcome", "")), lines)
+
+
+# THE EVENT ENGINE — after a choice: a node pick put up by `schedule`, the next page, or the end. A pick waits with the
+# page it leads to (`then`) and the outcome it will show. Every page turn saves, so a quit resumes on it.
+func _go_on(next: String, outcome: String, lines: PackedStringArray) -> void:
+	var st := Events.session(Run, Run.pending_event)
+	# A `fight` the choice decided: the event waits for the win (`Run.start_event_fight`), straight into the battle — an
+	# event's fight offers no bargain.
+	if st.has("fight") and Run.start_event_fight(outcome, Array(lines)):
+		Run.save_run()
+		get_tree().change_scene_to_file("res://scenes/battle.tscn")
+		return
+	if st.has("choose") and not st.has("then"):
+		st["then"] = next
+		st["prev"] = {"outcome": outcome, "lines": Array(lines)}
+		Run.save_run()
+		_redraw()
+		return
+	if next != "":
+		st["step"] = next
+		st["prev"] = {"outcome": outcome, "lines": Array(lines)}
+		Run.save_run()
+		_redraw()
+		return
 	Run.pending_event = ""
+	Run.event_state = {}
 	Run.save_run()
-	_show_outcome(String(choice.get("outcome", "")), lines)
+	_show_outcome(outcome, lines)
+
+
+func _redraw() -> void:
+	for child in get_children():
+		child.queue_free()
+	_resolved = false
+	_draw_screen()
+
+
+# The nodes ahead a `schedule {at: "choose"}` offers, one button each: the event comes due on the one taken.
+func _draw_node_pick(vbox: VBoxContainer, pick: Dictionary) -> void:
+	var ask := Label.new()
+	ask.text = "Choose where on the road ahead this will find the heroes again."
+	ask.add_theme_font_size_override("font_size", 15)
+	ask.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(ask)
+	for opt in pick.get("options", []):
+		var btn := Button.new()
+		btn.text = "%d steps ahead: %s" % [int(opt["slot"]) - Run.slot_idx, String(opt["type"]).capitalize()]
+		btn.custom_minimum_size = Vector2(560, 40)
+		btn.pressed.connect(Music.click)
+		btn.pressed.connect(_pick_node.bind(String(pick.get("event", "")), int(opt["slot"]), int(opt["node"])))
+		vbox.add_child(btn)
+
+
+func _pick_node(ev: String, slot: int, node: int) -> void:
+	if _resolved:
+		return
+	_resolved = true
+	var st := Events.session(Run, Run.pending_event)
+	Run.schedule_at_node(ev, slot, node)
+	var prev: Dictionary = st.get("prev", {})
+	var then := String(st.get("then", ""))
+	st.erase("choose")
+	st.erase("then")
+	st.erase("prev")
+	var lines := PackedStringArray()
+	for ln in prev.get("lines", []):
+		lines.append(String(ln))
+	_go_on(then, String(prev.get("outcome", "")), lines)
 
 
 func _show_outcome(outcome: String, lines: PackedStringArray) -> void:
@@ -184,12 +287,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if choice.is_empty() or _resolved:
 		return
 	_choose(choice)
-	_leave()
+	# THE EVENT ENGINE — a walk-away that turns a page stays on the event.
+	if _outcome_shown:
+		_leave()
 
 
 # The choice Escape takes on the choice page: the first that does nothing and is open, or the only one.
 func _walk_away() -> Dictionary:
-	var choices: Array = Events.config(Run.pending_event).get("choices", [])
+	# THE EVENT ENGINE — the page the event stands on; a node pick has no walk-away.
+	var st := Events.session(Run, Run.pending_event)
+	if st.has("choose"):
+		return {}
+	var choices: Array = Events.step_cfg(Run.pending_event, String(st.get("step", ""))).get("choices", [])
 	for c in choices:
 		if (c as Dictionary).get("effects", []).is_empty() \
 				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":

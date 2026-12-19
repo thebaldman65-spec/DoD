@@ -1,0 +1,181 @@
+{
+    "test_engine_demo": {
+        "title": "TEST — The Sunken Bell",
+        "kind": "boon",
+        "test": true,
+        "weight": 0,
+        "text": "A test event for the event engine. It is never drawn in a run.",
+        "requires": {
+            "not_flags": ["test_bell_done"],
+            "reason": "The bell has already been answered this run."
+        },
+        "start": "shore",
+        "counters": {
+            "breath": {"label": "Breath", "start": 3, "min": 0, "max": 3},
+            "tide": {"label": "Tide rises in", "start": 4, "min": 0},
+            "dives": {"label": "Dives", "start": 0, "hidden": true}
+        },
+        "when": [
+            {"requires": {"counter_max": {"tide": 0}}, "next": "swept"}
+        ],
+        "steps": {
+            "shore": {
+                "text": "A bell lies under the black water, and old carvings cover the shore stones.\nThe tide is coming in.",
+                "text_if": [
+                    {"requires": {"spec_in_party": ["arcanist", "occultist"]}, "text": "A bell lies under the black water. The carvings are a warning:\nthe bell calls back whoever rings it, and its warden wakes on the third dive.\nThe tide is coming in."},
+                    {"requires": {"spec_in_party": ["mystic", "beastmaster"]}, "text": "A bell lies under the black water. Fresh tracks lead from the shore into it:\nsomething guards the bell.\nThe tide is coming in."}
+                ],
+                "choices": [
+                    {
+                        "label": "Read the carvings",
+                        "label_if": [
+                            {"requires": {"spec_in_party": ["arcanist", "occultist"]}, "text": "Read the carvings (the script is known)"}
+                        ],
+                        "requires": {"not_flags": ["test_bell_read"], "reason": "The carvings are read."},
+                        "effects": [
+                            {"effect": "flag", "name": "test_bell_read"},
+                            {"effect": "counter", "name": "tide", "amount": -1}
+                        ],
+                        "outcome": "The carvings say the bell answers whoever rings it.",
+                        "next": "shore"
+                    },
+                    {
+                        "label": "Dive toward the bell",
+                        "requires": {"counter_min": {"breath": 1}, "counter_max": {"dives": 2}},
+                        "effects": [
+                            {"effect": "counter", "name": "breath", "amount": -1},
+                            {"effect": "counter", "name": "tide", "amount": -1},
+                            {"effect": "counter", "name": "dives", "amount": 1},
+                            {"effect": "flag", "name": "test_bell_found"}
+                        ],
+                        "outcome": "Cold water closes over the heroes.",
+                        "next": "bell"
+                    },
+                    {
+                        "label": "Fight the drowned watchers",
+                        "effects": [
+                            {"effect": "fight", "group": "fight", "win_step": "after_fight", "win_text": "The watchers sink back into the water."}
+                        ],
+                        "outcome": "Shapes rise from the shallows."
+                    },
+                    {
+                        "label": "Challenge the bell's warden",
+                        "requires": {"flags": ["test_bell_found"], "reason": "Nothing has answered yet."},
+                        "effects": [
+                            {"effect": "fight", "elite": "drowned_thane", "win_step": "after_fight", "win_text": "The warden falls, and the bell is unguarded."}
+                        ],
+                        "outcome": "The warden climbs out of the water."
+                    },
+                    {
+                        "label": "Leave the shore",
+                        "effects": [],
+                        "outcome": "The heroes leave the bell under the water."
+                    }
+                ]
+            },
+            "bell": {
+                "text": "The bell hangs from a sunken arch, green with age.",
+                "text_if": [
+                    {"requires": {"flags": ["test_bell_read"]}, "text": "The bell hangs from a sunken arch. The carvings said it answers whoever rings it,\nand when it calls can be chosen."}
+                ],
+                "choices": [
+                    {
+                        "label": "Ring it once: it answers in two steps",
+                        "requires": {"flags": ["test_bell_read"], "reason": "Nobody knows what ringing it does."},
+                        "effects": [
+                            {"effect": "flag", "name": "test_bell_rung"},
+                            {"effect": "schedule", "event": "test_engine_demo_return", "steps": 2}
+                        ],
+                        "outcome": "The note carries a long way under the water."
+                    },
+                    {
+                        "label": "Ring it slowly: it answers before the boss",
+                        "effects": [
+                            {"effect": "flag", "name": "test_bell_rung"},
+                            {"effect": "schedule", "event": "test_engine_demo_return", "at": "before_boss"}
+                        ],
+                        "outcome": "The note is low and patient."
+                    },
+                    {
+                        "label": "Ring it and choose where it answers",
+                        "requires": {"flags": ["test_bell_read"], "reason": "Nobody knows what ringing it does."},
+                        "effects": [
+                            {"effect": "flag", "name": "test_bell_rung"},
+                            {"effect": "schedule", "event": "test_engine_demo_return", "at": "choose", "within": 4}
+                        ],
+                        "outcome": "The bell waits to be told."
+                    },
+                    {
+                        "label": "Surface for air",
+                        "effects": [
+                            {"effect": "counter_set", "name": "breath", "value": 3},
+                            {"effect": "counter", "name": "tide", "amount": -1}
+                        ],
+                        "outcome": "The heroes come up gasping.",
+                        "next": "shore"
+                    }
+                ]
+            },
+            "after_fight": {
+                "text": "The shallows are quiet again. Something glints on the stones.",
+                "choices": [
+                    {
+                        "label": "Take what was guarded (+20 gold)",
+                        "effects": [
+                            {"effect": "gold", "amount": 20}
+                        ],
+                        "outcome": "Old coin, still bright."
+                    },
+                    {
+                        "label": "Go back to the shore",
+                        "effects": [],
+                        "outcome": "The bell is still down there.",
+                        "next": "shore"
+                    }
+                ]
+            },
+            "swept": {
+                "text": "The tide covers the shore and drags at the heroes.",
+                "choices": [
+                    {
+                        "label": "Crawl out (-5% health)",
+                        "effects": [
+                            {"effect": "damage_pct", "amount": 0.05, "target": "party"}
+                        ],
+                        "outcome": "The heroes reach dry ground, soaked and bruised."
+                    }
+                ]
+            }
+        }
+    },
+    "test_engine_demo_return": {
+        "title": "TEST — The Bell Answers",
+        "kind": "boon",
+        "test": true,
+        "scheduled_only": true,
+        "weight": 0,
+        "requires": {"flags": ["test_bell_rung"]},
+        "text": "A bell sounds from somewhere under the road.",
+        "text_if": [
+            {"requires": {"flags": ["test_bell_read"]}, "text": "The bell the heroes rang answers, as the carvings said it would."}
+        ],
+        "choices": [
+            {
+                "label": "Answer the bell (+15 gold)",
+                "effects": [
+                    {"effect": "gold", "amount": 15},
+                    {"effect": "unflag", "name": "test_bell_rung"},
+                    {"effect": "flag", "name": "test_bell_done"}
+                ],
+                "outcome": "Coins rise out of the ground where the note fades."
+            },
+            {
+                "label": "Let it ring",
+                "effects": [
+                    {"effect": "unflag", "name": "test_bell_rung"}
+                ],
+                "outcome": "The note fades."
+            }
+        ]
+    }
+}

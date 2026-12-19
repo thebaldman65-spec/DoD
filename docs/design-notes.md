@@ -4,6 +4,31 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The event engine — 2026-12-18
+
+**Why everything is optional.** Twenty events and the gates around them read the old shape: one page, choices that end it.
+Every new field is absent from them, and an event with none of the fields takes exactly the old path through the screen, the
+draw and the bot, so nothing a player meets moves and no event had to be rewritten to keep working.
+
+**Why the step "" is the event itself.** It lets an old event be a one-page event of the new kind, and a new event keep its
+first page at the top level if it wants, without a second schema.
+
+**Why the test events have their own file.** Many gates and the chronicle count the authored events. A test event in
+`events.json` would have moved those counts and could have been drawn by mistake; in its own file it is reachable only by
+name, through the debug picker.
+
+**Why a returning event opens on the map and not on the node.** A node already has something on it: a fight, a shop, an
+event. Opening the returning event when the party lands back on the map leaves every node's own path untouched, and it is
+the same moment a held relic is handed out.
+
+**Why the gate drives the test event and not a real one.** No authored event uses the new fields, so the only data that
+exercises them is the test event; the gate reads every real event only for the old path, which is the promise that none of
+them changed. Its counts of events and choices are printed, never pinned, so authoring an event moves nothing.
+
+**Why an event fight steps the event aside.** While the fight runs, the event is not pending, so a quit resumes into the fight
+as any fight resumes. The event waits on its own record and comes back on the map after the win. A loss needs nothing: it is
+any lost fight.
+
 ## Twin Hunt's kill hook, and the dormant talent code (fix/twin-hunt-and-dormant) — 2026-12-18
 
 **Why the kill hook runs in one place.** A kill pays out through `_on_enemy_death`: momentum, the bleedout tally and every
