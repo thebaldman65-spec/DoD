@@ -1097,7 +1097,7 @@ func _live_warden() -> void:
 
 func _docs() -> void:
 	var master := _src("res://docs/master.html")
-	var claude := _src("res://CLAUDE.md")
+	var claude := _src("res://docs/design-rules.md")
 	var glossary := _src("res://data/glossary.json")
 	# THE MASTER.HTML STAMP GATE IS DUPLICATED **SEVEN** TIMES — BP's own note
 	# said four and then added this fifth copy without counting it; BQ was the
@@ -1155,8 +1155,6 @@ func _docs() -> void:
 				"§6: master.html's draft table names '%s'" % n)
 			ok(changelog.contains(String(n)),
 				"§6: ...and so does the changelog (%s)" % n)
-			ok(claude.contains(String(n)),
-				"§6: ...and CLAUDE.md (%s)" % n)
 	# THE STANCE BRANCHES ARE WRITTEN OUT PER BRANCH, NOT SUMMARISED — a player
 	# reading one line must learn that the ability flips him.
 	ok(master.contains("From Aggressive") and master.contains("From Defensive"),
@@ -1164,11 +1162,13 @@ func _docs() -> void:
 	ok(master.count("From Aggressive") >= 2,
 		"§6: ...for BOTH stance abilities")
 	# THE ARRIVING-STANCE PRINCIPLE IS A STANDING DESIGN RULE, because it is the
-	# thing a later stance ability would most easily get backwards.
-	ok(claude.contains("ARRIVING"),
-		"§6: CLAUDE.md states the arriving-stance principle as a standing rule")
-	ok(claude.contains("stance-GATED") or claude.contains("stance-gated"),
-		"§6: ...and records stance-GATED abilities as a noted future direction")
+	# thing a later stance ability would most easily get backwards. RE-POINTED AT
+	# docs/cleanup to docs/design-rules.md. RETIRED there: the per-name check that
+	# CLAUDE.md recorded the six Warrior pool abilities (a record of payment), and
+	# the check that it noted stance-GATED abilities as a future direction (history;
+	# the gated cards are built and their rule stands in docs/design-rules.md).
+	ok(claude.contains("### The arriving-stance principle ["),
+		"§6: docs/design-rules.md states the arriving-stance principle as a standing rule")
 	# THE GLOSSARY KNOWS ABOUT THE STANCE, and now that abilities read AND
 	# change it, the entry has to say so.
 	ok(glossary.contains("stance"),

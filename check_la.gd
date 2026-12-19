@@ -48,7 +48,7 @@ const SCRATCH_RELICS := "user://la_relics.json"
 const RULED_PRICE := 90
 const RULED_HOLDERS := 8
 const CEILING := 44
-const SPENDS_HEAD := "### THE WARBAND's SPENDS"
+const SPENDS_HEAD := "Warband spends"
 
 var _g := Gate.new()
 var _run: Node = null
@@ -112,22 +112,13 @@ func _untagged(s: String) -> String:
 	return _flat(rx.sub(s, "", true))
 
 
-# A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
-func _block(text: String, head: String) -> String:
-	var at := text.find("\n" + head)
+# A state bullet by its bold label (`- **Label** — ...`), to the end of its line.
+func _bullet(text: String, label: String) -> String:
+	var at := text.find("\n- **" + label + "**")
 	if at < 0:
 		return ""
-	var depth := head.split(" ")[0].length()
-	var next := text.find("\n#", at + 1)
-	while next >= 0:
-		var hashes := 0
-		while text[next + 1 + hashes] == "#":
-			hashes += 1
-		if hashes <= depth and text[next + 1 + hashes] == " ":
-			return text.substr(at, next - at)
-		next = text.find("\n#", next + 1)
-	return text.substr(at)
-
+	var end := text.find("\n", at + 1)
+	return text.substr(at, end - at) if end > at else text.substr(at)
 
 func _remove(path: String) -> void:
 	if FileAccess.file_exists(path):
@@ -533,7 +524,10 @@ func _s5_the_texts(s: Node, built: bool) -> void:
 	var words := String(s.call("_malice_words")).replace("\n", " ") if built else ""
 	ok(words.contains("an Overrun %d" % price), "§5: the pool's hover does not state the Overrun's price off the constant: '%s'" % words.left(240))
 	var sentence := "An Overrun calls the zone's own small body into a fallen body's place, at the back of the turn order, once a caller a fight, for %d Malice." % price
-	ok(_flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD)).contains(sentence), "§5: the state does not state what an Overrun buys and costs off the constant: '%s'" % sentence)
+	var spends := _bullet(_doc("res://docs/state.md"), SPENDS_HEAD)
+	var st_need: Array = ["Overrun (%d; " % price, "call the zone's small body into a fallen body's place, once a caller a fight"]
+	var st_missing: Array = st_need.filter(func(n): return not spends.contains(n))
+	ok(st_missing.is_empty(), "§5: the state does not state what an Overrun buys and costs off the constant: '%s'" % [st_missing])
 	ok(_untagged(_doc("res://docs/master.html")).contains(sentence), "§5: the master document does not state what an Overrun buys and costs off the constant: '%s'" % sentence)
 
 

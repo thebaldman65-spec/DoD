@@ -451,7 +451,8 @@ func _docs() -> void:
 		"§5: ...and the archive carries the Batch BS entry")
 	var notes := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	ok(notes.contains("Batch BS"), "§5: design-notes has a Batch BS entry")
-	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	# RE-POINTED AT docs/cleanup: the governor table lives in docs/design-rules.md.
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	# **RE-POINTED AT BATCH EA §2, AND THIS ONE WAS ALREADY ON RECORD AS
 	# PASSING BY ACCIDENT.** It read `claude.contains("BATCH BS")` with the
 	# message "CLAUDE.md has a Batch BS block". There is no such block; the
@@ -460,8 +461,8 @@ func _docs() -> void:
 	# a reason other than the one it states has stopped asking its question.**
 	# What BS put in `CLAUDE.md` is a row in a standing table, so the table is
 	# what this asserts — nothing else in the tree pins that heading.
-	ok(claude.contains("## STANDING REFERENCE — THE UNCAPPED-METER GOVERNOR TABLE"),
-		"§5: CLAUDE.md still carries the uncapped-meter governor table BS's row lives in")
+	ok(claude.contains("### Uncapped-meter governor table ["),
+		"§5: docs/design-rules.md still carries the uncapped-meter governor table BS's row lives in")
 	# THE GOVERNOR TABLE'S OVERBURN ROW WAS REWRITTEN, NOT AMENDED — its central
 	# claim (a capped reward against an uncapped cost) is false now. It is NOT
 	# checked by grepping for the old sentence: the rewrite QUOTES that sentence
@@ -474,8 +475,9 @@ func _docs() -> void:
 	# reason unrelated to the governor. **The claim is that this row is a
 	# CEILING and not a COST**, which is exactly what BS §2 changed, so that is
 	# the sentence it reads now.
-	ok(claude.contains("TABLE THAT IS A CEILING RATHER THAN A COST"),
-		"§5: CLAUDE.md's governor row still states Overburn is a ceiling, not a cost")
+	ok(claude.contains("| Overburn field total (burn turns) | flat cap:")
+			and claude.contains("to +40%; no drain |"),
+		"§5: docs/design-rules.md's governor row still states Overburn is a ceiling, not a cost")
 	ok(not claude.contains("`_overburn_drain` (uncapped cost)"),
 		"§5: ...and no longer points at _overburn_drain as a live governor")
 	var gloss := preload("res://battle_source.gd").get_file_as_string("res://data/glossary.json")

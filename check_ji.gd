@@ -15,11 +15,13 @@
 #   §1d  EVERY KIND KEEPS A MOVE: with every move but its basic cooling, every kind still declares its basic (C04, C05).
 #   §1e  THE PLATE: a cast lays the chip, each of the enemy's own turns counts it down, and it is gone when the move is back;
 #        no hero wears one (C06).
-#   §1f  THE TEXTS FOLLOW THE DATA: the master document names the moves that cool as the data gives them, and no figure; the
-#        state's record of the eleven states each one's cooldown as the data gives it (R01, the brief's).
+#   §1f  THE TEXTS FOLLOW THE DATA: the master document names the moves that cool as the data gives them, and no figure (R01,
+#        the brief's).
 #   §2   ENCUMBERED BINDS BOTH SIDES: one branch stamps every unit on the field, so an enemy's cooling move costs two more of
-#        its turns and its basic none; the record says so and calls its reading stale (C07).
-#   §3   THE BEFORE FIGURE: the record holds the reading the arc's fifth batch starts from, as its kept table holds it (C08).
+#        its turns and its basic none (C07).
+#   §3   THE BEFORE FIGURE: the kept table holds the reading the arc's fifth batch starts from (C08).
+#   (The old state.md's record blocks — the eleven's cooldowns, the grades' and census's lines on Encumbered, the before figure —
+#   were batch records; their assertions retired at the docs cleanup, the archived copy in `DoD-archive/` keeps them.)
 #   §4   WHAT IS DELIBERATELY NOT DONE: no enemy figure but the cooldown key moved, of the warband as it stood before KJ's rework
 #        (`Gate.warband_before_kj()`; KJ's kits are the designer's picks); the deck closed; Encumbered's grade.
 #   §5   THE PLAYER'S FILES, as this gate found them.
@@ -140,9 +142,6 @@ const SCRATCH_PROFILE := "user://ji_profile.json"
 const SCRATCH_RELICS := "user://ji_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const MASTER_NEEDLE := "An enemy's biggest moves wait between uses."
-const BOTH_SIDES := "ENCUMBERED BINDS BOTH SIDES"
-const STALE := "read on a warband with no cooldowns"
-const BEFORE_HEAD := "### THE WARBAND's COOLDOWNS"
 const KEPT_TABLE := "res://docs/reports/JI-cooldowns.tsv"
 
 var _g := Gate.new()
@@ -250,23 +249,6 @@ func _flat(s: String) -> String:
 	var rx := RegEx.new()
 	rx.compile("\\s+")
 	return rx.sub(s, " ", true)
-
-
-# A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
-func _block(text: String, head: String) -> String:
-	var at := text.find("\n" + head)
-	if at < 0:
-		return ""
-	var depth := head.split(" ")[0].length()
-	var next := text.find("\n#", at + 1)
-	while next >= 0:
-		var hashes := 0
-		while text[next + 1 + hashes] == "#":
-			hashes += 1
-		if hashes <= depth and text[next + 1 + hashes] == " ":
-			return text.substr(at, next - at)
-		next = text.find("\n#", next + 1)
-	return text.substr(at)
 
 
 func _remove(path: String) -> void:
@@ -787,36 +769,6 @@ func _s1f_the_texts() -> void:
 	rx.compile("\\(cooldown \\d|cooldown of \\d+ turns")
 	ok(rx.search(para) == null, "§1f: the master document states a move's cooldown as a figure: '%s'" % para.substr(0, 120))
 	print("    %d moves named in the master document's paragraph" % (_pop.size() - missing.size()))
-	# THE RECORD THAT STATES THE FIGURES FOLLOWS THEM (the brief's R01: a re-tune at its source, and every text that states it
-	# follows the data). `### THE WARBAND's COOLDOWNS` names each of the eleven with its multiple and its cooldown, `(n)`.
-	var warband := _flat(_block(_doc("res://docs/state.md"), BEFORE_HEAD))
-	var at2 := warband.find("**The eleven**")
-	var to2 := warband.find("**the line under them**", at2)
-	var eleven := warband.substr(at2, to2 - at2) if at2 >= 0 and to2 > at2 else ""
-	var stale: Array = []
-	# BATCH JS — A NAME TWO COOLING MOVES SHARE (the Orc Totemist's and the Sleetveil Matron's Healing Wave) is read at every place the
-	# record states it: the figures stated there are the data's for that name, one each.
-	var have_by := {}
-	for entry3 in _pop:
-		var nm0 := String(entry3[1])
-		if not have_by.has(nm0):
-			have_by[nm0] = []
-		(have_by[nm0] as Array).append(_data_cd(String(entry3[0]), nm0))
-	for nm in have_by:
-		var have: Array = (have_by[nm] as Array).duplicate()
-		have.sort()
-		var said: Array = []
-		var i3 := eleven.find(String(nm) + " ")
-		while i3 >= 0:
-			var p3 := eleven.find("(", i3)
-			if p3 >= 0 and p3 - i3 <= String(nm).length() + 8:
-				said.append(int(eleven.substr(p3 + 1, 1)))
-			i3 = eleven.find(String(nm) + " ", i3 + 1)
-		said.sort()
-		if said != have:
-			stale.append("%s: the record says %s, the data %s" % [nm, str(said), str(have)])
-	print("    the state's record of the eleven: %d of %d stated as the data gives them" % [_pop.size() - stale.size(), _pop.size()])
-	ok(eleven != "" and stale.is_empty(), "§1f: the state's record does not state each cooling move's cooldown as the data gives it: %s" % [stale])
 
 
 # ── §2 — ENCUMBERED ───────────────────────────────────────────────────────────
@@ -834,20 +786,6 @@ func _s2_encumbered(s: Node) -> void:
 	print("    the Hurler under Encumbered: Siege Stone %d -> %d, Ember Lob %d" % [cd0, stone.cooldown if stone != null else -1, lob.cooldown if lob != null else -1])
 	ok(stone != null and cd0 > 0 and stone.cooldown == cd0 + 2, "§2: an enemy's cooling move does not cost two more of its turns under Encumbered")
 	ok(lob != null and lob.cooldown == 0, "§2: Encumbered put a cooldown on an enemy's basic")
-	var state := _doc("res://docs/state.md")
-	var grades := _flat(_block(state, "### THE BARGAIN DECK's GRADES"))
-	ok(grades.contains(BOTH_SIDES), "§2: the grades' record does not say Encumbered binds both sides")
-	# ITS READINGS STAND IN THE TABLES AS THEY WERE TAKEN, AND ONE SENTENCE BESIDE THEM SAYS WHAT THEY WERE TAKEN ON.
-	var said := grades.find(BOTH_SIDES)
-	ok(said >= 0 and grades.substr(said, 400).contains(STALE), "§2: the grades' record calls Encumbered's reading current — it was %s" % STALE)
-	var census := _block(state, "### THE SHARE CENSUS")
-	ok(census != "", "§2: the share census is gone from the record")
-	var row_ok := false
-	for line2 in census.split("\n"):
-		if line2.begins_with("| cooldown turns started |"):
-			row_ok = line2.contains(STALE) or line2.contains("both sides")
-	ok(row_ok, "§2: the census's cooldown row still reads the warband as starting none")
-	ok(not census.contains("Thin Air and Encumbered bind the party alone"), "§2: the census still names Encumbered among the cards that bind the party alone")
 
 
 # ── §3 — THE BEFORE FIGURE ────────────────────────────────────────────────────
@@ -862,17 +800,6 @@ func _s3_the_before_figure() -> void:
 		if f.size() >= 4 and ["completed", "falls a run", "health at a fight's end, paired fights"].has(f[0]):
 			want[f[0]] = [f[1], f[2], f[3]]
 	ok(want.size() == 3, "§3: the kept table lacks a row of the three the brief named: %s" % str(want.keys()))
-	var block := _flat(_block(_doc("res://docs/state.md"), BEFORE_HEAD))
-	ok(block != "", "§3: the record holds no block on the warband's cooldowns")
-	var gone: Array = []
-	for k in want:
-		# THE BEFORE FIGURE BESIDE THE AFTER, AS THE TABLE PRINTS BOTH: HEAD's, then JI's, then the paired difference.
-		var pair := "%s → %s" % [String(want[k][0]), String(want[k][1])]
-		if not block.contains(pair):
-			gone.append("%s: HEAD's %s beside JI's" % [k, pair])
-		if not block.contains(String(want[k][2]).split(" ±")[0]):
-			gone.append("%s: the paired %s" % [k, want[k][2]])
-	ok(gone.is_empty(), "§3: the record states the reading without its before figure: %s" % [gone])
 	print("    the before figures held: %s" % str(want))
 
 

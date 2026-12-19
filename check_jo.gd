@@ -60,8 +60,9 @@ const FLOOR_HEAD := "BALANCE IS THE DESIGNER's, JUDGED BY PLAYING"
 const FLOOR_WORDS := ["a batch's only job is making sure its code works", "no batch runs a balance drive",
 	"a plain count of whether a new mechanic fired stays, as correctness"]
 const CITES_ONLY := "A BRIEF CITES ONLY WHAT THE REPOSITORY HOLDS"
-const COOLDOWNS_HEAD := "### THE WARBAND's COOLDOWNS"
-const HEXES_HEAD := "### THE WARBAND's HEXES"
+# What is true today (`docs/state.md`) states the cooling moves and the hexes each in one bullet, opened by these.
+const COOLDOWNS_BULLET := "- **Warband cooldowns (JI's line)** —"
+const HEXES_BULLET := "- **Hexes** —"
 const RIDE := "rides a blow"
 const HELD_WORDS := "held at the data's figure"
 # A COMPARISON's MARKS: a count that carries one is a reading, and §3 is not one (C11).
@@ -189,6 +190,14 @@ func _doc(path: String) -> String:
 	if not _docs.has(path):
 		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
+
+
+# A bullet of `docs/state.md` by its opening words, flattened; "" when no bullet opens so.
+func _state_bullet(opening: String) -> String:
+	for l in _doc("res://docs/state.md").split("\n"):
+		if String(l).begins_with(opening):
+			return _flat(String(l))
+	return ""
 
 
 func _flat(s: String) -> String:
@@ -359,8 +368,6 @@ func _clean(h: BattleUnit) -> void:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JN's nine rulings, answered and archived")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n### JN's RULINGS OWED"), "§0: ### JN's RULINGS OWED is still in the open queue — it was answered")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JN's RULINGS OWED~~"))
 	ok(struck.contains(ANSWERED), "§0: the archive does not hold JN's rulings struck and answered")
 	var stale: Array = []
@@ -445,16 +452,18 @@ func _s1_the_price() -> void:
 			apart.append(g + " (a blow of its own)")
 	ok(apart.is_empty(), "§1: a gate prices on JI's line otherwise than through its one blow: %s" % [apart])
 	# THE RECORD STATES THE PRICE AND BOTH FIGURES OFF THEIR SOURCES (R01).
-	# Three places state it — the cooldowns' rule, WHERE and JO's ruling 1 — and each is asked, so a figure moved in one alone reds.
-	# RE-POINTED AT JP: the rulings were answered and archived word for word, the heading struck, so ruling 1 is read in the archive.
+	# Two places state it — `docs/state.md`'s cooldowns bullet (the price) and JO's ruling 1 (the price and both figures) — and each
+	# is asked, so a figure moved in one alone reds. RE-POINTED AT JP: the rulings were answered and archived word for word, the
+	# heading struck, so ruling 1 is read in the archive.
 	var said := [ "%.2f" % turn, "%.2f" % meter, "%.4f" % price]
 	var lacking: Array = []
-	for head in [COOLDOWNS_HEAD, "## WHERE THE PROJECT IS", "### ~~JO's RULINGS OWED~~"]:
-		var rec := _flat(_block(_doc("res://DoD-archive/state-archive.md"), String(head))) if String(head).begins_with("### ~~") \
-			else _flat(_block(_doc("res://docs/state.md"), String(head)))
-		var miss: Array = said.filter(func(x): return not rec.contains(String(x)))
-		if rec == "" or not miss.is_empty():
-			lacking.append("%s: %s" % [head, str(miss) if rec != "" else "absent"])
+	var ruling := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JO's RULINGS OWED~~"))
+	var miss: Array = said.filter(func(x): return not ruling.contains(String(x)))
+	if ruling == "" or not miss.is_empty():
+		lacking.append("### ~~JO's RULINGS OWED~~: %s" % (str(miss) if ruling != "" else "absent"))
+	var bullet := _state_bullet(COOLDOWNS_BULLET)
+	if bullet == "" or not bullet.contains("Break (%.4f per point)" % price):
+		lacking.append("docs/state.md's cooldowns bullet: %s" % ("[\"%.4f\"]" % price if bullet != "" else "absent"))
 	# BREAK_SEATS IS THE CENSUS's OWN PARTY: the four the scale's sim plays, as `check_ix` names them.
 	var ix := str((load("res://check_ix.gd") as Script).get_script_constant_map().get("PARTY_SPECS", ""))
 	var seats := "[%s]" % ", ".join((JI.BREAK_SEATS as Array).map(func(x): return "\"%s\"" % x))
@@ -606,7 +615,7 @@ func _s1_nothing_else() -> void:
 			off.append("%s: held %d, the data %d, the table %d" % [k, int(held[k]), int(a2.get("cooldown", -1)), int(kept.get(k, -1))])
 	print("    held at the data's figure: %s" % str(held))
 	ok(off.is_empty() and kept.size() == held.size(), "§1: a band the line moves is held otherwise than the data and the kept table say: %s" % [off])
-	var rec := _flat(_block(_doc("res://docs/state.md"), COOLDOWNS_HEAD))
+	var rec := _state_bullet(COOLDOWNS_BULLET)
 	ok(rec.contains(HELD_WORDS), "§1: the record does not say the bands the line moves elsewhere are %s" % HELD_WORDS)
 
 
@@ -713,7 +722,7 @@ func _s2_the_routes() -> void:
 			wrong.append("%s/%s's band or damage is not the line's as the data and the table state it" % [kind, host])
 	ok(seen.size() == HEXES.size(), "§2: the kept table routes %d hexes, not the four" % seen.size())
 	ok(wrong.is_empty(), "§2: a hex rides a move otherwise than the rule and the line say: %s" % [wrong])
-	var rec := _flat(_block(_doc("res://docs/state.md"), HEXES_HEAD))
+	var rec := _state_bullet(HEXES_BULLET)
 	ok(rec.contains(RIDE), "§2: the record does not say each hex %s" % RIDE)
 
 

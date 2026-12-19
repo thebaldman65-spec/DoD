@@ -7,7 +7,7 @@
 #       board still holds its full count, later zones ungated; and the bargain does
 #       not pay "a merchant follows the fight" at an elite in those nodes, while it
 #       still can from the fourth on.
-#   §1  `CLAUDE.md`'s two status rules that the code does not keep are corrected,
+#   §1  The rules file's (now `docs/design-rules.md`) two status rules that the code does not keep are corrected,
 #       and the code facts they now state are driven: Burn re-applied ADDS its
 #       turns, Chilled adds a stack and RESETS its clock, the default branch keeps
 #       the larger.
@@ -278,15 +278,15 @@ func _s0_the_rulings() -> void:
 # ── §1 — THE RULES FILE STATES THE STATUS RULES THE CODE KEEPS ─────────────────
 
 func _s1_the_rules_file() -> void:
-	print("\n§1 — CLAUDE.md's two status rules, corrected")
-	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§1 — the rules file's two status rules, corrected")
+	var cl := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(not cl.contains("Faith, Mercy, Burn, Chilled, Frenzy, Block"),
 		"§1a: the engine list still names Burn and Chilled as engines exclusive to a class")
-	ok(cl.contains("Overburn and Glacial Hold are the engines; Burn and Chilled are statuses"),
+	ok(cl.contains("Overburn, Glacial Hold, Frenzy, Block") and cl.contains("Burn, Chilled and Ruin are statuses any class's card can lay"),
 		"§1a: the engine list does not say Burn and Chilled are statuses any class can lay")
 	ok(not cl.contains("`add_status` resolves a re-application as `max()` on duration and power"),
 		"§1b: the recast block still says every re-application resolves as max()")
-	ok(cl.contains("Burn ADDS its turns, Chilled adds a stack and RESETS its clock"),
+	ok(cl.contains("Burn adds turns; Chilled adds a stack and resets its clock"),
 		"§1b: the recast block does not state the two rules the code keeps")
 
 

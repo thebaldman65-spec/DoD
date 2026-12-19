@@ -1586,41 +1586,18 @@ func _docs() -> void:
 	ok(glo.contains("ability_draft"), "§6: the glossary has the draft")
 	ok(glo.contains("ability_slots"), "§6: ...the slot cap")
 	ok(glo.contains("protected_core"), "§6: ...and protected abilities")
-	var claude := _src("res://CLAUDE.md")
+	# RE-POINTED AT docs/cleanup: the cap's standing rule lives in
+	# docs/design-rules.md now.
+	var claude := _src("res://docs/design-rules.md")
 	# RE-POINTED BY BATCH EG §1: the const is `ABILITY_SLOTS_BY_BOSS` now. The
 	# needle follows its haystack; the question — does the guide carry the cap —
 	# is unchanged.
 	ok(claude.contains("ABILITY_SLOTS_BY_BOSS") or claude.contains("cap at 7")
 			or claude.contains("SEVEN"),
-		"§6: CLAUDE.md carries the cap")
-	# INVERTED BY BATCH BP. This proved the Warrior debt was RECORDED; the
-	# debt is paid, so what a later batch could break is the record that it
-	# was paid — and, more usefully, the note that the CLASS-WIDE tranche is
-	# still owed, which is the debt that remains.
-	ok(claude.contains("WARRIOR POOLS WERE OWED AND ARE PAID"),
-		"§6: ...and CLAUDE.md records that the Warrior pools are PAID (Batch BP)")
-	# RE-POINTED BY BATCH BQ AND AGAIN BY BR, same shape as the pool check
-	# above. BQ half-paid the tranche and the record worth protecting was the
-	# half that remained; BR paid the rest, so it is the RECORD OF PAYMENT that
-	# a later batch could break — together with the debt that is genuinely still
-	# outstanding, which is now tranche DEPTH rather than the class seam.
-	ok(claude.contains("CLASS-WIDE TRANCHE"),
-		"§6: ...while the class-wide tranche is still recorded")
-	ok(claude.contains("PAID IN FULL"),
-		"§6: ...as PAID IN FULL (BQ then BR)")
-	# INVERTED BY BATCH DG §3, and it is the fourth turn of the same screw — BP,
-	# BQ and BR each inverted this check as the debt it named was paid. It
-	# asserted that CLAUDE.md named TRANCHES 2 AND 3 as the spec-depth debt that
-	# REMAINS. The debt does not remain: the draft is 120 of 120, counted out of
-	# classes.gd, and the phrase itself had already left the file with CW's
-	# split, so the check had been red with no true answer available to it.
-	# WHAT A LATER BATCH COULD ACTUALLY BREAK IS THE RECORD OF COMPLETION, so
-	# that is what is pinned. NOTE THE STRING ALONE WOULD NOW PASS AGAIN — DG's
-	# corrected prose contains "TRANCHES 2 AND 3" — which is why the MESSAGE and
-	# the phrase both had to move: a check whose message states a dead debt
-	# teaches it to whoever reads the failure.
-	ok(claude.contains("TRANCHES 2 AND 3 ARE BOTH PAID"),
-		"§6: ...and CLAUDE.md records both depth tranches as PAID, not as owed")
+		"§6: docs/design-rules.md carries the cap")
+	# RETIRED AT docs/cleanup: four checks that CLAUDE.md recorded the Warrior
+	# pools, the class-wide tranche and depth tranches 2 and 3 as PAID. They
+	# policed records of payment; the docs now hold rules and current state only.
 	# RE-POINTED AT THE ARCHIVE BY BATCH CE §5, and this copy was the worse of
 	# the two: `contains("BATCH BO") or contains("Batch BO")` against the LIVE
 	# file, which BATCH BZ split at a batch boundary — BO is the LAST entry in

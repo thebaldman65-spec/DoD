@@ -1,7 +1,7 @@
 # THE GATE FOR THE COUNT THAT GETS FIGHTS, AND THE PARTY's THREE ANSWERS READ OUT.
 #
 #   §0   JO's EIGHT RULINGS answered and archived, and no living text citing them as owed; THE THREE DIALS recorded and not pulled —
-#        each reversal written where its change is recorded, every key and figure off the kept table, the table's "now" the tree's
+#        each reversal's every key and figure off the kept table, the dials named open and the cut's figure in `docs/state.md`, the table's "now" the tree's
 #        and its "back to" the record it returns to (C06, C07); a dial whose move KJ took out of its kit is read where the
 #        warband stood before KJ.
 #   §1   THE COUNT GETS FIGHTS WHERE THE WARBAND ATTACKS: the kept count is taken over those fights alone (C01) and every row carries
@@ -142,10 +142,11 @@ const OWED_HEAD := "### JO's RULINGS OWED"
 const STRUCK_HEAD := "### ~~JO's RULINGS OWED~~"
 const FLOOR_HEAD := "BALANCE IS THE DESIGNER's, JUDGED BY PLAYING"
 const COUNT_RULE := "THE COUNT IS TAKEN ONLY ON FIGHTS WHERE THE WARBAND ATTACKS, AND IT SAYS HOW MANY SUCH FIGHTS IT HAD"
-const NOT_PULLED := "RECORDED, NOT PULLED"
-# WHERE EACH DIAL's CHANGE IS RECORDED, AND SO WHERE ITS REVERSAL IS WRITTEN — by the order the designer would reach for them.
-const DIAL_BLOCKS := {"1": "### THE CLERIC's MANA RATE", "2": "### THE WARBAND's COOLDOWNS",
-	"3": "### WHAT THE RAISE DID, AND THE GAME WITH TALENTS"}
+# WHAT IS TRUE TODAY (`docs/state.md`): the three dials named open and not pulled, and the cut's figure where the Cleric's mana is
+# stated. Each reversal's keys and figures are the kept table's (`docs/reports/JP-dials.tsv`), read above against the data.
+const DIALS_BULLET := "- **Dial 1 / Dial 2 / Dial 3** —"
+const NOT_PULLED := "not pulled"
+const MANA_BULLET := "- **Cleric's mana** —"
 # EVERY FUNCTION THAT TURNS THE WARBAND's ATTACKS OFF, IN EVERY GATE, SUITE AND FIXTURE THAT HAS ONE — 45 sites in 32 files listed (of the 60 in 45 files that set the switch; its CHECKED line prints both): a road
 # that must not end in a wipe before the screen it asks about, a fight won to read what winning does, or a board where only the gate
 # moves a body (C03). `docs/reports/JP.md` §1 names the reasons. A new gate's switch joins by being listed; none is derived, since a
@@ -211,6 +212,14 @@ func _doc(path: String) -> String:
 	if not _docs.has(path):
 		_docs[path] = preload("res://battle_source.gd").get_file_as_string(path)
 	return _docs[path]
+
+
+# A bullet of `docs/state.md` by its opening words, flattened; "" when no bullet opens so.
+func _state_bullet(opening: String) -> String:
+	for l in _doc("res://docs/state.md").split("\n"):
+		if String(l).begins_with(opening):
+			return _flat(String(l))
+	return ""
 
 
 func _flat(s: String) -> String:
@@ -339,8 +348,6 @@ func _warband_as_landed() -> Dictionary:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JO's eight rulings, answered and archived")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n" + OWED_HEAD), "§0: %s is still in the open queue — it was answered" % OWED_HEAD)
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), STRUCK_HEAD))
 	var items := 0
 	for n in range(1, 9):
@@ -412,21 +419,14 @@ func _s0_the_dials() -> void:
 				want = "absent" if int(nr[12]) == 0 else String(nr[12])
 		if back != want:
 			not_its_record.append("%s goes back to %s, its record says %s" % [r[3], back, want])
-		# THE REVERSAL, WRITTEN WHERE THE CHANGE IS RECORDED: the move and both figures, or the key and both figures.
-		if field == "damage":
-			var said := "%s %s → %s" % [key[1], now, back]
-			if not _flat(_block(_doc("res://docs/state.md"), String(DIAL_BLOCKS[dial]))).contains(said):
-				unrecorded.append("%s: %s" % [DIAL_BLOCKS[dial], said])
-	var cut_said := "`BattleUnit.CLERIC_MANA_CUT` 0.5 → 0.0"
-	for d in DIAL_BLOCKS:
-		var blk := _flat(_block(_doc("res://docs/state.md"), String(DIAL_BLOCKS[d])))
-		if not blk.contains(NOT_PULLED):
-			unrecorded.append("%s does not say its dial is %s" % [DIAL_BLOCKS[d], NOT_PULLED])
-	if not _flat(_block(_doc("res://docs/state.md"), String(DIAL_BLOCKS["1"]))).contains(cut_said):
-		unrecorded.append("%s: %s" % [DIAL_BLOCKS["1"], cut_said])
-	var b3 := _flat(_block(_doc("res://docs/state.md"), String(DIAL_BLOCKS["3"])))
-	if not (b3.contains("cooldown key") and b3.contains("on nine of them") and b3.contains("all but the Wretched Bellow")):
-		unrecorded.append("%s does not name the nine cooldown keys that go with the ten" % DIAL_BLOCKS["3"])
+	# THE DIALS STAND OPEN IN WHAT IS TRUE TODAY, NOT PULLED, AND THE CUT's FIGURE IS THE CONSTANT's.
+	var dials := _state_bullet(DIALS_BULLET)
+	if not dials.contains(NOT_PULLED):
+		unrecorded.append("%s does not say the dials are %s" % [DIALS_BULLET, NOT_PULLED])
+	var cut_v: Variant = _consts("res://scripts/unit.gd").get("CLERIC_MANA_CUT")
+	var cut_said := "`BattleUnit.CLERIC_MANA_CUT` %s" % str(cut_v)
+	if cut_v == null or not _state_bullet(MANA_BULLET).contains(cut_said):
+		unrecorded.append("%s: %s" % [MANA_BULLET, cut_said])
 	print("    the table: %d rows for the cut, %d for JO's seven, %d for JN's ten; pulled %s; unrecorded %s" % [
 		(by["1"] as Array).size(), (by["2"] as Array).size(), (by["3"] as Array).size(), str(pulled), str(unrecorded)])
 	ok((by["1"] as Array).size() == 1 and (by["2"] as Array).size() == 7 and (by["3"] as Array).size() == 19,

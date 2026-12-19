@@ -48,8 +48,12 @@ const Gate = preload("res://gate_fixture.gd")
 # SIX SINCE GR §2, FOR THE SAME REASON: `docs/combat-rules.md` is the rules
 # about how a fight resolves, split out of CLAUDE.md by subject, and it joined
 # in the batch that created it.
+# SEVEN SINCE THE DOCS CLEANUP (18 Dec), FOR THE SAME REASON:
+# `docs/design-rules.md` holds every standing design rule that left CLAUDE.md,
+# and the suites' pins on those rules were re-pointed at it.
 const DOCS := {
 	"res://CLAUDE.md": "CLAUDE.md",
+	"res://docs/design-rules.md": "docs/design-rules.md",
 	"res://docs/instrument-rules.md": "docs/instrument-rules.md",
 	"res://docs/combat-rules.md": "docs/combat-rules.md",
 	"res://docs/master.html": "docs/master.html",
@@ -395,7 +399,9 @@ func _s2_satisfaction(rows: Array) -> void:
 	# grows another alternation must not red this, and a sweep that stops
 	# finding either shape has stopped working rather than found a clean tree.
 	ok(conj >= 8, "§2: only %d multi-member conjunctions were found — the shape sweep has stopped matching" % conj)
-	ok(disj >= 6, "§2: only %d alternations were found — the shape sweep has stopped matching" % disj)
+	# DOCS CLEANUP (18 Dec): the floor came down 6 -> 4 when the old CLAUDE.md's pins were retired or re-pointed
+	# (check_dv §6's two-needle alternation became one needle); §3 still proves the shape on built input.
+	ok(disj >= 4, "§2: only %d alternations were found — the shape sweep has stopped matching" % disj)
 	# RE-POINTED AT BATCH EF §2, WITH THE HAYSTACK AND NOT THE NEEDLE MOVED.
 	# Both rules are about how an INSTRUMENT is built, so both went to
 	# `docs/instrument-rules.md` when CLAUDE.md was split at the instrument

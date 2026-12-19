@@ -14,7 +14,8 @@
 #   §3  THE PLACE: the lines sit in the draft card's block above the gated tell, and the block is what the draft card, the Kit
 #       panel's hover and the upgrade preview read.
 #   §4  THE WIDTH: every label line inside the 258px card at font 11.
-#   §5  THE RECORD: master.html's draft bullet shows the label and its conjunction block names it; CLAUDE.md's marker is off it.
+#   §5  THE RECORD: master.html's draft bullet shows the label and its conjunction block names it; docs/design-rules.md's
+#       draft-label rule names the label's door.
 #   §6  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the line in time to draft by it — the
@@ -666,11 +667,11 @@ func _s5_record() -> void:
 	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	ok(master.contains("Conjunction: Rupture (Burn + Chilled)") and master.contains("Every draft card that feeds a conjunction names it"),
 		"§5: master.html does not show the label's words")
-	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
-	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
-	ok(cblk.contains("The draft label naming a card's conjunction is built") and not cblk.contains("card's conjunction ships with the second and third — RULED, NOT BUILT"),
-		"§5: CLAUDE.md's conjunction block still marks the draft label unbuilt")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var c_at := rules.find("### Draft label names a card's conjunction [")
+	var cblk := rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at) if c_at >= 0 else ""
+	ok(cblk.contains("Every draft card that feeds a conjunction shows its recipe (`Classes.conjunction_lines`)"),
+		"§5: docs/design-rules.md's conjunction block still marks the draft label unbuilt")
 
 
 # ── §6 — THE PLAYER's FILES ──────────────────────────────────────────────────

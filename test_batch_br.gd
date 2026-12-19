@@ -407,11 +407,13 @@ func _weaker_half() -> void:
 	# was never the rule: that the cards resolve, the Camouflage finding (a NODE's,
 	# GB) and the designer's reprice of Charge. The cards are still authored
 	# weaker, and the rebalance GP recorded as owed stays owed — the designer's.
-	var claude_r := _src("res://CLAUDE.md")
-	ok(claude_r.contains("~~WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL~~ — RETIRED AT HD §1"),
-		"§4: CLAUDE.md does not record the class-wide 'weaker' rule as retired (HD §1)")
+	# RE-POINTED AT docs/cleanup: the rule and its retirement live in
+	# docs/design-rules.md now.
+	var claude_r := _src("res://docs/design-rules.md")
+	ok(claude_r.contains("The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)"),
+		"§4: docs/design-rules.md does not record the class-wide 'weaker' rule as retired (HD §1)")
 	ok(not claude_r.contains("**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**"),
-		"§4: CLAUDE.md still states the class-wide 'weaker' rule as a live rule")
+		"§4: docs/design-rules.md still states the class-wide 'weaker' rule as a live rule")
 	# BOLA AGAINST THE SURVIVALIST'S OWN STATUS APPLIERS — §2's named flag,
 	# checked as arithmetic rather than asserted as prose. It lands TWO
 	# afflictions; Hamstring lands THREE and damage and Break for 10 more Mana,
@@ -1580,19 +1582,11 @@ func _docs() -> void:
 	# IJ §2 rewrote the entry to the one pool a class draws from; the claim BR pinned stands in its words.
 	ok(glossary.contains("ALL FOUR CLASSES HAVE THEM"),
 		"§5: ...and the class-draft entry no longer says two are owed")
-	var claude := _src("res://CLAUDE.md")
-	# RE-POINTED AT BATCH DF. THE OLD CHECK CANNOT PASS AND MUST NOT: CW §1 split
-	# this file into standing rules only and dropped every batch narrative with
-	# the rest, so "CLAUDE.md carries the batch block" now asserts the opposite
-	# of the architecture. WHAT REPLACED IT IS A RULE, and that is what is
-	# asserted here — the one line CW wrote to stop the blocks coming back. The
-	# batch's own narrative is asserted against the changelog above, on CD's `<h2>` pattern.
-	# (INVERTING to `not contains("BATCH BR")` was refused: a batch code is
-	# legitimately named in passing inside surviving rules — CLAUDE.md names
-	# BATCH BN twice and BATCH CE once that way — so the inverse would fail on
-	# an ordinary citation. Anchor on the rule, not on the absence.)
-	ok(claude.contains("DO NOT ADD A BATCH BLOCK TO THIS FILE"),
-		"§5: CLAUDE.md states the rule that replaced the batch block (CW §1)")
+	# RE-POINTED AT docs/cleanup: the class-seam rule lives in docs/design-rules.md
+	# ("### One draft pool a class"). RETIRED there: the check that CLAUDE.md stated
+	# CW §1's "no batch block" line (the old file's wording), and the check that it
+	# recorded the class-wide tranche as PAID IN FULL (a record of payment).
+	var claude := _src("res://docs/design-rules.md")
 	# RE-POINTED AT BATCH DF, AND THE SECOND OF THE PAIR WAS PASSING BY ACCIDENT.
 	# CW §1 ruled that CLAUDE.md holds RULES and not content, so an enumeration of
 	# twelve card names does not belong in it — master.html is current truth and
@@ -1612,8 +1606,8 @@ func _docs() -> void:
 	# the pin is three arms, and no one of them can pass on prose alone: the merged
 	# sentence is there; the seam's is gone; and the game makes the merged sentence
 	# true — every class-wide card is in its class's one pool.
-	ok(claude.contains("EVERY CLASS-WIDE CARD IS AN ORDINARY CARD OF ITS CLASS'S ONE POOL"),
-		"§5: ...and CLAUDE.md carries the class-seam rule the twelve paid for, in its merged form")
+	ok(claude.contains("A class's three lineage shelves and class-wide shelf are ONE pool"),
+		"§5: ...and docs/design-rules.md carries the class-seam rule the twelve paid for, in its merged form")
 	ok(not claude.contains("THE ONE-IN-FOUR CLASS SEAM DRAWS A REAL ENTRY FOR"),
 		"§5: ...and no longer carries the seam GP deleted as a live rule")
 	var outside_pool: Array = []
@@ -1623,13 +1617,6 @@ func _docs() -> void:
 				outside_pool.append("%s (%s)" % [nm_s, cls_s])
 	ok(outside_pool.is_empty(),
 		"§5: ...and the game makes it true — class-wide cards outside their class's one pool: %s" % str(outside_pool))
-	# RE-POINTED AT BATCH GB, TO THE CLAIM THE FIGURE STOOD FOR. The needle was the
-	# figure "is 24 of a target 24", and GB §4's census of `CLAUDE.md` found it stale:
-	# `CLASS_DRAFT_POOLS` holds 25 against the original target of 24. GA's rule deletes a
-	# stale figure rather than replacing it, so the sentence now says the tranche meets its
-	# own target, and this asks for the claim the figure recorded: the tranche is paid.
-	ok(claude.contains("THE CLASS-WIDE TRANCHE IS PAID IN FULL"),
-		"§5: ...recording both halves of them as paid")
 
 
 # ---------- harness ----------

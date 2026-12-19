@@ -1,6 +1,6 @@
 # BATCH JK — WHAT THE WARBAND BUYS WITH ITS MALICE.
 #
-#   §0   JJ's SIX RULINGS, ANSWERED: the block left the open queue for the archive, struck, with the answer (H02).
+#   §0   JJ's SIX RULINGS, ANSWERED: the block in the archive, struck, with the answer (H02).
 #   §1   WHO CAN BUY, DERIVED OFF THE DATA BY THE RULE AND NEVER LISTED: since KJ (the designer's answer — the tougher enemies
 #        spend) a kind's kit holds a move the pool prices that is no heal exactly where the rule puts one — a kind of tier 3 or
 #        above one, a Rally for a fighter and an Entrench for a tank, a boss the spends it held; below tier 3 a Raise on the two
@@ -20,7 +20,8 @@
 #        the selection never takes a spend the pool cannot pay and takes one it can, and a declared spend sets its price aside
 #        (C08); every spend with a worth cools, by JI's line, read out of `check_ji` (C10) — the Overrun, once a caller a
 #        fight, carries no worth and no cooldown (LA).
-#   §3   THE READING: the record holds the drive's ledger and its spend counts, as the kept table holds them (C11).
+#   §3   THE READING: the kept table holds the drive's ledger and its spend counts (C11). (The old state's reading block was a
+#        batch record; its assertions retired at the docs cleanup.)
 #   §4   WHAT IS DELIBERATELY NOT DONE: the fill, the cap and every heal's price as JJ left them (C12); the deck at twenty-five
 #        (C13); no enemy kind added, and no move but the spends, to the warband as KJ found it (its kept copy: KJ's rework is the
 #        designer's picks).
@@ -82,11 +83,11 @@ const SCRATCH_PROFILE := "user://jk_profile.json"
 const SCRATCH_RELICS := "user://jk_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const ANSWERED := "all accepted as taken"
-const SPENDS_HEAD := "### THE WARBAND's SPENDS"
-# BATCH LA — THE OVERRUN IS BUILT (the designer's *Elites and zone bosses* and *Flat 90*): the record's words for it, where JK's
-# said there was none and what one would take.
-const OVERRUN_RECORD := "leaves the field for good"
-const OVERRUN_TAKES := "at the back of the turn order"
+# The state's line on the warband's spends (`docs/state.md`, *What is true today*).
+const SPENDS_LINE := "- **Warband spends**"
+# BATCH LA — THE OVERRUN IS BUILT (the designer's *Elites and zone bosses* and *Flat 90*): the state's words for it, where JK's
+# said there was none.
+const OVERRUN_RECORD := "elites and zone bosses call the zone's small body into a fallen body's place"
 const OVERRUN_MASTER := "An Overrun brings a fresh body"
 const OVERRUN_SPECIAL := "malice_overrun"
 const OVERRUN_NAME := "Overrun"
@@ -162,6 +163,14 @@ func _untagged(s: String) -> String:
 	var rx := RegEx.new()
 	rx.compile("<[^>]+>")
 	return _flat(rx.sub(s, "", true))
+
+
+# The one line of `text` that begins with `lead` (a state bullet), or "".
+func _line(text: String, lead: String) -> String:
+	for l in text.split("\n"):
+		if String(l).begins_with(lead):
+			return l
+	return ""
 
 
 # A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
@@ -369,13 +378,11 @@ func _spend_chosen(s: Node, f: BattleUnit) -> Dictionary:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JJ's six rulings, answered and archived")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n### JJ's RULINGS OWED"), "§0: ### JJ's RULINGS OWED is still in the open queue — it was answered")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JJ's RULINGS OWED~~"))
 	ok(struck.contains(ANSWERED), "§0: the archive does not hold JJ's rulings struck and answered")
 	# EVERY LIVING CITATION FOLLOWS: an answered ruling is cited as accepted, never as owed.
 	var stale: Array = []
-	for p in ["res://docs/state.md", "res://CLAUDE.md", "res://docs/combat-rules.md", "res://docs/master.html", "res://scripts/battle.gd",
+	for p in ["res://docs/state.md", "res://CLAUDE.md", "res://docs/design-rules.md", "res://docs/combat-rules.md", "res://docs/master.html", "res://scripts/battle.gd",
 			"res://scripts/unit.gd", "res://docs/instrument-rules.md"]:
 		if _doc(p).contains("JJ's RULINGS OWED"):
 			stale.append(p)
@@ -765,8 +772,8 @@ func _s1_overrun() -> void:
 			off.append("%s %s" % [kind, "holds one" if holds else "holds none"])
 	print("    the kinds holding an Overrun: %d — %s" % [named.size(), str(named)])
 	ok(off.is_empty() and named.size() == OVERRUN_HOLDERS, "§1: the kinds holding an Overrun are not the elites and the zone bosses, %d of them: %s" % [OVERRUN_HOLDERS, off])
-	var block := _flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD))
-	ok(block.contains(OVERRUN_RECORD) and block.contains(OVERRUN_TAKES) and not block.contains("There is no Overrun"),
+	var block := _flat(_line(_doc("res://docs/state.md"), SPENDS_LINE))
+	ok(block.contains(OVERRUN_RECORD) and not block.contains("There is no Overrun"),
 		"§1: the record does not say the Overrun is built — its body at the back of the turn order, the fallen one gone for good")
 	ok(_untagged(_doc("res://docs/master.html")).contains(OVERRUN_MASTER), "§1: the master document does not describe the Overrun the game holds")
 
@@ -992,24 +999,7 @@ func _s3_the_reading() -> void:
 		if c.size() >= 3 and want.has(c[0]):
 			rows[c[0]] = [c[1], c[2]]
 	ok(rows.size() == want.size(), "§3: the kept table lacks a row the brief named: %s" % [want.filter(func(w): return not rows.has(w))])
-	var block := _flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD))
-	ok(block != "", "§3: the record holds no block on the warband's spends")
-	var gone: Array = []
-	for k in rows:
-		for fig in _figures(String(rows[k][1])):
-			if not block.contains(fig):
-				gone.append("%s: %s" % [k, fig])
-	ok(gone.is_empty(), "§3: the record states the reading without the pool's ledger or the spend counts: %s" % [gone])
 	print("    the reading held: %s" % str(rows))
-
-
-func _figures(cell: String) -> Array:
-	var rx := RegEx.new()
-	rx.compile("[0-9]+\\.[0-9]+%?")
-	var out: Array = []
-	for m in rx.search_all(cell):
-		out.append(m.get_string())
-	return out
 
 
 # ── §4 — WHAT IS DELIBERATELY NOT DONE ────────────────────────────────────────
@@ -1053,11 +1043,11 @@ func _s5_the_texts(s: Node, spends: bool) -> void:
 	var sentence := "A Raise stands a fallen body of the warband back up at %d%% of its maximum health, once a body a fight, for the health it stands it up with; a Rally makes every standing body of the warband deal %d%% more damage with its blows for %d turns, for %d Malice; an Entrench multiplies their armor by %d for %d turns, for %d Malice." % [
 		int(round(float(batt.get("MALICE_RAISE_PCT", -1)) * 100)), int(round(float(batt.get("MALICE_RALLY_PCT", -1)) * 100)), int(batt.get("MALICE_RALLY_TURNS", -1)),
 		int(batt.get("MALICE_RALLY_PRICE", -1)), mult, int(batt.get("MALICE_ENTRENCH_TURNS", -1)), int(batt.get("MALICE_ENTRENCH_PRICE", -1))]
-	ok(_flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD)).contains(sentence), "§5: the state does not state what each spend buys and costs off the constants: '%s'" % sentence)
+	var stated := "Raise (%d%% health, once a body a fight, priced at health restored), Rally (+%d%% blow damage, %d turns, %d), Entrench (armor ×%d, %d turns, %d" % [
+		int(round(float(batt.get("MALICE_RAISE_PCT", -1)) * 100)), int(round(float(batt.get("MALICE_RALLY_PCT", -1)) * 100)), int(batt.get("MALICE_RALLY_TURNS", -1)),
+		int(batt.get("MALICE_RALLY_PRICE", -1)), mult, int(batt.get("MALICE_ENTRENCH_TURNS", -1)), int(batt.get("MALICE_ENTRENCH_PRICE", -1))]
+	ok(_flat(_line(_doc("res://docs/state.md"), SPENDS_LINE)).contains(stated), "§5: the state does not state what each spend buys and costs off the constants: '%s'" % stated)
 	ok(_untagged(_doc("res://docs/master.html")).contains(sentence), "§5: the master document does not state what each spend buys and costs off the constants: '%s'" % sentence.left(160))
-	var where := _flat(_block(_doc("res://docs/state.md"), "## WHERE THE PROJECT IS"))
-	ok(where.contains("a Rally %d and an Entrench %d, flat" % [int(batt.get("MALICE_RALLY_PRICE", -1)), int(batt.get("MALICE_ENTRENCH_PRICE", -1))]),
-		"§5: the WHERE block does not state the flat prices off the constants")
 	if not spends:
 		ok(false, "§5: the strip's words do not name what the pool buys — no spend")
 		return

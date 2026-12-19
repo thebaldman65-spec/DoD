@@ -4,7 +4,7 @@
 #   §2  NO SECOND COPY — the file's own preamble rule, mechanically
 #   §3  NO DEAD POINTERS — every repo path it names resolves
 #   §4  THE CONFLICT TABLE names real files, and covers what FQ measured
-#   §5  IT STAYS THE SMALLEST OF THE THREE RULE FILES, AND HOLDS NO HISTORY
+#   §5  IT HOLDS NO HISTORY (the size comparison retired, docs cleanup 18 Dec)
 #   §6  THE GATE AND THE FILE CANNOT DRIFT APART, AND §2/§3 ARE NOT VACUOUS
 #
 # ── WHY THIS GATE EXISTS ────────────────────────────────────────────────────
@@ -36,8 +36,7 @@
 # **SO IT ASSERTS THE TWO RULES THAT HAVE ARTEFACTS, AND THE FILE'S OWN
 # HOUSEKEEPING RULES, AND SAYS SO.** The branch rule has a git ref and a
 # CLAUDE.md pointer. The *no second copy* rule is a string comparison against
-# the two files it names. The pointers are paths. The size rule is three
-# `FileAccess` calls. Everything else is prose about people and is left alone.
+# the two files it names. The pointers are paths. Everything else is prose about people and is left alone.
 #
 # ── AND §1 IS TWO FACTS, NOT THEIR CONJUNCTION ──────────────────────────────
 # The rule says the branch is *cut from the commit that carries the profile
@@ -143,13 +142,11 @@ func _s1_the_branch(wow: String) -> void:
 	ok(prof.contains("refusal_message"),
 		"§1: ...and neither is the refusal it reports to the player")
 
-	# CLAUDE.md POINTS HERE AND DOES NOT RESTATE. Both directions, because a
-	# pointer that has lost its target and a rule that grew a second copy are
-	# different faults and neither is visible from the other side.
+	# CLAUDE.md POINTS HERE (its index row).
 	ok(cm.contains("docs/ways-of-working.md"),
 		"§1: CLAUDE.md no longer points at ways-of-working.md at all")
-	ok(not cm.contains("`%s`" % branch),
-		"§1: CLAUDE.md now names `%s` itself — that is the second copy the rule forbids" % branch)
+	# DOCS CLEANUP (18 Dec) — the "CLAUDE.md does not name the branch" arm is
+	# retired: the new CLAUDE.md states the git and branch rules itself.
 	print("  §1: branch `%s` — ref present: %s" % [branch, str(_ref_exists(branch))])
 
 
@@ -256,33 +253,19 @@ func _s4_the_conflict_table(wow: String) -> void:
 		"§4: the conflict table's own heading is gone, so §4 is asserting on nothing")
 
 
-# ── §5 — SMALL, AND NO HISTORY ──────────────────────────────────────────────
+# ── §5 — NO HISTORY ────────────────────────────────────────────────────
 #
 # *KEEP IT SMALL AND KEEP IT STABLE. It has no batch blocks, no measurements
 # that go stale and no history.*
-#
-# THE SIZE BAR IS DERIVED, NOT INVENTED. No byte figure is pinned anywhere here.
-# The file's own claim is that it is a file of its own and not a seam of
-# `CLAUDE.md` (*a third file* until JT §1 struck the count), so the bar is its
-# two FL neighbours: it must stay the smallest of the
-# three. That is the rule's own words made measurable, and it moves when they do.
 #
 # **IT DOES NOT ASSERT "no measurements".** The file carries several today —
 # twelve to fourteen batches, fifty red targets, forty runes — and an arm
 # forbidding numbers would red on the file as written. What is checkable is the
 # BATCH BLOCK, which is the shape `state.md` and the changelog own.
 func _s5_small_and_no_history(wow: String) -> void:
-	var n_wow := FileAccess.get_file_as_bytes(WOW).size()
-	var n_cm := FileAccess.get_file_as_bytes(CM).size()
-	var n_ir := FileAccess.get_file_as_bytes(IR).size()
-	# GR §2's reference is printed beside the other two and is not in the
-	# comparison: this file's claim is about its two neighbours from FL, and the
-	# third is printed so its size is read every battery rather than carried.
-	var n_cr := FileAccess.get_file_as_bytes(CR).size()
-	print("  §5: ways-of-working %d B, CLAUDE.md %d B, instrument-rules %d B, combat-rules %d B" % [
-		n_wow, n_cm, n_ir, n_cr])
-	ok(n_wow < n_cm and n_wow < n_ir,
-		"§5: ways-of-working.md is no longer the smallest of the three rule files")
+	# DOCS CLEANUP (18 Dec) — the size comparison ("the smallest of the three
+	# rule files") is retired with the rest of the size machinery; the no-history
+	# half stands.
 	var rx := RegEx.new()
 	rx.compile("(?m)^#{1,4} +BATCH [A-Z]{1,2}\\b")
 	ok(rx.search(wow) == null,

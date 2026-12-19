@@ -2,13 +2,12 @@
 #
 #   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the sharper reading of one population replaces the blunter (§0.1); a
 #        modifier keyed on what only some builds do is graded on one that does it, and one keyed on what every build does that
-#        costs nothing leaves the deck (§0.3); the removal's reason (§3) — `CLAUDE.md`, beside the scale; the two removed shapes
-#        and the readings that removed them — the design notes.
+#        costs nothing leaves the deck (§0.3) — `docs/design-rules.md`; the two removed shapes and the readings that removed
+#        them — the design notes.
 #   §1   THE OLD VALUES AND THE CHEAP END ON THE NEW INSTRUMENT: the kept re-read table's arithmetic (cost, z, ratio, the tie with
 #        the reading it replaces, the test-bound band); the scale re-derived off IW's levels with the sharper readings, and the cuts
 #        the documents state are the derivation's; the twenty-seventh note's price — how many of the modifiers IX called free a
-#        sharper reading at IX's own value finds under the old instrument's reach — stated where the eleven were recorded, the
-#        state file's grades block.
+#        sharper reading at IX's own value finds under the old instrument's reach — printed.
 #   §2   THE PLACING: every handle's live constant is the value its reading measured (a re-tune reds — R01); every grade is the
 #        highest test-bound band of the readings that measure the modifier as it stands, and a reference reading graded is the
 #        sharper one wherever one exists (C02); every severity in the game is its grade, every row names its population and batch;
@@ -93,17 +92,6 @@ func _tsv(path: String, need: Array) -> Array:
 	return out
 
 
-func _block(doc: String, head: String) -> String:
-	var a := doc.find("\n" + head)
-	if a < 0:
-		return ""
-	var b := doc.find("\n### ", a + 1)
-	var c := doc.find("\n## ", a + 1)
-	if b < 0 or (c >= 0 and c < b):
-		b = c
-	return doc.substr(a, (b - a) if b > a else -1)
-
-
 func _konst(name: String) -> Variant:
 	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
@@ -126,24 +114,17 @@ func _band(cost_points: float, z: float) -> int:
 # ── §0 — THE RULINGS ──────────────────────────────────────────────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
 	var notes := _doc("res://docs/design-notes.md")
-	ok(claude.contains("TWO READINGS OF THE SAME POPULATION ARE TWO ESTIMATES OF ONE FACT, AND THE SHARPER INSTRUMENT's REPLACES THE OTHER"),
-		"§0.1: CLAUDE.md does not say a sharper reading of one population replaces the blunter")
-	ok(claude.contains("ONE THAT KEYS ON SOMETHING EVERY BUILD DOES AND STILL COSTS NOTHING HAS NO REACH, AND LEAVES THE DECK"),
-		"§0.3: CLAUDE.md does not say a modifier keyed on what every build does that costs nothing leaves the deck")
-	ok(claude.contains("A HANDLE WORTH 0.15 POINTS PER TEN POINTS OF ITS QUANTITY CANNOT CARRY A BARGAIN"),
-		"§3: CLAUDE.md does not carry the removal's reason — a handle worth 0.15 points per ten points cannot carry a bargain")
-	# THE RULES STAND BESIDE THE SCALE: inside the ladder block that states it.
-	var scale_at := claude.find("no severity under ")
-	var rule_at := claude.find("THE SHARPER INSTRUMENT's REPLACES THE OTHER")
-	ok(scale_at >= 0 and rule_at > scale_at and rule_at - scale_at < 12000,
-		"§0.1: CLAUDE.md's sharper-replaces rule does not stand beside the scale (%d bytes apart)" % (rule_at - scale_at))
+	ok(rules.contains("Two readings of ONE population: a sharper instrument's replaces the blunter"),
+		"§0.1: docs/design-rules.md does not say a sharper reading of one population replaces the blunter")
+	ok(rules.contains("One keyed on something every build does that still costs nothing has no reach and leaves the deck"),
+		"§0.3: docs/design-rules.md does not say a modifier keyed on what every build does that costs nothing leaves the deck")
 	ok(notes.contains("Dull Edge") and notes.contains("0.15 points"),
 		"§3: docs/design-notes.md keeps no record of Dull Edge's shape and the reading that removed it")
 	ok(notes.contains("Tinderbox") and notes.contains("+0.24"),
 		"§5: docs/design-notes.md keeps no record of Tinderbox's shape and the reading that removed it")
-	print("    CHECKED three rulings in CLAUDE.md beside the scale, and the two removals' records in the design notes")
+	print("    CHECKED two rulings in docs/design-rules.md, and the two removals' records in the design notes")
 
 
 # ── §1 — THE RE-READS AND THE SCALE ───────────────────────────────────────────────────────────────────
@@ -206,11 +187,9 @@ func _s1_the_rereads() -> void:
 			off.append("the cut above level %d is written %s, the levels give %.4f" % [lv2, m2["cut_iz"], float(_cuts[lv2 - 1])])
 	ok(off.is_empty(), "§1: %d of the scale table's figures are not IX's arithmetic on the sharper readings: %s" % [off.size(), str(off)])
 	# THE CUTS THE RULE STATES ARE THE DERIVATION's (the scale is whatever the derivation gives, IZ §1).
-	var said := "no severity under %.2f; 1 to %.2f; 2 to %.2f; 3 to %.2f; 4 to %.2f; 5 from %.2f" % [
+	var said := "| < %.2f | to %.2f | to %.2f | to %.2f | to %.2f | from %.2f |" % [
 		float(_cuts[0]), float(_cuts[1]), float(_cuts[2]), float(_cuts[3]), float(_cuts[4]), float(_cuts[4])]
-	ok(_flat(_doc("res://CLAUDE.md")).contains(said), "§1: CLAUDE.md's scale does not state the cuts the derivation gives ('%s')" % said)
-	var grades_block := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
-	ok(grades_block.contains(said), "§1: the state file's grades block does not state the cuts the derivation gives")
+	ok(_flat(_doc("res://docs/design-rules.md")).contains(said), "§1: docs/design-rules.md's scale does not state the cuts the derivation gives ('%s')" % said)
 	# THE TWENTY-SEVENTH NOTE's PRICE (IZ §1): of the modifiers IX's test called free (`costs nothing` in IX's kept table), how many
 	# a sharper reading at IX's own value — a scale member whose cost is no longer IW's — reads past the test. Stated where the
 	# eleven were recorded: the state file's grades block (IX's, archived at IY; IZ's now).
@@ -225,9 +204,7 @@ func _s1_the_rereads() -> void:
 			reread_n += 1
 			if float(m["cost"]) / maxf(float(m["se"]), 1e-9) >= 2.0:
 				reach_n += 1
-	var price := "%d OF THE %d MODIFIERS IX CALLED FREE WERE UNDER THE OLD INSTRUMENT's REACH" % [reach_n, ix_free.size()]
 	ok(ix_free.size() > 0 and reread_n > 0, "§1: IX's table names %d free modifiers and the scale re-reads %d of them — the price reads nothing" % [ix_free.size(), reread_n])
-	ok(grades_block.contains(price), "§1: the state file's grades block does not state the twenty-seventh note's price ('%s')" % price)
 	print("    the price: %d of IX's %d free re-read at IX's own values, %d of them under the old instrument's reach" % [reread_n, ix_free.size(), reach_n])
 	# THE RE-READ TABLE's OWN ARITHMETIC, AND EACH ARM's BAND ON THOSE CUTS.
 	var bad: Array = []
@@ -319,13 +296,13 @@ func _s2_the_placing() -> void:
 	ok(graded_sharp >= 3, "§2: %d modifiers graded off a fight-seeded reading carry a grade — the positive arm is thin" % graded_sharp)
 	# THE RULED REVERT (IZ §0.2): Bloodletting at its old 15, where the sharper instrument reads it a grade 1.
 	ok(int(_konst("BLOODLETTING_BLEED") if _konst("BLOODLETTING_BLEED") != null else -1) == 15, "§2: Bloodletting's handle is %s — IZ §0.2 reverts it to 15" % str(_konst("BLOODLETTING_BLEED")))
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
 	# RE-POINTED AT JB §3: the kept table graded the deck before the four; the state's tally is the deck's, the four among it.
 	var deck_counts := {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
 	for id2 in _run.MODIFIERS:
 		deck_counts[int(_run.modifier_severity(String(id2)))] += 1
 	var tally := "none %d; 1 %d; 2 %d; 3 %d; 4 %d; 5 %d" % [deck_counts[0], deck_counts[1], deck_counts[2], deck_counts[3], deck_counts[4], deck_counts[5]]
-	ok(grades.contains(tally), "§2: the state file's grades block does not carry the tally the table gives (%s)" % tally)
+	var stated := "(grades: 1×%d, 2×%d, 3×%d, 4×%d, 5×%d)" % [deck_counts[1], deck_counts[2], deck_counts[3], deck_counts[4], deck_counts[5]]
+	ok(deck_counts[0] == 0 and _doc("res://docs/state.md").contains(stated), "§2: the state file's bargain deck line does not carry the tally the table gives (%s)" % tally)
 	print("    CHECKED %d grades against their readings; the deck holds %s" % [rows.size(), tally])
 
 

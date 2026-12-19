@@ -22,7 +22,7 @@
 #       reaches the blow's door; and
 #       (§3b) the Witch, a hurt ally beside her and a pool that can pay, chooses her Healing Wave on it — the move the support
 #       code reads by its name.
-#   §4  THE RECORD: `CLAUDE.md`'s zone block names each zone's own elite and the Barrow's mender.
+#   §4  THE RECORD: `docs/design-rules.md`'s zone block names each zone's own elite and the Barrow's mender.
 #   §5  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether the zones play as the designer wants — the figures
@@ -38,7 +38,7 @@ const FOE := {"type": "fight", "theme": "Warband", "enemies": ["rimeclad_warlord
 const SCRATCH_PROFILE := "user://kg_profile.json"
 const SCRATCH_RELICS := "user://kg_relics.json"
 const ENEMIES_JSON := "res://data/enemies.json"
-const ZONE_BLOCK := "## STANDING DESIGN RULE — A ZONE FIELDS ITS OWN KINDS"
+const ZONE_BLOCK := "### A zone fields its own kinds"
 # THE THREE AS BUILT: the pattern, the zone, the type each renamed blow deals and the resists are the designer's (RECORD_KG: (a)
 # and answers 3 and 4); the names are KG's (its reading 3). A key absent here is the pattern's at its figure.
 const KINDS := {
@@ -357,13 +357,13 @@ func _s3_fight() -> void:
 # ── §4 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s4_record() -> void:
-	print("\n§4 — the record: CLAUDE.md's zone block names each zone's own elite and the Barrow's mender")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§4 — the record: docs/design-rules.md's zone block names each zone's own elite and the Barrow's mender")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var at := cm.find(ZONE_BLOCK)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
+	var end := cm.find("\n#", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
 	for n in ["Rimeclad Warlord", "Drowned Thane", "Peat Witch"]:
-		ok(block.contains(n), "§4: CLAUDE.md's zone block does not name %s" % n)
+		ok(block.contains(n), "§4: docs/design-rules.md's zone block does not name %s" % n)
 	print("    CHECKED the block (%d B)" % block.length())
 
 

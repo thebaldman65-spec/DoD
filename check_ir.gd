@@ -217,15 +217,13 @@ func _words(t: String) -> String:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var dr := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
-	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
 	var pins := [
-		[cl, "CLAUDE.md", "A RENAME THAT CROSSES THE SAVE FLOOR ADDS A ROW TO THE LOAD DOOR's RENAME MAP, IN THE BATCH THAT RENAMES"],
-		[cl, "CLAUDE.md", "A NODE THAT ARMS A FIXED MODIFIER OFFERS NO BARGAIN"],
+		[dr, "docs/design-rules.md", "A card renamed after the v10 save floor adds a row to `Run.RENAMED_CARDS`, read in `load_run`"],
+		[dr, "docs/design-rules.md", "### A node that arms a fixed modifier offers no bargain"],
 		[preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A CARD WHOSE WORDS SAY <i>HERO</i> OFFERS ONLY THE HEROES"],
 		[ir, "docs/instrument-rules.md", "A CLOSE THAT IS GATED ON ITS OWN INSTRUMENT CAN DEADLOCK, AND A BATCH IS NOT DONE UNTIL ITS CLOSE HAS RUN"],
-		[st, "docs/state.md", "THE INDEX PILOT IS IS's"],
 	]
 	for p in pins:
 		ok(String(p[0]).contains(String(p[2])), "§0: %s does not hold '%s'" % [p[1], p[2]])

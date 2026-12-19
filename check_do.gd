@@ -10,7 +10,7 @@
 # nor depend on one the hero is not guaranteed to have — and it PERMITTED a node
 # to modify the spec's PROTECTED CORE, which is what made the twelve spec trees
 # 324-of-324 clean rather than 235. **FX superseded that permitted list and
-# deleted the twelve trees with it** (CLAUDE.md's DO block now opens by saying
+# deleted the twelve trees with it** (docs/design-rules.md's talent rule now says
 # so). The one tree is twenty-seven stat nodes, so §1 asserts the line over
 # `Talents.TREE`; the no-grant half and the status half DO wrote still stand
 # inside it, and §4 still sweeps the second.
@@ -423,7 +423,7 @@ func _s3_cells_and_terms() -> void:
 # ---------------- §4 — THE STATUS SWEEP. REPORTS, RULES ON NOTHING ----------
 #
 # **BATCH FX RE-POINTED THE SWEEP AT THE ONE TREE, AND THE STATUS HALF STANDS**
-# (CLAUDE.md's DO block says so). A node is worn by every spec of every class
+# (docs/design-rules.md's talent rule says so). A node is worn by every spec of every class
 # now, so the status a node reads is weighed against EVERY spec's guaranteed
 # table rather than one spec's, and each row says how many specs lack a source.
 # **BATCH HJ — EVERY CLASS's, since the table is keyed by class (above).**
@@ -616,7 +616,9 @@ func _open_brackets(t: String) -> int:
 # ---------------- §5 — THE STANDING RULE IS WRITTEN DOWN ----------------
 func _s5_recorded() -> void:
 	print("\n§5 — the rule is recorded where a later batch will read it")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	# DOCS CLEANUP (18 Dec) — both pins now read docs/design-rules.md, where the
+	# standing rules moved; the old CLAUDE.md is archived in DoD-archive/.
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	# BATCH FX — BOTH CLAUDE.md PINS RE-POINTED, NEITHER DELETED. The first read
 	# DO's charter sentence ("A talent may not grant an ability"); the rule this
 	# gate asserts is the designer's line now, and it lives in the standing rule
@@ -627,9 +629,9 @@ func _s5_recorded() -> void:
 	# and each sits on ONE line of the file: the sentences around them wrap, and
 	# a raw `contains` cannot see across a line break.
 	ok(cm.contains("A talent may not touch a rune, an ability"),
-		"CLAUDE.md does not carry the designer's line — a talent may not touch a rune, an ability, a passive or an engine")
-	ok(cm.contains("its PROTECTED CORE and the cross-row conditional do not"),
-		"CLAUDE.md does not record that the protected-core permission was superseded")
+		"docs/design-rules.md does not carry the designer's line — a talent may not touch a rune, an ability, a passive or an engine")
+	ok(cm.contains("protected core and cross-row conditional do not"),
+		"docs/design-rules.md does not record that the protected-core permission was superseded")
 	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	# **BATCH DY §1 — THE NEEDLE IS RENDERED FROM THE LIVE POOLS, NOT AUTHORED.**
 	# It read the literal "149 of 149". That is a SECOND COPY OF A COUNT inside the check

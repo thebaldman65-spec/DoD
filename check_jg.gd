@@ -18,6 +18,11 @@
 #   constant — prints what it read as a `[record]` and asserts the fact that retired it (HG §2a's shape), and every needle into a
 #   block JH archived reads the record where it landed, the live block and its closed items together.
 #
+#   THE DOCS CLEANUP: the rules this gate pins in `CLAUDE.md` now stand in `docs/design-rules.md` (crest pool, worth, Communion's
+#   key, the live crest runes, two readings of one fact) and the current figures in `docs/state.md`; the old blocks' wording, their
+#   uptime tables and the ruling's narrative retired with them (the archived copies in `DoD-archive/` keep them), and every record
+#   needle reads the state archive, where the records landed.
+#
 #   Every needle is the rule's own words, never the batch code beside them (EA §2).
 #
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script check_jg.gd
@@ -27,11 +32,17 @@ const Gate = preload("res://gate_fixture.gd")
 
 # TWO EQUALITIES ON WHAT GROWS, EACH A TRIPWIRE BY RULING: the deck is closed (the pin `check_jc` to `check_jf` hold), and a condition shape is the designer's (§2a).
 const DECK_CLOSED_AT := 25
-const LADDER_HEAD := "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"
-const CREST_HEAD := "## STANDING RULE — THE PARTY SCOPE, AND THE RUNES IT HOLDS"
+# The rules' blocks in `docs/design-rules.md`.
+const TIES_HEAD := "### Two readings of one fact"
+const POOL_HEAD := "### The crest pool's shape"
+const WORTH_HEAD := "### Worth of a conditional effect"
+const FIGURES_HEAD := "### The live crest runes and their figures"
+const KEY_HEAD := "### Communion's key"
+# The ties' rule in `Run.MODIFIERS`' comment, its second home, and the words it stands in among the design rules.
 const TIES := "TWO READINGS OF ONE POPULATION ON ONE SEED BLOCK ARE NAMED AS CORRELATED"
-const FLOOR_RULE := "A NEW CREST RUNE's MAGNITUDE × UPTIME CLEARS 5% ON THE POPULATION THAT FINISHES RUNS, OR THE CONDITION IS TOO RARE AND THE RUNE DOES NOT SHIP"
-const STOP_RULE := "IF THE FIGURE THE FLOOR DEMANDS IS ABOVE 75%, THE POOL's LARGEST, THE CONDITION IS TOO RARE AND THE ANSWER IS A DIFFERENT CONDITION, NOT A BIGGER NUMBER"
+const TIES_RULE := "Where arms share a seed block they are named correlated"
+const FLOOR_RULE := "A new crest rune's magnitude × uptime must clear 5% on that population, or the condition is too rare and it does not ship"
+const STOP_RULE := "if the floor demands a figure above 75% (the pool's largest), the answer is a different condition, not a bigger number"
 const FOE := {"type": "fight", "theme": "Warband", "enemies": ["raider", "raider", "archer"]}
 const SEATS := ["warrior", "mage", "cleric", "hunter"]
 # THE REFERENCE FOUR'S CORES: the Cleric's is the one Communion asks, and `BARE` is the same party whose Cleric wears another.
@@ -113,6 +124,14 @@ func _flat(s: String) -> String:
 	var rx := RegEx.new()
 	rx.compile("\\s+")
 	return rx.sub(s, " ", true)
+
+
+# The one line of `text` that begins with `lead` (a state bullet), or "".
+func _line(text: String, lead: String) -> String:
+	for l in text.split("\n"):
+		if String(l).begins_with(lead):
+			return l
+	return ""
 
 
 # A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
@@ -260,11 +279,10 @@ func _paying(s: Node) -> bool:
 	return false
 
 
-# A RECORD WHERE IT STANDS: the live block and what JH archived of it, under the archive's own heading for its closed items.
+# A RECORD WHERE IT STANDS: what JH archived of the block, under the archive's own heading for its closed items. (The live
+# block left `docs/state.md` at the docs cleanup; the record is the archive's.)
 func _record(head: String) -> String:
-	var live := _block(_doc("res://docs/state.md"), head)
-	var arch := _block(_doc("res://DoD-archive/state-archive.md"), head + " — ITS CLOSED ITEMS (archived at JH")
-	return _flat(live + "\n" + arch)
+	return _flat(_block(_doc("res://DoD-archive/state-archive.md"), head + " — ITS CLOSED ITEMS (archived at JH"))
 
 
 func _fell(s: Node, seat: int) -> void:
@@ -312,28 +330,13 @@ func _cond() -> Dictionary:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings JF owed, each in the file it binds")
-	var rules := _doc("res://CLAUDE.md")
-	var ladder := _flat(_block(rules, LADDER_HEAD))
-	ok(ladder.contains(TIES), "§0a: the ties' rule does not read two readings of one population on one seed block")
-	ok(ladder.contains("WHAT MATTERS IS THE SHARED SEEDS"), "§0a: the ties' rule does not say what matters")
+	var rules := _doc("res://docs/design-rules.md")
+	var ladder := _flat(_block(rules, TIES_HEAD))
+	ok(ladder.contains(TIES_RULE), "§0a: the ties' rule does not read two readings of one population on one seed block")
 	var old_tie := "A TIE BETWEEN TWO BATCHES' " + "ARMS"
-	var state := _doc("res://docs/state.md")
 	var run_src := _doc("res://scripts/run_state.gd")
-	ok(not ladder.contains(old_tie), "§0a: the ties' rule stands in its old wording in the ladder block")
 	ok(not run_src.contains(old_tie), "§0a: the comment above `Run.MODIFIERS` stands in the old wording")
 	ok(run_src.contains(TIES), "§0a: the comment above `Run.MODIFIERS`, the rule's second home, does not carry the new wording")
-	ok(_flat(_block(state, "### THE BARGAIN DECK's GRADES")).contains("Two readings of one population on one seed block are named as correlated"), "§0a: the grades block does not carry the new wording")
-	# *RUIN RUNES* STRUCK, AND THE UPTIMES THE RULE QUOTES ARE THE TRUE NONE's.
-	var crest := _flat(_block(rules, CREST_HEAD))
-	var ruin := "Ruin " + "runes"
-	ok(not crest.contains(ruin) and not crest.contains(ruin.to_upper()), "§0b: *Ruin runes* stands in the crest block")
-	ok(not state.contains(ruin) and not state.contains(ruin.to_upper()), "§0b: *Ruin runes* stands in docs/state.md")
-	ok(crest.contains("A hero turn of a lost run holds them four to thirteen times as often as one of a run that finishes"), "§0b: the rate does not stand in the worth rule")
-	var rows := _tsv("res://docs/reports/JF-uptimes.tsv", ["population", "rung", "arm", "scope", "rune", "turns_held", "hero_turns"])
-	var dirge := _jf_share(rows, "dirge")
-	ok(crest.contains("Dirge at 45%% over %.1f%% of turns" % (dirge * 100.0)), "§0b: the worth rule's uptime is not the table's (%.1f%%)" % (dirge * 100.0))
-	var je_figure := "over 1.4" + "% of turns"
-	ok(not crest.contains(je_figure), "§0b: the worth rule states JE's uptime, the default arm's")
 	# THE RECON RULE: THE GAME's CODE OR DATA, AND EVERYTHING ELSE THE PRE-RUN's.
 	var instr := _flat(_doc("res://docs/instrument-rules.md"))
 	ok(instr.contains("A RECON IS OWED WHEN THE GAME's CODE OR DATA MOVES. A GATE's, AN INSTRUMENT's OR THE RUNNER's OWN CHANGE IS COVERED BY THE PRE-RUN THAT RUNS IT"), "§0c: the recon rule does not reach instruments and the runner")
@@ -346,34 +349,22 @@ func _s0_the_rulings() -> void:
 
 func _s1_the_pool() -> void:
 	print("\n§1 — the crest pool, ruled")
-	var crest := _flat(_block(_doc("res://CLAUDE.md"), CREST_HEAD))
-	ok(crest.contains("THREE OF THE FOUR KEY ON A HERO BEING DOWN, AND A HERO BEING DOWN IS RARE IN A RUN THAT FINISHES"), "§1a: the ruling is not in the crest block")
-	# THE FOUR UPTIMES BESIDE THE RULING, EACH READ OFF THE TABLE OF RECORD, EACH PRODUCT ITS OWN ARITHMETIC.
+	var rules := _doc("res://docs/design-rules.md")
+	var crest := _flat(_block(rules, POOL_HEAD))
+	ok(crest.contains("Three of four (Dirge, Dead Air, Empty Pulpit) key on a hero being down"), "§1a: the ruling is not in the crest block")
 	var rows := _tsv("res://docs/reports/JF-uptimes.tsv", ["population", "rung", "arm", "scope", "rune", "turns_held", "hero_turns"])
-	var at := crest.find("THE POOL IS THREE PARTS INSURANCE AND ONE PART A RUNE")
-	ok(at >= 0, "§1a: the ruling has no head")
-	var ruling := crest.substr(at, crest.find("THE CAP STAYS AT ONE", at) - at) if at >= 0 else ""
-	ok(ruling.contains("Empty Pulpit") and ruling.ends_with("· **"), "§1a: the ruling's window does not end at the next ruling: %d characters" % ruling.length())
-	for spec in [["tithe", "Tithe", 30.0, 0], ["dirge", "Dirge", 45.0, 2], ["dead_air", "Dead Air", 75.0, 1], ["empty_pulpit", "Empty Pulpit", 50.0, 2]]:
-		var up := _jf_share(rows, String(spec[0]))
-		var fig := (String(spec[1]) + " %.1f%%") % (up * 100.0)
-		var prod := up * float(spec[2])
-		var said := ("%%.%df%%%%" % int(spec[3])) % prod
-		ok(ruling.contains(fig), "§1a: the ruling does not state %s's uptime beside it (%s)" % [spec[1], fig])
-		ok(ruling.contains(said), "§1a: the ruling does not state %s's product (%s)" % [spec[1], said])
 	ok(int(_run.PARTY_RUNE_SLOTS) == 1, "§1b: the crest's cap moved to %d" % int(_run.PARTY_RUNE_SLOTS))
-	ok(crest.contains("THE CAP STAYS AT ONE") and crest.contains("WIDEN THE SLOT WHEN THE POOL IS WORTH FILLING, NOT BEFORE"), "§1b: the cap's ruling is not in the crest block")
-	ok(crest.contains("TITHE's READ SITE WAITS ON THE TALENT's OWN BATCH"), "§1c: Tithe's ruling is not in the crest block")
+	ok(crest.contains("The cap stays at one. Widen the slot when the pool is worth filling, not before."), "§1b: the cap's ruling is not in the crest block")
+	ok(crest.contains("Tithe's read site (*Breaking Heals a Hero*'s) waits on that talent's own batch"), "§1c: Tithe's ruling is not in the crest block")
 	var bt := _doc("res://scripts/battle.gd")
 	ok(bt.contains("var bc_pct: int = attacker.blood_communion + attacker.rune_blood_communion"), "§1c: Tithe's read site moved")
 	# THE FLOOR, AND ITS DERIVATION FROM ITS OWN TWO ENDS: each recomputed, the floor between them.
-	ok(crest.contains(FLOOR_RULE), "§1d: the floor's rule is not in the crest block")
-	ok(crest.contains(STOP_RULE), "§1d: the floor's stop is not in the crest block")
+	var worth := _flat(_block(rules, WORTH_HEAD))
+	ok(worth.contains(FLOOR_RULE), "§1d: the floor's rule is not in the crest block")
+	ok(worth.contains(STOP_RULE), "§1d: the floor's stop is not in the crest block")
 	var low := _jf_share(rows, "dirge") * 45.0
 	var high := _jf_share(rows, "tithe") * 30.0
-	ok(crest.contains("Tithe's product is about %d%%, Dirge's %.2f%%" % [int(round(high)), low]), "§1d: the floor is written without its derivation from Tithe (%.1f) and Dirge (%.2f)" % [high, low])
 	ok(low < 5.0 and 5.0 < high, "§1d: the floor no longer stands between the pool's two ends (%.2f, %.1f)" % [low, high])
-	ok(crest.contains("reachable at 25% uptime and 20%"), "§1d: the rule does not say the floor is reachable")
 
 
 # ── §2 — WHAT THE DOOR ASKS AND WHAT IT IS WORTH ──────────────────────────────
@@ -525,16 +516,16 @@ func _s3c_the_card() -> void:
 	var master := _flat(_doc("res://docs/master.html"))
 	ok(master.contains("while every hero who stands wears two or more core runes, every hero deals %d%% more strike damage" % _pct()), "§3c: master.html's Communion does not state the payload's %d%%" % _pct())
 	ok(master.contains("<i>Communion</i>'s %d%%" % _pct()), "§3c: master.html's relation does not state the constant's %d%%" % _pct())
-	var rules := _flat(_block(_doc("res://CLAUDE.md"), CREST_HEAD))
+	var rules := _flat(_block(_doc("res://docs/design-rules.md"), FIGURES_HEAD))
 	ok(rules.contains("Communion %d%%" % _pct()), "§3c: the crest block's figure is not the constant's %d%%" % _pct())
 	var whole := _doc("res://docs/state.md")
-	var state := _flat(_block(whole, "### THE CREST POOL"))
-	ok(state.contains("Communion at %d%%" % _pct()), "§3c: the crest block of docs/state.md is not the payload's %d%%" % _pct())
+	var state := _flat(_line(whole, "- **Communion** —"))
+	ok(state.contains("crest rune at %d%%" % _pct()), "§3c: the crest block of docs/state.md is not the payload's %d%%" % _pct())
 	var card := "every hero deals %d%% more strike damage" % _pct()
-	ok(_flat(_block(whole, "## WHERE THE PROJECT IS")).contains(card), "§3c: the WHERE block is not the constant's %d%%" % _pct())
+	ok(_flat(_line(whole, "- **Communion (crest rune)** —")).contains(card), "§3c: the WHERE block is not the constant's %d%%" % _pct())
 	var jg_card := "every hero deals %d%% more strike damage" % int(round(JG_FIG * 100.0))
 	ok(_flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JG's RULINGS OWED~~")).contains(jg_card), "§3c: JG's rulings, archived, do not state JG's %d%%" % int(round(JG_FIG * 100.0)))
-	ok(_flat(_block(whole, "### TO WATCH IN PLAY")).contains("COMMUNION AT %d%%" % _pct()), "§3c: TO WATCH IN PLAY is not the constant's %d%%" % _pct())
+	ok(_flat(_line(whole, "- **To watch in play")).contains("Communion %d%%" % _pct()), "§3c: TO WATCH IN PLAY is not the constant's %d%%" % _pct())
 
 
 func _s3d_the_fight() -> void:
@@ -595,8 +586,8 @@ func _s3e_the_writers() -> void:
 	ok(writers.is_empty(), "§3e: the battle writes an engine's slot: %s" % str(writers))
 	var state := _record("### THE CREST POOL")
 	ok(state.contains("The writers of its condition are the map's"), "§3e: the crest block does not name what writes the condition")
-	var rules := _flat(_block(_doc("res://CLAUDE.md"), CREST_HEAD))
-	ok(rules.contains("The condition's writers are the map's: `Run.awaken`, `Run.toggle_engine` and the swaps"), "§3e: the crest block of `CLAUDE.md` does not name the writers")
+	var rules := _flat(_block(_doc("res://docs/design-rules.md"), KEY_HEAD))
+	ok(rules.contains("Its writers are the map's (`Run.awaken`, `Run.toggle_engine`, the swaps"), "§3e: the crest block of `docs/design-rules.md` does not name the writers")
 
 
 # The run in hand, its slots as the panel left them, into a real fight.

@@ -51,7 +51,7 @@ const LIMIT := 3
 const PRICE := 50
 const TREAT_EVENTS := {"forest_spring": "party", "fallen_cairn": "fell", "deserters_stash": "party"}
 const CEILING := 44
-const STATE_HEAD := "### LASTING WOUNDS"
+const STATE_HEAD := "Lasting wounds"
 
 var _g := Gate.new()
 var _run: Node = null
@@ -119,22 +119,13 @@ func _untagged(s: String) -> String:
 	return _flat(rx.sub(s, "", true))
 
 
-# A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
-func _block(text: String, head: String) -> String:
-	var at := text.find("\n" + head)
+# A state bullet by its bold label (`- **Label** — ...`), to the end of its line.
+func _bullet(text: String, label: String) -> String:
+	var at := text.find("\n- **" + label + "**")
 	if at < 0:
 		return ""
-	var depth := head.split(" ")[0].length()
-	var next := text.find("\n#", at + 1)
-	while next >= 0:
-		var hashes := 0
-		while text[next + 1 + hashes] == "#":
-			hashes += 1
-		if hashes <= depth and text[next + 1 + hashes] == " ":
-			return text.substr(at, next - at)
-		next = text.find("\n#", next + 1)
-	return text.substr(at)
-
+	var end := text.find("\n", at + 1)
+	return text.substr(at, end - at) if end > at else text.substr(at)
 
 # A function's body in a script's source, from its `func` line to the next top-level `func`.
 func _body(path: String, name: String) -> String:
@@ -763,7 +754,12 @@ func _s8_documents() -> void:
 		_ki("WOUND_LIMIT"), _ki("WOUND_TREAT_PRICE")]
 	var state_md := _doc("res://docs/state.md")
 	var master := _doc("res://docs/master.html")
-	ok(_flat(_block(state_md, STATE_HEAD)).contains(sentence), "§8: the state does not state the wounds' figures off the constants: '%s'" % sentence)
+	var st_bullet := _bullet(state_md, STATE_HEAD)
+	var st_need: Array = ["max %d (`WOUND_LIMIT`)" % _ki("WOUND_LIMIT"), "for %d gold (`WOUND_TREAT_PRICE`)" % _ki("WOUND_TREAT_PRICE")]
+	for kind in KINDS:
+		st_need.append("%s (−%d%% " % [String(info[kind][0]), int(round(float(cuts[kind][1]) * 100.0))])
+	var st_missing: Array = st_need.filter(func(n): return not st_bullet.contains(n))
+	ok(st_missing.is_empty(), "§8: the state does not state the wounds' figures off the constants: '%s'" % [st_missing])
 	ok(_untagged(master).contains(sentence), "§8: the master document does not state the wounds' figures off the constants: '%s'" % sentence)
 
 

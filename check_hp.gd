@@ -19,8 +19,9 @@
 #   §4  TITHE'S WORDS AND THE TALENT'S — the ruled sentence at the entry's own
 #       figure, broken under the ceiling; *Breaking Heals a Hero*'s narrowed to the
 #       same read site (HQ §1); the read site they describe, not widened
-#   §5  THE RULINGS' RECORDS — FN's reconciliation, the §3 finding and HQ's three
-#       records where a future session reads them
+#   §5  THE RULINGS' RECORDS — FN's reconciliation, the §3 finding and HQ's
+#       records where a future session reads them (`docs/design-rules.md` since the
+#       docs cleanup, 18 Dec)
 #   §6  THE SMALL THINGS — the run summary names the crest, a core rune and the bag;
 #       the sim's counter stocks no core rune; the counter's dead re-roll is gone;
 #       the comments that spoke Faith's threshold as a figure
@@ -1298,27 +1299,23 @@ func _s4_tithe() -> void:
 
 func _s5_the_records() -> void:
 	print("\n§5 — the rulings recorded where a future session reads them")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.length() > 100000 and cm.contains("A CONDITIONED RUNE PAYS MORE THAN THE BARE EQUIVALENT"),
-		"§5: CLAUDE.md does not carry FN's reconciliation")
-	ok(cm.contains("HERO-SIDE DEBUFF SUPPLY IS 0.296 A ROUND"), "§5: CLAUDE.md does not carry the cleanse finding")
-	ok(cm.contains("A CARD STATING ITS OWN COST AND PAYOUT IS WHAT A CARD IS"),
+	# Re-pointed at the docs cleanup (18 Dec): the rules live in `docs/design-rules.md` now. The records of a brief's
+	# line as the error and of the Skirmisher and Tracker ruling as built at KB were history and retired with the old files.
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("### Tag conditions (THRESHOLD, BREADTH) are retired; a conditioned rune pays more")
+			and cm.contains("strictly exceeds the largest figure any BARE writer"),
+		"§5: docs/design-rules.md does not carry FN's reconciliation")
+	ok(cm.contains("Hero-side debuff supply is 0.296 a round"), "§5: docs/design-rules.md does not carry the cleanse finding")
+	ok(cm.contains("A card stating its own cost and payout is what a card is"),
 		"§5: the magnitudes rule does not record the distinction ruled at HP §0")
 	# HQ §1-§2's records, where a future session reads them: why the three ruled figures
 	# stand (so Dirge is not capped as a death-farm, nor Dead Air tuned to its worth over a
-	# fight), the word the taxonomy gained, the brief's line that was the error, and why the
-	# fifth key is live.
-	ok(cm.contains("A RUNE PAID WHILE A HERO IS MISSING IS PRICED BY WHAT IT REPLACES")
+	# fight) and the word the taxonomy gained.
+	ok(cm.contains("### A rune paid while a hero is missing is priced by what it replaces")
 			and cm.contains("so Dirge farms nothing"),
-		"§5: CLAUDE.md does not carry why the three crest figures stand")
-	ok(cm.contains("AND IT CARRIES THE SECONDARY *CONDITIONAL*"),
-		"§5: CLAUDE.md does not carry the CONDITIONAL rule beside the relation it binds")
-	ok(cm.contains("AND THE BRIEF WAS THE ERROR") and cm.contains("four live keys beside one stale one is a trap"),
-		"§5: CLAUDE.md does not record a brief's line as the error, or why the fifth key is live")
-	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	# BATCH KB — BUILT: the ruling recorded here as ruled and unbuilt since HP §7 was built at KB, so the record it reads is the build.
-	ok(st.contains("### THE SKIRMISHER AND THE TRACKER — **RULED INTO ORDINARY RUNES") and st.contains("BUILT AT KB: COMMON FOE AND POUNCE"),
-		"§5: docs/state.md does not record the Skirmisher and Tracker ruling as built at KB")
+		"§5: docs/design-rules.md does not carry why the three crest figures stand")
+	ok(cm.contains("Any condition earns the secondary CONDITIONAL"),
+		"§5: docs/design-rules.md does not carry the CONDITIONAL rule beside the relation it binds")
 
 
 # ── §6 — THE SMALL THINGS ───────────────────────────────────────────────────

@@ -20,7 +20,7 @@
 #       meeting a Seize stands alone; a Chill freed from a Rupture beside a Cripple joins it only at the next landing.
 #   §8  A CLEANSE lifts it whole; on a hero it forms too and costs the turn, and Ironclad refuses the Stun — the chip says so;
 #       on a companion it forms and lays no Stun (a companion takes no turn of its own), and the chip and the log say so.
-#   §9  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Seize is built and the designed ones are not.
+#   §9  THE RECORD: master.html, docs/design-rules.md's conjunction block and the state's Conjunctions bullet say Seize is built.
 #   §10 The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a lost turn is worth two cards — the design's, and
@@ -574,20 +574,20 @@ func _s9_record() -> void:
 	# BATCH KX — three are in the game since Marrowfire; the block still names Seize.
 	ok(blk.contains("are in the game") and blk.contains("Seize</b> (Chilled + Cripple") and not blk.contains("One is in the game"),
 		"§9: master.html's conjunction block does not say Seize is in the game")
-	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
-	var cblk := rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at) if c_at >= 0 else ""
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var c_at := rules.find("### Conjunctions: two afflictions on one body make a third [")
+	var cblk := rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at) if c_at >= 0 else ""
 	# BATCH KX — Marrowfire ships too (*the three that ship*), and the two still designed are Contagion and Reckoning.
 	# BATCH KY — Foxglove ships too (Contagion's re-cut), so the one still designed is Reckoning.
 	# BATCH KZ — Reckoning ships too, the fifth: none is left designed.
-	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("that ship")
-		and cblk.contains("Reckoning is the fifth, built at KZ") and not cblk.contains("Seize, Marrowfire, Contagion and Reckoning are"),
-		"§9: CLAUDE.md's conjunction block does not say Seize ships and Reckoning is built")
+	# DOCS CLEANUP — the rule moved to docs/design-rules.md; the block names the five that ship.
+	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("Five ship")
+		and cblk.contains("Reckoning (Ruin + Stunned)"),
+		"§9: docs/design-rules.md's conjunction block does not say Seize ships and Reckoning is built")
 	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	# The block keeps its name (`check_is` §5 holds IS's measurement by it); its heading says Seize is built, and the bullet
-	# that called Seize designed is gone from it.
-	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT")
-		and not state.contains("- **Seize** — Chilled + Cripple: the target loses its turn."),
+	var st_at := state.find("\n- **Conjunctions** — ")
+	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""
+	ok(st_bullet.contains("Seize (Chill+Cripple: lose next turn"),
 		"§9: docs/state.md's conjunction block does not say Seize is built, or still holds it designed")
 
 

@@ -1090,9 +1090,9 @@ func _s2_the_rage_dump() -> void:
 	if rows.has("with the core") and rows.has("without"):
 		print("  THE NUMBER THAT DECIDES IT: a full bar reads %d without the Berserker's core and %d with it" % [
 			rows["without"]["full"], rows["with the core"]["full"]])
-		var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-		# THE RULE's OWN WORDS, NEVER ITS BATCH CODE (EA §2; the new text's reader, M4): the head and the sentence that says why.
-		ok(rules.contains("SUPERSEDED FOR BOIL OVER") and rules.contains("a full bar beats two of the best ordinary turn and a cast at the floor beats an ordinary card"),
+		var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+		# THE RULE's OWN WORDS (`docs/design-rules.md`'s dump rule): Boil Over exempt, and this section printing its shape.
+		ok(rules.contains("Boil Over is EXEMPT") and rules.contains("`check_hz` §2 prints its shape rather than asserting it"),
 			"§2: the dump rule's shape is no longer asserted here and the rule file does not record its supersession")
 		ok(rows["with the core"]["full"] > rows["without"]["full"],
 			"§2: the core does not multiply the dump (%d with, %d without)" % [rows["with the core"]["full"], rows["without"]["full"]])

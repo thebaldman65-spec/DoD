@@ -2,7 +2,6 @@
 #
 #   §0   The rulings recorded, each pinned in the file it binds: a tie that survives its second block, the cuts that move
 #        with the deck, the save's guard, and the two instrument rules.
-#   §1   `docs/state.md`'s closed blocks stand in the archive and not in the live file, the archive's newest cut on top.
 #   §2   `docs/master.html`'s figures that have a door, read on both sides: every card's price in the draft catalogue and in
 #        the class sections' statlines against the card's own fields, the bargain deck against `Run.MODIFIERS`, the rewards
 #        against `Run.REWARDS` and the ladder against `Run.DIFFICULTIES` — and since IT §2f every figure the catalogue's
@@ -53,7 +52,6 @@ func _initialize() -> void:
 		var had := FileAccess.file_exists(p)
 		_player[p] = [had, FileAccess.get_file_as_bytes(p) if had else PackedByteArray()]
 	_s0_the_rulings()
-	_s1_the_cut()
 	_s2_master_figures()
 	await _s4_the_stale_offer()
 	_s4_swallows_nothing_chosen()
@@ -304,12 +302,12 @@ func _s4b_the_other_keys() -> void:
 
 # ── §0 — THE RULINGS RECORDED ───────────────────────────────────────────────
 #
-# Each rule is pinned against the file it lives in (the index hazard: a heading row in `CLAUDE.md` can satisfy a pin while
+# Each rule is pinned against the file it lives in (the index hazard: a heading row in an index can satisfy a pin while
 # the rule it names is gone), once, and the tie rule's two halves where the tie rule stands.
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var dr := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	ok(ir.count("A TIE THAT SURVIVES ITS SECOND BLOCK IS A MEASUREMENT THAT SUCCEEDED") == 1,
 		"§0.2: `docs/instrument-rules.md` does not state once that a tie surviving its second block is a measurement that succeeded")
@@ -322,39 +320,13 @@ func _s0_the_rulings() -> void:
 	var next_rule := ir.find("\n## ", maxi(tie, 0) + 4)
 	ok(tie >= 0 and after > tie and (next_rule < 0 or after < next_rule),
 		"§0.2: the second block's rule does not stand inside the tie rule's block")
-	ok(cm.count("A REMOVAL OWES THE SAVE A GUARD, NOT A RE-ASK") == 1,
-		"§0.6: `CLAUDE.md` does not state once that a removal owes the save a guard")
+	ok(dr.count("### Load door: guard removed keys") == 1 and dr.contains("owes the guard in the same batch")
+		and dr.contains("Nothing else is re-rolled on load"),
+		"§0.6: `docs/design-rules.md` does not state once that a removal owes the save a guard")
 	ok(ir.count("A GUARD ON A KEY A SAVE BRINGS IN IS PROVED BY TWO ARMS") == 1,
 		"§4: `docs/instrument-rules.md` does not head the guard's two-arm rule once")
 	ok(ir.count("A SCRATCH COPY ASSERTS ITS OWN PROJECT NAME BEFORE IT LAUNCHES ANYTHING") == 1,
 		"§7: `docs/instrument-rules.md` does not head the lane's name rule once")
-
-
-# ── §1 — THE STATE FILE's CUT ───────────────────────────────────────────────
-#
-# IQ's census of `docs/state.md` moved nine closed blocks to the archive word for word (IQ's report, §1). Six are held by
-# their headings — in the archive, and not in the live file — with the archive's newest cut at its top (IO §7).
-
-const MOVED := ["### THE LOYALTY CURVE", "### THE FOUR RUNE ITEMS", "### THE FLAKES", "### **AND NO SWEEP OF THE SOURCE CAN CERTIFY",
-	"### A QUIT FIGHT RESTARTS AGAINST A RESET WARBAND", "### Last measurements"]
-
-
-func _s1_the_cut() -> void:
-	print("\n§1 — the closed blocks stand in the archive, and not in the live file")
-	var live := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	var arch := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md")
-	ok(live.length() > 100000 and arch.length() > 100000, "§1: the live file or the archive did not read")
-	for h in MOVED:
-		ok(arch.contains("\n" + String(h)), "§1: the archive does not hold '%s'" % h)
-		ok(not live.contains("\n" + String(h)), "§1: the live file still holds '%s'" % h)
-	var codes: Array = []
-	var rx := RegEx.create_from_string("(?m)^## ARCHIVED AT ([A-Z]{2})")
-	for m in rx.search_all(arch):
-		codes.append(m.get_string(1))
-	ok(not codes.is_empty() and String(codes[0]) >= "IQ",
-		"§1: the archive's first cut is %s — IQ's own or a later batch's goes at the top" % (str(codes[0]) if not codes.is_empty() else "none"))
-	ok(codes.size() >= 2 and String(codes[0]) > String(codes[1]), "§1: the archive's cuts are not newest first — %s" % str(codes.slice(0, 3)))
-	print("    %d moved headings held; cuts, newest first: %s" % [MOVED.size(), " ".join(PackedStringArray(codes.slice(0, 4)))])
 
 
 # ── §2 — master.html's FIGURES THAT HAVE A DOOR, READ ON BOTH SIDES ─────────

@@ -617,7 +617,6 @@ func _docs() -> void:
 		ok(doc.contains(n), "master.html's draft table lists %s" % n)
 	ok(doc.contains("Devout"),
 		"...and the table still PRINTS 'Devout' for the `inquisitor` pool")
-	var cm := _src("res://CLAUDE.md")
 	# **BOTH RE-POINTED AT BATCH EA §2, AND THE SECOND IS THE ONE A READING
 	# MISSES.** They read `cm.contains("BATCH CE")` / `cm.contains("BATCH CG")`,
 	# messages "CLAUDE.md carries the batch block" and "...and CG's, which
@@ -633,23 +632,15 @@ func _docs() -> void:
 	# **RE-POINTED AGAIN AT BATCH EF §2, AND ONLY THE HAYSTACK MOVED.** Both
 	# needles are word for word what they were; `Verify before shipping` went to
 	# `docs/instrument-rules.md` when CLAUDE.md was split at the instrument
-	# seam, so the file asserted against is the file the rule now lives in. The
-	# two pins BELOW still read CLAUDE.md, because the standing draft reference
-	# stayed there — one function, two haystacks, deliberately.
+	# seam, so the file asserted against is the file the rule now lives in.
 	var ir := _src("res://docs/instrument-rules.md")
 	ok(ir.contains("RE-POINTS IN PLACE, with the reason in the file"),
 		"docs/instrument-rules.md still binds a content batch to re-point in place rather than leave a false check")
 	ok(ir.contains("BINDING ON EVERY CONTENT BATCH FROM IT"),
 		"...and still carries the content-batch convention as BINDING, not as history")
-	# INVERTED BY BATCH DG §3, on the same idiom as test_batch_bo §6. This
-	# asserted that CLAUDE.md recorded the Cleric as the SECOND CLASS COMPLETE —
-	# a progress milestone in a draft that was still in progress. All four
-	# classes are complete now, so the milestone is not the thing a later batch
-	# could break; the ORDER they completed in is, and the Cleric's place in it
-	# is what this suite's own batch bought. The phrase had also left the file
-	# with CW's split, so this had been red rather than merely stale.
-	ok(cm.contains("THE CLERIC SECOND") and cm.contains("ALL FOUR ARE COMPLETE"),
-		"...and records the completion ORDER, the Cleric second of four")
+	# RETIRED AT docs/cleanup: the check that CLAUDE.md recorded the classes'
+	# completion ORDER (the Cleric second of four) was batch history; the docs now
+	# hold standing rules and current state only.
 	var notes := _src("res://docs/design-notes.md")
 	ok(notes.contains("Batch CE"), "design-notes.md carries a why entry")
 	var gl := _src("res://data/glossary.json")

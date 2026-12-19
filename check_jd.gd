@@ -1,7 +1,8 @@
 # BATCH JD — THE FALL REPAIRED, THE SEVEN DISPOSED.
 #
-#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: a fall stays inside its fight; the word's boundary stated beside the clause it
-#        is about; the divisor a prior, written where the divisor stands; the census's *kills* row saying whose deaths it counts.
+#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: a fall stays inside its fight (`docs/design-rules.md`); the census's *kills*
+#        row saying whose deaths it counts. (The word's boundary and the divisor pinned the old CLAUDE.md's wording; retired at the docs
+#        cleanup, the archived copy in `DoD-archive/` keeps it.)
 #   §1   THE FIGURE: the floor is one constant, the glossary reads it through its door, `master.html` states it and is held to it (R01),
 #        and no living document says a hero who fell walks out above it (C04).
 #   §2   THE RETURN, DRIVEN ON A REAL BOARD: a real fight, heroes down through the damage door, won through `_check_end`. A hero who
@@ -35,12 +36,9 @@ const AT_ONE := 2
 const REST := [0, 3]
 # THE ONE EQUALITY HERE, AND IT IS A TRIPWIRE (the deck is closed by ruling, the same pin `check_jc` holds).
 const DECK_CLOSED_AT := 25
-const LADDER_HEAD := "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"
-const CONDUCT_HEAD := "## Working agreement"
-const FALL_HEAD := "## STANDING RULE — A FALL STAYS INSIDE ITS FIGHT"
-const CENSUS_HEAD := "### THE SHARE CENSUS"
+const FALL_HEAD := "### A fall stays inside its fight"
 # The living documents §1 sweeps: every file that states what the game is, or what a batch reads as true.
-const LIVING := ["res://CLAUDE.md", "res://docs/master.html", "res://docs/state.md", "res://docs/combat-rules.md",
+const LIVING := ["res://CLAUDE.md", "res://docs/master.html", "res://docs/state.md", "res://docs/design-rules.md", "res://docs/combat-rules.md",
 	"res://docs/instrument-rules.md", "res://docs/ways-of-working.md", "res://docs/text-standard.html", "res://data/glossary.json",
 	"res://data/events.json", "res://scripts/relics.gd", "res://scripts/run_state.gd", "res://scripts/unit.gd"]
 
@@ -274,26 +272,14 @@ func _healed(i: int, ended: int, pct: float) -> int:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each in the file it binds")
-	var rules := _doc("res://CLAUDE.md")
-	var fall := _flat(_block(rules, FALL_HEAD))
-	ok(fall.contains("THE FALL DOES NOT LAST"), "§0.1: the ruling does not stand in its block")
-	ok(fall.contains("THE BASE CLEARING HEAL PASSES HIM BY, AND EVERY RELIC THAT ADDS TO IT REACHES HIM"), "§0.1: the rule's sentence is not in its block")
+	var fall := _flat(_block(_doc("res://docs/design-rules.md"), FALL_HEAD))
+	ok(fall.contains("passes him by; every relic adding to it reaches him"), "§0.1: the rule's sentence is not in its block")
 	ok(fall.contains("a hero raised inside the fight"), "§0.1: the block does not say whom the key names")
-	var conduct := _flat(_block(rules, CONDUCT_HEAD))
-	var clause := conduct.find("IT SETTLES WHO DECIDES IN FLIGHT, NOT WHAT A BATCH MAY AUTHOR")
-	var para := conduct.find("THE WORD REMOVES THE QUESTION, NOT THE RULING")
-	ok(clause >= 0, "§0.3: the clause is gone from the batch-conduct rules")
-	ok(para > clause and para - clause < 700, "§0.3: the boundary's paragraph does not stand beside the clause (%d, %d)" % [clause, para])
-	ok(_flat(_block(rules, LADDER_HEAD)).contains("THE DIVISOR IS A PRIOR FOR A VALUE THAT HAS NOT BEEN BUILT"), "§0.4: the correction does not stand where the divisor stands")
-	ok(_flat(_block(rules, LADDER_HEAD)).contains("DIVIDE BY ABOUT TWO AND A HALF"), "§0.4: the sentence it corrects is gone")
-	var census := _flat(_block(_doc("res://docs/state.md"), CENSUS_HEAD))
-	ok(census.contains("THE DIVISOR IS A PRIOR"), "§0.4: the census's own block does not say the divisor is a prior")
 	var kills := ""
 	for line in _doc("res://docs/reports/JA-shares.tsv").split("\n", false):
 		if line.begins_with("kills\t"):
 			kills = line
 	ok(kills.contains("companion") and kills.contains("is_hero"), "§0.5: the census's kills row does not say a companion's death is on the heroes' side")
-	ok(census.contains("| kills, a companion's death counted |"), "§0.5: the state's copy of the row does not say so either")
 
 
 # ── §1 — THE FIGURE ───────────────────────────────────────────────────────────
@@ -309,7 +295,7 @@ func _s1_the_figure() -> void:
 	ok(master.contains("Fallen heroes return after a won battle at %d%% max HP" % pct), "§1: master.html does not state the floor the code holds (%d%%)" % pct)
 	ok(master.contains("returns the fallen at %d%% of maximum" % pct), "§1: master.html's second statement of the floor is not the code's (%d%%)" % pct)
 	ok(master.contains("passes by a hero still down"), "§1: master.html still says a victory heals every hero")
-	ok(_flat(_doc("res://CLAUDE.md")).contains("WALKS OUT AT THE %d%% FLOOR" % pct), "§1: the rule's own headline does not state the floor the code holds (%d%%)" % pct)
+	ok(_flat(_block(_doc("res://docs/design-rules.md"), FALL_HEAD)).contains("walks out at the %d%% floor" % pct), "§1: the rule's own headline does not state the floor the code holds (%d%%)" % pct)
 	# THE ABSENCE, BESIDE THE TWO ABOVE: no living document says he walks out above the floor. A sentence that names Cairnmoss is the
 	# one place he does, and it is the relic's rule.
 	var rx := RegEx.new()
