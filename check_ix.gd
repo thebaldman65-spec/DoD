@@ -1,15 +1,14 @@
 # BATCH IX — THE BASELINE's OWN ERROR BAR, AND WHY THE FREE MODIFIERS ARE FREE.
 #
-#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the grade scale is a cost band on a named party (`CLAUDE.md`); the
-#        modifiers that cost nothing are the work and the rest a scale, not a re-cut (`docs/state.md`); an arm that measures
-#        nothing happening is an arm, with a count, a seed and an error bar (`docs/instrument-rules.md`).
+#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the grade scale is a cost band on a named party (`docs/design-rules.md`);
+#        an arm that measures nothing happening is an arm, with a count, a seed and an error bar (`docs/instrument-rules.md`).
 #   §1   THE BASELINE IS AN ARM: the *none* arm stands in the kept table with its seed, its runs, its count and its error bar,
 #        and the state file carries it; it is read by the rule that counts the same fights the arms count — on every arm the
 #        node reading and the modifier reading count the same fights — and every modifier's verdict follows its own paired z.
 #   §2   WHY EACH IS FREE: the one-sided arms' table — every free modifier's halves with their errors — and the cause each row
 #        names is the cause the pre-registered rule gives off its own figures.
 #   §3   THE GRADE SCALE IS A COST: the cuts derived here off `docs/reports/IW-ladder.tsv`'s levels and the baseline are the
-#        cuts written beside the modifier table and in `CLAUDE.md`; every severity in the game is the band its own cost falls
+#        cuts written beside the modifier table and in `docs/design-rules.md`; every severity in the game is the band its own cost falls
 #        in, by arithmetic; a modifier under the first cut carries no severity; the reference party is named beside the scale
 #        and is the sim's default party; the rung bands are read, not re-set, and the state file reports what each holds.
 #   §4   THE SWING: every modifier's cost on the incumbent banded on the same scale; the state file names every modifier whose
@@ -89,10 +88,13 @@ const SCALE_TSV := "docs/reports/IX-scale.tsv"
 const HALVES_TSV := "docs/reports/IX-onesided.tsv"
 const SWING_TSV := "docs/reports/IX-swing.tsv"
 const LADDER := "docs/reports/IW-ladder.tsv"
-# The rule IX §3 states, one line of `CLAUDE.md` and one of the comment above `Run.MODIFIERS`; its figures are parsed, never typed here.
+# The rule IX §3 states, one line of the comment above `Run.MODIFIERS` and the table of `docs/design-rules.md`'s severity
+# entry; its figures are parsed, never typed here.
 const SCALE_RX := "no severity under ([0-9.]+); 1 to ([0-9.]+); 2 to ([0-9.]+); 3 to ([0-9.]+); 4 to ([0-9.]+); 5 from ([0-9.]+)"
+const SCALE_TABLE_RX := "\\| < ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| from ([0-9.]+) \\|"
 # The party the scale is a cost on, named beside it in both files (IX §0.2).
 const PARTY := "the sim's default party — the Berserker, the Cryomancer, the Devout and the Beastmaster — untalented, at Wanderer"
+const PARTY_RULES := "Reference party: Berserker, Cryomancer, Devout, Beastmaster, untalented, at Wanderer"
 const PARTY_SPECS := "[\"berserker\", \"cryomancer\", \"inquisitor\", \"beastmaster\"]"
 # How far beside the scale the party must stand to be beside it.
 const BESIDE := 1600
@@ -106,20 +108,17 @@ const REMOVED_AT_IZ := ["dulledge", "tinderbox"]
 # ── §0 — THE RULINGS, EACH WHERE A FUTURE SESSION READS IT ──────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
 	var ir := _doc("res://docs/instrument-rules.md")
-	var state := _doc("res://docs/state.md")
-	ok(claude.contains("A MODIFIER's SEVERITY IS WHAT IT COSTS THE REFERENCE PARTY's HEALTH AT A BARGAIN FIGHT's END"),
-		"§3: CLAUDE.md does not define a severity as what a modifier costs the reference party at a bargain fight's end")
-	ok(claude.contains("THE PARTY IS PART OF THE DEFINITION AND IS WRITTEN BESIDE THE SCALE"),
-		"§0.2: CLAUDE.md does not say the reference party is part of the definition")
-	ok(claude.contains("A MODIFIER THAT COSTS NOTHING HAS NO SEVERITY"),
-		"§3: CLAUDE.md does not say a modifier that costs nothing has no severity")
-	ok(state.contains("THE MODIFIERS THAT COST NOTHING ARE THE WORK; THE REST ARE A SCALE, NOT A RE-CUT"),
-		"§0.1: docs/state.md does not carry the ruling that the free modifiers are the work and the rest a scale")
+	ok(rules.contains("Severity = cost to the reference party's health at a bargain fight's end"),
+		"§3: docs/design-rules.md does not define a severity as what a modifier costs the reference party at a bargain fight's end")
+	ok(rules.contains(PARTY_RULES),
+		"§0.2: docs/design-rules.md does not say the reference party is part of the definition")
+	ok(rules.contains("A modifier that costs nothing has no severity"),
+		"§3: docs/design-rules.md does not say a modifier that costs nothing has no severity")
 	ok(ir.contains("AN ARM THAT MEASURES NOTHING HAPPENING IS AN ARM, WITH A COUNT, A SEED AND AN ERROR BAR."),
 		"§1: the instrument rules do not carry the ruling — an arm that measures nothing happening is an arm, with a count, a seed and an error bar")
-	print("    CHECKED five rulings in their files")
+	print("    CHECKED four rulings in their files")
 
 
 # ── §1 — THE BASELINE IS AN ARM, AND IT COUNTS THE FIGHTS THE ARMS COUNT ────────────────────────────
@@ -292,9 +291,10 @@ func _s3_the_scale() -> Dictionary:
 		if String(zr["cut_iz"]) != "-":
 			iz_cut[int(zr["level"])] = float(zr["cut_iz"])
 	var stated: Array = [1, 2, 3, 4, 5].map(func(L): return float(iz_cut.get(L, -1.0)))
-	var rx := RegEx.new()
-	rx.compile(SCALE_RX)
-	for path in ["res://CLAUDE.md", "res://scripts/run_state.gd"]:
+	for written_in in [["res://docs/design-rules.md", SCALE_TABLE_RX, PARTY_RULES], ["res://scripts/run_state.gd", SCALE_RX, PARTY]]:
+		var path := String(written_in[0])
+		var rx := RegEx.new()
+		rx.compile(String(written_in[1]))
 		var flat := _flat(_doc(path).replace("#", " ").replace("*", ""))
 		var m := rx.search(flat)
 		ok(m != null, "§3: %s does not write the scale (no severity under …; 1 to …; … 5 from …)" % path)
@@ -309,7 +309,7 @@ func _s3_the_scale() -> Dictionary:
 		# THE PARTY STANDS BESIDE THE SCALE (IX §0.2): the definition names its party within the paragraph that states it.
 		var at := m.get_start()
 		var near := flat.substr(maxi(at - BESIDE, 0), 2 * BESIDE)
-		ok(near.contains(PARTY), "§0.2: %s does not name the reference party beside the scale — the party is part of the definition" % path)
+		ok(near.contains(String(written_in[2])), "§0.2: %s does not name the reference party beside the scale — the party is part of the definition" % path)
 	# THE CENTRES, WHERE A DOCUMENT STATES THEM: each grade's level cost, to a decimal (II §0.7 — a figure a text states is
 	# held against what decides it).
 	# RE-POINTED AT IZ §1: the centres the documents state are IZ's levels' costs (IZ-scale.tsv), as the cuts are.
@@ -320,11 +320,9 @@ func _s3_the_scale() -> Dictionary:
 			top = minf(top, float(iz_lv[L]))
 	centre[4] = top
 	var want_c: Array = centre.map(func(c): return "%.1f" % (100.0 * float(c)))
-	var crx := RegEx.new()
-	crx.compile("a grade of about ([0-9.]+), ([0-9.]+), ([0-9.]+), ([0-9.]+) and ([0-9.]+) or more")
 	var mrx := RegEx.new()
 	mrx.compile("about ([0-9.]+)% for a 1, ([0-9.]+)% for a 2, ([0-9.]+)% for a 3, ([0-9.]+)% for a 4 and ([0-9.]+)% or more for a 5")
-	for pair in [["res://CLAUDE.md", crx], ["res://docs/master.html", mrx]]:
+	for pair in [["res://docs/master.html", mrx]]:
 		var ft := _flat(_doc(String(pair[0])).replace("<b>", "").replace("</b>", "").replace("*", ""))
 		var cm: RegExMatch = (pair[1] as RegEx).search(ft)
 		ok(cm != null, "§3: %s does not state the grades' centres" % pair[0])
@@ -393,8 +391,14 @@ func _s3_the_scale() -> Dictionary:
 		if kit.is_empty() or int((kit[0] as Ability).cost) != 0:
 			dear.append(k)
 	ok(dear.is_empty(), "§3: a class's basic costs something under a severity-5 modifier that stops the drip — a kit Thin Air could zero: %s" % str(dear))
-	# THE RUNG BANDS ARE READ, NOT RE-SET, AND THE STATE FILE SAYS WHAT EACH HOLDS.
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
+	# THE RUNG BANDS ARE READ, NOT RE-SET, AND THE STATE FILE SAYS WHAT EACH GRADE HOLDS (the bands' holdings follow from it).
+	var per_sev := {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+	for id in mods:
+		var sv := int(_run.modifier_severity(String(id)))
+		if per_sev.has(sv):
+			per_sev[sv] = int(per_sev[sv]) + 1
+	var tally := "(grades: 1×%d, 2×%d, 3×%d, 4×%d, 5×%d)" % [per_sev[1], per_sev[2], per_sev[3], per_sev[4], per_sev[5]]
+	ok(_doc("res://docs/state.md").contains(tally), "§3: the state file's bargain deck line does not report what each grade holds '%s'" % tally)
 	for d in BANDS:
 		var def: Dictionary = _run.DIFFICULTIES[d]
 		ok(str(def["safe_band"]) == str(BANDS[d][0]) and str(def["gamble_band"]) == str(BANDS[d][1]),
@@ -407,7 +411,6 @@ func _s3_the_scale() -> Dictionary:
 				if s >= int(band[0]) and s <= int(band[1]):
 					n += 1
 			var says := "%s's %s band (%d–%d) holds %d" % [String(def["name"]), "safe" if k == 0 else "gamble", int(band[0]), int(band[1]), n]
-			ok(grades.contains(says), "§3: the state file's grades block does not report '%s'" % says)
 			ok(n >= 1, "§3: %s is empty — a band the rung deals from holds nothing" % says)
 	print("    CHECKED the scale in two files against the derivation, %d grades by arithmetic (%d free), the party, and %d bands" % [graded + free, free, 6])
 	print("    the grades the scale gives: none %d; 1 %d; 2 %d; 3 %d; 4 %d; 5 %d" % [counts[0], counts[1], counts[2], counts[3], counts[4], counts[5]])

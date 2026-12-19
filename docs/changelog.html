@@ -38,6 +38,12 @@ The sim's bot plays an event page by page through the same doors, by the policy 
 event never drawn, the demo driven page by page on the screen, the save round trip and a pre-engine save, returning events,
 counters, a fight from a choice and the event coming back after the win, the bot, and the player's files.</p>
 
+<h2>2026-12-18 &mdash; Fix twin-hunt-and-dormant: THE NAMEPLATE CHIP LIST IN THE MASTER DOCUMENT</h2>
+<p><b>Nothing in the game changed.</b> The Master Document's list of chips drawn on a nameplate named two dormant ones,
+Crushing Blows and Scent of Blood, that no longer exist: this branch removed the talent code behind them, which nothing had
+granted since the twelve trees went, and the chips went with it (the Rune seeds section of <code>docs/design-rules.md</code> records both). The sentence
+now lists only the chips the game can still draw, and the document's stamp is moved to today.</p>
+
 <h2>2026-12-17 &mdash; Refactor battle-resolve, part 2: THE CAST IN ELEVEN STAGES</h2>
 <p><b>Nothing in the game changed.</b> <code>_resolve</code>, the function every cast runs through, was nearly 3,900
 lines in one body. It is eleven stage functions now, in the order the cast already ran: the target checks and guard

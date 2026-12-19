@@ -124,6 +124,7 @@ func _run() -> void:
 	_deepest_bond_source()
 	await _live_deepest_bond()
 	await _live_twin_hunt()
+	await _live_twin_hunt_kill_hook_once()
 	_rename()
 	_retired_word()
 	_docs()
@@ -909,6 +910,53 @@ func _live_twin_hunt() -> void:
 		await process_frame
 
 
+func _live_twin_hunt_kill_hook_once() -> void:
+	# A KILL BY THE COMPANION'S BLOW RUNS THE KILL HOOK ONCE. `_companion_hit`
+	# books the death and calls `_on_enemy_death` itself, so Twin Hunt's own
+	# handler must not call it again. COUNTED THROUGH A HOOK THAT PAYS PER CALL:
+	# Bloodied Momentum adds 40 resource every time `_on_enemy_death` runs, so
+	# one kill pays 40 and a doubled hook pays 80. It is laid on a hero who is
+	# not the caster, so Twin Hunt's own cost cannot muddy the count.
+	var scene := await _spawn("beastmaster", ["raider", "raider"])
+	var bm := _hunter(scene)
+	if bm == null:
+		ok(false, "§3: Twin Hunt's kill hook — the Beastmaster spawned")
+		scene.queue_free()
+		return
+	await scene.call("_do_summon", bm, "ursus")
+	var pack: Array = scene.call("_beasts", bm)
+	var counter: BattleUnit = null
+	for h in scene.get("heroes"):
+		if not h.is_companion and h != bm:
+			counter = h
+			break
+	if pack.is_empty() or counter == null:
+		ok(false, "§3: Twin Hunt's kill hook — a companion and a second hero stand")
+		scene.queue_free()
+		return
+	# The hunter's own blow is ~40% of his Attack and cannot reach 150; the
+	# companion at 400 power cannot miss it (the §3 identity drive's ground).
+	(pack[0] as BattleUnit).companion_power = 400.0
+	var foe: BattleUnit = (scene.get("enemies") as Array)[0]
+	foe.max_hp = 150
+	foe.hp = 150
+	foe.armor = 0.0
+	foe.resists = {}
+	counter.bloodied_momentum_ranks = 1
+	counter.max_resource = 100000
+	counter.resource = 0
+	var free_before: int = bm.free_ability
+	await scene.call("_resolve", bm, Classes.draft_ability("Twin Hunt"), foe, "good")
+	ok(foe.dead and bm.free_ability == free_before + 1,
+		"§3: the COMPANION's blow made the kill (dead=%s, free %d -> %d)"
+			% [foe.dead, free_before, bm.free_ability])
+	ok(counter.resource == 40,
+		"§3: a Twin Hunt kill runs `_on_enemy_death` EXACTLY ONCE (Bloodied Momentum paid %d, 40 a call)"
+			% counter.resource)
+	scene.queue_free()
+	await process_frame
+
+
 # ---------- §4: the word ----------
 
 func _rename() -> void:
@@ -1138,9 +1186,10 @@ func _retired_word() -> void:
 		"§4b: master.html says hero or ally everywhere it is prose")
 	# THE RULE IS WRITTEN DOWN WHERE A FUTURE AUTHOR LOOKS FOR IT. A check with
 	# no stated rule behind it gets deleted the first time it is inconvenient.
-	ok(_src("res://CLAUDE.md").contains(
-		"\"PARTY\" IS RETIRED FROM PLAYER-FACING TEXT"),
-		"§4b: CLAUDE.md still carries the standing rule this check keeps")
+	# RE-POINTED AT docs/cleanup: the rule lives in docs/design-rules.md now.
+	ok(_src("res://docs/design-rules.md").contains(
+		"\"Party\" is retired from player-facing text"),
+		"§4b: docs/design-rules.md still carries the standing rule this check keeps")
 	ok(_src("res://docs/text-standard.html").contains(
 		"MUST NOT APPEAR IN ANY"),
 		"§4b: text-standard.html §4.9 still carries it too")
@@ -1210,20 +1259,11 @@ func _docs() -> void:
 	ok(draft_entry.contains("one screen"), "§5: ...and that it is one screen")
 	ok(draft_entry.contains("per hero"),
 		"§5: ...and that the no-return ledger is per hero")
-	var claude := _src("res://CLAUDE.md")
-	# RE-POINTED AT BATCH DF. THE OLD CHECK CANNOT PASS AND MUST NOT: CW §1 split
-	# this file into standing rules only and dropped every batch narrative with
-	# the rest, so "CLAUDE.md carries the batch block" now asserts the opposite
-	# of the architecture. WHAT REPLACED IT IS A RULE, and that is what is
-	# asserted here — the one line CW wrote to stop the blocks coming back. The
-	# batch's own narrative is asserted against the changelog below, on CD's `<h2>` pattern.
-	# (INVERTING to `not contains("BATCH BX")` was refused: a batch code is
-	# legitimately named in passing inside surviving rules — CLAUDE.md names
-	# BATCH BN twice and BATCH CE once that way — so the inverse would fail on
-	# an ordinary citation. Anchor on the rule, not on the absence.)
-	ok(claude.contains("DO NOT ADD A BATCH BLOCK TO THIS FILE"),
-		"§5: CLAUDE.md states the rule that replaced the batch block (CW §1)")
-	ok(claude.contains("draft_refused"),
+	# RE-POINTED AT docs/cleanup: the draft's standing rules live in
+	# docs/design-rules.md. RETIRED there: the check that CLAUDE.md stated CW §1's
+	# "no batch block" line, which policed the old file's wording.
+	var claude := _src("res://docs/design-rules.md")
+	ok(claude.contains("`draft_refused` is the per-hero, per-run no-return ledger"),
 		"§5: ...and names the per-member ledger as load-bearing")
 	# RE-POINTED AT THE ARCHIVE BY BATCH CX. The live changelog passed CW's 400 KB
 	# threshold, so CX cut it at the CN/CO boundary: Batch BX — with everything

@@ -6,7 +6,8 @@
 #        third zone's boss restoring through its card's own button and on a resume (C04), taking the mark (C05), and the end boss fought whole.
 #   §2   THE POOLED READING AND THE CAIRN's WEIGHT: the mean off the two arms, both arms kept, its error taking the covariance (C06); the rule
 #        beside the one it refines (C07); the Cairn at the pool's top and the four rows read off the pool (C08); the deck closed (C13).
-#   §3   THE CUT: the card law where a card is written and not in the archive (C09); what closed in the archive and gone from the rule file (C10).
+#   §3   THE CUT: the card law where a card is written and not in the archive (C09); what closed in the archive (C10). (What was gone from the
+#        old CLAUDE.md, and its pointers, were its wording; retired at the docs cleanup. The rules this gate pins now stand in `docs/design-rules.md`.)
 #   §4   THE TURNS: every row of the count carries its population (C11); the three runes' figures unmoved.
 #   §5   THE SPIRAL: every figure JD printed named, with whether it moved (C12).
 #
@@ -28,10 +29,10 @@ const AT_ONE := 2
 const REST := [0, 3]
 # THE ONE EQUALITY HERE, AND IT IS A TRIPWIRE (the deck is closed by ruling, the same pin `check_jc` and `check_jd` hold).
 const DECK_CLOSED_AT := 25
-const LADDER_HEAD := "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"
-const FALL_HEAD := "## STANDING RULE — A FALL STAYS INSIDE ITS FIGHT"
-const SHARPER := "THE SHARPER INSTRUMENT's REPLACES THE OTHER"
-const POOLED := "ARE POOLED — INVERSE-VARIANCE — NOT CHOSEN BETWEEN"
+const LADDER_HEAD := "### Two readings of one fact"
+const FALL_HEAD := "### A fall stays inside its fight"
+const SHARPER := "a sharper instrument's replaces the blunter"
+const POOLED := "are pooled inverse-variance"
 const LAW_HEAD := "<h3>4.9b THE WORKING RULES OF THE TWO WORDS"
 # EACH WORD THE MOVE MUST CARRY, THE STANDARD's OWN MARKUP IN IT: the two bullets the old §4.9 never held, the test, and the five reasons.
 const LAW := ["THE TEST IS NOT \"DOES THE COLLECTION REACH ONE\"", "A CARD WHOSE WORDS SAY <i>HERO</i> OFFERS ONLY THE HEROES",
@@ -256,15 +257,11 @@ func _draws(id: String, n: int) -> int:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each in the file it binds")
-	var rules := _doc("res://CLAUDE.md")
-	var fall := _flat(_block(rules, FALL_HEAD))
-	ok(fall.contains("THE BASE CLEARING HEAL PASSES HIM BY, AND EVERY RELIC THAT ADDS TO IT REACHES HIM"), "§0.1: the rule's sentence is not in its block")
-	ok(fall.contains("A FALL MUST COST THE SAME THING EVERY TIME"), "§0.1: the reason does not stand beside the rule")
-	ok(not fall.contains("AND SO DOES EVERY RELIC THAT ADDS TO IT"), "§0.1: the block still says the relics pass him by")
-	ok(fall.contains("ALL THREE ZONE BOSSES RESTORE, AND THE END BOSS IS FOUGHT WHOLE"), "§0.2: the ruling does not stand in the block")
-	ok(not fall.contains("the third zone's boss has no descent"), "§0.2: the block still carries him onto the end boss")
-	ok(fall.contains("a raise is the answer to a fall"), "§0.5: the block does not say why a hero raised draws no Cairn")
-	ok(fall.contains("A WEIGHT GATES FREQUENCY AND A REQUIREMENT GATES RELEVANCE. DO NOT GATE TWICE"), "§0.4: the weight's rule is not in the block")
+	var fall := _flat(_block(_doc("res://docs/design-rules.md"), FALL_HEAD))
+	ok(fall.contains("passes him by; every relic adding to it reaches him"), "§0.1: the rule's sentence is not in its block")
+	ok(fall.contains("All three zone bosses restore; the end boss is fought whole"), "§0.2: the ruling does not stand in the block")
+	ok(fall.contains("a hero raised inside the fight is not marked, is healed, and draws no Cairn"), "§0.5: the block does not say why a hero raised draws no Cairn")
+	ok(fall.contains("A weight gates frequency, a requirement gates relevance: do not gate twice"), "§0.4: the weight's rule is not in the block")
 	var instr := _doc("res://docs/instrument-rules.md")
 	ok(instr.contains("A RECON IS OWED WHEN THE GAME's CODE OR DATA MOVES"), "§7: the recon's rule is not in the instrument rules")
 	ok(instr.contains("THE POSITIONAL RE-RUN RE-DERIVES ALL 489 READS EVERY BATCH"), "§7: the positional rule is not in the instrument rules")
@@ -413,16 +410,12 @@ func _s2a_the_pooled_reading() -> void:
 	ok(cut > 12.0 and pooled < cut, "§2a: the pooled reading (%.3f) stands at or over the cut to 5 (%.3f), and no grade moves" % [pooled, cut])
 	ok(int(_run.MODIFIERS["ambushed"].get("severity", 0)) == 4, "§2a: Ambushed was re-graded")
 	ok(String(_run.MODIFIERS["ambushed"].get("graded", "")).contains("pooled"), "§2a: Ambushed's row does not name the pooled reading as its grade's")
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
-	var pooled_txt := "+%.3f" % mean
-	ok(grades.contains(pooled_txt), "§2a: the grades table does not carry the pooled figure (%s)" % pooled_txt)
-	ok(grades.contains("+12.02 ± 1.20") and grades.contains("+12.34 ± 1.46"), "§2a: the grades table does not keep both arms beside it")
-	var ladder := _flat(_block(_doc("res://CLAUDE.md"), LADDER_HEAD))
+	var ladder := _flat(_block(_doc("res://docs/design-rules.md"), LADDER_HEAD))
 	var sharper := ladder.find(SHARPER)
 	var pool := ladder.find(POOLED)
 	ok(sharper >= 0, "§2a: the rule it refines is gone: a refinement, not a replacement")
 	ok(pool > sharper and pool - sharper < 1600, "§2a: the pooling rule does not stand beside the rule it refines (%d, %d)" % [sharper, pool])
-	ok(ladder.contains("ITS ERROR TAKES THE COVARIANCE WHERE THE ARMS SHARE SEEDS"), "§2a: the rule does not say what the error takes")
+	ok(ladder.contains("where such a tie decides a grade the covariance is computed before the grade is written"), "§2a: the rule does not say what the error takes")
 
 
 func _s2b_the_cairn() -> void:
@@ -470,7 +463,6 @@ func _s2b_the_cairn() -> void:
 
 func _s3_the_cut() -> void:
 	print("\n§3 — the law where a card is written, the history in the archive, the rule file lighter")
-	var rules := _doc("res://CLAUDE.md")
 	var std := _doc("res://docs/text-standard.html")
 	var arch := _doc("res://DoD-archive/state-archive.md")
 	var at := std.find(LAW_HEAD)
@@ -480,13 +472,9 @@ func _s3_the_cut() -> void:
 		ok(law.contains(String(n)), "§3: the card law's '%s' is not where a card is written" % String(n).left(46))
 		# ON THE ABSENCE, BESIDE THE ARM ABOVE: the law did not go to the archive with its history, which a card's author never opens.
 		ok(not arch.contains(String(n)), "§3: the card law's '%s' stands in the archive" % String(n).left(46))
-		ok(not rules.contains(String(n)), "§3: the card law's '%s' still stands in the rule file" % String(n).left(46))
-	ok(rules.contains("HERO AND ALLY ARE THE ONLY TWO WORDS, AND THAT LAW IS THE STANDARD's §4.9"), "§3: the required read does not say where the law went")
-	ok(rules.contains("**`docs/instrument-rules.md`**,\n  **`docs/combat-rules.md`**") or rules.contains("`docs/design-notes.md`, `docs/text-standard.html`"), "§3: the text standard is not on the must-stay-selected list")
 	for h in ["## HERO AND ALLY ARE THE ONLY TWO WORDS", "## THE ALLY/HERO THREAD IS CLOSED", "## ~~THE UNIT OF A HERO/ALLY RULING IS THE CLAUSE~~",
 			"### ~~THE VAULT'S EXIT IS THE POOLS~~", "## ~~WHAT MAKES A ROW-8 NODE, AND BH'S FIFTEEN POINTS~~", "### ~~WHERE THE RETIRED RULE ITSELF IS KEPT~~"]:
 		var at_head: String = "\n" + String(h)
-		ok(not rules.contains(at_head), "§3: '%s' still stands in the rule file" % String(h).left(50))
 		ok(arch.contains(at_head), "§3: '%s' was cut and the archive did not take it" % String(h).left(50))
 	ok(arch.contains("**A BATCH THAT FINDS\nNOTHING TO WIDEN HAS STILL MEASURED SOMETHING**"), "§3: the thread was not archived byte for byte")
 

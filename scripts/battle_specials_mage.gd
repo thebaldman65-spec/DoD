@@ -1065,7 +1065,6 @@ func _special_wildfire(attacker: BattleUnit, ab: Ability, target: BattleUnit, gr
 		var wf_raw := 0.18 * wf_spent * attacker.attack * mult \
 			* randf_range(0.9, 1.1)
 		wf_raw = _special_raw(attacker, ab, foe, wf_raw, wf_burn)  # LI — the shared door (`_special_raw`): the door's terms, as a strike is paid them (no crit)
-		# Avatar of Flame burns through fire resistance here too, at the shared door.
 		var wf_res := _blow_resist(attacker, foe, "fire")
 		wf_raw *= 1.0 - wf_res
 		var wf_final := maxi(int(round(wf_raw \

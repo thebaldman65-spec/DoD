@@ -1,10 +1,10 @@
 # BATCH JC — THE DECK CLOSED, THE QUEUE REOPENED.
 #
 #   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the deck closed at its size (a ruling, so this one count is an equality, the
-#        tripwire's shape) and its grades read off their readings; capacity's rule standing with the no-fourth-grade rule and the scale
-#        (C02); the divisor where the census's practice stands (C03); a tie named, never resolved upward, in the tie block, and Ambushed
-#        still a 4 (C04); the two rules for a brief that grades (`docs/ways-of-working.md`); the standing word among the batch-conduct
-#        rules and not in the ladder block (C10b); Warden's gamble pool on the watch list.
+#        tripwire's shape; the rule in `docs/design-rules.md`'s Difficulty block) and its grades read off their readings; a tie named,
+#        never resolved upward, in the tie block, and Ambushed still a 4 (C04); the two rules for a brief that grades
+#        (`docs/ways-of-working.md`); Warden's gamble pool on the watch list. (C02, C03 and C10b pinned the old CLAUDE.md's wording;
+#        retired at the docs cleanup, the archived copy in `DoD-archive/` keeps it.)
 #   §1   THE RETIRED TARGET: no living document states it (C01), and the design notes keep it. The sweep prints what it read.
 #   §2a  OUTPACED: the card's words, and none of the three texts that state it says the game has the unit it does not have (C05).
 #   §2b  THE SEATS: the glossary's line through the glossary's door (C06), and DRIVEN from a hero's own turn, because the line is true of a
@@ -26,10 +26,9 @@ extends SceneTree
 const Gate = preload("res://gate_fixture.gd")
 
 # THE ONE EQUALITY HERE, AND IT IS A TRIPWIRE: the deck is closed by ruling, so a card arriving or leaving is the event. If this
-# reds, the ground moved: re-read the ruling in `CLAUDE.md`'s ladder block before re-pointing it.
+# reds, the ground moved: re-read the ruling in `docs/design-rules.md`'s Difficulty block before re-pointing it.
 const DECK_CLOSED_AT := 25
-const LADDER_HEAD := "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"
-const CONDUCT_HEAD := "## Working agreement"
+const LADDER_HEAD := "## Difficulty"
 const FLAG := "opening_burst"
 const PLACES := ["in the fight", "at the fight's end", "between fights", "on the map", "in the save", "in the readout", "on the screens"]
 
@@ -127,25 +126,11 @@ func _tsv(path: String, need: Array) -> Array:
 # ── §0 — THE RULINGS ─────────────────────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each in the file it binds")
-	var cl := _doc("res://CLAUDE.md")
-	var ladder := _block(cl, LADDER_HEAD)
+	var ladder := _block(_doc("res://docs/design-rules.md"), LADDER_HEAD)
 	ok(ladder.length() > 1000, "§0: the ladder block is not where this gate looks (%d chars)" % ladder.length())
 	var deck: Dictionary = _run.MODIFIERS
 	ok(deck.size() == DECK_CLOSED_AT, "§0: the deck holds %d, and it is closed at %d: the ground moved, re-read the ruling" % [deck.size(), DECK_CLOSED_AT])
-	ok(ladder.contains("THE DECK IS CLOSED AT TWENTY-FIVE"), "§0: the ladder block does not close the deck")
-	ok(ladder.contains("A GRADE IS FOUND AFTER A MECHANIC IS BUILT"), "§0: the ladder block does not say a grade is found after a card is built")
-	# C02: WHY THE HIGH GRADES ARE WHERE THEY ARE STANDS WITH WHAT IT EXPLAINS, AND THE SENTENCE IT CORRECTS STANDS NOWHERE LIVING.
-	ok(ladder.contains("THE HIGH GRADES BELONG TO RULES THAT TAKE AWAY WHAT THE PARTY ABSORBS WITH"), "§0: capacity's rule does not stand in the ladder block")
-	ok(ladder.contains("NO FOURTH-GRADE CARD STANDS ON THE TURN ORDER, BREAK OR A BARRIER"), "§0: the no-fourth-grade rule does not stand in the ladder block")
-	ok(ladder.contains("A MODIFIER's SEVERITY IS WHAT IT COSTS THE REFERENCE PARTY's HEALTH"), "§0: the grade scale does not stand in the ladder block")
-	var old := "rate tweaks top out" + " near 3"
-	ok(not cl.contains(old) and not _doc("res://docs/state.md").contains(old), "§0: the sentence capacity's rule corrects stands beside it")
-	# C03: THE DIVISOR, IN THE BULLET THAT HOLDS THE CENSUS's PRACTICE.
-	var census_at := ladder.find("A NEW MODIFIER NAMES THE TWO SIDES' SHARES")
-	var census := ladder.substr(census_at, ladder.find("\n·", census_at + 10) - census_at) if census_at >= 0 else ""
-	ok(_flat(census).contains("A CENSUS PRICES THE GROSS, AND THE COST IS THE GROSS AFTER THE PARTY's HEALING"), "§0: the census's practice stands without its divisor")
-	ok(_flat(census).contains("READ THE GROSS ON THE POPULATION THE CARD ACTS ON"), "§0: the census's practice does not name the population to read the gross on")
-	ok(_flat(census).contains("AGAINST WHAT THAT CAPACITY ABSORBS"), "§0: the census's practice does not check a multiplier on a capacity")
+	ok(ladder.contains("The deck is closed at twenty-five"), "§0: the ladder block does not close the deck")
 	# C04: THE TIE IS NAMED, NEVER RESOLVED UPWARD, IN THE BLOCK THAT HOLDS THE TIE; AND AMBUSHED's GRADE READS OFF ITS READING.
 	var rules := _doc("res://docs/instrument-rules.md")
 	var tie := _block(rules, "## STANDING RULE — A CUT INSIDE TWO STANDARD ERRORS IS NOT A MEASUREMENT")
@@ -167,15 +152,8 @@ func _s0_the_rulings() -> void:
 	var wow := _flat(_doc("res://docs/ways-of-working.md"))
 	ok(wow.contains("A BRIEF THAT GRADES A MODIFIER NAMES BOTH POPULATIONS"), "§0: a brief is not told to name both populations")
 	ok(wow.contains("MAY ALLOW A CURVE WHERE A CUT IS SUSPECTED"), "§0: a brief is not told it may allow a curve")
-	# C10b: THE STANDING WORD IS A RULE OF THE PROJECT, NOT OF THE DECK.
-	var conduct := _block(cl, CONDUCT_HEAD)
-	ok(conduct.length() > 1000, "§0: the batch-conduct block is not where this gate looks")
-	ok(conduct.contains("DO NOT ASK. DECIDE, AND SAY WHAT YOU DECIDED"), "§0: the standing word is not among the batch-conduct rules")
-	ok(not ladder.contains("DO NOT ASK. DECIDE"), "§0: the standing word stands in the ladder block, and it governs every batch")
-	ok(conduct.contains("NEEDS A RULING") and conduct.contains("Nothing waits on a reply"), "§0: the standing word lost the half that says where a designer's choice goes")
-	var state := _doc("res://docs/state.md") + _doc("res://DoD-archive/state-archive.md")
-	ok(state.contains("WARDEN's GAMBLE POOL"), "§0: Warden's gamble pool is on no watch list")
-	print("    CHECKED the deck at %d; the three rules in one block; the divisor; the tie; Ambushed %.2f under %.2f; the two brief rules; the word" % [deck.size(), reading, cut_5])
+	ok(_doc("res://docs/state.md").contains("Warden's gamble pool"), "§0: Warden's gamble pool is on no watch list")
+	print("    CHECKED the deck at %d; the tie; Ambushed %.2f under %.2f; the two brief rules" % [deck.size(), reading, cut_5])
 
 
 # ── §1 — THE RETIRED TARGET ──────────────────────────────────────────────────
@@ -183,7 +161,7 @@ func _s1_the_retired_target() -> void:
 	print("\n§1 — the target is retired from every living document, and kept in the record")
 	var spaced := " / ".join(["5", "5", "5", "4", "4"])
 	var tight := "/".join(["5", "5", "5", "4", "4"])
-	var files := ["res://CLAUDE.md", "res://README.md", "res://docs/state.md", "res://docs/master.html", "res://docs/instrument-rules.md",
+	var files := ["res://CLAUDE.md", "res://README.md", "res://docs/state.md", "res://docs/design-rules.md", "res://docs/master.html", "res://docs/instrument-rules.md",
 		"res://docs/combat-rules.md", "res://docs/ways-of-working.md", "res://docs/text-standard.html", "res://data/glossary.json"]
 	# BATCH LR: the battle script's ten upper parts are read inside `battle.gd`'s text (the source door), so they are not
 	# listed apart — each would read empty, and the sweep would count it unread.
@@ -370,7 +348,6 @@ func _s4_the_fallen_hero() -> void:
 	ok(unasked.is_empty(), "§4: the doors table asks nothing of %s" % str(unasked))
 	# C10: EVERY THING THE RULING PRICES IS READ OFF THE RECORD ITS ROW NAMES, NOT OFF A BRIEF.
 	var seven := _tsv("res://docs/reports/JC-fallen-seven.tsv", ["thing", "kind", "record", "record_block", "what_it_is", "what_it_needs_the_ruling_to_say", "what_it_cannot_be_decided_without"])
-	var live := _doc("res://docs/state.md")
 	var kept := _doc("res://DoD-archive/state-archive.md")
 	var not_recorded: Array = []
 	var kinds := {}
@@ -381,7 +358,7 @@ func _s4_the_fallen_hero() -> void:
 		var held := false
 		# EVERY BLOCK OF THAT NAME, NOT THE FIRST (JH's recon 1): the archive takes the newest cut first, so a batch that
 		# archives an item of the same block stands its copy above the one the record is in, as JH's crest items did above JE's.
-		for hay in [live, kept]:
+		for hay in [kept]:
 			for b in _blocks(hay, String(r["record_block"])):
 				if String(b).findn(word) >= 0 and String(b).findn("stays down") >= 0:
 					held = true
@@ -389,7 +366,7 @@ func _s4_the_fallen_hero() -> void:
 			not_recorded.append(String(r["thing"]))
 	ok(not_recorded.is_empty(), "§4: %d rows stand on no record that names both them and the ruling: %s" % [not_recorded.size(), str(not_recorded)])
 	var line := "it prices three crest runes, two relics, an event and the map's Revive Potion"
-	ok(_flat(live + kept).contains(line), "§4: the record no longer says what the ruling prices")
+	ok(_flat(kept).contains(line), "§4: the record no longer says what the ruling prices")
 	ok(kinds == {"crest rune": 3, "relic": 2, "event": 1, "item": 1}, "§4: the rows hold %s, and the record says three, two, one and one" % str(kinds))
 	# C11: A FIGURE WITH NO POPULATION AND NO FIDELITY IS NOT A FIGURE.
 	var rate := _tsv("res://docs/reports/JC-fallen-rate.tsv", ["population", "rung", "kind", "runs", "fights", "falls", "falls_a_fight", "fidelity"])

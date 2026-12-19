@@ -1103,9 +1103,10 @@ func _s4_chips_and_broken() -> void:
 		"§4a: Frostbite and Frostbind wear one tag")
 	ok(not (counters.get("bleed", []) as Array).has(_stem(String(info["blight"][1]))),
 		"§4a: Blighted's tag is Bleed's counter's letters")
-	# The re-tagged: HU's fourteen and HV's nine (the rarer of each pair that differed only in case).
+	# The re-tagged: HU's fourteen and HV's nine (the rarer of each pair that differed only in case). Scent of Blood's
+	# `scent` left the walk with its status entry at fix/twin-hunt-and-dormant (`docs/design-rules.md`, Rune seeds): nothing wrote it.
 	var fresh: Array = ["frostbind", "blight", "cripple", "faith", "blood_price", "covering_guard", "caught",
-		"retaliate", "rally_heal", "spirit_heal", "scent", "unslaked", "anvil", "deathwish",
+		"retaliate", "rally_heal", "spirit_heal", "unslaked", "anvil", "deathwish",
 		"bear_brunt", "bulwark_line", "bestial", "discipline", "downwind", "feigned_guard", "stalking_horse",
 		"snare_line", "threshold_lock"]
 	var reserved := ""
@@ -1224,9 +1225,9 @@ func _counter_families() -> Dictionary:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the ruling recorded where the rules live")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("A METER STATE IS NOT A CONJUNCTION HALF"),
-		"§5: CLAUDE.md does not record that a meter state is not a conjunction half")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("### A meter state is not a conjunction half") and cm.contains("Broken and Bleed are meters, not conjunction halves"),
+		"§5: docs/design-rules.md does not record that a meter state is not a conjunction half")
 
 
 # ── §9 — THE PLAYER'S FILES ────────────────────────────────────────────────

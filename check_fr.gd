@@ -4,7 +4,7 @@
 #   §2  NO SECOND COPY — the file's own preamble rule, mechanically
 #   §3  NO DEAD POINTERS — every repo path it names resolves
 #   §4  THE CONFLICT TABLE names real files, and covers what FQ measured
-#   §5  IT STAYS THE SMALLEST OF THE THREE RULE FILES, AND HOLDS NO HISTORY
+#   §5  IT HOLDS NO HISTORY (the size comparison retired, docs cleanup 18 Dec)
 #   §6  THE GATE AND THE FILE CANNOT DRIFT APART, AND §2/§3 ARE NOT VACUOUS
 #
 # ── WHY THIS GATE EXISTS ────────────────────────────────────────────────────
@@ -36,8 +36,7 @@
 # **SO IT ASSERTS THE TWO RULES THAT HAVE ARTEFACTS, AND THE FILE'S OWN
 # HOUSEKEEPING RULES, AND SAYS SO.** The branch rule has a git ref and a
 # CLAUDE.md pointer. The *no second copy* rule is a string comparison against
-# the two files it names. The pointers are paths. The size rule is three
-# `FileAccess` calls. Everything else is prose about people and is left alone.
+# the two files it names. The pointers are paths. Everything else is prose about people and is left alone.
 #
 # ── AND §1 IS TWO FACTS, NOT THEIR CONJUNCTION ──────────────────────────────
 # The rule says the branch is *cut from the commit that carries the profile
@@ -100,12 +99,38 @@ func _initialize() -> void:
 # line in `packed-refs`. **A check that looked only in `refs/heads` would read
 # ABSENT on any clone that had never checked the branch out** — a false red
 # that a later batch would "fix" by deleting the arm.
+#
+# AND A WORKTREE KEEPS THEM ELSEWHERE (BATTERY TIERS, 19 Dec). Every branch runs in its own git worktree, whose `.git`
+# is a FILE — `gitdir: <path>` — naming its own folder (HEAD lives there) inside the main repository's `.git`, which
+# holds the refs (its path is in that folder's `commondir`). A lane cloned from a worktree carries the same file.
+# Read only as a folder, every worktree battery read "no .git here" and "no such ref": a false red in the one place
+# the branch rule says all work happens.
+func _git_dir() -> String:
+	var dot := ProjectSettings.globalize_path("res://.git")
+	if DirAccess.dir_exists_absolute(dot):
+		return dot
+	var ptr := FileAccess.get_file_as_string(dot).strip_edges()
+	if not ptr.begins_with("gitdir:"):
+		return dot
+	var d := ptr.substr(7).strip_edges()
+	return d if d.is_absolute_path() else ProjectSettings.globalize_path("res://").path_join(d).simplify_path()
+
+
+func _common_dir() -> String:
+	var g := _git_dir()
+	var c := FileAccess.get_file_as_string(g.path_join("commondir")).strip_edges()
+	if c == "":
+		return g
+	return c if c.is_absolute_path() else g.path_join(c).simplify_path()
+
+
 func _ref_exists(branch: String) -> bool:
-	if FileAccess.file_exists("res://.git/refs/heads/%s" % branch):
+	var common := _common_dir()
+	if FileAccess.file_exists(common.path_join("refs/heads/%s" % branch)):
 		return true
-	if FileAccess.file_exists("res://.git/refs/remotes/origin/%s" % branch):
+	if FileAccess.file_exists(common.path_join("refs/remotes/origin/%s" % branch)):
 		return true
-	var packed := preload("res://battle_source.gd").get_file_as_string("res://.git/packed-refs")
+	var packed := FileAccess.get_file_as_string(common.path_join("packed-refs"))
 	return packed.contains("refs/heads/%s" % branch) \
 		or packed.contains("refs/remotes/origin/%s" % branch)
 
@@ -128,7 +153,7 @@ func _s1_the_branch(wow: String) -> void:
 
 	# THE REPO IS THE AUTHORITY. A rule naming a branch nobody cut is a rule
 	# that has already failed, and this is the arm FQ said did not exist.
-	ok(FileAccess.file_exists("res://.git/HEAD"),
+	ok(FileAccess.file_exists(_git_dir().path_join("HEAD")),
 		"§1: no .git here, so the branch arm below cannot mean anything")
 	ok(_ref_exists(branch),
 		"§1: ways-of-working.md names `%s` and no such ref exists in this repo" % branch)
@@ -143,13 +168,11 @@ func _s1_the_branch(wow: String) -> void:
 	ok(prof.contains("refusal_message"),
 		"§1: ...and neither is the refusal it reports to the player")
 
-	# CLAUDE.md POINTS HERE AND DOES NOT RESTATE. Both directions, because a
-	# pointer that has lost its target and a rule that grew a second copy are
-	# different faults and neither is visible from the other side.
+	# CLAUDE.md POINTS HERE (its index row).
 	ok(cm.contains("docs/ways-of-working.md"),
 		"§1: CLAUDE.md no longer points at ways-of-working.md at all")
-	ok(not cm.contains("`%s`" % branch),
-		"§1: CLAUDE.md now names `%s` itself — that is the second copy the rule forbids" % branch)
+	# DOCS CLEANUP (18 Dec) — the "CLAUDE.md does not name the branch" arm is
+	# retired: the new CLAUDE.md states the git and branch rules itself.
 	print("  §1: branch `%s` — ref present: %s" % [branch, str(_ref_exists(branch))])
 
 
@@ -256,33 +279,19 @@ func _s4_the_conflict_table(wow: String) -> void:
 		"§4: the conflict table's own heading is gone, so §4 is asserting on nothing")
 
 
-# ── §5 — SMALL, AND NO HISTORY ──────────────────────────────────────────────
+# ── §5 — NO HISTORY ────────────────────────────────────────────────────
 #
 # *KEEP IT SMALL AND KEEP IT STABLE. It has no batch blocks, no measurements
 # that go stale and no history.*
-#
-# THE SIZE BAR IS DERIVED, NOT INVENTED. No byte figure is pinned anywhere here.
-# The file's own claim is that it is a file of its own and not a seam of
-# `CLAUDE.md` (*a third file* until JT §1 struck the count), so the bar is its
-# two FL neighbours: it must stay the smallest of the
-# three. That is the rule's own words made measurable, and it moves when they do.
 #
 # **IT DOES NOT ASSERT "no measurements".** The file carries several today —
 # twelve to fourteen batches, fifty red targets, forty runes — and an arm
 # forbidding numbers would red on the file as written. What is checkable is the
 # BATCH BLOCK, which is the shape `state.md` and the changelog own.
 func _s5_small_and_no_history(wow: String) -> void:
-	var n_wow := FileAccess.get_file_as_bytes(WOW).size()
-	var n_cm := FileAccess.get_file_as_bytes(CM).size()
-	var n_ir := FileAccess.get_file_as_bytes(IR).size()
-	# GR §2's reference is printed beside the other two and is not in the
-	# comparison: this file's claim is about its two neighbours from FL, and the
-	# third is printed so its size is read every battery rather than carried.
-	var n_cr := FileAccess.get_file_as_bytes(CR).size()
-	print("  §5: ways-of-working %d B, CLAUDE.md %d B, instrument-rules %d B, combat-rules %d B" % [
-		n_wow, n_cm, n_ir, n_cr])
-	ok(n_wow < n_cm and n_wow < n_ir,
-		"§5: ways-of-working.md is no longer the smallest of the three rule files")
+	# DOCS CLEANUP (18 Dec) — the size comparison ("the smallest of the three
+	# rule files") is retired with the rest of the size machinery; the no-history
+	# half stands.
 	var rx := RegEx.new()
 	rx.compile("(?m)^#{1,4} +BATCH [A-Z]{1,2}\\b")
 	ok(rx.search(wow) == null,

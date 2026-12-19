@@ -21,7 +21,7 @@
 #        it pay; an enemy's ability is usable only at its effective price.
 #   §4   THE 34 SITES NAME THEIR PICK: each of IM's census sites that named its pick in no FAIL line, or in some, holds
 #        the string that names it and every FAIL line about the pick carries it.
-#   §0   §0.7's note recorded with its row; the merchant's rule in `CLAUDE.md`.
+#   §0   §0.7's note recorded with its row; the merchant's rule in `docs/design-rules.md`.
 #   §9   The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** §1 measures the offer and drives each door on a board this gate lays out;
@@ -801,13 +801,12 @@ func _s4_the_picks_named() -> void:
 func _s0_rulings() -> void:
 	print("\n§0 — §0.7's note and the merchant's rule, recorded")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var note := "## STANDING RULE — A DRIVE IS A PROOF OF THE PREDICATE ONLY WHEN THE PREDICATE CHOOSES WHAT IT DRIVES (Batch IN §0.7"
 	ok(ir.count(note) == 1, "§0.7: `docs/instrument-rules.md` heads the note %d times, want once" % ir.count(note))
-	# Its index row in `CLAUDE.md` is `check_hx` §1a's to hold: a needle on an index row is satisfied by the index alone
-	# (`check_ff` §4), so this gate pins the rule where it lives.
-	ok(cm.count("THE MERCHANT IS THE REWARD OF A RUNG's MILDEST DEALT SEVERITY") >= 1,
-		"§2: `CLAUDE.md` does not state the merchant's rule")
+	# The merchant's rule, pinned where it lives (`docs/design-rules.md`).
+	ok(cm.count("The merchant is the reward of a rung's MILDEST DEALT severity") >= 1,
+		"§2: `docs/design-rules.md` does not state the merchant's rule")
 
 
 # ── §9 — THE PLAYER's FILES ─────────────────────────────────────────────────

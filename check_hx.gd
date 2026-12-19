@@ -1,21 +1,19 @@
 # BATCH HX — THE CHECKS A REFERENCE IS HELD BY, AND THE BIGGER FILE.
 #
-#   §1a RESIDENCY, BOTH WAYS, FOR EACH INDEX — every block of a reference has
-#       its row in `CLAUDE.md`, and every row names exactly one block. DERIVED
-#       FROM THE FILES: the rows are parsed out of the two tables and the blocks
-#       out of the two references, so a block written into a reference without
-#       its row, or a row whose block was deleted, reds with no list to keep.
+#   §1a RETIRED AT THE DOCS CLEANUP (18 Dec) — it held each reference's index rows
+#       in the old `CLAUDE.md`; the new file indexes files, not rules, and the old
+#       one is archived in DoD-archive/.
 #   §1b NO RULE TEXT STANDS IN TWO RULE FILES, CASE SET ASIDE — a run of twelve
-#       words shared by any two of the four rule files, and a rule statement (a
+#       words shared by any two of the five rule files, and a rule statement (a
 #       heading or a bold lead) standing as a statement in a second file.
-#   §1c A REFERENCE'S SUBJECT IS NOT WRITTEN BACK INTO `CLAUDE.md` — the file's
-#       blocks are a KNOWN population, so a new block reds until its author has
-#       said which file it belongs in, and a known block that is gone is a
-#       notice; the two written back after the seam moved to the reference at
-#       HY §4, by ruling (`WRITTEN_BACK` names any that are left).
+#   §1c NO RULE IS WRITTEN BACK INTO `CLAUDE.md` — the file's blocks are a
+#       KNOWN population (since the docs cleanup, its five how-to-work blocks),
+#       so a new block reds until its author has said which file it belongs in,
+#       and a known block that is gone is a notice.
 #   §1d THE RULE FILES' NAMES RESOLVE — every backticked file, function,
-#       constant and identifier in the four rule files (the two references since
-#       HX; `CLAUDE.md` and the ways of working since IU §1b) is found in the tree,
+#       constant and identifier in the five rule files (the two references since
+#       HX; `CLAUDE.md` and the ways of working since IU §1b; `docs/design-rules.md`
+#       since the docs cleanup) is found in the tree,
 #       or read here; (a) and found OUTSIDE an instrument's needle, or named here
 #       with what the sentence does with it; (b) a constant's value written beside
 #       its name is the value the script declares; (c) THE CEILING — the mentions
@@ -24,7 +22,7 @@
 #       reaches it through that name, and no section stands in both halves.
 #   §3  THE TWO RULES EVERY BRIEF WROTE BY HAND STAND IN THE INSTRUMENT RULES,
 #       each with its row, and neither is written into `CLAUDE.md`.
-#   §5  THE RULINGS, WHERE A FUTURE SESSION READS THEM.
+#   §5  THE RULINGS, WHERE A FUTURE SESSION READS THEM (`docs/design-rules.md`).
 #
 # ── WHY THIS GATE EXISTS ────────────────────────────────────────────────────
 # HV §3e re-read both references from the commit that made each to HEAD and
@@ -69,22 +67,11 @@ const Gate = preload("res://gate_fixture.gd")
 
 var _g := Gate.new()
 
-# The two indexes open on their own words (`check_ff` reads the same two).
-const INDEX_OPEN := "**WHAT IS OVER THERE**"
-const COMBAT_INDEX_OPEN := "**WHAT IS IN THE COMBAT RULES**"
-
 # §1b — THE SHARED RUNS STANDING TODAY, NAMED AND LEFT. Each is the pair of files
 # and the run's opening words as §1b prints them. A run not on this list reds; a
 # run on it that has gone is a notice (delete the line).
 const KNOWN_SHARED := [
-	"CLAUDE.md ~ instrument-rules.md: the rules about how a fight resolves and",  # seam prose: both sides say where combat law went (GR §2)
-	"CLAUDE.md ~ instrument-rules.md: the seam is what a rule binds not",  # the seam rule, stated by both sides of it since EF §2
-	"CLAUDE.md ~ instrument-rules.md: the fix is never the exemption an exemption",  # RULE TEXT IN TWO FILES: EV §5's mirror (DT), also in CLAUDE.md's DR §2 traps
-	"CLAUDE.md ~ instrument-rules.md: before writing a comment that names a banned",  # RULE TEXT IN TWO FILES: the same passage
-	"CLAUDE.md ~ instrument-rules.md: a sim that read the player's ledger would",  # RULE TEXT IN TWO FILES: RunSim calls Profile nowhere (the talent handoff and the sim bullet)
-	"CLAUDE.md ~ combat-rules.md: the crit roll a multi hit's charges the",  # seam prose: the combat pointer's scope, stated by both sides (GR §2)
-	"CLAUDE.md ~ combat-rules.md: the damage door and the attribution frame the",  # seam prose: the same scope
-	"CLAUDE.md ~ combat-rules.md: that is also about a card a rune",  # the tiebreak, stated by both sides of the subject seam
+	"instrument-rules.md ~ design-rules.md: before writing a comment that names a banned",  # RULE TEXT IN TWO FILES: EV §5's mirror (DT), also in design-rules' DR §2 entry (was CLAUDE.md's)
 	"instrument-rules.md ~ combat-rules.md: rules the file a batch is required to",  # each reference's own opening, of itself
 	"instrument-rules.md ~ combat-rules.md: a rule that belongs to two subjects stays",  # the tiebreak, in both references' preambles
 	"instrument-rules.md ~ combat-rules.md: when a rule moves back or across the",  # each reference of itself: its pins move with its rules
@@ -93,142 +80,20 @@ const KNOWN_SHARED := [
 
 # §1b — THE RULE STATEMENTS STANDING IN TWO FILES TODAY, NAMED AND LEFT.
 const KNOWN_STATEMENTS := [
-	"CLAUDE.md ~ instrument-rules.md: never preload a script that names an autoload",  # RULE IN TWO FILES (HV §3e): CT's block here, a trap there
-	"CLAUDE.md ~ instrument-rules.md: the seam is what a rule binds, not what it is about",  # the seam rule, stated by both sides of it
-	"CLAUDE.md ~ instrument-rules.md: every one of these cost a batch something",  # THE TRAPS' preamble, copied into both halves at EF §2
-	"CLAUDE.md ~ ways-of-working.md: how a batch comes to exist",  # the map's pointer at that file, and that file's own opening
 	"instrument-rules.md ~ combat-rules.md: when a rule moves back or across, the pin moves with it in the same batch",  # each reference of itself
 	"instrument-rules.md ~ combat-rules.md: this file is under the same ceiling procedure as claude.md and has no stated ceiling",  # each reference of itself
 ]
 
-# §1c — EVERY BLOCK OF `CLAUDE.md`, BY ITS HEADING'S RULE TEXT (the trailing
-# provenance parenthesis off, a wrapped heading joined). **II §4 moved two out** — CP §3's literal-digit baseline and
-# EK's inertness claim, the archive practice's first pass — and their lines left with them. **IJ §0.2 struck four to a
-# line each** (the designer's ruling: a closed block no reference holds is struck to a line naming what closed it and
-# which report holds the record). **JE §3 took the four struck lines and the two words' two blocks out**, the law to `docs/text-standard.html` §4.9b and the rest to the archive.
-# **JH §3 took three more**, their live rules to the text standard's §4.5a, §4.13 and §4.14, the blocks to the archive.
+# §1c — EVERY BLOCK OF `CLAUDE.md`, BY ITS HEADING'S TEXT. DOCS CLEANUP (18 Dec): the file was rewritten as a short
+# how-to-work file (git, the battery, working rules, the art agents, an index); the old file's ~110 blocks are archived
+# in DoD-archive/ and every standing game rule moved to `docs/design-rules.md`. A new block here reds until its author
+# has said which file it belongs in — a game rule goes to `docs/design-rules.md`, not here.
 const KNOWN_BLOCKS := [
-	"WHAT THIS FILE IS, AND WHAT IT IS NOT",
-	"THE INSTRUMENT RULES LIVE IN `docs/instrument-rules.md`",
-	"THE COMBAT RULES LIVE IN `docs/combat-rules.md`",
-	"Working agreement",
-	"EVERY BATCH WRITES ITS REPORT INTO THE REPO",
-	"THIS FILE IS MEASURED IN KiB, AND THE CEILING IS 580 KiB",
-	"Repo weight and the knowledge-base sync",
-	"The skill check — FOUR CASES, AND THE BAR IS PARAMETERIC",
-	"THE RULE EVERY PROFILE IS AUTHORED TO",
-	"WHERE THE CHECK COMES OFF",
-	"NEVER `preload` A SCRIPT THAT NAMES AN AUTOLOAD",
-	"THE POUCH IS SLOT-LIMITED",
-	"ITEM EFFECTS ARE PERCENTAGES OR SCALE WITH RUN DEPTH",
-	"VERIFY THE BRIEF AGAINST THE REPO BEFORE IMPLEMENTING IT",
-	"AND A PRECEDENT IS A CLAIM, SO A PRECEDENT GETS CHECKED",
-	"THE SHARPSHOOTER'S BASIC IS A SEQUENCE",
-	"REMOVING A SKILL CHECK MAKES ITS PERFECT-ONLY BEHAVIOUR UNCONDITIONAL",
-	"A PASSIVE PAID IN DAMAGE TAKEN INVERTS AGAINST EVERY BATCH THAT HELPS THE PARTY",
-	"FAITH RELEASES AT `FAITH_RELEASE`, AND ONE NUMBER SETS BOTH THE HOLD AND THE RELEASE",
-	"CARD TEXT AND COMMENTS DO NOT NAME A MAGNITUDE A CONSTANT HOLDS",
-	"A PURE BUFF COSTS HALF A SWING",
-	"THE ELITE BEING SHORTEST IS ACCEPTED, NOT A DEFECT",
-	"A SHIELD TAKES THE CAP; A HEAL DOES NOT",
-	"THE LADDER HAS THREE RUNGS AND EVERY ONE IS WRITTEN AGAINST THE ONE ABOVE",
-	"THE ENUMERATION IS `Classes.ability_corpus()` AND IT IS THE ONLY ONE",
-	"A recast that would not improve is REFUSED",
-	"ADDING A NAME TO A TABLE IS NOT A CHANGE UNTIL THE MACHINERY REACHES ITS SHAPE",
-	"THE AUTOPLAY HEURISTIC'S REFUSAL LIST IS AN ORACLE FOR PLAYER-DOOR GAPS",
-	"ESTABLISH WHY A STRUCTURE IS DEAD BEFORE DELETING IT",
-	"THE TRAPS — RULES THAT WERE BURIED IN BATCH BLOCKS",
-	"A DOCUMENTED EXCEPTION THAT OUTLIVES ITS JUSTIFICATIONS",
-	"NAMES THAT LOOK WRONG AND ARE RIGHT — NEVER \"CORRECT\" THEM",
-	"Architecture",
-	"STANDING RULES — TALENTS ARE META PROGRESSION",
-	"STANDING RULE — ONE TALENT TREE, KEYED TO THE CLASS",
-	"STANDING RULE — A RELIC SETS UP THE RUN; A TALENT CHANGES WHAT A CLASS DOES IN A FIGHT; ONLY A RUNE KNOWS THE SPEC",
-	"STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS",
-	"THE STARTER RUNG IS A META-PROGRESSION GATE AND MAY NOT BE REMOVED AS A BALANCE CHANGE",
-	"STANDING RULE — HELD VALUE AND SPEND FREQUENCY ARE ANTAGONISTIC ON A SINGLE METER",
-	"STANDING RULE — THE ENGINE RUNE CHARTER",
-	"STANDING RULE — A CORE RUNE IS A DIRECTIONAL FOR ABILITY DRAFTING",
-	"STANDING RULE — AN ENGINE RUNE SHOWS ITS ENGINE'S RULE, READ LIVE AT ONE DOOR",
-	"STANDING RULE — A CONTROL THE PLAYER NEEDS TO LEAVE NEVER MOVES WITH TEXT",
-	"STANDING RULE — A LIST OF CARDS PAGES; IT NEVER SCROLLS",
-	# BATCH HZ §1 — written here and said so: it binds what three screens may do (a preview, a nameplate, a chip),
-	# which is what the game may contain, so it is this file's and no reference's.
-	"STANDING RULE — A PREVIEW CHANGES NOTHING, A NAMEPLATE IS A SECOND HIT AREA, A CHIP SAYS WHAT PAYS NOW",
-	"STANDING RULE — THE SHEET SHOWS WHAT THE HERO IS; THE PANELS SHOW WHAT HE WEARS",
-	"STANDING RULE — NOTHING ON A PLATE OR A CARD IS DRAWN OVER ANYTHING ELSE ON IT",
-	"STANDING RULE — A CARD OR A RUNE THAT CANNOT PAY WITHOUT ITS ENGINE SITS OUT WHILE THE ENGINE IS GONE",
-	"STANDING RULE — A STATUS IS SPENT WHERE IT PAYS, NEVER WHERE AN ENGINE READS IT",
-	"STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
-	"STANDING RULE — EVERY CLASS OPENS WITH A KIT OF THREE, INSIDE THE SLOT COUNT",
-	"STANDING RULE — EVERY HUNTER HAS A PET, AND ONLY THE SHARPSHOOTER DISMISSES IT",
-	"STANDING RULE — A RULE ENGINE READS A DOOR THE GAME ALREADY HAS",
-	"STANDING RULE — A CLASS CORE IS A LEDGER, NOT A PURSE",
-	"STANDING DESIGN RULE — THE CONTAGION SPACE IS RESERVED",
-	"STANDING REFERENCE — THE DEBUG SURFACES, ALL OF THEM IN ONE TABLE",
-	"STANDING REFERENCE — THE UNCAPPED-METER GOVERNOR TABLE",
-	"STANDING REFERENCE — THE COMPUTED BLOCK: ONE BUILDER FOR EVERY STATIC SURFACE, AND THE THIRD COPY THAT STAYS",
-	"STANDING RULE — A TALENT MAY NOT GRANT AN ABILITY, NOR DEPEND ON ONE THE HERO IS NOT GUARANTEED",
-	"THE STATUS HALF, ADDED AT DP — AND IT IS THE SAME RULE, NOT A SECOND ONE",
-	"STANDING DESIGN RULE — A SPREAD THAT **MOVES** A THRESHOLD METER IS PERPETUAL MOTION; ONE THAT **ADDS** TO IT IS NOT",
-	"STANDING RULE — A DIFFICULTY RUNG SCALES WHAT A MISTAKE COSTS, NEVER WHETHER THE QUESTION IS ASKED",
-	"STANDING RULE — A RUNG MAY ONLY SCALE A SYSTEM EVERY SPEC CAN PARTICIPATE IN",
-	"STANDING DESIGN RULE — A RUNE'S COST MAY BE BOUGHT BACK, AND PAYING FOR THAT IS THE DECISION",
-	"STANDING RULE — THE OFFERABLE RUNE POOL IS RETIRED, AND A RETIREMENT IS DECLARED PER ENTRY",
-	"STANDING RULE — RUNE CONTENT IS WRITTEN WITH THE DESIGNER, ONE RUNE AT A TIME",
-	"STANDING RULE — THERE ARE NO RUNE RARITY TIERS, AND AN OFFER IS FLAT ACROSS THE RUN",
-	"STANDING RULE — A RUNE IS SCOPED TO ITS CLASS, AND THREE GATES DECIDE WHAT A HERO CAN USE",
-	"STANDING RULE — A NO-ENGINE RUNE READS ONLY WHAT EVERY HERO OF ITS CLASS HAS",
-	"STANDING RULE — A RUNE READS ITS HOLDER'S EQUIPPED CARDS, NEVER HIS POOL",
-	"STANDING RULE — A GATED RUNE AT A FLAT PRICE IS STRICTLY WORSE THAN A BARE ONE",
-	"STANDING RULE — A FLOOR ON A BUDGET IS NOT A FLOOR ON A COUNT",
-	"STANDING RULE — A SUBTRACTION IS OPEN AT THE BOTTOM WHERE AN ASSIGNMENT IS NOT",
-	"STANDING RULE — AN OFFER FROZEN AT DROP TIME IS RE-ASKED AT RESOLUTION",
-	"THE POPULATION IS FIVE, BOTH REMAINING HOLES WERE REACHABLE, AND A REFUSAL IS NOT A REPAIR",
-	"AND A RE-ASK CAN COME BACK EMPTY ONCE THE FLOOR UNDER IT IS REMOVED",
-	"STANDING RULE — A STEP IN FLIGHT RIDES THE SAVE, AND A RESUME PUTS THE PARTY BACK IN IT",
-	"STANDING RULE — A QUIT FIGHT RESTARTS, BUT THE PARTY'S LOSSES DO NOT",
-	"STANDING RULE — BREAK IS A SECONDARY TAG ONLY",
-	"STANDING RULE — THE COMPANION'S BLOW READS ELEVEN TERMS, NOT EIGHTY-FOUR, AND THE RULING SAID \"EVERYTHING\"",
-	"STANDING RULE — A RUNE IS 150g, FLAT, AND SELLS BACK FOR A THIRD",
-	"STANDING RULE — A RUNE DROPS AFTER EVERY NORMAL FIGHT; A CLASS RUNE LIVES WITH ITS HERO, THE BAG IS THE CREST'S",
-	"STANDING RULE — NO PEDDLER, NO SMITH AND NO EVENT IN THE RUN'S FIRST THREE NODES",
-	"STANDING RULE — THE PARTY SCOPE, AND THE RUNES IT HOLDS; ITS SCREEN WORD IS THE CREST",
-	"STANDING RULE — LOYALTY IS GOVERNED BY A CONVERSION, NEVER BY A CEILING",
-	"STANDING RULE — A RETIRED PIECE OF CONTENT IS KEPT, AND SAID TO BE KEPT",
-	"STANDING RULE — A RUNE IS DISCONNECTED FROM THE TALENT TREES",
-	"STANDING REFERENCE — THE ABILITY DRAFT, THE SLOT LADDER AND THE TWELVE PROTECTED CORES",
-	"STANDING RULE — ONE DRAFT POOL A CLASS, AND A CARD THAT READS AN ENGINE IS OFFERED ONLY TO ITS HOLDER",
-	"STANDING RULE — A RUNE THAT READS AN ENGINE IS OFFERED ONLY WHILE THAT ENGINE IS EQUIPPED",
-	"STANDING RULE — THE SLOT LADDER, AND THE POOL IS NOT THE LOADOUT",
-	"STANDING DESIGN RULE — A ZONE-BOSS AWARD ALWAYS PAYS",
-	"STANDING DESIGN RULE — EVERY BOSS FIGHT HAS A STRATEGY SPECIFIC TO IT",  # JW §0, the designer's value of 14 November
-	"STANDING DESIGN RULE — A ZONE FIELDS ITS OWN KINDS",  # KF §2, KF's reading of the designer's word of 24 November
-	"STANDING DESIGN RULE — A PASSIVE SHOWS ITSELF",  # KL, the designer's word of 28 November
-	"STANDING DESIGN RULE — THE PROTECTED CORE IS THE BASELINE",
-	"STANDING DESIGN RULE — THE ARRIVING-STANCE PRINCIPLE",
-	"STANDING RULE — AN ENGINE IS EXCLUSIVE, AN AXIS IS SHARED",
-	"THE EXCLUSIVE AXES, AND THERE ARE TWO — NOT THREE",
-	"AND THE SAME RULE POINTED THE OTHER WAY — BEFORE DECLARING AN AXIS *ABSENT*, DERIVE IT TOO",
-	"A REPEATABLE DRAFT CARD IS A LEGITIMATE SHAPE WHEN IT IS PRICED ELSEWHERE",
-	"A DEAD PLAYER CARD IS A DEAD CARD; A DEAD ENEMY DEBUFF IS AN EXPLOIT",
-	"STANDING REFERENCE — AN ENGINE, AN AXIS, AND NOW A TAG",
-	"STANDING RULE — THE THREE DOORS THAT BITE A NEW DRAFT CARD",
-	"STANDING RULE — READERS BRANCH AND FLIP; GATED ONES REQUIRE AND STAY",
-	"STANDING RULE — EVERY ABILITY NAMES WHAT IT BUILDS WITH",
-	"STANDING RULE — A CROSS-SPEC COUPLING IS NAMED IN THE CARD TEXT, AND IS A BONUS ON A CARD THAT ALREADY WORKS ALONE",
-	"STANDING RULE — SWEEP A NAME AGAINST THE WHOLE ROSTER BEFORE AUTHORING IT",
-	"STANDING RULE — A RUNE'S CLAUSE MUST BE CHECKED AGAINST THE BASE KIT, NOT ONLY AGAINST THE TALENT TREES AND THE CARDS",
-	"STANDING RULE — `for i in n` EVALUATES ITS RANGE ONCE, SO A CLAUSE THAT ADDS AN ITERATION FROM INSIDE THE BODY NEEDS A `while`",
-	"STANDING RULE — A SHARED SECOND-RESOURCE CARRY NEEDS ITS OWN KEY",
-	"STANDING RULE — A RETIRED RUNE'S NAME IS NOT FREE, AND THE LIVE POOL'S NAMES ARE BARE",
-	# BATCH IB §1/§2 — a game rule (what the map opens and the shape of a hero's draft), so it binds this file.
-	"STANDING RULE — A PICK OWED OPENS ITSELF WHEN THE PARTY ARRIVES, AND EACH HERO DRAFTS ALONE",
-	# BATCH IF §1 — a game rule (what the playtest readout may do inside the game, and where the game writes it), so it
-	# binds this file; its proof is a run, and the run's shape is said there because a later hook must repeat it.
-	"STANDING RULE — THE READOUT IS A READ, AND IT IS THE PLAYER'S",
-	# BATCH JD §0.1 — a game rule (what a fall costs past its fight, and what the map can ask about one), so it binds this file.
-	"STANDING RULE — A FALL STAYS INSIDE ITS FIGHT",
+	"Where everything lives",
+	"Git and branches",
+	"The battery",
+	"Working rules",
+	"Assets and the art agents",
 ]
 
 # §1c — THE INSTRUMENT RULES WRITTEN BACK AFTER THE SEAM WAS TAKEN (HV §3e), named and left until a ruling
@@ -255,6 +120,13 @@ const NOT_REPO_NAMES := [
 	"chr(39)",
 	"profile.json",
 	"app_userdata",
+	# DOCS CLEANUP (18 Dec) — named by the new CLAUDE.md and docs/design-rules.md, outside the tree by design:
+	".mcp.json",  # gitignored; holds API keys, never committed
+	"~/Documents/.claude/agents/sprite-artist.md",  # the art agents live in the user's folder, not the repo
+	"~/Documents/.claude/agents/ui-artist.md",
+	".godot/imported",  # Godot's import cache, ignored
+	"scripts/battle*.gd",  # a path pattern, the battle script's chain
+	"_enemy",  # a file suffix in the chain's list (`battle_specials_enemy.gd`)
 ]
 
 # §1d(a) — THE NAMES THE REFERENCES CARRY THAT LIVE ONLY INSIDE AN INSTRUMENT'S
@@ -282,62 +154,45 @@ const KNOWN_NEEDLE_ONLY := {
 	"instrument-rules.md::SYNERGY": [1, "a CONVENTION word — the AXIS/SYNERGY comment lines six tranche suites pin"],
 	"instrument-rules.md::iu_disposition": [1, "a KEY — the positional census of record's column, which `check_iu` §5 reads (IU §0.3)"],
 	"combat-rules.md::wd_tank_spank": [1, "a RECORD — DK §1's fifth candidate, in the past tense since IU §1 (CR19); FX deleted the node"],
-	"CLAUDE.md::cr_rime": [1, "a RECORD — CU's finding, in the past tense; the node went with the trees at FX"],
-	"CLAUDE.md::CLASS_POOLS": [5, "a RECORD of a deletion (DY §3) — DY's worked example of scaffolding"],
-	"CLAUDE.md::roll_ability_offer": [2, "a RECORD of a deletion (DY §3)"],
-	"CLAUDE.md::class_pool": [1, "a RECORD of a deletion — `CLASS_POOLS`'s accessor, deleted with it (DY §3)"],
-	"CLAUDE.md::can_equip": [2, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::equipped_learned": [2, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::equip_cell": [2, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::award_talent_points": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::award_spec_point": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::can_learn": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::purse_for": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::points_spent": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::MAX_PER_ROW": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::start_talent_points": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::LANE_TREES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::LANE_NAMES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::TIER_ROWS": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::CAPSTONE_ROW": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::LANES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::CELLS_PER_SPEC": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::unequip_row": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::equipped_talents": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
-	"CLAUDE.md::_target_lane": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX) — the lane build `DOD_SIM_BUILDS` drove"],
-	"CLAUDE.md::rows_built": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX) — the lane build `DOD_SIM_BUILDS` drove"],
-	"CLAUDE.md::sm_def_stance": [3, "a RECORD — a deleted node cited as EP §4's case and in FX's list of nodes the rules named"],
-	"CLAUDE.md::passive_id": [1, "a RECORD of a deletion — GK replaced it with `engines`; the sentence says so"],
-	"CLAUDE.md::_overburn_capped": [1, "a RECORD of a deletion — the Overburn meter's helpers, DELETED (the sentence says so)"],
-	"CLAUDE.md::_overburn_drain": [1, "a RECORD of a deletion — EB §2's own example of one that must not be swept"],
-	"CLAUDE.md::_overburn_tick": [1, "a RECORD of a deletion — the Overburn meter's helpers, DELETED (the sentence says so)"],
-	"CLAUDE.md::sm_precision": [1, "a RECORD — the node's past, the worked example of the ability rule and the status rule"],
-	"CLAUDE.md::SCOPE_INFO": [1, "a RECORD of a deletion — the rune scopes' display, deleted with the scopes"],
-	"CLAUDE.md::shown_scope": [1, "a RECORD of a deletion — the rune scopes' display, deleted with the scopes"],
-	"CLAUDE.md::scope_label": [1, "a RECORD of a deletion — the rune scopes' display, deleted with the scopes"],
-	"CLAUDE.md::scope_color": [1, "a RECORD of a deletion — the rune scopes' display, deleted with the scopes"],
-	"CLAUDE.md::loadout_condition_met": [1, "a RECORD of a deletion — the door came out with the retired conditions"],
-	"CLAUDE.md::rune_": [5, "a CONVENTION word — the field prefix every rune twin carries (`rune_X`)"],
-	"CLAUDE.md::_bag_the_unworn": [1, "a RECORD of a deletion — HK's, deleted because it would undo the hand-out"],
-	"CLAUDE.md::draft_card_is_class": [2, "a RECORD of a deletion (EH)"],
-	"CLAUDE.md::CLASS_DRAFT_SHARE": [1, "a RECORD of a deletion (EH)"],
-	"CLAUDE.md::roll_class_fallback_offer": [1, "a RECORD of a deletion — deleted rather than left as a second reader"],
-	"CLAUDE.md::sm_composure": [1, "a RECORD — GC's naming ruling, giving the precedent node the name came from"],
-	"CLAUDE.md::bz_warcry": [1, "a RECORD — FO's `Overkill` label collision, in the past tense since IU §1 (IT77); FX deleted both nodes"],
-	"CLAUDE.md::ss_overkill": [1, "a RECORD — FO's `Overkill` label collision, in the past tense since IU §1 (IT77); FX deleted both nodes"],
-	"CLAUDE.md::harness_1": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
-	"CLAUDE.md::harness_3": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
-	"CLAUDE.md::make_custom_tooltip": [1, "an ENGINE name — Godot's tooltip virtual, whose one override the sentence names, LQ's keyword hover (an override is spelled `_make_custom_tooltip`, a token this walk does not match)"],
-	"CLAUDE.md::_worse_grade": [1, "a RECORD of a deletion — the sentence says it and `_GRADE_ORDER` are deleted"],
-	"CLAUDE.md::DOD_SIM_MAP": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
-	"CLAUDE.md::DOD_SIM_MINIBOSS": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
-	"CLAUDE.md::DOD_SIM_START_RUNE": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
-	"CLAUDE.md::DOD_SIM_SPEC_OPENING": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
-	"CLAUDE.md::NO_HOME": [1, "a RECORD — EM's table, in the past tense"],
+	# DOCS CLEANUP (18 Dec) — the records the old CLAUDE.md kept moved with their rules to docs/design-rules.md;
+	# the ones the condensed file no longer names went with the archived file (DoD-archive/).
+	"design-rules.md::CLASS_POOLS": [2, "a RECORD of a deletion (DY §3) — DY's worked example of scaffolding"],
+	"design-rules.md::class_pool": [1, "a RECORD of a deletion — `CLASS_POOLS`'s accessor, deleted with it (DY §3)"],
+	"design-rules.md::can_equip": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::equipped_learned": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::equip_cell": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::award_talent_points": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::award_spec_point": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::can_learn": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::purse_for": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::points_spent": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::MAX_PER_ROW": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::start_talent_points": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::LANE_TREES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::LANE_NAMES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::TIER_ROWS": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::CAPSTONE_ROW": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::LANES": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::CELLS_PER_SPEC": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::unequip_row": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::equipped_talents": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX)"],
+	"design-rules.md::_target_lane": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX) — the lane build `DOD_SIM_BUILDS` drove"],
+	"design-rules.md::rows_built": [1, "a RECORD of a deletion — the talent system's names, DELETED, NOT ZEROED (BM; the twelve trees at FX) — the lane build `DOD_SIM_BUILDS` drove"],
+	"design-rules.md::passive_id": [1, "a RECORD of a deletion — GK replaced it with `engines`; the sentence says so"],
+	"design-rules.md::rune_": [5, "a CONVENTION word — the field prefix every rune twin carries (`rune_X`)"],
+	"design-rules.md::draft_card_is_class": [1, "a RECORD of a deletion (EH)"],
+	"design-rules.md::CLASS_DRAFT_SHARE": [1, "a RECORD of a deletion (EH)"],
+	"design-rules.md::harness_1": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
+	"design-rules.md::harness_3": [1, "a KEY — `baselines.json`'s rows for the harness's live counts"],
+	"design-rules.md::_worse_grade": [1, "a RECORD of a deletion — the sentence says it and `_GRADE_ORDER` are deleted"],
+	"design-rules.md::DOD_SIM_MAP": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
+	"design-rules.md::DOD_SIM_MINIBOSS": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
+	"design-rules.md::DOD_SIM_START_RUNE": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
+	"design-rules.md::DOD_SIM_SPEC_OPENING": [1, "an ABSENCE — a retired sim variable; the sentence says `scripts/` names none of them"],
 }
 
-# §1d — THE FOUR RULE FILES the walk reads (`check_hx` §1b's four).
-const RULE_FILES := ["instrument-rules.md", "combat-rules.md", "CLAUDE.md", "ways-of-working.md"]
+# §1d — THE FIVE RULE FILES the walk reads (`check_hx` §1b's five; design-rules.md since the docs cleanup).
+const RULE_FILES := ["instrument-rules.md", "combat-rules.md", "CLAUDE.md", "ways-of-working.md", "design-rules.md"]
 
 # §1d(c) — THE CEILING (IU §1b): mentions of a dead name standing as a live claim
 # in the rule files, unread or read as one. IU repaired the last (`wd_tank_spank`'s
@@ -357,126 +212,19 @@ func _initialize() -> void:
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
 	var wow := preload("res://battle_source.gd").get_file_as_string("res://docs/ways-of-working.md")
-	ok(cm.length() > 100000, "§0: CLAUDE.md read back %d chars" % cm.length())
+	var dr := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.length() > 1000, "§0: CLAUDE.md read back %d chars" % cm.length())
+	ok(dr.length() > 100000, "§0: docs/design-rules.md read back %d chars" % dr.length())
 	ok(ir.length() > 40000, "§0: docs/instrument-rules.md read back %d chars" % ir.length())
 	ok(cr.length() > 10000, "§0: docs/combat-rules.md read back %d chars" % cr.length())
 	ok(wow.length() > 5000, "§0: docs/ways-of-working.md read back %d chars" % wow.length())
-	_s1a_residency(cm, ir, cr)
-	_s1b_no_second_copy(cm, ir, cr, wow)
+	_s1b_no_second_copy(cm, ir, cr, wow, dr)
 	_s1c_not_written_back(cm)
-	_s1d_names_resolve(cm, ir, cr, wow)
+	_s1d_names_resolve(cm, ir, cr, wow, dr)
 	_s2_the_state_archive()
 	_s3_the_two_rules()
 	_s5_the_rulings()
 	_g.report(self)
-
-
-# ── THE TWO INDEX SPANS ─────────────────────────────────────────────────────
-func _span(cm: String, opener: String) -> Vector2i:
-	var a := cm.find(opener)
-	if a < 0:
-		return Vector2i(-1, -1)
-	return Vector2i(a, cm.find("\n## ", a))
-
-
-func _rows(cm: String, opener: String) -> Array:
-	var sp := _span(cm, opener)
-	var out: Array = []
-	if sp.x < 0 or sp.y <= sp.x:
-		return out
-	var ann := RegEx.new()
-	ann.compile("\\s*\\*\\(.*\\)\\*\\s*$")
-	for line in cm.substr(sp.x, sp.y - sp.x).split("\n"):
-		if line.begins_with("| ") and not line.begins_with("| |") and not line.begins_with("|---"):
-			var core := ann.sub(String(line.split("|")[1]), "", true).strip_edges()
-			if core != "":
-				out.append(core)
-	return out
-
-
-# A reference's blocks below its preamble (`---`), each with its level and the
-# index of its `##` parent.
-func _blocks(ref: String) -> Array:
-	var out: Array = []
-	var at := ref.find("\n---\n")
-	var parent := -1
-	for line in ref.substr(maxi(at, 0)).split("\n"):
-		if line.begins_with("## "):
-			out.append({"head": line, "level": 2, "parent": -1})
-			parent = out.size() - 1
-		elif line.begins_with("### "):
-			out.append({"head": line, "level": 3, "parent": parent})
-	return out
-
-
-# ── §1a — RESIDENCY, BOTH WAYS, FOR EACH INDEX ──────────────────────────────
-#
-# **A ROW NAMES A BLOCK** when its text (an italic annotation such as *(+ the
-# staleness-tripwire exemption…)* taken off) is found in exactly one of the
-# reference's headings. **A BLOCK IS ROWED** when one row names it — or it is a
-# `###` child whose `##` parent is rowed (it travels with the parent: the
-# equality rule's two children), or a `##` CONTAINER, a heading with no rule of
-# its own whose every `###` child is rowed (THE TRAPS' instrument half). Every
-# other block with no row is a rule the required read does not point at, which is
-# what GW §2's block was from GW to HX.
-func _s1a_residency(cm: String, ir: String, cr: String) -> void:
-	print("\n§1a — residency, both ways, for each index")
-	for pair in [["the instrument index", INDEX_OPEN, ir, "docs/instrument-rules.md", 45],
-			["the combat index", COMBAT_INDEX_OPEN, cr, "docs/combat-rules.md", 9]]:
-		var label: String = pair[0]
-		var rows := _rows(cm, String(pair[1]))
-		var blocks := _blocks(String(pair[2]))
-		ok(rows.size() >= int(pair[4]),
-			"§1a: %s reads %d rows — %d stood at HX, so the table or its parser has broken" % [
-				label, rows.size(), int(pair[4])])
-		ok(not blocks.is_empty(), "§1a: %s has no blocks below its preamble" % pair[3])
-		var named: Array = []
-		for b in blocks:
-			named.append(0)
-		var bad_rows: Array = []
-		for core in rows:
-			var hits := 0
-			for k in blocks.size():
-				if String(blocks[k]["head"]).contains(String(core)):
-					hits += 1
-					named[k] = int(named[k]) + 1
-			if hits != 1:
-				bad_rows.append("%s (%d blocks)" % [core, hits])
-		var orphans: Array = []
-		var travelling := 0
-		var containers := 0
-		for k2 in blocks.size():
-			var b2: Dictionary = blocks[k2]
-			var n := int(named[k2])
-			if n == 1:
-				continue
-			if n > 1:
-				orphans.append("%s (%d rows)" % [String(b2["head"]).substr(0, 80), n])
-				continue
-			if int(b2["level"]) == 3 and int(b2["parent"]) >= 0 and int(named[int(b2["parent"])]) == 1:
-				travelling += 1
-				continue
-			if int(b2["level"]) == 2:
-				var kids := 0
-				var kids_rowed := 0
-				for k3 in blocks.size():
-					if int(blocks[k3]["parent"]) == k2:
-						kids += 1
-						if int(named[k3]) == 1:
-							kids_rowed += 1
-				if kids > 0 and kids == kids_rowed:
-					containers += 1
-					continue
-			orphans.append(String(b2["head"]).substr(0, 100))
-		ok(bad_rows.is_empty(),
-			"§1a: in %s a row does not name exactly one block of %s: %s" % [
-				label, pair[3], " / ".join(PackedStringArray(bad_rows))])
-		ok(orphans.is_empty(),
-			"§1a: %s has a block %s does not point at: %s" % [
-				pair[3], label, " / ".join(PackedStringArray(orphans))])
-		print("  %s: %d rows, %d blocks — %d rowed, %d travelling with their parent, %d containers, %d orphans, %d rows naming no single block" % [
-			label, rows.size(), blocks.size(), blocks.size() - travelling - containers - orphans.size(),
-			travelling, containers, orphans.size(), bad_rows.size()])
 
 
 # ── §1b — NO RULE TEXT IN TWO RULE FILES, CASE SET ASIDE ────────────────────
@@ -488,8 +236,9 @@ func _s1a_residency(cm: String, ir: String, cr: String) -> void:
 # in another case). Twelve because sixty characters, `check_fr` §2's floor, is
 # about ten words and the seam's own vocabulary shares eleven-word phrases that
 # are not a rule (*the suites, the gates, the battery, baselines.json, the
-# negative controls*). `CLAUDE.md`'s two index spans are left out: a row is a
-# heading's copy on purpose, and `check_ff` §4 is what holds that hazard.
+# negative controls*). (The old `CLAUDE.md`'s two index spans were left out
+# here; the new file has neither, and `docs/design-rules.md` joined the
+# comparison at the docs cleanup.)
 #
 # AND A RULE STATEMENT — a heading, or the bold lead of a bullet — that stands
 # as a statement in a second file is a duplicate however short it is: the
@@ -516,15 +265,6 @@ func _shingles(ws: PackedStringArray, n: int) -> Dictionary:
 			d[key] = []
 		(d[key] as Array).append(i)
 	return d
-
-
-func _without_indexes(cm: String) -> String:
-	var out := cm
-	for opener in [INDEX_OPEN, COMBAT_INDEX_OPEN]:
-		var sp := _span(out, String(opener))
-		if sp.x >= 0 and sp.y > sp.x:
-			out = out.substr(0, sp.x) + out.substr(sp.y)
-	return out
 
 
 func _norm(s: String) -> String:
@@ -560,10 +300,10 @@ func _statements(txt: String) -> Array:
 	return out
 
 
-func _s1b_no_second_copy(cm: String, ir: String, cr: String, wow: String) -> void:
+func _s1b_no_second_copy(cm: String, ir: String, cr: String, wow: String, dr: String) -> void:
 	print("\n§1b — no rule text stands in two rule files, case set aside")
-	var texts := {"CLAUDE.md": _without_indexes(cm), "instrument-rules.md": ir,
-		"combat-rules.md": cr, "ways-of-working.md": wow}
+	var texts := {"CLAUDE.md": cm, "instrument-rules.md": ir,
+		"combat-rules.md": cr, "ways-of-working.md": wow, "design-rules.md": dr}
 	var names: Array = texts.keys()
 	var words := {}
 	var shs := {}
@@ -856,8 +596,8 @@ func _asset_names() -> Dictionary:
 	return _assets
 
 
-func _s1d_names_resolve(cm: String, ir: String, cr: String, wow: String) -> void:
-	print("\n§1d — every backticked name in the four rule files resolves")
+func _s1d_names_resolve(cm: String, ir: String, cr: String, wow: String, dr: String) -> void:
+	print("\n§1d — every backticked name in the five rule files resolves")
 	var corp := _corpora()
 	var corpus: String = corp["whole"]
 	var game: String = corp["game"]
@@ -877,7 +617,8 @@ func _s1d_names_resolve(cm: String, ir: String, cr: String, wow: String) -> void
 	# name written into a new sentence is a new claim, and only its count shows it.
 	var mentions := {}
 	var dead_in := {}
-	var texts := {"instrument-rules.md": ir, "combat-rules.md": cr, "CLAUDE.md": cm, "ways-of-working.md": wow}
+	var texts := {"instrument-rules.md": ir, "combat-rules.md": cr, "CLAUDE.md": cm, "ways-of-working.md": wow,
+		"design-rules.md": dr}
 	for f in RULE_FILES:
 		var pair := [f, texts[f]]
 		var seen := {}
@@ -938,10 +679,10 @@ func _s1d_names_resolve(cm: String, ir: String, cr: String, wow: String) -> void
 	ok(new_dead.is_empty(),
 		"§1d: %d backticked name(s) in the rule files resolve nowhere in the tree: %s" % [
 			new_dead.size(), " / ".join(PackedStringArray(new_dead.map(func(k): return "%s (%d unread)" % [k, unread[k]])))])
-	ok(checked >= 1300 and int(per_file.get("CLAUDE.md", 0)) >= 900,
-		"§1d: only %d names were checked, %d of them in CLAUDE.md — the extractor has stopped matching" % [
-			checked, int(per_file.get("CLAUDE.md", 0))])
-	print("  CHECKED %d names across the four rule files (%s); %d resolve nowhere" % [checked,
+	ok(checked >= 1300 and int(per_file.get("design-rules.md", 0)) >= 900,
+		"§1d: only %d names were checked, %d of them in docs/design-rules.md — the extractor has stopped matching" % [
+			checked, int(per_file.get("design-rules.md", 0))])
+	print("  CHECKED %d names across the five rule files (%s); %d resolve nowhere" % [checked,
 		", ".join(PackedStringArray(RULE_FILES.map(func(f): return "%s %d" % [f, per_file.get(f, 0)]))), unresolved.size()])
 	# (a) — a name found only inside an instrument's needle.
 	for k in needle_only:
@@ -1041,11 +782,16 @@ func _s2_the_state_archive() -> void:
 	if mark > 0:
 		var open_at := live.rfind("`", mark - 1) + 1
 		arch_path = live.substr(open_at, mark + "/state-archive.md".length() - open_at)
-	ok(arch_path.begins_with("res://"), "§2: the archive is named as %s, not by its res:// path" % arch_path)
+	# DOCS CLEANUP (18 Dec) — the new header names the archive by its repo path (`DoD-archive/…`), so the
+	# res://-form arm is retired and the reader resolves either spelling.
+	if arch_path != "" and not arch_path.begins_with("res://"):
+		arch_path = "res://" + arch_path
 	var arch := preload("res://battle_source.gd").get_file_as_string(arch_path) if arch_path != "" else ""
 	ok(arch.length() > 10000, "§2: the archive at %s reads %d chars" % [arch_path, arch.length()])
 	ok(arch.contains("docs/state.md"), "§2: the archive does not name the live file it was cut from")
-	var live_heads := _h3_heads(live)
+	# DOCS CLEANUP (18 Dec) — the rewritten live file holds its sections at `##`, the archive its closed blocks at
+	# `###`; both levels of the live file are compared, or the arm below would compare nothing.
+	var live_heads := _h3_heads(live) + _h2_heads(live)
 	var arch_heads := _h3_heads(arch)
 	var both: Array = []
 	for h in arch_heads:
@@ -1061,6 +807,14 @@ func _s2_the_state_archive() -> void:
 			struck += 1
 	print("  the live file: %d sections, %d with a struck heading; the archive: %d sections; %d in both" % [
 		live_heads.size(), struck, arch_heads.size(), both.size()])
+
+
+func _h2_heads(txt: String) -> Array:
+	var out: Array = []
+	for line in txt.split("\n"):
+		if line.begins_with("## "):
+			out.append(line.substr(3).strip_edges())
+	return out
 
 
 func _h3_heads(txt: String) -> Array:
@@ -1098,14 +852,13 @@ func _s3_the_two_rules() -> void:
 
 
 # ── §5 — THE RULINGS, WHERE A FUTURE SESSION READS THEM ─────────────────────
+# DOCS CLEANUP (18 Dec): the two carrier rulings are game rules and moved to docs/design-rules.md, so they are read
+# there; the ceiling block's shape ruling and the instrument pointer's wording went with the old CLAUDE.md (archived
+# in DoD-archive/) and are retired.
 func _s5_the_rulings() -> void:
-	print("\n§5 — HV's rulings, recorded in CLAUDE.md")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("THE ORDER IS NOT HV's: the checks a reference is held by first"),
-		"§5: the ceiling block does not record the shape ruling and its order")
-	ok(cm.contains("designer ruled its copy REFUSED, not routed (HX §0)"),
+	print("\n§5 — HV's rulings, recorded in docs/design-rules.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("Frostbind's binding are laid with the carry held off"),
 		"§5: the carrier rule does not record the Frostbind ruling")
-	ok(cm.contains("The Covenant half of the Ruin route is KEPT (HX §0, ruled)"),
+	ok(cm.contains("a Covenant takes its share — kept, ruled"),
 		"§5: the carrier rule does not record why the Covenant half is kept")
-	ok(cm.contains("AND SINCE HX THE SEAM IS HELD BY CHECKS, NOT BY BEING OPENED"),
-		"§5: the instrument pointer does not say the seam is held by this gate")

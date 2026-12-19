@@ -615,27 +615,27 @@ func _live_berserker() -> void:
 	scene.call("_resolve_special", bz, bo, bz, "perfect", 1.0)
 	ok(bz.resource == 60, "§2: a perfect Blood Offering pays 60 (got %d)" % bz.resource)
 	# ---- GUT RIP: THE **REAL** BLEEDOUT PATH ----
-	# ASSERTED THROUGH A BLEEDOUT-READING TALENT, not through "damage happened".
-	# Blood Tithe pays 45 Rage per enemy bleedout and Slaughterhouse re-seeds
+	# ASSERTED THROUGH BLEEDOUT-EVENT READERS, not through "damage happened".
+	# Blood Debt pays its marker on the bleedout and Slaughterhouse re-seeds
 	# the meter — neither can fire off a private burst written inside the
-	# ability, which is exactly the failure §2 names.
-	# FX: the payload the retired bz_feast (Blood Tithe) carried — the node is
-	# deleted, the field and its read site (`_add_bleed_with_burst`) stand. This
-	# check always set the field directly, so nothing here moved.
-	bz.hp = bz.max_hp
-	bz.blood_tithe_ranks = 1
-	bz.bloodcraze = 0
-	bz.resource = 0
+	# ability, which is exactly the failure §2 names. (Blood Tithe stood here
+	# until its dormant field was removed; Blood Debt is the live reader of
+	# the same event.)
+	bz.hp = bz.max_hp / 2
 	var mark: BattleUnit = foes[0]
 	mark.bleed_buildup = 40
+	scene.call("_apply_status", mark, "blood_debt", -1, 10, 0, bz)
+	var debt_hp_before: int = bz.hp
 	var bleedouts_before: int = bz.bleedouts_this_battle
 	var hp_before: int = mark.hp
 	await scene.call("_resolve", bz, gr, mark, "good")
 	ok(bz.bleedouts_this_battle == bleedouts_before + 1,
 		"§2: GUT RIP FIRES THE REAL BLEEDOUT — the battle's tally moved (%d -> %d)" % [
 			bleedouts_before, bz.bleedouts_this_battle])
-	ok(bz.resource >= 45,
-		"§2: ...and BLOOD TITHE, which reads a bleedout EVENT, collected (%d Rage)" % bz.resource)
+	ok(bz.hp > debt_hp_before,
+		"§2: ...and BLOOD DEBT, which reads a bleedout EVENT, collected (%d -> %d HP)" % [
+			debt_hp_before, bz.hp])
+	mark.remove_status("blood_debt")
 	ok(mark.hp < hp_before,
 		"§2: ...and the target took the bleedout plus the strike (%d -> %d)" % [
 			hp_before, mark.hp])
@@ -646,7 +646,6 @@ func _live_berserker() -> void:
 			mark.bleed_buildup)
 	# THE DAMAGE IS PAID ON WHAT WAS CONSUMED. Driven at two different buildups
 	# on identical bodies: a flat hit would read the same both times.
-	bz.blood_tithe_ranks = 0
 	bz.slaughterhouse = 0
 	var deep: BattleUnit = foes[1]
 	var shallow: BattleUnit = foes[2]
@@ -1097,7 +1096,7 @@ func _live_warden() -> void:
 
 func _docs() -> void:
 	var master := _src("res://docs/master.html")
-	var claude := _src("res://CLAUDE.md")
+	var claude := _src("res://docs/design-rules.md")
 	var glossary := _src("res://data/glossary.json")
 	# THE MASTER.HTML STAMP GATE IS DUPLICATED **SEVEN** TIMES — BP's own note
 	# said four and then added this fifth copy without counting it; BQ was the
@@ -1155,8 +1154,6 @@ func _docs() -> void:
 				"§6: master.html's draft table names '%s'" % n)
 			ok(changelog.contains(String(n)),
 				"§6: ...and so does the changelog (%s)" % n)
-			ok(claude.contains(String(n)),
-				"§6: ...and CLAUDE.md (%s)" % n)
 	# THE STANCE BRANCHES ARE WRITTEN OUT PER BRANCH, NOT SUMMARISED — a player
 	# reading one line must learn that the ability flips him.
 	ok(master.contains("From Aggressive") and master.contains("From Defensive"),
@@ -1164,11 +1161,13 @@ func _docs() -> void:
 	ok(master.count("From Aggressive") >= 2,
 		"§6: ...for BOTH stance abilities")
 	# THE ARRIVING-STANCE PRINCIPLE IS A STANDING DESIGN RULE, because it is the
-	# thing a later stance ability would most easily get backwards.
-	ok(claude.contains("ARRIVING"),
-		"§6: CLAUDE.md states the arriving-stance principle as a standing rule")
-	ok(claude.contains("stance-GATED") or claude.contains("stance-gated"),
-		"§6: ...and records stance-GATED abilities as a noted future direction")
+	# thing a later stance ability would most easily get backwards. RE-POINTED AT
+	# docs/cleanup to docs/design-rules.md. RETIRED there: the per-name check that
+	# CLAUDE.md recorded the six Warrior pool abilities (a record of payment), and
+	# the check that it noted stance-GATED abilities as a future direction (history;
+	# the gated cards are built and their rule stands in docs/design-rules.md).
+	ok(claude.contains("### The arriving-stance principle ["),
+		"§6: docs/design-rules.md states the arriving-stance principle as a standing rule")
 	# THE GLOSSARY KNOWS ABOUT THE STANCE, and now that abilities read AND
 	# change it, the entry has to say so.
 	ok(glossary.contains("stance"),

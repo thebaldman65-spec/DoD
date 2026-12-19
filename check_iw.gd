@@ -11,8 +11,8 @@
 #        readings by the pre-registered rule) — and the arm the batch took is the arm the tables give.
 #   §2   EVERY GRADE CARRIES ITS MEASUREMENT: each modifier's severity in the game is the grade its row of the ladder names;
 #        and each handle the ladder names is read at its source, so a re-tune moves the printed figure and reds nothing.
-#   §3   NO SUPERSEDED-PENDING MARK OUTLIVES ITS RE-TAKE: every figure IW re-took is written in `docs/state.md` and its IV mark
-#        is gone; every figure IV marked and IW did not re-take keeps its mark.
+#   §3   NO SUPERSEDED-PENDING MARK OUTLIVES ITS RE-TAKE: every figure IW re-took has its IV mark gone from `docs/state.md`
+#        (the figures themselves moved to the archive at the docs cleanup, 18 Dec).
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** §1 holds the tables' arithmetic and shape — that R5, the levels and the cuts follow
 # from the readings written — never that the readings are what the sim produces: that is the batch's drive (`docs/reports/IW.md`
@@ -96,18 +96,18 @@ const SUPERSEDED_NEEDLE := "THE LADDER's FIGURES REPLACE IP's — THIS MEASUREME
 
 
 # ── §0 — THE RULINGS, EACH WHERE A FUTURE SESSION READS IT ──────────────────────────────────────────
-# Each needle on one line of the file the ruling binds: the names' test and the zone flag's in `CLAUDE.md` (what the game may
+# Each needle on one line of the file the ruling binds: the names' test and the zone flag's in `docs/design-rules.md` (what the game may
 # contain), the lock's and the measurement's in `docs/instrument-rules.md` (how a batch verifies itself), the lock's own
 # account in `lane.sh`'s header where a reader of the driver meets it.
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var claude := _doc("res://docs/design-rules.md")
 	var ir := _doc("res://docs/instrument-rules.md")
 	var lane := _doc("res://lane.sh")
-	ok(claude.contains("A NAME THE PROJECT's OWN PROSE TOOK UP AS THE THING's NOUN HAS ALREADY PASSED THE TEST A NEW NAME WOULD HAVE TO PASS (IW §0.1, the designer's)"),
-		"§0.1: CLAUDE.md's name-sweep block does not carry the names' ruling — a name the prose took up as the noun has passed the test")
-	ok(claude.contains("AND A FLAG THAT CHANGES WHAT A RUN CONTAINS IS THE SIM's, UNLESS THE PLAYER CHOOSES THAT CONTENT SOMEWHERE ELSE TOO (IW §0.3, the designer's)"),
-		"§0.3: CLAUDE.md's debug table does not say whose a flag that changes what a run contains is")
+	ok(claude.contains("A name the project's own prose already uses as the thing's noun has passed."),
+		"§0.1: docs/design-rules.md's name-sweep block does not carry the names' ruling — a name the prose took up as the noun has passed the test")
+	ok(claude.contains("that changes what a run contains is the sim's unless the player chooses that content elsewhere"),
+		"§0.3: docs/design-rules.md's debug table does not say whose a flag that changes what a run contains is")
 	ok(ir.contains("A REFUSAL WITH NO WAY FORWARD IS A RULE WEARING A LOCK's CLOTHES."),
 		"§0.2: the instrument rules' lane block does not carry the lock's ruling — a refusal with no way forward is a rule wearing a lock's clothes")
 	ok(lane.contains("ONE PROCESS A LANE, AND A LANE IN USE HANDS OUT ANOTHER (IW §0.2, the designer's)"),
@@ -166,13 +166,13 @@ func _s01_the_names() -> void:
 	ok(hits.is_empty(), "§0.1: %d live passages still call a spine name proposed — the designer confirmed all three at IW §0.1: %s" % [hits.size(), str(hits)])
 	# THE POSITIVE ARM: each name stands where a player reads it and where the rules name it.
 	var runes := _doc("res://data/runes.json")
-	var claude := _doc("res://CLAUDE.md")  # raw: the needle sits on one line, where `check_ec`'s holder filter reads it
+	var claude := _doc("res://docs/design-rules.md")  # raw: the needle sits on one line, where `check_ec`'s holder filter reads it
 	var recon := _doc("res://docs/kit-recon.html")
 	for nm in SPINE_NAMES:
 		ok(runes.contains("\"%s (core)\"" % nm), "§0.1: %s (core) is not a rune's name in data/runes.json — the confirmed name is the data's" % nm)
 		ok(recon.contains(String(nm)), "§0.1: docs/kit-recon.html no longer names %s" % nm)
-	ok(claude.contains("the Hierophant's engines (named at GK, confirmed at IW §0.1, the designer's)"),
-		"§0.1: CLAUDE.md's class-core block does not say the three names are confirmed — the parenthetical goes with the ruling")
+	ok(claude.contains("Vanguard, Invoker, Hierophant confirmed [IW §0.1]"),
+		"§0.1: docs/design-rules.md's class-core block does not say the three names are confirmed — the parenthetical goes with the ruling")
 	# THE LEDGER: ISN04 and ISF12, the two claims that stood on the names, repaired in place, IW in their tree.
 	var rows := _tsv("res://" + LEDGER, ["id", "disposition", "stands", "gone", "tree"])
 	var standing: Array = []
@@ -186,8 +186,8 @@ func _s01_the_names() -> void:
 			ok(String(r["tree"]).contains("IW"), "§0.1: %s's repair does not name IW in its tree column (%s)" % [r["id"], r["tree"]])
 			# Three questions, each its own line: a repaired row records both its words, the false ones are gone, the true ones stand.
 			ok(gone != "" and stands != "", "§0.1: %s's row does not record both its false words (`gone`) and its true ones (`stands`) — a repaired row carries both" % r["id"])
-			ok(gone == "" or not claude.contains(gone), "§0.1: %s's false words still stand in CLAUDE.md: '%s'" % [r["id"], gone.substr(0, 80)])
-			ok(stands == "" or claude.contains(stands), "§0.1: %s's true words are not in CLAUDE.md: '%s'" % [r["id"], stands.substr(0, 80)])
+			# (Its words read against CLAUDE.md retired at the docs cleanup, 18 Dec: the ledger quotes the old file, archived
+			# frozen; the sweep above holds that no live file calls a spine name proposed.)
 	ok(standing.is_empty(), "§0.1: the ledger still holds %d standing claims — GK's names were the last two, and both are repaired: %s" % [standing.size(), str(standing)])
 	print("    CHECKED %d live text files for a spine name beside *proposed*, three names where they stand, the ledger's two rows" % read)
 
@@ -389,21 +389,10 @@ func _s1_the_ladder() -> void:
 	ok(foreign.is_empty(), "§1: the ladder names modifiers the deck does not hold: %s" % str(foreign))
 	ok(thin.is_empty(), "§1: %d modifiers were read on fewer than 40 runs with a bargain fight: %s" % [thin.size(), str(thin)])
 	ok(lvl_bad.is_empty(), "§1: %d ladder rows' levels are not the levels their readings give by the pre-registered rule: %s" % [lvl_bad.size(), str(lvl_bad)])
-	# THE DOCUMENT CARRIES THE LADDER's FIGURES AND SAYS WHICH ARM RAN, AND THAT IP's ARE SUPERSEDED.
-	var st := _doc("res://docs/state.md")
-	var missing: Array = []
-	for r in lrows:
-		if removed_at_iz.has(String(r["id"])):
-			continue
-		# RE-POINTED AT JA §1: the ladder names a card as IW knew it, and the state file's table carries it under the name the deck
-		# gives it today (the card IW read as the old name is Leaden since JA; its id is unmoved).
-		var shown := String((mods.get(String(r["id"]), {}) as Dictionary).get("name", r["modifier"]))
-		if not st.contains("| %s | %.3f" % [shown, float(r["reading"])]):
-			missing.append(shown)
-	ok(missing.is_empty(), "§1: %d modifiers' readings are not the figures docs/state.md's grades table carries: %s" % [missing.size(), str(missing)])
+	# THE ARCHIVE SAYS WHICH ARM RAN, AND THAT IP's ARE SUPERSEDED. (The arm on the readings in state.md's grades table retired
+	# at the docs cleanup, 18 Dec: the table was a measurement record and moved to the archive with the old state.md.)
 	# RE-POINTED AT IX §3: IX archived IW's grades block word for word, its heading struck as superseded by the cost scale, so
-	# the arm IW's tables gave and the ladder's figures replacing IP's are IW's record, read where that record lives; the
-	# readings above stay the live file's, IX's grades table carrying them.
+	# the arm IW's tables gave and the ladder's figures replacing IP's are IW's record, read where that record lives.
 	var arch := _doc("res://DoD-archive/state-archive.md")
 	ok(arch.contains(ARM_NEEDLE[a["arm"]]), "§1: the state archive does not keep the arm the tables give (%s) — the screen's best R5 is %.2f and the cuts real %s" % [a["arm"], a["best"], str(a["real"])])
 	ok(arch.contains(SUPERSEDED_NEEDLE), "§1: the state archive does not keep the ladder's figures replacing IP's — the measurement replaces the record rather than checking it")
@@ -510,13 +499,11 @@ func _s3_the_retakes() -> void:
 	var st := _flat(_doc("res://docs/state.md"))
 	var rt := _tsv("res://" + RETAKE, ["arm", "figure", "record", "iw", "iw_se", "n", "state_needle"])
 	var taken := {}
-	var unwritten: Array = []
+	# (The arm holding each re-taken figure written in state.md retired at the docs cleanup, 18 Dec: measurements moved out of
+	# state.md to the archive. The marks' arm below still reads the live file.)
 	for r in rt:
 		taken["%s|%s" % [r["arm"], r["figure"]]] = r
-		if String(r["state_needle"]).length() < 8 or not st.contains(_flat(String(r["state_needle"]))):
-			unwritten.append("%s %s" % [r["arm"], r["figure"]])
 	ok(rt.size() >= 11, "§3: the re-take table holds %d rows — IV marked eleven figures and IW reads two IV could not" % rt.size())
-	ok(unwritten.is_empty(), "§3: %d re-taken figures are not written in docs/state.md where the record stood: %s" % [unwritten.size(), str(unwritten)])
 	var drive := _tsv("res://" + DRIVE_TABLE, ["arm", "figure", "verdict", "recorded", "mark"])
 	var outlived: Array = []
 	var marks := 0
@@ -529,4 +516,4 @@ func _s3_the_retakes() -> void:
 			outlived.append(key)
 	ok(marks >= 11, "§3: IV's table names %d marked figures — the arm below would prove nothing over fewer" % marks)
 	ok(outlived.is_empty(), "§3: %d SUPERSEDED-PENDING marks stand over a figure IW re-took — a mark that outlives its re-take is the stale claim it was invented to prevent: %s" % [outlived.size(), str(outlived)])
-	print("    CHECKED %d re-taken figures written, %d of IV's marks read against them" % [rt.size(), marks])
+	print("    CHECKED %d re-taken figures, %d of IV's marks read against them" % [rt.size(), marks])

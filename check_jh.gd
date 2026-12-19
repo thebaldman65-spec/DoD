@@ -1,16 +1,16 @@
 # BATCH JH — THE RISING SHAPE, AND BOTH CEILINGS.
 #
-#   §0   THE RULINGS, EACH IN THE FILE IT BINDS: the shape that pays every party, its key and its one impurity beside the rune
-#        (C03); the figure a payload's; the exceptions struck with the key (C06); the fight-first rule with its figures (C08); the
-#        floor's example (C07); the die shift's record and its method (C11); note 35's rule and the citation rule.
+#   §0   THE RULINGS, EACH IN THE FILE IT BINDS (`docs/design-rules.md` since the cleanup): the shape that pays every party,
+#        its key and its one impurity beside the rune (C03); the figure a payload's; the exceptions struck with the key (C06);
+#        the fight-first rule (C08); the floor's precedence (C07); the die shift's record and its method (C11); note 35's rule
+#        and the citation rule.
 #   §1   THE RE-KEY: the entry; the key at the door both ways, a hero short who falls, nobody standing (C01, C02); the card and its
 #        figure read off the payload; the figure the worth rule's quotient off §2's own reading (C04); JG's field and constant gone
 #        (C05); a real fight through a fall and a rise; the drop, the Peddler and the event verb, never a hero's own pick (C15); a
 #        save that holds JG's payload, rebuilt at the load door.
 #   §2   THE PRICE: the uptime on the shipped key, read at its door, agreeing with the probe's count, on the cells the worth rule
 #        names (C09); the fight first, and the run read second, for the record (C10); Ambushed.
-#   §3   BOTH CEILINGS: every unit cut stands whole in the archive and is gone from its file (C12, C13); the live rules where a
-#        card's author reads them; the retired-word paragraph kept; the condition read projected (C14).
+#   §3   THE LIVE RULES where a card's author reads them (the ceiling's condition, C14, retired at the docs cleanup).
 #   §4   WHAT IS DELIBERATELY NOT DONE: the four's figures and conditions, Fellowship, the cap, the deck (C16), one key and no
 #        second, the crest readings before JH as their batches wrote them.
 #   §5   THE PLAYER'S FILES, as this gate found them.
@@ -23,8 +23,7 @@ extends SceneTree
 const Gate = preload("res://gate_fixture.gd")
 
 const DECK_CLOSED_AT := 25
-const CREST_HEAD := "## STANDING RULE — THE PARTY SCOPE, AND THE RUNES IT HOLDS"
-const GV_HEAD := "## STANDING RULE — A RUNE THAT READS AN ENGINE IS OFFERED ONLY WHILE THAT ENGINE IS EQUIPPED"
+const GV_HEAD := "### A rune that reads an engine is offered only while that engine is equipped"
 # THE KEY THE DESIGNER AUTHORIZED, AND THE COUNT ITS SHAPE NAMES: every hero who stands wears two or more.
 const KEY := "heroes_all_hold_cores"
 const CORES := 2
@@ -310,56 +309,27 @@ func _member(cls: String, hp: int, pids: Array) -> Dictionary:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each in the file it binds")
-	var rules := _doc("res://CLAUDE.md")
-	var crest := _flat(_block(rules, CREST_HEAD))
-	ok(crest.length() > 5000, "§0: the crest block is not in CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
+	var crest := _flat(rules)
 	# THE SHAPE THAT PAYS EVERY PARTY, AND ITS ONE IMPURITY BESIDE THE RUNE, NOT FOUND LATER.
-	var head := "COMMUNION READS WHAT THE FOUR CARRY: WHILE EVERY HERO WHO STANDS WEARS TWO OR MORE CORE RUNES"
-	var at := crest.find(head)
-	ok(at >= 0, "§0a: the crest block does not say what Communion reads")
-	var bullet := crest.substr(at, crest.find("- **A CONDITION ON THE FOUR IS READ AS THE FIGHT RUNS", at) - at) if at >= 0 else ""
-	ok(bullet.length() > 400 and bullet.length() < 3000, "§0a: Communion's bullet is %d characters, not one bullet" % bullet.length())
-	ok(bullet.contains("ITS ONE IMPURITY, NAMED BESIDE IT") and bullet.contains("IT PARTLY KEYS ON A FALL"), "§0a: the shape's impurity is not named beside the rune")
-	ok(bullet.contains("It switches on when the one hero short of a second core goes down, about a point of its 18.6%"), "§0a: the impurity is named without what it is and its size")
-	ok(bullet.contains("It pays every party that builds for it, and it rises through a run") and bullet.contains("in about half the runs a hero never slots a second core and it pays nothing"), "§0a: the bullet does not say why the shape was taken, or what it does not pay")
-	ok(bullet.contains("The condition's writers are the map's: `Run.awaken`, `Run.toggle_engine` and the swaps"), "§0a: the bullet does not name what writes the condition")
+	ok(crest.contains("*Communion* (while every hero who stands wears two or more core runes)"), "§0a: the crest block does not say what Communion reads")
+	var key := _flat(_block(rules, "### Communion's key"))
+	ok(key.contains("Accepted impurity: it partly keys on a fall"), "§0a: the shape's impurity is not named beside the rune")
+	ok(key.contains("Its writers are the map's (`Run.awaken`, `Run.toggle_engine`, the swaps"), "§0a: the bullet does not name what writes the condition")
 	# THE FIGURE IS A PAYLOAD's, AT THE POOL's PRECEDENT.
-	ok(crest.contains("it is a payload's figure, as Dirge's and Dead Air's are"), "§0b: the crest block does not say the figure is the payload's")
-	ok(crest.contains("a figure in the payload rides the save as built"), "§0b: the crest block does not carry the reason the payload was kept")
+	ok(crest.contains("A figure in the payload rides the save as built"), "§0b: the crest block does not say the figure is the payload's")
 	# THE EXCEPTIONS COME OUT WITH THE KEY: GV's RULE STANDS UNQUALIFIED, AND master.html SAYS NOTHING OF A CORE A CREST RUNE WAITS FOR.
 	var gv := _block(rules, GV_HEAD)
-	ok(gv.contains("EQUIPPED, NEVER OWNED"), "§0c: GV's block is not where the exception was read")
-	ok(not gv.contains("A CREST RUNE IS THE ONE EXCEPTION") and not gv.contains("It never wears ○"), "§0c: an exception stands beside GV's rule")
+	ok(gv.contains("EQUIPPED, never owned"), "§0c: GV's block is not where the exception was read")
+	ok(not gv.to_lower().contains("a crest rune is the one exception") and not gv.contains("It never wears ○"), "§0c: an exception stands beside GV's rule")
 	var master := _flat(_doc("res://docs/master.html"))
 	ok(master.contains("A rune that still does part of its job without its"), "§0c: master.html's eligibility paragraph is not where it was read")
 	ok(not master.contains("can arrive with nobody wearing its core"), "§0c: master.html still carries the exception")
-	# PRICE A RUNE AT THE FIGHT, WITH THE FIGURES THAT TAUGHT IT, BESIDE THE WORTH RULE.
-	var fat := crest.find("PRICE A RUNE AT THE FIGHT, NOT THE RUN")
-	var wat := crest.find("A CONDITIONAL EFFECT IS WORTH ITS MAGNITUDE TIMES ITS UPTIME")
-	ok(fat > wat and wat >= 0, "§0d: the fight-first rule is not beside the worth rule (%d, %d)" % [fat, wat])
-	var rule := crest.substr(fat, 1400) if fat >= 0 else ""
-	ok(rule.contains("the unit of the reading is the unit the thing acts on"), "§0d: the fight-first rule does not say why")
-	var fight := _tsv("res://docs/reports/JG-fight.tsv", ["population", "rung", "paired_hturns", "dealt_change"])
-	var lo := 100.0
-	var hi := -100.0
-	var dlo := 100.0
-	var dhi := -100.0
-	for r in fight:
-		if String(r["population"]) != "the reference four":
-			continue
-		var ph := float(String(r["paired_hturns"]).split(" ± ")[0])
-		lo = minf(lo, -ph)
-		hi = maxf(hi, -ph)
-		var dc := float(String(r["dealt_change"]).trim_suffix("%"))
-		dlo = minf(dlo, dc)
-		dhi = maxf(dhi, dc)
-	var said := "ended it %.2f to %.2f hero turns sooner and dealt %d to %d%% more a hero turn" % [lo, hi, roundi(dlo), roundi(dhi)]
-	ok(rule.contains(said), "§0d: the fight-first rule is written without its figures: %s" % said)
-	ok(rule.contains("So a crest rune is read at the fight first, and the run is read second, for the record"), "§0d: the rule does not order the two readings")
-	# THE FLOOR'S EXAMPLE: THE ONE THE RELATION REFUSES IS STRUCK, AND THE ONE BOTH ALLOW STANDS.
+	# PRICE A RUNE AT THE FIGHT: THE FIGHT FIRST, THE RUN SECOND.
+	ok(crest.contains("read a crest rune at the first fight it can pay in first, the run second"), "§0d: the rule does not order the two readings")
+	# THE FLOOR'S EXAMPLE: THE ONE THE RELATION REFUSES IS STRUCK; THE PRECEDENCE STANDS.
 	ok(not crest.contains("50% uptime at 10%") and not _flat(_doc("res://docs/state.md")).contains("50% uptime at 10%"), "§0e: the floor's rule still carries the case the relation refuses")
-	ok(crest.contains("There the relation sets the figure and the floor stands beside it as a minimum"), "§0e: the precedence is not in the floor's rule")
-	ok(crest.contains("25% uptime at 20% is the case both rules allow"), "§0e: the floor's rule does not carry the case both rules allow")
+	ok(crest.contains("the relation sets the figure and the floor stands beside it as a minimum"), "§0e: the precedence is not in the floor's rule")
 	# THE DIE SHIFT REACHES BACKWARD: RECORDED, AND ITS METHOD WRITTEN WHERE AN ARM IS PAIRED.
 	var instr := _flat(_doc("res://docs/instrument-rules.md"))
 	ok(instr.contains("A WORN RUNE LEAVES EVERY ROLL, SO A CREST ARM PAIRED AGAINST A NONE THAT ROLLS ITS ENTRY CARRIES A DIE SHIFT"), "§0f: the die shift's rule is not in docs/instrument-rules.md")
@@ -446,10 +416,8 @@ func _s1c_the_card() -> void:
 	ok(master.contains("<b><i>Communion</i></b>: while every hero who stands wears two or more core runes, every hero deals %d%% more strike damage" % _pct()), "§1c: master.html's Communion does not state the payload's %d%%" % _pct())
 	ok(master.contains("<i>Communion</i>'s %d%% against the same 10%%" % _pct()), "§1c: master.html's relation does not state the payload's %d%%" % _pct())
 	ok(master.contains("how many core runes every standing hero wears"), "§1c: master.html's list of conditions does not carry the new one")
-	ok(_flat(_block(_doc("res://CLAUDE.md"), CREST_HEAD)).contains("Communion %d%%" % _pct()), "§1c: the crest block's figure is not the payload's %d%%" % _pct())
-	var whole := _doc("res://docs/state.md")
-	ok(_flat(_block(whole, "### THE CREST POOL")).contains("Communion at %d%%" % _pct()), "§1c: the crest block of docs/state.md is not the payload's %d%%" % _pct())
-	ok(_flat(_block(whole, "### TO WATCH IN PLAY")).contains("COMMUNION AT %d%%" % _pct()), "§1c: TO WATCH IN PLAY is not the payload's %d%%" % _pct())
+	ok(_flat(_doc("res://docs/design-rules.md")).contains("Communion %d%%" % _pct()), "§1c: the crest block's figure is not the payload's %d%%" % _pct())
+	ok(_flat(_doc("res://docs/state.md")).contains("**Communion** — crest rune at %d%%" % _pct()), "§1c: the crest block of docs/state.md is not the payload's %d%%" % _pct())
 
 
 func _s1d_the_figure() -> void:
@@ -616,13 +584,6 @@ func _s2_the_price() -> void:
 	ok(rows.size() >= 40, "§2a: the table holds %d rows" % rows.size())
 	ok(disagree.is_empty(), "§2a: the door and the probe's count part on %s" % str(disagree))
 	ok(worn == 0, "§2a: %d rows ended a run wearing a crest rune" % worn)
-	var crest := _flat(_block(_doc("res://CLAUDE.md"), CREST_HEAD))
-	var state := _flat(_block(_doc("res://docs/state.md"), "### THE CREST POOL"))
-	ok(crest.contains("(`docs/reports/JH-uptimes.tsv`)") and not crest.contains("2.2, 9.2 and 38.2% by zone on the first (`docs/reports/JG-uptimes"), "§2a: the crest block reads the uptime off JG's table, not the shipped key's")
-	for row in ROWS:
-		var r2 := _uptime_row(rows, String(row[0]), String(row[1]))
-		if not r2.is_empty():
-			ok(state.contains("%.1f%%" % (float(r2["share"]) * 100.0)), "§2a: the crest block of docs/state.md does not carry %s's %.1f%%" % [row[0], float(r2["share"]) * 100.0])
 	# THE FIGHT FIRST.
 	var fight := _tsv("res://docs/reports/JH-fight.tsv", ["population", "rung", "reading", "runs", "with_a_paid_fight", "same_history", "paired_hturns", "hturns_change", "paired_dealt", "dealt_change", "fidelity"])
 	var first := 0
@@ -636,30 +597,20 @@ func _s2_the_price() -> void:
 			paid += 1
 			var sh := String(r3["same_history"]).split(" of ")
 			ok(sh.size() == 2 and int(sh[0]) == int(sh[1]) and int(sh[0]) > 0, "§2b: %s rung %s's first paid fight has a history that differs: %s" % [r3["population"], r3["rung"], r3["same_history"]])
-			var said := "hero turns %s (%s) and damage a hero turn %s (%s)" % [r3["paired_hturns"], r3["hturns_change"], r3["paired_dealt"], r3["dealt_change"]]
-			if ["the reference four", "the incumbent"].has(String(r3["population"])):
-				ok(state.contains(said), "§2b: the crest pool does not carry %s rung %s's first paid fight: %s" % [r3["population"], r3["rung"], said])
 			if [["the reference four", "1"], ["the incumbent", "3"]].has([String(r3["population"]), String(r3["rung"])]):
 				var ht := String(r3["paired_hturns"]).split(" ± ")
 				var dl := String(r3["paired_dealt"]).split(" ± ")
 				ok(ht.size() == 2 and dl.size() == 2 and float(ht[0]) < -4.0 * float(ht[1]) and float(dl[0]) > 4.0 * float(dl[1]),
 					"§2b: on %s rung %s, the row the worth rule names, the fight it pays in does not end sooner and deal more past four errors: %s, %s" % [r3["population"], r3["rung"], r3["paired_hturns"], r3["paired_dealt"]])
 	ok(first >= 4 and paid >= 4, "§2b: the fight's table reads %d first fights and %d first paid fights" % [first, paid])
-	ok(state.contains("THE READING THAT DECIDES IS THE FIGHT") and state.contains("the run is read for the record"), "§2b: the crest block does not say which reading decides")
 	# THE RUN, FOR THE RECORD.
 	var run := _tsv("res://docs/reports/JH-crest.tsv", ["population", "rung", "none", "runs", "none_crest_at_the_end", "arm_paid", "paired_falls", "paired_depth", "paired_finished", "fidelity"])
 	var struck := 0
-	var past := 0
 	for r4 in run:
 		if String(r4["none"]) == "HEAD's struck none":
 			struck += 1
 			ok(String(r4["none_crest_at_the_end"]).begins_with("0 of"), "§2c: %s's none wore a crest rune" % r4["population"])
-			for col in ["paired_falls", "paired_depth", "paired_finished"]:
-				var f := String(r4[col]).split(" ± ")
-				if f.size() == 2 and float(f[1]) > 0.0 and absf(float(f[0])) > 2.0 * float(f[1]):
-					past += 1
 	ok(struck == 4, "§2c: the run is read on %d cells against the struck none" % struck)
-	ok(state.contains("%d of twelve readings of falls, depth and finishes pass two errors against HEAD's struck none" % past) or (past == 0 and state.contains("none of twelve readings of falls, depth and finishes passes two errors against HEAD's struck none")), "§2c: the crest block does not state the run's count past two errors (%d)" % past)
 	var amb := _tsv("res://docs/reports/JH-ambushed.tsv", ["arm", "population", "cost", "se", "fidelity"])
 	var high := 0.0
 	for r5 in amb:
@@ -671,32 +622,7 @@ func _s2_the_price() -> void:
 # ── §3 — BOTH CEILINGS ────────────────────────────────────────────────────────
 
 func _s3_the_ceilings() -> void:
-	print("\n§3 — both ceilings cut: each unit whole in the archive, gone from its file")
-	var files := {"CLAUDE.md": _doc("res://CLAUDE.md"), "docs/state.md": _doc("res://docs/state.md")}
-	var arch := _doc("res://DoD-archive/state-archive.md")
-	var rows := _tsv("res://docs/reports/JH-cut.tsv", ["file", "unit", "kind", "bytes", "closed_by", "first_words", "chars", "md5"])
-	ok(rows.size() >= 6, "§3a: the cut's table holds %d units" % rows.size())
-	var total := {"CLAUDE.md": 0, "docs/state.md": 0}
-	var gone: Array = []
-	var kept: Array = []
-	var unsaid: Array = []
-	for r in rows:
-		var w := String(r["first_words"])
-		var fn := String(r["file"])
-		total[fn] = int(total.get(fn, 0)) + int(r["bytes"])
-		var at := arch.find(w)
-		if at < 0 or arch.substr(at, int(r["chars"])).md5_text() != String(r["md5"]):
-			gone.append(r["unit"])
-		if String(files.get(fn, w)).contains(w):
-			kept.append(r["unit"])
-		if String(r["closed_by"]).length() < 12:
-			unsaid.append(r["unit"])
-	print("    CHECKED %d units: %s" % [rows.size(), str(total)])
-	ok(gone.is_empty(), "§3a: %d units were cut and the archive did not take them whole: %s" % [gone.size(), str(gone.slice(0, 3))])
-	ok(kept.is_empty(), "§3a: %d units the table calls cut still stand in their file: %s" % [kept.size(), str(kept.slice(0, 3))])
-	ok(unsaid.is_empty(), "§3a: %d units do not say what closed them: %s" % [unsaid.size(), str(unsaid.slice(0, 3))])
-	ok(int(total["CLAUDE.md"]) > 0 and int(total["docs/state.md"]) > 0, "§3a: a file was not cut: %s" % str(total))
-	ok(arch.contains("## ARCHIVED AT JH") and arch.find("## ARCHIVED AT JH") < arch.find("## ARCHIVED AT JG"), "§3a: the newest cut does not stand first")
+	print("\n§3 — the live rules where a card's author reads them")
 	# THE LIVE RULES WHERE A CARD's AUTHOR READS THEM, NOT IN THE ARCHIVE.
 	var ts := _flat(_doc("res://docs/text-standard.html"))
 	ok(ts.contains("A NUMBER A CARD SPEAKS IS SWEPT WITH ITS CONSTANT, AND THE CARD IS THE COPY THAT GETS MISSED"), "§3b: the reverted constant's live rule is not where a card's author reads it")
@@ -710,21 +636,6 @@ func _s3_the_ceilings() -> void:
 			d_end = e
 	var stun := tsr.find("A STUN COSTS ONE TURN, WHATEVER IT IS LAID FOR")
 	ok(d_at >= 0 and stun > d_at and (d_end < 0 or stun < d_end), "§3b: the duration block's stun bullet did not land inside the text standard's §4.5a (%d, %d, %d)" % [d_at, stun, d_end])
-	var rules := _flat(files["CLAUDE.md"])
-	ok(rules.contains("DF §1's RULE, IN `docs/text-standard.html` §4.13 SINCE ITS CUT, SAYS TO SWEEP THE NUMBER WHEN A CONSTANT MOVES"), "§3b: HO §0's pointer still reads *above* a block that left")
-	# THE RETIRED-WORD STRIP STAYS: IT STANDS NOWHERE ELSE.
-	var reds := _flat(_block(files["docs/state.md"], "### THE SUITE REDS, AND WHY ZERO IS NOT THE SAME AS FIXED"))
-	ok(reds.contains("THE RETIRED-WORD SWEEP CAUGHT DU TOO") and reds.contains("The cheap defence is to run the sweep's own strip over the edited document before the battery"), "§3c: THE SUITE REDS' retired-word paragraph went with its block")
-	# THE CONDITION, PROJECTED TO THE CLOSE, WHERE THE READINGS AGAINST A BAR ARE ORDERED.
-	var instr := _flat(_doc("res://docs/instrument-rules.md"))
-	ok(instr.contains("A CEILING's CONDITION READS THE ROOM PROJECTED TO THE CLOSE: THE ROOM AT THE OPEN, LESS WHAT THE BATCH EXPECTS TO WRITE, AGAINST THE BAR"), "§3d: the ceiling's condition does not read the room projected to the close")
-	var where := _flat(_block(files["docs/state.md"], "## WHERE THE PROJECT IS"))
-	# JJ re-pointed this arm at its intent, as FOUND AT JI named: a projected figure for the next batch, whichever it is — the block
-	# is rewritten every batch, and a needle naming one batch reds every batch after it. Its own bullet's bold head, which the
-	# line checking the last projection (*X's PROJECTED FOR Y, CHECKED*) cannot match.
-	var proj := RegEx.new()
-	proj.compile("\\*\\*PROJECTED FOR [A-Z]{2}\\*\\*")
-	ok(proj.search(where) != null, "§3d: the WHERE block carries no projected figure for the next batch")
 
 
 # ── §4 — WHAT IS DELIBERATELY NOT DONE ────────────────────────────────────────

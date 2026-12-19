@@ -76,14 +76,10 @@ const SCRATCH_PROFILE := "user://jn_profile.json"
 const SCRATCH_RELICS := "user://jn_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const ANSWERED := "all accepted as taken"
-const COOLDOWNS_HEAD := "### THE WARBAND's COOLDOWNS"
-const READ_HEAD := "### WHAT THE RAISE DID, AND THE GAME WITH TALENTS"
-const MANA_HEAD := "### THE CLERIC's MANA RATE"
-const SANCTITY_HEAD := "### SANCTITY's STEP"
-const BOIL_HEAD := "### BOIL OVER'S RATE"
-const GRADES_HEAD := "### THE BARGAIN DECK's GRADES"
-const FOUND_HEAD := "### FOUND AT JN AND NOT FIXED"
-const RECORDED := "recorded, not repaired"
+# What is true today (`docs/state.md`, "## What is true today") states each fact in one bullet, opened by these.
+const LINE_BULLET := "- **Warband cooldowns (JI's line)** —"
+const SANCTITY_BULLET := "- **Sanctity** —"
+const BOIL_BULLET := "- **Boil Over** —"
 const WAITS := "what waits on it"
 # THE READINGS ARM A OWES (the brief's list), each a row of the kept table.
 const ARC_ROWS := ["completed (runs)", "falls a run (runs)", "falls a fight, paired fights", "health at a fight's end, paired fights",
@@ -336,21 +332,18 @@ func _kit(path: String) -> Dictionary:
 	return v if v is Dictionary else {}
 
 
-func _figures(cell: String) -> Array:
-	var rx := RegEx.new()
-	rx.compile("[0-9]+\\.[0-9]+")
-	var out: Array = []
-	for m in rx.search_all(cell):
-		out.append(m.get_string())
-	return out
+# A bullet of `docs/state.md` by its opening words, flattened; "" when no bullet opens so.
+func _state_bullet(opening: String) -> String:
+	for l in _doc("res://docs/state.md").split("\n"):
+		if String(l).begins_with(opening):
+			return _flat(String(l))
+	return ""
 
 
 # ── §0 — JM's TEN RULINGS, AND THE BRIEF's CORRECTIONS ────────────────────────
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JM's ten rulings, answered and archived; the brief's corrections recorded")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n### JM's RULINGS OWED"), "§0: ### JM's RULINGS OWED is still in the open queue — it was answered")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JM's RULINGS OWED~~"))
 	ok(struck.contains(ANSWERED), "§0: the archive does not hold JM's rulings struck and answered")
 	var stale: Array = []
@@ -359,12 +352,6 @@ func _s0_the_rulings() -> void:
 		if _doc(p).contains("JM's RULINGS OWED"):
 			stale.append(p)
 	ok(stale.is_empty(), "§0: an answered ruling is still cited as owed in %s" % [stale])
-	# THE BRIEF's FOUR CORRECTIONS, IN THE RECORD: the tree before the arc by its commit, and the two grades the brief misread.
-	# SINCE JO THE PREMISES ITEM IS ARCHIVED WORD FOR WORD (a record that asks nothing): the corrections stand among FOUND AT JN's
-	# closed items in the archive, or in the block while it held them.
-	var found := _flat(_block(state, FOUND_HEAD)) + " " + _flat(_block(_doc("res://DoD-archive/state-archive.md"), FOUND_HEAD + " — ITS CLOSED ITEMS"))
-	var lacking: Array = ["141b0be", "Fleeting is a grade 2", "Encumbered a 1"].filter(func(x): return not found.contains(String(x)))
-	ok(found != "" and lacking.is_empty(), "§0: the record does not carry the brief's corrections: %s" % [lacking])
 
 
 # ── §0 — THE CLERIC's MANA, HALVED AT THE BAR's SETTER (C07) ──────────────────
@@ -454,12 +441,6 @@ func _s0_the_thinair() -> void:
 	ok(String(row[7]).strip_edges() == JN_TREE, "§0: Thin Air's re-read does not name the tree it was taken on, JN's")
 	var grade := int(((_run.MODIFIERS as Dictionary).get("thinair", {}) as Dictionary).get("severity", -1))
 	ok(grade == int(DECK["thinair"]), "§0: Thin Air's grade was repaired rather than recorded: %d" % grade)
-	# THE RE-READ STANDS WITH JN's READINGS, AND THE GRADES BLOCK POINTS AT IT (the close-read, M4).
-	var block := _flat(_block(_doc("res://docs/state.md"), READ_HEAD))
-	var grades := _flat(_block(_doc("res://docs/state.md"), GRADES_HEAD))
-	var figs := _figures(String(row[2]))
-	ok(figs.size() >= 2 and block.contains(String(figs[0])) and block.contains(RECORDED) and grades.contains(RECORDED),
-		"§0: the record does not state Thin Air's re-read after the cut, %s, or the grades block does not point at it" % RECORDED)
 
 
 # ── §0 — BOIL OVER, FLAT, A POINT OF RAGE AT A TIME (C09) ─────────────────────
@@ -515,8 +496,8 @@ func _s0_boil_over(s: Node) -> void:
 	var master := _untagged(_doc("res://docs/master.html"))
 	ok(master.contains("%s damage for every point spent, flat" % pp) and master.contains("a full bar of 100 is %d" % full),
 		"§0: the master document does not state Boil Over's flat figure")
-	var rec := _flat(_block(_doc("res://docs/state.md"), BOIL_HEAD))
-	ok(rec.contains("%s damage a point of Rage, flat" % pp), "§0: the record does not state Boil Over's flat figure")
+	var rec := _state_bullet(BOIL_BULLET)
+	ok(rec.contains("%s damage a point of Rage poured, flat" % pp), "§0: the record does not state Boil Over's flat figure")
 
 
 # ── §0 — SANCTITY, READ OUT (C10) ─────────────────────────────────────────────
@@ -530,8 +511,10 @@ func _s0_sanctity() -> void:
 	ok(moved.is_empty(), "§0: Sanctity was changed rather than read out: %s" % [moved])
 	var body := Gate.fn_body("scripts/unit.gd", "sanctity_steps", _cache)
 	ok(body.contains("return mini(sanctity_events / SANCTITY_PER_STEP, SANCTITY_MAX_STEPS)"), "§0: what steps Sanctity was changed")
-	var rec := _flat(_block(_doc("res://docs/state.md"), SANCTITY_HEAD))
-	ok(rec.contains(WAITS) and rec.contains("Rune of the Hierophant"), "§0: the record does not read Sanctity out — what it is and %s" % WAITS)
+	# WHAT IT IS, OFF ITS CONSTANTS: the Hierophant's engine, a step every SANCTITY_PER_STEP status changes, SANCTITY_MAX_STEPS at most.
+	var rec := _state_bullet(SANCTITY_BULLET)
+	ok(rec.contains("the Hierophant's engine") and rec.contains("every %d status changes" % int(_unit_f("SANCTITY_PER_STEP")))
+		and rec.contains("max %d" % int(_unit_f("SANCTITY_MAX_STEPS"))), "§0: the record does not read Sanctity out — what it is and %s" % WAITS)
 
 
 # ── §1 — EVERY KIND's SECOND DAMAGING MOVE CLEARS THE LINE ────────────────────
@@ -751,15 +734,9 @@ func _s1_the_texts() -> void:
 			said_pop += 1
 	print("    the kept table: %d raised, the data %d" % [said_pop, _pop.size()])
 	ok(wrong.is_empty() and said_pop == _pop.size(), "§1: the kept table does not state the raise as the data does: %s" % [wrong])
-	# THE RECORD NAMES EACH RAISED MOVE AMONG THE MOVES THAT COOL, WITH ITS BAND, AND STATES THE LINE OFF ITS SOURCE (R01).
-	var rec := _flat(_block(_doc("res://docs/state.md"), COOLDOWNS_HEAD))
-	var missing: Array = []
-	for p2 in _pop:
-		if not rec.contains("%s %.2f (%d)" % [p2[1], float(p2[4]), p2[3]]):
-			missing.append(p2[1])
-	ok(missing.is_empty(), "§1: the record does not name a raised move with its band: %s" % [missing])
-	var read := _flat(_block(_doc("res://docs/state.md"), READ_HEAD))
-	ok(read.contains("%s× its own basic" % str(_line)), "§1: the record does not state the line off its source, %s× its own basic" % str(_line))
+	# THE RECORD STATES THE LINE OFF ITS SOURCE (R01): `docs/state.md`'s warband-cooldowns bullet.
+	var read := _state_bullet(LINE_BULLET)
+	ok(read.contains("≥%s× its kind's basic" % str(_line)), "§1: the record does not state the line off its source, %s× its own basic" % str(_line))
 
 
 # ── §2 — THE TWO ARMS ─────────────────────────────────────────────────────────
@@ -771,13 +748,6 @@ func _s2_the_arms() -> void:
 	# C12: THE READINGS THE BRIEF NAMED, THE WARBAND's BLOWS A FIGHT AMONG THEM, EACH WITH ITS PAIRED DIFFERENCE.
 	var lacking: Array = ARC_ROWS.filter(func(r): return not a.has(r) or (a[r] as Array).size() < 3 or String(a[r][2]).strip_edges() == "")
 	ok(lacking.is_empty(), "§2: Arm A's kept reading lacks a row the brief named, or its paired difference: %s" % [lacking])
-	var read := _flat(_block(_doc("res://docs/state.md"), READ_HEAD))
-	var gone: Array = []
-	for k in ["the warband's blows a fight, paired fights", "health at a fight's end, paired fights"]:
-		for fig in _figures(String((a.get(k, ["", "", ""]) as Array)[2])):
-			if not read.contains(fig):
-				gone.append("%s: %s" % [k, fig])
-	ok(read != "" and gone.is_empty(), "§2: the record states Arm A without the warband's blows a fight or the outcomes: %s" % [gone])
 	# C11: ARM B WORE TALENTS, READ OFF ITS OWN BANNER, UNDER A POLICY THE KEPT TABLE AND THE CENSUS NAME.
 	var p := _table(_doc(KEPT_PLAYED))
 	ok(p.size() > 4, "§2: the kept table %s is not in the tree" % KEPT_PLAYED)

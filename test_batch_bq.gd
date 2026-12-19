@@ -340,7 +340,7 @@ func _break_damage() -> void:
 # section is RETIRED, NOT REPAIRED, on the Melted Armor contract**: every comparison
 # it made is still computed and PRINTED below as the record of what the rule held
 # them to (`_retired`), none of them is asserted, and what IS asserted is the
-# ruling that retired it, where the rule lives — `CLAUDE.md` records the rule
+# ruling that retired it, where the rule lives — `docs/design-rules.md` records the rule
 # struck and says why. The cards are still authored weaker; the rebalance GP
 # recorded as owed stays owed, and is the designer's.
 #
@@ -358,11 +358,13 @@ func _retired(held: bool, what: String) -> void:
 func _weaker_half() -> void:
 	# THE RULING, ASSERTED WHERE THE RULE LIVES — the struck rule is kept in
 	# `CLAUDE.md` and said to be retired, and the live form of it is gone.
-	var claude := _src("res://CLAUDE.md")
-	ok(claude.contains("~~WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL~~ — RETIRED AT HD §1"),
-		"§2: CLAUDE.md does not record the class-wide 'weaker' rule as retired (HD §1)")
+	# RE-POINTED AT docs/cleanup: the rule and its retirement live in
+	# docs/design-rules.md now.
+	var claude := _src("res://docs/design-rules.md")
+	ok(claude.contains("The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)"),
+		"§2: docs/design-rules.md does not record the class-wide 'weaker' rule as retired (HD §1)")
 	ok(not claude.contains("**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**"),
-		"§2: CLAUDE.md still states the class-wide 'weaker' rule as a live rule")
+		"§2: docs/design-rules.md still states the class-wide 'weaker' rule as a live rule")
 	# THE KIT HEAL AGAINST HOLY'S. Greater Heal (Holy's Heal until KB) is 40% of the CLERIC's maximum; the kit's Heal
 	# (Ministration until KB) read 35% of the TARGET's at KA and reads 20% of the CLERIC's since KB (the designer's), so
 	# on any one Cleric it is the smaller of the two whatever the ally.
@@ -1237,21 +1239,11 @@ func _docs() -> void:
 	var glossary := _src("res://data/glossary.json")
 	ok(glossary.contains("class_draft"),
 		"§5: glossary.json has an entry for class-wide draft abilities")
-	var claude := _src("res://CLAUDE.md")
+	var claude := _src("res://docs/design-rules.md")
 	ok(claude.contains("CLASS_DRAFT_POOLS"),
-		"§5: CLAUDE.md records CLASS_DRAFT_POOLS")
-	# RE-POINTED AT BATCH DF. THE OLD CHECK CANNOT PASS AND MUST NOT: CW §1 split
-	# this file into standing rules only and dropped every batch narrative with
-	# the rest, so "CLAUDE.md carries the batch block" now asserts the opposite
-	# of the architecture. WHAT REPLACED IT IS A RULE, and that is what is
-	# asserted here — the one line CW wrote to stop the blocks coming back. The
-	# batch's own narrative is asserted against the changelog below, on CD's `<h2>` pattern.
-	# (INVERTING to `not contains("BATCH BQ")` was refused: a batch code is
-	# legitimately named in passing inside surviving rules — CLAUDE.md names
-	# BATCH BN twice and BATCH CE once that way — so the inverse would fail on
-	# an ordinary citation. Anchor on the rule, not on the absence.)
-	ok(claude.contains("DO NOT ADD A BATCH BLOCK TO THIS FILE"),
-		"§5: ...and CLAUDE.md states the rule that replaced the batch block (CW §1)")
+		"§5: docs/design-rules.md records CLASS_DRAFT_POOLS")
+	# RETIRED AT docs/cleanup: the check that CLAUDE.md stated CW §1's "no batch
+	# block" line policed the old file's wording.
 
 
 # ---------- harness ----------

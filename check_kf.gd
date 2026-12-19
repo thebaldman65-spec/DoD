@@ -19,7 +19,7 @@
 #       of each of the two zones compose every fight, elite and boss node from that zone's roster, none empty, no Orc among them,
 #       every elite node fielding its zone's own elite, and
 #       every boss node the zone's own boss and no other boss-tagged kind (S2-090, GI's rule; the Hollow Crown is in both rosters).
-#   §3  THE RECORD: `CLAUDE.md` holds the zone rule's block and the chip bullet.
+#   §3  THE RECORD: `docs/design-rules.md` holds the zone rule's block and the chip rule's.
 #   §4  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a player reads the frames at a glance — the frame's
@@ -39,8 +39,8 @@ const ZONES_OLD := ["forest", "scarlands"]
 # The kind that may stand in an old zone's roster and a new one's: the end boss no node composes. BATCH KG §1 — the Orc Chief
 # travelled too until each new zone took its own elite (the designer's (a)); repaired to its intent, never deleted.
 const MAY_TRAVEL := ["hollow_crown"]
-const ZONE_BLOCK := "## STANDING DESIGN RULE — A ZONE FIELDS ITS OWN KINDS"
-const CHIP_WORDS := "A CHIP ON THE HERO SIDE SAYS WHICH WAY IT CUTS"
+const ZONE_BLOCK := "### A zone fields its own kinds"
+const CHIP_BLOCK := "### A hero-side chip says which way it cuts"
 const CUTS := "res://docs/reports/KF-cuts.tsv"
 # BATCH KJ — the census classes the rework's seven statuses by its own rows' meanings: the four hexes the warband lays on a hero
 # (Silenced, Branded, Doomed, Singled Out) are debuffs in DEBUFF_IDS; the three a body of the warband wears (Guarding, Hunkered,
@@ -433,15 +433,24 @@ func _s2_rosters() -> void:
 # ── §3 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s3_record() -> void:
-	print("\n§3 — the record: CLAUDE.md holds the zone rule's block and the chip bullet")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var at := cm.find(ZONE_BLOCK)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
-	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
-	ok(block.length() > 400 and block.contains("Frozen Plains") and block.contains("Drowned Barrow"),
-		"§3: CLAUDE.md's zone block is gone or names neither new zone")
-	ok(cm.contains(CHIP_WORDS), "§3: CLAUDE.md's chip block holds no bullet for the frame")
+	print("\n§3 — the record: docs/design-rules.md holds the zone rule's block and the chip rule's")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var block := _rule_block(cm, ZONE_BLOCK)
+	# The rule names the Barrow's own kinds as the Barrow's ("Drowned Thane (Barrow elite)").
+	ok(block.length() > 400 and block.contains("Frozen Plains") and block.contains("Barrow"),
+		"§3: docs/design-rules.md's zone block is gone or names neither new zone")
+	var chip := _rule_block(cm, CHIP_BLOCK)
+	ok(chip.contains("`BattleUnit.status_cut`") and chip.contains("framed red"), "§3: docs/design-rules.md's chip block holds no bullet for the frame")
 	print("    CHECKED the block (%d B) and the bullet" % block.length())
+
+
+# A `### ` block of `docs/design-rules.md` by its heading, to the next heading; "" when no block opens so.
+func _rule_block(text: String, head: String) -> String:
+	var at := text.find("\n" + head)
+	if at < 0:
+		return ""
+	var end := text.find("\n#", at + 4)
+	return text.substr(at, (end - at) if end > at else -1)
 
 
 # ── §4 — THE PLAYER's FILES ──────────────────────────────────────────────────

@@ -11,7 +11,7 @@ executing a brief — which is why it is ~~a third file and not a third seam~~ a
 `CLAUDE.md` (a fourth rule file since GR §2's split, so the struck words are kept as the record JT §1 repaired).
 
 **IT HOLDS ONLY RULES THAT ARE NOT RECORDED ELSEWHERE.** Nothing here is a summary of a rule that
-lives in `CLAUDE.md`, `docs/instrument-rules.md` or `docs/combat-rules.md`; a second copy of a rule is the defect that let
+lives in `CLAUDE.md`, `docs/design-rules.md`, `docs/instrument-rules.md` or `docs/combat-rules.md`; a second copy of a rule is the defect that let
 `CLAUDE.md` contradict itself 1900 lines apart after CW's split. **Where a rule below has a
 neighbour in another file, it POINTS at it and does not restate it.**
 
@@ -168,7 +168,7 @@ correcting six premises, and five batches followed it — FA, FB, FC, FD, FE.**
 
 · **A RECON IS NOT A DESIGN DOCUMENT AND MUST NOT PROPOSE CONTENT.** It reads out what is there.
   The moment it names a candidate it has started authoring, which is the next rule's territory and
-  `CLAUDE.md`'s *RUNE CONTENT IS WRITTEN WITH THE DESIGNER, ONE RUNE AT A TIME*.
+  `docs/design-rules.md`'s *Rune content is written with the designer, one rune at a time*.
 · **REGENERATE A RECON RATHER THAN HAND-EDITING IT**, and treat its findings the way a batch report
   is treated: they age, and the tree is the authority.
 
@@ -213,9 +213,9 @@ each.** Make the call, state it in the report, and move on.
 
 ## THE MERGE IS DEVELOPED ON ITS OWN BRANCH
 
-> **The merge is developed on its own branch — `class-merge`. `main` stays playable. A merge batch
-> commits and pushes to `class-merge`, and the push check reports THAT branch's remote against
-> local HEAD rather than `main`'s.**
+> **The merge is developed on its own branch — `class-merge`. `main` stays playable. Work lands on
+> `class-merge` by pull request from a branch of its own, and the push check reports THAT branch's
+> remote against local HEAD rather than `main`'s.**
 
 **The recon priced the merge at twelve to fourteen batches with the game BROKEN — not degraded —
 through roughly eight of them**, because the engine move cannot be staged per spec: the unit is a
@@ -223,9 +223,8 @@ CLASS, and there is no state in which one spec of a class has merged and its sib
 **A tree carrying fifty red targets has no differ**, so `main` is where the designer keeps playing
 and the branch is where the game is taken apart.
 
-· **`CLAUDE.md`'s push step POINTS HERE and is not restated there.** It reads `origin/main` because
-  until now there was only one branch; a merge batch confirms the BRANCH's remote against local
-  HEAD, by the same rule and with the same evidence.
+· **The commit, push and pull-request steps are in `CLAUDE.md`'s git section**: each batch pushes its
+  own branch and opens a pull request into `class-merge`; only the designer merges.
 · **THE BRANCH IS CUT FROM THE COMMIT THAT CARRIES THE PROFILE VERSION GUARD, NOT FROM BEFORE IT.**
   A branch cut earlier starts the merge without the one thing built to survive it.
 
@@ -401,5 +400,4 @@ party guessing now.
 **Handed over with the rules above as things not to touch, each named where it already stands:** balance (BALANCE IS THE
 DESIGNER's, above); a citation (JR §2's rule, above); a parse (`docs/instrument-rules.md`'s *VERIFY A PARSE BY GREPPING
 STDERR, NEVER BY A TALLY*); a population (`CLAUDE.md`'s *ASSERT THE GENERAL PROPERTY, NEVER A LIST*), the decision Lane B rests
-on; commit and push (the branch rule above). **Two more handed over with these live beside what they govern**: the state's
-ceiling, in `docs/state.md`'s preamble, and the retirement of a silent check, in `docs/instrument-rules.md`.
+on; commit and push (the branch rule above). **One more handed over with these lives beside what it governs**: the retirement of a silent check, in `docs/instrument-rules.md`.

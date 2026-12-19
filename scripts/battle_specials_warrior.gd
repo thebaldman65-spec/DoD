@@ -72,20 +72,6 @@ func _special_retaliate(attacker: BattleUnit, ab: Ability, target: BattleUnit, g
 	_log("%s: Retaliation stance" % attacker.unit_name, "#70d878")
 
 
-func _special_rampage(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
-		is_perfect: bool, empowered: bool) -> void:
-	var total_bleed := 0
-	for e in enemies:
-		if not e.dead:
-			total_bleed += e.bleed_buildup
-	var pct := total_bleed / 10 + (10 if is_perfect else 0)
-	_sfx("crit", -8.0, 0.7)
-	_apply_status(attacker, "rampage", 2, pct)
-	_message("%s scents the blood!" % attacker.unit_name)
-	_log("%s: Rampage — +%d%% damage from the warband's wounds" % [
-		attacker.unit_name, pct], "#70d878")
-
-
 # ================= BATCH BP — THE WARRIOR DRAFT =================
 func _special_blood_offering(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
 		is_perfect: bool, empowered: bool) -> void:
@@ -126,8 +112,8 @@ func _special_blood_offering(attacker: BattleUnit, ab: Ability, target: BattleUn
 
 func _special_gut_rip(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
 		is_perfect: bool, empowered: bool) -> void:
-	# AXIS: the bleedout stops being the enemy's clock. Bloodcraze, Scent
-	# of Blood, Arterial Spray and Blood Tithe all hang off a bleedout
+	# AXIS: the bleedout stops being the enemy's clock. Slaughterhouse,
+	# Exsanguination and the battle's bleedout tally all hang off a bleedout
 	# EVENT, and until now only the enemy's own accumulated buildup could
 	# pull that trigger.
 	#
@@ -135,8 +121,8 @@ func _special_gut_rip(attacker: BattleUnit, ab: Ability, target: BattleUnit, gra
 	# LINE OF THE ABILITY: `_add_bleed_with_burst` is topped up to 100
 	# rather than a copy of the burst being written here, so every talent
 	# that reads a bleedout sees this one, the Exsanguination capstone
-	# and the Rune of Exsanguination still apply, Arterial Spray still
-	# chains — and SLAUGHTERHOUSE still leaves the meter at 50 instead of
+	# and the Rune of Exsanguination still apply, Exsanguination's surge
+	# still chains — and SLAUGHTERHOUSE still leaves the meter at 50 instead of
 	# 0, which means a second Gut Rip four turns later has half a meter
 	# waiting for it. A private burst here would have been the one thing
 	# that made the ability do nothing for the lane it exists to serve.

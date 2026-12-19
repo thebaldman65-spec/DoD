@@ -6,9 +6,8 @@
 # what it calls (GDScript refuses a call to a function only a file above declares). Nothing inside a function moved.
 extends "res://scripts/battle_display.gd"
 
-# Talent chips whose value depends on battle-wide state (Crushing Blows reads
-# the whole enemy party's bloodloss). Called every loop tick and after bleed
-# changes; Iron Will keeps itself fresh inside unit._refresh_chips instead.
+# Talent chips whose value depends on battle-wide state. Called every loop
+# tick and after bleed changes; Iron Will keeps itself fresh inside unit._refresh_chips instead.
 func _update_talent_chips() -> void:
 	# Heavy Plating's live-total chip lives in refresh_bars, which only HP
 	# changes drive — Shieldwall's stance moves that total on its own clock,
@@ -30,18 +29,6 @@ func _update_talent_chips() -> void:
 				ee_info[2], ee_desc, ee_pct)
 		else:
 			h.remove_display_chip("keen_eyes")
-	var party_bleed := 0
-	for foe in enemies:
-		if not foe.dead:
-			party_bleed += foe.bleed_buildup
-	for h in heroes:
-		if h.dead or h.crushing_blows_ranks == 0:
-			continue
-		var cb_step := _crushing_step(h)
-		var pen: int = 9 * int(party_bleed / float(cb_step))
-		h.update_display_chip("crushing_blows", "+%d%%" % pen,
-			"Crushing Blows: +9%% armor penetration for\nevery %d bloodloss on the enemy team.\nCurrently +%d%% (%d total bloodloss)." % [
-				cb_step, pen, party_bleed])
 	# OVERBURN's live chip. BATCH BS §2 took the drain out of it with the drain
 	# itself — the chip showed two numbers because the spec was a trade and half
 	# of it was invisible; there is one number now and it is the bonus. What the
@@ -109,16 +96,6 @@ func _update_talent_chips() -> void:
 			_log("   → Talent: Chain Ignition — %s of %s's flame passes to %s" % [
 				_laid_words(ew_t, ew_share), foe.unit_name,
 				ew_t.unit_name], "#b0a8e0")
-	# Scent of Blood: the ramp chip counts the battle's bleedouts.
-	for h in heroes:
-		if h.dead or h.scent_ranks == 0 or h.bleedouts_this_battle == 0:
-			continue
-		var sc_pct: int = 10 * h.scent_ranks * h.bleedouts_this_battle
-		var sc_desc := "Scent of Blood: +%d%% damage per enemy\nbled out this battle. Currently +%d%%\n(%d bleedouts)." % [
-			10 * h.scent_ranks, sc_pct, h.bleedouts_this_battle]
-		var sc_info: Array = STATUS_INFO["scent"]
-		h.set_display_chip("scent", sc_info[0], "+%d%%" % sc_pct, sc_info[2],
-			sc_desc, sc_pct)
 	# Deathwish / Undying Rage: edge-state chips that light while the
 	# Berserker rides low health.
 	for h in heroes:
@@ -4115,8 +4092,8 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 		# BATCH BM §2 — SLAUGHTERHOUSE (Berserker, Bloodletting row 8). The
 		# meter no longer resets to zero on a bleedout: it falls to the node's
 		# value, so the SAME enemy can bleed out repeatedly and every payoff
-		# hanging off a bleedout event (Scent of Blood, Bloodcraze, Blood
-		# Tithe, Arterial Spray) fires again. Written HERE, immediately after
+		# hanging off a bleedout event (Exsanguination's surge, Blood Debt,
+		# the Rune of the Slaughterhouse) fires again. Written HERE, immediately after
 		# add_bleed has zeroed it, because add_bleed is unit-side and cannot
 		# see the party.
 		if not victim.is_hero:
@@ -4163,8 +4140,7 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 		if bleed_land > 0:
 			victim.float_text("BLEEDOUT %d" % bleed_land, Color(0.9, 0.15, 0.2), true)
 		if not victim.is_hero:
-			# The battle's bleedout tally — every hero carries the counter
-			# (Scent of Blood reads it attacker-side).
+			# The battle's bleedout tally — every hero carries the counter.
 			for tally_h in heroes:
 				tally_h.bleedouts_this_battle += 1
 			# BATCH LP §5 — BLOOD LOSS: a body that survives its bleedout is bled white for a while, whoever filled its meter.
@@ -4193,7 +4169,7 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 			# strike loop for the reason the node three screens up is here: this
 			# is where a bleedout IS, so every route to one pays — a meter that
 			# filled on its own, Gut Rip's forced burst, the Exsanguination
-			# capstone's deeper bite and Arterial Spray's chain alike.
+			# capstone's deeper bite and its chain alike.
 			#
 			# **IT CHAINS WITH EXSANGUINATION AND IS BOUNDED ANYWAY.** Both hang
 			# off this same event, so a capstone Berserker's bleedouts are worth
@@ -4214,9 +4190,8 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 				butcher_rune.free_action_taken = true
 				_grant_free_action(butcher_rune, "SLAUGHTERHOUSE",
 					"Rune: the Slaughterhouse — the bleedout is an opening")
-			# BATCH BW — BLOOD DEBT COLLECTS, and it sits beside Bloodcraze
-			# because it is the marked version of the same idea at much larger
-			# scale (holding both is a real sustain build).
+			# BATCH BW — BLOOD DEBT COLLECTS: a heal paid on a marked enemy's
+			# bleedout.
 			#
 			# **THE MARK IS NOT REMOVED.** That is the whole card and it is the
 			# clause most likely to be built as one-shot by accident:
@@ -4241,38 +4216,11 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 					creditor.heal_amount(debt_heal)
 					# BOOKED THROUGH `_stat_heal`, BC's ONE credit door, because
 					# this is an ABILITY's output and abilities are credited.
-					# Bloodcraze directly below does NOT book, and that is a
-					# pre-existing TALENT-instrumentation gap rather than a
-					# precedent to copy — matching it here would make a drafted
-					# card invisible to every contribution row in the project.
 					_stat_heal(creditor, debt_heal, creditor)
 					creditor.float_text("+%d Blood Debt" % debt_heal,
 						Color(0.85, 0.2, 0.3))
 					_log("   → Blood Debt: %s collects on the mark (+%d HP, %d%% of maximum)" % [
 						creditor.unit_name, debt_heal, debt_pct], "#e05050")
-			for feaster in heroes:
-				if not feaster.dead and feaster.bloodcraze > 0:
-					var craze := maxi(int(feaster.max_hp * 0.12 * feaster.bloodcraze), 1)
-					feaster.heal_amount(craze)
-					feaster.float_text("+%d Bloodcraze" % craze, Color(0.85, 0.3, 0.3))
-					_log("   → Bloodcraze: %s feasts (+%d HP)" % [feaster.unit_name,
-						craze], "#b0a8e0")
-			# Blood Tithe: the bleedout pays its toll in Rage.
-			for bt_h in heroes:
-				if not bt_h.dead and bt_h.blood_tithe_ranks > 0:
-					var tithe := 45 * int(bt_h.blood_tithe_ranks)
-					bt_h.resource = mini(bt_h.resource + tithe, bt_h.max_resource)
-					bt_h.float_text("+%d Rage" % tithe, Color(1.0, 0.5, 0.4))
-					bt_h.refresh_bars()
-					_log("   → Blood Tithe: %s collects %d Rage" % [
-						bt_h.unit_name, tithe], "#b0a8e0")
-			# Scent of Blood: the ramp deepens with every bleedout.
-			for sc_h in heroes:
-				if not sc_h.dead and sc_h.scent_ranks > 0:
-					_log("   → Scent of Blood: %s sharpens (+%d%% damage, %d bleedouts)" % [
-						sc_h.unit_name,
-						10 * sc_h.scent_ranks * sc_h.bleedouts_this_battle,
-						sc_h.bleedouts_this_battle], "#b0a8e0")
 		_sfx("crit", -5.0, 0.8)
 		if bleed_land > 0:
 			_log("   → %s BLEEDS OUT for %d" % [victim.unit_name, bleed_land], "#e05050")
@@ -4287,14 +4235,11 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 				_on_beast_death(victim)
 			elif not victim.is_hero:
 				_on_enemy_death(victim)
-		# Arterial Spray / Exsanguination: the burst blood finds a new host.
+		# Exsanguination: the burst blood finds a new host — a FULL transfer.
 		# Each chain visits an enemy at most once, so a full-buildup wave
 		# sweeps the field and stops.
 		if not victim.is_hero:
-			# Batch AJ: Arterial Spray is a FULL transfer now — the node is a
-			# row, so it reads as all-or-nothing rather than a quarter a rank.
-			var t_pct := (1.0 if (exsang or _max_hero_rank("arterial_ranks") > 0) \
-				else 0.0)
+			var t_pct := 1.0 if exsang else 0.0
 			if t_pct > 0.0:
 				chain_hops.append(victim)
 				var hosts: Array = enemies.filter(
@@ -4302,25 +4247,13 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 				if not hosts.is_empty():
 					var host: BattleUnit = hosts.pick_random()
 					var surge := int(round(100.0 * t_pct))
-					_log("   → %s: %d Bleed surges to %s" % [
-						("Exsanguination" if exsang else "Arterial Spray"),
+					_log("   → Exsanguination: %d Bleed surges to %s" % [
 						surge, host.unit_name], "#e08850")
 					_add_bleed_with_burst(host, surge, chain_hops)
 	else:
-		# Hemorrhage (talent): enough open wounds leave the enemy Crippled.
-		# Batch AJ made the threshold a flat 60 — one node, one number.
-		var hem := 0
-		for h in heroes:
-			if not h.dead:
-				hem = maxi(hem, h.hemorrhage_ranks)
-		if hem > 0 and not victim.is_hero and not victim.has_status("cripple") \
-				and victim.bleed_buildup >= 60:
-			_apply_status(victim, "cripple", 2)
-			_log("   → Hemorrhage: %s is Crippled by blood loss" % victim.unit_name,
-				"#8cc843")
 		_log("   → %s: +%d Bleed (%d/100)" % [victim.unit_name, amount,
 			victim.bleed_buildup], "#e08850")
-	_update_talent_chips()  # Crushing Blows tracks the enemy party's bleed
+	_update_talent_chips()
 
 
 # Unique bonus effects for Perfect skill checks (per ability).

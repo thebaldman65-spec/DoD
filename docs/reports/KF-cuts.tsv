@@ -21,7 +21,6 @@ poison	Poison	P	debuff	in DEBUFF_IDS — the game's registry of debuffs, which I
 quickdraw	Quick Draw	QD	buff	helps its bearer; its words name no harm to it
 parry_up	Parry Up	P+	buff	helps its bearer; its words name no harm to it
 mana_shield	Mana Shield	MS	buff	helps its bearer; its words name no harm to it
-rampage	Rampage	Rp	buff	helps its bearer; its words name no harm to it
 unity	Unity	Un	buff	helps its bearer; its words name no harm to it
 bewitch	Bewitched	Bw	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 psychosis	Psychosis	Py	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
@@ -55,7 +54,6 @@ wrath	Divine Wrath	DW	buff	helps its bearer; its words name no harm to it
 umbral_sigil	Umbral Sigil	US	debuff	in DEBUFF_IDS — the game's registry of debuffs, which Iron Will counts and most cleanses lift
 battle_shout	Battle Shout	BS	buff	helps its bearer; its words name no harm to it
 blood_price	Blood Price	Pr	buff	helps its bearer; its words name no harm to it
-scent	Scent of Blood	So	buff	helps its bearer; its words name no harm to it
 deathwish	Deathwish	Dh	buff	helps its bearer; its words name no harm to it
 undying_rage	Undying Rage	UR	buff	helps its bearer; its words name no harm to it
 shield_charges	Interpose	IP	buff	helps its bearer; its words name no harm to it

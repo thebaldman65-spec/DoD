@@ -101,7 +101,8 @@ const NEAR_MISSES := {
 # ...and the strings in the game's own scripts that spell one of the two that ship
 # (§5e): a log line of a field nothing writes since the twelve trees went (FX).
 const LITERAL_MISSES := {
-	"Tithe": ["battle.gd:    → Blood Tithe: %s collects %d Rage"],
+	# Blood Tithe's log line went with the dormant talent code (fix/twin-hunt-and-dormant, `docs/design-rules.md`'s Rune seeds).
+	"Tithe": [],
 	"Fellowship": [],
 	# BATCH JG §3 — the Devout's deleted node: its log line and the sim's Faith term, neither reachable by a player, named.
 	"Communion": ["battle.gd:    → Talent: Communion — %s's fervor spreads to %s", "battle.gd: Communion"],
@@ -1662,9 +1663,10 @@ func _s7_elevation() -> void:
 	ok(c_at > 0 and c_win.contains("BINDING OATH swears him a stack") and stale.search(c_win) == null,
 		"§7: the comment above Elevation's definition still speaks the threshold as a number")
 	# THE RULE, WHERE A FUTURE SESSION READS IT.
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.length() > 100000 and cm.contains("CARD TEXT AND COMMENTS DO NOT NAME A MAGNITUDE A CONSTANT HOLDS"),
-		"§7: CLAUDE.md does not carry the standing rule the ruling set")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("### Card text and comments do not name a magnitude another constant holds")
+			and cm.contains("Elevation's *gains 2 stacks* = `ELEVATION_STACKS`"),
+		"§7: docs/design-rules.md does not carry the standing rule the ruling set")
 
 
 # ── §8 — THE COPIES' POLICY ─────────────────────────────────────────────────

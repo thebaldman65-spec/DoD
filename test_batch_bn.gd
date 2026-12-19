@@ -542,7 +542,9 @@ func _docs() -> void:
 		"master.html's difficulty table reads the new rung-1 multiplier")
 	ok(doc.contains("&times;1.00") or doc.contains("×1.00"),
 		"...and rung 2 still reads x1.00 in the same table")
-	var claude := _src("res://CLAUDE.md")
+	# RE-POINTED AT docs/cleanup: the ladder's standing reference moved from
+	# CLAUDE.md to docs/design-rules.md ("### The difficulty ladder"), a table.
+	var claude := _src("res://docs/design-rules.md")
 	# **RE-POINTED AT BATCH EA §2, FROM A BATCH CODE TO THE RULE.** It read
 	# `claude.contains("BATCH BN")` with the message "CLAUDE.md carries a Batch
 	# BN block". THERE IS NO BATCH BN BLOCK — CW's split ended batch narratives
@@ -552,8 +554,8 @@ func _docs() -> void:
 	# code tests WHEN something was written; a pin on a rule tests that the
 	# rule is still there.** What BN §2 actually put in `CLAUDE.md` is a
 	# STANDING REFERENCE, and that heading is what is asserted now.
-	ok(claude.contains("## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"),
-		"CLAUDE.md still carries the difficulty ladder as a STANDING REFERENCE")
+	ok(claude.contains("### The difficulty ladder ["),
+		"docs/design-rules.md still carries the difficulty ladder as a STANDING REFERENCE")
 	# RE-POINTED AT BATCH DF. CLAUDE.md STILL SAYS THIS — in other words. CW §1
 	# dropped the narrative that carried the phrase, but the difficulty ladder
 	# survived as a STANDING REFERENCE and says the same thing twice over: rung 1
@@ -567,10 +569,9 @@ func _docs() -> void:
 	# claim is the NUMBER**, so the number is what it reads now. The other two
 	# needles are untouched and are what make this an AND rather than a bare
 	# presence check.
-	ok(claude.contains("rung 1 Wanderer x0.50")
-			and claude.contains("THE ONLY THING ON")
-			and claude.contains("the present balance BYTE FOR BYTE"),
-		"CLAUDE.md still says rung 1 alone moved and rung 2 is untouched")
+	ok(claude.contains("| 1 | Wanderer | x0.50 |")
+			and claude.contains("| 2 | Warden | x1.00 | present balance byte for byte"),
+		"docs/design-rules.md still says rung 1 alone moved and rung 2 is untouched")
 	# The mechanism is kept after the fix, because the guard is the only thing
 	# preventing it and a later batch could remove it for looking redundant.
 	# RE-POINTED AT BATCH DF, FROM THE DOCUMENT TO THE SITE, AND THE QUESTION IS

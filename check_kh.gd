@@ -23,7 +23,7 @@
 #       reaches the blow's door; and (§3b) the two support casts the support code finds: the Heartwood Sentinel, guarding none,
 #       chooses its Rootguard on itself (since KJ, found by its payload), and the Grove Tender, a hurt ally beside it and a pool
 #       that can pay, chooses its Healing Wave on it.
-#   §4  THE RECORD: `CLAUDE.md`'s zone block names the Forest's own elite and mender and says the Orcs stand in the Scarlands.
+#   §4  THE RECORD: `docs/design-rules.md`'s zone block names the Forest's own elite and mender and says the Orcs stand in the Scarlands.
 #   §5  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether the Forest plays as the designer wants — the figures
@@ -43,7 +43,7 @@ const FOES := [
 const SCRATCH_PROFILE := "user://kh_profile.json"
 const SCRATCH_RELICS := "user://kh_relics.json"
 const ENEMIES_JSON := "res://data/enemies.json"
-const ZONE_BLOCK := "## STANDING DESIGN RULE — A ZONE FIELDS ITS OWN KINDS"
+const ZONE_BLOCK := "### A zone fields its own kinds ["
 # THE SEVEN AS BUILT: the pattern is the Orc each replaces (the designer's answer 3, its preview); the type every damaging move
 # deals and the resists are the designer's (answer 4); the names are as the designer was shown them (answer 2).
 const RESISTS := {"nature": 0.5, "fire": -0.25}
@@ -404,13 +404,13 @@ func _s3_fight() -> void:
 # ── §4 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s4_record() -> void:
-	print("\n§4 — the record: CLAUDE.md's zone block names the Forest's own elite and mender, and the Orcs in the Scarlands")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§4 — the record: docs/design-rules.md's zone block names the Forest's own elite and mender, and the Orcs in the Scarlands")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var at := cm.find(ZONE_BLOCK)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
+	var end := cm.find("\n### ", at + 4) if at >= 0 else -1
 	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
-	for n in ["Antlered Huntmaster", "Grove Tender", "THE ORCS STAND IN THE SCARLANDS"]:
-		ok(block.contains(n), "§4: CLAUDE.md's zone block does not name %s" % n)
+	for n in ["Antlered Huntmaster", "Grove Tender", "Orc kinds, the Wolfrider and the Ash Hurler stand in the Scarlands alone"]:
+		ok(block.contains(n), "§4: docs/design-rules.md's zone block does not name %s" % n)
 	print("    CHECKED the block (%d B)" % block.length())
 
 

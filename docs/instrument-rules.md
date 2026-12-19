@@ -159,12 +159,11 @@ below.
 > number nobody reads again. If a bar is worth stating, something in the battery owes a reading
 > of the file against it — every run, in print, whether or not it is close.
 
-**TWO INSTANCES, AND BOTH WENT UNMEASURED FOR THEIR WHOLE LIVES.**
+**THE INSTANCE, UNMEASURED FOR ITS WHOLE LIFE.**
 
 | the bar | where it is stated | what watched it | what happened |
 |---|---|---|---|
 | `docs/changelog.html` at 400 KB | CW §4, the block above | nothing, from CW to FG | crossed at FB/FC and **four batches went past in silence** |
-| `CLAUDE.md` at 290 KiB (re-derived since; its bar is stated in its own ceiling block alone) | EE §1, `CLAUDE.md`'s ceiling block | nothing, from EE to FG | not yet crossed — **found out by measuring rather than by arriving** |
 
 - **THE FAILURE MODE IS NOT THAT THE BAR IS WRONG. IT IS THAT NOTHING LOOKS.** `check_dv` §4
   printed the live changelog's ENTRY COUNT every single battery from DV onward and nothing
@@ -183,9 +182,7 @@ below.
 - **DERIVE THE SECOND ARM FROM THE RULE'S OWN WORDS, NEVER FROM A MARGIN SOMEBODY CHOSE.** The
   changelog rule says *cut at the NEXT batch boundary*, so the second arm measures the file
   **without its newest entry** — which is the file as the previous batch left it, needs no memory,
-  no stored number and no git, and fires on exactly the batch the rule blames. Where a file has no
-  per-entry structure to lean on (`CLAUDE.md`), the deadline is the ceiling plus **the largest
-  single-batch growth on record** — the same figure that file's own ceiling was derived from.
+  no stored number and no git, and fires on exactly the batch the rule blames.
   **No new magnitude is authored in either arm.**
 - **THE GATE HOLDS NO COPY OF EITHER NUMBER.** Both bars are parsed out of the rule that states
   them, because a second copy of a number is this project's oldest recurring defect. It asserts
@@ -201,16 +198,11 @@ below.
     that parses the number**, never with a literal of the sentence.
 - **THE COST OF THE MISS IS THE MEASURE OF THE RULE.** Four batches of drift cost one whole batch
   to repair, and the repair moved 36 entries and re-pointed two gates. That is cheap because the
-  changelog is append-only prose. **The same silence on a bar with a harder procedure behind it is
-  not cheap**, and `CLAUDE.md`'s is the harder one: FF measured that there is no third seam of its
-  kind, so the batch that met 290 KiB had two moves and both were the designer's — FU §1 took one,
-  and `CLAUDE.md`'s ceiling block names what is left. **Finding
-  that out early is the whole value.**
-- **A CEILING's CONDITION READS THE ROOM PROJECTED TO THE CLOSE: THE ROOM AT THE OPEN, LESS WHAT THE BATCH EXPECTS TO WRITE, AGAINST THE BAR (JH §3, the designer's).** JG's brief said *cut only under 14 KiB*, the open read 15.52, nothing was cut, and JG then wrote 5,329 B: the condition read the room at the wrong moment. **The expected writing is stated before the work, and the close's reading is set beside it**, with the net and the projected figure for the next batch, so a projection that ran short is found by the batch that made it.
+  changelog is append-only prose.
 
 ## A CEILING IS A NUMBER WITH AN ANSWER BEHIND IT (STANDING, Batch GZ §6, recorded at HA §5)
 > **A bar is worth stating only where crossing it has an answer the rules allow.** The changelog's
-> answer is to MOVE entries into the archive; `CLAUDE.md`'s is to SPLIT. **A file whose only answer
+> answer is to MOVE entries into the archive. **A file whose only answer
 > would be to delete has no ceiling**, because a number with no action behind it is a warning nobody
 > can obey.
 
@@ -222,8 +214,7 @@ below.
   It IS the archive, and CW §4 says *ARCHIVE MEANS MOVE, NEVER DELETE* in the same block that would
   have to state its bar, so the bar's one remedy is the one that block bans. **Its
   two real costs are met elsewhere**: it is deselected from the knowledge sync by name, so it costs
-  the sync nothing at any size, and its repo cost is git's. What it is owed is a READING in a file
-  something asserts on, and `CLAUDE.md`'s sync block carries the folder's bytes.
+  the sync nothing at any size, and its repo cost is git's. 
 - **BEFORE PROPOSING A CEILING, NAME ITS ANSWER.** A move, a split or a re-derivation that loses
   nothing makes the bar a rule, and the block above says what it then owes. A deletion, a prune or
   nothing at all means the bar is not stated: report the reading instead, and say why there is no
@@ -1731,10 +1722,10 @@ a census is taken.
   prints a count-shaped line per row before its own. The rule
   therefore only binds the targets that print no count — which is exactly the population an absent
   verdict says nothing about. Two of the seven printed no terminal line at all
-  (`check_cl_width`, `check_map`) and were given one.
-- **AND THE POPULATION IS ON THE RECORD RATHER THAN INFERRED.** The seven that print no check
-  count by design are `check_cl_resolver`, `check_cl_width`, `check_cm`, `check_cn`, `check_flow`,
-  `check_map` and `check_map_screen`. Four of them print `NAME: N failures`, `check_map_screen` prints `check_map_screen: OK`, and two are pure reports.
+  (`check_map` and the width report, retired 19 Dec) and were given one.
+- **AND THE POPULATION IS ON THE RECORD RATHER THAN INFERRED.** The six that print no check
+  count by design are `check_cl_resolver`, `check_cm`, `check_cn`, `check_flow`,
+  `check_map` and `check_map_screen`. Four of them print `NAME: N failures`, `check_map_screen` prints `check_map_screen: OK`, and `check_map` is a report. (The width report, a seventh that could not fail, was retired on 19 Dec by the designer.)
   **The list is written twice**: `run_battery.sh` names it for the live report (`NO_COUNT`) and
   `baselines.json` holds it as its `checks: null` rows, which `check_de` reads; `check_de` §2 holds the rows to
   the logs, and nothing holds `NO_COUNT` to the rows.
@@ -1743,7 +1734,7 @@ a census is taken.
   population, because that is where FR's third stale copy of the core-kit figure was standing.
   **`check_es` was the first gate to read that file's CONTENT and it is not the only one**:
   `check_hp` §5 reads it for a ruling recorded there, `check_hx` §2 reads its header for the
-  archive's name, and `check_fg` §4 reads its preamble for its own ceiling (HY §3). **The readers are
+  archive's name. **The readers are
   found by a census of `res://` reads, never from this list**
   (HX §2d). `check_fr` §4 asserts only that its conflict table names the file. Two things
   follow and both are load-bearing:
@@ -2444,20 +2435,20 @@ NOT a wrapping problem.
   the first edit reaches a lane; the premises at source; the literal sweep; the documents replayed from HEAD behind a hash
   guard; the new text's reader and the close-read; a recon; the pre-run; a new gate; all the positional reads; the controls;
   the fresh reader on the assembled report; ~~the acceptance~~ the acceptance only where an edit lands after the pre-run,
-  retired otherwise (the designer's ruling on JT's candidate, 10 November); the landing; the two ceiling readings.
+  retired otherwise (the designer's ruling on JT's candidate, 10 November); the landing.
   · **A RECON THAT IS THE PRE-RUN: ONE WHOLE RUN, NOT TWO (LF §6: LF's reading of the designer's *Yes, start it* on the
     battery audit's recommendations, 6 December — the reading, not the designer's words, and the designer's to reverse).**
     A recon launched on the frozen tree that lands, under the pre-run's own conditions, that holds every line IS the pre-run,
     the run of record: no second whole run of that tree follows it. The conditions: the prediction for every line written
     before its launch; the tree's md5 freeze taken before it and read back after it; the lane that lands, the battery's own
-    runner and no bound overridden; every reader and control that can mend the tree finished first; nothing else running on
-    the machine. Where the recon ran on another tree, missed a condition, or a line did not hold, it was reconnaissance and
+    runner and no bound overridden; every reader and control that can mend the tree finished first; ~~nothing else running on
+    the machine~~ (overturned by the designer, 19 Dec: the run may share the machine and runs in three lanes; `CLAUDE.md`,
+    the battery). Where the recon ran on another tree, missed a condition, or a line did not hold, it was reconnaissance and
     the pre-run runs as before; an edit after it owes the acceptance, as an edit after the pre-run does. A recon is still
     owed where its own rule says. The reason: from LA to LD each batch ran a recon on its final build and then the run of record
     on that build frozen (their reports call it the acceptance), and the second whole run found nothing the first had not (the battery audit's finding 1, which
     LF's report, §6, carries).
-- **LANE B, CONTENT — IT PARSES, IT RUNS, THE EXISTING GATES PASS, THE COUNT, THE PUSH CHECK, THE LANDING, THE TWO CEILING
-  READINGS.** No routing of record, no blocks' reader, no close-read and no new gate — **unless the content makes a document
+- **LANE B, CONTENT — IT PARSES, IT RUNS, THE EXISTING GATES PASS, THE COUNT, THE PUSH CHECK, THE LANDING.** No routing of record, no blocks' reader, no close-read and no new gate — **unless the content makes a document
   false, and then that document is named and mended, and the batch says so.**
   · **WHY THAT IS ENOUGH: IT IS THE PAYOFF FOR A DELIBERATE DECISION.** The rules that govern content derive their populations
     off the data rather than listing them — JI's 1.4× line, JO's Break price, JK's spend coverage, JO's *no status on a move
@@ -2468,7 +2459,7 @@ NOT a wrapping problem.
     composer's cost, and its recon found the reds in those lists and the composer's two timeouts. *(JV's reading, not the
     designer's words:)* a kind added to a roster reaches both, so a Lane B batch that adds a kind runs a recon.
 - **LANE C, RECORD — THE DOCUMENTARY HALF ONLY.** The push check; the routing of record; the close-read; the documents replayed
-  from HEAD; the new text's reader; the two ceiling readings; the landing. **No recon, no new game gate and no count: no line
+  from HEAD; the new text's reader; the landing. **No recon, no new game gate and no count: no line
   a fight runs through moves, and the batch says so plainly.**
 - **WHERE THE WORK MOVES WHAT ITS LANE DOES NOT COVER, THE WORK DECIDES** *(JT's reading, not the designer's words)*: a Lane C
   batch whose work moves a line a fight runs through takes the floor that line owes — JT's own brief ordered the recon on that

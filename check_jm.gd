@@ -9,8 +9,8 @@
 #        doors (`Gate.warband_before_kj()`)
 #   §1   WHAT THE ARC DID: the kept reading names the tree before the arc by its commit, driven as it stands (C04), reads the
 #        warband's blows a fight beside the outcomes (C05), and names every impurity with the way it pushes (C06)
-#   §2   THE GAME AS IT IS PLAYED: the arm's relics are read off its own line and are not the default (C07), and the figures stand
-#        in a block of their own, every older figure where it stood (C08)
+#   §2   THE GAME AS IT IS PLAYED: the arm's relics are read off its own line and are not the default (C07); the record's block of
+#        figures (C08) lives in the archived state (`DoD-archive/state-2026-12-18.md`) and is no longer read
 #   §3   THE FIVE CARDS: each re-read on the tree that lands (C09), each band the point estimate's, a tie at a cut named and never
 #        resolved upward (C10), the five and no sixth, and no grade in the deck re-authored (C11)
 #   §4   NOTHING TUNED BUT GALL: every other move of the warband — as it stood before KJ's rework — and every figure of the hexes and
@@ -85,10 +85,9 @@ const SCRATCH_PROFILE := "user://jm_profile.json"
 const SCRATCH_RELICS := "user://jm_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const ANSWERED := "all accepted as taken"
-const HEXES_HEAD := "### THE WARBAND's HEXES"
-const ARC_HEAD := "### THE ARC, READ WHOLE"
-const GRADES_HEAD := "### THE BARGAIN DECK's GRADES"
-const PLAYED_RULE := "the project's first absolute figures that describe the game someone plays"
+# Where the standing rules now live (`docs/design-rules.md`) and what is true today (`docs/state.md`).
+const HEXES_LINE := "- **Hexes** —"
+const GRADES_HEAD := "### A modifier's severity: definition and scale"
 const UNPATCHED := "driven as it stands"
 # THE READINGS THE ARC's ARM OWES (the brief's list), each a row of the kept table, levels and the paired difference.
 const ARC_ROWS := ["completed (runs)", "falls a run (runs)", "fights won a run (runs)", "falls a fight, paired fights",
@@ -98,8 +97,6 @@ const IMPURITY_KINDS := ["the runner", "the bot", "the probes", "the dice"]
 const SIGNS := ["toward harder", "toward easier", "neither way"]
 # THE READINGS THE PLAYED ARM OWES.
 const PLAYED_ROWS := ["completion rate", "falls a run", "health at a fight's end", "fights won a run"]
-# THE OLDER FIGURES, AS THE RECORD STATES THEM — each stands where it stood, none written over.
-const OLDER := ["completions 4 → 3 are ties", "**30 of 60** completed", "completed 3 of 60, health at a fight's end 0.8211, falls 7.30 a run"]
 
 var _g := Gate.new()
 var _docs := {}
@@ -308,21 +305,10 @@ func _tree_digest() -> String:
 	return ctx.finish().hex_encode()
 
 
-func _figures(cell: String) -> Array:
-	var rx := RegEx.new()
-	rx.compile("[0-9]+\\.[0-9]+")
-	var out: Array = []
-	for m in rx.search_all(cell):
-		out.append(m.get_string())
-	return out
-
-
 # ── §0 — JL's TWELVE RULINGS, AND GALL ────────────────────────────────────────
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JL's twelve rulings, answered and archived")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n### JL's RULINGS OWED"), "§0: ### JL's RULINGS OWED is still in the open queue — it was answered")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JL's RULINGS OWED~~"))
 	ok(struck.contains(ANSWERED), "§0: the archive does not hold JL's rulings struck and answered")
 	var stale: Array = []
@@ -558,17 +544,9 @@ func _s1_the_arc() -> void:
 	var m := rx.search(named)
 	var commit := m.get_string(1) if m != null else ""
 	ok(commit != "" and named.contains(UNPATCHED), "§1: the kept reading does not name the tree before the arc by its commit, driven as it stands: '%s'" % named)
-	ok(commit != "" and _flat(_block(_doc("res://docs/state.md"), ARC_HEAD)).contains(commit.left(7)), "§1: the record does not name the commit the arc was read against (%s)" % commit.left(7))
 	# C05: THE READINGS THE BRIEF NAMED, THE WARBAND's BLOWS AMONG THEM, EACH WITH BOTH LEVELS AND THE PAIRED DIFFERENCE.
 	var lacking: Array = ARC_ROWS.filter(func(r): return not t.has(r) or (t[r] as Array).size() < 3 or String(t[r][2]).strip_edges() == "")
 	ok(lacking.is_empty(), "§1: the kept reading lacks a row the brief named, or its paired difference: %s" % [lacking])
-	var block := _flat(_block(_doc("res://docs/state.md"), ARC_HEAD))
-	var gone: Array = []
-	for k in ["the warband's blows a fight, paired fights", "health at a fight's end, paired fights", "falls a fight, paired fights"]:
-		for fig in _figures(String((t.get(k, ["", "", ""]) as Array)[2])):
-			if not block.contains(fig):
-				gone.append("%s: %s" % [k, fig])
-	ok(block != "" and gone.is_empty(), "§1: the record states the arc's reading without the warband's blows a fight or the outcomes: %s" % [gone])
 	# C06: EVERY IMPURITY NAMED, AND THE WAY IT PUSHES.
 	var imp := _table(_doc(KEPT_IMPURITIES))
 	var unsigned: Array = []
@@ -577,10 +555,6 @@ func _s1_the_arc() -> void:
 		var sign := String(cells[1]).strip_edges() if cells.size() > 1 else ""
 		if not SIGNS.any(func(x): return sign.begins_with(x)):
 			unsigned.append(k2)
-	# THE RECORD SIGNS §0 AS THE TABLE DOES: the tree that lands carries §0's two edits, and the way they push is the split's.
-	var s0: Array = imp.get("the tree that lands carries JM §0", [])
-	var sign0 := String(s0[1]).strip_edges().left(13) if s0.size() > 1 else ""
-	ok(sign0.begins_with("toward") and block.contains("the tree that lands carries §0, " + sign0), "§1: the record does not sign §0 as its table does ('%s')" % sign0)
 	var kinds: Array = IMPURITY_KINDS.filter(func(x): return not imp.keys().any(func(k3): return String(k3).begins_with(x)))
 	print("    %d impurities named; unsigned %s; kinds unnamed %s" % [imp.size(), str(unsigned), str(kinds)])
 	ok(imp.size() >= IMPURITY_KINDS.size() and kinds.is_empty() and unsigned.is_empty(),
@@ -600,18 +574,6 @@ func _s2_the_played() -> void:
 	ok(val != "" and val != "-" and val != "none" and not val.begins_with("(default"), "§2: the played arm ran with its relics at the default: '%s'" % val)
 	var lacking: Array = PLAYED_ROWS.filter(func(r): return not t.has(r))
 	ok(lacking.is_empty(), "§2: the kept table lacks a reading the brief named: %s" % [lacking])
-	# C08: THE FIGURES IN A BLOCK OF THEIR OWN, SAID TO BE THE FIRST OF THE GAME AS IT IS PLAYED; EVERY OLDER FIGURE WHERE IT STOOD.
-	var state := _flat(_doc("res://docs/state.md"))
-	var block := _flat(_block(_doc("res://docs/state.md"), ARC_HEAD))
-	ok(block.contains(PLAYED_RULE), "§2: the record does not say these are %s" % PLAYED_RULE)
-	var gone: Array = []
-	for k in PLAYED_ROWS:
-		for fig in _figures(String((t.get(k, [""]) as Array)[0])):
-			if not block.contains(fig):
-				gone.append("%s: %s" % [k, fig])
-	ok(gone.is_empty(), "§2: the record does not state the played arm's figures in its block: %s" % [gone])
-	var over: Array = OLDER.filter(func(x): return not state.contains(String(x)))
-	ok(over.is_empty(), "§2: a figure dated before these was written over: %s" % [over])
 
 
 # ── §3 — THE FIVE CARDS ───────────────────────────────────────────────────────
@@ -620,10 +582,10 @@ func _s3_the_five() -> void:
 	print("\n§3 — the five cards, re-read on the tree that lands")
 	var lines := _doc(KEPT_GRADES).split("\n", false)
 	ok(lines.size() > 1, "§3: the kept table %s is not in the tree" % KEPT_GRADES)
-	# THE SCALE's CUTS, read out of the record's own sentence.
-	var scale := _flat(_block(_doc("res://docs/state.md"), GRADES_HEAD))
+	# THE SCALE's CUTS, read out of the standing rule's own table (`docs/design-rules.md`).
+	var scale := _flat(_block(_doc("res://docs/design-rules.md"), GRADES_HEAD))
 	var rx := RegEx.new()
-	rx.compile("no severity under ([0-9.]+); 1 to ([0-9.]+); 2 to ([0-9.]+); 3 to ([0-9.]+); 4 to ([0-9.]+); 5 from ([0-9.]+)")
+	rx.compile("\\| < ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| to ([0-9.]+) \\| from ([0-9.]+) \\|")
 	var m := rx.search(scale)
 	ok(m != null, "§3: the record's scale sentence could not be read")
 	if m == null:
@@ -742,8 +704,13 @@ func _s5_the_texts() -> void:
 	var car := _carriers(src)
 	var kind := String((car.get("gall", [""]) as Array)[0]) if not (car.get("gall", []) as Array).is_empty() else ""
 	var off: Array = []
-	var hexes_said := _flat(_block(_doc("res://docs/state.md"), HEXES_HEAD))
-	if not hexes_said.contains(sentence) or (clock == "" and hexes_said.contains(sentence + " for ")):
+	# What is true today (`docs/state.md`) states the hexes in one line: "Gall −50% healing received", with no clock while none lays it.
+	var state_line := ""
+	for l in _doc("res://docs/state.md").split("\n"):
+		if String(l).begins_with(HEXES_LINE):
+			state_line = _flat(String(l))
+	var state_said := "Gall −%d%% healing received%s" % [cut, clock]
+	if not state_line.contains(state_said) or (clock == "" and state_line.contains(state_said + " for ")):
 		off.append("the hexes' block")
 	var master_said := _untagged(_doc("res://docs/master.html"))
 	if not master_said.contains(sentence) or (clock == "" and master_said.contains(sentence + " for ")):

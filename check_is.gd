@@ -22,8 +22,7 @@
 #        PICK POPULATION WIDENED FROM CARDS TO PICKS: every pick that offers a body on the hero side, its words against the
 #        pool it offers with a companion standing, and every function that builds a hero-side pool sorted — so a new pick
 #        reds until it is. The bot's pools are not widened (the ladder's constant bias).
-#   §5   THE INDEX PILOT, ON `docs/state.md` ALONE: reversible by construction, every block a row and every row its
-#        triggers, the core every block seven of the nine batches needed, and the report's three lists.
+#   §5   (retired at the docs cleanup, 18 Dec: it policed `docs/state.md`'s index, which is gone)
 #   §6   `master.html`'s HISTORY CLAUSES ARE GONE: no batch named outside the stamp, no *was / now* or *since* note — and the
 #        reasoning they carried stands in `design-notes.md`.
 #   §9   The player's files are as this gate found them.
@@ -117,18 +116,6 @@ const HERO_SIDE_FUNCS := {
 	"_conj_maker_tick": "WALK — a Rupture's, a Marrowfire's or a Foxglove's maker's turn: every body wearing one he made (JZ §1, KX, KY)",
 }
 
-# §5 — THE PILOT's MARKERS, AND THE NINE BATCHES' NEEDS (IJ–IR) BY BLOCK: how many of the nine needed each block, off IQ's
-# re-measure (IJ–IP) and IS's own reading of IQ and IR, one method (HV §3b's). The core is every block seven or more needed.
-const INDEX_BEGIN := "<!-- INDEX:BEGIN (IS §5) -->"
-const INDEX_END := "<!-- INDEX:END -->"
-const NINE_COUNTS := {
-	"## WHERE THE PROJECT IS": 9, "## THE OPEN QUEUE": 9, "### IS's RULINGS OWED": 9, "### THE CLERIC's MANA RATE": 9,
-	"### SANCTITY's STEP": 9, "### BOIL OVER'S RATE": 9, "### THE CREST POOL": 9, "### FOUND AT IA AND NOT FIXED": 9,
-	"### RULED AND NOT BUILT": 9, "### FOUND AT HX AND NOT FIXED": 9, "### THE PLAYTEST'S OTHER FINDINGS": 9,
-	"### THE FOUR OTHER CONJUNCTIONS": 9, "### THE SKIRMISHER AND THE TRACKER": 9, "### THE SHAPE RECON ON `CLAUDE.md`": 8,
-	"### TO WATCH IN PLAY": 9, "### FOUND AT HP AND NOT FIXED": 6,
-}
-
 # §6 — A BATCH NAMED AS ONE, AND WHAT THE GAME WAS. Every letter, not the letters so far: `[A-I]` went blind at JA, the first J code.
 # And the arm holds the project's own rule, not a pattern written for today: the population is every code the project has reported
 # under (`docs/reports/`), so a code the pattern cannot read reds here the day it is written.
@@ -179,7 +166,6 @@ func _initialize() -> void:
 	ts = Time.get_ticks_msec()
 	await _s4_words_and_picks()
 	marks.append("§4 %.1f" % ((Time.get_ticks_msec() - ts) / 1000.0))
-	_s5_the_index_pilot()
 	_s6_the_history_strip()
 	# The harness save back as this gate found it.
 	if had_harness:
@@ -303,13 +289,14 @@ func _billed(s: Node, before: Dictionary) -> int:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings recorded, each in the file it binds")
-	var cl := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	# Re-pointed at the docs cleanup (18 Dec): the standing rules moved from CLAUDE.md to `docs/design-rules.md`.
+	var cl := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var pins := [
-		[cl, "CLAUDE.md", "A CARD REMOVED AFTER THE SAVE FLOOR ADDS A ROW TO THE LOAD DOOR's REMOVAL MAP, IN THE BATCH THAT REMOVES IT"],
-		[cl, "CLAUDE.md", "A PAYLOAD TODAY's GAME CANNOT READ IS REBUILT FROM TODAY's DEFINITION"],
-		[cl, "CLAUDE.md", "A SPLIT DISTRIBUTES WHAT IT IS GIVEN AND NEVER MULTIPLIES IT"],
-		[cl, "CLAUDE.md", "THE BOT's ALLY POOLS ARE A KNOWN CONSTANT BIAS"],
+		[cl, "docs/design-rules.md", "A card removed after the floor adds a row to `Run.REMOVED_CARDS` (append-only)"],
+		[cl, "docs/design-rules.md", "is rebuilt whole from `Runes.definition` / `Runes.payload_fields`"],
+		[cl, "docs/design-rules.md", "### A split distributes, never multiplies"],
+		[cl, "docs/design-rules.md", "a known constant bias, not a defect to fix on noticing"],
 		[preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html"), "docs/text-standard.html", "A PICK IS OFFERED WHERE THE CAST PAYS"],
 		[ir, "docs/instrument-rules.md", "A CENSUS's OWN LESS-THAN-FULL-CONFIDENCE ROWS ARE DRIVEN BY THE NEXT BATCH THAT TOUCHES THAT CENSUS"],
 	]
@@ -904,101 +891,6 @@ func _s4_words_and_picks() -> void:
 		ok(_body("scripts/battle.gd", fn).contains("is_companion"), "§4: the bot's `%s` no longer keeps its pool to the heroes — the ladder was measured through it" % fn)
 	print("    %d ally-target cards and %d other picks, each word against its pool; %d hero-side builders sorted" % [n_cards, NONCARD_PICKS.size(), found.size()])
 	await _clear(s)
-
-
-# ── §5 — THE INDEX PILOT ────────────────────────────────────────────────────
-
-func _s5_the_index_pilot() -> void:
-	print("\n§5 — the index pilot, on docs/state.md alone")
-	var st := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	var a := st.find(INDEX_BEGIN)
-	var b := st.find(INDEX_END)
-	ok(a > 0 and b > a and st.count(INDEX_BEGIN) == 1 and st.count(INDEX_END) == 1,
-		"§5: docs/state.md holds no single delimited index (%d, %d)" % [st.count(INDEX_BEGIN), st.count(INDEX_END)])
-	if a < 0 or b < a:
-		return
-	var index := st.substr(a, b - a)
-	# REVERSIBLE BY CONSTRUCTION: the index is a section; every block stands outside it, in full.
-	var outside := st.substr(0, a) + st.substr(b)
-	var blocks := []
-	for line in outside.split("\n"):
-		if line.begins_with("## ") or line.begins_with("### "):
-			blocks.append(_block_key(line))
-	var inside_heads := 0
-	for line in index.split("\n"):
-		if (line.begins_with("## ") or line.begins_with("### ")) and not line.contains("THE INDEX"):
-			inside_heads += 1
-	ok(inside_heads == 0 and blocks.size() >= 100, "§5: a block stands inside the index (%d), or the file holds %d blocks" % [inside_heads, blocks.size()])
-	ok(st.find("\n## WHERE THE PROJECT IS") > b, "§5: the index does not stand above the WHERE block, where a batch meets it first")
-	# BATCH IV §0.1 — RE-POINTED, THE QUESTION UNMOVED: the pilot ended after three reports, so the section says what it
-	# ASKED; the needle is the question, in either tense (`check_iv` §0 holds that it says the pilot ended).
-	for phrase in ["WHETHER A BOUNDED READ IS A SUFFICIENT READ", "delete this section", "opened", "needed"]:
-		ok(index.contains(phrase), "§5: the routing does not say '%s'" % phrase)
-	# EVERY BLOCK HAS EXACTLY ONE ENTRY — the core, or a row — and every row carries its triggers.
-	var core := {}
-	var rows := {}
-	var bad_rows := []
-	for line in index.split("\n"):
-		var k := _entry_key(line)
-		if k == "":
-			continue
-		if line.begins_with("- **CORE**"):
-			core[k] = true
-		elif line.begins_with("- "):
-			rows[k] = true
-			var trig := line.substr(line.find("triggers:") + 9) if line.contains("triggers:") else ""
-			if trig.split(",", false).size() < 3 or line.to_utf8_buffer().size() > 400:
-				bad_rows.append(k.left(50))
-	ok(bad_rows.is_empty(), "§5: an index row carries no triggers, or runs long: %s" % str(bad_rows))
-	var missing := []
-	var twice := []
-	for k in blocks:
-		var n := (1 if core.has(k) else 0) + (1 if rows.has(k) else 0)
-		if n == 0:
-			missing.append(String(k).left(60))
-		elif n > 1:
-			twice.append(String(k).left(60))
-	var phantom := []
-	for k in core.keys() + rows.keys():
-		if not blocks.has(k):
-			phantom.append(String(k).left(60))
-	ok(missing.is_empty() and twice.is_empty() and phantom.is_empty(),
-		"§5: the index is not the file's blocks — unrouted %s, twice %s, naming nothing %s" % [str(missing), str(twice), str(phantom)])
-	# THE CORE KEEPS EVERY BLOCK SEVEN OF THE NINE BATCHES NEEDED — derived (IS's report §5), never chosen.
-	var want := {}
-	for k in NINE_COUNTS:
-		if int(NINE_COUNTS[k]) >= 7:
-			want[k] = true
-	# BATCH IT — THE NEWEST RULINGS OWED IS THE CORE's BY ROLE (the routing's own words): the derivation counted IS's, and when
-	# a later batch's stands in its place the role passes to it — the first RULINGS OWED the file holds, newest first.
-	var newest := ""
-	for k in blocks:
-		if String(k).begins_with("### ") and String(k).ends_with("'s RULINGS OWED"):
-			newest = String(k)
-			break
-	ok(newest != "", "§5: the file holds no RULINGS OWED for the core's role")
-	if want.has("### IS's RULINGS OWED") and newest != "":
-		want.erase("### IS's RULINGS OWED")
-		want[newest] = true
-	var core_keys := core.keys()
-	core_keys.sort()
-	var want_keys := want.keys()
-	want_keys.sort()
-	ok(core_keys == want_keys, "§5: the core is %s — the nine batches' needs make it %s" % [str(core_keys), str(want_keys)])
-	print("    %d blocks: %d in the core (seven of nine), %d rows, each with its triggers" % [blocks.size(), core.size(), rows.size()])
-
-
-# A block's key: its heading up to the first " — " (or whole), the level marks kept.
-func _block_key(line: String) -> String:
-	var h := line.strip_edges()
-	var at := h.find(" — ")
-	return (h.left(at) if at > 0 else h).strip_edges()
-
-
-# An index entry names its block first, in a double-backtick span (a heading may hold a backtick):
-# `- **CORE** `` ### SANCTITY's STEP ``` or `- `` ### FOUND AT HX AND NOT FIXED `` — label … *triggers:* …`.
-func _entry_key(line: String) -> String:
-	return Gate.index_entry_key(line)   # BATCH IT: the reader lives in `gate_fixture.gd`, shared with `check_it` §5
 
 
 # ── §6 — THE HISTORY STRIP ──────────────────────────────────────────────────

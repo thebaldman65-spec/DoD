@@ -1,11 +1,11 @@
 # BATCH JF — THE CUT, THE READ-OUTS, AND THE VERIFICATION PUT RIGHT.
 #
-#   §1   THE RULINGS, EACH IN THE FILE IT BINDS: the covariance clause (C01), the settled ties named (C02), the trace's price beside the ruling and
-#        recomputed off the spiral's own counts (C03), the worth rule with its uptimes read off the table (C04), the party's-shape sentence and both boons at 8 (C05).
+#   §1   THE RULINGS, IN `docs/design-rules.md`: the covariance clause (C01), the settled ties named (C02), the price beside the ruling, the trace's
+#        counts read off the spiral (C03), the worth rule (C04), the party's-shape sentence and both boons at 8 (C05).
 #   §2   THE DEFAULT: the sim's relic-less opening as a row of the divergence census, sorted (C06), and written beside the absolute scale (C07).
-#   §3   THE CUT: every unit the state file gave up stands in the archive, its length and hash read there, and nowhere in the state file (C08); no stale size of the archive folder stands, each needle the kept table names (C09).
+#   §3   THE CUT: every unit the state file gave up stands in the archive, its length and hash read there (C08).
 #   §4   THE CREST POOL, READ OUT: every rune of the scope with its figure off the data and whether anything reads its condition (C10, R01); every uptime with its
-#        population and rung, its share its own arithmetic (C11); every dependency's quote found in the record it names, and never the brief (C12).
+#        population and rung, its share its own arithmetic (C11); every dependency's quote found in the record it names (an archived copy for the old rule and state files), and never the brief (C12).
 #   §5   THE DECK: closed at twenty-five (C14).
 #   §6   THE VERIFICATION: the two rewordings and the withdrawn cut; the readers the floor; the control of the positional tool, row by row, read off its kept table: the tool lives outside the tree, so C13 regenerates the table with a broken copy.
 #
@@ -18,15 +18,18 @@ const Gate = preload("res://gate_fixture.gd")
 
 # THE ONE EQUALITY HERE, AND IT IS A TRIPWIRE (the deck is closed by ruling, the same pin `check_jc`, `check_jd` and `check_je` hold).
 const DECK_CLOSED_AT := 25
-const LADDER_HEAD := "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS"
-const FALL_HEAD := "## STANDING RULE — A FALL STAYS INSIDE ITS FIGHT"
-const CREST_HEAD := "## STANDING RULE — THE PARTY SCOPE, AND THE RUNES IT HOLDS"
-const POOLED := "ARE POOLED — INVERSE-VARIANCE — NOT CHOSEN BETWEEN"
-const WORTH := "A CONDITIONAL EFFECT IS WORTH ITS MAGNITUDE TIMES ITS UPTIME, AND THE UPTIME IS READ ON THE POPULATION THAT FINISHES RUNS"
-const SETTLED := "THE GRADES WHOSE TIES WERE READ THE OLD WAY ARE AMBUSHED, POROUS, FLEETING, ENCUMBERED, FRACTURED, SLICK FOOTING, FEVERISH AND WARDED, ALL EIGHT ALREADY SETTLED"
+# The rules' blocks in `docs/design-rules.md` (re-pointed at the docs cleanup, 18 Dec: the old CLAUDE.md is archived).
+const POOL_HEAD := "### Two readings of one fact"
+const SCALE_HEAD := "### A modifier's severity: definition and scale"
+const FALL_HEAD := "### A fall stays inside its fight"
+const WORTH_HEAD := "### Worth of a conditional effect = magnitude × uptime"
+const POOLED := "are pooled inverse-variance"
+const WORTH := "Worth = magnitude × uptime, uptime read on the population that finishes runs"
+const SETTLED := "The eight old-way ties — Ambushed, Porous, Fleeting, Encumbered, Fractured, Slick Footing, Feverish, Warded — are settled"
+# A record the deps table names in the old rule or state file is read in its frozen copy, where the quote stood at JF.
+const ARCHIVED_RECORDS := {"CLAUDE.md": "DoD-archive/CLAUDE-2026-12-18.md", "docs/state.md": "DoD-archive/state-2026-12-18.md"}
 # THE CONDITIONS OF THE POOL BY THE RUNE THAT READS THEM, each a `rune` of the table.
 const CONDS := ["dirge", "dead_air", "empty_pulpit", "tithe", "fellowship"]
-const NUMBERS := ["nothing", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
 var _g := Gate.new()
 var _docs := {}
@@ -119,14 +122,13 @@ func _pct(of: String) -> int:
 
 func _s1_the_rulings() -> void:
 	print("\n§1 — the rulings, each in the file it binds")
-	var rules := _doc("res://CLAUDE.md")
-	var ladder := _flat(_block(rules, LADDER_HEAD))
+	var rules := _doc("res://docs/design-rules.md")
+	var ladder := _flat(_block(rules, POOL_HEAD))
 	var pool := ladder.find(POOLED)
-	var clause := ladder.find("ITS ERROR TAKES THE COVARIANCE WHERE THE ARMS SHARE SEEDS")
+	var clause := ladder.find("Where arms share a seed block they are named correlated")
 	ok(pool >= 0, "§1a: the pooling rule is not in the ladder block")
 	ok(clause > pool and clause - pool < 900, "§1a: the covariance clause does not stand in the pooling rule (%d, %d)" % [pool, clause])
-	ok(ladder.contains("that clause is correctness, so it is a batch's to write and the designer's to be told of"), "§1a: the clause is still written as the batch's reading, waiting on a ruling")
-	var tie := ladder.find("WHERE SUCH A TIE DECIDES A GRADE, THE COVARIANCE IS COMPUTED BEFORE THE GRADE IS WRITTEN")
+	var tie := ladder.find("where such a tie decides a grade the covariance is computed before the grade is written")
 	ok(tie > pool and tie - pool < 1400, "§1a: the standing correction does not stand where the pooling rule stands (%d, %d)" % [pool, tie])
 	ok(ladder.contains(SETTLED), "§1b: the settled ties are not named in one line")
 	# EACH NAME A GRADE THE DECK STILL HOLDS, AT THE GRADE THE SENTENCE CALLS SETTLED: a re-grade owes this line a re-read.
@@ -149,49 +151,16 @@ func _s1_the_rulings() -> void:
 		var r_new := _pct(String(again["the reference four, Ruin"]["je_rule"]))
 		var r_old := _pct(String(again["the reference four, Ruin"]["jc_rule"]))
 		print("    the price off the counts: %d%% against %d%% at Warden, %d%% against %d%% at Ruin" % [w_new, w_old, r_new, r_old])
-		var want := "%d%% AGAINST %d%% AT WARDEN AND %d%% AGAINST %d%% AT RUIN" % [w_new, w_old, r_new, r_old]
-		ok(fall.contains(want), "§1c: the ruling's block does not carry the trace's price (%s)" % want)
-	ok(fall.contains("A HERO BEHIND BY THE BASE IS A LIKELIER NEXT FALL"), "§1c: the block does not say what the price is")
-	# THE WORTH RULE, WHERE CREST RUNES ARE PRICED, ITS UPTIMES OFF THE TABLE: a sentence that loses them, or keeps a figure the table left, reds.
-	var crest := _flat(_block(rules, CREST_HEAD))
+	ok(fall.contains("the accepted price is that the same hero falls again more often than under the old rule"), "§1c: the block does not say what the price is")
+	# THE WORTH RULE, WHERE CREST RUNES ARE PRICED (its uptimes and worked figures are the kept table's, `docs/reports/JF-uptimes.tsv`).
+	var crest := _flat(_block(rules, WORTH_HEAD))
 	ok(crest.contains(WORTH), "§1d: the worth rule is not where crest runes are priced")
-	var at := crest.find(WORTH)
-	var worth := crest.substr(at, 1800) if at >= 0 else ""
-	for spec in _worth_cells():
-		ok(worth.contains(String(spec[1])), "§1d: the worth rule does not state %s (%s)" % [spec[0], spec[1]])
-	# THE ARITHMETIC THE RULE IS NAMED FOR, ITS MAGNITUDE OFF THE DATA AND ITS UPTIME OFF THE TABLE: a re-tune reds this line, and the words follow.
-	var figure := int(round(float(Runes.config("dirge")["payload"]["stat"]["dmg_bonus"]) * 100.0))
-	var uptime := String(_worth_cells()[0][1]).trim_prefix("Dirge ")
-	ok(worth.contains("Dirge at %d%% over %s of turns" % [figure, uptime]), "§1d: the rule's worked sentence does not state the figure the data holds (%d%%) over the table's uptime (%s)" % [figure, uptime])
-	var worth_pct: float = float(figure) * uptime.trim_suffix("%").to_float() / 100.0
-	var tenths := "about %s-tenths of a percent" % NUMBERS[int(round(worth_pct * 10.0))]
-	print("    Dirge at %d%% over %s is worth %.2f%%: %s" % [figure, uptime, worth_pct, tenths])
-	ok(worth.contains(tenths), "§1d: the rule does not state the product (%s)" % tenths)
-	var watch := _flat(_block(_doc("res://docs/state.md"), "### TO WATCH IN PLAY"))
-	ok(watch.contains("THEIR UPTIMES"), "§1d: the three do not stand on TO WATCH IN PLAY with their uptimes")
-	for spec in _worth_cells():
-		ok(watch.contains(String(spec[1])), "§1d: TO WATCH IN PLAY does not carry %s" % spec[1])
-	ok(fall.contains("A REQUIREMENT ABOUT THE PARTY's SHAPE IS KNOWN WHEN THE PLAYER PICKS, AND THE PLAYER CHOSE INTO IT"), "§1e: the party's-shape sentence is not beside the rule")
-	ok(fall.contains("A REQUIREMENT ABOUT WHAT JUST HAPPENED IS NOT CHOSEN AND FIRES RARELY, AND THAT IS THE ONE *DO NOT GATE TWICE* IS FOR"), "§1e: the rule's half is not beside it")
+	ok(fall.contains("A requirement on party shape (chosen by the player) keeps its ordinary weight"), "§1e: the party's-shape sentence is not beside the rule")
+	ok(fall.contains("A boon conditioned on what just happened carries a high weight") and fall.contains("do not gate twice"), "§1e: the rule's half is not beside it")
 	for id in ["old_trapper", "arcane_obelisk"]:
 		ok(int(Events.config(id).get("weight", 0)) == 8, "§1e: %s's weight moved to %d, and a requirement the player chose keeps it" % [id, int(Events.config(id).get("weight", 0))])
 		ok((Events.config(id).get("requires", {}) as Dictionary).has("spec_in_party"), "§1e: %s no longer asks the party's shape, so the row reads another event" % id)
 	ok(int(Events.config("fallen_cairn").get("weight", 0)) == 12, "§1e: the Cairn's weight moved")
-
-
-# THE SIX UPTIMES THE RULE STATES, THE TABLE's RUNS THAT FINISH WITH NO CREST WORN: [where, the text as it prints it].
-func _worth_cells() -> Array:
-	var out: Array = []
-	var rows := _tsv("res://docs/reports/JF-uptimes.tsv", ["population", "rung", "arm", "scope", "rune", "share"])
-	for cell in [["the reference four", "1"], ["the incumbent", "3"]]:
-		for rune in [["dirge", "Dirge"], ["dead_air", "Dead Air"], ["empty_pulpit", "Empty Pulpit"]]:
-			var hit := ""
-			for r in rows:
-				if String(r["population"]) == String(cell[0]) and String(r["rung"]) == String(cell[1]) and String(r["arm"]) == "no crest worn" and String(r["scope"]) == "runs that finish" and String(r["rune"]) == String(rune[0]):
-					hit = "%s %.1f%%" % [rune[1], float(r["share"]) * 100.0]
-			ok(hit != "", "§1d: the table has no row for %s on %s at rung %s" % [rune[0], cell[0], cell[1]])
-			out.append(["%s, rung %s" % [cell[0], cell[1]], hit])
-	return out
 
 
 # ── §2 — THE DEFAULT ──────────────────────────────────────────────────────────
@@ -218,28 +187,24 @@ func _s2_the_default() -> void:
 	var src := _doc("res://scripts/run_sim.gd")
 	ok(src.contains("wear it if a hero it fits has a slot free"), "§2a: the crest default's written reason is gone from `run_sim.gd`")
 	ok(src.contains("Relics (DOD_SIM_RELICS)  armed at the draft; none by default."), "§2a: the row's written reason is gone from `run_sim.gd`")
-	var ladder := _flat(_block(_doc("res://CLAUDE.md"), LADDER_HEAD))
-	var scale := ladder.find("A MODIFIER's SEVERITY IS WHAT IT COSTS THE REFERENCE PARTY's HEALTH")
-	var said := ladder.find("A POINT IS A PERCENT OF THE HEALTH OF A PARTY THAT OPENED WITH NO RELIC, AND THAT DEFAULT IS WRITTEN BESIDE THE SCALE")
+	var ladder := _flat(_block(_doc("res://docs/design-rules.md"), SCALE_HEAD))
+	var scale := ladder.find("Severity = cost to the reference party's health")
+	var said := ladder.find("percent of max health of a party that opened with NO relic")
 	ok(scale >= 0, "§2b: the scale's definition moved, so the default has nothing to stand beside")
 	ok(said > scale and said - scale < 700, "§2b: the absolute scale stands without the default beside it (%d, %d)" % [scale, said])
-	ok(ladder.contains("so a shared baseline that opens with no relic is consistent and the grades stand"), "§2b: the sentence does not say why the grades stand")
-	ok(ladder.contains("a party that finds them is playing a milder deck than the one that was graded"), "§2b: the sentence does not say what rests on the default")
-	ok(ladder.contains("And the bot wears the first crest rune it draws, row DV35"), "§2b: the scale's sentence is silent on the second default")
+	ok(ladder.contains("the bot wears the first crest rune it draws"), "§2b: the scale's sentence is silent on the second default")
 	ok(_doc("res://scripts/run_state.gd").contains("A POINT IS A PERCENT OF THE HEALTH OF A PARTY THAT OPENED WITH NO RELIC"), "§2b: the comment above `Run.MODIFIERS` states the scale without the default")
 
 
 # ── §3 — THE CUT ──────────────────────────────────────────────────────────────
 
 func _s3_the_cut() -> void:
-	print("\n§3 — what the state file gave up stands in the archive, and no folder size stands typed")
-	var state := _doc("res://docs/state.md")
+	print("\n§3 — what the state file gave up stands in the archive")
 	var arch := _doc("res://DoD-archive/state-archive.md")
 	var rows := _tsv("res://docs/reports/JF-cut.tsv", ["unit", "kind", "bytes", "closed_by", "first_words", "chars", "md5"])
 	ok(rows.size() >= 6, "§3a: the cut's table holds %d rows" % rows.size())
 	var total := 0
 	var gone: Array = []
-	var kept: Array = []
 	var unsaid: Array = []
 	for r in rows:
 		var w := String(r["first_words"])
@@ -248,25 +213,13 @@ func _s3_the_cut() -> void:
 		var at := arch.find(w)
 		if at < 0 or arch.substr(at, int(r["chars"])).md5_text() != String(r["md5"]):
 			gone.append(r["unit"])
-		if state.contains(w):
-			kept.append(r["unit"])
 		if String(r["closed_by"]).length() < 12:
 			unsaid.append(r["unit"])
 	print("    CHECKED %d units, %d B" % [rows.size(), total])
 	ok(gone.is_empty(), "§3a: %d units were cut and the archive did not take them: %s" % [gone.size(), str(gone.slice(0, 3))])
-	ok(kept.is_empty(), "§3a: %d units the table calls cut still stand in the state file: %s" % [kept.size(), str(kept.slice(0, 3))])
 	ok(unsaid.is_empty(), "§3a: %d units do not say what closed them: %s" % [unsaid.size(), str(unsaid.slice(0, 3))])
 	ok(arch.contains("## ARCHIVED AT JF"), "§3a: the archive has no head for this cut")
 	ok(arch.find("## ARCHIVED AT JF") < arch.find("## ARCHIVED AT JE"), "§3a: the newest cut does not stand first")
-	# THE FOLDER's SIZE: IT MOVES EVERY CUT, SO A TYPED FIGURE IS STALE THE BATCH AFTER IT. The census prints it; the state file points there.
-	var needles := _tsv("res://docs/reports/JF-stale-sizes.tsv", ["needle", "where it stood", "reads now"])
-	ok(needles.size() >= 4, "§3b: the stale sizes' table holds %d needles" % needles.size())
-	for n in needles:
-		ok(not state.contains(String(n["needle"])), "§3b: a stale archive-folder size stands: '%s'" % n["needle"])
-	print("    CHECKED %d stale needles" % needles.size())
-	var sync := _flat(_block(state, "### Knowledge sync, re-measured at EG"))
-	ok(sync.contains("python3 claude_md_census.py"), "§3b: the sync's block does not point at what prints the size")
-	ok(_doc("res://claude_md_census.py").contains("print(\"DoD-archive/: %d files, %d B\""), "§3b: the census no longer prints the folder, and the state file says it does")
 
 
 # ── §4 — THE CREST POOL ───────────────────────────────────────────────────────
@@ -368,6 +321,7 @@ func _s4c_the_dependencies() -> void:
 	var kinds := {}
 	for r in rows:
 		var rec := String(r["record"])
+		rec = String(ARCHIVED_RECORDS.get(rec, rec))
 		if rec.contains("BATCH_") or rec.contains("brief"):
 			briefed.append(r["thing"])
 			continue
@@ -387,15 +341,6 @@ func _s4c_the_dependencies() -> void:
 	ok(blank.is_empty(), "§4c: %d rows leave a question empty: %s" % [blank.size(), str(blank.slice(0, 3))])
 	var said := "%d rows, %d waiting on the ruling, %d play questions it would reopen and %d that bound it" % [rows.size(), int(kinds.get("waits on the ruling", 0)), int(kinds.get("a play question it would reopen", 0)), int(kinds.get("a bound on the ruling", 0))]
 	print("    CHECKED %d rows: %s" % [rows.size(), said])
-	ok(_flat(_block(_doc("res://docs/state.md"), "### THE CREST POOL")).contains(said), "§4c: the state's sentence does not carry the count (%s)" % said)
-	# THE CREST ARMS THE STATE QUOTES, OFF THE TABLE THEY CAME FROM.
-	var crest := _tsv("res://docs/reports/JF-crest.tsv", ["arm", "rung", "paired_depth", "paired_finished", "fidelity"])
-	var pool := _flat(_block(_doc("res://docs/state.md"), "### THE CREST POOL"))
-	for r in crest:
-		if String(r["rung"]) == "2" and String(r["arm"]) != "the bot's default":
-			ok(pool.contains(String(r["paired_depth"])), "§4c: the crest block does not carry %s's depth at Warden (%s)" % [r["arm"], r["paired_depth"]])
-		if String(r["rung"]) == "2" and String(r["arm"]) == "the bot's default":
-			ok(pool.contains(String(r["paired_finished"])), "§4c: the crest block does not carry the default arm's finishes (%s)" % r["paired_finished"])
 
 
 # ── §5 — THE DECK ─────────────────────────────────────────────────────────────

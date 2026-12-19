@@ -17,15 +17,14 @@
 #        under Formless), the zone boss's cap (DV29, at the cap) — and the divergence census at RULE 0, a ceiling.
 #   §4   THE CLAIMS: IR01, IR09 and IR50 repaired in place in IU's ledger; the two that stood on GK's names are repaired at
 #        IW §0.1, so none stands (`check_iw` §0.1 holds their repair).
-#   §5   THE INDEX QUESTION, CLOSED WHERE IT WAS QUEUED; THE PILOT ENDED; THE CLOSE-READ KEPT; THE STANDING LIST A CEILING.
-#   §6   THE INDEX's POPULATION ROWS: every kind the derivation found has a row, each row names blocks that exist, and its
-#        stamp reds when a member's block changes.
+#   §5   THE STANDING LIST A CEILING (the index question's records and §6, the index's population rows and their
+#        stamps, retired with the old state.md's index at the docs cleanup, 18 Dec).
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** §1's drive is one victory on a fixture party; it proves the doors and the
 # order, never the size of what they move — that is the batch's paired drive (`docs/reports/IV.md` §1c), which no gate
 # re-runs. §2 holds the reads the scripts make today and the guard each stands behind; it cannot tell a guard that is
 # the wrong guard from a right one, only that the row's guard still stands. §1c holds the marks the kept table names;
-# a figure the drive did not read is not in it. §6 holds the rows' shape and stamps, never that their kinds are right.
+# a figure the drive did not read is not in it.
 #
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script check_iv.gd
 extends SceneTree
@@ -55,7 +54,6 @@ func _initialize() -> void:
 	_s3b_the_census()
 	_s4_the_claims()
 	_s5_the_index_question()
-	_s6_the_population_rows()
 	for v in SIM_FAMILY_DRIVEN:
 		OS.set_environment(String(v), "")
 	_run.sim_run = false
@@ -105,27 +103,22 @@ func _tsv(path: String, need: Array) -> Array:
 # Each needle is the ruling's own words, never its provenance (EA §2), in the file whose subject it binds.
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var cm := _flat(_doc("res://CLAUDE.md"))
+	# Re-pointed at the docs cleanup (18 Dec): the standing rules moved from CLAUDE.md to `docs/design-rules.md`; the
+	# needles on the old files' index (CLAUDE.md takes none; state.md's pilot ended; why a kind gets a row) retired with it.
+	var cm := _flat(_doc("res://docs/design-rules.md"))
 	var ir := _flat(_doc("res://docs/instrument-rules.md"))
-	var st := _flat(_doc("res://docs/state.md"))
-	ok(cm.contains("THIS FILE TAKES NO INDEX, AND NOTHING IS STRUCK FROM IT"),
-		"§0.1: CLAUDE.md does not say it takes no index — the derivation closed the question")
-	ok(st.contains("AND IT ENDED AFTER THREE REPORTS (IS, IT, IU)"),
-		"§0.1: docs/state.md's index does not say the pilot ended, and after how many reports")
 	ok(ir.contains("A BATCH's WORK CHANGES WHAT THE FILE SAYS IS TRUE. READING THE FILE AGAINST THE FINISHED WORK IS HOW THE BATCH FINDS OUT"),
 		"§0.1: the instrument rules do not keep the close-read as the batch's own obligation")
 	ok(ir.contains("A RULE AND ITS OWN GATE ARE TWO DESCRIPTIONS OF ONE BEHAVIOUR. WHEN THEY DISAGREE, THE BEHAVIOUR IS THE ARBITER"),
 		"§0.4: the instrument rules do not say the code decides between a rule and its gate")
-	ok(cm.contains("A SIM-FAMILY FLAG IS READ BY A SIM ONLY"),
-		"§2: CLAUDE.md does not say a sim-family flag is read by a sim only")
-	ok(cm.contains("THE BOT ANSWERS WHAT A PLAYER ANSWERS, THROUGH THE SAME DOOR AND IN THE SAME ORDER"),
-		"§1a: CLAUDE.md does not say the bot answers a cache through the player's door, in his order")
+	ok(cm.contains("A sim-family flag is read by a sim only"),
+		"§2: docs/design-rules.md does not say a sim-family flag is read by a sim only")
+	ok(cm.contains("rune caches go through `Run.take_rune_pick` after the draft"),
+		"§1a: docs/design-rules.md does not say the bot answers a cache through the player's door, in his order")
 	ok(ir.contains("THE DIVERGENCE CENSUS's RULE COUNT IS A CEILING OF ZERO"),
 		"§3: the instrument rules do not hold the bot's RULE rows to a ceiling of zero")
 	ok(ir.contains("A KNOWN-MOVED FIGURE LEFT UNMARKED IS THE STALE CLAIM"),
 		"§1c: the instrument rules do not say a figure a repair moved is marked until it is re-taken")
-	ok(st.contains("A TRIGGER NAMES A SUBJECT. A BRIEF WHOSE SUBJECT IS A KIND OF THING MATCHES NO TRIGGER"),
-		"§6: docs/state.md's index does not say why a kind gets a row of its own")
 
 
 # ── §1 — THE BARGAIN's RUNE CACHE, AND THE ORDER ──────────────────────────────
@@ -720,23 +713,17 @@ func _s4_the_claims() -> void:
 	print("    CHECKED three repairs and %d claims standing" % standing.size())
 
 
-# ── §5 — THE INDEX QUESTION, CLOSED WHERE IT WAS QUEUED ───────────────────────
-# The derivation, not the conclusion alone: IU's census's three verdicts and 112 of 120 blocks, written in HN's shape-recon
-# block; and the list IU left — the rules a gate could cheaply hold and does not — a standing list whose counts are ceilings.
+# ── §5 — THE STANDING LIST A CEILING ─────────────────────────────────────────
+# The list IU left — the rules a gate could cheaply hold and does not — a standing list whose counts are ceilings. (The arm
+# on HN's shape-recon block, which recorded the index question's close, retired with the old state.md at the docs cleanup.)
 const RULES_CENSUS := "docs/reports/IU-rules-census.tsv"
 const CHEAP_CEILING := 188
 const CHEAP_NONE_CEILING := 76
 
 
 func _s5_the_index_question() -> void:
-	print("\n§5 — the index question closed where it was queued; the standing list a ceiling")
+	print("\n§5 — the standing list a ceiling")
 	var st := _doc("res://docs/state.md")
-	var at := st.find("\n### THE SHAPE RECON ON `CLAUDE.md`")
-	var end := st.find("\n### ", at + 10)
-	var recon := _flat(st.substr(at, end - at)) if at >= 0 and end > at else ""
-	ok(recon.contains("CLOSED AT IV §0.1") and recon.contains("817 rules, HELD 299, PARTLY 229, NONE 284") and recon.contains("112 of its 120 blocks")
-			and recon.contains("AN INDEX WHOSE CORE IS 112 OF 120 BLOCKS ROUTES AROUND NOTHING"),
-		"§5: HN's shape-recon block does not close the index question with its derivation — 817 rules, three verdicts, 112 of 120 blocks, and the rule that makes them an answer")
 	var rows := _tsv("res://" + RULES_CENSUS, ["id", "verdict", "cheap"])
 	var cheap := 0
 	var cheap_none := 0
@@ -748,86 +735,6 @@ func _s5_the_index_question() -> void:
 				cheap_none += 1
 	ok(cheap > 0 and cheap <= CHEAP_CEILING and cheap_none <= CHEAP_NONE_CEILING,
 		"§5: THE STANDING LIST ROSE — %d rules no gate fully holds that a gate could cheaply hold (ceiling %d), %d held by nothing (ceiling %d)" % [cheap, CHEAP_CEILING, cheap_none, CHEAP_NONE_CEILING])
-	ok(_flat(st).contains("A STANDING LIST, WORKED THROUGH BY THE BATCH THAT TOUCHES EACH RULE's SUBJECT"),
+	ok(_flat(st).contains("**Rules a gate could cheaply hold** — standing list"),
 		"§5: docs/state.md does not record the cheap gates as a standing list")
-	print("    CHECKED HN's block's close and the standing list: %d cheap rows, %d of them NONE" % [cheap, cheap_none])
-
-
-# ── §6 — THE INDEX's POPULATION ROWS ─────────────────────────────────────────
-# Every kind the derivation gave a row (docs/reports/IV-populations.tsv, the last ten briefs' kinds asked for more than once)
-# has one in the index; each row names blocks the file holds; and its stamp — the md5 of its members' texts, in its order,
-# `index_stamp.py`'s and `check_it` §5's reading of a block — reds when a member's block changes.
-const POPULATIONS := "docs/reports/IV-populations.tsv"
-
-
-func _stamp(text: String) -> String:
-	return RegEx.create_from_string("[ \t\r\n]+").sub(text, " ", true).strip_edges().md5_text().substr(0, 6)
-
-
-# The blocks below the fence, by key — `check_it` §5's reading, so the two stamps are one stamp.
-func _blocks_below(st: String, fence_end: int) -> Dictionary:
-	var blocks := {}
-	var cur := ""
-	var buf: Array = []
-	for line in st.substr(st.find("\n", fence_end) + 1).split("\n"):
-		if line.begins_with("## ") or line.begins_with("### "):
-			if cur != "":
-				blocks[cur] = "\n".join(PackedStringArray(buf))
-			var h := String(line).strip_edges()
-			var dash := h.find(" — ")
-			cur = (h.substr(0, dash) if dash > 0 else h).strip_edges()
-			buf = [line]
-		elif cur != "":
-			buf.append(line)
-	if cur != "":
-		blocks[cur] = "\n".join(PackedStringArray(buf))
-	return blocks
-
-
-func _s6_the_population_rows() -> void:
-	print("\n§6 — the index's population rows")
-	var st := _doc("res://docs/state.md")
-	var a := st.find("<!-- INDEX:BEGIN (")
-	var b := st.find("<!-- INDEX:END -->")
-	ok(a >= 0 and b > a, "§6: docs/state.md's index is not fenced")
-	if a < 0 or b <= a:
-		return
-	var blocks := _blocks_below(st, b)
-	var kinds := _tsv("res://" + POPULATIONS, ["kind", "briefs", "n_briefs"])
-	var want: Array = []
-	for k in kinds:
-		if int(k["n_briefs"]) >= 2:
-			want.append(String(k["kind"]))
-	var span := RegEx.create_from_string("``\\s*(#{2,3} .+?)\\s*``")
-	var found := {}
-	var broken: Array = []
-	for line in st.substr(a, b - a).split("\n"):
-		if not String(line).begins_with("+ **POPULATION** **"):
-			continue
-		var l := String(line)
-		var kind := l.substr(19, l.find("**", 19) - 19)
-		var li := l.find("*lives in:*")
-		var re := l.find("*records:*", li)
-		var members: Array = []
-		if li > 0:
-			for m in span.search_all(l.substr(li, (re - li) if re > li else -1)):
-				members.append(m.get_string(1).strip_edges())
-		var missing: Array = members.filter(func(x): return not blocks.has(x))
-		var texts := PackedStringArray()
-		for mm in members:
-			texts.append(String(blocks.get(mm, "")))
-		var st_m := RegEx.create_from_string(" `#([0-9a-f]{6})`").search(l)
-		var trig := l.substr(l.find("*triggers:*") + 11) if l.contains("*triggers:*") else ""
-		if members.is_empty() or not missing.is_empty():
-			broken.append("%s names no block %s" % [kind, str(missing)])
-		elif st_m == null or st_m.get_string(1) != _stamp("\n".join(texts)):
-			broken.append("%s's member block changed and its row was not re-read (stamp %s, members %s)" % [kind, st_m.get_string(1) if st_m != null else "none", _stamp("\n".join(texts))])
-		elif trig.split(",", false).size() < 3 or l.find("*records:*") < 0:
-			broken.append("%s carries no records or fewer than three triggers" % kind)
-		found[kind] = true
-	var rowless: Array = want.filter(func(k): return not found.has(k))
-	ok(want.size() >= 5, "§6: the derivation names %d kinds asked for by more than one brief" % want.size())
-	ok(rowless.is_empty(), "§6: %d kinds the derivation gave a row have none in the index — a brief about the kind matches no trigger: %s" % [rowless.size(), str(rowless)])
-	ok(broken.is_empty(), "§6: %d population rows are broken: %s" % [broken.size(), str(broken)])
-	ok(found.size() == want.size(), "§6: the index carries %d population rows against the derivation's %d" % [found.size(), want.size()])
-	print("    CHECKED %d population rows against the derivation's %d kinds" % [found.size(), want.size()])
+	print("    CHECKED the standing list: %d cheap rows, %d of them NONE" % [cheap, cheap_none])

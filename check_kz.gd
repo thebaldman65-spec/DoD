@@ -28,7 +28,7 @@
 #   §6  THE RITE: a mender's rite takes a Reckoning whole, and its primer with it (FOUND AT HT).
 #   §7  THE DRAFT LABEL: Pommel Strike (its field) and Snare Trap (its spring) name Reckoning's recipe; Covenant of Ash names it
 #       (the census's other Ruin cards are `check_kv` §2's); no other name the game holds is Reckoning, and its near-misses are the set KZ named (BR §1's sweep).
-#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Reckoning is built.
+#   §8  THE RECORD: master.html, docs/design-rules.md's conjunction blocks and the state's Conjunctions bullet say Reckoning is built.
 #   §9  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a blast brought forward is worth a Stun — the design's,
@@ -751,16 +751,19 @@ func _s8_record() -> void:
 	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
 	ok(master.contains("<tr><td>Reckoning</td>") and master.contains("Five are in the game"),
 		"§8: master.html has no Reckoning row, or its conjunction block does not say five are in the game")
-	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
-	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
-	ok(cblk.contains("Reckoning is the fifth, built at KZ") and not cblk.contains("Reckoning is designed")
-		and not cblk.contains("RULED, NOT BUILT"),
-		"§8: CLAUDE.md's conjunction block does not say Reckoning is built, or still carries the marker")
-	ok(cblk.contains("A Reckoning's primer is the Ruin's own") and cblk.contains("A trap's Reckoning blasts as it springs"),
-		"§8: CLAUDE.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")
-	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
-	ok(state.contains("RECKONING BUILT AT KZ"), "§8: docs/state.md's conjunction block does not say Reckoning is built")
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var c_at := rules.find("### Conjunctions: two afflictions on one body make a third [")
+	var cblk := _flat(rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at)) if c_at >= 0 else ""
+	var f_at := rules.find("### What a conjunction does as it forms goes through the status door [")
+	var fblk := _flat(rules.substr(f_at, rules.find("\n### ", f_at + 10) - f_at)) if f_at >= 0 else ""
+	ok(cblk.contains("Five ship") and cblk.contains("Reckoning (Ruin + Stunned)"),
+		"§8: docs/design-rules.md's conjunction block does not say Reckoning is built, or still carries the marker")
+	ok(fblk.contains("A Reckoning's primer is the Ruin's own") and fblk.contains("A trap's Reckoning blasts as it springs"),
+		"§8: docs/design-rules.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
+	var st_at := state.find("\n- **Conjunctions** — ")
+	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""
+	ok(st_bullet.contains("Reckoning (Ruin+Stunned: primes the Ruin"), "§8: docs/state.md's conjunction block does not say Reckoning is built")
 
 
 # ── §9 — THE PLAYER's FILES ─────────────────────────────────────────────────
