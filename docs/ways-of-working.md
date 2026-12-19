@@ -213,9 +213,9 @@ each.** Make the call, state it in the report, and move on.
 
 ## THE MERGE IS DEVELOPED ON ITS OWN BRANCH
 
-> **The merge is developed on its own branch — `class-merge`. `main` stays playable. A merge batch
-> commits and pushes to `class-merge`, and the push check reports THAT branch's remote against
-> local HEAD rather than `main`'s.**
+> **The merge is developed on its own branch — `class-merge`. `main` stays playable. Work lands on
+> `class-merge` by pull request from a branch of its own, and the push check reports THAT branch's
+> remote against local HEAD rather than `main`'s.**
 
 **The recon priced the merge at twelve to fourteen batches with the game BROKEN — not degraded —
 through roughly eight of them**, because the engine move cannot be staged per spec: the unit is a
@@ -223,9 +223,8 @@ CLASS, and there is no state in which one spec of a class has merged and its sib
 **A tree carrying fifty red targets has no differ**, so `main` is where the designer keeps playing
 and the branch is where the game is taken apart.
 
-· **`CLAUDE.md`'s push step POINTS HERE and is not restated there.** It reads `origin/main` because
-  until now there was only one branch; a merge batch confirms the BRANCH's remote against local
-  HEAD, by the same rule and with the same evidence.
+· **The commit, push and pull-request steps are in `CLAUDE.md`'s git section**: each batch pushes its
+  own branch and opens a pull request into `class-merge`; only the designer merges.
 · **THE BRANCH IS CUT FROM THE COMMIT THAT CARRIES THE PROFILE VERSION GUARD, NOT FROM BEFORE IT.**
   A branch cut earlier starts the merge without the one thing built to survive it.
 

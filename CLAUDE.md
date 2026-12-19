@@ -29,14 +29,15 @@ phrase `RULED, NOT BUILT`; the batch that builds it removes the marker. `docs/ma
 
 ## Git and branches
 
-- `main` stays playable. Ongoing work is on `class-merge`; a merge batch commits and pushes to
-  `class-merge` and checks that branch's remote against local HEAD (`docs/ways-of-working.md`, the merge
-  branch section, has the per-file conflict conventions).
-- Separate pieces of work (docs, art, a refactor) go on their own branch in their own git worktree,
-  cut from `class-merge`, and land by pull request. Do not merge a pull request unless the designer says so.
+- `main` stays playable and nothing is pushed to it. `class-merge` is the line every piece of work lands
+  on (`docs/ways-of-working.md`, the merge branch section, has why, and the per-file conflict conventions).
+- Every batch or piece of work runs on its own branch in its own git worktree, cut from the current
+  `class-merge` and named for its kind: `fix/…`, `feat/…`, `docs/…`, `art/…`, `refactor/…`.
+- Commit each batch before starting the next; never let batches stack up uncommitted. After each commit,
+  push the branch to `origin` and confirm its remote matches local HEAD.
+- When the work is done, open a pull request into `class-merge`. Only the designer merges: never merge a
+  pull request, and never push to `class-merge` or `main` directly, unless the designer says so.
 - Do not touch another branch's files: art work (`art/*`) owns `assets/`; game code is `scripts/`, `scenes/`, `data/`.
-- Commit each batch before starting the next; never let batches stack up uncommitted. Commit AND push after
-  each change batch.
 - Never `git checkout` a file to undo a probe; restore from a scratch copy. Never commit `.mcp.json`
   (it holds API keys; it is gitignored).
 - `DoD-archive/`, `pin-manifest.json` and every test suite stay tracked: suites encode decisions and must
