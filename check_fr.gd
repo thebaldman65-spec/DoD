@@ -99,12 +99,38 @@ func _initialize() -> void:
 # line in `packed-refs`. **A check that looked only in `refs/heads` would read
 # ABSENT on any clone that had never checked the branch out** — a false red
 # that a later batch would "fix" by deleting the arm.
+#
+# AND A WORKTREE KEEPS THEM ELSEWHERE (BATTERY TIERS, 19 Dec). Every branch runs in its own git worktree, whose `.git`
+# is a FILE — `gitdir: <path>` — naming its own folder (HEAD lives there) inside the main repository's `.git`, which
+# holds the refs (its path is in that folder's `commondir`). A lane cloned from a worktree carries the same file.
+# Read only as a folder, every worktree battery read "no .git here" and "no such ref": a false red in the one place
+# the branch rule says all work happens.
+func _git_dir() -> String:
+	var dot := ProjectSettings.globalize_path("res://.git")
+	if DirAccess.dir_exists_absolute(dot):
+		return dot
+	var ptr := FileAccess.get_file_as_string(dot).strip_edges()
+	if not ptr.begins_with("gitdir:"):
+		return dot
+	var d := ptr.substr(7).strip_edges()
+	return d if d.is_absolute_path() else ProjectSettings.globalize_path("res://").path_join(d).simplify_path()
+
+
+func _common_dir() -> String:
+	var g := _git_dir()
+	var c := FileAccess.get_file_as_string(g.path_join("commondir")).strip_edges()
+	if c == "":
+		return g
+	return c if c.is_absolute_path() else g.path_join(c).simplify_path()
+
+
 func _ref_exists(branch: String) -> bool:
-	if FileAccess.file_exists("res://.git/refs/heads/%s" % branch):
+	var common := _common_dir()
+	if FileAccess.file_exists(common.path_join("refs/heads/%s" % branch)):
 		return true
-	if FileAccess.file_exists("res://.git/refs/remotes/origin/%s" % branch):
+	if FileAccess.file_exists(common.path_join("refs/remotes/origin/%s" % branch)):
 		return true
-	var packed := preload("res://battle_source.gd").get_file_as_string("res://.git/packed-refs")
+	var packed := FileAccess.get_file_as_string(common.path_join("packed-refs"))
 	return packed.contains("refs/heads/%s" % branch) \
 		or packed.contains("refs/remotes/origin/%s" % branch)
 
@@ -127,7 +153,7 @@ func _s1_the_branch(wow: String) -> void:
 
 	# THE REPO IS THE AUTHORITY. A rule naming a branch nobody cut is a rule
 	# that has already failed, and this is the arm FQ said did not exist.
-	ok(FileAccess.file_exists("res://.git/HEAD"),
+	ok(FileAccess.file_exists(_git_dir().path_join("HEAD")),
 		"§1: no .git here, so the branch arm below cannot mean anything")
 	ok(_ref_exists(branch),
 		"§1: ways-of-working.md names `%s` and no such ref exists in this repo" % branch)

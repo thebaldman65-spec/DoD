@@ -682,7 +682,8 @@ func _s6_the_players_files() -> void:
 		var was: Array = _player[p]
 		var now_has := FileAccess.file_exists(p)
 		ok(now_has == bool(was[0]), "§6: %s %s" % [p, "appeared" if now_has else "vanished"])
-		if now_has and bool(was[0]):
-			ok(FileAccess.get_file_as_bytes(p) == was[1], "§6: %s changed" % p)
+		# BATTERY TIERS (19 Dec) — ALWAYS ASKED, SO THE COUNT IS THE SAME IN EVERY LANE. Asked only when the file was
+		# there, this check made the gate's count follow how many player files the lane's own user folder held.
+		ok(not (now_has and bool(was[0])) or FileAccess.get_file_as_bytes(p) == was[1], "§6: %s changed" % p)
 	_remove(SCRATCH_PROFILE)
 	_remove(SCRATCH_RELICS)

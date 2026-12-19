@@ -321,9 +321,28 @@ func _sweep(targets: Dictionary) -> void:
 	for name in names:
 		if not ran.has(name):
 			absent.append(name)
-	ok(absent.is_empty(),
-		"every recorded target ran in this battery — %d DID NOT (a subset run cannot certify the tree): %s"
-			% [absent.size(), ", ".join(PackedStringArray(absent))])
+	# BATTERY TIERS (19 Dec) — A QUICK RUN IS HELD TO ITS OWN PLAN, AND SAYS IT CERTIFIES NOTHING MORE.
+	# `run_battery.sh` writes the tier and every target it planned beside the manifest. A quick run must have run
+	# every target it planned (a lane that dropped one is the fault here); the recorded targets outside the tier
+	# are named on a `TIER:` line the runner echoes, because a green quick run is not a green tree. With no tier
+	# file (an older runner), or any tier but quick, the arm is the full run's, unchanged.
+	var tier := _read(dir + "/.tier").strip_edges()
+	if tier == "quick":
+		var planned: Array = []
+		for line2 in _read(dir + "/.planned").split("\n"):
+			var p2 := String(line2).strip_edges()
+			if p2 != "":
+				planned.append(p2)
+		var dropped: Array = planned.filter(func(x): return not ran.has(x))
+		ok(not planned.is_empty() and dropped.is_empty(),
+			"every target the quick tier planned ran in this battery — %d of %d DID NOT: %s"
+				% [dropped.size(), planned.size(), ", ".join(PackedStringArray(dropped))])
+		print("TIER: quick — %d targets planned and run; %d recorded targets are outside this tier, so this run does not certify the tree (the full tier does)"
+			% [planned.size() - dropped.size(), absent.size()])
+	else:
+		ok(absent.is_empty(),
+			"every recorded target ran in this battery — %d DID NOT (a subset run cannot certify the tree): %s"
+				% [absent.size(), ", ".join(PackedStringArray(absent))])
 	# THE `checks=?` RATCHET, IN BOTH DIRECTIONS AND THEY ARE NOT THE SAME NEWS.
 	# A count that reads `?` is the one thing a count-diffing rule cannot
 	# compare. Losing a count is a regression; gaining one is progress that has
