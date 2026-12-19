@@ -1722,10 +1722,10 @@ a census is taken.
   prints a count-shaped line per row before its own. The rule
   therefore only binds the targets that print no count — which is exactly the population an absent
   verdict says nothing about. Two of the seven printed no terminal line at all
-  (`check_cl_width`, `check_map`) and were given one.
-- **AND THE POPULATION IS ON THE RECORD RATHER THAN INFERRED.** The seven that print no check
-  count by design are `check_cl_resolver`, `check_cl_width`, `check_cm`, `check_cn`, `check_flow`,
-  `check_map` and `check_map_screen`. Four of them print `NAME: N failures`, `check_map_screen` prints `check_map_screen: OK`, and two are pure reports.
+  (`check_map` and the width report, retired 19 Dec) and were given one.
+- **AND THE POPULATION IS ON THE RECORD RATHER THAN INFERRED.** The six that print no check
+  count by design are `check_cl_resolver`, `check_cm`, `check_cn`, `check_flow`,
+  `check_map` and `check_map_screen`. Four of them print `NAME: N failures`, `check_map_screen` prints `check_map_screen: OK`, and `check_map` is a report. (The width report, a seventh that could not fail, was retired on 19 Dec by the designer.)
   **The list is written twice**: `run_battery.sh` names it for the live report (`NO_COUNT`) and
   `baselines.json` holds it as its `checks: null` rows, which `check_de` reads; `check_de` §2 holds the rows to
   the logs, and nothing holds `NO_COUNT` to the rows.
@@ -2441,8 +2441,9 @@ NOT a wrapping problem.
     A recon launched on the frozen tree that lands, under the pre-run's own conditions, that holds every line IS the pre-run,
     the run of record: no second whole run of that tree follows it. The conditions: the prediction for every line written
     before its launch; the tree's md5 freeze taken before it and read back after it; the lane that lands, the battery's own
-    runner and no bound overridden; every reader and control that can mend the tree finished first; nothing else running on
-    the machine. Where the recon ran on another tree, missed a condition, or a line did not hold, it was reconnaissance and
+    runner and no bound overridden; every reader and control that can mend the tree finished first; ~~nothing else running on
+    the machine~~ (overturned by the designer, 19 Dec: the run may share the machine and runs in three lanes; `CLAUDE.md`,
+    the battery). Where the recon ran on another tree, missed a condition, or a line did not hold, it was reconnaissance and
     the pre-run runs as before; an edit after it owes the acceptance, as an edit after the pre-run does. A recon is still
     owed where its own rule says. The reason: from LA to LD each batch ran a recon on its final build and then the run of record
     on that build frozen (their reports call it the acceptance), and the second whole run found nothing the first had not (the battery audit's finding 1, which

@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2414,
+  "total": 2412,
   "source": 1533,
-  "other": 451,
+  "other": 449,
   "document": 430
  },
  "floor": {
-  "pins": 2414
+  "pins": 2412
  },
  "falls": [
   {
@@ -34,6 +34,12 @@
    "came_from": 2418,
    "went_to": 2414,
    "reason": "check_iu's census and §0 rulings and check_jb's replacement sentence re-pointed to the archived CLAUDE.md and docs/design-rules.md"
+  },
+  {
+   "batch": "BATTERY TIERS",
+   "came_from": 2414,
+   "went_to": 2412,
+   "reason": "check_fr reads git through a worktree's .git pointer, so its two literal res://.git ref paths are gone"
   }
  ],
  "source_residency": {
@@ -2970,30 +2976,6 @@
   },
   {
    "s": "check_fr.gd",
-   "fn": "_ref_exists",
-   "h": ".git/packed-refs",
-   "n": "refs/heads/%s",
-   "p": "+",
-   "r": "missing-file",
-   "k": "format",
-   "how": "read",
-   "g": "check_fr.gd#36",
-   "alt": true
-  },
-  {
-   "s": "check_fr.gd",
-   "fn": "_ref_exists",
-   "h": ".git/packed-refs",
-   "n": "refs/remotes/origin/%s",
-   "p": "+",
-   "r": "missing-file",
-   "k": "format",
-   "how": "read",
-   "g": "check_fr.gd#36",
-   "alt": true
-  },
-  {
-   "s": "check_fr.gd",
    "fn": "_s1_the_branch",
    "h": "scripts/profile.gd",
    "n": "MIN_VERSION",
@@ -3001,7 +2983,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fr.gd#50"
+   "g": "check_fr.gd#66"
   },
   {
    "s": "check_fr.gd",
@@ -3012,7 +2994,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fr.gd#51"
+   "g": "check_fr.gd#67"
   },
   {
    "s": "check_ft.gd",

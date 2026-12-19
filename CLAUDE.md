@@ -45,12 +45,26 @@ phrase `RULED, NOT BUILT`; the batch that builds it removes the marker. `docs/ma
 
 ## The battery
 
-- `./run_battery.sh` runs every suite and gate, one line each, then `check_de`, which compares every
-  count against `baselines.json` (the one place expected counts live). `./run_battery.sh bo bp` replaces
-  only the suite list; every gate still runs. Rules: `docs/instrument-rules.md`.
-- It takes over an hour: launch it in the background (`nohup … &`, `DOD_BATTERY_OUT=<scratch dir>`) and
-  poll `.ran` and the log. A foreground call is cut off at 10 minutes and leaves a short `.ran` that looks
-  like a subset run.
+- `./run_battery.sh` runs targets one line each, then `check_de`, which compares every count against
+  `baselines.json` (the one place expected counts live). Rules: `docs/instrument-rules.md`.
+  - **Two tiers.** `full` (the default) is every suite, every gate, the run harness and the two scenes.
+    `quick` is `check_parse`, every suite, the gates in the runner's `QUICK_RED` list (the gates that went
+    red on their own in recent whole runs), every gate from batch LA on, and `check_de`, which says on a
+    `TIER:` line that a quick run does not certify the tree. Names instead of a tier run exactly those
+    targets: `./run_battery.sh bo check_hx` (a suite by its code, a gate by its name).
+  - **Lanes.** `--lanes 3` splits a run across three lane copies at once (`DoD battery lane 1`–`3`, rebuilt
+    each run under `/tmp/dod_battery_lanes`), longest target first; the logs are merged into
+    `DOD_BATTERY_OUT` and `check_de` reads the merge. A full run takes about 84 min in one lane and about
+    30 in three. One lane-run battery at a time per machine: the lane names are fixed, and a lock refuses a
+    second.
+- **When to run which (the designer, 19 Dec):** the quick tier during work and after every rebase; one
+  full run, in three lanes, on the final tree before a code branch is merged; no second full run when that
+  one is clean. A docs-only or art-only branch runs the quick tier only.
+- **The acceptance no longer gets the machine to itself** (overturned by the designer, 19 Dec): a full run
+  may share the machine with other work and runs in three lanes.
+- A run takes minutes to over an hour: launch it in the background (`nohup … &`,
+  `DOD_BATTERY_OUT=<scratch dir>`) and poll `.ran` and the log. A foreground call is cut off at 10 minutes
+  and leaves a short `.ran` that looks like a subset run.
 - Run Godot outside the repo only through `./lane.sh` (`make`, `godot`, `battery`): a lane is a clone
   with its own `config/name`, so it never writes the player's `user://` folder. One Godot process per lane.
   A lane that runs the whole battery needs `.git` (for `check_fr`) and `.godot` plus the `*.import` files.

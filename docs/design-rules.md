@@ -1133,7 +1133,7 @@ Two equal literals are one constant only if a re-tune would move both (Good and 
 The player must never do math while choosing an action. No design rationale on a card (it goes in `changelog.html`); flavor at most one short, mechanically empty clause. No pronouns; always name whose percentage; `(Perfect: X)` gives the value alone; keywords capitalised (Break above all); never a bare "3 turns" (duration vs cooldown); state what a second cast does when one is possible.
 
 ### Line ceiling 44 characters [CJ]
-Measured: Open Sans SemiBold, font 11, 258px draft card (45 overflows). `check_cl_width` reports the ability corpus against it every battery.
+Measured: Open Sans SemiBold, font 11, 258px draft card (45 overflows). Nothing measures the corpus against it since the width report was retired (19 Dec, the designer's: a report that could not fail).
 
 ### A status's chip tag is its own [HU §4, designer; HV §1, designer]
 No two statuses show the same chip letters, counters included (Bleed `Bl<n>`, Chilled `C<n>`, Faith `Fa<n>` own theirs); case does not distinguish tags (`SL` vs `Sl` collide). A chip leading with a signed value (`+12%`) is a value, not a tag. Exempt: `BD` (Break damage) and `Ru` (Rupture). `check_hu` §4a walks every tag and counter.

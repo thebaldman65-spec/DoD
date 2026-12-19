@@ -8,8 +8,10 @@
 # grep that swallowed the one suite whose failure lines carry no indent.
 # All three fixes are baked in here so they cannot be un-learned again.
 #
-#   ./run_battery.sh            -> every suite + every gate, one line each
-#   ./run_battery.sh bo bp      -> only the named suites
+#   ./run_battery.sh                  -> the full tier: every suite + every gate, one line each
+#   ./run_battery.sh quick            -> the quick tier (see BATTERY TIERS below)
+#   ./run_battery.sh bo check_hx      -> only the named targets (a suite by its code, a gate by its name)
+#   ./run_battery.sh --lanes 3 [tier] -> the same, split across three lane copies at once
 #
 # THE THROW COUNT IS REPORTED BESIDE THE CHECK COUNT AND IS NOT OPTIONAL:
 # CD found seven SCRIPT ERRORs hiding 2,714 assertions behind suites that
@@ -63,7 +65,7 @@ SUITES=(
   test_batch_cb test_batch_cd test_batch_ce test_batch_cp
   test_runes test_rune_battle
 )
-GATES=(check_parse check_flow check_map check_cl_resolver check_cl_width
+GATES=(check_parse check_flow check_map check_cl_resolver
        check_cm check_cm_live check_cn check_co check_cs check_ct check_cy
        check_cz check_da check_di check_dj check_dk check_dl check_dm check_do
        check_dp check_dr check_ds check_du check_dv check_dw check_ea check_eb
@@ -79,7 +81,6 @@ GATES=(check_parse check_flow check_map check_cl_resolver check_cl_width
        check_ij check_ik check_il check_im check_in check_io check_ip check_iq
        check_ir check_is check_it check_iu check_iv check_iw check_ix check_iy check_iz check_ja check_jb check_jc check_jd check_je check_jf check_jg check_jh check_ji check_jj check_jk check_jl check_jm check_jn check_jo check_jp check_jq check_jr check_js check_jt check_jv check_jw check_jx check_jz check_ka check_kb check_kd check_ke check_kf check_kg check_kh check_kj check_kl check_km check_kr check_ks check_kt check_ku check_kv check_kw check_kx check_ky check_kz check_la check_lb check_lc check_ld check_lf check_li check_lj check_lk check_ll check_ln check_lo check_lp check_lq check_lr)
 
-[[ $# -gt 0 ]] && { SUITES=(); for a in "$@"; do SUITES+=("test_batch_$a"); done }
 
 # A WATCHDOG, BECAUSE A HUNG SUITE IS WORSE THAN A FAILING ONE AND BATCH CP
 # FOUND ONE. `test_batch_al` stops producing output and sits at ~0% CPU
@@ -135,7 +136,7 @@ TMO[check_map]=600
 # end. The list below is therefore only the targets that print no count at all,
 # and it is DERIVED, not guessed — it is every row in `baselines.json` whose
 # `checks` is null, and `check_de` §2 fails if the two populations disagree.
-NO_COUNT=(check_cl_resolver check_cl_width check_cm check_cn check_flow
+NO_COUNT=(check_cl_resolver check_cm check_cn check_flow
           check_map check_map_screen)
 
 # AND THE FRAME BUDGET IS PER-TARGET RATHER THAN A SHARED LITERAL, WHICH IS THE
@@ -200,6 +201,75 @@ TMO[check_gp]=480
 # that had been 29.6. The differ is a post-pass over this script's own logs
 # now (`check_de.gd`, baselines in `baselines.json`), so nothing in SUITES
 # spawns a suite and the default 240s bound covers the lot again.
+
+# BATTERY TIERS (19 Dec, the designer's) — WHAT A RUN RUNS, AND WHERE.
+#
+# A TIER IS A LIST, CHOSEN BY THE FIRST WORD:
+#   full   every suite, every gate, the run harness, the two scenes, then check_de. The default.
+#   quick  check_parse, every suite, the gates in QUICK_RED below, every gate from batch LA on, then check_de.
+#   NAMES  exactly the targets named (a gate by its name, a suite by its name or its two-letter code), then
+#          check_de, which reports a subset and cannot certify the tree.
+# `--lanes N` (1 to 3) splits the run across N lane copies at once; see THE LANES at the foot of this file.
+#
+# QUICK_RED IS THE GATES THAT WENT RED ON THEIR OWN IN A WHOLE RUN SINCE 5 DEC (the battery profile of 19 Dec:
+# runs where more than ten targets went red together, one break echoing, are left out of the count). The gates
+# from LA on are not listed: they are read off the gate list below by their two-letter code, so a new gate joins
+# the quick tier by joining the gate list. Edit QUICK_RED when the profile is re-run; it is a list, not a rule.
+QUICK_RED=(check_di check_ed check_ek check_fi check_fr check_ho check_hu check_hx
+           check_ic check_id check_ig check_is check_it check_iu check_iv check_jc
+           check_jp check_jr check_js check_jw check_kf check_kt check_ku check_kv)
+
+TIER=full
+LANES=1
+typeset -a NAMED
+while (( $# )); do
+  case $1 in
+    full|quick) TIER=$1 ;;
+    --lanes|-j) shift; LANES=$1 ;;
+    --lanes=*)  LANES=${1#--lanes=} ;;
+    check_*|test_*|harness_*) NAMED+=("$1") ;;
+    [a-z][a-z]|ah_battle) NAMED+=("test_batch_$1") ;;
+    *) echo "REFUSING: '$1' is not a tier (full, quick), --lanes N, or a target name."; exit 2 ;;
+  esac
+  shift
+done
+if [[ $LANES != <1-3> ]]; then
+  echo "REFUSING: --lanes takes 1, 2 or 3 (got '$LANES'). More has never been measured."
+  exit 2
+fi
+(( ${#NAMED} )) && TIER=subset
+
+# THE PLAN — every target this run will launch, in order, check_de excepted (it always runs last, alone).
+typeset -a PLAN
+case $TIER in
+  full)
+    PLAN=($SUITES $GATES harness_1 harness_2 harness_3 check_map_screen check_ct_map) ;;
+  quick)
+    PLAN=(check_parse $SUITES)
+    for g in $QUICK_RED; do (( ${PLAN[(Ie)$g]} )) || PLAN+=("$g"); done
+    for g in $GATES; do
+      c=${g#check_}
+      [[ $c == [a-z][a-z] && ! $c < la ]] || continue
+      (( ${PLAN[(Ie)$g]} )) || PLAN+=("$g")
+    done ;;
+  subset)
+    PLAN=($NAMED) ;;
+esac
+# A NAME NOTHING CAN LAUNCH IS REFUSED BEFORE ANYTHING RUNS, rather than read later as a target with no log.
+for t in $PLAN; do
+  [[ $t == harness_[123] || -n ${SCENE[$t]} || -f "$t.gd" ]] && continue
+  echo "REFUSING: '$t' names no target in this tree (no $t.gd)."
+  exit 2
+done
+# A QUICK-TIER GATE THE GATE LIST DOES NOT HOLD IS A RETIRED NAME LEFT BEHIND, and it is refused the same way.
+if [[ $TIER == quick ]]; then
+  for g in $QUICK_RED; do
+    (( ${GATES[(Ie)$g]} )) || { echo "REFUSING: QUICK_RED names $g, which the gate list does not hold."; exit 2; }
+  done
+fi
+# What this run is, written beside the manifest for check_de: the tier, and every target it planned.
+print -r -- "$TIER" > "$OUT/.tier"
+print -rl -- $PLAN > "$OUT/.planned"
 
 run_one() {
   local name=$1 log="$OUT/$1.log"
@@ -293,43 +363,161 @@ run_one() {
   fi
 }
 
-echo "=== SUITES ==="
-for s in $SUITES; do run_one $s; done
-echo "=== GATES ==="
-for g in $GATES; do run_one $g; done
-echo "=== RUN HARNESS (gates 1/2/3 — live counts 22/382/8) ==="
-for n in 1 2 3; do
+# THE RUN HARNESS (gates 1/2/3) — one launch per gate number, its verdict read off its own line.
+run_harness() {
+  local n=${1#harness_}
   echo "harness_$n" >> "$RAN"
   DOD_GATE=$n "$GODOT" --headless --path . --script test_run_harness.gd \
     >"$OUT/harness_$n.log" 2>&1
   # BATCH FS — AND THE HARNESS OWES THE SAME ANSWER. Its verdict grep prints an
   # EMPTY field when the target did not reach its verdict, which read as a gate
   # with nothing to say. An empty verdict is now named as an incomplete run.
-  hv=$(grep -oE 'GATE [0-9] (PASS|FAIL)[^)]*\)?' "$OUT/harness_$n.log" | tail -1)
-  printf 'GATE %s  %s  throws=%s\n' "$n" \
+  local hv=$(grep -oE 'GATE [0-9] (PASS|FAIL)[^)]*\)?' "$OUT/harness_$n.log" | tail -1)
+  printf '%-22s %s  throws=%s\n' "harness_$n" \
     "${hv:-*** NO VERDICT — INCOMPLETE: never printed GATE $n PASS/FAIL ***}" \
     "$(grep -cE 'SCRIPT ERROR|Parse Error' "$OUT/harness_$n.log")"
-done
-echo "=== SCENE RUNS (autoloads do not resolve under --script) ==="
-# BATCH CT: the pouch render gate. Measures every drawn button's rect against the
-# 1280-wide viewport at 4, 5 and 6 slots — an off-screen button is a DRAW-time
-# fact no parse gate and no source read can see, which is exactly how CT's brief
-# came to assert that six buttons fit a row that holds five.
-#
-# BATCH FS — BOTH GO THROUGH `run_one` NOW. Written out by hand these two had no
-# watchdog, no `$RAN` line written by the runner, and — for `check_ct_map`, the
-# one target in this battery carrying a `--quit-after` — no way at all to tell a
-# cut-off run from a finished one. Their scene paths and their budgets are in
-# SCENE and QAF above.
-for n in check_map_screen check_ct_map; do run_one $n; done
+}
+
+# ONE TARGET, AND HOW LONG IT TOOK. The seconds go to `.times` beside the logs, so the next profile reads them
+# instead of guessing from log timestamps.
+zmodload zsh/datetime
+dispatch() {
+  local t=$1 t0=$EPOCHREALTIME
+  if [[ $t == harness_[123] ]]; then run_harness $t; else run_one $t; fi
+  printf '%s %.1f\n' "$t" $(( EPOCHREALTIME - t0 )) >> "$OUT/.times"
+}
+
+_group() {
+  case $1 in
+    test_*) print SUITES ;;
+    harness_*) print "RUN HARNESS (gates 1/2/3)" ;;
+    check_map_screen|check_ct_map) print "SCENE RUNS (autoloads do not resolve under --script)" ;;
+    *) print GATES ;;
+  esac
+}
+
+MAIN_OUT=$OUT
+: > "$OUT/.times"
+echo "=== TIER: $TIER — ${#PLAN} targets, then check_de; $LANES lane(s) ==="
+
+if (( LANES == 1 )); then
+  # ONE AT A TIME, IN THIS TREE, AS THE BATTERY ALWAYS RAN.
+  last=""
+  for t in $PLAN; do
+    g=$(_group $t)
+    [[ $g != $last ]] && { echo "=== $g ==="; last=$g; }
+    dispatch $t
+  done
+else
+  # ── THE LANES (BATTERY TIERS, 19 Dec) ─────────────────────────────────────────
+  # N COPIES OF THIS TREE, EACH RUNNING ONE TARGET AT A TIME, PULLING FROM ONE QUEUE.
+  #
+  # A LANE IS A CLONE MADE BY `lane.sh make`, so it carries its own `config/name` and never writes the player's
+  # user folder or another lane's. The names are FIXED — `DoD battery lane 1` to `3` — so every run reuses the same
+  # three user folders instead of making new ones, and they sit inside the `DoD *` spent pattern, which is what
+  # `check_iu` §7 asks of every user folder. Because the names are fixed, two parallel batteries on one machine
+  # would share them: a lock per lane name refuses the second.
+  #
+  # THE QUEUE IS LONGEST FIRST, by the seconds the last run in this output folder wrote to `.times` (the slowest
+  # target alone is about ten minutes, so starting it last would leave two lanes idle). With no history, the
+  # targets carrying their own watchdog bound go first, then the plan's order.
+  #
+  # EACH LANE WRITES ITS OWN LOGS AND MANIFEST under `$OUT/lane<k>`; when all are done they are merged into `$OUT`,
+  # the manifest in plan order, and check_de reads the merged folder exactly as it reads a one-lane run.
+  LANES_DIR=${DOD_LANES_DIR:-/tmp/dod_battery_lanes}
+  mkdir -p "$LANES_DIR"
+  typeset -a LANE_LOCKS
+  release_lanes() { local l; for l in $LANE_LOCKS; do rmdir "$l" 2>/dev/null; done; rmdir "$LOCK" 2>/dev/null; }
+  trap release_lanes EXIT INT TERM
+  for k in {1..$LANES}; do
+    lk="/tmp/dod_battery_lane_$k.lock"
+    if ! mkdir "$lk" 2>/dev/null; then
+      echo "REFUSING: lane $k ('DoD battery lane $k') is in use by another battery (lock: $lk). If that is stale, remove it."
+      exit 1
+    fi
+    LANE_LOCKS+=("$lk")
+    lane="$LANES_DIR/lane$k"
+    [[ -d "$lane" ]] && rm -rf "$lane"
+    if ! ./lane.sh make "$lane" "DoD battery lane $k" >/dev/null; then
+      echo "REFUSING: lane $k could not be made at $lane."
+      exit 1
+    fi
+    rm -rf "$OUT/lane$k"; mkdir -p "$OUT/lane$k"
+  done
+
+  # The queue, longest first.
+  typeset -A HIST
+  if [[ -f "$OUT/.times.last" ]]; then
+    while read -r n s; do HIST[$n]=$s; done < "$OUT/.times.last"
+  fi
+  typeset -a ORDER
+  ORDER=(${(f)"$(for t in $PLAN; do
+      w=${HIST[$t]:-}
+      [[ -z $w ]] && { [[ -n ${TMO[$t]} ]] && w=${TMO[$t]} || w=0; }
+      printf '%s %s\n' "$w" "$t"
+    done | sort -s -k1,1 -rn | cut -d' ' -f2)"})
+  print -rl -- $ORDER > "$OUT/.queue"
+
+  queue_pop() {
+    local t
+    until mkdir "$MAIN_OUT/.qlock" 2>/dev/null; do sleep 0.05; done
+    t=$(head -n 1 "$MAIN_OUT/.queue")
+    tail -n +2 "$MAIN_OUT/.queue" > "$MAIN_OUT/.queue.tmp" && mv "$MAIN_OUT/.queue.tmp" "$MAIN_OUT/.queue"
+    rmdir "$MAIN_OUT/.qlock"
+    print -r -- "$t"
+  }
+  lane_worker() {
+    local k=$1 t
+    cd "$LANES_DIR/lane$k" || return 1
+    OUT="$MAIN_OUT/lane$k"; RAN="$OUT/.ran"; : > "$RAN"; : > "$OUT/.times"
+    while t=$(queue_pop); [[ -n $t ]]; do
+      dispatch $t > "$OUT/.line.$t"
+      sed "s/^/[lane $k] /" "$OUT/.line.$t"
+    done
+  }
+  typeset -a WPIDS
+  for k in {1..$LANES}; do lane_worker $k & WPIDS+=($!); done
+  wait $WPIDS
+
+  # THE MERGE — every lane's logs into `$OUT`, the manifest rebuilt in plan order, the report reprinted in order.
+  : > "$RAN"
+  for t in $PLAN; do
+    for k in {1..$LANES}; do
+      if grep -qxF "$t" "$OUT/lane$k/.ran" 2>/dev/null; then
+        cp "$OUT/lane$k/$t.log" "$OUT/$t.log"
+        echo "$t" >> "$RAN"
+        cat "$OUT/lane$k/.times" >> "$OUT/.times"
+        break
+      fi
+    done
+  done
+  sort -u -o "$OUT/.times" "$OUT/.times"
+  echo "=== MERGED REPORT, IN PLAN ORDER ==="
+  last=""
+  for t in $PLAN; do
+    g=$(_group $t)
+    [[ $g != $last ]] && { echo "=== $g ==="; last=$g; }
+    found=0
+    for k in {1..$LANES}; do
+      [[ -f "$OUT/lane$k/.line.$t" ]] && { cat "$OUT/lane$k/.line.$t"; found=1; break; }
+    done
+    (( found )) || printf '%-22s *** NEVER RAN — no lane took it from the queue ***\n' "$t"
+  done
+  cd "$LANES_DIR/lane1"
+fi
+cp "$OUT/.times" "$OUT/.times.last" 2>/dev/null
+
 # BATCH DE — THE COUNT DIFFER, AND IT IS A PROPERTY OF THE RUN.
 # It reads the logs above and `baselines.json`; it spawns nothing, so the
 # nesting DD paid 20 minutes for is now structurally impossible rather than
 # merely avoided. Its verdict is echoed here because it is this run's verdict
 # — a FALL in a check count or a RISE in a failure count is the thing the
 # battery exists to notice, and an aggregate hides both.
+# BATTERY TIERS — it reads `.tier` and `.planned` too: a quick run must have run every target it planned, and says
+# it cannot certify the tree; a full run must have run every recorded target, as before.
 echo "=== THE COUNT DIFFER (post-pass over the logs above; spawns nothing) ==="
+OUT=$MAIN_OUT; RAN="$OUT/.ran"
 run_one check_de
-grep -E '^(FAIL|NOTICE): ' "$OUT/check_de.log" || true
+grep -E '^(FAIL|NOTICE|TIER): ' "$OUT/check_de.log" || true
 grep -E '^check_de: ' "$OUT/check_de.log"
 echo "=== DONE. Logs in $OUT ==="
