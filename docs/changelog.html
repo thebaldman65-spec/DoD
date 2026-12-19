@@ -33,7 +33,10 @@ a win brings the party back to the event at a named step, and a loss is any lost
 counters, so a quit resumes on the same page) and the event a fight interrupted. A v18 save loads with none of them. A
 <b>test event</b>, <i>TEST &mdash; The Sunken Bell</i>, uses every feature; it lives in its own file,
 <code>data/events_test.json</code>, is never drawn and never counted, and the map's debug event picker lists it at the foot.
-The sim's bot plays an event page by page through the same doors, by the policy it always used.</p>
+The sim's bot plays an event page by page through the same doors, by the policy it always used.
+<b>A new gate, <code>check_event_engine</code>, holds all of it every battery</b>: every authored event read as before, a test
+event never drawn, the demo driven page by page on the screen, the save round trip and a pre-engine save, returning events,
+counters, a fight from a choice and the event coming back after the win, the bot, and the player's files.</p>
 
 <h2>2026-12-17 &mdash; Refactor battle-resolve, part 2: THE CAST IN ELEVEN STAGES</h2>
 <p><b>Nothing in the game changed.</b> <code>_resolve</code>, the function every cast runs through, was nearly 3,900

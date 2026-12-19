@@ -21,6 +21,10 @@ name, through the debug picker.
 event. Opening the returning event when the party lands back on the map leaves every node's own path untouched, and it is
 the same moment a held relic is handed out.
 
+**Why the gate drives the test event and not a real one.** No authored event uses the new fields, so the only data that
+exercises them is the test event; the gate reads every real event only for the old path, which is the promise that none of
+them changed. Its counts of events and choices are printed, never pinned, so authoring an event moves nothing.
+
 **Why an event fight steps the event aside.** While the fight runs, the event is not pending, so a quit resumes into the fight
 as any fight resumes. The event waits on its own record and comes back on the map after the win. A loss needs nothing: it is
 any lost fight.
