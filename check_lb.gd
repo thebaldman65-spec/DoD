@@ -562,15 +562,15 @@ func _s4_button(s: Node) -> void:
 		"back" if (s.get("action_panel") as Control).visible else "gone"])
 	ok(_ledger(s, "spent") - paid0 == _ci(s, "RESOLVE_PRESS_PRICE") and bool(s.get("resolve_used")) and (s.get("action_panel") as Control).visible,
 		"§4: a move pressed is not called through the door with the action bar back")
-	# THE ROW STILL FITS, MEASURED: the action bar with the Resolve button in it, every hero's, against the screen's 1280.
+	# THE ROW STILL FITS, MEASURED: the action bar with the Resolve button in it, every hero's, against the screen's 1536.
 	var widest := 0.0
 	for h in _heroes(s):
 		if not (h as BattleUnit).dead:
 			s.call("_show_actions", h)
 			await process_frame
 			widest = maxf(widest, (s.get("action_panel") as Control).get_combined_minimum_size().x)
-	print("    the action bar at its widest, the Resolve button in it: %.0f of 1280 px" % widest)
-	ok(widest > 0.0 and widest <= 1280.0, "§4: the action bar with the Resolve button in it runs past the screen: %.0f px" % widest)
+	print("    the action bar at its widest, the Resolve button in it: %.0f of 1536 px" % widest)
+	ok(widest > 0.0 and widest <= 1536.0, "§4: the action bar with the Resolve button in it runs past the screen: %.0f px" % widest)
 	s.set("current_hero", warden)
 	s.call("_show_actions", warden)
 	s.call("_resolve_press_settle", warden)
@@ -680,7 +680,7 @@ func _s6_bar(s: Node) -> void:
 		"§6: the column does not stand at the left edge beside the heroes' stack, as tall as it")
 	# Malice's mirror: as wide as its column, as far from the left edge as Malice's from the right, the plates a gap away.
 	var malice_x := _cf(s, "MALICE_BAR_X")
-	ok(absf(w - _cf(s, "MALICE_BAR_W")) < 0.01 and absf(x - (1280.0 - malice_x - _cf(s, "MALICE_BAR_W"))) < 0.01
+	ok(absf(w - _cf(s, "MALICE_BAR_W")) < 0.01 and absf(x - (1536.0 - malice_x - _cf(s, "MALICE_BAR_W"))) < 0.01
 		and absf(_cf(s, "HERO_PLATE_X") - (x + w + _cf(s, "RESOLVE_BAR_GAP"))) < 0.01
 		and absf(_cf(s, "RESOLVE_BAR_GAP") - _cf(s, "MALICE_BAR_GAP")) < 0.01
 		and plate_xs.size() == heroes.size() and plate_xs.all(func(px): return absf(float(px) - _cf(s, "HERO_PLATE_X")) < 0.01),

@@ -513,7 +513,7 @@ func _start_new_run() -> void:
 func _show_end(title: String, subtitle: String, buttons: Array,
 		keyboard_continue := false) -> void:
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.55)
 	ui.add_child(dim)
 	var center := CenterContainer.new()
@@ -551,7 +551,7 @@ func _show_end(title: String, subtitle: String, buttons: Array,
 
 func _show_spoils(title: String, leads: PackedStringArray, rows: Array, buttons: Array) -> void:
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.62)
 	ui.add_child(dim)
 	var center := CenterContainer.new()
@@ -658,7 +658,7 @@ func _award_ability_picks() -> Array:
 
 func _show_run_summary(snap: Dictionary) -> void:
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.72)
 	ui.add_child(dim)
 	var center := CenterContainer.new()
@@ -685,12 +685,12 @@ func _show_run_summary(snap: Dictionary) -> void:
 	vbox.add_child(title_label)
 
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(760, 470)
+	scroll.custom_minimum_size = Vector2(912, 564)
 	vbox.add_child(scroll)
 	var body := RichTextLabel.new()
 	body.bbcode_enabled = true
 	body.fit_content = true
-	body.custom_minimum_size = Vector2(740, 0)
+	body.custom_minimum_size = Vector2(892, 0)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var bb := PackedStringArray()
 	for i in range(1, lines.size()):

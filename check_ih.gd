@@ -353,7 +353,7 @@ func _shown(c: Control) -> String:
 
 
 func _card_rect(idx: int) -> Rect2:
-	return Rect2(Vector2(8.0, 84.0 + idx * 158.0), Vector2(300.0, 152.0))
+	return Rect2(Vector2(20.0, 101.0 + idx * 186.0), Vector2(340.0, 152.0))
 # ── §0a — THE READOUT SAYS WHEN A FIGHT IS NOT PLAY ─────────────────────────────────────────────
 
 func _s0a_debug() -> void:
@@ -789,7 +789,7 @@ func _s3_the_sheet() -> void:
 				"§3 (%s): the passive block prints a worn core rune's rule that is not his lineage's: %s" % [key, others])
 			# No scroller, and the whole block inside its column, clear of the stat rows above it.
 			var r2 := block.get_global_rect()
-			ok(r2.position.x >= 60.0 and r2.end.x <= 460.5 and r2.end.y <= 720.0
+			ok(r2.position.x >= 72.0 and r2.end.x <= 552.5 and r2.end.y <= 864.0
 					and block.get_combined_minimum_size().y <= r2.size.y + 0.5,
 				"§3 (%s): the passive block %s runs past its column or is cut (needs %.0f px)" % [key, r2, block.get_combined_minimum_size().y])
 	# THE STANCES LINE READS THE FIGHT's FIGURE (IH §3; it read 15 while the fight paid 30).
@@ -1200,7 +1200,7 @@ func _hold_field(s: Node, state: String) -> void:
 			if pp != null and is_instance_valid(pp):
 				rects.append([String((u2 as BattleUnit).unit_name), pp.get_global_rect()])
 		for i in rects.size():
-			if not Rect2(0, 0, 1280, 720).encloses(rects[i][1]):
+			if not Rect2(0, 0, 1536, 864).encloses(rects[i][1]):
 				_bad.append("%s (%s): %s's plate %s runs off the screen" % [side[0], state, rects[i][0], rects[i][1]])
 			for j in range(i + 1, rects.size()):
 				var inter := (rects[i][1] as Rect2).intersection(rects[j][1])
@@ -1372,7 +1372,7 @@ func _walk_field(s: Node) -> void:
 	var strip: Node = s.get("_crest_strip")
 	if strip != null:
 		var p0: Control = (heroes[0] as BattleUnit).get("_plate_panel")
-		var room := Rect2(Vector2(0, 0), Vector2(1280, p0.get_global_rect().position.y))
+		var room := Rect2(Vector2(0, 0), Vector2(1536, p0.get_global_rect().position.y))
 		_hold("crest strip", "the crest strip", room, strip.get_children())
 	# BATCH IO §5 — THE BARGAIN's STRIP, right of the turn strip and short of the combat log, wearing the modifier with
 	# the longest name (the strip's widest line), bought — so its head reads BARGAIN.
@@ -1409,7 +1409,7 @@ func _walk_field(s: Node) -> void:
 		var lrect := (s.get("history_panel") as Control).get_global_rect()
 		if mstrip != null:
 			_hold("malice strip", "the Malice strip at its cap", Rect2(Vector2(lrect.position.x, lrect.end.y),
-				Vector2(1280.0 - lrect.position.x, 720.0 - lrect.end.y)), mstrip.get_children())
+				Vector2(1536.0 - lrect.position.x, 864.0 - lrect.end.y)), mstrip.get_children())
 	# BATCH LB — THE HEROES' POOL, at its cap (its widest count): since LM §2 its words on a row over the crest strip and its
 	# column down the heroes' stack at the screen's left edge, Malice's mirror — so it is held from the forfeit line's foot to
 	# the screen's, from the edge to the plates' far side (`check_lb` §6 holds where: the column left of the plates).
@@ -1423,7 +1423,7 @@ func _walk_field(s: Node) -> void:
 		var rtop: float = nudge.position.y + nudge.size.y if nudge != null else 0.0
 		if rstrip != null:
 			_hold("resolve strip", "the Resolve strip at its cap", Rect2(Vector2(0.0, rtop),
-				Vector2(float(rmap.get("HERO_PLATE_X", 0.0)) + BattleUnit.PLATE_W, 720.0 - rtop)), rstrip.get_children())
+				Vector2(float(rmap.get("HERO_PLATE_X", 0.0)) + BattleUnit.PLATE_W, 864.0 - rtop)), rstrip.get_children())
 	# 4 — THE INTENT LINE ABSENT, the row emptied.
 	for u3 in heroes + (s.get("companions") as Array) + enemies:
 		(u3 as BattleUnit).statuses = []
@@ -1460,7 +1460,7 @@ func _hold_cards(mp: Node, state: String) -> void:
 		for c in mp.get_children():
 			if c is Control and c.has_meta("hero_card") and int(c.get_meta("hero_card")) == i \
 					and not c.is_queued_for_deletion():
-				if c is Panel and (c as Panel).size == Vector2(300, 152):
+				if c is Panel and (c as Panel).size == Vector2(340, 152):
 					panel = c
 				else:
 					parts.append(c)

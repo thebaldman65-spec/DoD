@@ -16,7 +16,7 @@
 #   §2  THE CORE RUNE DRAFT WEARS IT (`scripts/spec_choice_screen.gd`), for each of the four heroes in turn: the ground; the
 #       theme on every Control laid on the screen; the title in gold, the line under it quiet, the class passive line and the
 #       kit's head in the window's amber; each rune card in the picks screen's card (its fill, its one-pixel edge, its
-#       corners, its inner margin), as wide as `CARD_W`, its words' window the 340 they had before the margin, the three
+#       corners, its inner margin), as wide as `CARD_W`, its words' window the 412 they had before the margin (340 before feat/1080p), the three
 #       cards spanning the kit's `ROW_W` from the first card's left edge to the last card's right; each rune's name in gold;
 #       *Walk this path* inside its own card; every button and label outside the scrollers inside the screen.
 #   §3  The tint that once washed a chosen relic or rung and the grey that once dimmed a chosen hero are gone from the
@@ -159,7 +159,7 @@ func _is_at_rest(b: Button) -> bool:
 # The screen's ground: the full-screen ColorRect laid first.
 func _ground(screen: Node) -> ColorRect:
 	for c in screen.get_children():
-		if c is ColorRect and not c.is_queued_for_deletion() and (c as ColorRect).size == Vector2(1280, 720):
+		if c is ColorRect and not c.is_queued_for_deletion() and (c as ColorRect).size == Vector2(1536, 864):
 			return c
 	return null
 
@@ -188,7 +188,7 @@ func _inside(screen: Node, where: String) -> void:
 		if (c is Button or c is Label or c is RichTextLabel) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
 			seen += 1
 			var r := (c as Control).get_global_rect()
-			if not Rect2(0, 0, 1280, 720).encloses(r):
+			if not Rect2(0, 0, 1536, 864).encloses(r):
 				out.append("%s '%s' %s" % [c.get_class(), String(c.get("text")).left(40), str(r)])
 	print("    %s: CHECKED %d buttons and labels inside the screen" % [where, seen])
 	ok(seen > 0 and out.is_empty(), "%s: drawn off the screen: %s" % [where, str(out)])
@@ -372,8 +372,8 @@ func _s2_the_core_rune_draft() -> void:
 				and is_equal_approx(sb.content_margin_right, Look.CARD_PAD) and is_equal_approx(sb.content_margin_top, Look.CARD_PAD_V)
 				and is_equal_approx(sb.content_margin_bottom, Look.CARD_PAD_V),
 				"%s: a rune card is not in the picks screen's card with its inner margin" % w)
-			ok(card_w != null and is_equal_approx(pc.size.x, float(card_w)) and int(card_w) == 340 + 2 * Look.CARD_PAD,
-				"%s: a rune card is %s wide, not CARD_W (340 and the margin at each side)" % [w, str(pc.size.x)])
+			ok(card_w != null and is_equal_approx(pc.size.x, float(card_w)) and int(card_w) == 412 + 2 * Look.CARD_PAD,
+				"%s: a rune card is %s wide, not CARD_W (412 and the margin at each side)" % [w, str(pc.size.x)])
 			var inner: Array = []
 			_controls(pc, inner)
 			var name_ok := false
@@ -383,11 +383,11 @@ func _s2_the_core_rune_draft() -> void:
 				if c is Label and not _in_scroller(c) and (c as Label).get_theme_font("font") == _const(s, "NAME_FONT"):
 					name_ok = _same_colour((c as Label).get_theme_color("font_color"), Look.TITLE_GOLD)
 				elif c is ScrollContainer:
-					scroll_ok = is_equal_approx((c as Control).size.x, 340.0)
+					scroll_ok = is_equal_approx((c as Control).size.x, 412.0)
 				elif c is Button and String((c as Button).text) == "Walk this path":
 					walk_ok = pc.get_global_rect().encloses((c as Control).get_global_rect())
 			ok(name_ok, "%s: a rune's name is not in gold" % w)
-			ok(scroll_ok, "%s: a rune card's words' window is not the 340 it was before the margin" % w)
+			ok(scroll_ok, "%s: a rune card's words' window is not the 412 it was before the margin" % w)
 			ok(walk_ok, "%s: a card's Walk this path is not inside its card" % w)
 			cards_seen += 1
 		_inside(s, w)

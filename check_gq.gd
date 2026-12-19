@@ -55,7 +55,7 @@ const Gate = preload("res://gate_fixture.gd")
 const SEATS := ["warrior", "mage", "cleric", "hunter"]
 const SCRATCH_PROFILE := "user://gq_profile.json"
 const SCRATCH_RELICS := "user://gq_relics.json"
-const SCREEN := Vector2(1280, 720)
+const SCREEN := Vector2(1536, 864)
 # The nine engine names that reach no player (GO's ruling), as the stems a
 # prefix-bounded match needs. Split so this file's own source never spells them
 # whole, as `check_go` splits its own.
@@ -516,7 +516,7 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 	var cp: Dictionary = Classes.CLASS_PASSIVES[key]
 	var passive := "Class Passive — %s: %s" % [cp["name"], String(cp["desc"]).replace("\n", " ")]
 	var pl: Array = outside.filter(func(l): return _tx(l) == passive)
-	ok(pl.size() == 1 and (pl[0] as Control).get_global_rect().position.y == 110.0
+	ok(pl.size() == 1 and (pl[0] as Control).get_global_rect().position.y == 126.0
 			and (pl[0] as Control).get_global_rect().end.y <= card_top,
 		"§2: %s — the class passive stands where it stood, above the cards" % tag)
 	var below: Array = outside.filter(func(l): return (l as Control).get_global_rect().position.y >= card_bottom)

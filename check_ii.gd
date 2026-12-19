@@ -507,7 +507,7 @@ func _s06_the_stats() -> void:
 		var rows: Array = []
 		var passive: Control = null
 		for c in sh.get_children():
-			if c is HBoxContainer and is_equal_approx((c as Control).position.x, 60.0):
+			if c is HBoxContainer and is_equal_approx((c as Control).position.x, 72.0):
 				rows.append(c)
 			if (c is Label or c is RichTextLabel) and (c as Control).has_meta("passive_block"):  # rich since LQ
 				passive = c

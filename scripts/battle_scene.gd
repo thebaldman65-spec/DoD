@@ -107,7 +107,7 @@ func _init_items() -> void:
 func _build_arena() -> void:
 	var bg := ColorRect.new()
 	bg.position = Vector2(-200, -100)
-	bg.size = Vector2(1680, 920)
+	bg.size = Vector2(1936, 1064)
 	bg.color = Color(0.09, 0.07, 0.11)
 	add_child(bg)
 	# Battle background art per zone, scaled uniformly to cover the view.
@@ -128,22 +128,25 @@ func _build_arena() -> void:
 	# BATCH KL tinted the two zones that wore the Forest's art here; since KM each fights on its own (`Run.PLACEHOLDER_TINT`
 	# tints the map's and the event screen's art alone).
 	# Zoomed out as far as the screen allows: the smallest scale that still
-	# fills the 1280x720 view (plus the ±8px screen-shake margin). Any
+	# fills the 1536x864 view (plus the ±8px screen-shake margin). Any
 	# smaller would show void at the edges. The real fix for oversized
 	# scenery is background art authored to the Berserker resolution template.
-	var cover := maxf(1296.0 / tex.get_width(), 736.0 / tex.get_height())
-	# ART PREVIEW — pixel art authored at half the view (640x360) is drawn at exactly 2x, never at the cover's 2.025x,
-	# so every source pixel is a 2x2 block; the screen shake may then show the dark ground at the edges.
-	if tex.get_size() * 2.0 == Vector2(1280, 720):
-		cover = 2.0
+	var cover := maxf(1552.0 / tex.get_width(), 880.0 / tex.get_height())
+	# feat/1080p — pixel art authored at half the window (960x540) is drawn at exactly 2 px a pixel (1.6 UI units, times the
+	# stretch scale's 1.25), never at the cover's 1.62, so every source pixel is a 2x2 block; the screen shake may then show
+	# the dark ground at the edges. The 640x360 test painting is drawn at 3 px a pixel the same way.
+	if tex.get_size() * 1.6 == Look.SCREEN:
+		cover = 1.6
+	elif tex.get_size() * 2.4 == Look.SCREEN:
+		cover = 2.4
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.scale = Vector2(cover, cover)
-	art.position = Vector2(640, 360)
+	art.position = Look.SCREEN / 2.0
 	add_child(art)
 	# Camera at 1:1 so the whole battle scene is visible (sprites are scaled
 	# up to compensate; UI is on a CanvasLayer and unaffected).
 	cam = Camera2D.new()
-	cam.position = Vector2(640, 360)
+	cam.position = Look.SCREEN / 2.0
 	cam.zoom = Vector2(1.0, 1.0)
 	add_child(cam)
 	cam.make_current()
@@ -907,7 +910,7 @@ func _build_debug_panel() -> void:
 	menu.text = "DEBUG ▾"
 	menu.flat = false
 	menu.custom_minimum_size = Vector2(88, 32)
-	menu.position = Vector2(1180, 678)
+	menu.position = Vector2(1436, 814)
 	menu.self_modulate = Color(1.0, 0.85, 0.65)
 	ui.add_child(menu)
 	_debug_popup = menu.get_popup()

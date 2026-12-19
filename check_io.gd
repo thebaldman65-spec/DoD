@@ -954,7 +954,7 @@ func _s5_the_chip() -> void:
 			# THE LAYOUT RULE (IH §0): nothing in the strip over anything else in it, over the turn strip or the log, or off the screen.
 			for i in rects.size():
 				var ri: Rect2 = rects[i][1]
-				if ri.position.x < 0 or ri.end.x > 1280 or ri.position.y < 0 or ri.end.y > 720:
+				if ri.position.x < 0 or ri.end.x > 1536 or ri.position.y < 0 or ri.end.y > 864:
 					bad.append("%s: %s off the screen %s" % [id2, rects[i][0], str(ri)])
 				if log_r.intersects(ri) or (bar != null and bar.get_global_rect().intersects(ri)):
 					bad.append("%s: %s over the turn strip or the log %s" % [id2, rects[i][0], str(ri)])

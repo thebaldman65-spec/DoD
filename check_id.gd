@@ -19,7 +19,7 @@
 #       and three sections, with and without a bench — every panel inside the screen and above the Confirm,
 #       at the size it declares; every scroller draws Godot's bar exactly when its text outgrows it; the
 #       Confirm and Later outside every scroller. The emptiest: an upgrade with nothing left to offer.
-#       **BATCH LJ — RE-MEASURED ON THE ROWS**: everything the screen draws inside its 1280 × 720, every tile at the
+#       **BATCH LJ — RE-MEASURED ON THE ROWS**: everything the screen draws inside its 1536 × 864, every tile at the
 #       size it declares, at most three a row; nothing scrolls; the Done and the pager below the rows and over none;
 #       the detail box's text 258 px at font 11, every card hovered read whole inside it — and the longest of all,
 #       every hero owing all four at the cap, PAGED: five rows a page at most, a hero's rows never split.
@@ -254,14 +254,14 @@ func _label_at_y(n: Node, y: int) -> String:
 
 
 # The title, the owed line and the Confirm's face of the hero's screen up now. BATCH LJ §1 — the one picks screen's
-# own labels at its top: the title at y 8, the owed line at y 52, each read only when exactly one of the screen's own
+# own labels at its top: the title at y 10, the owed line at y 62 (8 and 52 before feat/1080p), each read only when exactly one of the screen's own
 # children stands there (a row's hero name sits at y 8 inside its row's box, never on the screen itself).
 func _title(mp: Node) -> String:
-	return _own_label_at_y(Gate.hero_draft(mp), 8)
+	return _own_label_at_y(Gate.hero_draft(mp), 10)
 
 
 func _owed_line(mp: Node) -> String:
-	return _own_label_at_y(Gate.hero_draft(mp), 52)
+	return _own_label_at_y(Gate.hero_draft(mp), 62)
 
 
 func _own_label_at_y(n: Node, y: int) -> String:
@@ -682,7 +682,7 @@ func _s1a_held_back_and_shared() -> void:
 # ── §1b — THE LONGEST SCREEN, MEASURED ──────────────────────────────────────────────────────
 
 # BATCH LJ §1 — RE-MEASURED ON THE ROWS. The four-column screen's panels and scrollers are gone; what is measured is what
-# the one picks screen draws: every control of it inside 1280 × 720 (`inside`); every tile (meta `pick_tile`) at the size
+# the one picks screen draws: every control of it inside 1536 × 864 (`inside`); every tile (meta `pick_tile`) at the size
 # it declares (`grew`) and at most three a row (`widest_row`, by the tiles' top edge); the rows' parts — each row's box
 # (meta `pick_row`), its tiles and its action buttons — spanning `span` px and ending at `lowest`; the Done and the pager
 # below every row part and over none (`clear`); no scroller at all (`scrollers`); and the detail box's body text
@@ -719,13 +719,13 @@ func _measure(mp: Node, label: String) -> Dictionary:
 		if c == hd or not (c as Control).is_visible_in_tree():
 			continue
 		var r := _drawn_rect(c)
-		if r.position.x < -0.5 or r.end.x > 1280.5 or r.position.y < -0.5 or r.end.y > 720.5:
+		if r.position.x < -0.5 or r.end.x > 1536.5 or r.position.y < -0.5 or r.end.y > 864.5:
 			out["inside"] = false
 			(out["astray"] as Array).append("off-screen %s '%s' drawn %s (box %s)" % [c.get_class(), String(c.get("text")).left(24), r,
 				(c as Control).get_global_rect()])
 	var parts: Array = _with_meta(hd, "pick_row") + _with_meta(hd, "pick_tile") \
 		+ _bound_any(hd, ["_open_drop_overlay", "_stage_spend", "_stage_draft_decline", "_stage_draft_rune"])
-	var lo := 1280.0
+	var lo := 1536.0
 	var hi := 0.0
 	for p in parts:
 		var r2 := (p as Control).get_global_rect()
@@ -779,7 +779,7 @@ func _measure(mp: Node, label: String) -> Dictionary:
 # The verdicts every measured screen owes (`_measure`'s keys), said once for the nine single-hero cases and the pages.
 func _measured_ok(r: Dictionary) -> void:
 	ok(bool(r["inside"]) and bool(r["clear"]),
-		"§1b (%s): a part of the screen runs off its 1280 × 720, or a row runs under the Done or the pager (lowest %.0f): %s" % [
+		"§1b (%s): a part of the screen runs off its 1536 × 864, or a row runs under the Done or the pager (lowest %.0f): %s" % [
 			r["label"], r["lowest"], (r["astray"] as Array).slice(0, 6)])
 	ok(int(r["scrollers"]) == 0, "§1b (%s): the screen scrolls — %d scroller(s); its rows page, they never scroll" % [r["label"], r["scrollers"]])
 	ok(int(r["tiles"]) > 0 and bool(r["fits"]) and String(r["detail"]) == "258 px at font 11",
@@ -900,8 +900,8 @@ func _s1b_the_longest() -> void:
 			r2["tallest"], r2["box"]])
 	var four: Dictionary = rows[cases.size() - 1]
 	ok(String(four["label"]) == "four at the cap, both benches" and int(four["rows"]) == 4 and int(four["tile_rows"]) == 4
-			and int(four["widest_row"]) <= 3 and float(four["span"]) <= 1280.0 and int(four["scrollers"]) == 0,
-		"§1b: the longest screen is not four rows of at most three tiles, inside 1280 px, with nothing scrolling (%s)" % [four])
+			and int(four["widest_row"]) <= 3 and float(four["span"]) <= 1536.0 and int(four["scrollers"]) == 0,
+		"§1b: the longest screen is not four rows of at most three tiles, inside 1536 px, with nothing scrolling (%s)" % [four])
 	# THE EMPTIEST: an upgrade with nothing left — every id he could be offered already his.
 	_new_run()
 	var e: Dictionary = _run.party[0]
@@ -1352,7 +1352,7 @@ func _s3c_the_passive_and_the_relics() -> void:
 	var picker: Array = _all(current_scene, "Button").map(func(b): return String((b as Button).text))
 	ok(picker.has(rare_name + "  RARE") and not picker.any(func(t): return String(t).contains(DIAMOND)),
 		"§3c: the picker does not read '%s  RARE', or draws ◆: %s" % [rare_name, picker.filter(func(t): return String(t).contains(rare_name))])
-	ok(wpx + 8.0 <= 305.0, "§3c: the picker's widest rare row ('%s', %.0f px) does not fit its 305-px button" % [widest, wpx])
+	ok(wpx + 8.0 <= 370.0, "§3c: the picker's widest rare row ('%s', %.0f px) does not fit its 370-px button" % [widest, wpx])
 	print("    the picker's widest rare row '%s' is %.0f px of its 305-px button" % [widest, wpx])
 	_fresh_meta()
 
@@ -1514,7 +1514,7 @@ func _s4c_the_kit_button() -> void:
 	var faces: Array = []
 	var slots_met := 0
 	for i in _run.party.size():
-		var card := Rect2(Vector2(8.0, 84.0 + i * 158.0), Vector2(300.0, 152.0))
+		var card := Rect2(Vector2(20.0, 101.0 + i * 186.0), Vector2(340.0, 152.0))
 		var kit: Button = Gate.bound_button(mp, "_open_loadout_panel", [i])
 		ok(kit != null and kit.has_meta("loadout_button") and int(kit.get_meta("loadout_button")) == i,
 			"§4c: card %d draws no Loadout button" % i)

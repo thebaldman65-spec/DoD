@@ -665,7 +665,7 @@ func _s3_the_panel() -> void:
 	var why := _illegible(ov)
 	ok(why == "", "§3a: a label of the bare panel is not legible — %s" % why)
 	ok(_close_outside_scroller(ov), "§3a: the bare panel's Close is inside the scroller, where text can carry it off")
-	ok(_close_on_screen(ov), "§3a: the bare panel's Close is not wholly on the 1280 x 720 screen")
+	ok(_close_on_screen(ov), "§3a: the bare panel's Close is not wholly on the 1536 x 864 screen")
 	# (b) EVERY KIND, EACH IN ITS SECTION, NO STATE ON A ROW.
 	_new_run()
 	var m: Dictionary = _run.party[1]
@@ -763,7 +763,7 @@ func _s3_the_panel() -> void:
 	while not stack_d.is_empty():
 		var nd: Node = stack_d.pop_back()
 		if nd is Control and (nd as Control).has_meta("hero_tile"):
-			if not Rect2(0, 0, 1280, 720).encloses((nd as Control).get_global_rect()):
+			if not Rect2(0, 0, 1536, 864).encloses((nd as Control).get_global_rect()):
 				off.append(String((nd as Control).get_meta("hero_tile")))
 			continue
 		for kd in nd.get_children():
@@ -883,7 +883,7 @@ func _illegible(ov: Node) -> String:
 			return "'%s' is hidden" % l.text
 		if l.get_theme_font_size("font_size") < LEGIBLE_FLOOR:
 			return "'%s' is under %d points" % [l.text, LEGIBLE_FLOOR]
-		if r.position.x < 0.0 or r.end.x > 1280.0 or r.position.y < 0.0 or r.end.y > 720.0:
+		if r.position.x < 0.0 or r.end.x > 1536.0 or r.position.y < 0.0 or r.end.y > 864.0:
 			return "'%s' is off the screen (%s)" % [l.text, str(r)]
 	return "" if n_read > 0 else "no label read"
 
@@ -915,7 +915,7 @@ func _close_on_screen(ov: Node) -> bool:
 	if b == null:
 		return false
 	var r := b.get_global_rect()
-	return r.position.y >= 0.0 and r.end.y <= 720.0 and r.position.x >= 0.0 and r.end.x <= 1280.0
+	return r.position.y >= 0.0 and r.end.y <= 864.0 and r.position.x >= 0.0 and r.end.x <= 1536.0
 
 
 # ── §4 — THE PLAYER'S WORD IS CORE ─────────────────────────────────────────
@@ -1060,7 +1060,7 @@ func _s6_the_card_line() -> void:
 			btn.tooltip_text if btn != null else "none", wears, widest])
 	if btn == null:
 		return
-	var card := Rect2(Vector2(8.0, 84.0 + hi * 158.0), Vector2(300.0, 152.0))
+	var card := Rect2(Vector2(20.0, 101.0 + hi * 186.0), Vector2(340.0, 152.0))
 	var r := btn.get_global_rect()
 	ok(card.encloses(r) and btn.get_combined_minimum_size().x <= r.size.x + 0.5,
 		"§6: the Loadout button runs out of its card or its face out of the button (%s in %s, needs %.0f px) — %s" % [

@@ -729,7 +729,7 @@ func _s5_ward() -> void:
 		"§5: the button reads '%s', disabled %s" % [b.text, str(b.disabled)])
 	# Its box: inside the screen, clear of the title's and the gold line's words, and of every other button.
 	var box := Rect2(b.global_position, b.size)
-	ok(Rect2(0, 0, 1280, 720).encloses(box), "§5: the button's box %s leaves the screen" % str(box))
+	ok(Rect2(0, 0, 1536, 864).encloses(box), "§5: the button's box %s leaves the screen" % str(box))
 	var hits: Array = []
 	var all: Array = []
 	_controls(shop, all)
@@ -811,7 +811,7 @@ func _s6_meter() -> void:
 	ok(not flat.to_lower().contains("party"), "§6: the hover says *party*")
 	# Its place: on the screen, clear of the widest zone name, the readout's words and the burger.
 	var box := Rect2(m.global_position, m.size)
-	ok(Rect2(0, 0, 1280, 720).encloses(box), "§6: the meter's box %s leaves the screen" % str(box))
+	ok(Rect2(0, 0, 1536, 864).encloses(box), "§6: the meter's box %s leaves the screen" % str(box))
 	var hits: Array = []
 	var title: Label = null
 	var sub: Label = null

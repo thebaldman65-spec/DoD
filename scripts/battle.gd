@@ -1426,16 +1426,35 @@ var sc_sequence: Dictionary = {}
 
 # Parties are grouped tight; names/bars/chips live on nameplate stacks at the
 # screen edges (heroes left, enemies right), leaving the field to the sprites.
-const HERO_SLOTS := [Vector2(430, 380), Vector2(350, 455), Vector2(430, 530), Vector2(350, 605)]
+# feat/1080p — TWO ROWS A SIDE, ON THE 1536 x 864 UI FRAME. Each side stands in a back row and a front row, the front row
+# lower on the screen and drawn over the back (`FIELD_Z_BACK`, `FIELD_Z_FRONT`, set in `_make_unit`). The columns alternate
+# back, front, back — `FIELD_COL_STEP` apart, a row's own neighbours twice that — so a body in front stands between two
+# behind it, never on one. The heroes keep to their half (columns 265 to 565, right of their plates, which end at 206),
+# the warband to its own (971 to 1271, the heroes' columns mirrored about the middle, left of its plates at 1330), and
+# the two innermost columns stand 406 units apart: with a body ~85 units wide, about 320 units (400 px on the 1920 x 1080
+# window) of open ground stay in the middle. A unit's origin stands ~26 units above its feet.
+const FIELD_ROW_BACK_Y := 560.0
+const FIELD_ROW_FRONT_Y := 680.0
+const FIELD_COL_STEP := 60.0
+const FIELD_Z_BACK := 1
+const FIELD_Z_FRONT := 2
+# Party slot i: front, back, front, back from the middle outward.
+const HERO_SLOTS := [Vector2(505, FIELD_ROW_FRONT_Y), Vector2(445, FIELD_ROW_BACK_Y),
+	Vector2(385, FIELD_ROW_FRONT_Y), Vector2(325, FIELD_ROW_BACK_Y)]
+# A companion's place, by the plate it takes after the party's: the first beast the back row's innermost column, the
+# second (The Pack's) the front row's outermost. One beast is in the field at a time but for The Pack.
+const COMPANION_SLOTS := [Vector2(565, FIELD_ROW_BACK_Y), Vector2(265, FIELD_ROW_FRONT_Y)]
+# The warband, its back row listed first. Columns: back 971, 1091, 1211; front 1031, 1151, 1271.
 const ENEMY_LAYOUTS := {
-	1: [Vector2(940, 470)],
-	2: [Vector2(920, 410), Vector2(980, 540)],
-	3: [Vector2(910, 390), Vector2(990, 480), Vector2(920, 575)],
-	4: [Vector2(910, 380), Vector2(990, 450), Vector2(910, 520), Vector2(990, 590)],
-	5: [Vector2(905, 370), Vector2(985, 425), Vector2(905, 480), Vector2(985, 535),
-		Vector2(945, 595)],
-	6: [Vector2(905, 355), Vector2(985, 405), Vector2(905, 455), Vector2(985, 505),
-		Vector2(905, 555), Vector2(985, 600)],
+	1: [Vector2(1091, FIELD_ROW_FRONT_Y)],
+	2: [Vector2(1151, FIELD_ROW_BACK_Y), Vector2(1031, FIELD_ROW_FRONT_Y)],
+	3: [Vector2(1091, FIELD_ROW_BACK_Y), Vector2(1031, FIELD_ROW_FRONT_Y), Vector2(1151, FIELD_ROW_FRONT_Y)],
+	4: [Vector2(1031, FIELD_ROW_BACK_Y), Vector2(1151, FIELD_ROW_BACK_Y),
+		Vector2(1091, FIELD_ROW_FRONT_Y), Vector2(1211, FIELD_ROW_FRONT_Y)],
+	5: [Vector2(971, FIELD_ROW_BACK_Y), Vector2(1091, FIELD_ROW_BACK_Y), Vector2(1211, FIELD_ROW_BACK_Y),
+		Vector2(1031, FIELD_ROW_FRONT_Y), Vector2(1151, FIELD_ROW_FRONT_Y)],
+	6: [Vector2(971, FIELD_ROW_BACK_Y), Vector2(1091, FIELD_ROW_BACK_Y), Vector2(1211, FIELD_ROW_BACK_Y),
+		Vector2(1031, FIELD_ROW_FRONT_Y), Vector2(1151, FIELD_ROW_FRONT_Y), Vector2(1271, FIELD_ROW_FRONT_Y)],
 }
 # Nameplate stacks: plate i belongs to party slot i (companion = 5th hero slot).
 # BATCH IH §6 — PITCHED TO THE PLATES THEY HOLD, so no plate runs into the next (the designer's rule):
@@ -1456,14 +1475,14 @@ const RESOLVE_BAR_GAP := MALICE_BAR_GAP
 const HERO_PLATE_X := RESOLVE_BAR_X + RESOLVE_BAR_W + RESOLVE_BAR_GAP
 const MALICE_BAR_W := 22.0       # the Malice column, its frame included
 const MALICE_BAR_GAP := 4.0      # between the warband's plates and the column
-const ENEMY_PLATE_X := 1280.0 - 8.0 - MALICE_BAR_W - MALICE_BAR_GAP - BattleUnit.PLATE_W
-const PLATE_TOP := 170.0
-const PLATE_STEP := 90.0
-const ENEMY_PLATE_TOP := 200.0
+const ENEMY_PLATE_X := 1536.0 - 8.0 - MALICE_BAR_W - MALICE_BAR_GAP - BattleUnit.PLATE_W
+const PLATE_TOP := 204.0
+const PLATE_STEP := 100.0
+const ENEMY_PLATE_TOP := 240.0
 const ENEMY_PLATE_GAP := 4.0
 const ENEMY_PLATE_STEP := 80.0  # the provisional pitch a plate is built at, before the stack is laid
-const PLATE_FLOOR := 712.0      # no plate's foot passes this
-const ENEMY_PLATE_FLOOR := 674.0  # BATCH KM — no warband plate's foot passes this: the DEBUG menu's top (678) less the gap
+const PLATE_FLOOR := 854.0      # no plate's foot passes this
+const ENEMY_PLATE_FLOOR := 810.0  # BATCH KM — no warband plate's foot passes this: the DEBUG menu's top (814 since feat/1080p) less the gap
 const ENEMY_PLATE_TOP_MIN := MALICE_HEAD_Y + MALICE_HEAD_H + 2.0  # BATCH KM — nor its top above the MALICE row's foot (176 until KM)
 
 # Specs with their own battle art (everyone else shares the Soldier sheet +
@@ -1853,11 +1872,11 @@ var _the_fight_theme: Theme = null
 const BAR_BTN_H := 34.0     # BATCH LM §1 — a bar button's height
 const BAR_PAD := 6.0        # the bar's panel inset
 const BAR_GAP := 4.0        # between the bar's buttons
-const BAR_FOOT := 712.0     # the bar's foot (LL's tray's)
+const BAR_FOOT := 854.0     # the bar's foot (LL's tray's)
 const LIST_GAP := 6.0       # between a list and the bar under it, and between a list and the detail box beside it
 const LIST_EDGE := 8.0      # no list or detail box comes nearer the screen's edge
 const LIST_KEYS := "Press a card's key, or click it · Esc closes"
-const DETAIL_TOP_MIN := 96.0  # the detail box never rises over the turn strip (its foot ~88)
+const DETAIL_TOP_MIN := 115.0  # the detail box never rises over the turn strip (its foot ~106)
 const DETAIL_PAD := 10.0
 const DETAIL_TEXT_W := 300.0
 const PICKER_W := 280.0
@@ -2136,8 +2155,8 @@ func _pickable(u: BattleUnit) -> bool:
 # row above the column, between the combat log's foot and the stack's top, where nothing else is drawn. The plates stand a
 # column's width in from the edge to make the room (`ENEMY_PLATE_X`). A change in the pool flashes the fill. Its hover is the
 # rule, every figure read off its constant, and who in this warband spends it. A sim draws nothing.
-const MALICE_BAR_X := 1280.0 - 8.0 - MALICE_BAR_W
-const MALICE_HEAD_Y := 161.0     # the row MALICE and its count stand on, under the combat log's foot
+const MALICE_BAR_X := 1536.0 - 8.0 - MALICE_BAR_W
+const MALICE_HEAD_Y := 193.0     # the row MALICE and its count stand on, under the combat log's foot
 const MALICE_HEAD_H := 17.0      # a font-12 line
 const MALICE_BAR_MIN_H := 160.0
 const MALICE_BAR_INSET := 3.0    # the frame's width either side of the track
@@ -4405,7 +4424,7 @@ var _crest_strip: Node2D = null
 # has carried since HZ: its name, its severity and its rule. **It is not a decision, an upgrade, a
 # rune or a thing paying nothing, so it wears none of the four glyphs (◆ ↑ ✦ ○)**: what marks it is the
 # offer card's own mark — its severity's tint and its pips. A fight with no modifier draws no strip.
-const BARGAIN_STRIP_POS := Vector2(660.0, 14.0)
+const BARGAIN_STRIP_POS := Vector2(792.0, 17.0)
 const BARGAIN_CHIP_H := 14.0
 var _bargain_strip: Node2D = null
 

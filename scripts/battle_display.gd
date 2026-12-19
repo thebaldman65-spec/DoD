@@ -73,7 +73,7 @@ func _hero_plate_pos(slot: int) -> Vector2:
 
 func _build_skill_check_ui() -> void:
 	sc_root = Control.new()
-	sc_root.position = Vector2(464, 486)
+	sc_root.position = Vector2(592, 583)
 	sc_root.visible = false
 	ui.add_child(sc_root)
 
@@ -173,7 +173,7 @@ func _toggle_log() -> void:
 	history_panel.visible = not history_panel.visible
 	_log_toggle.text = "–" if history_panel.visible else "Log"
 	_log_toggle.custom_minimum_size = Vector2(24 if history_panel.visible else 44, 20)
-	_log_toggle.position = Vector2(1246 if history_panel.visible else 1226, 9)
+	_log_toggle.position = Vector2(1502 if history_panel.visible else 1482, 11)
 
 
 func _rebuild_turn_bar(preview_unit: BattleUnit = null, preview_ability: Ability = null) -> void:
@@ -421,7 +421,7 @@ func _target_line() -> Array:
 	box.add_child(cancel)
 	var place := func() -> void:
 		if is_instance_valid(p):
-			p.position = Vector2((1280.0 - p.size.x) / 2.0, BAR_FOOT - p.size.y)
+			p.position = Vector2((1536.0 - p.size.x) / 2.0, BAR_FOOT - p.size.y)
 	p.resized.connect(place)
 	place.call()
 	return [p, cancel]
@@ -989,11 +989,11 @@ func _cancel_skill_check() -> void:
 func _show_skill_check_hint() -> void:
 	_hint_active = true
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.6)
 	ui.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(400, 250)
+	panel.position = Vector2(528, 300)
 	ui.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
@@ -1043,11 +1043,11 @@ func _show_skill_check_hint() -> void:
 func _show_defensive_check_hint() -> void:
 	_hint_active = true
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.6)
 	ui.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(360, 250)
+	panel.position = Vector2(488, 300)
 	ui.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)

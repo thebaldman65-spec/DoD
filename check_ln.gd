@@ -151,7 +151,7 @@ func _is_look_box(sb: StyleBox, bg: Color, edge: Color) -> bool:
 # The screen's ground: the full-screen ColorRect laid first.
 func _ground(screen: Node) -> ColorRect:
 	for c in screen.get_children():
-		if c is ColorRect and not c.is_queued_for_deletion() and (c as ColorRect).size == Vector2(1280, 720):
+		if c is ColorRect and not c.is_queued_for_deletion() and (c as ColorRect).size == Vector2(1536, 864):
 			return c
 	return null
 
@@ -180,7 +180,7 @@ func _inside(screen: Node, where: String) -> void:
 		if (c is Button or c is Label or c is RichTextLabel) and (c as Control).is_visible_in_tree() and not _in_scroller(c):
 			seen += 1
 			var r := (c as Control).get_global_rect()
-			if not Rect2(0, 0, 1280, 720).encloses(r):
+			if not Rect2(0, 0, 1536, 864).encloses(r):
 				out.append("%s '%s' %s" % [c.get_class(), String(c.get("text")).left(40), str(r)])
 	print("    %s: CHECKED %d buttons and labels inside the screen" % [where, seen])
 	ok(seen > 0 and out.is_empty(), "%s: drawn off the screen: %s" % [where, str(out)])
@@ -294,7 +294,7 @@ func _s2_the_peddler() -> void:
 	var treat := _button_starting(shop, "Treat a Wound")
 	var ward := _button_starting(shop, "Ward the Road")
 	var heads := {"SUPPLIES": Look.HEAD_AMBER, "RUNES": Look.HEAD_GREEN, "SELL A RUNE NOBODY WEARS": Look.HEAD_VIOLET}
-	var top_head := 720.0
+	var top_head := 864.0
 	for h in heads:
 		var hl := _label_starting(shop, String(h))
 		ok(hl != null and _same_colour(hl.get_theme_color("font_color"), heads[h]),

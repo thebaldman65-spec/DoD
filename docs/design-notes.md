@@ -4,6 +4,17 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The game at 1920x1080 — 2026-12-19
+
+**Why the stretch scale and not new numbers everywhere.** The designer asked for a 1920x1080 viewport with the UI about
+1.25x larger and the sprites left at 2x. Godot's stretch scale (1.25) grows every piece of UI at once, the ones no list would
+have found included (tooltips, pop-ups, chips), and renders the text at the window's resolution, so it stays sharp. The cost
+is that code lays out in UI units (1536x864) rather than pixels; sprites undo the scale (`Look.SPRITE_FIT`) so they stay at
+2 px a pixel, and backgrounds authored at 960x540 land on exactly 2x.
+
+**Why the rows alternate.** A front body between two back bodies hides neither; with a companion in the party and six enemies,
+no body is more than a quarter hidden, and the middle stays open for the eye and the effects.
+
 ## The event engine — 2026-12-18
 
 **Why everything is optional.** Twenty events and the gates around them read the old shape: one page, choices that end it.

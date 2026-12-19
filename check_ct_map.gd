@@ -8,12 +8,12 @@
 # existing row" and at the pitch it names they do not, by 172 pixels.
 #
 # So this measures. Every pouch button is asked for its real rect and the
-# rect is asserted inside the 1280-wide viewport, at 4, 5 and 6 slots.
+# rect is asserted inside the 1536-wide UI frame (feat/1080p; 1280 before), at 4, 5 and 6 slots.
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless \
 #       --path . --quit-after 900 res://check_ct_map.tscn
 extends Node
 
-const VIEW_W_PX := 1280.0
+const VIEW_W_PX := 1536.0
 
 var stage := 0
 var frames := 0
@@ -96,7 +96,7 @@ func _process(_d: float) -> void:
 			for n in shop.get_children():
 				if n is Label and String(n.text).begins_with("THE DRAFT"):
 					draft_top = minf(draft_top, n.position.y)
-				if n is Button and n.position.x == 140.0 and n.position.y < 452.0:
+				if n is Button and n.position.x == 168.0 and n.position.y < 542.0:
 					supply_rows.append(n)
 			ok(supply_rows.size() == Run.ITEM_IDS.size(),
 				"the shop lists all %d types (drew %d)" % [
@@ -107,13 +107,13 @@ func _process(_d: float) -> void:
 			ok(lowest <= draft_top,
 				"supplies end at y=%.0f, above the draft header at y=%.0f" % [
 					lowest, draft_top])
-			# Sell buttons: one per HELD type, and clear of the rune column at 620.
+			# Sell buttons: one per HELD type, and clear of the rune column at 744.
 			var sells := 0
 			var sell_id := ""
 			for n in shop.get_children():
 				if n is Button and String(n.text).begins_with("Sell +"):
 					sells += 1
-					ok(n.position.x + n.custom_minimum_size.x <= 620.0,
+					ok(n.position.x + n.custom_minimum_size.x <= 744.0,
 						"a Sell button stays clear of the rune column")
 			ok(sells == Run.slots_used(),
 				"drew %d Sell buttons for %d held slots" % [sells, Run.slots_used()])
@@ -143,11 +143,11 @@ func _process(_d: float) -> void:
 func _open(label: String) -> void:
 	map_scene = (load("res://scenes/map.tscn") as PackedScene).instantiate()
 	add_child(map_scene)
-	# The pouch row is the buttons sitting on the footer lines (584 and 618).
+	# The pouch row is the buttons sitting on the footer lines (700 and 742).
 	var pouch: Array = []
 	for n in map_scene.get_children():
-		if n is Button and (absf(n.position.y - 584.0) < 1.0
-				or absf(n.position.y - 618.0) < 1.0):
+		if n is Button and (absf(n.position.y - 700.0) < 1.0
+				or absf(n.position.y - 742.0) < 1.0):
 			pouch.append(n)
 	var held: int = Run.slots_used()
 	# One USE button and one DISCARD button per held slot.

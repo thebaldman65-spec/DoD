@@ -473,7 +473,7 @@ func _s2_the_load_door() -> void:
 			if (n as Node).has_meta("toast"):
 				var tl: Label = n
 				toast += String(tl.text)
-				if tl.position.x < 0.0 or tl.position.x + tl.size.x > 1280.0 or tl.get_minimum_size().x > tl.size.x + 0.5:
+				if tl.position.x < 0.0 or tl.position.x + tl.size.x > 1536.0 or tl.get_minimum_size().x > tl.size.x + 0.5:
 					clipped.append("%.0f..%.0f px, text %.0f px" % [tl.position.x, tl.position.x + tl.size.x, tl.get_minimum_size().x])
 	ok(toast.contains("Flash Freeze") and toast.contains("no longer in the game"),
 		"§2a: the map's arrival does not say the drop — its toast read '%s'" % toast)

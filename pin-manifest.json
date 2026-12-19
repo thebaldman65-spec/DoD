@@ -21422,7 +21422,7 @@
    "s": "test_batch_bk.gd",
    "fn": "_section_removals",
    "h": "scripts/map_screen.gd",
-   "n": "const CARD_X := 8.0",
+   "n": "const CARD_X := 20.0",
    "p": "+",
    "r": "code",
    "k": "literal",

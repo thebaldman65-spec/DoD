@@ -2725,8 +2725,9 @@ func setup(config: Dictionary) -> void:
 	hp = max_hp
 	if drawn_facing == "":
 		drawn_facing = SHEET_FACING.get(String(config.get("sheet_dir", "")), "right" if is_hero else "left")
-	# Default scale sized for the 1:1 full-scene camera.
-	_build_sprite(config["sheet_dir"], config.get("sprite_scale", 3.2), String(config.get("sheet_prefix", "")),
+	# Default scale sized for the 1:1 full-scene camera. feat/1080p: times `Look.SPRITE_FIT`, so a body keeps its pixel size
+	# on screen under the UI's stretch scale.
+	_build_sprite(config["sheet_dir"], float(config.get("sprite_scale", 3.2)) * Look.SPRITE_FIT, String(config.get("sheet_prefix", "")),
 		float(config.get("sprite_offset_y", 0.0)))
 	_build_target_zone()
 	# Bars/name/chips live on an off-sprite nameplate: the battle scene calls

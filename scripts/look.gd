@@ -8,6 +8,16 @@ extends RefCounted
 # also names equal to the fight's, so the two cannot drift.
 
 const CORNER := 6
+# THE SCREEN (feat/1080p). The window is 1920 x 1080 and every screen is laid out in UI units, Godot's stretch scale 1.25
+# (`project.godot`'s `window/stretch/scale`) drawing each unit as 1.25 px: text, panels, buttons and icons a quarter larger
+# than at 1280 x 720, so they read at 1080. A screen of UI units is `SCREEN_W` x `SCREEN_H`.
+const UI_SCALE := 1.25
+const SCREEN_W := 1536.0
+const SCREEN_H := 864.0
+const SCREEN := Vector2(SCREEN_W, SCREEN_H)
+# A pixel-art body keeps its 2x on screen: it is drawn at its own scale times `SPRITE_FIT`, which undoes the stretch scale
+# (2.0 x 0.8 x 1.25 = 2.0 px a pixel), so the field gains room around the bodies while the UI grows.
+const SPRITE_FIT := 1.0 / UI_SCALE
 # The ground behind a whole screen: the hero window's and the picks screen's (`map_screen.gd`'s `HW_BACK`).
 const GROUND := Color(0.05, 0.045, 0.065, 1.0)
 # A card: the picks screen's panel, with an inner margin so its words stand clear of its edge — `CARD_PAD` at the sides,

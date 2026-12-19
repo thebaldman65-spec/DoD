@@ -29,7 +29,7 @@ func _draw_screen() -> void:
 	var page := Events.step_cfg(Run.pending_event, String(st.get("step", "")))
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.08, 0.06, 0.10)
 	add_child(bg)
 	var zone_backgrounds := {
@@ -45,13 +45,13 @@ func _draw_screen() -> void:
 		"res://assets/backgrounds/node_background_forest.png"))
 	# BATCH KL — a zone on the Forest's art wears its own colour (`Run.PLACEHOLDER_TINT`).
 	art.modulate = Run.PLACEHOLDER_TINT.get(Run.zone_name, Color.WHITE)
-	art.size = Vector2(1280, 720)
+	art.size = Vector2(1536, 864)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0.05, 0.04, 0.08, 0.72)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
@@ -61,14 +61,14 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
 	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
-	title.position = Vector2(0, 90)
-	title.size = Vector2(1280, 50)
+	title.position = Vector2(0, 84)
+	title.size = Vector2(1536, 50)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(340, 180)
-	panel.custom_minimum_size = Vector2(600, 0)
+	panel.position = Vector2(408, 168)
+	panel.custom_minimum_size = Vector2(720, 0)
 	add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
@@ -86,7 +86,7 @@ func _draw_screen() -> void:
 		was.add_theme_color_override("font_color", Color(0.9, 0.85, 0.6))
 		was.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		was.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		was.custom_minimum_size = Vector2(560, 0)
+		was.custom_minimum_size = Vector2(680, 0)
 		was.set_meta("event_prev", true)
 		if was.text != "":
 			vbox.add_child(was)
@@ -117,7 +117,7 @@ func _draw_screen() -> void:
 		dk.add_theme_color_override("font_color", Color(0.78, 0.6, 0.66))
 		dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		dk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		dk.custom_minimum_size = Vector2(560, 0)
+		dk.custom_minimum_size = Vector2(680, 0)
 		dk.set_meta("decay_line", true)
 		vbox.add_child(dk)
 
@@ -128,7 +128,7 @@ func _draw_screen() -> void:
 		var now: Dictionary = Events.choice_now(Run, choice)
 		var btn := Button.new()
 		btn.text = String(now["label"])
-		btn.custom_minimum_size = Vector2(560, 46)
+		btn.custom_minimum_size = Vector2(680, 46)
 		var req: Dictionary = now.get("requires", {})
 		var fail := Events.failed_reason(Run, req)
 		if fail != "":
@@ -143,8 +143,8 @@ func _draw_screen() -> void:
 	status.text = "Gold: %d" % Run.gold
 	status.add_theme_font_size_override("font_size", 14)
 	status.add_theme_color_override("font_color", Color(0.75, 0.72, 0.65))
-	status.position = Vector2(0, 690)
-	status.size = Vector2(1280, 20)
+	status.position = Vector2(0, 830)
+	status.size = Vector2(1536, 20)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(status)
 
@@ -208,7 +208,7 @@ func _draw_node_pick(vbox: VBoxContainer, pick: Dictionary) -> void:
 	for opt in pick.get("options", []):
 		var btn := Button.new()
 		btn.text = "%d steps ahead: %s" % [int(opt["slot"]) - Run.slot_idx, String(opt["type"]).capitalize()]
-		btn.custom_minimum_size = Vector2(560, 40)
+		btn.custom_minimum_size = Vector2(680, 40)
 		btn.pressed.connect(Music.click)
 		btn.pressed.connect(_pick_node.bind(String(pick.get("event", "")), int(opt["slot"]), int(opt["node"])))
 		vbox.add_child(btn)
@@ -237,7 +237,7 @@ func _show_outcome(outcome: String, lines: PackedStringArray) -> void:
 	_resolved = false
 	_outcome_shown = true
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.08, 0.06, 0.10)
 	add_child(bg)
 	var center := CenterContainer.new()

@@ -39,7 +39,7 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Look.GROUND
 	add_child(bg)
 
@@ -48,8 +48,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 44)
 	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	title.position = Vector2(0, 20)
-	title.size = Vector2(1280, 54)
+	title.position = Vector2(0, 24)
+	title.size = Vector2(1536, 54)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -57,8 +57,8 @@ func _draw_screen() -> void:
 	subtitle.text = "Select your four heroes (%d/4)" % picks.size()
 	subtitle.add_theme_font_size_override("font_size", 15)
 	subtitle.add_theme_color_override("font_color", Look.QUIET)
-	subtitle.position = Vector2(0, 76)
-	subtitle.size = Vector2(1280, 20)
+	subtitle.position = Vector2(0, 88)
+	subtitle.size = Vector2(1536, 20)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(subtitle)
 
@@ -67,7 +67,7 @@ func _draw_screen() -> void:
 		var picked: bool = picks.has(key)
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(200, 240)
-		btn.position = Vector2(200 + c * 230, 108)
+		btn.position = Vector2(254 + c * 276, 130)
 		btn.tooltip_text = Classes.CLASS_BLURBS[key]
 		btn.pressed.connect(_toggle_hero.bind(key))
 		Look.skin_card_button(btn)  # ART PREVIEW — a card, not a bar, where the skin is worn
@@ -102,16 +102,16 @@ func _draw_screen() -> void:
 		else "RELICS - none earned yet (slay zone bosses)"
 	relic_header.add_theme_font_size_override("font_size", 16)
 	relic_header.add_theme_color_override("font_color", Look.HEAD_AMBER)
-	relic_header.position = Vector2(0, 386)
-	relic_header.size = Vector2(1280, 22)
+	relic_header.position = Vector2(0, 463)
+	relic_header.size = Vector2(1536, 22)
 	relic_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(relic_header)
 	# The collection grows toward 25 — the grid lives in a scroll box so a
 	# full trophy shelf never spills over the Begin button.
 	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(160, 414)
-	scroll.custom_minimum_size = Vector2(980, 200)
-	scroll.size = Vector2(980, 200)
+	scroll.position = Vector2(178, 497)
+	scroll.custom_minimum_size = Vector2(1180, 220)
+	scroll.size = Vector2(1180, 220)
 	add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -130,7 +130,7 @@ func _draw_screen() -> void:
 		# measures the widest name with it, the [ON] prefix included).
 		var tier_tag := "  RARE" if String(info.get("tier", "common")) == "rare" else ""
 		rbtn.text = ("[ON]  " if on else "") + info["name"] + tier_tag
-		rbtn.custom_minimum_size = Vector2(305, 40)
+		rbtn.custom_minimum_size = Vector2(370, 40)
 		rbtn.tooltip_text = "%s\n%s" % [String(info.get("tier", "common")).to_upper(),
 			Relics.desc_of(id)]
 		if on:
@@ -148,10 +148,10 @@ func _draw_screen() -> void:
 	diff_label.text = "THE ROAD"
 	diff_label.add_theme_font_size_override("font_size", 13)
 	diff_label.add_theme_color_override("font_color", Look.HEAD_VIOLET)
-	diff_label.position = Vector2(60, 620)
+	diff_label.position = Vector2(72, 744)
 	diff_label.size = Vector2(320, 18)
 	add_child(diff_label)
-	var dx := 60
+	var dx := 72
 	for key in Run.DIFFICULTY_ORDER:
 		var def: Dictionary = Run.DIFFICULTIES[key]
 		var dbtn := Button.new()
@@ -172,7 +172,7 @@ func _draw_screen() -> void:
 				t_open, Talents.TIER_SPEND_MIN, t_open - 1]
 		dbtn.tooltip_text = "%s\n%s\n%s" % [def["blurb"], strength, t_line]
 		dbtn.custom_minimum_size = Vector2(140, 40)
-		dbtn.position = Vector2(dx, 640)
+		dbtn.position = Vector2(dx, 768)
 		dbtn.add_theme_font_size_override("font_size", 13)
 		if difficulty == key:
 			_lit(dbtn)
@@ -187,7 +187,7 @@ func _draw_screen() -> void:
 	var tal := Button.new()
 	tal.text = "Talents"
 	tal.custom_minimum_size = Vector2(150, 42)
-	tal.position = Vector2(140, 16)
+	tal.position = Vector2(168, 19)
 	tal.pressed.connect(Music.click)
 	tal.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/talents.tscn"))
 	add_child(tal)
@@ -195,7 +195,7 @@ func _draw_screen() -> void:
 	var start := Button.new()
 	start.text = "Begin the Run"
 	start.custom_minimum_size = Vector2(260, 56)
-	start.position = Vector2(510, 630)
+	start.position = Vector2(638, 756)
 	start.add_theme_font_size_override("font_size", 20)
 	start.disabled = picks.size() != 4
 	# The way on, in gold (as the shops' Leave); shut, it wears the look's shut words until four heroes stand.
@@ -207,7 +207,7 @@ func _draw_screen() -> void:
 	var back := Button.new()
 	back.text = "< Menu"
 	back.custom_minimum_size = Vector2(110, 42)
-	back.position = Vector2(20, 16)
+	back.position = Vector2(24, 19)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	add_child(back)
 

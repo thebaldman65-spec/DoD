@@ -22,7 +22,7 @@ const Keywords := preload("res://scripts/keywords.gd")
 # BATCH II §0.6 — the stats, one size up from IH's 15, a row a line (24 px at 17, measured).
 const STAT_FONT := 17
 const STAT_PITCH := 24
-const STAT_TOP := 132
+const STAT_TOP := 158
 
 var selected := 0  # party index; always a real hero now
 
@@ -41,14 +41,14 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.08, 0.06, 0.10)
 	add_child(bg)
 
 	var back := Button.new()
 	back.text = "< Back"
 	back.custom_minimum_size = Vector2(110, 42)
-	back.position = Vector2(20, 16)
+	back.position = Vector2(24, 19)
 	back.pressed.connect(_on_back)
 	add_child(back)
 
@@ -57,7 +57,7 @@ func _draw_screen() -> void:
 	var glossary_btn := Button.new()
 	glossary_btn.text = "Glossary"
 	glossary_btn.custom_minimum_size = Vector2(110, 42)
-	glossary_btn.position = Vector2(140, 16)
+	glossary_btn.position = Vector2(168, 19)
 	glossary_btn.pressed.connect(func(): GlossaryPanel.open(self))
 	add_child(glossary_btn)
 
@@ -86,7 +86,7 @@ func _draw_hero_switcher() -> void:
 		btn.custom_minimum_size = Vector2(150, 28)
 		# Under the title, not beside it: a centred title and a centred row of
 		# four buttons collide in the middle of the screen.
-		btn.position = Vector2(324 + i * 158, 46)
+		btn.position = Vector2(389 + i * 190, 55)
 		btn.add_theme_font_size_override("font_size", 12)
 		btn.disabled = i == selected
 		btn.pressed.connect(Music.click)
@@ -101,7 +101,7 @@ func _title(text: String, y: float, size: int = 40) -> void:
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
 	label.position = Vector2(0, y)
-	label.size = Vector2(1280, size + 10)
+	label.size = Vector2(1536, size + 10)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(label)
 
@@ -189,8 +189,8 @@ func _draw_detail() -> void:
 	# word and keeps that height. Its text, set last, is broken at the width it already has.
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(blurb)
-	blurb.position = Vector2(60, 80)
-	blurb.size = Vector2(400, 44)
+	blurb.position = Vector2(72, 96)
+	blurb.size = Vector2(480, 44)
 	blurb.text = Classes.CLASS_BLURBS[key]
 
 	# Each stat is its own label so hovering explains just that stat.
@@ -245,7 +245,7 @@ func _draw_detail() -> void:
 	# Crit / Parry / Block, 372 px.
 	for r in stat_rows.size():
 		var row := HBoxContainer.new()
-		row.position = Vector2(60, STAT_TOP + r * STAT_PITCH)
+		row.position = Vector2(72, STAT_TOP + r * STAT_PITCH)
 		row.add_theme_constant_override("separation", 24)
 		add_child(row)
 		for seg in stat_rows[r]:
@@ -276,16 +276,16 @@ func _draw_detail() -> void:
 	# few lines hid its own last one.
 	passive_label.set_meta("passive_block", true)
 	add_child(passive_label)
-	passive_label.position = Vector2(60, STAT_TOP + 6 + stat_rows.size() * STAT_PITCH)
-	passive_label.size = Vector2(400, 0)
+	passive_label.position = Vector2(72, STAT_TOP + 6 + stat_rows.size() * STAT_PITCH)
+	passive_label.size = Vector2(480, 0)
 	Keywords.set_words(passive_label, "\n".join(passive_lines))  # last — the blurb's reason, above
 
 	# Right side: the chosen spec's talent tree lives on this same page.
 	var tree_header := Label.new()
 	tree_header.add_theme_font_size_override("font_size", 15)
 	tree_header.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	tree_header.position = Vector2(520, 80)
-	tree_header.size = Vector2(700, 22)
+	tree_header.position = Vector2(624, 96)
+	tree_header.size = Vector2(840, 22)
 	add_child(tree_header)
 
 	if not awake:
@@ -313,8 +313,8 @@ func _draw_detail() -> void:
 # capstone shelf, and nothing is exclusive, so there are no closed doors left
 # to show — a cell is WORN or it is not, and the tiers are the only structure.
 
-const TREE_BACK_POS := Vector2(500, 96)
-const TREE_BACK_SIZE := Vector2(744, 566)
+const TREE_BACK_POS := Vector2(600, 115)
+const TREE_BACK_SIZE := Vector2(893, 679)
 
 var _tree_tip: PanelContainer
 var _tree_tip_name: Label
@@ -322,9 +322,9 @@ var _tree_tip_desc: Label
 var _tree_tip_state: Label
 
 # Nine cells across each tier band, three bands down the board.
-const TREE_COL_X0 := 540.0
-const TREE_COL_STEP := 83.0
-const TREE_TIER_Y := [170.0, 352.0, 534.0]
+const TREE_COL_X0 := 648.0
+const TREE_COL_STEP := 100.0
+const TREE_TIER_Y := [204.0, 422.0, 641.0]
 const TREE_NODE_SIZE := 34.0
 const TREE_LABEL_W := 80.0
 const LOCK_GLYPH := "\u2298"
@@ -345,8 +345,8 @@ func _draw_class_tree(member: Dictionary) -> void:
 			if int(learned.get(t["id"], 0)) > 0:
 				worn_n += 1
 		var band := ColorRect.new()
-		band.position = Vector2(TREE_BACK_POS.x + 6, y - 40)
-		band.size = Vector2(TREE_BACK_SIZE.x - 12, 160)
+		band.position = Vector2(TREE_BACK_POS.x + 6, y - 48)
+		band.size = Vector2(TREE_BACK_SIZE.x - 12, 192)
 		band.color = Color(1, 1, 1, 0.035)
 		add_child(band)
 		var band_lbl := Label.new()
@@ -354,7 +354,7 @@ func _draw_class_tree(member: Dictionary) -> void:
 		band_lbl.add_theme_font_size_override("font_size", 11)
 		band_lbl.add_theme_color_override("font_color",
 			Color(0.62, 0.55, 0.38) if worn_n > 0 else Color(0.4, 0.4, 0.45))
-		band_lbl.position = Vector2(TREE_BACK_POS.x + 12, y - 36)
+		band_lbl.position = Vector2(TREE_BACK_POS.x + 12, y - 44)
 		band_lbl.size = Vector2(TREE_BACK_SIZE.x - 24, 13)
 		add_child(band_lbl)
 		var col := 0
@@ -460,7 +460,7 @@ func _show_tree_tip(talent: Dictionary, worn: bool, center: Vector2) -> void:
 	_tree_tip.reset_size()
 	var pos := center + Vector2(-TREE_NODE_SIZE / 2.0 - _tree_tip.size.x - 10, -24)
 	pos.x = maxf(pos.x, 12.0)
-	pos.y = clampf(pos.y, 12.0, 720.0 - _tree_tip.size.y - 12.0)
+	pos.y = clampf(pos.y, 12.0, 864.0 - _tree_tip.size.y - 12.0)
 	_tree_tip.position = pos
 
 
