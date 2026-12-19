@@ -554,7 +554,9 @@ The card stays in `bm_abilities` and `bm_equipped`; the engine rune's `equipped`
 ### The contagion space is reserved [BA §1; GC, designer; KY]
 A future spec's fantasy is disease and virality; nothing self-propagating may be authored into any existing spec until it is
 built. Off-limits: transmission between enemies, from a corpse, field-wide infection — anything spreading WITHOUT the hero
-acting. Poison itself is not reserved and stays the Survivalist's (craft, not plague). Snares and guerilla are untouched.
+acting. Poison itself is not reserved (craft, not plague). In the draft it is the Survivalist's: every pool card that lays
+it is in his pool. Every Hunter also lays it through Snare Trap, the class kit's card, on the snare's spring [GS §1; HF §6].
+Snares and guerilla are untouched.
 Foxglove grows a Poison within one body and spreads nothing.
 
 ### BREAK is a secondary tag only [FD §2, designer; FE §1, designer; EL §2]
