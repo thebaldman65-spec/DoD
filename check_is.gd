@@ -69,6 +69,11 @@ const SAVE_KEYS := {
 	"map": "the board — the floor (BK)",
 	"decay": "LC: a number, read clamped to 0 and `DECAY_MAX`; a save without it opens at 0",
 	"decay_ward_slot": "LC: a run slot number — it names nothing a later build can lose; a save without it reads -1",
+	"run_flags": "the event engine: names a choice set — a name nothing holds reads as unset",
+	"scheduled_events": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
+	"events_due": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
+	"event_state": "the event engine: kept only for the pending event and a page it still holds, else cleared",
+	"event_fight": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",
