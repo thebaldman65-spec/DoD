@@ -234,7 +234,7 @@ func _rebuild_turn_bar(preview_unit: BattleUnit = null, preview_ability: Ability
 		portrait.custom_minimum_size = Vector2(38, 53)
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		portrait.flip_h = not u.is_hero
+		portrait.flip_h = u.home_flip()
 		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 		portrait.tooltip_text = u.unit_name
 		portrait.mouse_entered.connect(u.set_highlight.bind(true))

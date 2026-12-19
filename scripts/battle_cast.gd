@@ -4072,7 +4072,7 @@ func _resolve_close(ctx: ResolveCtx) -> void:
 	if not sim and attacker.position != lunge_origin:
 		if walked and not attacker.dead:
 			await _walk_to(attacker, lunge_origin)
-			attacker.sprite.flip_h = not attacker.is_hero  # restore facing
+			attacker.sprite.flip_h = attacker.home_flip()  # restore facing
 		elif not walked:
 			var back := create_tween()
 			back.tween_property(attacker, "position", lunge_origin, 0.18) \
@@ -4309,7 +4309,7 @@ func _try_opportunist(defender: BattleUnit, attacker: BattleUnit) -> void:
 
 # Walks a unit (walk animation, facing the way it moves) to a point.
 func _walk_to(u: BattleUnit, dest: Vector2) -> void:
-	u.sprite.flip_h = dest.x < u.position.x  # both sheets face right natively
+	u.sprite.flip_h = u.flip_to_face(dest.x >= u.position.x)  # by the way its set is drawn facing
 	u.play_anim("walk")
 	var dur := clampf(u.position.distance_to(dest) / 650.0, 0.2, 1.1)
 	var tw := create_tween()
