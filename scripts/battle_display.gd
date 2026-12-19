@@ -303,12 +303,17 @@ func _bar_box() -> StyleBox:
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(LOOK_CORNER)
 	sb.set_content_margin_all(BAR_PAD)
-	return Look.skin_panel(int(BAR_PAD), sb)
+	return Look.skin_panel(int(BAR_PAD), sb, true)  # fix/1080p-polish — its words inside the rim drawn at 2x
 
 
 # The top of the bar: the lists and the detail box stand on it.
 func _bar_top() -> float:
-	return BAR_FOOT - BAR_BTN_H - 2 * BAR_PAD
+	return BAR_FOOT - BAR_BTN_H - 2 * _bar_pad()
+
+
+# fix/1080p-polish — the bar's inner margin as drawn: `BAR_PAD`, and the rim of the frame where the skin is worn.
+func _bar_pad() -> float:
+	return BAR_PAD + (Look.skin_rim() if Look.skin_on() else 0)
 
 
 func _fight_theme() -> Theme:
@@ -334,8 +339,9 @@ func _fight_theme() -> Theme:
 			var bare := StyleBoxEmpty.new()
 			bare.set_content_margin_all(4)
 			t.set_stylebox(state, kind, bare)
-	for kind in ["PanelContainer", "Panel"]:
-		t.set_stylebox("panel", kind, Look.skin_panel(0, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0)))
+	# fix/1080p-polish — a container's words stand inside the rim drawn at 2x; a Panel, laid out by hand, keeps margin 0.
+	t.set_stylebox("panel", "PanelContainer", Look.skin_panel(0, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0), true))
+	t.set_stylebox("panel", "Panel", Look.skin_panel(0, _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 0)))
 	t.set_stylebox("panel", "PopupMenu", _look_box(LOOK_PANEL, LOOK_PANEL_EDGE, 4))
 	t.set_stylebox("hover", "PopupMenu", _look_box(LOOK_FILL_LIT, LOOK_EDGE_HOVER, 4))
 	t.set_color("font_color", "PopupMenu", LOOK_TEXT)

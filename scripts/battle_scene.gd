@@ -913,6 +913,8 @@ func _build_debug_panel() -> void:
 	menu.position = Vector2(1436, 814)
 	menu.self_modulate = Color(1.0, 0.85, 0.65)
 	ui.add_child(menu)
+	# fix/1080p-polish — the skin's words stand clear of the art's ends, which widens the button: it keeps its right edge.
+	menu.position.x -= maxf(menu.get_combined_minimum_size().x - 88.0, 0.0)
 	_debug_popup = menu.get_popup()
 	_debug_popup.add_item("Full Restore", 0)
 	_debug_popup.add_item("Kill All Enemies", 3)

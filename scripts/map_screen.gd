@@ -61,8 +61,18 @@ const LAT_X0 := 53.0
 const LAT_X_STEP := 94.0
 const LAT_Y0 := 55.0
 const LAT_Y_STEP := 154.0
-const NODE_W := 68.0
-const NODE_H := 30.0
+const NODE_W := 60.0
+const NODE_H := 34.0
+# fix/1080p-polish — A WHOLE ZONE ON THE SCREEN: the columns close up until the board fits the viewport, centred in it
+# (`_lat_step`, `_lat_x0`); `LAT_X_STEP` is the widest they stand, `LAT_FIT_PAD` the room kept at each end. A node's
+# words are `NODE_FONT` whatever its state, and the dimmed states stay readable (`NODE_TINT_*`).
+const LAT_FIT_PAD := 8.0
+const NODE_FONT := 13
+const NODE_TINT_VISITED := Color(0.60, 0.82, 0.60)
+const NODE_TINT_AHEAD := Color(0.80, 0.78, 0.88)
+const NODE_TINT_CUT := Color(0.50, 0.48, 0.56)
+const NODE_WORDS := Color(0.93, 0.90, 0.82)
+const NODE_FONT_MIN := 10
 # The viewport the lattice is clipped to: the right two thirds, above the
 # potion footer.
 const VIEW_X := 379.0
@@ -277,8 +287,20 @@ func _maybe_show_framing() -> bool:
 # uses its stored `row`, so a pruned column keeps the gaps that make the
 # lattice read as authored rather than as a grid.
 func _node_pos(slot: int, node: Dictionary) -> Vector2:
-	return Vector2(LAT_X0 + slot * LAT_X_STEP,
+	return Vector2(_lat_x0() + slot * _lat_step(),
 		LAT_Y0 + int(node.get("row", 1)) * LAT_Y_STEP)
+
+
+# The column pitch that fits the board handed in the viewport, never wider than `LAT_X_STEP`.
+func _lat_step() -> float:
+	var n: int = maxi(Run.map.size(), 2)
+	return minf(LAT_X_STEP, (VIEW_W - 2.0 * LAT_FIT_PAD - NODE_W) / float(n - 1))
+
+
+# Where column 0 stands, so the board is centred in the viewport.
+func _lat_x0() -> float:
+	var span: float = (maxi(Run.map.size(), 1) - 1) * _lat_step() + NODE_W
+	return maxf((VIEW_W - span) * 0.5, LAT_FIT_PAD)
 
 
 func _draw_screen() -> void:
@@ -415,49 +437,75 @@ func _draw_header() -> void:
 
 
 # ══ BATCH LC — THE DECAY's METER, ON THE HEADER's TOP RIGHT ══════════════════════════════════════════════════════════════
-# The clock as a bar, its three marks drawn on it, its count on it, and its rule on the hover with every figure read off a
-# constant (`Run.decay_words`). The fill takes a new tint at each mark passed (`DECAY_METER_TINTS`). The marks are drawn under the count, so the
-# count stays legible.
-const DECAY_METER_POS := Vector2(1328.0, 24.0)
-const DECAY_METER_W := 184.0
-const DECAY_METER_H := 18.0
+# The clock as a gauge, its three marks drawn on it, its count above it, and its rule on the hover with every figure read
+# off a constant (`Run.decay_words`). The fill takes a new tint at each mark passed (`DECAY_METER_TINTS`).
+# fix/1080p-polish — A GAUGE OF ITS OWN: a framed box on the header's right, the count over a trough, the fill in the
+# mark's tint, a notch at each mark with its number beneath. The count's label covers the box, so the rule reads on
+# hover anywhere on it.
+const DECAY_METER_POS := Vector2(1196.0, 12.0)     # the box
+const DECAY_METER_BOX := Vector2(320.0, 60.0)
+const DECAY_METER_PAD := 12.0
+const DECAY_METER_W := 296.0                        # the trough
+const DECAY_METER_H := 12.0
+const DECAY_METER_BAR_Y := 26.0                     # the trough's top, inside the box
 const DECAY_METER_TINTS := [Color(0.42, 0.50, 0.40), Color(0.55, 0.52, 0.30), Color(0.62, 0.38, 0.26), Color(0.56, 0.22, 0.36)]
 
 
+func _decay_rect(at: Vector2, size: Vector2, color: Color) -> ColorRect:
+	var r := ColorRect.new()
+	r.position = at
+	r.size = size
+	r.color = color
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(r)
+	return r
+
+
 func _draw_decay_meter() -> void:
-	var back := ColorRect.new()
-	back.position = DECAY_METER_POS
-	back.size = Vector2(DECAY_METER_W, DECAY_METER_H)
-	back.color = Color(0.12, 0.11, 0.14)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(back)
-	var fill := ColorRect.new()
-	fill.position = DECAY_METER_POS
-	fill.size = Vector2(DECAY_METER_W * clampf(float(Run.decay) / float(Run.DECAY_MAX), 0.0, 1.0), DECAY_METER_H)
-	fill.color = DECAY_METER_TINTS[clampi(Run.decay_mark(), 0, DECAY_METER_TINTS.size() - 1)]
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(fill)
+	var frame := Panel.new()
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.07, 0.06, 0.09, 0.92)
+	fsb.border_color = Color(0.30, 0.28, 0.35)
+	fsb.set_border_width_all(1)
+	fsb.set_corner_radius_all(6)
+	frame.add_theme_stylebox_override("panel", fsb)
+	frame.position = DECAY_METER_POS
+	frame.size = DECAY_METER_BOX
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+	var bar := DECAY_METER_POS + Vector2(DECAY_METER_PAD, DECAY_METER_BAR_Y)
+	var tint: Color = DECAY_METER_TINTS[clampi(Run.decay_mark(), 0, DECAY_METER_TINTS.size() - 1)]
+	_decay_rect(bar - Vector2.ONE, Vector2(DECAY_METER_W, DECAY_METER_H) + Vector2.ONE * 2.0, Color(0.30, 0.28, 0.35))
+	_decay_rect(bar, Vector2(DECAY_METER_W, DECAY_METER_H), Color(0.12, 0.11, 0.14))
+	var frac := clampf(float(Run.decay) / float(Run.DECAY_MAX), 0.0, 1.0)
+	_decay_rect(bar, Vector2(DECAY_METER_W * frac, DECAY_METER_H), tint)
+	# a lighter line along the fill's top, so the fill reads as a gauge's
+	_decay_rect(bar, Vector2(DECAY_METER_W * frac, 2.0), tint.lightened(0.35))
 	for m in Run.DECAY_MARKS:
-		var tick := ColorRect.new()
-		tick.position = DECAY_METER_POS + Vector2(DECAY_METER_W * float(m) / float(Run.DECAY_MAX) - 1.0, 0.0)
-		tick.size = Vector2(2.0, DECAY_METER_H)
-		tick.color = Color(0.9, 0.85, 0.7, 0.75)
-		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(tick)
+		var x := DECAY_METER_W * float(m) / float(Run.DECAY_MAX)
+		_decay_rect(bar + Vector2(x - 1.0, -3.0), Vector2(2.0, DECAY_METER_H + 6.0), Color(0.9, 0.85, 0.7, 0.85))
+		var num := Label.new()
+		num.text = str(int(m))
+		num.add_theme_font_size_override("font_size", 9)
+		num.add_theme_color_override("font_color", Color(0.80, 0.76, 0.68) if Run.decay >= int(m) else Color(0.55, 0.53, 0.58))
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(num)
+		num.position = bar + Vector2(x - 15.0, DECAY_METER_H + 2.0)
+		num.size = Vector2(30.0, 12.0)
 	var lbl := Label.new()
 	lbl.text = "Decay %d / %d" % [Run.decay, Run.DECAY_MAX]
-	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_font_size_override("font_size", 13)
 	lbl.add_theme_color_override("font_color", Color(0.95, 0.93, 0.9))
 	lbl.add_theme_constant_override("outline_size", 3)
 	lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	lbl.tooltip_text = Run.decay_words()
 	lbl.mouse_filter = Control.MOUSE_FILTER_STOP
 	lbl.set_meta("decay_meter", true)
 	add_child(lbl)
-	lbl.position = DECAY_METER_POS
-	lbl.size = Vector2(DECAY_METER_W, DECAY_METER_H)
+	lbl.position = DECAY_METER_POS + Vector2(DECAY_METER_PAD, 4.0)
+	lbl.size = DECAY_METER_BOX - Vector2(DECAY_METER_PAD * 2.0, 8.0)
 
 
 # BATCH GI — whether the node the next step reaches is the end boss, read off
@@ -493,13 +541,13 @@ func _draw_lattice() -> void:
 	# loops below, read `Run.map.size()`. They read the constant from BK to GI,
 	# and the seventeenth column was never drawn: the edge to the end boss was,
 	# because the edge loop reads `map[s + 1]`, and the node itself was not.
-	var content_w: float = LAT_X0 * 2.0 + (Run.map.size() - 1) * LAT_X_STEP \
+	var content_w: float = _lat_x0() * 2.0 + (Run.map.size() - 1) * _lat_step() \
 		+ NODE_W
 	var max_scroll: float = maxf(content_w - VIEW_W, 0.0)
 	# Centre the party's own column on entry, then hold wherever the player
 	# left it. A fresh zone opens at the left edge, which is where column 1 is.
 	if _map_scroll < 0.0:
-		_map_scroll = clampf(LAT_X0 + maxi(Run.slot_idx, 0) * LAT_X_STEP
+		_map_scroll = clampf(_lat_x0() + maxi(Run.slot_idx, 0) * _lat_step()
 			- VIEW_W * 0.5, 0.0, max_scroll)
 	_map_scroll = clampf(_map_scroll, 0.0, max_scroll)
 	inner.position = Vector2(-_map_scroll, 0.0)
@@ -605,28 +653,31 @@ func _draw_node(inner: Node2D, s: int, j: int, is_next: bool, reach: Array,
 
 	var btn := Button.new()
 	btn.text = String(NODE_LABELS.get(ty, ty))
-	var w: float = NODE_W + 8.0 if open_now else NODE_W
+	var w: float = NODE_W + 6.0 if open_now else NODE_W
 	btn.position = at - Vector2((w - NODE_W) * 0.5, 0.0)
 	btn.custom_minimum_size = Vector2(w, NODE_H)
 	btn.size = Vector2(w, NODE_H)
 	btn.disabled = not open_now
-	btn.add_theme_font_size_override("font_size", 13 if open_now else 11)
+	btn.add_theme_font_size_override("font_size", NODE_FONT)
+	# fix/1080p-polish — a shut node's words in the words' own colour: its tint alone says its state, and it stays legible.
+	btn.add_theme_color_override("font_disabled_color", NODE_WORDS)
 	if node["visited"]:
-		btn.modulate = Color(0.48, 0.66, 0.48)
+		btn.modulate = NODE_TINT_VISITED
 	elif debug_only:
 		btn.modulate = _debug_tint(NODE_COLORS.get(ty, Color.WHITE))
 	elif open_now:
 		btn.modulate = NODE_COLORS.get(ty, Color.WHITE)
 	elif reachable_still:
-		btn.modulate = Color(0.52, 0.50, 0.58)
+		btn.modulate = NODE_TINT_AHEAD
 	else:
-		btn.modulate = Color(0.26, 0.25, 0.30)
+		btn.modulate = NODE_TINT_CUT
 	btn.pressed.connect(Music.click)
 	btn.pressed.connect(_on_node_pressed.bind(j))
 	btn.tooltip_text = _node_tooltip(node, s, reachable_still)
 	if debug_only:
 		btn.tooltip_text = "[DEBUG] " + btn.tooltip_text
 	inner.add_child(btn)
+	_fit_node_words(btn, w)
 	_lattice_controls.append({"ctrl": btn, "x0": btn.position.x,
 		"x1": btn.position.x + w})
 	if debug_only:
@@ -636,14 +687,27 @@ func _draw_node(inner: Node2D, s: int, j: int, is_next: bool, reach: Array,
 	# ruler, and "which encounter is this" is the first thing a player asks.
 	var num := Label.new()
 	num.text = str(s + 1)
-	num.add_theme_font_size_override("font_size", 10)
+	num.add_theme_font_size_override("font_size", 11)
 	num.add_theme_color_override("font_color",
-		Color(0.7, 0.66, 0.6) if open_now else Color(0.42, 0.40, 0.47))
+		Color(0.85, 0.80, 0.72) if open_now else Color(0.62, 0.60, 0.66))
 	num.position = at + Vector2(0, NODE_H + 2.0)
 	num.size = Vector2(NODE_W, 12)
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(num)
+
+
+# fix/1080p-polish — a node's words shrink, a point at a time down to `NODE_FONT_MIN`, until they stand inside its width
+# (MINI-BOSS and END BOSS in a closed-up column); the rest keep `NODE_FONT`.
+func _fit_node_words(btn: Button, w: float) -> void:
+	var font: Font = btn.get_theme_font("font")
+	var sb: StyleBox = btn.get_theme_stylebox("normal")
+	var room: float = w - sb.get_margin(SIDE_LEFT) - sb.get_margin(SIDE_RIGHT)
+	var fs := NODE_FONT
+	while fs > NODE_FONT_MIN and font.get_string_size(btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	btn.add_theme_font_size_override("font_size", fs)
+	btn.size = Vector2(w, NODE_H)
 
 
 # What a node says on hover. Combat nodes reveal their warband and what it

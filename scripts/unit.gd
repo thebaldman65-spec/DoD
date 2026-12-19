@@ -4696,11 +4696,14 @@ func _draw_chip(tag_text: String, color: Color, tip: String, x: float, w: float,
 		icon.texture = icon_tex
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.stretch_mode = TextureRect.STRETCH_SCALE
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chip.add_child(icon)
-		icon.position = Vector2(0, 0)
-		icon.size = Vector2(w, PLATE_CHIP_H)
+		# fix/1080p-polish — whole screen pixels for every art pixel: the icon is drawn at 1 px a pixel (its size times
+		# `Look.SPRITE_FIT` in UI units), the whole multiple that fits a chip, centred on it.
+		var side: Vector2 = icon_tex.get_size() * Look.SPRITE_FIT
+		icon.size = side
+		icon.position = ((Vector2(w, PLATE_CHIP_H) - side) * 0.5)
 	return w
 
 
