@@ -3253,9 +3253,9 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack02", "special": "blood_offering",
 				"perfect_id": "", "perfect_text": "",
 				"description": "Open a vein on purpose: the Warrior\nloses {=Battle.BLOOD_OFFERING_PCT*100}% of CURRENT health and gains\n{=Battle.BLOOD_OFFERING_RAGE} Rage. It can never take the Warrior\nbelow 1."})
-		# AXIS: the bleedout stops being the enemy's clock. Bloodcraze, Scent of
-		# Blood, Arterial Spray and Blood Tithe are four nodes waiting on a
-		# trigger he cannot pull. IT FIRES THE REAL BLEEDOUT PATH, not a copy,
+		# AXIS: the bleedout stops being the enemy's clock. Slaughterhouse,
+		# Exsanguination, Blood Debt and the battle's bleedout tally all wait on
+		# a bleedout EVENT. IT FIRES THE REAL BLEEDOUT PATH, not a copy,
 		# so every talent that reads a bleedout sees this one — Slaughterhouse
 		# included, which leaves the meter at 50 rather than 0.
 		"Gut Rip":

@@ -178,7 +178,10 @@ const SRC_FLOOR := 107
 # **BATCH LP MOVED IT 232 -> 233, AND SAYS WHY. Net +1, one arrival.** Blood Loss, laid on an enemy that survives its bleedout,
 # passes no source: the meter has no owner — Bleed is built by any hero's cards — so its source is ambiguous, and DI's rule is to
 # report that, never to pick (`docs/reports/LP.md`; LP's RULINGS OWED, item 4). `with_src` did not move; `SRC_FLOOR` did not move.
-const CALL_SITES := 233
+# **fix/twin-hunt-and-dormant MOVED IT 233 -> 231, AND SAYS WHY. Net -2, two departures.** The dormant talent code went
+# (`docs/design-rules.md`, Rune seeds): the unreachable Rampage special's `rampage` buff on its caster, and Hemorrhage's `cripple` on a
+# bleedout victim. Neither passed a source, so `with_src` did not move; `SRC_FLOOR` did not move.
+const CALL_SITES := 231
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

@@ -4,6 +4,23 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Twin Hunt's kill hook, and the dormant talent code (fix/twin-hunt-and-dormant) — 2026-12-18
+
+**Why the kill hook runs in one place.** A kill pays out through `_on_enemy_death`: momentum, the bleedout tally and every
+other hook that reads a death. The companion's blow already books the death and runs the hook when it lands the kill, so
+Twin Hunt calling it a second time paid every hook twice. The blow that kills is the one that knows a kill happened, so
+that is where the hook stays, and a check now counts that it runs once.
+
+**Why delete the dormant code rather than keep it switched off.** Eight talent fields (Scent of Blood, Bloodcraze, Blood
+Tithe, Arterial Spray, Hemorrhage, Crushing Blows, Avatar of Flame, Freezing Advance) and the Rampage special had no
+writer since the twelve trees went. Nothing in a run could turn them on, but each still sat in the fight's path and in its
+chips, and every batch that touched those lines had to read them and work out they were dead. Removing them changes
+nothing a player sees. What they did is worth keeping as ideas, so each is one line in the Rune seeds section of `docs/design-rules.md`, where a rune
+can pick it up later.
+
+**Why the nameplate list in the Master Document changed with it.** That document says only what the game is. Two of the
+dormant chips it listed went with the code that drew them, so the list shrank in the same change.
+
 ## The battle script in eleven files (Batch LR) — 2026-12-17
 
 **Why split it, and why now.** One file of 35,739 lines is read by every batch that touches a fight, and the cost of reading

@@ -35,9 +35,10 @@ const SCRATCH_RELICS := "user://ig_relics.json"
 # id is not here reds §1a until it is sorted: an effect is named here, a chip is drawn by `set_display_chip`.
 const EFFECTS := ["seeding", "standard", "rally_heal", "crossfire", "bear_brunt", "held_breath", "instinct",
 	"charging", "fortified", "anointed", "bloodbond", "ghostpack", "elusive", "unrelenting", "broken"]
-# THE NINETEEN DISPLAY CHIPS (IE §2a's census): nine a run reaches, ten dormant.
+# THE NINETEEN DISPLAY CHIPS (IE §2a's census): nine a run reaches, ten dormant — SEVENTEEN since
+# fix/twin-hunt-and-dormant took two dormant ones with the code that laid them (`crushing_blows`, `scent`).
 const CHIPS := ["iron_will", "undying_rage", "keen_eyes", "loyalty", "aper_rhythm", "faith", "feint_guard",
-	"berserk", "deadfall", "crushing_blows", "melted", "endurance", "scent", "deathwish", "killing_edge", "bracing",
+	"berserk", "deadfall", "melted", "endurance", "deathwish", "killing_edge", "bracing",
 	"waiting_guard", "enraged", "capacitor"]
 const READ_VERBS := ["has_status", "get_status", "status_power", "status_stacks"]
 const STATUS_VERBS := ["add_status", "has_status", "get_status", "status_power", "status_stacks", "update_status",
