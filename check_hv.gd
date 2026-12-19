@@ -14,7 +14,7 @@
 #   §2e  A COPIED RUIN STACK TAKES `_gain_ruin` (ruled): a copy that lands a body on the
 #        threshold primes its detonation, and a Covenant of Ash takes the copy's share.
 #   §2f  THE WORDS: the card, the chip and the cast's line name what the wind leaves alone.
-#   §5   The rule recorded where the rules live.
+#   §5   The rule recorded where the rules live (`docs/design-rules.md`).
 #   §9   The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: a Frostbind cast beside a
@@ -444,8 +444,8 @@ func _s2f_the_words() -> void:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the rule recorded where the rules live")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("NEVER A CARD'S OWN BOOKKEEPING"),
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("never an engine's hold or a card's bookkeeping"),
 		"§5: CLAUDE.md does not record that a carrier never carries a card's own bookkeeping")
 
 

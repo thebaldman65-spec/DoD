@@ -17,7 +17,7 @@
 #       every hero he Entombed.
 #   §6  THE BOT (a POLICY, DV40): a hero holding a castable Unburden or Dispel casts it on an Entombed hero first; with none
 #       Entombed the thaw picks nothing.
-#   §7  THE RECORD: `CLAUDE.md`'s boss-strategy block names the Titan in a bullet built to the value, and in no owed bullet.
+#   §7  THE RECORD: `docs/design-rules.md`'s boss-strategy table names the Titan with its check and mechanism.
 #   §8  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether the fight is the right difficulty — the figures are
@@ -41,9 +41,7 @@ const RULED := {"Glacier Fist": 1, "Entomb": 2}
 # The two blows' figures as they stood before KS, which the ruling kept: damage, Break damage, cooldown, and Entomb's clock.
 const KEPT := {"Glacier Fist": [44, 24, 0], "Entomb": [60, 40, 2]}
 const CHILL_TURNS := 3
-const BLOCK_HEAD := "## STANDING DESIGN RULE — EVERY BOSS FIGHT HAS A STRATEGY SPECIFIC TO IT"
-const BUILT_WORDS := "BUILT TO IT"
-const OWED_WORDS := "RULED, NOT BUILT"
+const BLOCK_HEAD := "### Every boss fight has a strategy specific to it ["
 
 var _g := Gate.new()
 var _run: Node = null
@@ -481,24 +479,22 @@ func _s6_bot() -> void:
 # ── §7 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s7_record() -> void:
-	print("\n§7 — CLAUDE.md names the Titan built to the boss-strategy value")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§7 — docs/design-rules.md names the Titan in the boss-strategy table, with its check and mechanism")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var at := cm.find(BLOCK_HEAD)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
-	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""
+	var end := cm.find("\n### ", at + 4) if at >= 0 else -1
+	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
 	ok(block.length() > 500, "§7: CLAUDE.md's boss-strategy block is gone")
 	var name := Enemies.unit_name(BOSS).to_upper()
+	var bare := name.trim_prefix("THE ")
 	var built := false
-	var owed := false
-	for bullet in block.split(" - **"):
-		var up := String(bullet).to_upper()
-		if String(bullet).contains(BUILT_WORDS) and not String(bullet).contains(OWED_WORDS) and up.contains(name):
+	for row in block.split("\n"):
+		var cells := String(row).split("|", false)
+		if String(row).begins_with("|") and cells.size() == 3 and String(cells[0]).to_upper().contains(bare) \
+				and String(cells[1]).strip_edges().length() > 3 and String(cells[2]).strip_edges().length() > 40:
 			built = true
-		if String(bullet).contains(OWED_WORDS) and up.contains(name):
-			owed = true
 	ok(built, "§7: no bullet of the block names the %s built to the value" % name)
-	ok(not owed, "§7: the %s is still named in a bullet marked owed" % name)
-	print("    CHECKED the block: built %s, owed %s" % [str(built), str(owed)])
+	print("    CHECKED the block (%d B): the row %s" % [block.length(), "found" if built else "missing"])
 
 
 # ── §8 — THE PLAYER's FILES ──────────────────────────────────────────────────

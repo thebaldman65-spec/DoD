@@ -400,10 +400,12 @@ func _s5_rune_grants() -> void:
 # ---------------- §6 — THE STANDING RULE IS WRITTEN DOWN ----------------
 func _s6_recorded() -> void:
 	print("\n§6 — the rule is recorded where a later batch will read it")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("A talent may not read a status the spec has no guaranteed way to apply"),
+	# DOCS CLEANUP (18 Dec) — the standing rule moved to docs/design-rules.md,
+	# where the ability half and the status half are one sentence.
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("status the hero is not guaranteed to have"),
 		"CLAUDE.md does not carry the status half of the charter sentence")
-	ok(cm.contains("The ability rule and the status rule are the same rule"),
+	ok(cm.contains("depend on an ability or status the hero"),
 		"CLAUDE.md does not say the two rules are one — the instrument could not see `sm_precision`")
 
 

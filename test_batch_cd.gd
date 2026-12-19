@@ -333,11 +333,12 @@ func _target() -> void:
 			"classes.gd states no \"%s\"" % phrase)
 	ok(classes.contains("A TARGET %d" % DRAFT_TARGET),
 		"...it carries the real target (%d)" % DRAFT_TARGET)
-	# CLAUDE.md keeps its dated batch blocks as written — they are the record
-	# of what each batch believed, and rewriting them destroys it (CA's rule).
 	# What must be current is the STANDING REFERENCE, so that is what is read.
-	var cm := _src("res://CLAUDE.md")
-	var anchor := "STANDING REFERENCE — THE ABILITY DRAFT"
+	# RE-POINTED AT docs/cleanup: the draft reference lives in
+	# docs/design-rules.md under "### Draft pool reference and floors", and its
+	# blocks are "### " headings, so the END anchor below reads "\n### ".
+	var cm := _src("res://docs/design-rules.md")
+	var anchor := "### Draft pool reference and floors ["
 	var at := cm.find(anchor)
 	ok(at >= 0, "CLAUDE.md carries the standing draft reference")
 	# End the slice at the next standing block, so a later batch's prose cannot
@@ -355,7 +356,7 @@ func _target() -> void:
 	# "\n" is what excludes it. Anchoring on the bare heading would slice the
 	# block to nothing and every assertion below would go red at once.
 	var tail := cm.substr(at)
-	var stop := tail.find("\n## STANDING")
+	var stop := tail.find("\n### ")
 	# AND THE GUARD ASSERTS THAT IT RESOLVED, which is the half that was
 	# missing. A fall-through is only silent while nothing asks; an anchor that
 	# stops matching is RED now rather than quietly wide. CP's rule — an
@@ -373,15 +374,15 @@ func _target() -> void:
 	# answer moved. COMMENT CORRECTED BY BATCH DG §3 — it still read "the draft
 	# is 102 and what is owed is the Hunter and Warrior thirds", which CH and CI
 	# paid; the draft is 120 of 120 and nothing is owed.
-	ok(block.contains("%d OF %d" % [DRAFT_TARGET, DRAFT_TARGET])
-			or block.contains("%d of %d" % [DRAFT_TARGET, DRAFT_TARGET]),
+	ok(block.contains("%d cards (%d spec + %d class-wide)"
+			% [DRAFT_TARGET, SPEC_TARGET, CLASS_TARGET]),
 		"...it states %d of %d" % [DRAFT_TARGET, DRAFT_TARGET])
 	# RE-POINTED BY BATCH CI, AND IT IS AN INVERSION: the Warrior third is paid,
 	# so the standing block must no longer name ANYTHING as owed. Asserting the
 	# absence of a debt is what keeps §6's "rewrite rather than patch" honest —
 	# a block that still said "9 are owed" beside a 120-of-120 count would be
 	# exactly the half-edited prose CD's own sweep exists to catch.
-	ok(block.contains("NOTHING IS OWED") or block.contains("nothing is owed"),
+	ok(block.to_lower().contains("nothing owed"),
 		"...and states that NOTHING is owed")
 	ok(not block.contains("9 ARE OWED") and not block.contains("9 are owed"),
 		"...and no longer names a debt that has been paid")

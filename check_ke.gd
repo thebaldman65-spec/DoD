@@ -13,7 +13,8 @@
 #   §3  THE CHIP: a display chip from the spawn — never a status, so nothing dispels it — whose tag reads the figure off the
 #       body; it falls with the last other body and returns on a Raise.
 #   §4  THE BOT (a POLICY, DV38): the bot's mark passes over the Warden while another body stands, and takes it alone.
-#   §5  THE RECORD: `CLAUDE.md`'s boss-strategy block names the Warden in a bullet built to the value, and in no owed bullet.
+#   §5  THE RECORD: `docs/design-rules.md`'s boss-strategy block names the Warden in a row of its table built to the value, and in
+#       no owed line.
 #   §6  THE DOOR CALLS: every damage door call of the battle (`take_hit`, `take_tick_damage`, Break-only calls aside) is in KE's
 #       census of record (`docs/reports/KE-doors.tsv`), keyed by function and line as `check_jw` §4 keys its own, and each holds
 #       its class at source — the strike marks its door, a PRECUT call cuts its receiver within ten lines above, a LANDED call
@@ -37,8 +38,7 @@ const SCRATCH_PROFILE := "user://ke_profile.json"
 const SCRATCH_RELICS := "user://ke_relics.json"
 # The designer's figure (*Kill the grove first*), held here as the ruling.
 const RULED := 0.5
-const BLOCK_HEAD := "## STANDING DESIGN RULE — EVERY BOSS FIGHT HAS A STRATEGY SPECIFIC TO IT"
-const BUILT_WORDS := "BUILT TO IT"
+const BLOCK_HEAD := "### Every boss fight has a strategy specific to it"
 const DOORS := "res://docs/reports/KE-doors.tsv"
 const DOOR_CLASSES := ["STRIKE", "PRECUT", "LANDED", "DORMANT", "HERO"]
 const OWED_WORDS := "RULED, NOT BUILT"
@@ -435,21 +435,22 @@ func _s4_bot() -> void:
 # ── §5 — THE RECORD ──────────────────────────────────────────────────────────
 
 func _s5_record() -> void:
-	print("\n§5 — CLAUDE.md names the Warden built to the boss-strategy value")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§5 — docs/design-rules.md names the Warden built to the boss-strategy value")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var at := cm.find(BLOCK_HEAD)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
-	var block := cm.substr(at, end - at).replace("\n", " ") if at >= 0 and end > at else ""
+	var end := cm.find("\n#", at + 4) if at >= 0 else -1
+	var block := cm.substr(at, end - at) if at >= 0 and end > at else ""
 	ok(block.length() > 500, "§5: CLAUDE.md's boss-strategy block is gone")
 	var name := Enemies.unit_name(BOSS).to_upper()
 	var built := false
 	var owed := false
-	for bullet in block.split(" - **"):
-		# The markers read as written (`check_jw` §0's way); the name read case aside.
-		var up := String(bullet).to_upper()
-		if String(bullet).contains(BUILT_WORDS) and not String(bullet).contains(OWED_WORDS) and up.contains(name):
+	for line in block.split("\n"):
+		# A built boss opens a row of the block's table, its name in the first cell; the owed marker read as written
+		# (`check_jw` §0's way); the name read case aside.
+		var row := String(line)
+		if row.begins_with("| ") and not row.contains(OWED_WORDS) and row.get_slice("|", 1).to_upper().contains(name):
 			built = true
-		if String(bullet).contains(OWED_WORDS) and up.contains(name):
+		if row.contains(OWED_WORDS) and row.to_upper().contains(name):
 			owed = true
 	ok(built, "§5: no bullet of the block names the %s built to the value" % name)
 	ok(not owed, "§5: the %s is still named in a bullet marked owed" % name)

@@ -13,8 +13,7 @@
 #       never asserted, because that copy is the defect the ruling refused (`check_hv` §2a's population lays it so).
 #   §4  THE WORDS: Downwind's card, its chip, its cast's line and master's row name the Frostbind beside the snare and the
 #       lock; every line of the card inside the 44-character ceiling.
-#   §5  THE RECORD: `CLAUDE.md`'s carrier bullet says the refusal is built and no longer that a copy is carried; the state's
-#       RULED AND NOT BUILT says its last item is built, and holds no Frostbind item ruled and not built.
+#   §5  THE RECORD: `docs/design-rules.md`'s carrier rule says the Frostbind's binding is laid with the carry held off.
 #   §6  THE SOURCE: Frostbind's two lays sit inside the held carry.
 #   §9  The player's files are as this gate found them.
 #
@@ -304,13 +303,10 @@ func _flat(t: String) -> String:
 
 
 func _s5_the_record() -> void:
-	print("\n§5 — the rule files say the refusal is built")
-	var cm := _flat(preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md"))
-	ok(cm.contains("its binding is laid with the carry held off") and not cm.contains("a copied Frostbind is still carried as a chip with no partner"),
+	print("\n§5 — the design rules say the refusal is built")
+	var cm := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md"))
+	ok(cm.contains("Frostbind's binding are laid with the carry held off (`battle._carry_withheld`)"),
 		"§5: CLAUDE.md's carrier bullet does not say the Frostbind's refusal is built, or still says a copy is carried")
-	var st := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
-	ok(st.contains("its last item, the copied Frostbind's refusal, is built") and not st.contains("A COPIED FROSTBIND IS REFUSED, NOT ROUTED — RULED, NOT BUILT"),
-		"§5: docs/state.md still holds the Frostbind's refusal ruled and not built, or does not say it is built")
 
 
 # ── §6 — THE SOURCE ─────────────────────────────────────────────────────────

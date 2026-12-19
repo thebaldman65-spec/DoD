@@ -55,7 +55,7 @@ const RULED_MARKS := [25, 50, 75]
 const PUSH_EVENTS := ["withered_shrine", "blood_altar", "cursed_idol"]
 const EVENT_PUSH := 10
 const CEILING := 44
-const STATE_HEAD := "### THE DECAY"
+const STATE_HEAD := "The Decay"
 
 var _g := Gate.new()
 var _run: Node = null
@@ -122,22 +122,13 @@ func _untagged(s: String) -> String:
 	return _flat(rx.sub(s, "", true))
 
 
-# A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
-func _block(text: String, head: String) -> String:
-	var at := text.find("\n" + head)
+# A state bullet by its bold label (`- **Label** — ...`), to the end of its line.
+func _bullet(text: String, label: String) -> String:
+	var at := text.find("\n- **" + label + "**")
 	if at < 0:
 		return ""
-	var depth := head.split(" ")[0].length()
-	var next := text.find("\n#", at + 1)
-	while next >= 0:
-		var hashes := 0
-		while text[next + 1 + hashes] == "#":
-			hashes += 1
-		if hashes <= depth and text[next + 1 + hashes] == " ":
-			return text.substr(at, next - at)
-		next = text.find("\n#", next + 1)
-	return text.substr(at)
-
+	var end := text.find("\n", at + 1)
+	return text.substr(at, end - at) if end > at else text.substr(at)
 
 # A function's body in a script's source, from its `func` line to the next top-level `func`.
 func _body(path: String, name: String) -> String:
@@ -961,7 +952,15 @@ func _s9_documents() -> void:
 		_ki("DECAY_ZONE_BOSS_PUSH"), _ki("DECAY_WARD"), _ki("DECAY_WARD_PRICE"), int(round(_kf("DECAY_EVENT_GROWTH") * 100.0))]
 	var state_md := _doc("res://docs/state.md")
 	var master := _doc("res://docs/master.html")
-	ok(_flat(_block(state_md, STATE_HEAD)).contains(sentence), "§9: the state does not state the Decay's figures off the constants: '%s'" % sentence)
+	var st_bullet := _bullet(state_md, STATE_HEAD)
+	var st_need: Array = ["run clock 0–%d" % _ki("DECAY_MAX"), "marks %d/%d/%d" % [int(_marks()[0]), int(_marks()[1]), int(_marks()[2])],
+		"+%d per map step" % _ki("DECAY_PER_STEP"),
+		"+1 per %d turns a won fight ran past %d" % [_ki("DECAY_LONG_FIGHT_STEP"), _ki("DECAY_LONG_FIGHT_TURNS")],
+		"−%d mini-boss, −%d zone boss" % [_ki("DECAY_MINIBOSS_PUSH"), _ki("DECAY_ZONE_BOSS_PUSH")],
+		"Ward the Road −%d for %d gold" % [_ki("DECAY_WARD"), _ki("DECAY_WARD_PRICE")],
+		"costs/harms +%d%%" % int(round(_kf("DECAY_EVENT_GROWTH") * 100.0))]
+	var st_missing: Array = st_need.filter(func(n): return not st_bullet.contains(n))
+	ok(st_missing.is_empty(), "§9: the state does not state the Decay's figures off the constants: '%s'" % [st_missing])
 	ok(_untagged(master).contains(sentence), "§9: the master document does not state the Decay's figures off the constants: '%s'" % sentence)
 
 

@@ -23,8 +23,8 @@
 #       turn's clock ticking before its action, and the Brand's hover says them (KJ's item 11, answered at KK).
 #   §3  THE TWELVE COMBOS: each recipe's fight carries its combo, and each combo's arm does what its words say (a Broken
 #       tank guards no elite).
-#   §4  THE RECORD: the master document names every tier's count, each new move and each combo; the state no longer marks
-#       the enemy half RULED, NOT BUILT.
+#   §4  THE RECORD: the master document names every tier's count, each new move and each combo. (Its state-marker check
+#       retired with the docs cleanup: it read a batch block of the archived state.md.)
 #   §5  `check_ht`'s FUNCTION WINDOW, REPAIRED AT KJ §1 (IT's census row on `check_ht` §2's `_bodies`, owed by the batch that
 #       touched the gate): a function's window ends at its last indented line, so a top-level declaration below it is no
 #       function's text, and a function whose head wraps keeps its body.
@@ -734,7 +734,7 @@ func _s3_combos() -> void:
 # ── §4 — THE RECORD ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 func _s4_record() -> void:
-	print("\n§4 — the master document names the tiers, the new moves and the combos; the state says built")
+	print("\n§4 — the master document names the tiers, the new moves and the combos")
 	var master := preload("res://battle_source.gd").get_file_as_string("res://docs/master.html")
 	var missing: Array = []
 	for kind in NEW_MOVES:
@@ -758,9 +758,6 @@ func _s4_record() -> void:
 		if not master.to_lower().contains(String(c).to_lower()):
 			missing.append(c)
 	ok(combo_names.size() == 12 and missing.is_empty(), "§4: the master document does not name: %s (%d combos read)" % [missing, combo_names.size()])
-	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	ok(not state.contains("THE ENEMY TIERS AND THE RECIPES' COMBOS — RULED, NOT BUILT") and state.contains("BUILT AT KJ FROM THE DESIGNER"),
-		"§4: the state still marks the enemy half RULED, NOT BUILT, or does not say it is built")
 
 
 # ── §5 — `check_ht`'s FUNCTION WINDOW, REPAIRED AT KJ §1 ──────────────────────────────────────────────────────────────

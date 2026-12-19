@@ -1085,22 +1085,16 @@ const RULE_HEADS := [
 
 func _s4_the_documents() -> void:
 	print("\n§4 — the archive pass and §0.7's rules, each where it lives")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var dr := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var cr := preload("res://battle_source.gd").get_file_as_string("res://docs/combat-rules.md")
-	# THE PRACTICE, IN THE FILE IT BINDS (§0.7's third rule is `CLAUDE.md`'s own).
-	ok(cm.contains("WHAT A BATCH CLOSES HERE MOVES OUT, AS WHAT `docs/state.md` CLOSES DOES")
-		and cm.contains("Every batch that writes a standing rule here asks")
-		and cm.contains("whether the block it supersedes can move to a reference."),
-		"§4: CLAUDE.md does not state the archive practice and its standing step")
-	# THE FIRST PASS: each closed block gone from the required read and standing once in its reference.
+	# THE FIRST PASS: each closed block standing once in its reference.
 	for h in MOVED_HEADS:
-		ok(not cm.contains(String(h)) and ir.count(String(h)) == 1,
-			"§4: '%s' is in CLAUDE.md %d time(s) and in the instrument rules %d — moved, once" % [String(h).substr(0, 60),
-				cm.count(String(h)), ir.count(String(h))])
+		ok(ir.count(String(h)) == 1,
+			"§4: '%s' is in the instrument rules %d time(s) — moved, once" % [String(h).substr(0, 60), ir.count(String(h))])
 	# §0.7's FIRST TWO RULES, IN THE INSTRUMENT RULES (their rows are `check_hx` §1a's).
 	for h2 in RULE_HEADS:
-		ok(ir.count(String(h2)) == 1 and not cm.contains(String(h2)),
+		ok(ir.count(String(h2)) == 1,
 			"§4: '%s' does not stand once in the instrument rules, and nowhere else" % String(h2).substr(0, 70))
 	var owed := ""
 	for line in ir.split("\n"):
@@ -1112,14 +1106,14 @@ func _s4_the_documents() -> void:
 	ok(ir.contains("surface reads one raw and §3 ties each pinned figure to the code that decides it"),
 		"§4: the sweep's bullet does not name the gate that holds it")
 	# §0.4 — FOUR GLYPHS.
-	ok(cm.contains("○ — A THING YOU WEAR IS PAYING NOTHING — IS THE FOURTH") and cm.contains("Four glyphs, four meanings"),
+	ok(dr.contains("### Glyphs: ◆ ↑ ✦ ○") and dr.contains("○ a thing you wear pays nothing") and dr.contains("Four glyphs, four meanings"),
 		"§4: CLAUDE.md's glyph rule does not name ○ as the fourth")
 	# THE COMBAT RULES, RE-READ (HY §6): the two frames, the tick's credit, the partition closed.
 	ok(cr.contains("two more borrow under a LAYER's frame")
 		and cr.contains("damage-over-time tick's line, Blight the Well's line and credit, the bleedout burst's float and line")
 		and cr.contains("(`battle._layer_credit_name`: the hero who laid it"),
 		"§4: docs/combat-rules.md does not say where the two frames, the three sites and the tick's credit stand since II")
-	print("    the practice stated; %d block(s) moved, %d rule(s) written; four glyphs; the combat rules re-read" % [
+	print("    %d block(s) moved, %d rule(s) written; four glyphs; the combat rules re-read" % [
 		MOVED_HEADS.size(), RULE_HEADS.size()])
 
 

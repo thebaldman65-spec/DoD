@@ -11,7 +11,7 @@ executing a brief — which is why it is ~~a third file and not a third seam~~ a
 `CLAUDE.md` (a fourth rule file since GR §2's split, so the struck words are kept as the record JT §1 repaired).
 
 **IT HOLDS ONLY RULES THAT ARE NOT RECORDED ELSEWHERE.** Nothing here is a summary of a rule that
-lives in `CLAUDE.md`, `docs/instrument-rules.md` or `docs/combat-rules.md`; a second copy of a rule is the defect that let
+lives in `CLAUDE.md`, `docs/design-rules.md`, `docs/instrument-rules.md` or `docs/combat-rules.md`; a second copy of a rule is the defect that let
 `CLAUDE.md` contradict itself 1900 lines apart after CW's split. **Where a rule below has a
 neighbour in another file, it POINTS at it and does not restate it.**
 
@@ -168,7 +168,7 @@ correcting six premises, and five batches followed it — FA, FB, FC, FD, FE.**
 
 · **A RECON IS NOT A DESIGN DOCUMENT AND MUST NOT PROPOSE CONTENT.** It reads out what is there.
   The moment it names a candidate it has started authoring, which is the next rule's territory and
-  `CLAUDE.md`'s *RUNE CONTENT IS WRITTEN WITH THE DESIGNER, ONE RUNE AT A TIME*.
+  `docs/design-rules.md`'s *Rune content is written with the designer, one rune at a time*.
 · **REGENERATE A RECON RATHER THAN HAND-EDITING IT**, and treat its findings the way a batch report
   is treated: they age, and the tree is the authority.
 
@@ -401,5 +401,4 @@ party guessing now.
 **Handed over with the rules above as things not to touch, each named where it already stands:** balance (BALANCE IS THE
 DESIGNER's, above); a citation (JR §2's rule, above); a parse (`docs/instrument-rules.md`'s *VERIFY A PARSE BY GREPPING
 STDERR, NEVER BY A TALLY*); a population (`CLAUDE.md`'s *ASSERT THE GENERAL PROPERTY, NEVER A LIST*), the decision Lane B rests
-on; commit and push (the branch rule above). **Two more handed over with these live beside what they govern**: the state's
-ceiling, in `docs/state.md`'s preamble, and the retirement of a silent check, in `docs/instrument-rules.md`.
+on; commit and push (the branch rule above). **One more handed over with these lives beside what it governs**: the retirement of a silent check, in `docs/instrument-rules.md`.

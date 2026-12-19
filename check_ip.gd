@@ -13,7 +13,7 @@
 #   §2   THE BOT DRINKS THE PLAYER's POTION: DRIVEN — on the real turn loop, a bot hero who opens his turn below the line
 #        drinks `Run.health_potion_heal` of his own maximum through the heal door, the figure the player's own use path
 #        reads; the drink line names no figure of its own.
-#   §0   The rulings recorded: a two-sided rule keyed on a lopsided quantity (`CLAUDE.md`'s ladder block); the tie, the
+#   §0   The rulings recorded: a two-sided rule keyed on a lopsided quantity (`docs/design-rules.md`); the tie, the
 #        site test and the instrument's fidelity (`docs/instrument-rules.md`); the Dark's shape and figures
 #        (`docs/design-notes.md`).
 #   §7   The archive's newest cut stands at its top.
@@ -411,11 +411,11 @@ func _s2_the_potion() -> void:
 
 func _s0_rulings() -> void:
 	print("\n§0 — the rulings recorded where they bind")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var dn := preload("res://battle_source.gd").get_file_as_string("res://docs/design-notes.md")
 	# RE-POINTED AT JB §0.2: IP's rule was replaced where it stood; the rule that replaced it is the one held once.
-	ok(cm.count("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE") == 1, "§0.2: `CLAUDE.md` does not state what costs the party once")
+	ok(cm.count("A rule costs the party when it adds to the warband's pressure") == 1, "§0.2: `CLAUDE.md` does not state what costs the party once")
 	ok(not ir.contains("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE"), "§0.2: the rule stands in the instrument rules too")
 	ok(ir.count("## STANDING RULE — A CUT INSIDE TWO STANDARD ERRORS IS NOT A MEASUREMENT, IT IS A TIE") == 1,
 		"§0.4: `docs/instrument-rules.md` does not head the tie rule once")

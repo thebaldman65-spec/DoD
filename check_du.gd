@@ -436,11 +436,12 @@ func _s5_corpus() -> void:
 # ── §6 — THE RULINGS ARE WRITTEN DOWN ───────────────────────────────────────
 func _s6_recorded() -> void:
 	print("\n§6 — the two rulings are recorded where a later batch will read them")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm != "", "CLAUDE.md is readable")
-	ok(cm.contains("A REPEATABLE DRAFT CARD IS A LEGITIMATE SHAPE WHEN IT IS PRICED ELSEWHERE"),
+	# DOCS CLEANUP (18 Dec) — both rulings moved to docs/design-rules.md.
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm != "", "docs/design-rules.md is readable")
+	ok(cm.contains("A repeatable draft card is legitimate when priced elsewhere"),
 		"CLAUDE.md does not carry DU §1's ruling")
-	ok(cm.contains("A cooldown is not this project's only rate limiter"),
+	ok(cm.contains("A cooldown is not the only rate limiter"),
 		"CLAUDE.md carries the ruling without the REASONING, which is the half a later batch needs")
-	ok(cm.contains("A DEAD PLAYER CARD IS A DEAD CARD; A DEAD ENEMY DEBUFF IS AN EXPLOIT"),
+	ok(cm.contains("A dead player card is a dead card; a dead enemy debuff is an exploit"),
 		"CLAUDE.md does not carry DU §2's distinction — the reason this widening was taken where DK's was not")

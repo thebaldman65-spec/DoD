@@ -1224,8 +1224,8 @@ func _counter_families() -> Dictionary:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the ruling recorded where the rules live")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("A METER STATE IS NOT A CONJUNCTION HALF"),
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("### A meter state is not a conjunction half") and cm.contains("Broken and Bleed are meters, not conjunction halves"),
 		"§5: CLAUDE.md does not record that a meter state is not a conjunction half")
 
 

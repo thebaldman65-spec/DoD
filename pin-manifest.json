@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2608,
+  "total": 2414,
   "source": 1533,
-  "other": 401,
-  "document": 674
+  "other": 451,
+  "document": 430
  },
  "floor": {
-  "pins": 2608
+  "pins": 2414
  },
  "falls": [
   {
@@ -22,6 +22,18 @@
    "came_from": 2617,
    "went_to": 2608,
    "reason": "nine needles fewer — check_ic §1b windowed _resolve from its func line to the next and read seven needles in that window; _resolve's lines are in its stages now, so it reads _resolve as itself and its stages through battle_source.gd's function_text, a window this builder does not follow, and the two window anchors are gone"
+  },
+  {
+   "batch": "DOCS CLEANUP",
+   "came_from": 2608,
+   "went_to": 2418,
+   "reason": "CLAUDE.md and state.md condensed; pins on the old wording retired, the rest re-pointed to docs/design-rules.md and docs/state.md"
+  },
+  {
+   "batch": "DOCS CLEANUP",
+   "came_from": 2418,
+   "went_to": 2414,
+   "reason": "check_iu's census and §0 rulings and check_jb's replacement sentence re-pointed to the archived CLAUDE.md and docs/design-rules.md"
   }
  ],
  "source_residency": {
@@ -997,7 +1009,7 @@
   {
    "s": "check_do.gd",
    "fn": "_s5_recorded",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "A talent may not touch a rune, an ability",
    "p": "+",
    "r": "code",
@@ -1008,8 +1020,8 @@
   {
    "s": "check_do.gd",
    "fn": "_s5_recorded",
-   "h": "CLAUDE.md",
-   "n": "its PROTECTED CORE and the cross-row conditional do not",
+   "h": "docs/design-rules.md",
+   "n": "protected core and cross-row conditional do not",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -1110,24 +1122,24 @@
   {
    "s": "check_dp.gd",
    "fn": "_s6_recorded",
-   "h": "CLAUDE.md",
-   "n": "A talent may not read a status the spec has no guaranteed way to apply",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_dp.gd#160"
-  },
-  {
-   "s": "check_dp.gd",
-   "fn": "_s6_recorded",
-   "h": "CLAUDE.md",
-   "n": "The ability rule and the status rule are the same rule",
+   "h": "docs/design-rules.md",
+   "n": "depend on an ability or status the hero",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_dp.gd#161"
+  },
+  {
+   "s": "check_dp.gd",
+   "fn": "_s6_recorded",
+   "h": "docs/design-rules.md",
+   "n": "status the hero is not guaranteed to have",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_dp.gd#160"
   },
   {
    "s": "check_dr.gd",
@@ -1143,18 +1155,18 @@
   {
    "s": "check_dr.gd",
    "fn": "_s8_recorded",
-   "h": "CLAUDE.md",
-   "n": "A DOCUMENTED EXCEPTION THAT OUTLIVES ITS JUSTIFICATIONS",
+   "h": "docs/design-rules.md",
+   "n": "AXIS: an effect type",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_dr.gd#202"
+   "g": "check_dr.gd#200"
   },
   {
    "s": "check_dr.gd",
    "fn": "_s8_recorded",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Adding axes to a spec does not dilute its identity",
    "p": "+",
    "r": "code",
@@ -1165,24 +1177,24 @@
   {
    "s": "check_dr.gd",
    "fn": "_s8_recorded",
-   "h": "CLAUDE.md",
-   "n": "An AXIS is an effect type",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_dr.gd#200"
-  },
-  {
-   "s": "check_dr.gd",
-   "fn": "_s8_recorded",
-   "h": "CLAUDE.md",
-   "n": "An ENGINE is a rule that changes how a hero fights",
+   "h": "docs/design-rules.md",
+   "n": "ENGINE: a rule that changes how a hero fights",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_dr.gd#199"
+  },
+  {
+   "s": "check_dr.gd",
+   "fn": "_s8_recorded",
+   "h": "docs/design-rules.md",
+   "n": "is deleted when its reasons are, never re-justified",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_dr.gd#202"
   },
   {
    "s": "check_ds.gd",
@@ -1234,8 +1246,19 @@
   {
    "s": "check_du.gd",
    "fn": "_s6_recorded",
-   "h": "CLAUDE.md",
-   "n": "A DEAD PLAYER CARD IS A DEAD CARD; A DEAD ENEMY DEBUFF IS AN EXPLOIT",
+   "h": "docs/design-rules.md",
+   "n": "A cooldown is not the only rate limiter",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_du.gd#235"
+  },
+  {
+   "s": "check_du.gd",
+   "fn": "_s6_recorded",
+   "h": "docs/design-rules.md",
+   "n": "A dead player card is a dead card; a dead enemy debuff is an exploit",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -1245,24 +1268,13 @@
   {
    "s": "check_du.gd",
    "fn": "_s6_recorded",
-   "h": "CLAUDE.md",
-   "n": "A REPEATABLE DRAFT CARD IS A LEGITIMATE SHAPE WHEN IT IS PRICED ELSEWHERE",
+   "h": "docs/design-rules.md",
+   "n": "A repeatable draft card is legitimate when priced elsewhere",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_du.gd#234"
-  },
-  {
-   "s": "check_du.gd",
-   "fn": "_s6_recorded",
-   "h": "CLAUDE.md",
-   "n": "A cooldown is not this project's only rate limiter",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_du.gd#235"
   },
   {
    "s": "check_dv.gd",
@@ -1454,19 +1466,8 @@
   {
    "s": "check_dv.gd",
    "fn": "_s5_reported_not_fixed",
-   "h": "CLAUDE.md",
-   "n": "ADDING A NAME TO A TABLE IS NOT A CHANGE UNTIL THE MACHINERY REACHES ITS SHAPE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_dv.gd#303"
-  },
-  {
-   "s": "check_dv.gd",
-   "fn": "_s5_reported_not_fixed",
-   "h": "CLAUDE.md",
-   "n": "ESTABLISH WHY A STRUCTURE IS DEAD BEFORE DELETING IT",
+   "h": "docs/design-rules.md",
+   "n": "Establish why a structure is dead before deleting it",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -1476,8 +1477,8 @@
   {
    "s": "check_dv.gd",
    "fn": "_s5_reported_not_fixed",
-   "h": "CLAUDE.md",
-   "n": "THE AUTOPLAY HEURISTIC'S REFUSAL LIST IS AN ORACLE FOR PLAYER-DOOR GAPS",
+   "h": "docs/design-rules.md",
+   "n": "The bot's refusal list is an oracle for player-door gaps",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -1487,26 +1488,24 @@
   {
    "s": "check_dv.gd",
    "fn": "_s5_reported_not_fixed",
-   "h": "CLAUDE.md",
-   "n": "The bot tells you where to look; only the handler tells you what the condition is",
-   "p": "+",
-   "r": "alt-sibling",
-   "k": "literal",
-   "how": "read",
-   "g": "check_dv.gd#306",
-   "alt": true
-  },
-  {
-   "s": "check_dv.gd",
-   "fn": "_s5_reported_not_fixed",
-   "h": "CLAUDE.md",
-   "n": "the bot only tells you where to look",
+   "h": "docs/design-rules.md",
+   "n": "derive the exact condition from the handler",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_dv.gd#306",
-   "alt": true
+   "g": "check_dv.gd#306"
+  },
+  {
+   "s": "check_dv.gd",
+   "fn": "_s5_reported_not_fixed",
+   "h": "docs/design-rules.md",
+   "n": "does nothing unless the machinery reaches its shape",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_dv.gd#303"
   },
   {
    "s": "check_ea.gd",
@@ -2573,7 +2572,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#85"
+   "g": "check_ff.gd#50"
   },
   {
    "s": "check_ff.gd",
@@ -2584,7 +2583,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#86"
+   "g": "check_ff.gd#51"
   },
   {
    "s": "check_ff.gd",
@@ -2595,29 +2594,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#84"
-  },
-  {
-   "s": "check_ff.gd",
-   "fn": "_s3_the_tiebreak",
-   "h": "CLAUDE.md",
-   "n": "THIS FILE IS THE REQUIRED READ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ff.gd#81"
-  },
-  {
-   "s": "check_ff.gd",
-   "fn": "_s3_the_tiebreak",
-   "h": "CLAUDE.md",
-   "n": "WHERE A RULE DOES BOTH, IT STAYS HERE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ff.gd#83"
+   "g": "check_ff.gd#49"
   },
   {
    "s": "check_ff.gd",
@@ -2628,7 +2605,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#82"
+   "g": "check_ff.gd#48"
   },
   {
    "s": "check_ff.gd",
@@ -2639,7 +2616,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ff.gd#194",
+   "g": "check_ff.gd#68",
    "expr": "line4"
   },
   {
@@ -2651,7 +2628,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#153"
+   "g": "check_ff.gd#60"
   },
   {
    "s": "check_ff.gd",
@@ -2662,7 +2639,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#145"
+   "g": "check_ff.gd#58"
   },
   {
    "s": "check_ff.gd",
@@ -2673,7 +2650,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#146"
+   "g": "check_ff.gd#59"
   },
   {
    "s": "check_ff.gd",
@@ -2684,7 +2661,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ff.gd#144"
+   "g": "check_ff.gd#57"
   },
   {
    "s": "check_fg.gd",
@@ -2695,19 +2672,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fg.gd#42"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s3_the_rule_and_the_gate",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_fg.gd#109",
-   "expr": "RULE_BODY"
+   "g": "check_fg.gd#40"
   },
   {
    "s": "check_fg.gd",
@@ -2718,19 +2683,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_fg.gd#108",
+   "g": "check_fg.gd#65",
    "expr": "RULE_BODY"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s3_the_rule_and_the_gate",
-   "h": "CLAUDE.md",
-   "n": "check_fg.gd",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_fg.gd#111"
   },
   {
    "s": "check_fg.gd",
@@ -2741,54 +2695,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fg.gd#110"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s4b_fenced_structure",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "param",
-   "g": "check_fg.gd#156",
-   "expr": "open"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s4b_fenced_structure",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "param",
-   "g": "check_fg.gd#157",
-   "expr": "FENCE_CLOSE"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s4b_fenced_structure",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "param",
-   "g": "check_fg.gd#158",
-   "expr": "open"
-  },
-  {
-   "s": "check_fg.gd",
-   "fn": "_s4b_fenced_structure",
-   "h": "docs/state.md",
-   "n": "\n## ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "slice",
-   "g": "check_fg.gd#161"
+   "g": "check_fg.gd#66"
   },
   {
    "s": "check_fh.gd",
@@ -4173,72 +4080,6 @@
   },
   {
    "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hn.gd#159"
-  },
-  {
-   "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "## THIS FILE IS MEASURED IN KiB, AND THE CEILING IS ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hn.gd#158"
-  },
-  {
-   "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "A FOURTH IS NOT THE ANSWER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_hn.gd#162"
-  },
-  {
-   "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "RAISED AT FU §1, GY §1 AND HN §1",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_hn.gd#163"
-  },
-  {
-   "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "SPLITTING THE REASONING OUT. DO NOT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_hn.gd#164"
-  },
-  {
-   "s": "check_hn.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "CLAUDE.md",
-   "n": "not the seam that recon reconsiders",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_hn.gd#164"
-  },
-  {
-   "s": "check_hn.gd",
    "fn": "_s2b_the_empty_pouch",
    "h": "scripts/map_screen.gd",
    "n": "\"%s\"",
@@ -4246,7 +4087,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_hn.gd#271"
+   "g": "check_hn.gd#259"
   },
   {
    "s": "check_hn.gd",
@@ -4257,7 +4098,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#272"
+   "g": "check_hn.gd#260"
   },
   {
    "s": "check_hn.gd",
@@ -4268,7 +4109,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#318"
+   "g": "check_hn.gd#306"
   },
   {
    "s": "check_hn.gd",
@@ -4279,7 +4120,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#498",
+   "g": "check_hn.gd#486",
    "part": "battle_scene.gd"
   },
   {
@@ -4291,7 +4132,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#497",
+   "g": "check_hn.gd#485",
    "part": "battle_scene.gd"
   },
   {
@@ -4303,7 +4144,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_hn.gd#609",
+   "g": "check_hn.gd#597",
    "expr": "anchor"
   },
   {
@@ -4315,7 +4156,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_hn.gd#610",
+   "g": "check_hn.gd#598",
    "expr": "anchor"
   },
   {
@@ -4327,7 +4168,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hn.gd#617",
+   "g": "check_hn.gd#605",
    "part": "battle.gd"
   },
   {
@@ -4339,7 +4180,7 @@
    "r": "comment",
    "k": "literal",
    "how": "derived",
-   "g": "check_hn.gd#613",
+   "g": "check_hn.gd#601",
    "part": "battle_specials_cleric.gd"
   },
   {
@@ -4351,7 +4192,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hn.gd#611",
+   "g": "check_hn.gd#599",
    "part": "battle_specials_cleric.gd"
   },
   {
@@ -4624,6 +4465,17 @@
   {
    "s": "check_ho.gd",
    "fn": "_s7_elevation",
+   "h": "docs/design-rules.md",
+   "n": "### Card text and comments do not name a magnitude another constant holds",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ho.gd#1099"
+  },
+  {
+   "s": "check_ho.gd",
+   "fn": "_s7_elevation",
    "h": "scripts/classes.gd",
    "n": "BINDING OATH swears him a stack",
    "p": "+",
@@ -4635,8 +4487,8 @@
   {
    "s": "check_ho.gd",
    "fn": "_s7_elevation",
-   "h": "CLAUDE.md",
-   "n": "CARD TEXT AND COMMENTS DO NOT NAME A MAGNITUDE A CONSTANT HOLDS",
+   "h": "docs/design-rules.md",
+   "n": "Elevation's *gains 2 stacks* = `ELEVATION_STACKS`",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5354,30 +5206,19 @@
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "docs/state.md",
-   "n": "### THE SKIRMISHER AND THE TRACKER — **RULED INTO ORDINARY RUNES",
+   "h": "docs/design-rules.md",
+   "n": "### A rune paid while a hero is missing is priced by what it replaces",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#857"
+   "g": "check_hp.gd#853"
   },
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "A CARD STATING ITS OWN COST AND PAYOUT IS WHAT A CARD IS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hp.gd#852"
-  },
-  {
-   "s": "check_hp.gd",
-   "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "A CONDITIONED RUNE PAYS MORE THAN THE BARE EQUIVALENT",
+   "h": "docs/design-rules.md",
+   "n": "### Tag conditions (THRESHOLD, BREADTH) are retired; a conditioned rune pays more",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5387,19 +5228,19 @@
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "A RUNE PAID WHILE A HERO IS MISSING IS PRICED BY WHAT IT REPLACES",
+   "h": "docs/design-rules.md",
+   "n": "A card stating its own cost and payout is what a card is",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#853"
+   "g": "check_hp.gd#852"
   },
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "AND IT CARRIES THE SECONDARY *CONDITIONAL*",
+   "h": "docs/design-rules.md",
+   "n": "Any condition earns the secondary CONDITIONAL",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5409,30 +5250,8 @@
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "AND THE BRIEF WAS THE ERROR",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hp.gd#855"
-  },
-  {
-   "s": "check_hp.gd",
-   "fn": "_s5_the_records",
-   "h": "docs/state.md",
-   "n": "BUILT AT KB: COMMON FOE AND POUNCE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hp.gd#857"
-  },
-  {
-   "s": "check_hp.gd",
-   "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "HERO-SIDE DEBUFF SUPPLY IS 0.296 A ROUND",
+   "h": "docs/design-rules.md",
+   "n": "Hero-side debuff supply is 0.296 a round",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5442,24 +5261,24 @@
   {
    "s": "check_hp.gd",
    "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
-   "n": "four live keys beside one stale one is a trap",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hp.gd#855"
-  },
-  {
-   "s": "check_hp.gd",
-   "fn": "_s5_the_records",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "so Dirge farms nothing",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_hp.gd#853"
+  },
+  {
+   "s": "check_hp.gd",
+   "fn": "_s5_the_records",
+   "h": "docs/design-rules.md",
+   "n": "strictly exceeds the largest figure any BARE writer",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_hp.gd#850"
   },
   {
    "s": "check_hp.gd",
@@ -5470,7 +5289,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#888"
+   "g": "check_hp.gd#885"
   },
   {
    "s": "check_hp.gd",
@@ -5481,7 +5300,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#888"
+   "g": "check_hp.gd#885"
   },
   {
    "s": "check_hp.gd",
@@ -5492,7 +5311,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#888"
+   "g": "check_hp.gd#885"
   },
   {
    "s": "check_hp.gd",
@@ -5503,7 +5322,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#887"
+   "g": "check_hp.gd#884"
   },
   {
    "s": "check_hp.gd",
@@ -5514,7 +5333,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hp.gd#887"
+   "g": "check_hp.gd#884"
   },
   {
    "s": "check_hr.gd",
@@ -5576,8 +5395,8 @@
   {
    "s": "check_hs.gd",
    "fn": "_s1_the_rules_file",
-   "h": "CLAUDE.md",
-   "n": "Burn ADDS its turns, Chilled adds a stack and RESETS its clock",
+   "h": "docs/design-rules.md",
+   "n": "Burn adds turns; Chilled adds a stack and resets its clock",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5587,7 +5406,18 @@
   {
    "s": "check_hs.gd",
    "fn": "_s1_the_rules_file",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
+   "n": "Burn, Chilled and Ruin are statuses any class's card can lay",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_hs.gd#182"
+  },
+  {
+   "s": "check_hs.gd",
+   "fn": "_s1_the_rules_file",
+   "h": "docs/design-rules.md",
    "n": "Faith, Mercy, Burn, Chilled, Frenzy, Block",
    "p": "-",
    "r": "absent",
@@ -5598,8 +5428,8 @@
   {
    "s": "check_hs.gd",
    "fn": "_s1_the_rules_file",
-   "h": "CLAUDE.md",
-   "n": "Overburn and Glacial Hold are the engines; Burn and Chilled are statuses",
+   "h": "docs/design-rules.md",
+   "n": "Overburn, Glacial Hold, Frenzy, Block",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -5609,7 +5439,7 @@
   {
    "s": "check_hs.gd",
    "fn": "_s1_the_rules_file",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "`add_status` resolves a re-application as `max()` on duration and power",
    "p": "-",
    "r": "absent",
@@ -6087,8 +5917,19 @@
   {
    "s": "check_hu.gd",
    "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "A METER STATE IS NOT A CONJUNCTION HALF",
+   "h": "docs/design-rules.md",
+   "n": "### A meter state is not a conjunction half",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_hu.gd#891"
+  },
+  {
+   "s": "check_hu.gd",
+   "fn": "_s5_the_record",
+   "h": "docs/design-rules.md",
+   "n": "Broken and Bleed are meters, not conjunction halves",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6098,8 +5939,8 @@
   {
    "s": "check_hv.gd",
    "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "NEVER A CARD'S OWN BOOKKEEPING",
+   "h": "docs/design-rules.md",
+   "n": "never an engine's hold or a card's bookkeeping",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6120,8 +5961,8 @@
   {
    "s": "check_hw.gd",
    "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "NEVER IN A HERO'S OWN PICK OF THREE",
+   "h": "docs/design-rules.md",
+   "n": "never in a hero's own pick of three",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6131,8 +5972,8 @@
   {
    "s": "check_hw.gd",
    "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "RANKED BY ITS CHILL, CONFIRMED",
+   "h": "docs/design-rules.md",
+   "n": "ranked and thawed by the chill",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6148,7 +5989,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#537"
+   "g": "check_hx.gd#451"
   },
   {
    "s": "check_hx.gd",
@@ -6159,7 +6000,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#536"
+   "g": "check_hx.gd#450"
   },
   {
    "s": "check_hx.gd",
@@ -6170,18 +6011,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#541"
+   "g": "check_hx.gd#455"
   },
   {
    "s": "check_hx.gd",
    "fn": "_s2_the_state_archive",
    "h": "docs/state.md",
    "n": "res://",
-   "p": "+",
-   "r": "code",
+   "p": "-",
+   "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_hx.gd#543"
+   "g": "check_hx.gd#457"
   },
   {
    "s": "check_hx.gd",
@@ -6192,7 +6033,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#572"
+   "g": "check_hx.gd#493"
   },
   {
    "s": "check_hx.gd",
@@ -6203,7 +6044,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#570"
+   "g": "check_hx.gd#491"
   },
   {
    "s": "check_hx.gd",
@@ -6214,7 +6055,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#573"
+   "g": "check_hx.gd#494"
   },
   {
    "s": "check_hx.gd",
@@ -6225,7 +6066,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#571"
+   "g": "check_hx.gd#492"
   },
   {
    "s": "check_hx.gd",
@@ -6236,7 +6077,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#575"
+   "g": "check_hx.gd#496"
   },
   {
    "s": "check_hx.gd",
@@ -6247,51 +6088,29 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#574"
+   "g": "check_hx.gd#495"
   },
   {
    "s": "check_hx.gd",
    "fn": "_s5_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "AND SINCE HX THE SEAM IS HELD BY CHECKS, NOT BY BEING OPENED",
+   "h": "docs/design-rules.md",
+   "n": "Frostbind's binding are laid with the carry held off",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#582"
+   "g": "check_hx.gd#500"
   },
   {
    "s": "check_hx.gd",
    "fn": "_s5_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE ORDER IS NOT HV's: the checks a reference is held by first",
+   "h": "docs/design-rules.md",
+   "n": "a Covenant takes its share — kept, ruled",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hx.gd#579"
-  },
-  {
-   "s": "check_hx.gd",
-   "fn": "_s5_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "The Covenant half of the Ruin route is KEPT (HX §0, ruled)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hx.gd#581"
-  },
-  {
-   "s": "check_hx.gd",
-   "fn": "_s5_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "designer ruled its copy REFUSED, not routed (HX §0)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_hx.gd#580"
+   "g": "check_hx.gd#501"
   },
   {
    "s": "check_hy.gd",
@@ -6351,8 +6170,8 @@
   {
    "s": "check_hz.gd",
    "fn": "_s2_the_rage_dump",
-   "h": "CLAUDE.md",
-   "n": "SUPERSEDED FOR BOIL OVER",
+   "h": "docs/design-rules.md",
+   "n": "Boil Over is EXEMPT",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6362,8 +6181,8 @@
   {
    "s": "check_hz.gd",
    "fn": "_s2_the_rage_dump",
-   "h": "CLAUDE.md",
-   "n": "a full bar beats two of the best ordinary turn and a cast at the floor beats an ordinary card",
+   "h": "docs/design-rules.md",
+   "n": "`check_hz` §2 prints its shape rather than asserting it",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -6922,99 +6741,20 @@
   {
    "s": "check_ii.gd",
    "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ii.gd#786",
-   "expr": "String"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ii.gd#786",
-   "expr": "String"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
    "h": "docs/instrument-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ii.gd#786",
+   "g": "check_ii.gd#785",
    "expr": "String"
   },
   {
    "s": "check_ii.gd",
    "fn": "_s4_the_documents",
-   "h": "docs/combat-rules.md",
-   "n": "(`battle._layer_credit_name`: the hero who laid it",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#797"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": "Every batch that writes a standing rule here asks",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#784"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": "Four glyphs, four meanings",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#796"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": "WHAT A BATCH CLOSES HERE MOVES OUT, AS WHAT `docs/state.md` CLOSES DOES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#784"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "docs/combat-rules.md",
-   "n": "damage-over-time tick's line, Blight the Well's line and credit, the bleedout burst's float and line",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#797"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "docs/instrument-rules.md",
-   "n": "surface reads one raw and §3 ties each pinned figure to the code that decides it",
+   "h": "docs/design-rules.md",
+   "n": "### Glyphs: ◆ ↑ ✦ ○",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -7025,29 +6765,7 @@
    "s": "check_ii.gd",
    "fn": "_s4_the_documents",
    "h": "docs/combat-rules.md",
-   "n": "two more borrow under a LAYER's frame",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#797"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": "whether the block it supersedes can move to a reference.",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ii.gd#784"
-  },
-  {
-   "s": "check_ii.gd",
-   "fn": "_s4_the_documents",
-   "h": "CLAUDE.md",
-   "n": "○ — A THING YOU WEAR IS PAYING NOTHING — IS THE FOURTH",
+   "n": "(`battle._layer_credit_name`: the hero who laid it",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -7055,107 +6773,59 @@
    "g": "check_ii.gd#796"
   },
   {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ij.gd#50",
-   "expr": "at_head"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ij.gd#51",
-   "expr": "String"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": "A CLOSED BLOCK NO REFERENCE HOLDS IS STRUCK TO A LINE THAT NAMES WHAT CLOSED",
+   "s": "check_ii.gd",
+   "fn": "_s4_the_documents",
+   "h": "docs/design-rules.md",
+   "n": "Four glyphs, four meanings",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#60"
+   "g": "check_ii.gd#795"
   },
   {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": "IT AND WHICH REPORT HOLDS THE RECORD — after reading that report. A block whose record stands nowhere else stays whole",
+   "s": "check_ii.gd",
+   "fn": "_s4_the_documents",
+   "h": "docs/combat-rules.md",
+   "n": "damage-over-time tick's line, Blight the Well's line and credit, the bleedout burst's float and line",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#60"
+   "g": "check_ii.gd#796"
   },
   {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": "WHAT A BATCH CLOSES HERE MOVES OUT, AS WHAT `docs/state.md` CLOSES DOES",
+   "s": "check_ii.gd",
+   "fn": "_s4_the_documents",
+   "h": "docs/instrument-rules.md",
+   "n": "surface reads one raw and §3 ties each pinned figure to the code that decides it",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#60"
+   "g": "check_ii.gd#794"
   },
   {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": "stays here until the designer\nnames its place",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ij.gd#61"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s02_struck",
-   "h": "CLAUDE.md",
-   "n": "stays here until the designer names its place",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ij.gd#61"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s04_new_gate_rule",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ij.gd#69",
-   "expr": "NEW_GATE_RULE"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s04_new_gate_rule",
-   "h": "CLAUDE.md",
-   "n": null,
+   "s": "check_ii.gd",
+   "fn": "_s4_the_documents",
+   "h": "docs/combat-rules.md",
+   "n": "two more borrow under a LAYER's frame",
    "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
+   "r": "code",
+   "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#70",
-   "expr": "NEW_GATE_ROW"
+   "g": "check_ii.gd#796"
+  },
+  {
+   "s": "check_ii.gd",
+   "fn": "_s4_the_documents",
+   "h": "docs/design-rules.md",
+   "n": "○ a thing you wear pays nothing",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ii.gd#795"
   },
   {
    "s": "check_ij.gd",
@@ -7166,7 +6836,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ij.gd#69",
+   "g": "check_ij.gd#61",
    "expr": "NEW_GATE_RULE"
   },
   {
@@ -7178,7 +6848,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#79"
+   "g": "check_ij.gd#70"
   },
   {
    "s": "check_ij.gd",
@@ -7189,7 +6859,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_ij.gd#80"
+   "g": "check_ij.gd#71"
   },
   {
    "s": "check_ij.gd",
@@ -7200,71 +6870,58 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#80"
+   "g": "check_ij.gd#71"
   },
   {
    "s": "check_ij.gd",
    "fn": "_s4_rules",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ij.gd#275",
+   "g": "check_ij.gd#265",
    "expr": "FIGURE_RULE"
   },
   {
    "s": "check_ij.gd",
    "fn": "_s4_rules",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ij.gd#277",
+   "g": "check_ij.gd#267",
    "expr": "FIGURE_RULE"
   },
   {
    "s": "check_ij.gd",
    "fn": "_s4_rules",
-   "h": "CLAUDE.md",
-   "n": null,
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
+   "r": "code",
+   "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#298",
-   "expr": "SWEEP_ROW"
+   "g": "check_ij.gd#269"
   },
   {
    "s": "check_ij.gd",
    "fn": "_s4_rules",
    "h": "docs/instrument-rules.md",
-   "n": null,
+   "n": "a figure the code holds is read, never retyped",
    "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ij.gd#275",
-   "expr": "FIGURE_RULE"
-  },
-  {
-   "s": "check_ij.gd",
-   "fn": "_s4_rules",
-   "h": "CLAUDE.md",
-   "n": "\n  · ",
-   "p": "+",
-   "r": "code",
+   "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ij.gd#279"
+   "g": "check_ij.gd#265"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
@@ -7276,7 +6933,7 @@
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
@@ -7288,49 +6945,37 @@
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "-",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#152",
+   "g": "check_ik.gd#150",
    "expr": "ally"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#152",
+   "g": "check_ik.gd#150",
    "expr": "ally"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ik.gd#158",
-   "expr": "row"
-  },
-  {
-   "s": "check_ik.gd",
-   "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "-",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#159",
+   "g": "check_ik.gd#155",
    "expr": "blk_head"
   },
   {
@@ -7342,7 +6987,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#152",
+   "g": "check_ik.gd#150",
    "expr": "ally"
   },
   {
@@ -7354,7 +6999,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#152",
+   "g": "check_ik.gd#150",
    "expr": "ally"
   },
   {
@@ -7366,7 +7011,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#157",
+   "g": "check_ik.gd#154",
    "expr": "blk_head"
   },
   {
@@ -7378,7 +7023,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#160",
+   "g": "check_ik.gd#156",
    "expr": "blk_head"
   },
   {
@@ -7390,7 +7035,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_ik.gd#161",
+   "g": "check_ik.gd#157",
    "expr": "blk_head"
   },
   {
@@ -7402,13 +7047,24 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#152",
+   "g": "check_ik.gd#150",
    "expr": "ally"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
+   "n": "\n#",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ik.gd#144"
+  },
+  {
+   "s": "check_ik.gd",
+   "fn": "_s0_rulings",
+   "h": "docs/design-rules.md",
    "n": "\n## ",
    "p": "+",
    "r": "code",
@@ -7419,19 +7075,8 @@
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": "\n- ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ik.gd#144"
-  },
-  {
-   "s": "check_ik.gd",
-   "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — A CARD OR A RUNE THAT CANNOT PAY WITHOUT ITS ENGINE SITS OUT",
+   "h": "docs/design-rules.md",
+   "n": "### A rune that cannot pay without its engine sits out",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -7447,7 +7092,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ik.gd#162"
+   "g": "check_ik.gd#158"
   },
   {
    "s": "check_ik.gd",
@@ -7458,84 +7103,84 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ik.gd#153"
+   "g": "check_ik.gd#151"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N010",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N026",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N027",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N030",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N033",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N036",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "N043",
    "p": "+",
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_ik.gd#150"
+   "g": "check_ik.gd#148"
   },
   {
    "s": "check_ik.gd",
@@ -7546,7 +7191,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ik.gd#163"
+   "g": "check_ik.gd#159"
   },
   {
    "s": "check_ik.gd",
@@ -7557,7 +7202,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ik.gd#544",
+   "g": "check_ik.gd#540",
    "expr": "String"
   },
   {
@@ -7569,7 +7214,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_ik.gd#543"
+   "g": "check_ik.gd#539"
   },
   {
    "s": "check_ik.gd",
@@ -7580,7 +7225,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ik.gd#599"
+   "g": "check_ik.gd#595"
   },
   {
    "s": "check_ik.gd",
@@ -7591,7 +7236,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_ik.gd#601"
+   "g": "check_ik.gd#597"
   },
   {
    "s": "check_ik.gd",
@@ -7602,7 +7247,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_ik.gd#601"
+   "g": "check_ik.gd#597"
   },
   {
    "s": "check_il.gd",
@@ -7755,8 +7400,8 @@
   {
    "s": "check_in.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE MERCHANT IS THE REWARD OF A RUNG's MILDEST DEALT SEVERITY",
+   "h": "docs/design-rules.md",
+   "n": "The merchant is the reward of a rung's MILDEST DEALT severity",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -7810,8 +7455,19 @@
   {
    "s": "check_io.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": "A CLASS PASSIVE OUTRANKS A MODIFIER WHERE THEY CONTRADICT",
+   "h": "docs/design-rules.md",
+   "n": "### A class passive outranks a modifier",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_io.gd#767"
+  },
+  {
+   "s": "check_io.gd",
+   "fn": "_s0_rulings",
+   "h": "docs/design-rules.md",
+   "n": "Where they contradict, the class passive wins",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -7965,17 +7621,6 @@
   {
    "s": "check_ip.gd",
    "fn": "_s0_rulings",
-   "h": "CLAUDE.md",
-   "n": "A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ip.gd#290"
-  },
-  {
-   "s": "check_ip.gd",
-   "fn": "_s0_rulings",
    "h": "docs/instrument-rules.md",
    "n": "A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE",
    "p": "-",
@@ -7983,6 +7628,17 @@
    "k": "literal",
    "how": "read",
    "g": "check_ip.gd#291"
+  },
+  {
+   "s": "check_ip.gd",
+   "fn": "_s0_rulings",
+   "h": "docs/design-rules.md",
+   "n": "A rule costs the party when it adds to the warband's pressure",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ip.gd#290"
   },
   {
    "s": "check_ip.gd",
@@ -8028,7 +7684,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "param",
-   "g": "check_iq.gd#386",
+   "g": "check_iq.gd#369",
    "expr": "h"
   },
   {
@@ -8040,7 +7696,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "param",
-   "g": "check_iq.gd#388",
+   "g": "check_iq.gd#371",
    "expr": "h"
   },
   {
@@ -8052,7 +7708,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#211"
+   "g": "check_iq.gd#210"
+  },
+  {
+   "s": "check_iq.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "### Load door: guard removed keys",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iq.gd#212"
   },
   {
    "s": "check_iq.gd",
@@ -8063,24 +7730,13 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#209"
+   "g": "check_iq.gd#208"
   },
   {
    "s": "check_iq.gd",
    "fn": "_s0_the_rulings",
    "h": "docs/instrument-rules.md",
    "n": "A GUARD ON A KEY A SAVE BRINGS IN IS PROVED BY TWO ARMS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iq.gd#214"
-  },
-  {
-   "s": "check_iq.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A REMOVAL OWES THE SAVE A GUARD, NOT A RE-ASK",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -8096,7 +7752,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#215"
+   "g": "check_iq.gd#214"
   },
   {
    "s": "check_iq.gd",
@@ -8107,7 +7763,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#210"
+   "g": "check_iq.gd#209"
   },
   {
    "s": "check_iq.gd",
@@ -8118,7 +7774,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#206"
+   "g": "check_iq.gd#205"
+  },
+  {
+   "s": "check_iq.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "Nothing else is re-rolled on load",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iq.gd#212"
   },
   {
    "s": "check_iq.gd",
@@ -8129,7 +7796,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#207"
+   "g": "check_iq.gd#206"
+  },
+  {
+   "s": "check_iq.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "owes the guard in the same batch",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iq.gd#212"
   },
   {
    "s": "check_iq.gd",
@@ -8140,29 +7818,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#208"
-  },
-  {
-   "s": "check_iq.gd",
-   "fn": "_s1_the_cut",
-   "h": "DoD-archive/state-archive.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_iq.gd#223"
-  },
-  {
-   "s": "check_iq.gd",
-   "fn": "_s1_the_cut",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_iq.gd#224"
+   "g": "check_iq.gd#207"
   },
   {
    "s": "check_iq.gd",
@@ -8173,7 +7829,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_iq.gd#292",
+   "g": "check_iq.gd#275",
    "expr": "String"
   },
   {
@@ -8185,7 +7841,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iq.gd#348",
+   "g": "check_iq.gd#331",
    "expr": "said"
   },
   {
@@ -8197,7 +7853,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_iq.gd#357",
+   "g": "check_iq.gd#340",
    "expr": "mult"
   },
   {
@@ -8209,7 +7865,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#327"
+   "g": "check_iq.gd#310"
   },
   {
    "s": "check_iq.gd",
@@ -8220,7 +7876,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iq.gd#326"
+   "g": "check_iq.gd#309"
   },
   {
    "s": "check_iq.gd",
@@ -8231,7 +7887,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iq.gd#341"
+   "g": "check_iq.gd#324"
   },
   {
    "s": "check_ir.gd",
@@ -8242,7 +7898,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_ir.gd#489"
+   "g": "check_ir.gd#488"
   },
   {
    "s": "check_ir.gd",
@@ -8253,7 +7909,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_ir.gd#489"
+   "g": "check_ir.gd#488"
   },
   {
    "s": "check_ir.gd",
@@ -8264,7 +7920,7 @@
    "r": "narrow",
    "k": "loop-list",
    "how": "read",
-   "g": "check_ir.gd#489"
+   "g": "check_ir.gd#488"
   },
   {
    "s": "check_is.gd",
@@ -8275,7 +7931,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_is.gd#482"
+   "g": "check_is.gd#478"
   },
   {
    "s": "check_is.gd",
@@ -8286,111 +7942,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#629",
+   "g": "check_is.gd#625",
    "expr": "_pick_words"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#656",
-   "expr": "INDEX_BEGIN"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#657",
-   "expr": "INDEX_END"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#658",
-   "expr": "INDEX_BEGIN"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_is.gd#658",
-   "expr": "INDEX_END"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": "\n## WHERE THE PROJECT IS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_is.gd#672"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": "WHETHER A BOUNDED READ IS A SUFFICIENT READ",
-   "p": "+",
-   "r": "code",
-   "k": "loop-list",
-   "how": "derived",
-   "g": "check_is.gd#674"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": "delete this section",
-   "p": "+",
-   "r": "code",
-   "k": "loop-list",
-   "how": "derived",
-   "g": "check_is.gd#674"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": "needed",
-   "p": "+",
-   "r": "code",
-   "k": "loop-list",
-   "how": "derived",
-   "g": "check_is.gd#674"
-  },
-  {
-   "s": "check_is.gd",
-   "fn": "_s5_the_index_pilot",
-   "h": "docs/state.md",
-   "n": "opened",
-   "p": "+",
-   "r": "code",
-   "k": "loop-list",
-   "how": "derived",
-   "g": "check_is.gd#674"
   },
   {
    "s": "check_is.gd",
@@ -8401,7 +7954,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_is.gd#769",
+   "g": "check_is.gd#690",
    "expr": "MOVED_HEADING"
   },
   {
@@ -8413,7 +7966,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#770"
+   "g": "check_is.gd#691"
   },
   {
    "s": "check_is.gd",
@@ -8424,7 +7977,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_is.gd#771"
+   "g": "check_is.gd#692"
   },
   {
    "s": "check_is.gd",
@@ -8435,7 +7988,7 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_is.gd#734"
+   "g": "check_is.gd#655"
   },
   {
    "s": "check_is.gd",
@@ -8446,7 +7999,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#733"
+   "g": "check_is.gd#654"
   },
   {
    "s": "check_is.gd",
@@ -8457,7 +8010,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#733"
+   "g": "check_is.gd#654"
   },
   {
    "s": "check_is.gd",
@@ -8468,7 +8021,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#772"
+   "g": "check_is.gd#693"
   },
   {
    "s": "check_is.gd",
@@ -8479,7 +8032,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_is.gd#772"
+   "g": "check_is.gd#693"
   },
   {
    "s": "check_iu.gd",
@@ -8490,7 +8043,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_iu.gd#475"
+   "g": "check_iu.gd#457"
   },
   {
    "s": "check_iu.gd",
@@ -8501,18 +8054,7 @@
    "r": "runtime",
    "k": "format",
    "how": "param",
-   "g": "check_iu.gd#472"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A CONSTANT A TEXT READS HOLDS THE FIGURE THE TEXT STATES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iu.gd#57"
+   "g": "check_iu.gd#454"
   },
   {
    "s": "check_iu.gd",
@@ -8523,7 +8065,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#66"
+   "g": "check_iu.gd#63"
   },
   {
    "s": "check_iu.gd",
@@ -8534,7 +8076,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#65"
+   "g": "check_iu.gd#62"
   },
   {
    "s": "check_iu.gd",
@@ -8545,40 +8087,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#67"
+   "g": "check_iu.gd#64"
   },
   {
    "s": "check_iu.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "BETWEEN A CONSTANT AND ITS TEXT IS A SECOND COPY OF ONE RULE",
+   "h": "docs/design-rules.md",
+   "n": "A constant a text reads holds the figure the text states",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#58"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "RE-TUNES GETS A CONSTANT THEN",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iu.gd#62"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE BOT MAY PLAY WORSE THAN A PLAYER. IT MAY NOT PLAY BY DIFFERENT RULES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iu.gd#59"
+   "g": "check_iu.gd#56"
   },
   {
    "s": "check_iu.gd",
@@ -8589,29 +8109,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#60"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "THE INDEX DOES NOT BOUND THE READ. IT MAKES THE BOUNDING CORRECT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iu.gd#63"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "THE ROUTING IS A STEP WITH A WRITTEN OUTPUT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iu.gd#64"
+   "g": "check_iu.gd#59"
   },
   {
    "s": "check_iu.gd",
@@ -8622,7 +8120,52 @@
    "r": "code",
    "k": "literal",
    "how": "read",
+   "g": "check_iu.gd#60"
+  },
+  {
+   "s": "check_iu.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "The bot may play worse than a player, never by different rules",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iu.gd#58"
+  },
+  {
+   "s": "check_iu.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "a figure a batch re-tunes gets a constant then",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
    "g": "check_iu.gd#61"
+  },
+  {
+   "s": "check_iu.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "no `+ 1` between constant and text",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iu.gd#57"
+  },
+  {
+   "s": "check_iu.gd",
+   "fn": "_s1_the_claims",
+   "h": "",
+   "n": null,
+   "p": "+",
+   "r": "missing-file",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_iu.gd#106",
+   "expr": "gone"
   },
   {
    "s": "check_iu.gd",
@@ -8634,7 +8177,7 @@
    "k": "non-literal",
    "how": "read",
    "g": "check_iu.gd#108",
-   "expr": "gone"
+   "expr": "stands"
   },
   {
    "s": "check_iu.gd",
@@ -8653,23 +8196,11 @@
    "fn": "_s1_the_claims",
    "h": "",
    "n": null,
-   "p": "+",
-   "r": "missing-file",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iu.gd#112",
-   "expr": "stands"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s1_the_claims",
-   "h": "",
-   "n": null,
    "p": "-",
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iu.gd#121",
+   "g": "check_iu.gd#119",
    "expr": "stands"
   },
   {
@@ -8681,20 +8212,8 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iu.gd#172",
+   "g": "check_iu.gd#157",
    "expr": "_unesc"
-  },
-  {
-   "s": "check_iu.gd",
-   "fn": "_s2_the_rules_census",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iu.gd#178",
-   "expr": "_flat"
   },
   {
    "s": "check_iu.gd",
@@ -8705,7 +8224,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#264"
+   "g": "check_iu.gd#246"
   },
   {
    "s": "check_iu.gd",
@@ -8716,7 +8235,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iu.gd#246"
+   "g": "check_iu.gd#228"
   },
   {
    "s": "check_iu.gd",
@@ -8727,7 +8246,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320",
+   "g": "check_iu.gd#302",
    "part": "battle.gd"
   },
   {
@@ -8739,7 +8258,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320",
+   "g": "check_iu.gd#302",
    "part": "battle.gd"
   },
   {
@@ -8751,7 +8270,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#320",
+   "g": "check_iu.gd#302",
    "part": "battle.gd"
   },
   {
@@ -8763,7 +8282,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326",
+   "g": "check_iu.gd#308",
    "part": "battle_bot.gd"
   },
   {
@@ -8775,7 +8294,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326",
+   "g": "check_iu.gd#308",
    "part": "battle_bot.gd"
   },
   {
@@ -8787,7 +8306,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#324",
+   "g": "check_iu.gd#306",
    "part": "battle_bot.gd"
   },
   {
@@ -8799,7 +8318,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#321",
+   "g": "check_iu.gd#303",
    "part": "battle_menus.gd"
   },
   {
@@ -8811,7 +8330,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#317",
+   "g": "check_iu.gd#299",
    "part": "battle.gd"
   },
   {
@@ -8823,7 +8342,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iu.gd#326",
+   "g": "check_iu.gd#308",
    "part": "battle_bot.gd"
   },
   {
@@ -8835,7 +8354,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iu.gd#207",
+   "g": "check_iu.gd#189",
    "expr": "cid"
   },
   {
@@ -8847,7 +8366,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#396"
+   "g": "check_iu.gd#378"
   },
   {
    "s": "check_iu.gd",
@@ -8858,7 +8377,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#396"
+   "g": "check_iu.gd#378"
   },
   {
    "s": "check_iu.gd",
@@ -8869,7 +8388,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#406"
+   "g": "check_iu.gd#388"
   },
   {
    "s": "check_iu.gd",
@@ -8880,7 +8399,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#406"
+   "g": "check_iu.gd#388"
   },
   {
    "s": "check_iu.gd",
@@ -8891,7 +8410,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iu.gd#496",
+   "g": "check_iu.gd#478",
    "expr": "LANE_B_NO_ROUTING"
   },
   {
@@ -8903,7 +8422,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#488"
+   "g": "check_iu.gd#470"
   },
   {
    "s": "check_iu.gd",
@@ -8914,7 +8433,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iu.gd#506"
+   "g": "check_iu.gd#488"
   },
   {
    "s": "check_iu.gd",
@@ -8925,7 +8444,7 @@
    "r": "missing-file",
    "k": "composed",
    "how": "param",
-   "g": "check_iu.gd#458"
+   "g": "check_iu.gd#440"
   },
   {
    "s": "check_iu.gd",
@@ -8936,18 +8455,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "param",
-   "g": "check_iu.gd#461"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_blocks_below",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_iv.gd#540"
+   "g": "check_iu.gd#443"
   },
   {
    "s": "check_iv.gd",
@@ -8958,7 +8466,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#278"
+   "g": "check_iv.gd#273"
   },
   {
    "s": "check_iv.gd",
@@ -8969,7 +8477,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#278"
+   "g": "check_iv.gd#273"
   },
   {
    "s": "check_iv.gd",
@@ -8980,7 +8488,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#64"
+   "g": "check_iv.gd#60"
   },
   {
    "s": "check_iv.gd",
@@ -8991,7 +8499,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#69"
+   "g": "check_iv.gd#65"
   },
   {
    "s": "check_iv.gd",
@@ -9002,51 +8510,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#65"
+   "g": "check_iv.gd#61"
   },
   {
    "s": "check_iv.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A SIM-FAMILY FLAG IS READ BY A SIM ONLY",
+   "h": "docs/design-rules.md",
+   "n": "A sim-family flag is read by a sim only",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#66"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "A TRIGGER NAMES A SUBJECT. A BRIEF WHOSE SUBJECT IS A KIND OF THING MATCHES NO TRIGGER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#70"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "AND IT ENDED AFTER THREE REPORTS (IS, IT, IU)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#63"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE BOT ANSWERS WHAT A PLAYER ANSWERS, THROUGH THE SAME DOOR AND IN THE SAME ORDER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#67"
+   "g": "check_iv.gd#62"
   },
   {
    "s": "check_iv.gd",
@@ -9057,18 +8532,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#68"
+   "g": "check_iv.gd#64"
   },
   {
    "s": "check_iv.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THIS FILE TAKES NO INDEX, AND NOTHING IS STRUCK FROM IT",
+   "h": "docs/design-rules.md",
+   "n": "rune caches go through `Run.take_rune_pick` after the draft",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#62"
+   "g": "check_iv.gd#63"
   },
   {
    "s": "check_iv.gd",
@@ -9079,7 +8554,7 @@
    "r": "absent",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#93"
+   "g": "check_iv.gd#88"
   },
   {
    "s": "check_iv.gd",
@@ -9090,7 +8565,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#93"
+   "g": "check_iv.gd#88"
   },
   {
    "s": "check_iv.gd",
@@ -9101,7 +8576,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#151"
+   "g": "check_iv.gd#146"
   },
   {
    "s": "check_iv.gd",
@@ -9112,7 +8587,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#149"
+   "g": "check_iv.gd#144"
   },
   {
    "s": "check_iv.gd",
@@ -9123,7 +8598,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#148"
+   "g": "check_iv.gd#143"
   },
   {
    "s": "check_iv.gd",
@@ -9134,7 +8609,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#146"
+   "g": "check_iv.gd#141"
   },
   {
    "s": "check_iv.gd",
@@ -9145,7 +8620,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#92"
+   "g": "check_iv.gd#87"
   },
   {
    "s": "check_iv.gd",
@@ -9156,7 +8631,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#90"
+   "g": "check_iv.gd#85"
   },
   {
    "s": "check_iv.gd",
@@ -9167,7 +8642,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#91"
+   "g": "check_iv.gd#86"
   },
   {
    "s": "check_iv.gd",
@@ -9178,7 +8653,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#93"
+   "g": "check_iv.gd#88"
   },
   {
    "s": "check_iv.gd",
@@ -9189,7 +8664,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#145"
+   "g": "check_iv.gd#140"
   },
   {
    "s": "check_iv.gd",
@@ -9200,7 +8675,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#151"
+   "g": "check_iv.gd#146"
   },
   {
    "s": "check_iv.gd",
@@ -9211,7 +8686,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#151"
+   "g": "check_iv.gd#146"
   },
   {
    "s": "check_iv.gd",
@@ -9222,7 +8697,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#94"
+   "g": "check_iv.gd#89"
   },
   {
    "s": "check_iv.gd",
@@ -9233,7 +8708,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#147"
+   "g": "check_iv.gd#142"
   },
   {
    "s": "check_iv.gd",
@@ -9244,7 +8719,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#94"
+   "g": "check_iv.gd#89"
   },
   {
    "s": "check_iv.gd",
@@ -9255,7 +8730,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#94"
+   "g": "check_iv.gd#89"
   },
   {
    "s": "check_iv.gd",
@@ -9266,7 +8741,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#91"
+   "g": "check_iv.gd#86"
   },
   {
    "s": "check_iv.gd",
@@ -9277,7 +8752,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iv.gd#91"
+   "g": "check_iv.gd#86"
   },
   {
    "s": "check_iv.gd",
@@ -9288,7 +8763,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#144"
+   "g": "check_iv.gd#139"
   },
   {
    "s": "check_iv.gd",
@@ -9299,7 +8774,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iv.gd#239",
+   "g": "check_iv.gd#234",
    "alt": true,
    "expr": "mk"
   },
@@ -9312,6 +8787,18 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "derived",
+   "g": "check_iv.gd#308",
+   "expr": "String"
+  },
+  {
+   "s": "check_iv.gd",
+   "fn": "_s2_the_environment",
+   "h": "scripts/",
+   "n": null,
+   "p": "+",
+   "r": "missing-file",
+   "k": "non-literal",
+   "how": "read",
    "g": "check_iv.gd#313",
    "expr": "String"
   },
@@ -9324,19 +8811,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iv.gd#318",
-   "expr": "String"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s2_the_environment",
-   "h": "scripts/",
-   "n": null,
-   "p": "+",
-   "r": "missing-file",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iv.gd#320",
+   "g": "check_iv.gd#315",
    "expr": "String"
   },
   {
@@ -9348,7 +8823,7 @@
    "r": "missing-file",
    "k": "composed",
    "how": "read",
-   "g": "check_iv.gd#318"
+   "g": "check_iv.gd#313"
   },
   {
    "s": "check_iv.gd",
@@ -9359,7 +8834,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_iv.gd#307"
+   "g": "check_iv.gd#302"
   },
   {
    "s": "check_iv.gd",
@@ -9370,7 +8845,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#332",
+   "g": "check_iv.gd#327",
    "part": "battle_scene.gd"
   },
   {
@@ -9382,7 +8857,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#332",
+   "g": "check_iv.gd#327",
    "part": "battle_scene.gd"
   },
   {
@@ -9394,7 +8869,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iv.gd#319"
+   "g": "check_iv.gd#314"
   },
   {
    "s": "check_iv.gd",
@@ -9405,7 +8880,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iv.gd#500",
+   "g": "check_iv.gd#495",
    "expr": "gone"
   },
   {
@@ -9417,7 +8892,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iv.gd#500",
+   "g": "check_iv.gd#495",
    "expr": "stands"
   },
   {
@@ -9429,7 +8904,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iv.gd#500",
+   "g": "check_iv.gd#495",
    "expr": "gone"
   },
   {
@@ -9441,7 +8916,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_iv.gd#509"
+   "g": "check_iv.gd#504"
   },
   {
    "s": "check_iv.gd",
@@ -9452,7 +8927,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_iv.gd#509"
+   "g": "check_iv.gd#504"
   },
   {
    "s": "check_iv.gd",
@@ -9463,75 +8938,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_iv.gd#509"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s5_the_index_question",
-   "h": "docs/state.md",
-   "n": "\n### ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#518"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s5_the_index_question",
-   "h": "docs/state.md",
-   "n": "\n### THE SHAPE RECON ON `CLAUDE.md`",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#517"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s6_the_population_rows",
-   "h": "docs/state.md",
-   "n": "<!-- INDEX:BEGIN (",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#556"
-  },
-  {
-   "s": "check_iv.gd",
-   "fn": "_s6_the_population_rows",
-   "h": "docs/state.md",
-   "n": "<!-- INDEX:END -->",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iv.gd#557"
-  },
-  {
-   "s": "check_iw.gd",
-   "fn": "_s01_the_names",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iw.gd#122",
-   "expr": "gone"
-  },
-  {
-   "s": "check_iw.gd",
-   "fn": "_s01_the_names",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iw.gd#123",
-   "expr": "stands"
+   "g": "check_iv.gd#504"
   },
   {
    "s": "check_iw.gd",
@@ -9559,8 +8966,8 @@
   {
    "s": "check_iw.gd",
    "fn": "_s01_the_names",
-   "h": "CLAUDE.md",
-   "n": "the Hierophant's engines (named at GK, confirmed at IW §0.1, the designer's)",
+   "h": "docs/design-rules.md",
+   "n": "Vanguard, Invoker, Hierophant confirmed [IW §0.1]",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -9576,7 +8983,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_iw.gd#166"
+   "g": "check_iw.gd#164"
   },
   {
    "s": "check_iw.gd",
@@ -9587,7 +8994,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_iw.gd#153"
+   "g": "check_iw.gd#151"
   },
   {
    "s": "check_iw.gd",
@@ -9598,7 +9005,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_iw.gd#153"
+   "g": "check_iw.gd#151"
   },
   {
    "s": "check_iw.gd",
@@ -9609,7 +9016,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_iw.gd#164"
+   "g": "check_iw.gd#162"
   },
   {
    "s": "check_iw.gd",
@@ -9620,7 +9027,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_iw.gd#165"
+   "g": "check_iw.gd#163"
   },
   {
    "s": "check_iw.gd",
@@ -9631,7 +9038,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iw.gd#135"
+   "g": "check_iw.gd#133"
   },
   {
    "s": "check_iw.gd",
@@ -9642,7 +9049,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iw.gd#134"
+   "g": "check_iw.gd#132"
   },
   {
    "s": "check_iw.gd",
@@ -9659,17 +9066,6 @@
   {
    "s": "check_iw.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A NAME THE PROJECT's OWN PROSE TOOK UP AS THE THING's NOUN HAS ALREADY PASSED THE TEST A NEW NAME WOULD HAVE TO PASS (IW §0.1, the designer's)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iw.gd#61"
-  },
-  {
-   "s": "check_iw.gd",
-   "fn": "_s0_the_rulings",
    "h": "docs/instrument-rules.md",
    "n": "A REFUSAL WITH NO WAY FORWARD IS A RULE WEARING A LOCK's CLOTHES.",
    "p": "+",
@@ -9681,13 +9077,13 @@
   {
    "s": "check_iw.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "AND A FLAG THAT CHANGES WHAT A RUN CONTAINS IS THE SIM's, UNLESS THE PLAYER CHOOSES THAT CONTENT SOMEWHERE ELSE TOO (IW §0.3, the designer's)",
+   "h": "docs/design-rules.md",
+   "n": "A name the project's own prose already uses as the thing's noun has passed.",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iw.gd#62"
+   "g": "check_iw.gd#61"
   },
   {
    "s": "check_iw.gd",
@@ -9702,6 +9098,17 @@
   },
   {
    "s": "check_iw.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "that changes what a run contains is the sim's unless the player chooses that content elsewhere",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iw.gd#62"
+  },
+  {
+   "s": "check_iw.gd",
    "fn": "_s1_the_ladder",
    "h": "DoD-archive/state-archive.md",
    "n": null,
@@ -9709,7 +9116,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iw.gd#283",
+   "g": "check_iw.gd#272",
    "expr": "ARM_NEEDLE"
   },
   {
@@ -9721,34 +9128,11 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iw.gd#284",
+   "g": "check_iw.gd#273",
    "expr": "SUPERSEDED_NEEDLE"
   },
   {
    "s": "check_iw.gd",
-   "fn": "_s1_the_ladder",
-   "h": "docs/state.md",
-   "n": "| %s | %.3f",
-   "p": "-",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_iw.gd#279"
-  },
-  {
-   "s": "check_iw.gd",
-   "fn": "_s3_the_retakes",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iw.gd#365",
-   "expr": "_flat"
-  },
-  {
-   "s": "check_iw.gd",
    "fn": "_s3_the_retakes",
    "h": "docs/state.md",
    "n": null,
@@ -9756,30 +9140,31 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_iw.gd#377",
+   "g": "check_iw.gd#362",
    "expr": "_flat"
   },
   {
    "s": "check_ix.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A MODIFIER THAT COSTS NOTHING HAS NO SEVERITY",
+   "h": "docs/design-rules.md",
+   "n": null,
    "p": "+",
-   "r": "code",
-   "k": "literal",
+   "r": "runtime",
+   "k": "non-literal",
    "how": "read",
-   "g": "check_ix.gd#66"
+   "g": "check_ix.gd#66",
+   "expr": "PARTY_RULES"
   },
   {
    "s": "check_ix.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A MODIFIER's SEVERITY IS WHAT IT COSTS THE REFERENCE PARTY's HEALTH AT A BARGAIN FIGHT's END",
+   "h": "docs/design-rules.md",
+   "n": "A modifier that costs nothing has no severity",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ix.gd#64"
+   "g": "check_ix.gd#67"
   },
   {
    "s": "check_ix.gd",
@@ -9795,19 +9180,8 @@
   {
    "s": "check_ix.gd",
    "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "THE MODIFIERS THAT COST NOTHING ARE THE WORK; THE REST ARE A SCALE, NOT A RE-CUT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ix.gd#67"
-  },
-  {
-   "s": "check_ix.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE PARTY IS PART OF THE DEFINITION AND IS WRITTEN BESIDE THE SCALE",
+   "h": "docs/design-rules.md",
+   "n": "Severity = cost to the reference party's health at a bargain fight's end",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -9828,25 +9202,13 @@
   {
    "s": "check_ix.gd",
    "fn": "_s3_the_scale",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ix.gd#291",
-   "expr": "says"
-  },
-  {
-   "s": "check_ix.gd",
-   "fn": "_s3_the_scale",
    "h": "scripts/run_sim.gd",
    "n": "var default_specs := ",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "read",
-   "g": "check_ix.gd#232"
+   "g": "check_ix.gd#231"
   },
   {
    "s": "check_ix.gd",
@@ -9857,7 +9219,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_ix.gd#330"
+   "g": "check_ix.gd#334"
   },
   {
    "s": "check_ix.gd",
@@ -9868,7 +9230,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_ix.gd#325"
+   "g": "check_ix.gd#329"
   },
   {
    "s": "check_ix.gd",
@@ -9879,7 +9241,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_ix.gd#337"
+   "g": "check_ix.gd#341"
   },
   {
    "s": "check_ix.gd",
@@ -9890,35 +9252,13 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ix.gd#336"
+   "g": "check_ix.gd#340"
   },
   {
    "s": "check_iy.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A COUNT A DOOR CAN COMPUTE BELONGS BEHIND A DOOR, NOT DELETED",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iy.gd#86"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A GRADE MAY OVERSTATE WHAT A MODIFIER COSTS. IT MAY NOT UNDERSTATE IT. THE GRADE IS THE HIGHEST COST THE PROJECT HAS MEASURED, ON ANY POPULATION",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iy.gd#85"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A GRADE's BAND MUST BE WIDER THAN THE INSTRUMENT THAT SETS IT",
+   "h": "docs/design-rules.md",
+   "n": "### A grade may overstate cost, never understate it",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -9928,13 +9268,35 @@
   {
    "s": "check_iy.gd",
    "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "A HANDLE WITH NO REACH CANNOT BE TURNED INTO A COST AT ANY VALUE",
+   "h": "docs/design-rules.md",
+   "n": "### A grade's band must be wider than its instrument",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iy.gd#89"
+   "g": "check_iy.gd#83"
+  },
+  {
+   "s": "check_iy.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "A cost inside two standard errors of none is no cost and carries no severity",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iy.gd#83"
+  },
+  {
+   "s": "check_iy.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "A count the code can compute from a table is a `figure_` function taking nothing",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iy.gd#85"
   },
   {
    "s": "check_iy.gd",
@@ -9945,40 +9307,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
+   "g": "check_iy.gd#86"
+  },
+  {
+   "s": "check_iy.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "The grade is the highest cost measured on any population",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_iy.gd#84"
+  },
+  {
+   "s": "check_iy.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "still costs nothing has no reach and leaves the deck",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
    "g": "check_iy.gd#87"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE GRADE IS THE HIGHEST COST THE PROJECT HAS MEASURED",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iy.gd#91"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "TURNING NINE HANDLES TO ONE TARGET MEASURES NINE SLOPES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iy.gd#88"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "no severity under ",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iy.gd#90"
   },
   {
    "s": "check_iy.gd",
@@ -9989,7 +9340,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iy.gd#160"
+   "g": "check_iy.gd#155"
   },
   {
    "s": "check_iy.gd",
@@ -10000,7 +9351,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iy.gd#160"
+   "g": "check_iy.gd#155"
   },
   {
    "s": "check_iy.gd",
@@ -10011,7 +9362,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_iy.gd#242",
+   "g": "check_iy.gd#237",
    "expr": "_figure_words"
   },
   {
@@ -10023,7 +9374,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iy.gd#297"
+   "g": "check_iy.gd#292"
   },
   {
    "s": "check_iy.gd",
@@ -10034,7 +9385,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iy.gd#241"
+   "g": "check_iy.gd#236"
   },
   {
    "s": "check_iy.gd",
@@ -10045,7 +9396,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iy.gd#240"
+   "g": "check_iy.gd#235"
   },
   {
    "s": "check_iy.gd",
@@ -10056,7 +9407,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iy.gd#318"
+   "g": "check_iy.gd#313"
   },
   {
    "s": "check_iy.gd",
@@ -10067,19 +9418,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_iy.gd#374"
-  },
-  {
-   "s": "check_iy.gd",
-   "fn": "_s5_the_door_and_the_bands",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iy.gd#410",
-   "expr": "says"
+   "g": "check_iy.gd#369"
   },
   {
    "s": "check_iy.gd",
@@ -10090,7 +9429,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iy.gd#381"
+   "g": "check_iy.gd#376"
   },
   {
    "s": "check_iy.gd",
@@ -10101,7 +9440,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iy.gd#382"
+   "g": "check_iy.gd#377"
   },
   {
    "s": "check_iy.gd",
@@ -10112,7 +9451,7 @@
    "r": "runtime",
    "k": "composed",
    "how": "derived",
-   "g": "check_iy.gd#384"
+   "g": "check_iy.gd#379"
   },
   {
    "s": "check_iz.gd",
@@ -10123,7 +9462,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#82"
+   "g": "check_iz.gd#69"
   },
   {
    "s": "check_iz.gd",
@@ -10134,18 +9473,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#81"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A HANDLE WORTH 0.15 POINTS PER TEN POINTS OF ITS QUANTITY CANNOT CARRY A BARGAIN",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iz.gd#77"
+   "g": "check_iz.gd#68"
   },
   {
    "s": "check_iz.gd",
@@ -10156,40 +9484,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#81"
+   "g": "check_iz.gd#68"
   },
   {
    "s": "check_iz.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "ONE THAT KEYS ON SOMETHING EVERY BUILD DOES AND STILL COSTS NOTHING HAS NO REACH, AND LEAVES THE DECK",
+   "h": "docs/design-rules.md",
+   "n": "One keyed on something every build does that still costs nothing has no reach and leaves the deck",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#76"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "THE SHARPER INSTRUMENT's REPLACES THE OTHER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iz.gd#79"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "TWO READINGS OF THE SAME POPULATION ARE TWO ESTIMATES OF ONE FACT, AND THE SHARPER INSTRUMENT's REPLACES THE OTHER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_iz.gd#75"
+   "g": "check_iz.gd#67"
   },
   {
    "s": "check_iz.gd",
@@ -10200,54 +9506,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#82"
+   "g": "check_iz.gd#69"
   },
   {
    "s": "check_iz.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "no severity under ",
+   "h": "docs/design-rules.md",
+   "n": "Two readings of ONE population: a sharper instrument's replaces the blunter",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#78"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s1_the_rereads",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iz.gd#138",
-   "expr": "said"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s1_the_rereads",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iz.gd#152",
-   "expr": "price"
-  },
-  {
-   "s": "check_iz.gd",
-   "fn": "_s2_the_placing",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_iz.gd#230",
-   "expr": "tally"
+   "g": "check_iz.gd#66"
   },
   {
    "s": "check_iz.gd",
@@ -10258,7 +9528,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#263"
+   "g": "check_iz.gd#246"
   },
   {
    "s": "check_iz.gd",
@@ -10269,7 +9539,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#263"
+   "g": "check_iz.gd#246"
   },
   {
    "s": "check_iz.gd",
@@ -10280,7 +9550,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#263"
+   "g": "check_iz.gd#246"
   },
   {
    "s": "check_iz.gd",
@@ -10291,7 +9561,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#469"
+   "g": "check_iz.gd#452"
   },
   {
    "s": "check_iz.gd",
@@ -10302,7 +9572,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#470"
+   "g": "check_iz.gd#453"
   },
   {
    "s": "check_iz.gd",
@@ -10313,7 +9583,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_iz.gd#467"
+   "g": "check_iz.gd#450"
   },
   {
    "s": "check_iz.gd",
@@ -10324,40 +9594,18 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_iz.gd#472"
+   "g": "check_iz.gd#455"
   },
   {
    "s": "check_ja.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A NEW MODIFIER NAMES THE TWO SIDES' SHARES OF ITS QUANTITY BEFORE IT IS BUILT",
+   "h": "docs/design-rules.md",
+   "n": "Before it is built, a new modifier names the two sides' shares of its quantity",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ja.gd#90"
-  },
-  {
-   "s": "check_ja.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A NEW MODIFIER NAMES THE TWO SIDES' SHARES OF ITS QUANTITY BEFORE IT IS BUILT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ja.gd#92"
-  },
-  {
-   "s": "check_ja.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ja.gd#91"
+   "g": "check_ja.gd#81"
   },
   {
    "s": "check_ja.gd",
@@ -10368,7 +9616,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ja.gd#95"
+   "g": "check_ja.gd#83"
   },
   {
    "s": "check_ja.gd",
@@ -10379,18 +9627,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ja.gd#95"
+   "g": "check_ja.gd#83"
   },
   {
    "s": "check_ja.gd",
    "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": "docs/reports/JA-shares.tsv",
+   "h": "docs/design-rules.md",
+   "n": "read off `docs/reports/JA-shares.tsv`",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ja.gd#94"
+   "g": "check_ja.gd#82"
   },
   {
    "s": "check_ja.gd",
@@ -10401,40 +9649,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_ja.gd#171"
-  },
-  {
-   "s": "check_ja.gd",
-   "fn": "_s2_fleeting",
-   "h": "docs/state.md",
-   "n": "Fleeting at 3",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ja.gd#208"
-  },
-  {
-   "s": "check_ja.gd",
-   "fn": "_s3_the_census",
-   "h": "docs/state.md",
-   "n": "THE SHARE CENSUS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ja.gd#247"
-  },
-  {
-   "s": "check_ja.gd",
-   "fn": "_s4_the_axes",
-   "h": "docs/state.md",
-   "n": "Grade 4 holds health and tempo",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ja.gd#290"
+   "g": "check_ja.gd#159"
   },
   {
    "s": "check_jb.gd",
@@ -10445,7 +9660,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jb.gd#89"
+   "g": "check_jb.gd#85"
   },
   {
    "s": "check_jb.gd",
@@ -10456,18 +9671,30 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jb.gd#89"
+   "g": "check_jb.gd#85"
   },
   {
    "s": "check_jb.gd",
    "fn": "_s1_the_two_rules",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "-",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jb.gd#121",
+   "g": "check_jb.gd#117",
+   "expr": "ip_old"
+  },
+  {
+   "s": "check_jb.gd",
+   "fn": "_s1_the_two_rules",
+   "h": "docs/design-rules.md",
+   "n": null,
+   "p": "-",
+   "r": "runtime",
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_jb.gd#117",
    "expr": "ip_head"
   },
   {
@@ -10479,7 +9706,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jb.gd#524"
+   "g": "check_jb.gd#520"
   },
   {
    "s": "check_jb.gd",
@@ -10490,63 +9717,29 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jb.gd#530"
-  },
-  {
-   "s": "check_jb.gd",
-   "fn": "_s5_the_cut",
-   "h": "DoD-archive/state-archive.md",
-   "n": "\n## ARCHIVED AT JB",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jb.gd#543"
-  },
-  {
-   "s": "check_jb.gd",
-   "fn": "_s5_the_cut",
-   "h": "DoD-archive/state-archive.md",
-   "n": "48837df",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "slice",
-   "g": "check_jb.gd#544"
+   "g": "check_jb.gd#526"
   },
   {
    "s": "check_jc.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/instrument-rules.md",
    "n": "\n",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
-   "g": "check_jc.gd#43"
+   "g": "check_jc.gd#42"
   },
   {
    "s": "check_jc.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/instrument-rules.md",
    "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_jc.gd#47"
-  },
-  {
-   "s": "check_jc.gd",
-   "fn": "_s0_the_rulings",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jc.gd#93",
-   "expr": "old"
+   "g": "check_jc.gd#46"
   },
   {
    "s": "check_jc.gd",
@@ -10557,7 +9750,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#116"
+   "g": "check_jc.gd#103"
   },
   {
    "s": "check_jc.gd",
@@ -10568,18 +9761,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#117"
+   "g": "check_jc.gd#104"
   },
   {
    "s": "check_jc.gd",
    "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "WARDEN's GAMBLE POOL",
+   "h": "docs/design-rules.md",
+   "n": "The deck is closed at twenty-five",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#124"
+   "g": "check_jc.gd#85"
   },
   {
    "s": "check_jc.gd",
@@ -10590,7 +9783,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jc.gd#152"
+   "g": "check_jc.gd#133"
   },
   {
    "s": "check_jc.gd",
@@ -10601,7 +9794,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#166",
+   "g": "check_jc.gd#147",
    "part": "battle_cast.gd"
   },
   {
@@ -10613,7 +9806,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jc.gd#252",
+   "g": "check_jc.gd#233",
    "expr": "open"
   },
   {
@@ -10625,7 +9818,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#256"
+   "g": "check_jc.gd#237"
   },
   {
    "s": "check_jc.gd",
@@ -10636,51 +9829,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jc.gd#318"
-  },
-  {
-   "s": "check_jd.gd",
-   "fn": "_block",
-   "h": "CLAUDE.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_jd.gd#83"
-  },
-  {
-   "s": "check_jd.gd",
-   "fn": "_block",
-   "h": "CLAUDE.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jd.gd#87"
+   "g": "check_jc.gd#298"
   },
   {
    "s": "check_jd.gd",
    "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "THE DIVISOR IS A PRIOR",
+   "h": "docs/design-rules.md",
+   "n": "a hero raised inside the fight",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#210"
+   "g": "check_jd.gd#196"
   },
   {
    "s": "check_jd.gd",
    "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "| kills, a companion's death counted |",
+   "h": "docs/design-rules.md",
+   "n": "passes him by; every relic adding to it reaches him",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#216"
+   "g": "check_jd.gd#195"
   },
   {
    "s": "check_jd.gd",
@@ -10691,7 +9862,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jd.gd#225"
+   "g": "check_jd.gd#210"
   },
   {
    "s": "check_jd.gd",
@@ -10702,7 +9873,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#227"
+   "g": "check_jd.gd#212"
   },
   {
    "s": "check_jd.gd",
@@ -10713,7 +9884,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jd.gd#226"
+   "g": "check_jd.gd#211"
   },
   {
    "s": "check_jd.gd",
@@ -10724,30 +9895,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jd.gd#498",
+   "g": "check_jd.gd#483",
    "part": "battle_scene.gd"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_block",
-   "h": "CLAUDE.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_je.gd#79"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_block",
-   "h": "CLAUDE.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_je.gd#83"
   },
   {
    "s": "check_je.gd",
@@ -10758,7 +9907,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#200"
+   "g": "check_je.gd#196"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "A weight gates frequency, a requirement gates relevance: do not gate twice",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_je.gd#194"
   },
   {
    "s": "check_je.gd",
@@ -10769,7 +9929,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#202"
+   "g": "check_je.gd#198"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "All three zone bosses restore; the end boss is fought whole",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_je.gd#192"
   },
   {
    "s": "check_je.gd",
@@ -10780,7 +9951,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#201"
+   "g": "check_je.gd#197"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "a hero raised inside the fight is not marked, is healed, and draws no Cairn",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_je.gd#193"
+  },
+  {
+   "s": "check_je.gd",
+   "fn": "_s0_the_rulings",
+   "h": "docs/design-rules.md",
+   "n": "passes him by; every relic adding to it reaches him",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_je.gd#191"
   },
   {
    "s": "check_je.gd",
@@ -10791,7 +9984,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#250"
+   "g": "check_je.gd#246"
   },
   {
    "s": "check_je.gd",
@@ -10802,7 +9995,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#261"
+   "g": "check_je.gd#257"
   },
   {
    "s": "check_je.gd",
@@ -10813,7 +10006,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#251"
+   "g": "check_je.gd#247"
   },
   {
    "s": "check_je.gd",
@@ -10824,7 +10017,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#261"
+   "g": "check_je.gd#257"
   },
   {
    "s": "check_je.gd",
@@ -10835,7 +10028,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_je.gd#247"
+   "g": "check_je.gd#243"
   },
   {
    "s": "check_je.gd",
@@ -10846,7 +10039,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_je.gd#248"
+   "g": "check_je.gd#244"
   },
   {
    "s": "check_je.gd",
@@ -10857,100 +10050,42 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#249"
+   "g": "check_je.gd#245"
   },
   {
    "s": "check_je.gd",
    "fn": "_s2a_the_pooled_reading",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#331",
+   "g": "check_je.gd#323",
    "expr": "SHARPER"
   },
   {
    "s": "check_je.gd",
    "fn": "_s2a_the_pooled_reading",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#332",
+   "g": "check_je.gd#324",
    "expr": "POOLED"
   },
   {
    "s": "check_je.gd",
    "fn": "_s2a_the_pooled_reading",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#328",
-   "expr": "pooled_txt"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s2a_the_pooled_reading",
-   "h": "docs/state.md",
-   "n": "+12.02 ± 1.20",
+   "h": "docs/design-rules.md",
+   "n": "where such a tie decides a grade the covariance is computed before the grade is written",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#329"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s2a_the_pooled_reading",
-   "h": "docs/state.md",
-   "n": "+12.34 ± 1.46",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_je.gd#329"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s2a_the_pooled_reading",
-   "h": "CLAUDE.md",
-   "n": "ITS ERROR TAKES THE COVARIANCE WHERE THE ARMS SHARE SEEDS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_je.gd#335"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#382",
-   "expr": "String"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_je.gd#387",
-   "expr": "at_head"
+   "g": "check_je.gd#327"
   },
   {
    "s": "check_je.gd",
@@ -10961,7 +10096,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#381",
+   "g": "check_je.gd#372",
    "expr": "String"
   },
   {
@@ -10973,7 +10108,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#388",
+   "g": "check_je.gd#375",
    "expr": "at_head"
   },
   {
@@ -10985,7 +10120,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_je.gd#376",
+   "g": "check_je.gd#367",
    "expr": "LAW_HEAD"
   },
   {
@@ -10997,7 +10132,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_je.gd#380",
+   "g": "check_je.gd#371",
    "expr": "String"
   },
   {
@@ -11009,19 +10144,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#389"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": "**`docs/instrument-rules.md`**,\n  **`docs/combat-rules.md`**",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_je.gd#384",
-   "alt": true
+   "g": "check_je.gd#376"
   },
   {
    "s": "check_je.gd",
@@ -11032,75 +10155,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_je.gd#378"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": "HERO AND ALLY ARE THE ONLY TWO WORDS, AND THAT LAW IS THE STANDARD's §4.9",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_je.gd#383"
-  },
-  {
-   "s": "check_je.gd",
-   "fn": "_s3_the_cut",
-   "h": "CLAUDE.md",
-   "n": "`docs/design-notes.md`, `docs/text-standard.html`",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_je.gd#384",
-   "alt": true
+   "g": "check_je.gd#369"
   },
   {
    "s": "check_jf.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
-   "g": "check_jf.gd#39"
+   "g": "check_jf.gd#40"
   },
   {
    "s": "check_jf.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_jf.gd#43"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s1_the_rulings",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jf.gd#128",
-   "expr": "String"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s1_the_rulings",
-   "h": "docs/state.md",
-   "n": "THEIR UPTIMES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jf.gd#126"
+   "g": "check_jf.gd#44"
   },
   {
    "s": "check_jf.gd",
@@ -11116,68 +10193,46 @@
   {
    "s": "check_jf.gd",
    "fn": "_s2_the_default",
-   "h": "CLAUDE.md",
-   "n": "A MODIFIER's SEVERITY IS WHAT IT COSTS THE REFERENCE PARTY's HEALTH",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jf.gd#170"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s2_the_default",
-   "h": "CLAUDE.md",
-   "n": "A POINT IS A PERCENT OF THE HEALTH OF A PARTY THAT OPENED WITH NO RELIC, AND THAT DEFAULT IS WRITTEN BESIDE THE SCALE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jf.gd#171"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s2_the_default",
-   "h": "CLAUDE.md",
-   "n": "And the bot wears the first crest rune it draws, row DV35",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jf.gd#176"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s2_the_default",
    "h": "scripts/run_sim.gd",
    "n": "Relics (DOD_SIM_RELICS)  armed at the draft; none by default.",
    "p": "+",
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#168"
+   "g": "check_jf.gd#139"
   },
   {
    "s": "check_jf.gd",
    "fn": "_s2_the_default",
-   "h": "CLAUDE.md",
-   "n": "a party that finds them is playing a milder deck than the one that was graded",
+   "h": "docs/design-rules.md",
+   "n": "Severity = cost to the reference party's health",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#175"
+   "g": "check_jf.gd#141"
   },
   {
    "s": "check_jf.gd",
    "fn": "_s2_the_default",
-   "h": "CLAUDE.md",
-   "n": "so a shared baseline that opens with no relic is consistent and the grades stand",
+   "h": "docs/design-rules.md",
+   "n": "percent of max health of a party that opened with NO relic",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#174"
+   "g": "check_jf.gd#142"
+  },
+  {
+   "s": "check_jf.gd",
+   "fn": "_s2_the_default",
+   "h": "docs/design-rules.md",
+   "n": "the bot wears the first crest rune it draws",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_jf.gd#145"
   },
   {
    "s": "check_jf.gd",
@@ -11188,7 +10243,7 @@
    "r": "comment",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#167"
+   "g": "check_jf.gd#138"
   },
   {
    "s": "check_jf.gd",
@@ -11199,32 +10254,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jf.gd#191",
+   "g": "check_jf.gd#158",
    "expr": "w"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s3_the_cut",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jf.gd#194",
-   "expr": "w"
-  },
-  {
-   "s": "check_jf.gd",
-   "fn": "_s3_the_cut",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jf.gd#207",
-   "expr": "String"
   },
   {
    "s": "check_jf.gd",
@@ -11235,7 +10266,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#203"
+   "g": "check_jf.gd#167"
   },
   {
    "s": "check_jf.gd",
@@ -11246,7 +10277,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#202"
+   "g": "check_jf.gd#166"
   },
   {
    "s": "check_jf.gd",
@@ -11257,7 +10288,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#203"
+   "g": "check_jf.gd#167"
   },
   {
    "s": "check_jf.gd",
@@ -11268,7 +10299,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jf.gd#255"
+   "g": "check_jf.gd#211"
   },
   {
    "s": "check_jf.gd",
@@ -11279,7 +10310,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#258",
+   "g": "check_jf.gd#214",
    "part": "battle_strike.gd"
   },
   {
@@ -11291,7 +10322,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#259",
+   "g": "check_jf.gd#215",
    "part": "battle_scene.gd"
   },
   {
@@ -11303,7 +10334,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#257",
+   "g": "check_jf.gd#213",
    "part": "battle_strike.gd"
   },
   {
@@ -11315,7 +10346,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jf.gd#254"
+   "g": "check_jf.gd#210"
   },
   {
    "s": "check_jf.gd",
@@ -11326,7 +10357,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jf.gd#307",
+   "g": "check_jf.gd#264",
    "expr": "String"
   },
   {
@@ -11338,7 +10369,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jf.gd#335",
+   "g": "check_jf.gd#284",
    "expr": "old_recon"
   },
   {
@@ -11350,7 +10381,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jf.gd#339",
+   "g": "check_jf.gd#288",
    "expr": "old_cut"
   },
   {
@@ -11362,7 +10393,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#333"
+   "g": "check_jf.gd#282"
   },
   {
    "s": "check_jf.gd",
@@ -11373,7 +10404,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#342"
+   "g": "check_jf.gd#291"
   },
   {
    "s": "check_jf.gd",
@@ -11384,7 +10415,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#341"
+   "g": "check_jf.gd#290"
   },
   {
    "s": "check_jf.gd",
@@ -11395,7 +10426,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#337"
+   "g": "check_jf.gd#286"
   },
   {
    "s": "check_jf.gd",
@@ -11406,7 +10437,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#336"
+   "g": "check_jf.gd#285"
   },
   {
    "s": "check_jf.gd",
@@ -11417,41 +10448,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jf.gd#340"
+   "g": "check_jf.gd#289"
   },
   {
    "s": "check_jg.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
-   "g": "check_jg.gd#72"
+   "g": "check_jg.gd#81"
   },
   {
    "s": "check_jg.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_jg.gd#76"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jg.gd#229",
-   "expr": "ruin"
+   "g": "check_jg.gd#85"
   },
   {
    "s": "check_jg.gd",
@@ -11462,7 +10481,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jg.gd#223",
+   "g": "check_jg.gd#227",
    "expr": "old_tie"
   },
   {
@@ -11474,7 +10493,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jg.gd#224",
+   "g": "check_jg.gd#228",
    "expr": "TIES"
   },
   {
@@ -11486,7 +10505,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#239"
+   "g": "check_jg.gd#232"
   },
   {
    "s": "check_jg.gd",
@@ -11497,154 +10516,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#237"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "derived",
-   "g": "check_jg.gd#254",
-   "expr": "fig"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "derived",
-   "g": "check_jg.gd#255",
-   "expr": "said"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jg.gd#261",
-   "expr": "FLOOR_RULE"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jg.gd#262",
-   "expr": "STOP_RULE"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "Empty Pulpit",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_jg.gd#248"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "THE CAP STAYS AT ONE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#247"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "THE CAP STAYS AT ONE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#257"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "THE POOL IS THREE PARTS INSURANCE AND ONE PART A RUNE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#245"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "THREE OF THE FOUR KEY ON A HERO BEING DOWN, AND A HERO BEING DOWN IS RARE IN A RUN THAT FINISHES",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#243"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "TITHE's READ SITE WAITS ON THE TALENT's OWN BATCH",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#258"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "Tithe's product is about %d%%, Dirge's %.2f%%",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jg.gd#265"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "WIDEN THE SLOT WHEN THE POOL IS WORTH FILLING, NOT BEFORE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#257"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "reachable at 25% uptime and 20%",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jg.gd#267"
+   "g": "check_jg.gd#230"
   },
   {
    "s": "check_jg.gd",
@@ -11655,19 +10527,8 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#260",
+   "g": "check_jg.gd#243",
    "part": "battle_strike.gd"
-  },
-  {
-   "s": "check_jg.gd",
-   "fn": "_s1_the_pool",
-   "h": "CLAUDE.md",
-   "n": "· **",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_jg.gd#248"
   },
   {
    "s": "check_jg.gd",
@@ -11678,18 +10539,18 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jg.gd#398"
+   "g": "check_jg.gd#380"
   },
   {
    "s": "check_jg.gd",
    "fn": "_s3c_the_card",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Communion %d%%",
    "p": "+",
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jg.gd#400"
+   "g": "check_jg.gd#382"
   },
   {
    "s": "check_jg.gd",
@@ -11700,7 +10561,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jg.gd#397"
+   "g": "check_jg.gd#379"
   },
   {
    "s": "check_jg.gd",
@@ -11711,7 +10572,7 @@
    "r": "code",
    "k": "literal",
    "how": "inline",
-   "g": "check_jg.gd#414"
+   "g": "check_jg.gd#396"
   },
   {
    "s": "check_jg.gd",
@@ -11722,7 +10583,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453",
+   "g": "check_jg.gd#435",
    "part": "battle.gd"
   },
   {
@@ -11734,7 +10595,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453",
+   "g": "check_jg.gd#435",
    "part": "battle.gd"
   },
   {
@@ -11746,19 +10607,19 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453",
+   "g": "check_jg.gd#435",
    "part": "battle.gd"
   },
   {
    "s": "check_jg.gd",
    "fn": "_s3e_the_writers",
-   "h": "CLAUDE.md",
-   "n": "The condition's writers are the map's: `Run.awaken`, `Run.toggle_engine` and the swaps",
+   "h": "docs/design-rules.md",
+   "n": "Its writers are the map's (`Run.awaken`, `Run.toggle_engine`, the swaps",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#459"
+   "g": "check_jg.gd#441"
   },
   {
    "s": "check_jg.gd",
@@ -11769,7 +10630,7 @@
    "r": "unresolved",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#435"
   },
   {
    "s": "check_jg.gd",
@@ -11780,7 +10641,7 @@
    "r": "unresolved",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#435"
   },
   {
    "s": "check_jg.gd",
@@ -11791,7 +10652,7 @@
    "r": "unresolved",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jg.gd#453"
+   "g": "check_jg.gd#435"
   },
   {
    "s": "check_jg.gd",
@@ -11802,7 +10663,7 @@
    "r": "runtime",
    "k": "composed",
    "how": "read",
-   "g": "check_jg.gd#515"
+   "g": "check_jg.gd#497"
   },
   {
    "s": "check_jg.gd",
@@ -11813,29 +10674,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jg.gd#656"
+   "g": "check_jg.gd#638"
   },
   {
    "s": "check_jh.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
-   "g": "check_jh.gd#67"
+   "g": "check_jh.gd#66"
   },
   {
    "s": "check_jh.gd",
    "fn": "_block",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "check_jh.gd#71"
+   "g": "check_jh.gd#70"
   },
   {
    "s": "check_jh.gd",
@@ -11846,7 +10707,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#269"
+   "g": "check_jh.gd#239"
   },
   {
    "s": "check_jh.gd",
@@ -11857,7 +10718,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#264"
+   "g": "check_jh.gd#234"
   },
   {
    "s": "check_jh.gd",
@@ -11868,7 +10729,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#236"
+   "g": "check_jh.gd#228"
   },
   {
    "s": "check_jh.gd",
@@ -11879,7 +10740,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#265"
+   "g": "check_jh.gd#235"
   },
   {
    "s": "check_jh.gd",
@@ -11890,7 +10751,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#265"
+   "g": "check_jh.gd#235"
   },
   {
    "s": "check_jh.gd",
@@ -11901,7 +10762,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#268"
+   "g": "check_jh.gd#238"
   },
   {
    "s": "check_jh.gd",
@@ -11912,7 +10773,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#266"
+   "g": "check_jh.gd#236"
   },
   {
    "s": "check_jh.gd",
@@ -11923,7 +10784,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#265"
+   "g": "check_jh.gd#235"
   },
   {
    "s": "check_jh.gd",
@@ -11934,7 +10795,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#237"
+   "g": "check_jh.gd#229"
   },
   {
    "s": "check_jh.gd",
@@ -11945,7 +10806,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jh.gd#332"
+   "g": "check_jh.gd#302"
   },
   {
    "s": "check_jh.gd",
@@ -11956,7 +10817,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jh.gd#333"
+   "g": "check_jh.gd#303"
   },
   {
    "s": "check_jh.gd",
@@ -11967,7 +10828,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#334"
+   "g": "check_jh.gd#304"
   },
   {
    "s": "check_jh.gd",
@@ -11978,7 +10839,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jh.gd#374",
+   "g": "check_jh.gd#342",
    "expr": "flag"
   },
   {
@@ -11990,7 +10851,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jh.gd#374",
+   "g": "check_jh.gd#342",
    "expr": "konst"
   },
   {
@@ -12002,7 +10863,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "composed",
-   "g": "check_jh.gd#369",
+   "g": "check_jh.gd#337",
    "expr": "flag"
   },
   {
@@ -12014,144 +10875,8 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "composed",
-   "g": "check_jh.gd#370",
+   "g": "check_jh.gd#338",
    "expr": "konst"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jh.gd#503",
-   "expr": "said"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": "%.1f%%",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jh.gd#489"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": "%d of twelve readings of falls, depth and finishes pass two errors against HEAD's struck none",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jh.gd#522",
-   "alt": true
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "CLAUDE.md",
-   "n": "(`docs/reports/JH-uptimes.tsv`)",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#485"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "CLAUDE.md",
-   "n": "2.2, 9.2 and 38.2% by zone on the first (`docs/reports/JG-uptimes",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#485"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": "THE READING THAT DECIDES IS THE FIGHT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#509"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": "none of twelve readings of falls, depth and finishes passes two errors against HEAD's struck none",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#522",
-   "alt": true
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s2_the_price",
-   "h": "docs/state.md",
-   "n": "the run is read for the record",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#509"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s3_the_ceilings",
-   "h": "DoD-archive/state-archive.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jh.gd#543",
-   "expr": "w"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s3_the_ceilings",
-   "h": "DoD-archive/state-archive.md",
-   "n": "## ARCHIVED AT JG",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#555"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s3_the_ceilings",
-   "h": "DoD-archive/state-archive.md",
-   "n": "## ARCHIVED AT JH",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#555"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s3_the_ceilings",
-   "h": "DoD-archive/state-archive.md",
-   "n": "## ARCHIVED AT JH",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#555"
   },
   {
    "s": "check_jh.gd",
@@ -12162,7 +10887,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#560"
+   "g": "check_jh.gd#486"
   },
   {
    "s": "check_jh.gd",
@@ -12173,7 +10898,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jh.gd#563"
+   "g": "check_jh.gd#489"
   },
   {
    "s": "check_jh.gd",
@@ -12184,18 +10909,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "read",
-   "g": "check_jh.gd#563"
-  },
-  {
-   "s": "check_jh.gd",
-   "fn": "_s3_the_ceilings",
-   "h": "docs/instrument-rules.md",
-   "n": "A CEILING's CONDITION READS THE ROOM PROJECTED TO THE CLOSE: THE ROOM AT THE OPEN, LESS WHAT THE BATCH EXPECTS TO WRITE, AGAINST THE BAR",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jh.gd#573"
+   "g": "check_jh.gd#489"
   },
   {
    "s": "check_jh.gd",
@@ -12206,7 +10920,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#557"
+   "g": "check_jh.gd#483"
   },
   {
    "s": "check_jh.gd",
@@ -12217,7 +10931,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#566"
+   "g": "check_jh.gd#492"
   },
   {
    "s": "check_jh.gd",
@@ -12228,29 +10942,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jh.gd#558"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_ji.gd#117"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_ji.gd#121"
+   "g": "check_jh.gd#484"
   },
   {
    "s": "check_ji.gd",
@@ -12261,7 +10953,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#310",
+   "g": "check_ji.gd#293",
    "part": "battle_scene.gd"
   },
   {
@@ -12273,7 +10965,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#420",
+   "g": "check_ji.gd#403",
    "part": "battle_warband.gd"
   },
   {
@@ -12285,7 +10977,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#494"
+   "g": "check_ji.gd#477"
   },
   {
    "s": "check_ji.gd",
@@ -12296,7 +10988,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ji.gd#533",
+   "g": "check_ji.gd#516",
    "expr": "MASTER_NEEDLE"
   },
   {
@@ -12308,19 +11000,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_ji.gd#541",
-   "expr": "String"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s1f_the_texts",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "derived",
-   "g": "check_ji.gd#574",
+   "g": "check_ji.gd#524",
    "expr": "String"
   },
   {
@@ -12332,40 +11012,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_ji.gd#538"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s1f_the_texts",
-   "h": "docs/state.md",
-   "n": "(",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ji.gd#576"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s1f_the_texts",
-   "h": "docs/state.md",
-   "n": "**The eleven**",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ji.gd#560"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s1f_the_texts",
-   "h": "docs/state.md",
-   "n": "**the line under them**",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ji.gd#561"
+   "g": "check_ji.gd#521"
   },
   {
    "s": "check_ji.gd",
@@ -12376,99 +11023,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ji.gd#537"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s3_the_before_figure",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ji.gd#626",
-   "expr": "pair"
-  },
-  {
-   "s": "check_ji.gd",
-   "fn": "_s3_the_before_figure",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_ji.gd#628",
-   "expr": "String"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_jj.gd#67"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jj.gd#71"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "derived",
-   "g": "check_jj.gd#170",
-   "expr": "CEILING_REASON"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "derived",
-   "g": "check_jj.gd#171",
-   "expr": "CEILING_RECORD"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "docs/state.md",
-   "n": "THIS FILE'S CEILING IS",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jj.gd#168"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_s1_the_ceiling",
-   "h": "docs/state.md",
-   "n": "never to split this file",
-   "p": "+",
-   "r": "unresolved",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_jj.gd#172"
+   "g": "check_ji.gd#520"
   },
   {
    "s": "check_jj.gd",
@@ -12479,7 +11034,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jj.gd#576"
+   "g": "check_jj.gd#556"
   },
   {
    "s": "check_jj.gd",
@@ -12490,7 +11045,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jj.gd#576"
+   "g": "check_jj.gd#556"
   },
   {
    "s": "check_jj.gd",
@@ -12501,7 +11056,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jj.gd#585",
+   "g": "check_jj.gd#563",
    "expr": "ANSWERED"
   },
   {
@@ -12513,19 +11068,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jj.gd#596",
+   "g": "check_jj.gd#574",
    "expr": "MASTER_NEEDLE"
-  },
-  {
-   "s": "check_jj.gd",
-   "fn": "_s6_the_record",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jj.gd#583"
   },
   {
    "s": "check_jj.gd",
@@ -12536,7 +11080,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_jj.gd#599"
+   "g": "check_jj.gd#577"
   },
   {
    "s": "check_jj.gd",
@@ -12547,7 +11091,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jj.gd#598"
+   "g": "check_jj.gd#576"
   },
   {
    "s": "check_jj.gd",
@@ -12558,7 +11102,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_jj.gd#599"
+   "g": "check_jj.gd#577"
   },
   {
    "s": "check_jj.gd",
@@ -12569,7 +11113,7 @@
    "r": "unresolved",
    "k": "literal",
    "how": "derived",
-   "g": "check_jj.gd#600"
+   "g": "check_jj.gd#578"
   },
   {
    "s": "check_jj.gd",
@@ -12580,7 +11124,7 @@
    "r": "runtime",
    "k": "format",
    "how": "derived",
-   "g": "check_jj.gd#599"
+   "g": "check_jj.gd#577"
   },
   {
    "s": "check_jj.gd",
@@ -12591,7 +11135,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jj.gd#601"
+   "g": "check_jj.gd#579"
   },
   {
    "s": "check_jk.gd",
@@ -12602,19 +11146,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#233",
+   "g": "check_jk.gd#235",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jk.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n### JJ's RULINGS OWED",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jk.gd#231"
   },
   {
    "s": "check_jk.gd",
@@ -12625,7 +11158,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jk.gd#493",
+   "g": "check_jk.gd#495",
    "part": "battle_warband.gd"
   },
   {
@@ -12637,20 +11170,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jk.gd#568",
+   "g": "check_jk.gd#570",
    "expr": "OVERRUN_RECORD"
-  },
-  {
-   "s": "check_jk.gd",
-   "fn": "_s1_overrun",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jk.gd#568",
-   "expr": "OVERRUN_TAKES"
   },
   {
    "s": "check_jk.gd",
@@ -12661,30 +11182,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "check_jk.gd#568"
-  },
-  {
-   "s": "check_jk.gd",
-   "fn": "_s3_the_reading",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jk.gd#760",
-   "expr": "fig"
-  },
-  {
-   "s": "check_jk.gd",
-   "fn": "_s5_the_texts",
-   "h": "docs/state.md",
-   "n": "a Rally %d and an Entrench %d, flat",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jk.gd#804"
+   "g": "check_jk.gd#570"
   },
   {
    "s": "check_jl.gd",
@@ -12695,31 +11193,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jl.gd#244",
+   "g": "check_jl.gd#247",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jl.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n### JK's RULINGS OWED",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jl.gd#242"
-  },
-  {
-   "s": "check_jl.gd",
-   "fn": "_s3_the_reading",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jl.gd#847",
-   "expr": "fig"
   },
   {
    "s": "check_jm.gd",
@@ -12730,66 +11205,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jm.gd#203",
+   "g": "check_jm.gd#191",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n### JL's RULINGS OWED",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jm.gd#201"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s1_the_arc",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jm.gd#401",
-   "expr": "fig"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s1_the_arc",
-   "h": "docs/state.md",
-   "n": "the tree that lands carries §0, ",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jm.gd#413"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s2_the_played",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jm.gd#429",
-   "expr": "PLAYED_RULE"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s2_the_played",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jm.gd#436",
-   "expr": "String"
   },
   {
    "s": "check_jm.gd",
@@ -12800,7 +11217,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jm.gd#545",
+   "g": "check_jm.gd#515",
    "alt": true,
    "expr": "sentence"
   },
@@ -12813,68 +11230,9 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jm.gd#545",
+   "g": "check_jm.gd#515",
    "alt": true,
    "expr": "sentence"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s5_the_texts",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jm.gd#542",
-   "alt": true,
-   "expr": "sentence"
-  },
-  {
-   "s": "check_jm.gd",
-   "fn": "_s5_the_texts",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jm.gd#542",
-   "alt": true,
-   "expr": "sentence"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_jn.gd#96"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jn.gd#100"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_boil_over",
-   "h": "docs/state.md",
-   "n": "%s damage a point of Rage, flat",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jn.gd#357"
   },
   {
    "s": "check_jn.gd",
@@ -12885,7 +11243,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jn.gd#355"
+   "g": "check_jn.gd#339"
   },
   {
    "s": "check_jn.gd",
@@ -12896,30 +11254,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jn.gd#355"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_sanctity",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jn.gd#368",
-   "expr": "WAITS"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_sanctity",
-   "h": "docs/state.md",
-   "n": "Rune of the Hierophant",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jn.gd#368"
+   "g": "check_jn.gd#339"
   },
   {
    "s": "check_jn.gd",
@@ -12930,7 +11265,7 @@
    "r": "runtime",
    "k": "composed",
    "how": "read",
-   "g": "check_jn.gd#288"
+   "g": "check_jn.gd#276"
   },
   {
    "s": "check_jn.gd",
@@ -12941,89 +11276,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jn.gd#228",
+   "g": "check_jn.gd#219",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_the_rulings",
-   "h": "DoD-archive/state-archive.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jn.gd#235",
-   "expr": "String"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n### JM's RULINGS OWED",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jn.gd#226"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_the_thinair",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jn.gd#311",
-   "expr": "String"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s0_the_thinair",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jn.gd#311",
-   "expr": "RECORDED"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s1_the_texts",
-   "h": "docs/state.md",
-   "n": "%s %.2f (%d)",
-   "p": "-",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jn.gd#554"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s1_the_texts",
-   "h": "docs/state.md",
-   "n": "%s× its own basic",
-   "p": "+",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_jn.gd#558"
-  },
-  {
-   "s": "check_jn.gd",
-   "fn": "_s2_the_arms",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jn.gd#569",
-   "expr": "fig"
   },
   {
    "s": "check_jo.gd",
@@ -13034,7 +11288,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jo.gd#240",
+   "g": "check_jo.gd#243",
    "expr": "FLOOR_HEAD"
   },
   {
@@ -13046,7 +11300,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jo.gd#241",
+   "g": "check_jo.gd#244",
    "expr": "CITES_ONLY"
   },
   {
@@ -13058,7 +11312,7 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_jo.gd#244"
+   "g": "check_jo.gd#247"
   },
   {
    "s": "check_jo.gd",
@@ -13069,7 +11323,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jo.gd#245"
+   "g": "check_jo.gd#248"
   },
   {
    "s": "check_jo.gd",
@@ -13080,31 +11334,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jo.gd#231",
+   "g": "check_jo.gd#234",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jo.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n### JN's RULINGS OWED",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jo.gd#229"
-  },
-  {
-   "s": "check_jo.gd",
-   "fn": "_s1_nothing_else",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jo.gd#432",
-   "expr": "HELD_WORDS"
   },
   {
    "s": "check_jo.gd",
@@ -13115,65 +11346,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jo.gd#300",
+   "g": "check_jo.gd#302",
    "expr": "String"
-  },
-  {
-   "s": "check_jo.gd",
-   "fn": "_s2_the_routes",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jo.gd#524",
-   "expr": "RIDE"
-  },
-  {
-   "s": "check_jp.gd",
-   "fn": "_s0_the_dials",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jp.gd#219",
-   "expr": "NOT_PULLED"
-  },
-  {
-   "s": "check_jp.gd",
-   "fn": "_s0_the_dials",
-   "h": "docs/state.md",
-   "n": "all but the Wretched Bellow",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jp.gd#224"
-  },
-  {
-   "s": "check_jp.gd",
-   "fn": "_s0_the_dials",
-   "h": "docs/state.md",
-   "n": "cooldown key",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jp.gd#224"
-  },
-  {
-   "s": "check_jp.gd",
-   "fn": "_s0_the_dials",
-   "h": "docs/state.md",
-   "n": "on nine of them",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_jp.gd#224"
   },
   {
    "s": "check_jp.gd",
@@ -13184,19 +11358,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jp.gd#154",
+   "g": "check_jp.gd#158",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jp.gd",
-   "fn": "_s0_the_rulings",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jp.gd#148"
   },
   {
    "s": "check_jp.gd",
@@ -13207,7 +11370,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jp.gd#152"
+   "g": "check_jp.gd#156"
   },
   {
    "s": "check_jp.gd",
@@ -13218,7 +11381,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jp.gd#292",
+   "g": "check_jp.gd#289",
    "expr": "String"
   },
   {
@@ -13230,7 +11393,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jp.gd#298",
+   "g": "check_jp.gd#295",
    "expr": "FLOOR_HEAD"
   },
   {
@@ -13242,7 +11405,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jp.gd#299"
+   "g": "check_jp.gd#296"
   },
   {
    "s": "check_jp.gd",
@@ -13253,7 +11416,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jp.gd#358",
+   "g": "check_jp.gd#355",
    "expr": "String"
   },
   {
@@ -13406,50 +11569,6 @@
   },
   {
    "s": "check_jr.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_jr.gd#80"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jr.gd#84"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_row",
-   "h": "docs/state.md",
-   "n": "<!-- INDEX:BEGIN",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jr.gd#94"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_row",
-   "h": "docs/state.md",
-   "n": "<!-- INDEX:END",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_jr.gd#95"
-  },
-  {
-   "s": "check_jr.gd",
    "fn": "_s0_the_record",
    "h": "DoD-archive/state-archive.md",
    "n": null,
@@ -13457,19 +11576,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_jr.gd#120",
+   "g": "check_jr.gd#91",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_s0_the_record",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jr.gd#114"
   },
   {
    "s": "check_jr.gd",
@@ -13480,19 +11588,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_jr.gd#118"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_s2_the_citations",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_jr.gd#468",
-   "expr": "_flat"
+   "g": "check_jr.gd#89"
   },
   {
    "s": "check_jr.gd",
@@ -13503,7 +11599,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_jr.gd#525",
+   "g": "check_jr.gd#436",
    "expr": "LEDGER_STALE"
   },
   {
@@ -13515,7 +11611,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_jr.gd#525",
+   "g": "check_jr.gd#436",
    "expr": "LEDGER_SAYS"
   },
   {
@@ -13527,7 +11623,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_jr.gd#529",
+   "g": "check_jr.gd#440",
    "expr": "RELICS_STALE"
   },
   {
@@ -13539,30 +11635,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "derived",
-   "g": "check_jr.gd#529",
+   "g": "check_jr.gd#440",
    "expr": "RELICS_SAYS"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_s3_the_index",
-   "h": "docs/state.md",
-   "n": "\n## ",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jr.gd#516"
-  },
-  {
-   "s": "check_jr.gd",
-   "fn": "_s3_the_index",
-   "h": "docs/state.md",
-   "n": "\n### ",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_jr.gd#516"
   },
   {
    "s": "check_jr.gd",
@@ -13573,7 +11647,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jr.gd#521",
+   "g": "check_jr.gd#432",
    "part": "battle.gd"
   },
   {
@@ -13585,29 +11659,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_jr.gd#527"
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
-   "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_js.gd#124"
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_js.gd#128"
+   "g": "check_jr.gd#438"
   },
   {
    "s": "check_js.gd",
@@ -13618,19 +11670,8 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_js.gd#196",
+   "g": "check_js.gd#183",
    "expr": "ANSWERED"
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_s0_the_record",
-   "h": "docs/state.md",
-   "n": "\n",
-   "p": "-",
-   "r": "runtime",
-   "k": "composed",
-   "how": "read",
-   "g": "check_js.gd#190"
   },
   {
    "s": "check_js.gd",
@@ -13641,7 +11682,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_js.gd#194"
+   "g": "check_js.gd#181"
   },
   {
    "s": "check_js.gd",
@@ -13652,7 +11693,7 @@
    "r": "missing-file",
    "k": "format",
    "how": "read",
-   "g": "check_js.gd#441"
+   "g": "check_js.gd#403"
   },
   {
    "s": "check_js.gd",
@@ -13663,7 +11704,7 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_js.gd#442",
+   "g": "check_js.gd#404",
    "alt": true
   },
   {
@@ -13675,43 +11716,8 @@
    "r": "missing-file",
    "k": "literal",
    "how": "read",
-   "g": "check_js.gd#442",
+   "g": "check_js.gd#404",
    "alt": true
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_s1_the_zone",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "-",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_js.gd#311",
-   "expr": "String"
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_s2_the_six",
-   "h": "docs/state.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_js.gd#585",
-   "expr": "RECORD_SAYS"
-  },
-  {
-   "s": "check_js.gd",
-   "fn": "_s2_the_six",
-   "h": "docs/state.md",
-   "n": "%s %d",
-   "p": "-",
-   "r": "runtime",
-   "k": "format",
-   "how": "read",
-   "g": "check_js.gd#594"
   },
   {
    "s": "check_jx.gd",
@@ -13973,87 +11979,52 @@
   {
    "s": "check_ke.gd",
    "fn": "_s5_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ke.gd#336",
+   "g": "check_ke.gd#335",
    "expr": "BLOCK_HEAD"
   },
   {
    "s": "check_ke.gd",
    "fn": "_s5_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ke.gd#337"
+   "g": "check_ke.gd#336"
   },
   {
    "s": "check_kf.gd",
-   "fn": "_s3_record",
-   "h": "CLAUDE.md",
-   "n": null,
+   "fn": "_rule_block",
+   "h": "docs/design-rules.md",
+   "n": "\n",
    "p": "+",
    "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_kf.gd#335",
-   "expr": "ZONE_BLOCK"
+   "k": "composed",
+   "how": "param",
+   "g": "check_kf.gd#341"
   },
   {
    "s": "check_kf.gd",
-   "fn": "_s3_record",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "check_kf.gd#339",
-   "expr": "CHIP_WORDS"
-  },
-  {
-   "s": "check_kf.gd",
-   "fn": "_s3_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "fn": "_rule_block",
+   "h": "docs/design-rules.md",
+   "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
-   "how": "read",
-   "g": "check_kf.gd#336"
-  },
-  {
-   "s": "check_kf.gd",
-   "fn": "_s3_record",
-   "h": "CLAUDE.md",
-   "n": "Drowned Barrow",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_kf.gd#338"
-  },
-  {
-   "s": "check_kf.gd",
-   "fn": "_s3_record",
-   "h": "CLAUDE.md",
-   "n": "Frozen Plains",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_kf.gd#338"
+   "how": "param",
+   "g": "check_kf.gd#344"
   },
   {
    "s": "check_kg.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
@@ -14065,8 +12036,8 @@
   {
    "s": "check_kg.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n#",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14076,7 +12047,7 @@
   {
    "s": "check_kg.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Drowned Thane",
    "p": "+",
    "r": "code",
@@ -14087,7 +12058,7 @@
   {
    "s": "check_kg.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Peat Witch",
    "p": "+",
    "r": "code",
@@ -14098,7 +12069,7 @@
   {
    "s": "check_kg.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Rimeclad Warlord",
    "p": "+",
    "r": "code",
@@ -14109,7 +12080,7 @@
   {
    "s": "check_kh.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
@@ -14121,8 +12092,8 @@
   {
    "s": "check_kh.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14132,7 +12103,7 @@
   {
    "s": "check_kh.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Antlered Huntmaster",
    "p": "+",
    "r": "code",
@@ -14143,7 +12114,7 @@
   {
    "s": "check_kh.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "Grove Tender",
    "p": "+",
    "r": "code",
@@ -14154,8 +12125,8 @@
   {
    "s": "check_kh.gd",
    "fn": "_s4_record",
-   "h": "CLAUDE.md",
-   "n": "THE ORCS STAND IN THE SCARLANDS",
+   "h": "docs/design-rules.md",
+   "n": "Orc kinds, the Wolfrider and the Ash Hurler stand in the Scarlands alone",
    "p": "+",
    "r": "code",
    "k": "loop-list",
@@ -14249,28 +12220,6 @@
   {
    "s": "check_kj.gd",
    "fn": "_s4_record",
-   "h": "docs/state.md",
-   "n": "BUILT AT KJ FROM THE DESIGNER",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kj.gd#582"
-  },
-  {
-   "s": "check_kj.gd",
-   "fn": "_s4_record",
-   "h": "docs/state.md",
-   "n": "THE ENEMY TIERS AND THE RECIPES' COMBOS — RULED, NOT BUILT",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kj.gd#582"
-  },
-  {
-   "s": "check_kj.gd",
-   "fn": "_s4_record",
    "h": "scripts/battle.gd",
    "n": "const KJ_COMBOS",
    "p": "+",
@@ -14333,7 +12282,7 @@
    "r": "code",
    "k": "literal",
    "how": "slice",
-   "g": "check_kr.gd#253",
+   "g": "check_kr.gd#251",
    "part": "battle_scene.gd"
   },
   {
@@ -14345,54 +12294,54 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kr.gd#252",
+   "g": "check_kr.gd#250",
    "part": "battle_scene.gd"
   },
   {
    "s": "check_kr.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_kr.gd#318",
+   "g": "check_kr.gd#316",
    "expr": "BLOCK_HEAD"
   },
   {
    "s": "check_kr.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kr.gd#319"
+   "g": "check_kr.gd#317"
   },
   {
    "s": "check_ks.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_ks.gd#366",
+   "g": "check_ks.gd#364",
    "expr": "BLOCK_HEAD"
   },
   {
    "s": "check_ks.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ks.gd#367"
+   "g": "check_ks.gd#365"
   },
   {
    "s": "check_kt.gd",
@@ -14403,7 +12352,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_kt.gd#212",
+   "g": "check_kt.gd#210",
    "expr": "LAPSE_CALL"
   },
   {
@@ -14415,7 +12364,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_kt.gd#216",
+   "g": "check_kt.gd#214",
    "expr": "LAPSE_CALL"
   },
   {
@@ -14427,7 +12376,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#214",
+   "g": "check_kt.gd#212",
    "part": "battle_scene.gd"
   },
   {
@@ -14439,7 +12388,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#213",
+   "g": "check_kt.gd#211",
    "part": "battle_scene.gd"
   },
   {
@@ -14451,37 +12400,48 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#215",
+   "g": "check_kt.gd#213",
    "part": "battle_scene.gd"
   },
   {
    "s": "check_kt.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_kt.gd#303",
+   "g": "check_kt.gd#301",
    "expr": "BLOCK_HEAD"
   },
   {
    "s": "check_kt.gd",
    "fn": "_s7_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kt.gd#304"
+   "g": "check_kt.gd#302"
   },
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#414"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14491,35 +12451,24 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "h": "docs/state.md",
+   "n": "\n- **Conjunctions** — ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ku.gd#413"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "### Conjunctions: two afflictions on one body make a third [",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_ku.gd#409"
-  },
-  {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
-   "h": "docs/state.md",
-   "n": "### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ku.gd#413"
-  },
-  {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
-   "h": "docs/state.md",
-   "n": "- **Seize** — Chilled + Cripple: the target loses its turn.",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ku.gd#413"
   },
   {
    "s": "check_ku.gd",
@@ -14601,6 +12550,17 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "Five ship",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#411"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
    "h": "docs/master.html",
    "n": "One is in the game",
    "p": "-",
@@ -14612,8 +12572,8 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "Reckoning is the fifth, built at KZ",
+   "h": "docs/design-rules.md",
+   "n": "Reckoning (Ruin + Stunned)",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14623,21 +12583,21 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "CLAUDE.md",
+   "h": "docs/state.md",
+   "n": "Seize (Chill+Cripple: lose next turn",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#415"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
+   "h": "docs/design-rules.md",
    "n": "Seize (Chilled + Cripple)",
    "p": "+",
    "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ku.gd#411"
-  },
-  {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "Seize, Marrowfire, Contagion and Reckoning are",
-   "p": "-",
-   "r": "absent",
    "k": "literal",
    "how": "derived",
    "g": "check_ku.gd#411"
@@ -14687,17 +12647,6 @@
    "g": "check_ku.gd#404"
   },
   {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
-   "h": "CLAUDE.md",
-   "n": "that ship",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ku.gd#411"
-  },
-  {
    "s": "check_kv.gd",
    "fn": "_s3_place",
    "h": "scripts/map_screen.gd",
@@ -14733,8 +12682,8 @@
   {
    "s": "check_kv.gd",
    "fn": "_s5_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14744,8 +12693,8 @@
   {
    "s": "check_kv.gd",
    "fn": "_s5_record",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "h": "docs/design-rules.md",
+   "n": "### Draft label names a card's conjunction [",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14777,21 +12726,10 @@
   {
    "s": "check_kv.gd",
    "fn": "_s5_record",
-   "h": "CLAUDE.md",
-   "n": "The draft label naming a card's conjunction is built",
+   "h": "docs/design-rules.md",
+   "n": "Every draft card that feeds a conjunction shows its recipe (`Classes.conjunction_lines`)",
    "p": "+",
    "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_kv.gd#514"
-  },
-  {
-   "s": "check_kv.gd",
-   "fn": "_s5_record",
-   "h": "CLAUDE.md",
-   "n": "card's conjunction ships with the second and third — RULED, NOT BUILT",
-   "p": "-",
-   "r": "absent",
    "k": "literal",
    "how": "derived",
    "g": "check_kv.gd#514"
@@ -14845,46 +12783,13 @@
   {
    "s": "check_kw.gd",
    "fn": "_s5_the_record",
-   "h": "docs/state.md",
-   "n": "A COPIED FROSTBIND IS REFUSED, NOT ROUTED — RULED, NOT BUILT",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kw.gd#218"
-  },
-  {
-   "s": "check_kw.gd",
-   "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "a copied Frostbind is still carried as a chip with no partner",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kw.gd#216"
-  },
-  {
-   "s": "check_kw.gd",
-   "fn": "_s5_the_record",
-   "h": "CLAUDE.md",
-   "n": "its binding is laid with the carry held off",
+   "h": "docs/design-rules.md",
+   "n": "Frostbind's binding are laid with the carry held off (`battle._carry_withheld`)",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_kw.gd#216"
-  },
-  {
-   "s": "check_kw.gd",
-   "fn": "_s5_the_record",
-   "h": "docs/state.md",
-   "n": "its last item, the copied Frostbind's refusal, is built",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kw.gd#218"
   },
   {
    "s": "check_kx.gd",
@@ -14936,8 +12841,19 @@
   {
    "s": "check_kx.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#479"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -14947,35 +12863,24 @@
   {
    "s": "check_kx.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "h": "docs/state.md",
+   "n": "\n- **Conjunctions** — ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kx.gd#478"
+  },
+  {
+   "s": "check_kx.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "### Conjunctions: two afflictions on one body make a third [",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_kx.gd#474"
-  },
-  {
-   "s": "check_kx.gd",
-   "fn": "_s8_record",
-   "h": "docs/state.md",
-   "n": "### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kx.gd#478"
-  },
-  {
-   "s": "check_kx.gd",
-   "fn": "_s8_record",
-   "h": "docs/state.md",
-   "n": "**Sunder + Burn, pending the design pass**",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kx.gd#478"
   },
   {
    "s": "check_kx.gd",
@@ -14992,12 +12897,12 @@
    "s": "check_kx.gd",
    "fn": "_s8_record",
    "h": "docs/state.md",
-   "n": "MARROWFIRE BUILT AT KX",
+   "n": "Marrowfire (Sunder+Burn: Sunder deepens a step each maker turn",
    "p": "+",
    "r": "code",
    "k": "literal",
-   "how": "read",
-   "g": "check_kx.gd#478"
+   "how": "derived",
+   "g": "check_kx.gd#480"
   },
   {
    "s": "check_kx.gd",
@@ -15082,8 +12987,19 @@
   {
    "s": "check_ky.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#531"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -15093,8 +13009,19 @@
   {
    "s": "check_ky.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "h": "docs/state.md",
+   "n": "\n- **Conjunctions** — ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ky.gd#530"
+  },
+  {
+   "s": "check_ky.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "### Conjunctions: two afflictions on one body make a third [",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -15116,23 +13043,12 @@
    "s": "check_ky.gd",
    "fn": "_s8_record",
    "h": "docs/state.md",
-   "n": "Contagion and Reckoning are designed",
-   "p": "-",
-   "r": "absent",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ky.gd#530"
-  },
-  {
-   "s": "check_ky.gd",
-   "fn": "_s8_record",
-   "h": "docs/state.md",
-   "n": "FOXGLOVE BUILT AT KY",
+   "n": "Foxglove (Poison+Mocked: Poison +1 stack each maker turn",
    "p": "+",
    "r": "code",
    "k": "literal",
-   "how": "read",
-   "g": "check_ky.gd#530"
+   "how": "derived",
+   "g": "check_ky.gd#532"
   },
   {
    "s": "check_ky.gd",
@@ -15316,8 +13232,19 @@
   {
    "s": "check_kz.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "\n## ",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#555"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -15327,13 +13254,35 @@
   {
    "s": "check_kz.gd",
    "fn": "_s8_record",
-   "h": "CLAUDE.md",
-   "n": "## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD",
+   "h": "docs/state.md",
+   "n": "\n- **Conjunctions** — ",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#554"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "### Conjunctions: two afflictions on one body make a third [",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "check_kz.gd#547"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/design-rules.md",
+   "n": "### What a conjunction does as it forms goes through the status door [",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#549"
   },
   {
    "s": "check_kz.gd",
@@ -15361,34 +13310,24 @@
    "s": "check_kz.gd",
    "fn": "_s8_record",
    "h": "docs/state.md",
-   "n": "RECKONING BUILT AT KZ",
+   "n": "Reckoning (Ruin+Stunned: primes the Ruin",
    "p": "+",
    "r": "code",
    "k": "literal",
-   "how": "read",
-   "g": "check_kz.gd#552"
+   "how": "derived",
+   "g": "check_kz.gd#556"
   },
   {
-   "s": "check_lb.gd",
-   "fn": "_block",
+   "s": "check_la.gd",
+   "fn": "_s5_the_texts",
    "h": "docs/state.md",
-   "n": "\n",
-   "p": "+",
+   "n": null,
+   "p": "-",
    "r": "runtime",
-   "k": "composed",
-   "how": "param",
-   "g": "check_lb.gd#61"
-  },
-  {
-   "s": "check_lb.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_lb.gd#65"
+   "k": "non-literal",
+   "how": "read",
+   "g": "check_la.gd#394",
+   "expr": "n"
   },
   {
    "s": "check_lb.gd",
@@ -15399,7 +13338,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lb.gd#79",
+   "g": "check_lb.gd#71",
    "part": "battle.gd"
   },
   {
@@ -15411,7 +13350,29 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_lb.gd#76"
+   "g": "check_lb.gd#68"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_bullet",
+   "h": "docs/state.md",
+   "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_lb.gd#64"
+  },
+  {
+   "s": "check_lb.gd",
+   "fn": "_bullet",
+   "h": "docs/state.md",
+   "n": "\n- **",
+   "p": "+",
+   "r": "runtime",
+   "k": "composed",
+   "how": "param",
+   "g": "check_lb.gd#61"
   },
   {
    "s": "check_lb.gd",
@@ -15422,30 +13383,30 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "check_lb.gd#546",
+   "g": "check_lb.gd#541",
    "expr": "row"
   },
   {
    "s": "check_lc.gd",
-   "fn": "_block",
+   "fn": "_bullet",
    "h": "docs/state.md",
    "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_lc.gd#68"
+  },
+  {
+   "s": "check_lc.gd",
+   "fn": "_bullet",
+   "h": "docs/state.md",
+   "n": "\n- **",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
    "g": "check_lc.gd#65"
-  },
-  {
-   "s": "check_lc.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_lc.gd#69"
   },
   {
    "s": "check_lc.gd",
@@ -15456,7 +13417,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lc.gd#233",
+   "g": "check_lc.gd#225",
    "part": "battle_end.gd"
   },
   {
@@ -15468,7 +13429,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lc.gd#450"
+   "g": "check_lc.gd#442"
   },
   {
    "s": "check_lc.gd",
@@ -15479,7 +13440,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lc.gd#450"
+   "g": "check_lc.gd#442"
   },
   {
    "s": "check_lc.gd",
@@ -15490,29 +13451,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lc.gd#450"
+   "g": "check_lc.gd#442"
   },
   {
    "s": "check_ld.gd",
-   "fn": "_block",
+   "fn": "_bullet",
    "h": "docs/state.md",
    "n": "\n",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "param",
+   "g": "check_ld.gd#71"
+  },
+  {
+   "s": "check_ld.gd",
+   "fn": "_bullet",
+   "h": "docs/state.md",
+   "n": "\n- **",
    "p": "+",
    "r": "runtime",
    "k": "composed",
    "how": "param",
    "g": "check_ld.gd#68"
-  },
-  {
-   "s": "check_ld.gd",
-   "fn": "_block",
-   "h": "docs/state.md",
-   "n": "\n#",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "param",
-   "g": "check_ld.gd#72"
   },
   {
    "s": "check_ld.gd",
@@ -15523,7 +13484,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_ld.gd#168"
+   "g": "check_ld.gd#160"
   },
   {
    "s": "check_lf.gd",
@@ -19517,17 +17478,6 @@
   {
    "s": "test_batch_ba.gd",
    "fn": "_contagion_reserved",
-   "h": "CLAUDE.md",
-   "n": "CONTAGION",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_ba.gd#140"
-  },
-  {
-   "s": "test_batch_ba.gd",
-   "fn": "_contagion_reserved",
    "h": "scripts/battle.gd",
    "n": "Creeping Death: the rot crawls",
    "p": "-",
@@ -19561,6 +17511,17 @@
   {
    "s": "test_batch_ba.gd",
    "fn": "_contagion_reserved",
+   "h": "docs/design-rules.md",
+   "n": "The contagion space is reserved",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_ba.gd#140"
+  },
+  {
+   "s": "test_batch_ba.gd",
+   "fn": "_contagion_reserved",
    "h": "scripts/battle.gd",
    "n": "ep_h.epidemic",
    "p": "-",
@@ -19572,7 +17533,7 @@
   {
    "s": "test_batch_ba.gd",
    "fn": "_contagion_reserved",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "self-propagating",
    "p": "+",
    "r": "code",
@@ -19726,7 +17687,7 @@
   {
    "s": "test_batch_ba.gd",
    "fn": "_exclusive_pairs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "plague_bearer/deadfall",
    "p": "-",
    "r": "absent",
@@ -19737,7 +17698,7 @@
   {
    "s": "test_batch_ba.gd",
    "fn": "_exclusive_pairs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "virulence/slow_acting",
    "p": "-",
    "r": "absent",
@@ -20113,7 +18074,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#430"
+   "g": "test_batch_bb.gd#429"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20135,7 +18096,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#433"
+   "g": "test_batch_bb.gd#431"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20146,7 +18107,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#435"
+   "g": "test_batch_bb.gd#433"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20157,7 +18118,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#439"
+   "g": "test_batch_bb.gd#437"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20169,17 +18130,6 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bb.gd#416"
-  },
-  {
-   "s": "test_batch_bb.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "DO NOT ADD A BATCH BLOCK TO THIS FILE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bb.gd#431"
   },
   {
    "s": "test_batch_bb.gd",
@@ -20267,7 +18217,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bb.gd#430"
+   "g": "test_batch_bb.gd#429"
   },
   {
    "s": "test_batch_bb.gd",
@@ -24452,8 +22402,8 @@
   {
    "s": "test_batch_bn.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "## STANDING REFERENCE — THE DIFFICULTY LADDER AND THE END BOSS",
+   "h": "docs/design-rules.md",
+   "n": "### The difficulty ladder [",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -24565,8 +22515,8 @@
   {
    "s": "test_batch_bn.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "THE ONLY THING ON",
+   "h": "docs/design-rules.md",
+   "n": "| 1 | Wanderer | x0.50 |",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -24576,19 +22526,8 @@
   {
    "s": "test_batch_bn.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "rung 1 Wanderer x0.50",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bn.gd#279"
-  },
-  {
-   "s": "test_batch_bn.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "the present balance BYTE FOR BYTE",
+   "h": "docs/design-rules.md",
+   "n": "| 2 | Warden | x1.00 | present balance byte for byte",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -24818,7 +22757,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#685"
+   "g": "test_batch_bo.gd#681"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24829,7 +22768,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#687"
+   "g": "test_batch_bo.gd#683"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24840,12 +22779,12 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bo.gd#691"
+   "g": "test_batch_bo.gd#687"
   },
   {
    "s": "test_batch_bo.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "ABILITY_SLOTS_BY_BOSS",
    "p": "+",
    "r": "code",
@@ -24853,17 +22792,6 @@
    "how": "read",
    "g": "test_batch_bo.gd#679",
    "alt": true
-  },
-  {
-   "s": "test_batch_bo.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "CLASS-WIDE TRANCHE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bo.gd#681"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24879,21 +22807,10 @@
   {
    "s": "test_batch_bo.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "PAID IN FULL",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bo.gd#682"
-  },
-  {
-   "s": "test_batch_bo.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "SEVEN",
    "p": "+",
-   "r": "code",
+   "r": "alt-sibling",
    "k": "literal",
    "how": "read",
    "g": "test_batch_bo.gd#679",
@@ -24914,17 +22831,6 @@
   {
    "s": "test_batch_bo.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "TRANCHES 2 AND 3 ARE BOTH PAID",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bo.gd#683"
-  },
-  {
-   "s": "test_batch_bo.gd",
-   "fn": "_docs",
    "h": "docs/master.html",
    "n": "The Ability Draft",
    "p": "+",
@@ -24933,17 +22839,6 @@
    "how": "read",
    "g": "test_batch_bo.gd#670",
    "alt": true
-  },
-  {
-   "s": "test_batch_bo.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "WARRIOR POOLS WERE OWED AND ARE PAID",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bo.gd#680"
   },
   {
    "s": "test_batch_bo.gd",
@@ -24970,7 +22865,7 @@
   {
    "s": "test_batch_bo.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "cap at 7",
    "p": "+",
    "r": "alt-sibling",
@@ -25332,18 +23227,6 @@
   {
    "s": "test_batch_bp.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": null,
-   "p": "+",
-   "r": "runtime",
-   "k": "non-literal",
-   "how": "read",
-   "g": "test_batch_bp.gd#547",
-   "expr": "String"
-  },
-  {
-   "s": "test_batch_bp.gd",
-   "fn": "_docs",
    "h": "docs/master.html",
    "n": null,
    "p": "+",
@@ -25352,6 +23235,17 @@
    "how": "read",
    "g": "test_batch_bp.gd#545",
    "expr": "String"
+  },
+  {
+   "s": "test_batch_bp.gd",
+   "fn": "_docs",
+   "h": "docs/design-rules.md",
+   "n": "### The arriving-stance principle [",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bp.gd#549"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25400,13 +23294,13 @@
   {
    "s": "test_batch_bp.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "ARRIVING",
+   "h": "docs/master.html",
+   "n": "From Aggressive",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#550"
+   "g": "test_batch_bp.gd#547"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25418,17 +23312,6 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bp.gd#548"
-  },
-  {
-   "s": "test_batch_bp.gd",
-   "fn": "_docs",
-   "h": "docs/master.html",
-   "n": "From Aggressive",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bp.gd#549"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25439,7 +23322,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#548"
+   "g": "test_batch_bp.gd#547"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25461,31 +23344,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bp.gd#552"
-  },
-  {
-   "s": "test_batch_bp.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "stance-GATED",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bp.gd#551",
-   "alt": true
-  },
-  {
-   "s": "test_batch_bp.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "stance-gated",
-   "p": "+",
-   "r": "alt-sibling",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bp.gd#551",
-   "alt": true
+   "g": "test_batch_bp.gd#550"
   },
   {
    "s": "test_batch_bp.gd",
@@ -25581,24 +23440,13 @@
   {
    "s": "test_batch_bq.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "CLASS_DRAFT_POOLS",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
    "g": "test_batch_bq.gd#619"
-  },
-  {
-   "s": "test_batch_bq.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "DO NOT ADD A BATCH BLOCK TO THIS FILE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bq.gd#620"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25742,13 +23590,24 @@
   {
    "s": "test_batch_bq.gd",
    "fn": "_weaker_half",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**",
    "p": "-",
    "r": "absent",
    "k": "literal",
    "how": "read",
    "g": "test_batch_bq.gd#103"
+  },
+  {
+   "s": "test_batch_bq.gd",
+   "fn": "_weaker_half",
+   "h": "docs/design-rules.md",
+   "n": "The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bq.gd#102"
   },
   {
    "s": "test_batch_bq.gd",
@@ -25761,17 +23620,6 @@
    "how": "read",
    "g": "test_batch_bq.gd#119",
    "part": "battle_cast.gd"
-  },
-  {
-   "s": "test_batch_bq.gd",
-   "fn": "_weaker_half",
-   "h": "CLAUDE.md",
-   "n": "~~WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL~~ — RETIRED AT HD §1",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bq.gd#102"
   },
   {
    "s": "test_batch_br.gd",
@@ -25854,19 +23702,8 @@
   {
    "s": "test_batch_br.gd",
    "fn": "_docs",
-   "h": "data/glossary.json",
-   "n": "ALL FOUR CLASSES HAVE THEM",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_br.gd#694"
-  },
-  {
-   "s": "test_batch_br.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "DO NOT ADD A BATCH BLOCK TO THIS FILE",
+   "h": "docs/design-rules.md",
+   "n": "A class's three lineage shelves and class-wide shelf are ONE pool",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -25876,13 +23713,13 @@
   {
    "s": "test_batch_br.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "EVERY CLASS-WIDE CARD IS AN ORDINARY CARD OF ITS CLASS'S ONE POOL",
+   "h": "data/glossary.json",
+   "n": "ALL FOUR CLASSES HAVE THEM",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#697"
+   "g": "test_batch_br.gd#694"
   },
   {
    "s": "test_batch_br.gd",
@@ -25898,24 +23735,13 @@
   {
    "s": "test_batch_br.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "THE CLASS-WIDE TRANCHE IS PAID IN FULL",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_br.gd#705"
-  },
-  {
-   "s": "test_batch_br.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "THE ONE-IN-FOUR CLASS SEAM DRAWS A REAL ENTRY FOR",
    "p": "-",
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_br.gd#698"
+   "g": "test_batch_br.gd#697"
   },
   {
    "s": "test_batch_br.gd",
@@ -26342,13 +24168,24 @@
   {
    "s": "test_batch_br.gd",
    "fn": "_weaker_half",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "**WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL**",
    "p": "-",
    "r": "absent",
    "k": "literal",
    "how": "read",
    "g": "test_batch_br.gd#118"
+  },
+  {
+   "s": "test_batch_br.gd",
+   "fn": "_weaker_half",
+   "h": "docs/design-rules.md",
+   "n": "The rule \"weaker than spec abilities and unconditional\" is RETIRED (HD §1)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_br.gd#117"
   },
   {
    "s": "test_batch_br.gd",
@@ -26409,17 +24246,6 @@
    "how": "read",
    "g": "test_batch_br.gd#164",
    "part": "battle_specials_warrior.gd"
-  },
-  {
-   "s": "test_batch_br.gd",
-   "fn": "_weaker_half",
-   "h": "CLAUDE.md",
-   "n": "~~WEAKER THAN SPEC ABILITIES AND UNCONDITIONAL~~ — RETIRED AT HD §1",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_br.gd#117"
   },
   {
    "s": "test_batch_bs.gd",
@@ -26697,8 +24523,8 @@
   {
    "s": "test_batch_bs.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "## STANDING REFERENCE — THE UNCAPPED-METER GOVERNOR TABLE",
+   "h": "docs/design-rules.md",
+   "n": "### Uncapped-meter governor table [",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -26831,17 +24657,6 @@
   {
    "s": "test_batch_bs.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "TABLE THAT IS A CEILING RATHER THAN A COST",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bs.gd#165"
-  },
-  {
-   "s": "test_batch_bs.gd",
-   "fn": "_docs",
    "h": "docs/master.html",
    "n": "TWO clauses",
    "p": "+",
@@ -26853,7 +24668,7 @@
   {
    "s": "test_batch_bs.gd",
    "fn": "_docs",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": "`_overburn_drain` (uncapped cost)",
    "p": "-",
    "r": "absent",
@@ -26871,6 +24686,28 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bs.gd#141"
+  },
+  {
+   "s": "test_batch_bs.gd",
+   "fn": "_docs",
+   "h": "docs/design-rules.md",
+   "n": "to +40%; no drain |",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bs.gd#165"
+  },
+  {
+   "s": "test_batch_bs.gd",
+   "fn": "_docs",
+   "h": "docs/design-rules.md",
+   "n": "| Overburn field total (burn turns) | flat cap:",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bs.gd#165"
   },
   {
    "s": "test_batch_bs.gd",
@@ -27936,7 +25773,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#590"
+   "g": "test_batch_bx.gd#589"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27947,7 +25784,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#592"
+   "g": "test_batch_bx.gd#591"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27958,18 +25795,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bx.gd#596"
-  },
-  {
-   "s": "test_batch_bx.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "DO NOT ADD A BATCH BLOCK TO THIS FILE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bx.gd#587"
+   "g": "test_batch_bx.gd#595"
   },
   {
    "s": "test_batch_bx.gd",
@@ -27981,6 +25807,17 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bx.gd#568"
+  },
+  {
+   "s": "test_batch_bx.gd",
+   "fn": "_docs",
+   "h": "docs/design-rules.md",
+   "n": "`draft_refused` is the per-hero, per-run no-return ledger",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "test_batch_bx.gd#587"
   },
   {
    "s": "test_batch_bx.gd",
@@ -28005,17 +25842,6 @@
    "how": "derived",
    "g": "test_batch_bx.gd#575",
    "alt": true
-  },
-  {
-   "s": "test_batch_bx.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "draft_refused",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_bx.gd#588"
   },
   {
    "s": "test_batch_bx.gd",
@@ -28237,8 +26063,8 @@
   {
    "s": "test_batch_bx.gd",
    "fn": "_retired_word",
-   "h": "CLAUDE.md",
-   "n": "\"PARTY\" IS RETIRED FROM PLAYER-FACING TEXT",
+   "h": "docs/design-rules.md",
+   "n": "\"Party\" is retired from player-facing text",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -28790,7 +26616,7 @@
   {
    "s": "test_batch_cd.gd",
    "fn": "_target",
-   "h": "CLAUDE.md",
+   "h": "docs/design-rules.md",
    "n": null,
    "p": "+",
    "r": "runtime",
@@ -28802,8 +26628,8 @@
   {
    "s": "test_batch_cd.gd",
    "fn": "_target",
-   "h": "CLAUDE.md",
-   "n": "\n## STANDING",
+   "h": "docs/design-rules.md",
+   "n": "\n### ",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -28910,7 +26736,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#248"
+   "g": "test_batch_ce.gd#246"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28921,7 +26747,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#250"
+   "g": "test_batch_ce.gd#248"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28932,18 +26758,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#254"
-  },
-  {
-   "s": "test_batch_ce.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "ALL FOUR ARE COMPLETE",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_ce.gd#237"
+   "g": "test_batch_ce.gd#252"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28954,7 +26769,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#236"
+   "g": "test_batch_ce.gd#235"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28965,7 +26780,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#239"
+   "g": "test_batch_ce.gd#237"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28976,7 +26791,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#243"
+   "g": "test_batch_ce.gd#241"
   },
   {
    "s": "test_batch_ce.gd",
@@ -28998,7 +26813,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#244"
+   "g": "test_batch_ce.gd#242"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29009,7 +26824,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#244"
+   "g": "test_batch_ce.gd#242"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29031,7 +26846,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#242"
+   "g": "test_batch_ce.gd#240"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29042,7 +26857,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#242"
+   "g": "test_batch_ce.gd#240"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29053,18 +26868,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#235"
-  },
-  {
-   "s": "test_batch_ce.gd",
-   "fn": "_docs",
-   "h": "CLAUDE.md",
-   "n": "THE CLERIC SECOND",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "test_batch_ce.gd#237"
+   "g": "test_batch_ce.gd#234"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29075,7 +26879,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#244"
+   "g": "test_batch_ce.gd#242"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29086,7 +26890,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#241"
+   "g": "test_batch_ce.gd#239"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29120,7 +26924,7 @@
    "r": "narrow",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ce.gd#607"
+   "g": "test_batch_ce.gd#605"
   },
   {
    "s": "test_batch_ce.gd",
@@ -29131,7 +26935,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "test_batch_ce.gd#608",
+   "g": "test_batch_ce.gd#606",
    "part": "battle.gd"
   },
   {
@@ -29143,7 +26947,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_ce.gd#604",
+   "g": "test_batch_ce.gd#602",
    "part": "battle.gd"
   },
   {

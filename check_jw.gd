@@ -1,7 +1,7 @@
 # BATCH JW — THE DROWNED BARROW: A FOURTH ZONE, ITS BOSS AND TWO KINDS; A BODY NO PICK MAY REACH; AND `advance_zone` ASKS FIRST.
 #
-#   §0   THE RECORD: JV's rulings stand archived, not owed; the standing value (every boss fight has a strategy of its own) stands
-#        in `CLAUDE.md`, and every zone boss `Run.ZONE_DEFS` names is built to it or named there as owed
+#   §0   THE RECORD: JV's rulings stand archived; the standing value (every boss fight has a strategy of its own) stands
+#        in `docs/design-rules.md`, and every zone boss `Run.ZONE_DEFS` names is built to it (a row of its table) or named there as owed
 #   §1   THE ZONE: the Drowned Barrow is a zone of the order with one roster of its own (since JX any zone stands at any stage, the
 #        designer's ruling; JW made it slot 2's second candidate); the roster is the kinds every roster holds (the travelling
 #        core until KF §2, the Hollow Crown alone since), JU's four (moved, in no other roster), the Barrow's three and, since
@@ -57,9 +57,8 @@ const KINDS := ["rotfiend", "fen_lurker"]
 # BATCH KG §1 — the Barrow's own elite and mender (the designer's (a)), in roster 6 alone.
 const OWN_SINCE := ["drowned_thane", "peat_witch"]
 const BACKDROPS := ["scripts/battle.gd", "scripts/map_screen.gd", "scripts/event_screen.gd"]
-const STATE := "res://docs/state.md"
 const ARCHIVE := "res://DoD-archive/state-archive.md"
-const CLAUDE := "res://CLAUDE.md"
+const RULES := "res://docs/design-rules.md"
 const CENSUS := "res://docs/reports/JW-picks.tsv"
 # BATCH KJ — the census classes the rework's three sites by its own classes: the guard that takes a blow (`_kj_guard_for`) a pick
 # on the door; the warband standing (`_kj_standing`) a pick too, as the Vigil's is, for The Rite heals and Alpha Dazes through it;
@@ -68,12 +67,13 @@ const CENSUS := "res://docs/reports/JW-picks.tsv"
 const PICK_FILES := ["scripts/battle.gd", "scripts/run_sim.gd"]
 const PICK_CLASSES := ["P", "C", "S", "R", "SELF"]
 # §0's needles, each read in its file with its line breaks flattened.
-const VALUE_HEAD := "## STANDING DESIGN RULE — EVERY BOSS FIGHT HAS A STRATEGY SPECIFIC TO IT"
+const VALUE_HEAD := "### Every boss fight has a strategy specific to it"
 # BATCH KT — the third needle was the owed marker, held on the last boss owed; KT built the Hollow Crown, so no bullet carries
 # the marker, and the needle holds the rule that places a boss authored later — the half of the value a new zone meets.
-const VALUE_NEEDLES := ["EACH BOSS FIGHT ASKS THE PARTY ONE QUESTION OF ITS OWN", "A PURE DAMAGE CHECK",
-	"A BOSS AUTHORED FROM NOW ON IS AUTHORED TO IT"]
-const OWED_LIVE := "\n### JV's RULINGS OWED"
+# Re-pointed to `docs/design-rules.md` (the old `CLAUDE.md` is archived): the rule's words there; the Bone Shepherd's check is
+# *pure damage*; each built boss is a row of the block's table.
+const VALUE_NEEDLES := ["Each boss fight asks the party one question of its own", "pure damage",
+	"A boss authored from now on names its strategy"]
 const OWED_STRUCK := "\n### ~~JV's RULINGS OWED~~"
 const SEATS := ["berserker", "cryomancer", "inquisitor", "beastmaster"]
 
@@ -107,15 +107,14 @@ func _initialize() -> void:
 # ── §0 — THE RECORD ────────────────────────────────────────────────────────
 func _s0_the_record() -> void:
 	print("\n§0 — JV's rulings stand archived; the standing value stands where a gate reaches it")
-	var state := preload("res://battle_source.gd").get_file_as_string(STATE)
 	var arch := preload("res://battle_source.gd").get_file_as_string(ARCHIVE)
-	print("    JV's RULINGS OWED in the open queue: %s; struck in the archive: %s" % [str(state.contains(OWED_LIVE)), str(arch.contains(OWED_STRUCK))])
-	ok(state.length() > 1000 and not state.contains(OWED_LIVE), "§0: JV's RULINGS OWED is still in the open queue")
+	print("    JV's RULINGS OWED struck in the archive: %s" % str(arch.contains(OWED_STRUCK)))
 	ok(arch.contains(OWED_STRUCK), "§0: the archive does not hold JV's RULINGS OWED struck")
-	var cm := preload("res://battle_source.gd").get_file_as_string(CLAUDE)
+	var cm := preload("res://battle_source.gd").get_file_as_string(RULES)
 	var at := cm.find("\n" + VALUE_HEAD)
-	var end := cm.find("\n## ", at + 4) if at >= 0 else -1
-	var block := _flat(cm.substr(at, end - at)) if at >= 0 and end > at else ""
+	var end := cm.find("\n#", at + 4) if at >= 0 else -1
+	var raw_block := cm.substr(at, end - at) if at >= 0 and end > at else ""
+	var block := _flat(raw_block)
 	var missing: Array = VALUE_NEEDLES.filter(func(n): return not block.contains(String(n)))
 	print("    the standing value's block: %d chars; its needles %d of %d" % [block.length(), VALUE_NEEDLES.size() - missing.size(), VALUE_NEEDLES.size()])
 	ok(block.length() > 500 and missing.is_empty(), "§0: CLAUDE.md's standing value block is gone or lost its words: %s" % str(missing))
@@ -126,17 +125,18 @@ func _s0_the_record() -> void:
 		bosses.append(String(_run.ZONE_DEFS[z]["boss"]))
 	# AND THE END BOSS: a boss fight the ruling did not name, placed under the marker by JW's reading.
 	bosses.append(String(_run.END_BOSS_KIND))
-	# BUILT OR OWED, READ BY BULLET: each built boss in a bullet that says it is built to the value (and carries no owed marker),
-	# every other in a bullet that carries the marker — a name anywhere else in the block (its reasoning) places nothing.
+	# BUILT OR OWED, READ BY ROW: each built boss opens a row of the block's table (and carries no owed marker), every other
+	# stands in a line that carries the marker — a name anywhere else in the block (its reasoning) places nothing.
 	var built_text := ""
 	var owed_text := ""
-	for bullet in block.split(" - **"):
-		if String(bullet).contains("BUILT TO IT") and not String(bullet).contains("RULED, NOT BUILT"):
-			built_text += String(bullet).to_upper()
-		if String(bullet).contains("RULED, NOT BUILT"):
-			owed_text += String(bullet).to_upper()
+	for line in raw_block.split("\n"):
+		var row := String(line)
+		if row.begins_with("| ") and not row.begins_with("| Boss") and not row.contains("RULED, NOT BUILT"):
+			built_text += row.get_slice("|", 1).to_upper() + "\n"
+		if row.contains("RULED, NOT BUILT"):
+			owed_text += row.to_upper()
 	for b in bosses:
-		var name := String(Enemies._load().get(b, {}).get("unit_name", b))
+		var name := String(Enemies._load().get(b, {}).get("unit_name", b)).trim_prefix("The ")
 		if BUILT_BOSSES.has(b):
 			if not built_text.contains(name.to_upper()):
 				unplaced.append("%s (built, not named as built)" % name)
@@ -144,9 +144,6 @@ func _s0_the_record() -> void:
 			unplaced.append("%s (not in a bullet marked RULED, NOT BUILT)" % name)
 	print("    bosses read (every zone's and the end boss): %d; placed: %d" % [bosses.size(), bosses.size() - unplaced.size()])
 	ok(bosses.size() >= 5 and unplaced.is_empty(), "§0: a zone boss is neither built to the standing value nor named there as owed: %s" % str(unplaced))
-	var where := state.substr(0, state.find("\n## THE OPEN QUEUE"))
-	ok(not state.contains("FOUND AT JS's advance_zone (its gate owed)"), "§0: the latent shapes' row still says advance_zone's gate is owed")
-	ok(where.contains("Lane A"), "§0: the state's WHERE names no lane")
 
 
 # ── §1 — THE ZONE ──────────────────────────────────────────────────────────

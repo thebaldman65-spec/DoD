@@ -5,30 +5,24 @@ IT POINTS AT, OPENED WHEN A BATCH CHANGES HOW A FIGHT RESOLVES.** It holds the s
 the fight's own machinery — the damage door and the attribution frame, the status door and what a
 status carries, the crit roll, a multi-hit's charges, the collections a loop walks and the enemy's
 declared turn — **and no rule that is also about a card, a rune, an engine, a talent, the ladder or
-the run.** Those stayed in `CLAUDE.md`, where a batch that never opens this file still meets them.
+the run.** Those are in `docs/design-rules.md`.
 
 **THE SEAM IS WHAT A RULE IS ABOUT (SET AT GR §2, RULED BY THE DESIGNER).** EF and FF split
 `CLAUDE.md` by what a rule BINDS and sent the instrument rules to `docs/instrument-rules.md`; that
 test kept every rule about the game in the required read, and FF measured that it had no third seam
 of its kind. This file is the subject seam FU §1 named. **Its tiebreak is the old one's surviving half:
-a rule that belongs to two subjects stays in `CLAUDE.md`.** A rule about how a batch verifies itself
+a rule that belongs to two subjects stays in `docs/design-rules.md`.** A rule about how a batch verifies itself
 is in `docs/instrument-rules.md`, whatever it is about.
 
 The two halves were asserted to rejoin byte for byte against the pre-split `CLAUDE.md`, beside a
 heading partition, before either was trusted — **never by comparing sizes** — and the proof is in
 `docs/reports/GR.md` §4. **Every block below was byte-identical to what stood in `CLAUDE.md` when it moved**, and stands in
-the order it stood there; later batches have edited them here, and `CLAUDE.md` indexes each by heading.
+the order it stood there; later batches have edited them here.
 
 **WHEN A RULE MOVES BACK OR ACROSS, THE PIN MOVES WITH IT IN THE SAME BATCH.** None of the nine
 carried a pin when it moved — measured against the pin manifest and a sweep of every suite and gate
 before a byte moved. `build_pin_manifest.py`, `check_ec`, `check_ea` §3 and `check_fr` §2 treat this
-file as a rule file, so a pin written against it is inside the instruments' territory, and `check_ff`
-§5 asserts that every heading here has one row in `CLAUDE.md`'s index and that no rule stands in
-both files.
-
-**IT TAKES NO CEILING** — JY's ruling 14, accepted at JZ: the file is read only when a batch changes how a fight resolves. EE's
-method for one is in `docs/reports/GR.md` §5. **Do not state this file's live size
-in this file.**
+file as a rule file, so a pin written against it is inside the instruments' territory, and `check_ff` asserts that no rule stands both here and in `CLAUDE.md`.
 
 ---
 

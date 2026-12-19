@@ -1662,8 +1662,9 @@ func _s7_elevation() -> void:
 	ok(c_at > 0 and c_win.contains("BINDING OATH swears him a stack") and stale.search(c_win) == null,
 		"§7: the comment above Elevation's definition still speaks the threshold as a number")
 	# THE RULE, WHERE A FUTURE SESSION READS IT.
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.length() > 100000 and cm.contains("CARD TEXT AND COMMENTS DO NOT NAME A MAGNITUDE A CONSTANT HOLDS"),
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("### Card text and comments do not name a magnitude another constant holds")
+			and cm.contains("Elevation's *gains 2 stacks* = `ELEVATION_STACKS`"),
 		"§7: CLAUDE.md does not carry the standing rule the ruling set")
 
 

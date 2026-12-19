@@ -17,7 +17,7 @@
 #   §3e  THIN BLOOD'S PRICE IS CHARGED: his Poison deals nothing at the tick — laid by `_apply_poison`, by the
 #        barb itself and by Explosive Shot — while without the rune, or with Trapper merely owned, it bites, and a
 #        Poison laid with no tick given still deals the legacy figure.
-#   §5   The record: the rite's rank confirmed in `CLAUDE.md`, the crest's roll scope there, and the process rule in
+#   §5   The record: the rite's rank in `docs/design-rules.md`, the crest's roll scope there, and the process rule in
 #        `docs/ways-of-working.md`.
 #   §9   The player's files are as this gate found them.
 #
@@ -686,9 +686,9 @@ func _s3e_thin_blood() -> void:
 
 func _s5_the_record() -> void:
 	print("\n§5 — the rulings recorded where they are read")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.contains("RANKED BY ITS CHILL, CONFIRMED"), "§5: CLAUDE.md does not record the rite's rank as confirmed")
-	ok(cm.contains("NEVER IN A HERO'S OWN PICK OF THREE"), "§5: CLAUDE.md does not record that a hero's own pick holds no crest rune")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	ok(cm.contains("ranked and thawed by the chill"), "§5: CLAUDE.md does not record the rite's rank as confirmed")
+	ok(cm.contains("never in a hero's own pick of three"), "§5: CLAUDE.md does not record that a hero's own pick holds no crest rune")
 	var ww := preload("res://battle_source.gd").get_file_as_string("res://docs/ways-of-working.md")
 	ok(ww.contains("EVERY RULING LANDS IN THE NEXT BRIEF"), "§5: docs/ways-of-working.md does not hold the rule that every ruling reaches a brief")
 

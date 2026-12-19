@@ -1,12 +1,10 @@
 # BATCH IT — THE STRIKE, THE FIGURES NAMED, THE POSITIONAL FAMILY, AND THE INDEX's STAMPS.
 #
-#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the strip's test as its rule's operative half, and the strip as
-#        prevention (CLAUDE.md's working agreement); a figure named for what it is (CLAUDE.md's text standard); and the
-#        three instrument rules — the window and the pick, the alarm's fenced structure, the latent defect's armed gate —
-#        each a block of docs/instrument-rules.md with its row, and standing in no other rule file.
-#   §1   THE STRIKE FROM CLAUDE.md: the fifty-four items struck from IS's census of it stay struck, each block reads whole
-#        across its cut, and each item's record stands where its row names it — a strike whose record is gone is a
-#        deletion.
+#   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: the strip's test as its rule's operative half (CLAUDE.md's working
+#        rules); a figure named for what it is (docs/design-rules.md); and the three instrument rules — the window and the
+#        pick, the alarm's fenced structure, the latent defect's armed gate — each a block of docs/instrument-rules.md, and
+#        standing in no other rule file.
+#   §1   (retired at the docs cleanup, 18 Dec: it policed the strike from the old CLAUDE.md, now archived whole)
 #   §2   THE FIGURES NAMED: every text figure a check_ij §3 pin held whose literal IT named — the figure the text states
 #        against the value of the constant that now decides it, and the line that decides it reading that constant — and
 #        every constant IT named is declared once and read where a fight decides it, and its declaration's comment names
@@ -14,11 +12,9 @@
 #   §3   THE POSITIONAL FAMILY: the kept census parses whole — every row its tree, every MISS a disposition, every
 #        repaired target saying so in its source — and the window helpers are proved on synthetic input: a window cut by
 #        its subject ends inside it, and a fixed window that runs past it is told apart.
-#   §5   THE INDEX's STAMPS: every entry of docs/state.md's index carries the stamp of the block it names, so a batch that
-#        amends a block amends its row in the same batch; the rule stands inside the index's fence.
+#   §5   (retired at the docs cleanup, 18 Dec, with docs/state.md's index and its stamps)
 #
-# **WHAT THIS GATE CANNOT SEE, SAID FIRST.** §5's stamp proves a row was touched when its block changed, not that its words
-# were re-read: a batch can re-stamp a row it never read. §2 holds the figures IT moved; the figures check_ij §3 still pins
+# **WHAT THIS GATE CANNOT SEE, SAID FIRST.** §2 holds the figures IT moved; the figures check_ij §3 still pins
 # are check_ij's. §2c reads a constant's own declaration line; a comment at a read site that restates the figure is a
 # census's to find (IT's report, §2), not this gate's.
 #
@@ -41,10 +37,8 @@ func _initialize() -> void:
 	var t0 := Time.get_ticks_msec()
 	print("BATCH IT — THE STRIKE, THE FIGURES NAMED, THE POSITIONAL FAMILY, AND THE INDEX's STAMPS")
 	_s0_the_rulings()
-	_s1_the_strike()
 	_s2_the_figures_named()
 	_s3_the_positional_family()
-	_s5_the_index_stamps()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_g.report(self)
 
@@ -53,17 +47,6 @@ func _doc(path: String) -> String:
 	if not _docs.has(path):
 		_docs[path] = preload("res://battle_source.gd").get_file_as_string("res://" + path)
 	return _docs[path]
-
-
-# A record read as prose: an HTML file's tags out, emphasis and code ticks out, whitespace collapsed.
-func _plain(path: String) -> String:
-	var key := "plain:" + path
-	if not _docs.has(key):
-		var s := preload("res://battle_source.gd").get_file_as_string("res://" + path)
-		if path.ends_with(".html"):
-			s = RegEx.create_from_string("<[^>]+>").sub(s, "", true)
-		_docs[key] = _flat(s.replace("*", "").replace("`", ""))
-	return _docs[key]
 
 
 func _flat(s: String) -> String:
@@ -84,238 +67,38 @@ const RULE_HEADS := [
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
+	# Re-pointed at the docs cleanup (18 Dec): the working rule lives in the new `CLAUDE.md`'s working rules, the figure rules
+	# in `docs/design-rules.md`. Retired with the old file: the strip's record (prevention, not repair; IS §6's 140) and the
+	# instrument rules' rows in the old CLAUDE.md's index.
 	var cm := _doc("CLAUDE.md")
+	var dr := _doc("docs/design-rules.md")
 	var ir := _doc("docs/instrument-rules.md")
-	# §0.2 — the strip's test and its record, in the working agreement's bullet that rules master.html.
-	var wa := cm.find("## Working agreement")
-	var wa_end := cm.find("\n## ", wa + 5)
-	var bullet := cm.find("SAYS WHAT THE GAME IS. A CLAUSE ABOUT WHAT IT WAS", wa)
-	ok(wa >= 0 and wa_end > wa and bullet > wa and bullet < wa_end,
+	# §0.2 — the strip's test, in the working rules' master.html bullet.
+	var bullet := cm.find("- **`docs/master.html` shows only what is in the game**")
+	var bullet_end := cm.find("\n- ", bullet + 5)
+	ok(bullet >= 0 and bullet_end > bullet,
 		"§0.2: the working agreement's master.html bullet is not found — the rulings below have no subject")
-	for n in ["THE RULE's OPERATIVE HALF", "never *is this a rationale*", "THE STRIP WAS PREVENTION, NOT REPAIR",
-			"**140 in plain present-tense prose**", "the structural answer\n      is a figure behind a door"]:
+	for n in ["The test is *is this re-read*", "never *is this a rationale*"]:
 		var at := cm.find(n)
-		ok(cm.count(n) == 1 and at > bullet and at < wa_end,
+		ok(cm.count(n) == 1 and at > bullet and at < bullet_end,
 			"§0.2: CLAUDE.md does not say '%s' once, inside the working agreement's master.html bullet" % n.replace("\n", " "))
-	# §2a — a figure named for what it is, inside the text standard's figure bullet.
-	var fig := cm.find("A FIGURE THE CODE HOLDS IS READ, NEVER RETYPED")
-	for n in ["ONE CONSTANT ONLY IF A RE-TUNE WOULD MOVE BOTH", "CONSTANTS THAT HAPPEN TO BE EQUAL", "**The test is\n    a re-tune**",
+	# §2a — a figure named for what it is, beside the rule that a figure the code holds is read.
+	var fig := dr.find("### A figure the code holds is read, never retyped")
+	for n in ["one constant only if a re-tune would move both", "The test is a re-tune",
 			"a figure stated there with no door reds"]:
-		var at := cm.find(n)
-		ok(cm.count(n) == 1 and fig > 0 and at > fig and at < wa_end,
+		var at := dr.find(n)
+		ok(dr.count(n) == 1 and fig > 0 and at > fig,
 			"§2a: CLAUDE.md does not say '%s' once, beside the rule that a figure the code holds is read" % n.replace("\n", " "))
-	# The three instrument rules: a block each in the reference, its row in CLAUDE.md's index, the block in no other file.
+	# The three instrument rules: a block each in the reference, and the block in no other rule file.
 	for r in RULE_HEADS:
 		var head := String(r[0])
 		var blk_head := "## STANDING RULE — " + head
-		var row := "| " + head + " |"
 		ok(ir.count(blk_head) == 1, "§0: the instrument rules do not hold '%s' once" % head)
-		ok(cm.count(row) == 1 and not cm.contains(blk_head), "§0: CLAUDE.md's index has no row for '%s', or holds its block" % head)
+		ok(not cm.contains(blk_head) and not dr.contains(blk_head), "§0: a rule file other than the instrument rules holds the block '%s'" % head)
 		var at := ir.find(blk_head)
 		# A block runs to the next `## ` heading, or to the file's end when it is the last one.
 		var blk := Gate.subject(ir, at, "\n## ") if ir.find("\n## ", at + 1) > at else (ir.substr(at) if at >= 0 else "")
 		ok(blk.begins_with(blk_head) and blk.contains(String(r[1])), "§0: the block '%s' does not carry its statement" % head)
-
-
-# ── §1 — THE STRIKE FROM CLAUDE.md ──────────────────────────────────────────
-# [item, kind, [[the file its record stands in, a phrase of the record]], a phrase of the struck text, the join its cut
-# left]. The struck phrase is absent; the join stands once, so the block reads whole across the cut; the record stands.
-# BATCH JH §3 — A BLOCK THAT LEFT `CLAUDE.md` WHOLE FOR THE ARCHIVE TAKES ITS JOIN WITH IT: items 9 and 12 read whole there.
-const LEFT_WHOLE := {9: "DoD-archive/state-archive.md", 12: "DoD-archive/state-archive.md"}
-const STRIKE := [
-	[0, "HIST", [["docs/reports/IJ.md", "THE FOUR CLOSED BLOCKS, EACH STRUCK TO ONE LINE"]],
-		"II's four were struck so at IJ, each report read first (IJ's report, §",
-		" stood and never a new file.\n\n**A RULING RECORDED BEFORE"],
-	[1, "HIST", [["docs/reports/EF.md", "NOTHING WAS REWRITTEN, AND THE PROOF IS BYTE-FOR-BYTE"]],
-		"stood here, the two halves were asserted to re-concatenate byte for by",
-		"s a split taken in a hurry.\n- **WHEN A NEW RULE IS WRITT"],
-	[2, "HIST", [["docs/reports/GR.md", "THE REJOIN, PROVED"], ["docs/reports/GR.md", "second script"]],
-		"here, and the two halves rejoin byte for byte against the pre-split fi",
-		"in `docs/reports/GR.md` §1.\n- **THE INDEX HAZARD ABOVE B"],
-	[5, "MEAS", [["docs/reports/HN.md", "393.67"], ["docs/reports/HN.md", "474.65"], ["docs/reports/HY.md", "HU's floor"]],
-		"80.99 = 474.65, stated as 470. HV priced the fifth at 510 on HU's floo",
-		"vation is one nobody trusts.\n  · **THIS WAS THE CEILING'"],
-	[7, "HIST", [["docs/reports/FF.md", "RE-DERIVE THE CEILING PER HALF"], ["docs/reports/FF.md", "OVERTURN THE ONE-WAY TIEBREAK"]],
-		"FIRST** — the ceiling above is this file's own, off this file's own po",
-		"he tiebreak\n    keeps both. The classification and\n    i"],
-	[9, "HIST", [["DoD-archive/changelog-archive.html", "THE TALENT AUDIT CORRECTIONS"], ["DoD-archive/changelog-archive.html", "wd_hold_line"], ["DoD-archive/changelog-archive.html", "sm_deep_thrust"], ["DoD-archive/changelog-archive.html", "cr_rime"]],
-		"brief — `wd_hold_line` (the undying window, 1/2→2/3). The Pivot chip's",
-		"came to hold both at once.\n\n- **A STUN COSTS ONE TURN, W"],
-	[11, "MEAS", [["docs/reports/DA.md", "0.81"], ["docs/reports/DA.md", "2.60"], ["docs/reports/DA.md", "4.24"]],
-		"- **THE THRESHOLD ALONE IS WORTH ROUGHLY A TRIPLING OF RELEASES** — 0.",
-		"e.\n  Measured, not assumed.\n- **THE SUITES WERE PAID AT "],
-	[12, "HIST", [["docs/reports/DM.md", "FOUR PROSE COPIES OF ONE CLAUSE"]],
-		"is refused to a companion twice over, so *ally* was never available to",
-		" and only a suite\n  noticed.\n- **THE SUITE THAT NOTICED W"],
-	[14, "MEAS", [["docs/reports/CY.md", "31%"], ["docs/reports/CY.md", "1.6"]],
-		"At CY Blood Frenzy reached 31% of its band and Faith 1.6 of the 5 a re",
-		"ure taken\n  the same way.**\n\n**THE BUFF IS NOT FREE AND "],
-	[16, "HIST", [["docs/reports/GE.md", "NO PERMANENT LAYER IS SPEC-SPECIFIC"]],
-		"talents until GE §2, which FX's one tree had already made impossible.",
-		"he tree has no spec to know.\n- **If it sets the run up — "],
-	[17, "HIST", [["docs/reports/EN.md", "STOPPED, AND NOTHING WAS REMOVED"]],
-		"**EN WAS ASKED TO REMOVE IT AND STOPPED, WHICH IS WHAT ITS OWN BRIEF I",
-		"through with nothing.**\n\nThe chain is four links and "],
-	[18, "HIST", [["docs/reports/HL.md", "DRAFTING FIREBALL ALSO GRANTED RAZOR ICE"]],
-		"Until HL one pick could hand over a rune and a card — the designer's *",
-		"and nobody authored that.\n  Class selection still slots "],
-	[19, "HIST", [["docs/reports/IT-claude-strike.md", "Recorded in full before a line of code, on the brief's instruction."]],
-		"Recorded in full before a line of code, on the brief's instruction.",
-		"K BUILT, CLAUSE BY CLAUSE.**\nIt supersedes the class-cor"],
-	[20, "HIST", [["docs/reports/GS.md", "ENGINE_BOUND"], ["docs/reports/GS.md", "not zeroed"], ["docs/reports/GM.md", "ENGINE_BOUND"]],
-		"builder took them out when the engine was dropped. GS §1 took every ca",
-		"ING HOLDS BY CONSTRUCTION.**\n  **A LINEAGE CARD THE DOOR"],
-	[21, "MEAS", [["docs/reports/IL.md", "IT STAYS 13"]],
-		"as the source of every live status he lays (IJ's ruling 9), and it sta",
-		" carries his steps a fight. **A rate is re-read when wha"],
-	[23, "HIST", [["docs/reports/HJ.md", "lineage's SHELF"], ["docs/reports/HJ.md", "boss pool"]],
-		"and boss pool from AU §5 until the draft pools merged;",
-		"HJ §3, ruled by the designer; the NAME is HJ's proposal, the\n  des"],
-	[24, "HIST", [["docs/reports/ED.md", "THE TWO STALE NAMES"]],
-		"the report-header claim.",
-		"ch AN, with their features).\n\n## STANDING RULE — THE REA"],
-	[26, "HIST", [["docs/reports/ER.md", "STALE BY TEN THOUSAND LINES"], ["docs/reports/GB.md", "a line-number citation is dropped rather than re-numbered"]],
-		"(EQ found it, ER corrected it, and they had drifted again by GB, which",
-		"LE BY TEN\n  THOUSAND LINES** — the table's\n  CONTENT was r"],
-	[27, "HIST", [["docs/reports/FU.md", "regenerates 22"]],
-		"AND FT's ECONOMY WAS WRONG, SO THIS ROW NO LONGER SAYS THE BAR IS TIGH",
-		"GHT AND THE CAP A LONG\n  ONE**: Mana starts at\n  100 and ca"],
-	[28, "HIST", [["DoD-archive/changelog-archive.html", "30 of the 66 damaging abilities never state their damage"]],
-		"CK the sheet held the only copy, which is exactly why the draft card h",
-		"CE. That shared path is the point.**\n- **THE DRAFT CARD IS AN AR"],
-	[29, "MEAS", [["DoD-archive/changelog-archive.html", "193"], ["DoD-archive/changelog-archive.html", "207 resolvable"]],
-		"strings (over 207 resolvable abilities), **17 are wider than the 258px",
-		"o be fixed, fix the layout.\n- CJ's 44-character ceiling is"],
-	[33, "HIST", [["docs/reports/DO.md", "Five nodes were already named after live abilities"]],
-		"Five nodes were already named after live abilities before DO and",
-		"rd is a trap in a new place.\n· **WHAT THE MOVE COSTS, RE"],
-	[34, "MEAS", [["docs/reports/FC.md", "6 detonations into 16"]],
-		"payoff survives — over 60 marks it still turns 6 detonations into **16",
-		"or a later batch to re-tune.\n- **AND THE FLAG IS SET ONL"],
-	[35, "MEAS", [["docs/reports/EO.md", "5.7"], ["docs/reports/EO.md", "7.8"], ["docs/reports/EO.md", "9.2"], ["docs/reports/EO.md", "73%"]],
-		"untalented, n=30 a rung: a rung-1 trash fight ran 5.7 rounds against r",
-		"of pressure an item is for. **MEASURE THIS ON ROUNDS, NO"],
-	[40, "MEAS", [["docs/reports/FN.md", "TWO OF THE EIGHT ARE UNREACHABLE"]],
-		"share of each spec's reachable loadouts that satisfied them: 69–86% fo",
-		" moves with the slot ladder.\n\n- **A CONDITIONED RUNE PAY"],
-	[41, "MEAS", [["docs/reports/FD.md", "265"], ["docs/reports/FD.md", "127"], ["docs/reports/FD.md", "twice"]],
-		"queued before either is answered share a name in 265 of 400 trials**,",
-		"ready owns is offered again.\n- **THE INSTRUMENT THAT COU"],
-	[43, "HIST", [["docs/reports/FE.md", "bm_candidates"], ["docs/reports/FE.md", "different fault"]],
-		"**FE DROVE THE TWO QUEUES FD REPORTED AND BOTH OF FD'S ROWS WERE WRONG",
-		"o not merely decline it.**\n\n- **THE IDIOM'S POPULATION I"],
-	[44, "HIST", [["docs/reports/GF.md", "REPRODUCED, AS A REAL QUIT, ON BOTH BRANCHES"]],
-		"nothing, so a quit on an elite's or a mini-boss's bargain, inside any",
-		"> resumed run is placed.**\n\n- **THE STEP STAYS AT THE CL"],
-	[45, "HIST", [["docs/reports/GH.md", "NO SAVE VERSION"]],
-		"- **IT MOVED NO SAVE VERSION** (VERSIONS, under TALENTS ARE META PROGR",
-		"lays the fight they opened.\n\n## STANDING RULE — A FALL S"],
-	[46, "HIST", [["docs/reports/FD.md", "Pyrewake"], ["docs/reports/FD.md", "54 of 227"]],
-		"- **54 OF 227 ROWS MOVED, AND THE POPULATION WAS DERIVED RATHER THAN T",
-		"e word is on the card for.\n\n- **30 ROWS LOST A SECONDARY"],
-	[48, "HIST", [["docs/reports/HK.md", "ninety-nine live entries"]],
-		"**It moved as a data edit on the ninety-nine live entries and nothing",
-		" rune's text one field over."],
-	[49, "HIST", [["docs/reports/EZ.md", "100g flat"], ["docs/reports/ES.md", "100g rares and a 75g Scarred are priced against a tier that will not exist"]],
-		"**THIS CLOSES THE PRICING QUESTION ES §1 OPENED AND `docs/state.md` HA",
-		"xt one field over.\n\nThe\nretired 67 keep their au"],
-	[50, "HIST", [["docs/reports/HR.md", "THE SAVE MIGRATES"]],
-		"save to v15 (the VERSIONS bullet under TALENTS ARE META PROGRESSION).",
-		" the cap binds at intake.** HK's `_bag_the_unworn`, whic"],
-	[51, "HIST", [["docs/reports/HK.md", "PARTY RUNES: THE MACHINERY, AND NO CONTENT"]],
-		"HK built the scope, the slot and every door over none.",
-		" RETIRED (two bullets down).\n  · **TITHE PAYS FOR BREAK "],
-	[52, "HIST", [["docs/reports/IR.md", "A FLOOR PAYS ONLY WHEN WHAT IT IS A SHARE OF IS THERE"]],
-		"billing every bound hero 1 for a blow parried outright**, repaired wit",
-		"ion rounds away heal nobody.\n  · **A SPLIT DISTRIBUTES W"],
-	[53, "MEAS", [["docs/reports/EJ.md", "59 of 135"], ["docs/reports/EJ.md", "32 of the 65"], ["docs/reports/EM.md", "56"]],
-		"at **59 of 135 clauses in 32 of the 65 runes**; EM re-keyed **56** ont",
-		"S IS ITS MECHANICAL HALF.** What\nremains open is design "],
-	[54, "MEAS", [["docs/reports/GP.md", "spine-taker"]],
-		"**A hero drew from 13 to 18 before the merge and a",
-		"e cards into the class kits.\n**DO NOT RE-RECORD ANY PART"],
-	[56, "HIST", [["docs/reports/HD.md", "three of HEAD's gates read the ruled rows as mistakes"]],
-		"two rows as mistakes on the new code, each asking a row to be refused",
-		"r that should read apart.** A ruled row is no evidence f"],
-	[57, "HIST", [["docs/reports/HE.md", "| Lunge | Swordmaster | the Stances |"]],
-		"there with the Stances unslotted until HE §3 pointed the boss at the e",
-		"ss pool rather than a shelf.\n- **A CARD THAT SITS OUT WI"],
-	[58, "HIST", [["docs/reports/FD.md", "run_sim never bought one"]],
-		"`run_sim` never bought one, so no measured figure moves.",
-		"\nsame breath as the removal.\n\n## STANDING RULE — A RUNE "],
-	[59, "HIST", [["docs/reports/EG.md", "CT's own scar"]],
-		"This is CT's scar (the opening pouch sized off the previous run's zone",
-		"se open every\n  hero at ten.\n- **WHICH SET A READER WANT"],
-	[60, "MEAS", [["docs/reports/EA.md", "Devout"], ["docs/reports/EA.md", "sharp case"]],
-		"way; **the Devout is the sharp case, not Holy** — his boss pool is two",
-		"me the pools are disjoint.**\n- **WHY THIS POOL, RECORDED"],
-	[62, "MEAS", [["docs/reports/EH.md", "No rune grants a class-wide card"]],
-		"EH §1 derived it against the class-wide tier as well: **no",
-		" than assuming it is zero.**\n- **BATCH EH §1 TOOK THE TH"],
-	[63, "HIST", [["DoD-archive/changelog-archive.html", "The Swordmaster's stances were a binary toggle"]],
-		"behaved differently depending on which one he was in; BP's two draft c",
-		"E IT LEAVES HIM IN WANTS.** Cast\nfrom Aggressive he land"],
-	[65, "HIST", [["docs/reports/HS.md", "It read stances, Loyalty, Focus"]],
-		"It read *Burn, Chilled* until HS, and a reader took the two STATUSES f",
-		"S §1; HR §4h found it).**\n  Overburn and Glacial Hold ar"],
-	[66, "HIST", [["docs/reports/DR.md", "DN's gate asserted two exclusives"]],
-		"there were five; DO's brief asserted nine grant-capstones and there we",
-		"AS A COUNT OF EXCLUSIVES.** A count is a fact about\ntoda"],
-	[67, "MEAS", [["docs/reports/IT-claude-strike.md", "Nine absent axes, not three"]],
-		"genuinely missing from all twenty-four Hunter spec cards, and so were",
-		" are different populations.\n\n### A REPEATABLE DRAFT CARD"],
-	[68, "HIST", [["docs/reports/EL.md", "THE CHEAP SIDE MOVED"]],
-		"`cr_icy_veins` is **Shockwave** (`battle.gd`'s own log line already sa",
-		"EAP SIDE WAS SIX STRINGS.** **THE STATUS IDS DID NOT MOV"],
-	[69, "HIST", [["docs/reports/GM.md", "Hunter's Mark, Arcane Echo and Rime"]],
-		"Arcane Echo and Rime — and listed all three there.",
-		"s in `battle.DISPEL_NEVER`. **Rime is tagged an afflicti"],
-	[70, "HIST", [["DoD-archive/changelog-archive.html", "Two accidental exceptions"]],
-		"rather than about the party. Two accidental exceptions proved the shap",
-		"IS DEAD MOST OF THE\nTIME.** The two halves of the rule a"],
-	[71, "HIST", [["DoD-archive/changelog-archive.html", "which Holy already holds (tranche 1, Batch BO), and is Battle Trance here"]],
-		"· **RENAMED HERE: the Warrior recovery card was authored as SECOND WIN",
-		"ner's\ncall and one string).\n· **REPORTED, NOT RESOLVED —"],
-	[74, "MEAS", [["docs/reports/HI.md", "SIX PLANTS"]],
-		"· **MEASURED AT HI, PLANTING ONE SECOND DEFINITION OF EACH SHAPE.** An",
-		"y's swing — as a named set.\n\n## STANDING RULE — A RUNE'S"],
-	[75, "HIST", [["docs/reports/FK.md", "The Devout ships four"]],
-		"Devout shipped four.**",
-		"nd let the designer choose\".\n· **AND THE REASON GOES IN "],
-	[76, "HIST", [["docs/reports/FK.md", "IT FORCED EXACTLY ONE RENAME"]],
-		"rename**: bare, a second `Long Watch` is byte-identical to the Warden'",
-		"ame is free\"* becomes TRUE. **Nothing RESOLVES a rune by"],
-]
-
-
-func _s1_the_strike() -> void:
-	print("
-§1 — the strike from CLAUDE.md: struck, whole across each cut, and recorded")
-	var cm := _doc("CLAUDE.md")
-	var gone := 0
-	var whole := 0
-	var recorded := 0
-	for r in STRIKE:
-		var item := int(r[0])
-		if cm.contains(String(r[3])):
-			ok(false, "§1: item %d's struck text stands in CLAUDE.md again — '%s'" % [item, String(r[3]).substr(0, 60)])
-		else:
-			gone += 1
-		var home: String = cm if not LEFT_WHOLE.has(item) else _doc(String(LEFT_WHOLE[item]))
-		if home.count(String(r[4])) != 1:
-			ok(false, "§1: item %d's cut does not read whole — its join stands %d times" % [item, home.count(String(r[4]))])
-		else:
-			whole += 1
-		var found := true
-		for rec in r[2]:
-			if not _plain(String(rec[0])).contains(_flat(String(rec[1]).replace("*", "").replace("`", ""))):
-				found = false
-				ok(false, "§1: item %d's record is gone from %s — '%s'; a strike whose record is gone is a deletion" % [item, rec[0], rec[1]])
-		if found:
-			recorded += 1
-	ok(STRIKE.size() == 54 and gone == 54 and whole == 54 and recorded == 54,
-		"§1: %d of %d items struck, %d whole across their cuts, %d recorded" % [gone, STRIKE.size(), whole, recorded])
-	print("    CHECKED %d struck items: %d absent, %d whole across the cut, %d with their record standing" % [STRIKE.size(), gone, whole, recorded])
 
 
 # ── §2 — THE FIGURES NAMED ──────────────────────────────────────────────────
@@ -909,76 +692,3 @@ var x := 2
 var a := 1
 "),
 		"§3b: `comment_above` does not read the comment lines directly above a line, and only those ('%s')" % above.c_escape())
-
-
-# ── §5 — THE INDEX's STAMPS ─────────────────────────────────────────────────
-
-const FENCE_OPEN := "<!-- INDEX:BEGIN ("
-const FENCE_CLOSE := "<!-- INDEX:END -->"
-
-
-# A block's stamp: the first six hex of the md5 of its text, whitespace runs collapsed to one space.
-func _stamp(text: String) -> String:
-	return RegEx.create_from_string("[ \t\r\n]+").sub(text, " ", true).strip_edges().md5_text().substr(0, 6)
-
-
-func _s5_the_index_stamps() -> void:
-	print("
-§5 — the index's stamps: every row carries the stamp of the block it names")
-	var st := _doc("docs/state.md")
-	var a := st.find(FENCE_OPEN)
-	var b := st.find(FENCE_CLOSE)
-	ok(a >= 0 and b > a and st.count(FENCE_OPEN) == 1, "§5: docs/state.md's index is not fenced once")
-	if a < 0 or b <= a:
-		return
-	var fenced := st.substr(a, b - a)
-	ok(fenced.count("A BATCH THAT AMENDS A BLOCK AMENDS ITS INDEX ROW IN THE SAME BATCH") == 1,
-		"§5: the maintenance rule does not stand once inside the index's fence")
-	# The blocks below the fence, by heading.
-	var blocks := {}
-	var cur := ""
-	var buf: Array = []
-	for line in st.substr(st.find("
-", b) + 1).split("
-"):
-		if line.begins_with("## ") or line.begins_with("### "):
-			if cur != "":
-				blocks[cur] = "
-".join(PackedStringArray(buf))
-			var h := String(line).strip_edges()
-			var dash := h.find(" — ")
-			cur = (h.substr(0, dash) if dash > 0 else h).strip_edges()
-			buf = [line]
-		elif cur != "":
-			buf.append(line)
-	if cur != "":
-		blocks[cur] = "
-".join(PackedStringArray(buf))
-	var rows := 0
-	var bad: Array = []
-	for line in fenced.split("
-"):
-		var key := Gate.index_entry_key(String(line))
-		if key == "":
-			continue
-		rows += 1
-		var close := String(line).find(" ``", String(line).find("`` #") + 3)
-		var tail := String(line).substr(close + 3)
-		if not tail.begins_with(" `#") or tail.substr(9, 1) != "`":
-			bad.append("%s carries no stamp" % key)
-		elif not blocks.has(key):
-			bad.append("%s names no block" % key)
-		elif tail.substr(3, 6) != _stamp(String(blocks[key])):
-			bad.append("%s's block changed and its row was not (stamp %s, block %s)" % [key, tail.substr(3, 6), _stamp(String(blocks[key]))])
-	for x in bad:
-		ok(false, "§5: " + String(x))
-	ok(rows >= 130 and bad.is_empty(), "§5: %d rows read, %d stale or unstamped" % [rows, bad.size()])
-	# The stamp tells a change apart and lets a re-wrap through, on input whose answer is known.
-	ok(_stamp("## X
-abc def") != _stamp("## X
-abc deg") and _stamp("## X
-abc def") == _stamp("## X
-  abc
- def  "),
-		"§5: the stamp does not tell a changed block apart, or reads a re-wrap as a change")
-	print("    CHECKED %d rows against %d blocks; %d stale or unstamped" % [rows, blocks.size(), bad.size()])

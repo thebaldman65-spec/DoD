@@ -23,7 +23,7 @@
 #       order); a Sunder landing on a Rupture stands alone, and a Chill on a Marrowfire (the first to form keeps its ingredient).
 #   §7  THE DRAFT LABEL: Crushing Blow names Marrowfire's recipe, Fireball both of its own, and Called Shot and Sever feed it;
 #       no other name the game holds is Marrowfire, and its near-misses are the set KX named (BR §1's sweep).
-#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Marrowfire is built and the designed ones are not.
+#   §8  THE RECORD: master.html, docs/design-rules.md's conjunction block and the state's Conjunctions bullet say Marrowfire is built.
 #   §9  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a body stripped of its armor is worth the two cards —
@@ -636,17 +636,18 @@ func _s8_record() -> void:
 	# BATCH KY — four are in the game since Foxglove; the row is still Marrowfire's.
 	ok(master.contains("<tr><td>Marrowfire</td>") and master.contains("are in the game"),
 		"§8: master.html has no Marrowfire row, or its conjunction block does not say which are in the game")
-	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
-	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var c_at := rules.find("### Conjunctions: two afflictions on one body make a third [")
+	var cblk := _flat(rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	# BATCH KY — Contagion's re-cut is built as Foxglove, so the one still designed is Reckoning.
 	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
-	ok(cblk.contains("Marrowfire is the third, built at KX") and cblk.contains("Reckoning is the fifth, built at KZ")
-		and not cblk.contains("Marrowfire becomes Sunder + Burn, pending the design pass"),
+	# DOCS CLEANUP — the rule moved to docs/design-rules.md; the block names the five that ship.
+	ok(cblk.contains("Marrowfire (Sunder + Burn)") and cblk.contains("Reckoning (Ruin + Stunned)"),
 		"§8: CLAUDE.md's conjunction block does not say Marrowfire is built, or that Reckoning is")
-	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
-	ok(state.contains("### THE FOUR OTHER CONJUNCTIONS — **SEIZE BUILT") and state.contains("MARROWFIRE BUILT AT KX")
-		and not state.contains("**Sunder + Burn, pending the design pass**"),
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
+	var st_at := state.find("\n- **Conjunctions** — ")
+	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""
+	ok(st_bullet.contains("Marrowfire (Sunder+Burn: Sunder deepens a step each maker turn"),
 		"§8: docs/state.md's conjunction block does not say Marrowfire is built, or still holds it pending")
 
 

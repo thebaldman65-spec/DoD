@@ -1,6 +1,6 @@
 # BATCH JL — THE SPEND COSTS NO TURN, AND THE WARBAND LEARNS FOUR HEXES
 #
-#   §0   JK's SEVEN RULINGS: answered, archived struck, every living citation re-pointed; the correction to the writing rule
+#   §0   JK's SEVEN RULINGS: archived struck, every living citation re-pointed; the correction to the writing rule
 #        written where the rule lives.
 #   §1   A SPEND IS A FREE ACTION: it rides the body's own declaration beside its action — every kind the rule gives a spend
 #        (`check_jk`'s, the designer's answer since KJ) declares one, and no other kind does — is bought first on the body's turn
@@ -12,7 +12,8 @@
 #        cleansable by what every run owns, on the absence too (C07); each priced by what it denies off JA's census (C09) and
 #        cooled by JI's line (C10); each on the hero's plate (C11); the selection takes a hex's blow as its attacks (since KJ the
 #        Rot Behemoth's Fester, the Hexer's Sap gone).
-#   §3   THE READING: the record carries the warband's blows a fight and each hex's uptime, as the kept table holds them (C12).
+#   §3   THE READING: the kept table holds the warband's blows a fight and each hex's uptime (C12). (The old state's reading
+#        block was a batch record; its assertions retired at the docs cleanup.)
 #   §4   WHAT IS DELIBERATELY NOT DONE: the fill, the cap, the heals and the three spends' figures and cooldowns unmoved (C13),
 #        each kind's spends JK's row cut by the rule since KJ; twenty-one kinds, fifty moves beside the spends and the hexes
 #        (fifty-two since JO §2, the hexes riding blows among them), counted on the warband as KJ found it; the deck closed at
@@ -79,10 +80,11 @@ const SCRATCH_PROFILE := "user://jl_profile.json"
 const SCRATCH_RELICS := "user://jl_relics.json"
 # THE RECORD's NEEDLES — the rule's own words where they stand.
 const ANSWERED := "all accepted as taken"
-const SPENDS_HEAD := "### THE WARBAND's SPENDS"
-const HEXES_HEAD := "### THE WARBAND's HEXES"
+# The state's lines on the warband's spends and hexes (`docs/state.md`, *What is true today*).
+const SPENDS_LINE := "- **Warband spends**"
+const HEXES_LINE := "- **Hexes**"
 const CITES_ONLY := "A brief cites only what the repository holds"
-const FREE_RULE := "A spend costs its body no turn"
+const FREE_RULE := "free beside the body's action, one a turn"
 
 var _g := Gate.new()
 var _docs := {}
@@ -160,6 +162,14 @@ func _untagged(s: String) -> String:
 	var rx := RegEx.new()
 	rx.compile("<[^>]+>")
 	return _flat(rx.sub(s, "", true))
+
+
+# The one line of `text` that begins with `lead` (a state bullet), or "".
+func _line(text: String, lead: String) -> String:
+	for l in text.split("\n"):
+		if String(l).begins_with(lead):
+			return l
+	return ""
 
 
 # A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
@@ -372,13 +382,11 @@ func _kind_move(kind: String, special: String) -> Ability:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — JK's seven rulings, answered and archived; the writing rule's correction")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n### JK's RULINGS OWED"), "§0: ### JK's RULINGS OWED is still in the open queue — it was answered")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~JK's RULINGS OWED~~"))
 	ok(struck.contains(ANSWERED), "§0: the archive does not hold JK's rulings struck and answered")
 	# EVERY LIVING CITATION FOLLOWS: an answered ruling is cited as accepted, never as owed.
 	var stale: Array = []
-	for p in ["res://docs/state.md", "res://CLAUDE.md", "res://docs/combat-rules.md", "res://docs/master.html", "res://scripts/battle.gd",
+	for p in ["res://docs/state.md", "res://CLAUDE.md", "res://docs/design-rules.md", "res://docs/combat-rules.md", "res://docs/master.html", "res://scripts/battle.gd",
 			"res://scripts/unit.gd", "res://docs/instrument-rules.md", "res://check_hi.gd"]:
 		if _doc(p).contains("JK's RULINGS OWED"):
 			stale.append(p)
@@ -1094,24 +1102,7 @@ func _s3_the_reading() -> void:
 		if c.size() >= 3 and want.has(c[0].strip_edges()):
 			rows[c[0].strip_edges()] = [c[1], c[2], c[3] if c.size() > 3 else ""]
 	ok(rows.size() == want.size(), "§3: the kept table lacks a row the brief named: %s" % [want.filter(func(w): return not rows.has(w))])
-	var block := _flat(_block(_doc("res://docs/state.md"), HEXES_HEAD))
-	ok(block != "", "§3: the record holds no block on the warband's hexes")
-	var gone: Array = []
-	for k in rows:
-		for fig in _figures(String(rows[k][0]) + " " + String(rows[k][1])):
-			if not block.contains(fig):
-				gone.append("%s: %s" % [k, fig])
-	ok(gone.is_empty(), "§3: the record states the reading without the warband's blows a fight or each hex's uptime: %s" % [gone])
 	print("    the reading held: %s" % str(rows))
-
-
-func _figures(cell: String) -> Array:
-	var rx := RegEx.new()
-	rx.compile("[0-9]+\\.[0-9]+%?")
-	var out: Array = []
-	for m in rx.search_all(cell):
-		out.append(m.get_string())
-	return out
 
 
 # ── §4 — WHAT IS DELIBERATELY NOT DONE ────────────────────────────────────────
@@ -1195,10 +1186,11 @@ func _s5_the_texts(s: Node, hexes: bool) -> void:
 	# Gall, Sap and Mire have none (§2's `KJ_NO_CARRIER`), so each of those is stated by its constant alone.
 	var sentence := "Gall cuts the healing every hero receives by %d%%%s; Sap cuts what a hero's resource bar gains by %d%%%s; Mire makes a hero act %d%% slower%s; Fester deals %d%% of its applier's Attack a stack at each of the hero's turn starts and gains a stack each turn, until it is cleansed." % [
 		gall, _clock(turns, "gall"), sap, _clock(turns, "sap"), mire, _clock(turns, "mire"), fester]
-	ok(_flat(_block(_doc("res://docs/state.md"), HEXES_HEAD)).contains(sentence), "§5: the state does not state what each hex does off the constants: '%s'" % sentence)
+	# The state's line states each hex by its constant alone (it states no clock; the master document's sentence carries them).
+	var stated := "Gall −%d%% healing received, Sap −%d%% resource gain, Mire %d%% slower, Fester %d%% of applier's Attack per stack each turn start and grows until cleansed" % [gall, sap, mire, fester]
+	ok(_flat(_line(_doc("res://docs/state.md"), HEXES_LINE)).contains(stated), "§5: the state does not state what each hex does off the constants: '%s'" % stated)
 	ok(_untagged(_doc("res://docs/master.html")).contains(sentence), "§5: the master document does not state what each hex does off the constants: '%s'" % sentence.left(160))
-	ok(_flat(_block(_doc("res://docs/state.md"), "## WHERE THE PROJECT IS")).contains(sentence), "§5: the WHERE block does not state what each hex does off the constants")
-	ok(_flat(_block(_doc("res://docs/state.md"), SPENDS_HEAD)).contains(FREE_RULE), "§5: the state does not say a spend costs its body no turn")
+	ok(_flat(_line(_doc("res://docs/state.md"), SPENDS_LINE)).contains(FREE_RULE), "§5: the state does not say a spend costs its body no turn")
 	if not hexes:
 		ok(false, "§5: a hex's chip and glossary line do not state its figure — no hex in the tree")
 		return

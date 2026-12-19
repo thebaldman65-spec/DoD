@@ -1,9 +1,9 @@
 # BATCH IY — THE INSTRUMENT SHARPENED, AND NINE HANDLES TURNED.
 #
 #   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: a grade's band is wider than its instrument and a grade may not
-#        understate a measured cost (`CLAUDE.md`, beside the scale); pair at the unit you measure (`docs/instrument-rules.md`);
-#        a count a door can compute belongs behind a door (`CLAUDE.md`'s figure rule); the nine slopes and a handle with no
-#        reach (`docs/state.md`, where the grades are read).
+#        understate a measured cost (`docs/design-rules.md`); pair at the unit you measure (`docs/instrument-rules.md`);
+#        a count a door can compute belongs behind a door (`docs/design-rules.md`'s figure rule); a handle with no reach
+#        leaves the deck (`docs/design-rules.md`).
 #   §1   SEED A FIGHT, NOT A RUN: the sim reads `DOD_SIM_FIGHT_SEED` and reseeds at the step onto every node and at a won
 #        fight's spoils, through one door, spending no die unset; DRIVEN, two arms whose fights drew different dice meet the
 #        same dice at every later node with the flag and part without it; the kept table's ratio and ties, and the verdict
@@ -153,27 +153,19 @@ func _konst(name: String) -> Variant:
 # ── §0 — THE RULINGS, EACH WHERE A FUTURE SESSION READS IT ──────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
 	var ir := _doc("res://docs/instrument-rules.md")
-	var state := _doc("res://docs/state.md")
-	ok(claude.contains("A GRADE's BAND MUST BE WIDER THAN THE INSTRUMENT THAT SETS IT"),
-		"§0.1: CLAUDE.md does not say a grade's band must be wider than the instrument that sets it")
-	ok(claude.contains("A GRADE MAY OVERSTATE WHAT A MODIFIER COSTS. IT MAY NOT UNDERSTATE IT. THE GRADE IS THE HIGHEST COST THE PROJECT HAS MEASURED, ON ANY POPULATION"),
-		"§0.3: CLAUDE.md does not carry the rule that a grade may not understate a measured cost")
-	ok(claude.contains("A COUNT A DOOR CAN COMPUTE BELONGS BEHIND A DOOR, NOT DELETED"),
-		"§0.5: CLAUDE.md does not carry the rule that a count a door can compute belongs behind a door")
+	ok(rules.contains("### A grade's band must be wider than its instrument") and rules.contains("A cost inside two standard errors of none is no cost and carries no severity"),
+		"§0.1: docs/design-rules.md does not say a grade's band must be wider than the instrument that sets it")
+	ok(rules.contains("### A grade may overstate cost, never understate it") and rules.contains("The grade is the highest cost measured on any population"),
+		"§0.3: docs/design-rules.md does not carry the rule that a grade may not understate a measured cost")
+	ok(rules.contains("A count the code can compute from a table is a `figure_` function taking nothing"),
+		"§0.5: docs/design-rules.md does not carry the rule that a count a door can compute belongs behind a door")
 	ok(ir.contains("PAIR AT THE UNIT YOU MEASURE, NOT THE UNIT YOU RUN."),
 		"§1: the instrument rules do not carry the ruling — pair at the unit you measure, not the unit you run")
-	ok(state.contains("TURNING NINE HANDLES TO ONE TARGET MEASURES NINE SLOPES"),
-		"§0.2: docs/state.md does not carry the ruling that nine handles turned to one target measure nine slopes")
-	ok(state.contains("A HANDLE WITH NO REACH CANNOT BE TURNED INTO A COST AT ANY VALUE"),
-		"§3: docs/state.md does not carry what the reach test reads — a handle with no reach cannot be turned into a cost at any value")
-	# THE RULE STANDS BESIDE THE SCALE (IY §4): within the ladder block that states the scale.
-	var scale_at := claude.find("no severity under ")
-	var rule_at := claude.find("THE GRADE IS THE HIGHEST COST THE PROJECT HAS MEASURED")
-	ok(scale_at >= 0 and rule_at >= 0 and absi(rule_at - scale_at) < 6000,
-		"§4: CLAUDE.md's higher-cost rule does not stand beside the scale (%d bytes apart)" % absi(rule_at - scale_at))
-	print("    CHECKED six rulings in their files, and the grade rule beside the scale")
+	ok(rules.contains("still costs nothing has no reach and leaves the deck"),
+		"§3: docs/design-rules.md does not carry what the reach test reads — a handle with no reach leaves the deck")
+	print("    CHECKED five rulings in their files")
 
 
 # ── §1 — SEED A FIGHT, NOT A RUN ──────────────────────────────────────────────────────────────────────
@@ -573,19 +565,16 @@ func _s5_the_door_and_the_bands() -> void:
 		"§5: the glossary's modifier entry, as a player reads it, does not say 'the %d beneath them'" % n)
 	ok(Classes.figure_value("Run.figure_no_such_count") == null and Classes.figure_value("Run.modifier_severity") == null,
 		"§5: the door reads a function that is not a `figure_` count (the shape a computed figure must take)")
-	# THE BANDS ARE READ, NOT RE-SET (C08), AND THE STATE FILE SAYS WHAT EACH HOLDS.
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
+	# THE BANDS ARE READ, NOT RE-SET (C08), AND THE STATE FILE SAYS WHAT EACH GRADE HOLDS (the bands' holdings follow from it).
+	var per_sev := {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+	for id in _run.MODIFIERS:
+		var sv := int(_run.modifier_severity(String(id)))
+		if per_sev.has(sv):
+			per_sev[sv] = int(per_sev[sv]) + 1
+	var tally := "(grades: 1×%d, 2×%d, 3×%d, 4×%d, 5×%d)" % [per_sev[1], per_sev[2], per_sev[3], per_sev[4], per_sev[5]]
+	ok(_doc("res://docs/state.md").contains(tally), "§5: the state file's bargain deck line does not report what each grade holds '%s'" % tally)
 	for d in BANDS:
 		var def: Dictionary = _run.DIFFICULTIES[d]
 		ok(str(def["safe_band"]) == str(BANDS[d][0]) and str(def["gamble_band"]) == str(BANDS[d][1]),
 			"§5: %s's bands read %s / %s — the bands are read, never re-set (%s / %s)" % [d, str(def["safe_band"]), str(def["gamble_band"]), str(BANDS[d][0]), str(BANDS[d][1])])
-		for k in 2:
-			var band: Array = BANDS[d][k]
-			var held := 0
-			for id in _run.MODIFIERS:
-				var s := int(_run.modifier_severity(String(id)))
-				if s >= int(band[0]) and s <= int(band[1]):
-					held += 1
-			var says := "%s's %s band (%d–%d) holds %d" % [String(def["name"]), "safe" if k == 0 else "gamble", int(band[0]), int(band[1]), held]
-			ok(grades.contains(says), "§5: the state file's grades block does not report '%s'" % says)
 	print("    CHECKED the door (%d beneath the top band), its words, a non-count refused, and six bands read" % n)

@@ -1,8 +1,8 @@
 # BATCH IK — WHAT THE CENSUS FOUND IN THE CODE.
 #
 #   §0   THE RULINGS, WRITTEN WHERE EACH BINDS: why the seven runes the census over-read stand (beside GX's
-#        sentence in CLAUDE.md), the writing rule for *ally* (the text standard), and the instrument rule that an
-#        instrument which cannot read a defect is not one (the instrument rules, with its row in CLAUDE.md's index).
+#        sentence in `docs/design-rules.md`), the writing rule for *ally* (the text standard), and the instrument rule that
+#        an instrument which cannot read a defect is not one (the instrument rules).
 #   §1   BLOOD DEBT FIRES: Blood Price cast through the player's own turn (no picker; its target is its caster),
 #        its cost dealt to the enemy with the most health — the first in the warband on a tie — and the Berserker
 #        paying nothing; no die; under his frame (the recap, the Reaver's kill, Momentum, a judged enemy's heal),
@@ -203,24 +203,22 @@ func _turn(scene: Node, u: BattleUnit, ab: Ability, setup: Callable = Callable()
 
 func _s0_rulings() -> void:
 	print("\n§0 — the rulings, written where each binds")
-	var claude := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	var claude := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
 	var std := preload("res://battle_source.gd").get_file_as_string("res://docs/text-standard.html")
 	ok(claude.length() > 100000 and rules.length() > 100000 and std.length() > 10000,
 		"§0: the rule files did not read (%d / %d / %d chars)" % [claude.length(), rules.length(), std.length()])
 	# §0.2 — the seven over-read runes, beside GX's sentence: in the block that holds the sentence, once.
-	var seven := "A RUNE WHOSE BRANCH NEEDS AN ENGINE IS NEVER DRAFTED DEAD"
+	var seven := "### A rune whose branch needs an engine"
 	ok(claude.count(seven) == 1, "§0.2: CLAUDE.md does not say once why a rune that needs an engine is never drafted dead (%d)" % claude.count(seven))
-	var gx_at := claude.find("## STANDING RULE — A CARD OR A RUNE THAT CANNOT PAY WITHOUT ITS ENGINE SITS OUT")
+	var gx_at := claude.find("### A rune that cannot pay without its engine sits out")
 	var gx_end := claude.find("\n## ", gx_at + 10)
 	var at7 := claude.find(seven)
 	ok(gx_at >= 0 and at7 > gx_at and (gx_end < 0 or at7 < gx_end),
 		"§0.2: the reasoning does not stand in GX's block, beside the sentence a sitting-out rune wears")
-	# BATCH IT §3b — RE-POINTED: a fixed 1400 characters from the sentence; the window is the bullet that holds it now,
-	# cut at the next bullet or heading, so a code named only in the bullet below cannot satisfy it.
-	var b_next := claude.find("\n- ", at7)
-	var h_next := claude.find("\n## ", at7)
-	var b_end := mini(b_next, h_next) if b_next > at7 and h_next > at7 else maxi(b_next, h_next)
+	# BATCH IT §3b — RE-POINTED: a fixed 1400 characters from the sentence; the window is the entry that holds it now,
+	# cut at the next heading, so a code named only in the entry below cannot satisfy it.
+	var b_end := claude.find("\n#", at7 + 4)
 	var bullet := claude.substr(at7, b_end - at7) if b_end > at7 else ""
 	ok(bullet != "", "§0.2: the bullet holding the reasoning has no end — the window has no subject")
 	for n in ["N010", "N026", "N027", "N030", "N033", "N036", "N043"]:
@@ -231,14 +229,12 @@ func _s0_rulings() -> void:
 		"§0.11: the writing rule for ally does not stand once in the text standard alone (%d / %s / %s)" % [
 			std.count(ally), claude.contains(ally), rules.contains(ally)])
 	ok(std.contains("MEANS WARBAND"), "§0.11: the text standard's rule does not say what a text means for an enemy's own side")
-	# §0.12 — the instrument rule, in the instrument rules, with its row in CLAUDE.md's index.
-	# The heading and the row are joined into variables first: a literal handed to `contains` is read by
-	# `check_ec` §2 as a needle on its own, and the prefix alone stands in CLAUDE.md a hundred times.
+	# §0.12 — the instrument rule, in the instrument rules.
+	# The heading is joined into a variable first: a literal handed to `contains` is read by
+	# `check_ec` §2 as a needle on its own.
 	var head := "AN INSTRUMENT THAT CANNOT READ A DEFECT IS NOT AN INSTRUMENT"
 	var blk_head := "## STANDING RULE — " + head
-	var row := "| " + head + " |"
 	ok(rules.count(blk_head) == 1, "§0.12: the instrument rules do not hold the rule's block once")
-	ok(claude.contains(row), "§0.12: CLAUDE.md's index has no row for the rule")
 	ok(not claude.contains(blk_head), "§0.12: the rule's block is in CLAUDE.md too — a rule stands in one file")
 	# BATCH IT §3b — RE-POINTED: a fixed 2600 characters from the heading; the window is the block now, cut at the next
 	# `## ` heading, so a half carried by the block below cannot satisfy it.

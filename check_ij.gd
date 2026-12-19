@@ -1,9 +1,8 @@
 # BATCH IJ — TEXT AGAINST ITS CONSTANT.
 #
 #   §0.2 THE FOUR CLOSED BLOCKS, STRUCK: each of II's four closed blocks that no reference holds is ONE struck line
-#        where it stood, naming what closed it and a report that holds the record (the report is in the tree); its old
-#        heading is gone; and CLAUDE.md's charter states the rule beside the archive practice.
-#   §0.4 A NEW GATE's SOURCE IS READ BEFORE THE ACCEPTANCE: the rule stands once in the instrument rules with its row,
+#        in the archive, naming what closed it and a report that holds the record (the report is in the tree).
+#   §0.4 A NEW GATE's SOURCE IS READ BEFORE THE ACCEPTANCE: the rule stands once in the instrument rules,
 #        and the population it names — the targets that open "res://", and since IL §0.6 the targets that read
 #        the battery's own list and open each target it names (`check_gw`) — is derived here, this gate among them.
 #   §2a THE RESOLVER: a constant token, a field token, a product, a scale and a token that names nothing, each through
@@ -19,7 +18,7 @@
 #   §3   THE PINS: a typed figure no constant decides is tied to the inline code that does — its needle stands in the
 #        text a surface reads and the code's needle stands once in the function that decides it (a figure matched whole,
 #        so a 4 that becomes 40 reds).
-#   §4   THE RULES, WHERE EACH LIVES: the figure rule in CLAUDE.md, II §0.7's rule built, its row's words current.
+#   §4   THE RULES, WHERE EACH LIVES: the figure rule in `docs/design-rules.md`, naming every door the resolver is read at.
 #   §9   The player's files are as this gate found them.
 #
 # **WHAT THIS GATE CANNOT SEE, SAID FIRST.** A pin ties a needle to a needle: it reds when one moves without the other
@@ -93,7 +92,6 @@ const STRUCK := [
 
 func _s02_struck() -> void:
 	print("\n§0.2 — the four closed blocks no reference holds, each struck to one line naming its record")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	# RE-POINTED AT JE: the four lines went to the archive when the rule file needed the room; what each says is unchanged, and it is gone from the rule file.
 	var lines := preload("res://battle_source.gd").get_file_as_string("res://DoD-archive/state-archive.md").split("\n")
 	for s in STRUCK:
@@ -104,9 +102,6 @@ func _s02_struck() -> void:
 				at = i
 				n += 1
 		ok(n == 1, "§0.2: the struck line '%s' stands %d time(s) in the archive — once" % [String(s[0]).substr(0, 50), n])
-		var at_head: String = "\n" + String(s[0])
-		ok(not cm.contains(at_head), "§0.2: the struck line '%s' still stands in CLAUDE.md" % String(s[0]).substr(0, 50))
-		ok(not cm.contains(String(s[1])), "§0.2: the closed block '%s' is still in CLAUDE.md" % String(s[1]).substr(0, 60))
 		if at < 0:
 			continue
 		var line := String(lines[at])
@@ -119,28 +114,18 @@ func _s02_struck() -> void:
 			nxt += 1
 		ok(nxt < lines.size() and String(lines[nxt]).begins_with("#"),
 			"§0.2: '%s' is followed by a body — a struck block is one line" % String(s[0]).substr(0, 50))
-	# THE RULE, BESIDE THE ARCHIVE PRACTICE (each needle on one raw line of the charter).
-	ok(cm.contains("A CLOSED BLOCK NO REFERENCE HOLDS IS STRUCK TO A LINE THAT NAMES WHAT CLOSED")
-		and cm.contains("IT AND WHICH REPORT HOLDS THE RECORD — after reading that report. A block whose record stands nowhere else stays whole")
-		and cm.contains("WHAT A BATCH CLOSES HERE MOVES OUT, AS WHAT `docs/state.md` CLOSES DOES"),
-		"§0.2: CLAUDE.md's charter does not state the struck-line rule beside the archive practice")
-	ok(not cm.contains("stays here until the designer\nnames its place") and not cm.contains("stays here until the designer names its place"),
-		"§0.2: the charter still says a closed block with no reference waits for the designer — the designer has answered")
 	print("    %d struck lines read, each naming a report in the tree" % STRUCK.size())
 
 
 # ── §0.4 — A NEW GATE's SOURCE IS READ BEFORE THE ACCEPTANCE ─────────────────
 const NEW_GATE_RULE := "## STANDING RULE — A NEW GATE's OWN SOURCE IS READ BY THE GATE-SOURCE READERS BEFORE THE ACCEPTANCE, NOT BY IT"
-const NEW_GATE_ROW := "| A NEW GATE's OWN SOURCE IS READ BY THE GATE-SOURCE READERS BEFORE THE ACCEPTANCE, NOT BY IT |"
 
 
 func _s04_new_gate_rule() -> void:
 	print("\n§0.4 — a new gate's own source is read by the gate-source readers before the acceptance")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
-	ok(ir.count(NEW_GATE_RULE) == 1 and not cm.contains(NEW_GATE_RULE),
+	ok(ir.count(NEW_GATE_RULE) == 1,
 		"§0.4: the rule does not stand once in the instrument rules and nowhere in CLAUDE.md")
-	ok(cm.count(NEW_GATE_ROW) == 1, "§0.4: the rule's row is not in CLAUDE.md's instrument index, once")
 	# THE POPULATION, DERIVED HERE AS THE RULE SAYS — BY EVERY ROUTE A TARGET READS ANOTHER's SOURCE
 	# (BATCH IL §0.6, IJ §0.4's own defect): the targets whose source opens the root ("res://"), and the
 	# targets that read the battery's own list off `run_battery.sh` and open each target it names
@@ -1169,20 +1154,19 @@ const PINS := [
 
 # ── §4 — THE RULES, WHERE EACH LIVES ────────────────────────────────────────
 # Needles are the rules' own words, never the batch code beside them (EA §2).
-const FIGURE_RULE := "A FIGURE THE CODE HOLDS IS READ, NEVER RETYPED"
-const SWEEP_ROW := "| PLAYER-FACING TEXT THAT STATES A NUMBER READS IT OFF THE CONSTANT, OR AN INSTRUMENT ASSERTS THE TWO AGREE |"
+const FIGURE_RULE := "### A figure the code holds is read, never retyped"
 
 
 func _s4_rules() -> void:
-	print("\n§4 — the figure rule names every door the resolver is read at; II §0.7's rule stands built, its row current")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	print("\n§4 — the figure rule names every door the resolver is read at")
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var ir := preload("res://battle_source.gd").get_file_as_string("res://docs/instrument-rules.md")
-	ok(cm.count(FIGURE_RULE) == 1 and not ir.contains(FIGURE_RULE),
+	ok(cm.count(FIGURE_RULE) == 1 and ir.findn("a figure the code holds is read, never retyped") < 0,
 		"§4: the figure rule does not stand once in CLAUDE.md's text standard, and nowhere in the instrument rules")
 	var bullet := ""
 	var at := cm.find(FIGURE_RULE)
 	if at >= 0:
-		var end := cm.find("\n  · ", at)
+		var end := cm.find("\n### ", at)
 		bullet = _norm(cm.substr(at, end - at if end > at else 1500))
 	# THE DOORS, DERIVED: every function of a game script whose comment-stripped source calls the resolver.
 	var fn_rx := RegEx.new()
@@ -1202,7 +1186,6 @@ func _s4_rules() -> void:
 	for door in doors:
 		ok(bullet.contains("`%s`" % door), "§4: the resolver is read in `%s` and the figure rule does not name that door" % door)
 	ok(doors.size() >= 6, "§4: only %d doors call the resolver — IJ read six" % doors.size())
-	ok(cm.count(SWEEP_ROW) == 1, "§4: II §0.7's rule has no row in CLAUDE.md's instrument index, once")
 	print("    %d doors, each named in the rule: %s" % [doors.size(), ", ".join(PackedStringArray(doors))])
 
 

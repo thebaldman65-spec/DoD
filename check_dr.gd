@@ -3,7 +3,7 @@
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless --path . \
 #       --script check_dr.gd 2>&1 | grep -E "Parse Error|SCRIPT ERROR"
 #
-# **THE FRAMEWORK THIS FILE ENFORCES, RECORDED IN FULL IN `CLAUDE.md`:** an
+# **THE FRAMEWORK THIS FILE ENFORCES, RECORDED IN `docs/design-rules.md`:** an
 # ENGINE is the spec's own currency and is exclusive by construction, one per
 # spec. An AXIS is an effect type and is SHARED, deliberately. A pool is one
 # exclusive engine plus a selection of shared axes, and a pool covering few axes
@@ -301,7 +301,7 @@ func _s4_retired() -> void:
 	print("\n§4 — %s is retired, and the suspension comment went with it" % RETIRED)
 	# **COMMENTS STRIPPED.** `classes.gd` carries prose RECORDING the retirement
 	# and that prose names the card; an un-stripped `contains` would read that
-	# record as the card still being there. This is the trap DR's own CLAUDE.md
+	# record as the card still being there. This is the trap DR's own design-rules
 	# entry documents, tested here rather than described.
 	var ccode := _classes_code()
 	var bcode := _battle_code()
@@ -500,16 +500,18 @@ func _s7_names_and_total() -> void:
 # ---------------- §8 — THE FRAMEWORK IS WRITTEN DOWN ----------------
 func _s8_recorded() -> void:
 	print("\n§8 — the framework and the trap are recorded where a later batch reads them")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
+	# DOCS CLEANUP (18 Dec) — the framework and the trap moved to
+	# docs/design-rules.md; the needles follow its condensed wording.
+	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	# BATCH GK — THE DEFINITION WAS REWRITTEN BY THE CHARTER: an engine is a rule
 	# a hero holds as a rune now, not a spec's own currency.
-	ok(cm.contains("An ENGINE is a rule that changes how a hero fights"),
+	ok(cm.contains("ENGINE: a rule that changes how a hero fights"),
 		"CLAUDE.md does not carry the ENGINE half of the framework")
-	ok(cm.contains("An AXIS is an effect type"),
+	ok(cm.contains("AXIS: an effect type"),
 		"CLAUDE.md does not carry the AXIS half of the framework")
 	ok(cm.contains("Adding axes to a spec does not dilute its identity"),
 		"CLAUDE.md does not carry the sentence the whole framework exists to license")
-	ok(cm.contains("A DOCUMENTED EXCEPTION THAT OUTLIVES ITS JUSTIFICATIONS"),
+	ok(cm.contains("is deleted when its reasons are, never re-justified"),
 		"CLAUDE.md does not carry DR §2's trap")
 
 

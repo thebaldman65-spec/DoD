@@ -1,8 +1,8 @@
 # BATCH JA — THE SHARES, BEFORE THE FOUR.
 #
 #   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: a new modifier names the two sides' shares of its quantity before it is
-#        built, read off the census of record (`CLAUDE.md`'s ladder block, beside AQ's and IP's rules); the renamed card's why and
-#        Fleeting's words' why (the design notes).
+#        built, read off the census of record (`docs/design-rules.md`); the renamed card's why and Fleeting's words' why
+#        (the design notes).
 #   §1   LEADEN: the card's name and its two clauses, its figure read off the constant at the average speed, the constant named
 #        for its card (IT §2a, C02), the id kept — the project has no rename path for a modifier id — and its chip its own letters;
 #        DRIVEN, the board's first 48 turns change hands as IZ's drive read them (C04), and a subtraction past every speed slows a
@@ -91,17 +91,6 @@ func _tsv(path: String, need: Array) -> Array:
 	return out
 
 
-func _block(doc: String, head: String) -> String:
-	var a := doc.find("\n" + head)
-	if a < 0:
-		return ""
-	var b := doc.find("\n### ", a + 1)
-	var c := doc.find("\n## ", a + 1)
-	if b < 0 or (c >= 0 and c < b):
-		b = c
-	return doc.substr(a, (b - a) if b > a else -1)
-
-
 func _konst(name: String) -> Variant:
 	return preload("res://battle_source.gd").constant_map(_run.get_script()).get(name, null)
 
@@ -142,19 +131,14 @@ func _deck_before_jb() -> Dictionary:
 # ── §0 — THE RULINGS ──────────────────────────────────────────────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
 	var notes := _doc("res://docs/design-notes.md")
-	ok(claude.contains("A NEW MODIFIER NAMES THE TWO SIDES' SHARES OF ITS QUANTITY BEFORE IT IS BUILT"),
-		"§0.3: CLAUDE.md does not say a new modifier names the two sides' shares of its quantity before it is built")
-	# WHERE THE MODIFIER RULES ARE: beside the rule that replaced IP's at JB §0.2, inside the ladder block that states the scale.
-	var ip_at := claude.find("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE")
-	var ja_at := claude.find("A NEW MODIFIER NAMES THE TWO SIDES' SHARES OF ITS QUANTITY BEFORE IT IS BUILT")
-	ok(ip_at >= 0 and ja_at > ip_at and ja_at - ip_at < 6000,
-		"§0.3: the share practice does not stand beside the rule on what costs the party (%d bytes apart)" % (ja_at - ip_at))
-	ok(claude.contains("docs/reports/JA-shares.tsv"), "§0.3: CLAUDE.md does not name the census of record the shares are read off")
+	ok(rules.contains("Before it is built, a new modifier names the two sides' shares of its quantity"),
+		"§0.3: docs/design-rules.md does not say a new modifier names the two sides' shares of its quantity before it is built")
+	ok(rules.contains("read off `docs/reports/JA-shares.tsv`"), "§0.3: docs/design-rules.md does not name the census of record the shares are read off")
 	ok(notes.contains("Why Leaden") and notes.contains("Why Fleeting's words are the code's"),
 		"§0: docs/design-notes.md keeps no record of why the card is Leaden, or why Fleeting's words are the code's")
-	print("    CHECKED the share practice in CLAUDE.md beside the rule on what costs the party, and the two records in the design notes")
+	print("    CHECKED the share practice in docs/design-rules.md, and the two records in the design notes")
 
 
 # ── §1 — LEADEN ───────────────────────────────────────────────────────────────────────────────────────
@@ -235,7 +219,8 @@ func _s1_leaden() -> void:
 		if (f.begins_with("check_") or f.begins_with("test_") or f.ends_with("_fixture.gd")) and f.ends_with(".gd"):
 			files.append("res://" + f)
 	for p in ["res://CLAUDE.md", "res://README.md", "res://docs/instrument-rules.md", "res://docs/combat-rules.md",
-			"res://docs/ways-of-working.md", "res://docs/master.html", "res://docs/text-standard.html", "res://docs/state.md"]:
+			"res://docs/ways-of-working.md", "res://docs/master.html", "res://docs/text-standard.html", "res://docs/state.md",
+			"res://docs/design-rules.md"]:
 		files.append(p)
 	var hits: Array = []
 	var leaden_in := 0
@@ -303,8 +288,6 @@ func _s2_fleeting() -> void:
 		if absf((float(d["ge5"]) / n if n > 0.0 else 0.0) - float(d["share_ge5"])) > 0.001:
 			ok(false, "§2: the durations table's share is not its own arithmetic (%s %s)" % [d["party"], d["pays"]])
 	ok(ge5 > 0.0, "§2: the census holds no status of five turns or more — the words' reason reads nothing")
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
-	ok(grades.contains("Fleeting at 3"), "§2: the state file's grades block does not carry Fleeting at 3")
 	print("    the arm: %+.2f ± %.2f points (z %.2f), a %d; a tie with IZ's lever point (z %.2f); the deck at %s, severity %d" % [
 		float(arm["cost"]), float(arm["d_se"]), z, band, tie, str(live), sev])
 
@@ -354,8 +337,6 @@ func _s3_the_census() -> void:
 		var r0: Dictionary = rows[0]
 		ok(int(r0["ref_runs"]) >= 20 and int(r0["inc_runs"]) >= 60 and int(r0["ref_fights"]) > 0 and int(r0["inc_fights"]) > 0,
 			"§3: the census read %s runs of the reference party and %s of the incumbent — twenty and sixty were driven" % [r0["ref_runs"], r0["inc_runs"]])
-	var state := _flat(_doc("res://docs/state.md"))
-	ok(state.contains("THE SHARE CENSUS"), "§3: the state file carries no record of the share census")
 	print("    CHECKED %d quantities, both parties; %d of the deck's %d modifiers placed on a quantity" % [rows.size(), deck.size() - missing.size(), deck.size()])
 
 
@@ -403,10 +384,9 @@ func _s4_the_axes() -> void:
 	var deck: Array = _deck_before_jb().keys()
 	var unplaced: Array = deck.filter(func(id): return int(seen.get(String(id), 0)) != 1)
 	ok(unplaced.is_empty() and rows.size() >= 8, "§4: %d modifiers of the deck sit on no axis or on two: %s" % [unplaced.size(), str(unplaced)])
-	var grades := _flat(_block(_doc("res://docs/state.md"), "### THE BARGAIN DECK's GRADES"))
-	# RE-POINTED AT JB §4: JA's table is the deck before the four, and it read grade 4 on health alone; the state speaks for the deck since (`check_jb` §4).
-	ok(fours == ["health"] and grades.contains("Grade 4 holds health and tempo"),
-		"§4: JA's table holds a 4 on %s, or the state file's grades block does not say what grade 4 holds now" % str(fours))
+	# RE-POINTED AT JB §4: JA's table is the deck before the four, and it read grade 4 on health alone (`check_jb` §4 holds the deck since).
+	ok(fours == ["health"],
+		"§4: JA's table holds a 4 on %s — it read grade 4 on health alone" % str(fours))
 	print("    CHECKED %d axes over the deck's %d modifiers; the axes holding a 4: %s" % [rows.size(), deck.size(), str(fours)])
 
 

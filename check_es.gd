@@ -774,12 +774,13 @@ func _s4_tags_are_read() -> void:
 # sentence that names no tag — is not reached, and the liveness arm below is the
 # only thing standing between that and a silent zero.
 # **THE TWO THAT MUST STATE IT AND THE ONE THAT MAY.** `master.html` §6c states
-# it as current truth and `CLAUDE.md` carries it as a standing rule, so a window
+# it as current truth and `docs/design-rules.md` carries it as a standing rule (the
+# old `CLAUDE.md`'s copy moved there at the docs cleanup, 18 Dec), so a window
 # missing from either is the extractor breaking rather than the claim going
 # away. `docs/state.md` is REWRITTEN EVERY BATCH and its own rule is that it
 # points at this gate instead of carrying a second copy — so it is swept if it
 # has one and is not required to.
-const CENSUS_DOCS_REQUIRED := ["res://docs/master.html", "res://CLAUDE.md"]
+const CENSUS_DOCS_REQUIRED := ["res://docs/master.html", "res://docs/design-rules.md"]
 const CENSUS_DOCS_SWEPT := ["res://docs/state.md"]
 
 

@@ -1,9 +1,8 @@
 # BATCH HN — THE CEILING, SEVEN RULINGS, AND WHAT A CREST PAYLOAD CAN WRITE.
 #
 #   §0  THE GROUND — this process writes the harness save, and scratch meta files
-#   §1  THE CEILING — the ruling that a fourth re-derivation is not the answer
-#       stands beside the figure (`check_fg` §2 parses the figure itself; this
-#       gate holds no copy of the number)
+#   §1  (retired at the docs cleanup, 18 Dec: it policed the old CLAUDE.md's KiB
+#       ceiling block, and the ceiling is gone)
 #   §2  THE TWO RULINGS THAT MOVED CODE, EACH BOTH WAYS:
 #       a  the Fourth Stack is FORBEARANCE: the data's name, the id and the words
 #          unchanged, the name swept against every population the game holds, and
@@ -110,7 +109,6 @@ func _initialize() -> void:
 		_g.report(self)
 		return
 	_fresh_meta()
-	_s1_the_ceiling()
 	_s2a_forbearance()
 	await _s2b_the_empty_pouch()
 	_s2c_the_markers()
@@ -276,28 +274,6 @@ func _blow(s: Node, atk: BattleUnit, victim: BattleUnit, sd: int) -> int:
 	victim.max_hp = mhp_was
 	victim.hp = victim.max_hp
 	return dealt
-
-
-# ── §1 — THE CEILING ────────────────────────────────────────────────────────
-
-func _s1_the_ceiling() -> void:
-	print("\n§1 — the ceiling: the ruling beside the figure")
-	var cm := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	ok(cm.length() > 100000, "§1: CLAUDE.md read back %d chars" % cm.length())
-	var head := cm.find("## THIS FILE IS MEASURED IN KiB, AND THE CEILING IS ")
-	var next := cm.find("\n## ", head + 10)
-	ok(head >= 0 and next > head, "§1: the ceiling block is not where it was")
-	var block := cm.substr(head, next - head) if head >= 0 and next > head else ""
-	# THE RULING, IN THE BLOCK AND NOT ONLY IN THE FILE: a sentence that moved to
-	# another block would no longer stand beside the figure.
-	ok(block.contains("A FOURTH IS NOT THE ANSWER"),
-		"§1: the ceiling block does not say that a fourth re-derivation is not the answer")
-	ok(block.contains("RAISED AT FU §1, GY §1 AND HN §1"),
-		"§1: the ceiling's heading does not name the third re-derivation")
-	# And the reasoning split GY rejected is still rejected there — the recon the
-	# ruling queues is not that seam.
-	ok(block.contains("SPLITTING THE REASONING OUT. DO NOT") and block.contains("not the seam that recon reconsiders"),
-		"§1: the ceiling block no longer keeps GY's rejection of the reasoning split apart from the shape recon")
 
 
 # ── §2a — FORBEARANCE ───────────────────────────────────────────────────────

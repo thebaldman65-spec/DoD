@@ -1,7 +1,7 @@
 # BATCH JJ — MALICE, AND WHAT IT PAYS FOR.
 #
-#   §1   THE STATE FILE's CEILING: the figure in the sentence `check_fg` §4 reads, with its reason beside it — the routing
-#        bounds what a batch reads now — and HY's derivation kept beside it as the record it superseded (C10).
+#   §1   THE STATE FILE's CEILING (C10): RETIRED at the docs cleanup, which dropped the size ceilings; the archived state in
+#        `DoD-archive/` keeps the sentence.
 #   §2   MALICE FILLS AT BL's DOORS, DRIVEN: a point for every `MALICE_DAMAGE_STEP` of the hero side's damage, a kill's worth when
 #        a body of the warband falls, and a point for every point a blow spends past a body's last — each read on its own line
 #        (C01, C02) — and the pool holds its cap (C03). The warband's damage to itself fills nothing. It is the fight's: a battle
@@ -19,8 +19,9 @@
 #        constants (C08, R01).
 #   §5   COMMUNION's COUNT beside its crest chip, off the live party (C11); the Bellow's cooldown a hand-tune through
 #        `check_ji`'s `TUNED` (C12).
-#   §6   THE RECORD: the twelve rulings answered and archived, the pool's sentence and rule in the state and the master
-#        document off the constants (R01), the reading with its before figures and the pool's own (C09, H02).
+#   §6   THE RECORD: the twelve rulings answered in the archive, the pool's sentence and rule in the state and the master
+#        document off the constants (R01), the kept table's rows (C09, H02). (The old state's open-queue and reading-block
+#        assertions were batch records; retired at the docs cleanup.)
 #   §7   WHAT IS DELIBERATELY NOT DONE: the deck at twenty-five (C13); no enemy kind or move added to the warband as KJ found it
 #        (its kept copy: KJ's rework is the designer's picks).
 #   §8   THE PLAYER's FILES, as this gate found them.
@@ -33,14 +34,8 @@ extends SceneTree
 
 const Gate = preload("res://gate_fixture.gd")
 
-# THE STATE FILE's CEILING and the reason the brief gave for it, in the rule's own words.
-# BATCH JS §0 — RAISED AGAIN, TO 520, the designer's, for the reason this gate already holds beside it (the routing bounds what a
-# batch reads); JJ's 440 stands in the preamble as the record JS's raise superseded.
-const CEILING_KIB := 520
-const CEILING_REASON := "THE CEILING's JOB WAS TO BOUND WHAT A BATCH READS, AND THE ROUTING DOES THAT NOW"
-const CEILING_RECORD := "ten batches of this file's mean growth"
 # THE POOL's RULE, in the words the record carries.
-const COST_RULE := "A HEAL THE WARBAND CASTS COSTS A POINT OF MALICE FOR EVERY POINT OF HEALTH IT RESTORES"
+const COST_RULE := "A warband heal costs 1 Malice per point restored"
 const BAR_HEAD := "MALICE"
 const MASTER_NEEDLE := "The warband shares one pool, Malice."
 const DECK_CLOSED_AT := 25
@@ -93,7 +88,6 @@ func _initialize() -> void:
 		_g.report(self)
 		return
 	_fresh_meta()
-	_s1_the_ceiling()
 	var s: Node = await _board()
 	var pool := _has_pool(s)
 	ok(pool, "§2: the battle holds no pool — no `malice`, no fill, no price (the warband has nothing to spend)")
@@ -252,26 +246,6 @@ func _whole_but(s: Node, keep: BattleUnit) -> void:
 		if e != keep:
 			(e as BattleUnit).hp = (e as BattleUnit).max_hp
 		(e as BattleUnit).intent = {}
-
-
-# ── §1 — THE STATE FILE's CEILING ─────────────────────────────────────────────
-
-func _s1_the_ceiling() -> void:
-	print("\n§1 — the state file's ceiling, with its reason")
-	var st := _flat(_doc("res://docs/state.md"))
-	var rx := RegEx.new()
-	rx.compile("THIS FILE'S CEILING IS ([0-9]+) KiB")
-	var bars: Array = []
-	for m in rx.search_all(st):
-		if not bars.has(int(m.get_string(1))):
-			bars.append(int(m.get_string(1)))
-	print("    the ceiling the file states: %s KiB" % str(bars))
-	ok(bars == [CEILING_KIB], "§1: the state file's ceiling reads %s KiB, not %d" % [str(bars), CEILING_KIB])
-	var at := st.find("THIS FILE'S CEILING IS")
-	var para := st.substr(at, 3000) if at >= 0 else ""
-	ok(para.contains(CEILING_REASON), "§1: the ceiling was raised without its reason beside it — the routing bounds what a batch reads")
-	ok(para.contains(CEILING_RECORD), "§1: the derivation the raise superseded is gone from beside it — a supersession is recorded, never deleted")
-	ok(para.contains("never to split this file"), "§1: the ceiling's sentence no longer says the answer is the archive, never a split")
 
 
 # ── §2 — THE FILL ─────────────────────────────────────────────────────────────
@@ -779,10 +753,8 @@ func _s6_the_record() -> void:
 	print("\n§6 — the record: the rulings answered, the pool's sentence and rule, the reading with its before figures")
 	var state := _doc("res://docs/state.md")
 	var archive := _flat(_doc("res://DoD-archive/state-archive.md"))
-	# THE TWELVE, ANSWERED: both blocks left the open queue for the archive, struck, with the answer.
+	# THE TWELVE, ANSWERED: both blocks in the archive, struck, with the answer.
 	for code in ["JH", "JI"]:
-		var head := "### %s's RULINGS OWED" % code
-		ok(not state.contains("\n" + head), "§6: %s is still in the open queue — it was answered" % head)
 		var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), "### ~~%s's RULINGS OWED~~" % code))
 		ok(struck.contains(ANSWERED), "§6: the archive does not hold %s's rulings struck and answered" % code)
 	ok(archive != "", "§6: the archive could not be read")
@@ -791,7 +763,7 @@ func _s6_the_record() -> void:
 	var step := int(batt.get("MALICE_DAMAGE_STEP", -1))
 	var kill := int(batt.get("MALICE_PER_KILL", -1))
 	var cap := int(batt.get("MALICE_CAP", -1))
-	var sentence := "Malice fills by a point for every %d points of damage the heroes deal the warband, by %d when one of its bodies falls, and by a point for every point of damage spent past a body's last. It holds %d." % [step, kill, cap]
+	var sentence := "cap %d (`MALICE_CAP`); fills 1 per %d hero damage, %d per body fallen, 1 per point of overkill" % [cap, step, kill]
 	var flat_state := _flat(state)
 	ok(flat_state.contains(sentence), "§6: the state does not state the pool's sentence off its constants: '%s'" % sentence)
 	ok(flat_state.contains(COST_RULE), "§6: the state does not state what a warband heal costs")
@@ -805,8 +777,8 @@ func _s6_the_record() -> void:
 	ok(not master.contains("under 40% HP (friendly tanks"), "§6: the master document's enemy AI still waits for 40% to heal")
 	ok(_flat(_doc("res://docs/combat-rules.md")).contains("THE SELECTION ASKS THE POOL WHERE IT ASKS THE COOLDOWN"), "§6: the intent block does not say the selection asks the pool")
 	# THE LOOK-LIST names the strip and the count: drawn headless, never seen.
-	var look := _flat(_block(state, "### THE PLAYTEST'S OTHER FINDINGS"))
-	ok(look.contains("THE WARBAND's MALICE STRIP") and look.contains("COMMUNION's COUNT"), "§6: the look-list does not name the pool's strip and Communion's count")
+	var look := flat_state
+	ok(look.contains("Malice strip column") and look.contains("Communion's count"), "§6: the look-list does not name the pool's strip and Communion's count")
 	# THE READING (C09): the kept table's rows, the before figure beside the after, and the pool's own figures.
 	var lines := _doc(KEPT_TABLE).split("\n", false)
 	ok(lines.size() > 8, "§6: the kept table %s is not in the tree" % KEPT_TABLE)
@@ -819,29 +791,7 @@ func _s6_the_record() -> void:
 		if c.size() >= 3 and (c[0].begins_with("Malice, every fight") or c[0].begins_with("  at the cap, every fight")):
 			pool_rows[c[0].strip_edges()] = c[2]
 	ok(before_rows.size() == 4 and pool_rows.size() == 2, "§6: the kept table lacks a row the brief named: %s %s" % [str(before_rows.keys()), str(pool_rows.keys())])
-	var block := _flat(_block(state, "### THE WARBAND's MALICE"))
-	ok(block != "", "§6: the record holds no block on the warband's pool")
-	var gone: Array = []
-	for k in before_rows:
-		var pair := "%s → %s" % [String(before_rows[k][0]), String(before_rows[k][1])]
-		if not block.contains(pair):
-			gone.append("%s: %s" % [k, pair])
-	for k2 in pool_rows:
-		for fig in _figures(String(pool_rows[k2])):
-			if not block.contains(fig):
-				gone.append("%s: %s" % [k2, fig])
-	ok(gone.is_empty(), "§6: the record states the reading without its before figure or the pool's own: %s" % [gone])
 	print("    the reading held: %s; the pool's: %s" % [str(before_rows), str(pool_rows)])
-
-
-# The numbers a kept-table cell states, as written there.
-func _figures(cell: String) -> Array:
-	var rx := RegEx.new()
-	rx.compile("[0-9]+\\.[0-9]+%?")
-	var out: Array = []
-	for m in rx.search_all(cell):
-		out.append(m.get_string())
-	return out
 
 
 # ── §7 — WHAT IS DELIBERATELY NOT DONE ────────────────────────────────────────

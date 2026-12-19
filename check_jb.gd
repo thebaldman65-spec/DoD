@@ -1,7 +1,7 @@
 # BATCH JB — THE FOUR.
 #
 #   §0   THE RULINGS, EACH PINNED IN THE FILE IT BINDS: a bargain may not pay the heroes, and whether the warband feels it too is
-#        flavour (JB §0.1, `CLAUDE.md`'s ladder block); what costs the party and what the share sets (JB §0.2, standing where IP's
+#        flavour (JB §0.1, `docs/design-rules.md`); what costs the party and what the share sets (JB §0.2, standing where IP's
 #        rule stood, replacing it); and the two records the old sentences keep in the design notes.
 #   §1   THE TWO RULES, IN THE LIVING DOCUMENTS: no living document makes the one-sidedness promise (C01), its positive arm the
 #        sentence that replaced it, through the glossary's own door; IP's sentence replaced, not beside its replacement (C02); and
@@ -21,7 +21,6 @@
 #        the reading gives, naming its population and batch (C09); the tally.
 #   §4   THE DECK, RE-READ: the axis table re-derived from the deck (C10); what Warden's gambles deal; the deck in `master.html`,
 #        its cards at their severities and its tally the code's.
-#   §5   THE CUT: the condition, at the open's reading (C11); JB's cut stands in the archive; the close holds while JB last wrote the file.
 #
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script check_jb.gd
 extends SceneTree
@@ -52,7 +51,6 @@ func _initialize() -> void:
 	await _s2d_porous()
 	_s3_measured()
 	_s4_the_deck()
-	_s5_the_cut()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_g.report(self)
 
@@ -124,25 +122,21 @@ func _band(cost_points: float, z: float, cuts: Array) -> int:
 # ── §0 — THE RULINGS ─────────────────────────────────────────────────────────
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var claude := _doc("res://CLAUDE.md")
+	var rules := _doc("res://docs/design-rules.md")
 	var notes := _doc("res://docs/design-notes.md")
-	var flat := _flat(claude)
-	ok(flat.contains("A BARGAIN MAY NOT PAY THE PARTY"), "§0.1: CLAUDE.md does not say a bargain may not pay the party")
-	ok(flat.contains("WHETHER THE WARBAND FEELS IT TOO IS A QUESTION OF FLAVOUR, NOT OF FAIRNESS"),
-		"§0.1: CLAUDE.md does not say whether the warband feels it is flavour, not fairness")
-	ok(flat.contains("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE ON THE PARTY's HEALTH"),
-		"§0.2: CLAUDE.md does not state what costs the party")
-	ok(flat.contains("THE SHARE SETS HOW MUCH THE PARTY's OWN OUTPUT CLAWS BACK"),
-		"§0.2: CLAUDE.md does not state what the share sets")
-	# THE PRACTICE STAYS (§0.2): a new modifier still names the two sides' shares, read off the census of record, beside the rule.
-	var rule_at := flat.find("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE ON THE PARTY's HEALTH")
-	var practice_at := flat.find("A NEW MODIFIER NAMES THE TWO SIDES' SHARES OF ITS QUANTITY BEFORE IT IS BUILT")
-	ok(rule_at >= 0 and practice_at > rule_at and practice_at - rule_at < 6000,
-		"§0.2: the share practice does not stand beside the rule that replaced IP's (%d bytes apart)" % (practice_at - rule_at))
+	var flat := _flat(rules)
+	ok(flat.contains("### A bargain may not pay the party") and flat.contains("Every modifier in the deck costs the party; severity says how much"),
+		"§0.1: docs/design-rules.md does not say a bargain may not pay the party")
+	ok(flat.contains("A card that binds the party alone and says so is honest"),
+		"§0.1: docs/design-rules.md does not say whether the warband feels it is flavour, not fairness")
+	ok(flat.contains("A rule costs the party when it adds to the warband's pressure on the party's health"),
+		"§0.2: docs/design-rules.md does not state what costs the party")
+	ok(flat.contains("The share sets how much the party's own output claws back"),
+		"§0.2: docs/design-rules.md does not state what the share sets")
 	# THE RECORD (§1: nothing is quietly edited into having always said this): each old sentence survives where a record does.
 	ok(notes.contains("Why the one-sidedness promise went") and notes.contains("Why IP's sentence went"),
 		"§1: docs/design-notes.md keeps no record of the two sentences that went")
-	print("    CHECKED the two rulings and the practice in CLAUDE.md, and the two records in the design notes")
+	print("    CHECKED the two rulings in docs/design-rules.md, and the two records in the design notes")
 
 
 # ── §1 — THE TWO RULES, IN THE LIVING DOCUMENTS ──────────────────────────────
@@ -160,7 +154,7 @@ func _s1_the_two_rules() -> void:
 			if f.ends_with(".gd") or f.ends_with(".json"):
 				files.append(d + f)
 	for p in ["res://CLAUDE.md", "res://README.md", "res://docs/instrument-rules.md", "res://docs/combat-rules.md",
-			"res://docs/ways-of-working.md", "res://docs/master.html", "res://docs/text-standard.html"]:
+			"res://docs/ways-of-working.md", "res://docs/master.html", "res://docs/text-standard.html", "res://docs/design-rules.md"]:
 		files.append(p)
 	var hits: Array = []
 	var replaced_in := 0
@@ -183,13 +177,13 @@ func _s1_the_two_rules() -> void:
 	ok(long_text.contains("every modifier in the deck costs your heroes, and the severity says how much"),
 		"§1: the glossary's modifier entry does not say what replaced the promise")
 	# IP's SENTENCE, REPLACED AND NOT BESIDE ITS REPLACEMENT (C02): built at run time, for the sweep's reason.
-	var claude := _doc("res://CLAUDE.md")
-	var ip_old := "PRODUCE EQUALLY PAYS THE SIDE " + "THAT PRODUCES MORE OF IT"
-	var ip_head := "TWO-SIDEDNESS DOES NOT MAKE A RULE " + "EVEN"
-	ok(not _flat(claude).contains(ip_old) and not claude.contains(ip_head),
-		"§1: IP's sentence stands in CLAUDE.md beside what replaced it")
-	ok(_flat(claude).contains("A RULE COSTS THE PARTY WHEN IT ADDS TO THE WARBAND's PRESSURE ON THE PARTY's HEALTH"),
-		"§1: the replacement is not in CLAUDE.md, so the absence above proves nothing")
+	var rules := _flat(_doc("res://docs/design-rules.md")).to_lower()
+	var ip_old := "produce equally pays the side " + "that produces more of it"
+	var ip_head := "two-sidedness does not make a rule " + "even"
+	ok(not rules.contains(ip_old) and not rules.contains(ip_head),
+		"§1: IP's sentence stands in docs/design-rules.md beside what replaced it")
+	ok(_flat(_doc("res://docs/design-rules.md")).contains("A rule costs the party when it adds to the warband's pressure on the party's health"),
+		"§1: the replacement is not in docs/design-rules.md, so the absence above proves nothing")
 	# THE CARDS (C03): THE POPULATION IS THE CENSUS's — every modifier ALL of whose quantities the warband produces none or nearly none
 	# of (the heroes forty times over or more on the reference party). A card there names no side the census says it does not bind.
 	var quantity_rows := {}
@@ -673,31 +667,3 @@ func _s4_the_deck() -> void:
 	ok(_flat(master).contains(line), "§4: master.html's tally does not read the deck's (%s)" % line)
 	ok(master.contains("The pool is %d" % mods.size()), "§4: master.html's pool does not read the deck's %d" % mods.size())
 	print("    CHECKED %d axes place the deck's %d once each; Warden's gambles hold %d; master.html's table and its tally read the code's" % [rows.size(), mods.size(), gambles])
-
-
-# ── §5 — THE CUT ─────────────────────────────────────────────────────────────
-func _s5_the_cut() -> void:
-	print("\n§5 — the cut: taken on the condition written before the reading")
-	var rows := _tsv("res://docs/reports/JB-cut.tsv", ["open_bytes", "ceiling_bytes", "condition_room", "cut_bytes", "written_bytes", "close_bytes"])
-	ok(rows.size() == 1, "§5: JB-cut.tsv holds %d rows" % rows.size())
-	if rows.size() != 1:
-		return
-	var r: Dictionary = rows[0]
-	var room := int(r["ceiling_bytes"]) - int(r["open_bytes"])
-	# C11: A CUT IS TAKEN ONLY UNDER THE CONDITION.
-	ok(int(r["cut_bytes"]) == 0 or room < int(r["condition_room"]),
-		"§5: the cut took %s B with %d B of room, and the condition was under %s B" % [r["cut_bytes"], room, r["condition_room"]])
-	ok(int(r["open_bytes"]) + int(r["written_bytes"]) - int(r["cut_bytes"]) == int(r["close_bytes"]),
-		"§5: the net does not sum: %s + %s - %s against %s" % [r["open_bytes"], r["written_bytes"], r["cut_bytes"], r["close_bytes"]])
-	var arch := _doc("res://DoD-archive/state-archive.md")
-	# BOTH ARMS READ JB's OWN RECORD, NOT THE LATEST: a later cut goes above JB's and a later batch moves the file, and
-	# neither may red a closed batch. So the cut is found by its own heading, and the size holds while the stamp names JB.
-	var at := arch.find("\n## ARCHIVED AT JB")
-	ok(at >= 0 and arch.substr(at, 100).contains("48837df"), "§5: the archive holds no cut of JB's, taken from JA's commit")
-	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
-	var live := state.to_utf8_buffer().size()
-	var stamp := RegEx.create_from_string("Last rewritten: [^\\n]*\\(Batch ([A-Z]{2})").search(state)
-	var writer := stamp.get_string(1) if stamp != null else "none"
-	ok(stamp != null and (writer != "JB" or live == int(r["close_bytes"])),
-		"§5: docs/state.md's stamp names %s and it reads %d B, the table's close %s B" % [writer, live, r["close_bytes"]])
-	print("    CHECKED the condition at %d B of room; the cut %s B; the net to %s B; last written by %s, at %d B" % [room, r["cut_bytes"], r["close_bytes"], writer, live])

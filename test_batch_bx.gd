@@ -1138,8 +1138,9 @@ func _retired_word() -> void:
 		"§4b: master.html says hero or ally everywhere it is prose")
 	# THE RULE IS WRITTEN DOWN WHERE A FUTURE AUTHOR LOOKS FOR IT. A check with
 	# no stated rule behind it gets deleted the first time it is inconvenient.
-	ok(_src("res://CLAUDE.md").contains(
-		"\"PARTY\" IS RETIRED FROM PLAYER-FACING TEXT"),
+	# RE-POINTED AT docs/cleanup: the rule lives in docs/design-rules.md now.
+	ok(_src("res://docs/design-rules.md").contains(
+		"\"Party\" is retired from player-facing text"),
 		"§4b: CLAUDE.md still carries the standing rule this check keeps")
 	ok(_src("res://docs/text-standard.html").contains(
 		"MUST NOT APPEAR IN ANY"),
@@ -1210,20 +1211,11 @@ func _docs() -> void:
 	ok(draft_entry.contains("one screen"), "§5: ...and that it is one screen")
 	ok(draft_entry.contains("per hero"),
 		"§5: ...and that the no-return ledger is per hero")
-	var claude := _src("res://CLAUDE.md")
-	# RE-POINTED AT BATCH DF. THE OLD CHECK CANNOT PASS AND MUST NOT: CW §1 split
-	# this file into standing rules only and dropped every batch narrative with
-	# the rest, so "CLAUDE.md carries the batch block" now asserts the opposite
-	# of the architecture. WHAT REPLACED IT IS A RULE, and that is what is
-	# asserted here — the one line CW wrote to stop the blocks coming back. The
-	# batch's own narrative is asserted against the changelog below, on CD's `<h2>` pattern.
-	# (INVERTING to `not contains("BATCH BX")` was refused: a batch code is
-	# legitimately named in passing inside surviving rules — CLAUDE.md names
-	# BATCH BN twice and BATCH CE once that way — so the inverse would fail on
-	# an ordinary citation. Anchor on the rule, not on the absence.)
-	ok(claude.contains("DO NOT ADD A BATCH BLOCK TO THIS FILE"),
-		"§5: CLAUDE.md states the rule that replaced the batch block (CW §1)")
-	ok(claude.contains("draft_refused"),
+	# RE-POINTED AT docs/cleanup: the draft's standing rules live in
+	# docs/design-rules.md. RETIRED there: the check that CLAUDE.md stated CW §1's
+	# "no batch block" line, which policed the old file's wording.
+	var claude := _src("res://docs/design-rules.md")
+	ok(claude.contains("`draft_refused` is the per-hero, per-run no-return ledger"),
 		"§5: ...and names the per-member ledger as load-bearing")
 	# RE-POINTED AT THE ARCHIVE BY BATCH CX. The live changelog passed CW's 400 KB
 	# threshold, so CX cut it at the CN/CO boundary: Batch BX — with everything

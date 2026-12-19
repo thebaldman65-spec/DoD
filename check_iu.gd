@@ -103,25 +103,22 @@ func _flat(s: String) -> String:
 
 func _s0_the_rulings() -> void:
 	print("\n§0 — the rulings, each pinned in the file it binds")
-	var cm := _doc("res://CLAUDE.md")
+	# DOCS CLEANUP (18 Dec): the game rules moved to docs/design-rules.md, condensed; the needles follow their words there.
+	var cm := _doc("res://docs/design-rules.md")
 	var ir := _doc("res://docs/instrument-rules.md")
-	var st := _doc("res://docs/state.md")
-	ok(cm.contains("A CONSTANT A TEXT READS HOLDS THE FIGURE THE TEXT STATES"),
+	ok(cm.contains("A constant a text reads holds the figure the text states"),
 		"§0.1: CLAUDE.md does not carry the nine's ruling — a constant a text reads holds the figure the text states")
-	ok(cm.contains("BETWEEN A CONSTANT AND ITS TEXT IS A SECOND COPY OF ONE RULE"),
+	ok(cm.contains("no `+ 1` between constant and text"),
 		"§0.1: CLAUDE.md does not say why — every `+ 1` between a constant and its text is a second copy of one rule")
-	ok(cm.contains("THE BOT MAY PLAY WORSE THAN A PLAYER. IT MAY NOT PLAY BY DIFFERENT RULES"),
+	ok(cm.contains("The bot may play worse than a player, never by different rules"),
 		"§0.2: CLAUDE.md does not carry the swap price's ruling — the bot may play worse, never by different rules")
 	ok(ir.contains("THE CENSUS's MISSES COUNT IS A CEILING THAT DOES NOT RISE"),
 		"§0.3: the instrument rules do not hold the positional census's MISSES count to a ceiling")
 	ok(ir.contains("TOUCHES A TARGET CARRYING A MISSES ROW REPAIRS THAT ROW"),
 		"§0.3: the instrument rules do not say a batch touching a MISSES row's target repairs the row")
-	ok(cm.contains("RE-TUNES GETS A CONSTANT THEN"),
+	ok(cm.contains("a figure a batch re-tunes gets a constant then"),
 		"§0.4: CLAUDE.md does not say a pinned figure gets its constant when it is re-tuned")
-	ok(st.contains("THE INDEX DOES NOT BOUND THE READ. IT MAKES THE BOUNDING CORRECT"),
-		"§0.5: docs/state.md's index does not say what the pilot is for — making the bounding correct")
-	ok(st.contains("THE ROUTING IS A STEP WITH A WRITTEN OUTPUT"),
-		"§0.5: docs/state.md's index does not make the routing a step with a written output")
+	# §0.5 (the state index's purpose and its routing sentence) retired at the docs cleanup: state.md holds no index.
 	ok(ir.contains("A NEW STALE CLAIM IS A RED, NOT A ROW IN A CENSUS"),
 		"§1b: the instrument rules do not carry the claims ratchet")
 	ok(ir.contains("A COVERAGE LOSS IS INVISIBLE TO THE INSTRUMENT THAT MEASURES COVERAGE"),
@@ -146,6 +143,9 @@ const CLAIMS_CEILING := 0
 # How many repaired rows' words must be found for the arm to be reading the files at all — below the count IU left,
 # because a later batch may rewrite a repaired sentence again (that is not a red; putting the false words back is).
 const LOCATED_FLOOR := 120
+# DOCS CLEANUP (18 Dec): the ledger records claims in the old CLAUDE.md and docs/state.md, which now stand whole and
+# frozen in DoD-archive/; a claim is read in the file that holds it.
+const ARCHIVED := {"CLAUDE.md": "DoD-archive/CLAUDE-2026-12-18.md", "docs/state.md": "DoD-archive/state-2026-12-18.md"}
 
 
 func _unesc(s: String) -> String:
@@ -181,7 +181,7 @@ func _s1_the_claims() -> void:
 		if not DISPOSITIONS.has(d) or not KINDS.has(k):
 			undisposed.append(cid)
 			continue
-		var txt := _doc("res://" + f)
+		var txt := _doc("res://" + String(ARCHIVED.get(f, f)))
 		var gone := _unesc(String(r["gone"]))
 		var stands := _unesc(String(r["stands"]))
 		var by := String(r["by"])
@@ -231,30 +231,21 @@ func _s1_the_claims() -> void:
 # asserted, because a census of record reads at its tree.
 const RULES_CENSUS := "docs/reports/IU-rules-census.tsv"
 const VERDICTS := ["HELD", "PARTLY", "NONE", "NO-RULE"]
-# A RULE THAT LEFT `CLAUDE.md` KEEPS ITS ROW, AND THE ROW IS READ IN THE FILE IT WENT TO (JE §3): a census of record is not shortened by a move.
-const MOVED_OUT := {"HERO AND ALLY ARE THE ONLY TWO WORDS": "res://docs/text-standard.html",
-	"THE ALLY/HERO THREAD IS CLOSED": "res://DoD-archive/state-archive.md",
-	"~~THE UNIT OF A HERO/ALLY RULING IS THE CLAUSE~~": "res://DoD-archive/state-archive.md",
-	"~~THE VAULT'S EXIT IS THE POOLS~~": "res://DoD-archive/state-archive.md",
-	"~~WHAT MAKES A ROW-8 NODE, AND BH'S FIFTEEN POINTS~~": "res://DoD-archive/state-archive.md",
-	"~~WHERE THE RETIRED RULE ITSELF IS KEPT~~": "res://DoD-archive/state-archive.md",
-	# BATCH JH §3 — three closed blocks to the archive, byte for byte; their live rules to the text standard.
-	"A DURATION IS STATED AS APPLIED": "res://DoD-archive/state-archive.md",
-	"`hexed` IS NOT `crippled`, AND THE BRIEF ASKED FOR `crippled`": "res://DoD-archive/state-archive.md",
-	"A REVERTED CONSTANT MUST BE SWEPT THROUGH THE ABILITY CARD TOO": "res://DoD-archive/state-archive.md"}
+# DOCS CLEANUP (18 Dec): the census is a record of the old CLAUDE.md, which stands whole and frozen at ARCHIVED_CM; its
+# anchors are read there. The arms that tied it to the live file's blocks (check_hx's KNOWN_BLOCKS: a row per block, no row
+# naming a gone block) are retired with that file's structure. Rows whose rule was itself retired at the cleanup (the old
+# CLAUDE.md's index, ceiling and moved-rule counts) no longer have the gate needle they cite, and are listed here.
+const ARCHIVED_CM := "res://DoD-archive/CLAUDE-2026-12-18.md"
+const RETIRED_AT_CLEANUP := ["S1-006", "S1-017", "S1-018", "S1-020", "S1-024", "S1-065", "S1-080", "JF-003"]
 const ANCHOR_FLOOR := 700
 
 
 func _s2_the_rules_census() -> void:
-	print("\n§2 — the rules against their gates: a row a rule, every block read, every HELD held")
+	print("\n§2 — the rules against their gates: a row a rule, every HELD held")
 	var rows := _tsv(RULES_CENSUS, ["id", "block_key", "anchor", "gate", "section", "needle", "verdict", "cheap", "tree"])
 	ok(rows.size() >= 817, "§2: the census holds %d rules — IU's read 817" % rows.size())
-	var known: Array = (load("res://check_hx.gd") as Script).get_script_constant_map().get("KNOWN_BLOCKS", [])
-	ok(known.size() >= 100, "§2: check_hx's KNOWN_BLOCKS read back %d blocks — the population has broken" % known.size())
-	var cm := _flat(_doc("res://CLAUDE.md"))
-	var by_block := {}
+	var cm := _flat(_doc(ARCHIVED_CM))
 	var bad: Array = []
-	var no_block: Array = []
 	var unheld: Array = []
 	var tally := {}
 	var anchored := 0
@@ -262,20 +253,10 @@ func _s2_the_rules_census() -> void:
 	for r in rows:
 		var cid := String(r["id"])
 		var v := String(r["verdict"])
-		var key := String(r["block_key"])
-		by_block[key] = true
 		tally[v] = int(tally.get(v, 0)) + 1
 		if not VERDICTS.has(v) or String(r["tree"]).strip_edges() == "":
 			bad.append(cid)
-		var moved := ""
-		for m in MOVED_OUT:
-			if key.begins_with(String(m)):
-				moved = String(m)
-		if not known.has(key) and moved == "":
-			no_block.append("%s (%s)" % [cid, key.left(40)])
-		elif moved != "" and not _doc(String(MOVED_OUT[moved])).contains(moved):
-			no_block.append("%s (moved, and %s does not hold it)" % [cid, MOVED_OUT[moved]])
-		if v == "HELD" or v == "PARTLY":
+		if (v == "HELD" or v == "PARTLY") and not RETIRED_AT_CLEANUP.has(cid):
 			var src := _doc("res://" + String(r["gate"]))
 			if src == "" or String(r["needle"]) == "" or not src.contains(_unesc(String(r["needle"]))):
 				unheld.append("%s → %s" % [cid, r["gate"]])
@@ -285,18 +266,13 @@ func _s2_the_rules_census() -> void:
 			cheap += 1
 		if cm.contains(_flat(_unesc(String(r["anchor"])))):
 			anchored += 1
-	var rowless: Array = known.filter(func(b): return not by_block.has(b))
 	ok(bad.is_empty(), "§2: %d rows carry no verdict §2 names, no tree, or a NONE naming a gate: %s" % [bad.size(), str(bad)])
-	ok(rowless.is_empty(),
-		"§2: %d blocks of CLAUDE.md have no row — their rules were never read against a gate: %s" % [rowless.size(), str(rowless)])
-	ok(no_block.is_empty(),
-		"§2: %d rows name a block CLAUDE.md no longer has — re-read them against what replaced it: %s" % [no_block.size(), str(no_block.slice(0, 5))])
 	ok(unheld.is_empty(),
 		"§2: %d rows say a gate holds the rule and that gate's source does not hold the row's needle — a rule given a gate it does not have: %s" % [unheld.size(), str(unheld.slice(0, 6))])
 	ok(anchored >= ANCHOR_FLOOR,
 		"§2: only %d of %d rules' words are found in CLAUDE.md — the census no longer reads the file it records" % [anchored, rows.size()])
-	print("    CHECKED %d rules over %d blocks: HELD %d, PARTLY %d, NONE %d, NO-RULE %d; %d of the PARTLY and NONE a gate could cheaply hold; %d anchors found" % [
-		rows.size(), known.size(), tally.get("HELD", 0), tally.get("PARTLY", 0), tally.get("NONE", 0), tally.get("NO-RULE", 0), cheap, anchored])
+	print("    CHECKED %d rules: HELD %d, PARTLY %d, NONE %d, NO-RULE %d; %d of the PARTLY and NONE a gate could cheaply hold; %d anchors found in the archived CLAUDE.md" % [
+		rows.size(), tally.get("HELD", 0), tally.get("PARTLY", 0), tally.get("NONE", 0), tally.get("NO-RULE", 0), cheap, anchored])
 
 
 # ── §4 (the census) — EVERY PLACE THE BOT's RULES DIFFER FROM THE PLAYER's ─────
@@ -714,7 +690,8 @@ func _lane_bullet(floor_doc: String, lane: String) -> String:
 func _s8_the_routing() -> void:
 	print("\n§8 — the routing is a step: the last batch's routing of record")
 	var state := _doc("res://docs/state.md")
-	var arch := _doc("res://DoD-archive/state-archive.md")
+	# DOCS CLEANUP (18 Dec): the whole state file as it stood before its rewrite is archived beside the closed blocks.
+	var arch := _doc("res://DoD-archive/state-archive.md") + "\n" + _doc("res://DoD-archive/state-2026-12-18.md")
 	var lb := RegEx.new()
 	lb.compile("Last batch: ([A-Z]{2})\\b")
 	var m := lb.search(state)

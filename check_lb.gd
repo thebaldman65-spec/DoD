@@ -54,7 +54,7 @@ const NAMES := {"stand": "Stand Together", "press": "Press On", "rise": "Rise Ag
 const CEILING := 44
 const SEED := 7
 const BRACES := 25
-const STATE_HEAD := "### THE HEROES' RESOLVE"
+const STATE_HEAD := "Heroes' Resolve"
 
 var _g := Gate.new()
 var _run: Node = null
@@ -119,22 +119,13 @@ func _untagged(s: String) -> String:
 	return _flat(rx.sub(s, "", true))
 
 
-# A `## ` or `### ` block by its heading, to the next heading of the same depth or shallower.
-func _block(text: String, head: String) -> String:
-	var at := text.find("\n" + head)
+# A state bullet by its bold label (`- **Label** — ...`), to the end of its line.
+func _bullet(text: String, label: String) -> String:
+	var at := text.find("\n- **" + label + "**")
 	if at < 0:
 		return ""
-	var depth := head.split(" ")[0].length()
-	var next := text.find("\n#", at + 1)
-	while next >= 0:
-		var hashes := 0
-		while text[next + 1 + hashes] == "#":
-			hashes += 1
-		if hashes <= depth and text[next + 1 + hashes] == " ":
-			return text.substr(at, next - at)
-		next = text.find("\n#", next + 1)
-	return text.substr(at)
-
+	var end := text.find("\n", at + 1)
+	return text.substr(at, end - at) if end > at else text.substr(at)
 
 # A function's body in the battle's source, from its `func` line to the next.
 func _body(name: String) -> String:
@@ -753,7 +744,15 @@ func _s7_documents(s: Node) -> void:
 		_ci(s, "RESOLVE_RISE_PRICE")]
 	var state_md := _doc("res://docs/state.md")
 	var master := _doc("res://docs/master.html")
-	ok(_flat(_block(state_md, STATE_HEAD)).contains(sentence), "§7: the state does not state what Resolve fills by and buys off the constants: '%s'" % sentence)
+	var st_bullet := _bullet(state_md, STATE_HEAD)
+	var st_need: Array = ["pool of %d (`RESOLVE_CAP`)" % _ci(s, "RESOLVE_CAP"),
+		"fills +%d kill, +%d Break, +%d Perfect press" % [_ci(s, "RESOLVE_PER_KILL"), _ci(s, "RESOLVE_PER_BREAK"), _ci(s, "RESOLVE_PER_PERFECT")],
+		"Stand Together −%d%% blow damage %d turns for %d" % [int(round(_cf(s, "RESOLVE_STAND_CUT") * 100)), _ci(s, "RESOLVE_STAND_TURNS"),
+			_ci(s, "RESOLVE_STAND_PRICE")],
+		"Press On next turn %d%% of a basic swing sooner for %d" % [int(round(_cf(s, "RESOLVE_PRESS_SWING") * 100)), _ci(s, "RESOLVE_PRESS_PRICE")],
+		"Rise Again revive at %d%% once a fight for %d" % [int(round(_cf(s, "RESOLVE_RISE_PCT") * 100)), _ci(s, "RESOLVE_RISE_PRICE")]]
+	var st_missing: Array = st_need.filter(func(n): return not st_bullet.contains(n))
+	ok(st_missing.is_empty(), "§7: the state does not state what Resolve fills by and buys off the constants: '%s'" % [st_missing])
 	ok(_untagged(master).contains(sentence), "§7: the master document does not state what Resolve fills by and buys off the constants: '%s'" % sentence)
 	var row := "<tr><td>Stand Together</td><td>Takes %d%% less damage from blows: every standing hero, when a hero calls Stand Together with the heroes' Resolve (&sect;4.11), for %d turns." % [
 		int(round(_cf(s, "RESOLVE_STAND_CUT") * 100)), _ci(s, "RESOLVE_STAND_TURNS")]

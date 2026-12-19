@@ -26,8 +26,8 @@
 #       inside it stacks there and makes no second.
 #   §7  THE DRAFT LABEL: Mocking Blow and Snare Trap name Foxglove's recipe, Explosive Shot (a Poison by its field) too; no other name the game
 #       holds is Foxglove, and its near-misses are the set KY named (BR §1's sweep).
-#   §8  THE RECORD: master.html, CLAUDE.md's conjunction block and the state say Foxglove is built; CLAUDE.md's, since KZ, that
-#       Reckoning is built too.
+#   §8  THE RECORD: master.html, docs/design-rules.md's conjunction block and the state's Conjunctions bullet say Foxglove is
+#       built; the rule's block, since KZ, that Reckoning is built too.
 #   §9  The player's files are as this gate found them.
 #
 # What it cannot assert, said so it is not mistaken for coverage: whether a Poison that grows while its body is held under a taunt
@@ -723,15 +723,17 @@ func _s8_record() -> void:
 	# BATCH KZ — five are in the game since Reckoning; the row is still Foxglove's.
 	ok(master.contains("<tr><td>Foxglove</td>") and master.contains("are in the game"),
 		"§8: master.html has no Foxglove row, or its conjunction block does not say which are in the game")
-	var rules := preload("res://battle_source.gd").get_file_as_string("res://CLAUDE.md")
-	var c_at := rules.find("## STANDING RULE — TWO AFFLICTIONS MEETING ON ONE BODY MAKE A THIRD")
-	var cblk := _flat(rules.substr(c_at, rules.find("\n## ", c_at + 10) - c_at)) if c_at >= 0 else ""
+	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
+	var c_at := rules.find("### Conjunctions: two afflictions on one body make a third [")
+	var cblk := _flat(rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	# BATCH KZ — Reckoning is the fifth, built: the block says so where it said *designed*.
-	ok(cblk.contains("Foxglove is the fourth, built at KY") and cblk.contains("Reckoning is the fifth, built at KZ")
-		and not cblk.contains("Contagion and Reckoning are designed"),
+	# DOCS CLEANUP — the rule moved to docs/design-rules.md; the block names the five that ship.
+	ok(cblk.contains("Foxglove (Poison + Mocked)") and cblk.contains("Reckoning (Ruin + Stunned)"),
 		"§8: CLAUDE.md's conjunction block does not say Foxglove is built, or that Reckoning is")
-	var state := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/state.md"))
-	ok(state.contains("FOXGLOVE BUILT AT KY") and not state.contains("Contagion and Reckoning are designed"),
+	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")
+	var st_at := state.find("\n- **Conjunctions** — ")
+	var st_bullet := state.substr(st_at, state.find("\n", st_at + 1) - st_at) if st_at >= 0 else ""
+	ok(st_bullet.contains("Foxglove (Poison+Mocked: Poison +1 stack each maker turn"),
 		"§8: docs/state.md's conjunction block does not say Foxglove is built, or still holds Contagion designed")
 
 

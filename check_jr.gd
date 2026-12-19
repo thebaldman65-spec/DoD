@@ -13,15 +13,14 @@
 #   §2   A CITATION IS THE TEXT: no `file:NNN` citation, in any of its four spellings, stands in a document this gate holds (C04);
 #        none was replaced by another spelling of a line number (C05); the rule stands in `docs/ways-of-working.md` (C06); every
 #        kind of record that keeps a line is excluded HERE, by name and with its reason, and every excluded record is held at its
-#        count so none grows (C07); and the state's replacements quote lines that stand in the functions they name.
-#   §3   THE INDEX AND THREE STALE CLAIMS: every trigger a close-read owed is in its row (C08), within `check_is` §5's 400 bytes (C09,
-#        C10); the two rows that took a dial name one (C11); no row names a block that does not exist (C12); the Malice ledger's
-#        comment, `relics.gd`'s header and the strays' count say what the code does (C13).
-#   §4   THE TWO READINGS: both files read at the open and the close, and the room projected for the next batch (C14).
+#        count so none grows (C07).
+#   §3   THREE STALE CLAIMS: the Malice ledger's comment, `relics.gd`'s header and the strays' count say what the code does (C13).
+#        (The old state's index rows, C08–C12, its quoted replacements, and §4's two readings, C14, policed the archived
+#        `docs/state.md` and `CLAUDE.md` — `DoD-archive/state-2026-12-18.md`, `DoD-archive/CLAUDE-2026-12-18.md` — and are retired.)
 #   §5   WHAT IS DELIBERATELY NOT DONE: no dial pulled and no figure of JQ's moved (C15); the deck closed at twenty-five (C16).
 #   §6   the player's files, as this gate found them.
-#   Every needle is the rule's own words, never the batch code beside them — but for the blocks' headings §0 and §3 read, which are
-#   named for their batches; §4's projection is read by its shape (`PROJECTED FOR` and any batch's code). A block a later batch
+#   Every needle is the rule's own words, never the batch code beside them — but for the blocks' headings §0 reads, which are
+#   named for their batches. A block a later batch
 #   archives is read where it went or skipped with a notice, so this gate does not red the batch that closes what it holds. Every
 #   member is asked for before it is read, so HEAD's tree reds here (H01, H02) rather than throwing.
 #
@@ -87,7 +86,7 @@ const WARBAND_AT_HEAD_MD5 := "f261e6345f22f42bc41a7f81276e066b"
 # THE RULE's OWN WORDS, where `docs/ways-of-working.md` states it (C06).
 const CITE_RULE := "a record cites a file, a function and a quoted line, never a line number"
 # HELD AT ZERO: every document the state, the rules and the reports are written in. The reports are listed at run time.
-const HELD := ["res://docs/state.md", "res://CLAUDE.md", "res://docs/master.html", "res://docs/instrument-rules.md",
+const HELD := ["res://docs/state.md", "res://CLAUDE.md", "res://docs/design-rules.md", "res://docs/master.html", "res://docs/instrument-rules.md",
 	"res://docs/ways-of-working.md", "res://docs/combat-rules.md", "res://docs/text-standard.html", "res://docs/design-notes.md",
 	"res://docs/changelog.html", "res://README.md"]
 # THE KINDS EXCLUDED, BY NAME AND WITH THE REASON — the gate's own list, never a hand-skip (C07).
@@ -113,52 +112,7 @@ const LINE_L_REPORTS := 34
 # file's name, a space and a number cannot be told from a size by any pattern, so it is no arm here (FOUND AT JR names it).
 const RARE_SPELLINGS := {"§N:N": ["§\\d+[a-z]?:\\d{2,}", 38], ":N:": ["(?<=[\\s(\\[/,;]):\\d{2,}(?:[-–]\\d+)?:", 7], "file#N": ["\\.(?:gd|py|sh|md|html)#\\d+", 2]}
 # A FENCED BLOCK IN A REPORT IS QUOTED OUTPUT (a grep's listing), kept as the tool printed it: the scan reads around it.
-# THE STATE's REPLACEMENTS, EACH A FILE, A FUNCTION (`` for a file-scope line) AND THE LINE IT QUOTES: each must stand there.
-# `Gate.fn_body` STRIPS COMMENTS, so a comment quoted inside a function is read at file scope ("" as its function).
-# RETIRED AT LJ §2, both halves gone together: `check_gx`'s two `_label_with` locates in `_s3_the_three_surfaces` and
-# `_s4b_the_panels_worst_case`, which find the rune's tile by its name since LJ, and the state's words for them (GY's item 3).
-const STATE_QUOTES := [
-	["check_ct_map.gd", "_process", "ok(lowest <= draft_top,", "ok(lowest <= draft_top,"],
-	["check_gp.gd", "", "because `hold_rune` slots an", "func _unslot_engines()"],
-	["check_gm.gd", "_s2_bound_cards", "ok(run.ability_slots_used(m_held) == run.ability_slots_used(m_drop) - freed", "ok(run.ability_slots_used(m_held) == run.ability_slots_used(m_drop) - freed"],
-	["check_gn.gd", "_s0_the_kit", "Classes.opening_kit(", "Classes.opening_kit"],
-	["test_batch_as.gd", "_live_boss", "if slot.get_child(0).tooltip_text.begins_with(boss.unit_name):", "if slot.get_child(0).tooltip_text.begins_with(boss.unit_name):"],
-	["check_ct_map.gd", "_process", "if n is Label and String(n.text).begins_with(\"THE DRAFT\"):", "if n is Label and String(n.text).begins_with(\"THE DRAFT\"):"],
-	["scripts/battle.gd", "_resolve", "if attacker.is_hero and attacker.has_engine(\"trapper\") \\", "if attacker.is_hero and attacker.has_engine(\"trapper\") \\"],
-	["scripts/battle.gd", "_resolve", "if ab.display_name == \"Pinning Shot\" and not target.dead:", "if ab.display_name == \"Pinning Shot\" and not target.dead:"],
-	["scripts/battle.gd", "_resolve_special", "if attacker.rune_bare_altar > 0:", "if attacker.rune_bare_altar > 0:"],
-	["scripts/battle.gd", "_resolve_special", "ds_pct *= 0.5", "ds_pct *= 0.5"],
-	["scripts/battle.gd", "_recast_writes", "base = int(round(u.max_hp * (0.35 + 0.01 * u.stalwart_step)))", "base = int(round(u.max_hp * (0.35 + 0.01 * u.stalwart_step)))"],
-	["scripts/battle.gd", "", "# DOD_SIM_TALENTS=\"bz_bloodcraze:3,wd_toughness:2\" force-learns", "the `DOD_SIM_TALENTS` example in `battle.gd`'s `_spawn_units`"],
-	["scripts/battle.gd", "_resolve", "→ Talent: Richocet — the block staggers", "→ Talent: Richocet — the block staggers"],
-	["scripts/battle.gd", "_dot_pass", "if dot_died:", "if dot_died:"],
-	["scripts/battle.gd", "_dot_pass", "_log(\"† %s dies\" % u.unit_name, \"#e05050\")", "_log(\"† %s dies\" % u.unit_name, \"#e05050\")"],
-	["scripts/unit.gd", "", "var ricochet_ranks", "var ricochet_ranks"],
-	["scripts/unit.gd", "", "var block_chance := 0.0", "var block_chance := 0.0"],
-	["scripts/battle.gd", "", "every one of the five fields is read from it", "every one of the five fields is read from it"],
-	["scripts/battle.gd", "", "so what is graded and what is DRAWN are the same", "the same / five numbers"],
-	["scripts/battle.gd", "", "a member rather than a changed return type because the function has three", "the function has three / call sites"],
-	["scripts/events.gd", "", "EVENTS ARE RESOURCE CONVERSIONS NOW", "EVENTS ARE RESOURCE CONVERSIONS NOW"],
-]
-# ── §3's ROWS ─────────────────────────────────────────────────────────────────
-# EVERY TRIGGER THREE CLOSE-READS OWED, BY ITS ROW (C08): JQ's eight rows, JP's two, JO's two. A row carries the trigger, or one the
-# owed phrase contains — which routes every brief naming it.
-const OWED := {
-	"### FOUND AT JJ AND NOT FIXED": ["credit nobody", "kill term"],
-	"### Carried, with measurements attached": ["re-tune", "every text that states it"],
-	"### THE SHARE CENSUS": ["Encumbered", "warband cooldowns"],
-	"### THE TALENT LAYER IS BUILT (FX); FIVE THINGS IN IT, AND SEVEN OF FW'S EDGES, ARE THE DESIGNER'S": ["Cleanse Debuffs Each Turn"],
-	"### THE DRAFT AUDIT": ["ability corpus", "PER_CLASS_DEPTH"],
-	"### THE BOSS-PICK POOLS": ["class-wide draft pool"],
-	"### THE THREE PRICING QUESTIONS": ["new draft card price", "kit card baseline"],
-	"### Carried from the code, reported and deliberately not fixed": ["RECAST_GATED", "new draft card"],
-	"### FOUND AT HN AND NOT FIXED": ["condition on", "condition_met"],
-	"### Small, and still owed": ["fixed boards", "attacks off"],
-	"### FOUND AT GP AND NOT FIXED": ["can be blocked"],
-	"### **AND FP's `block_chance` FINDING TRAVELS WITH IT": ["can be blocked"],
-}
-const ROW_CEILING := 400
-const DIAL_ROWS := ["### THE WARBAND's COOLDOWNS", "### WHAT THE RAISE DID, AND THE GAME WITH TALENTS"]
+# ── §3's STALE CLAIMS ────────────────────────────────────────────────────────
 const LEDGER_SAYS := "three warband heals' log lines"
 const LEDGER_STALE := "nothing in the game reads it"
 const RELICS_STALE := "one per zone-boss kill"
@@ -167,15 +121,11 @@ const STRAYS_ITEM := "### FOUND AT JD AND NOT FIXED"
 const COUNT_WORDS := {8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 # ── §0 and §5 ─────────────────────────────────────────────────────────────────
 const ANSWERED := "all accepted as taken"
-const OWED_HEAD := "### JQ's RULINGS OWED"
 const STRUCK_HEAD := "### ~~JQ's RULINGS OWED~~"
-const NEW_OWED_HEAD := "### JR's RULINGS OWED"
 const REVERSAL := "**Reversing it**"
 const CLERIC_CUT := 0.5
 const JQ_FIGURES := {"FORSAKE_TURNS": 3, "READ_THE_TELL_PCT": 20}
 const DECK_MD5 := "1d1f37491e4611bb78f94577074ede99"
-const READINGS := ["`CLAUDE.md`", "`docs/state.md`"]
-const PROJECTED := "\\*\\*PROJECTED FOR [A-Z]{2}\\*\\*"
 const NEW_STRUCK_HEAD := "### ~~JR's RULINGS OWED~~"
 
 var _g := Gate.new()
@@ -201,7 +151,6 @@ func _initialize() -> void:
 	_s1_the_carriers()
 	_s2_the_citations()
 	_s3_the_index()
-	_s4_the_readings()
 	_s5_not_done()
 	_s6_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -240,35 +189,10 @@ func _block(text: String, head: String) -> String:
 	return text.substr(at)
 
 
-# THE INDEX's ROW FOR A HEADING: its whole line, or "" when the index holds none.
-func _row(state: String, head: String) -> String:
-	var a := state.find("<!-- INDEX:BEGIN")
-	var b := state.find("<!-- INDEX:END")
-	if a < 0 or b < a:
-		return ""
-	for raw in state.substr(a, b - a).split("\n"):
-		var line := String(raw)
-		if line.begins_with("- `` " + head + " `` "):
-			return line
-	return ""
-
-
-func _triggers(row: String) -> Array:
-	var at := row.find("*triggers:* ")
-	if at < 0:
-		return []
-	var out: Array = []
-	for t in row.substr(at + 12).split(","):
-		out.append(String(t).strip_edges())
-	return out
-
-
 # ── §0 — THE RECORD ───────────────────────────────────────────────────────────
 
 func _s0_the_record() -> void:
 	print("\n§0 — JQ's seven rulings answered and archived; the batch's own choices owed with their reversals")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n" + OWED_HEAD), "§0: %s is still in the open queue — it was answered" % OWED_HEAD)
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), STRUCK_HEAD))
 	var items := 0
 	for n in range(1, 8):
@@ -276,10 +200,8 @@ func _s0_the_record() -> void:
 			items += 1
 	print("    the archive's struck block: %d of its seven rulings, answered: %s" % [items, str(struck.contains(ANSWERED))])
 	ok(struck.contains(ANSWERED) and items == 7, "§0: the archive does not hold JQ's seven rulings struck and answered (%d items)" % items)
-	var owed := _block(state, NEW_OWED_HEAD)
-	if owed == "":
-		owed = _block(_doc("res://DoD-archive/state-archive.md"), NEW_STRUCK_HEAD)
-		print("    JR's rulings answered and archived: read struck in the archive")
+	# JR's rulings were answered and archived: read struck in the archive.
+	var owed := _block(_doc("res://DoD-archive/state-archive.md"), NEW_STRUCK_HEAD)
 	var n_owed := 0
 	var bare: Array = []
 	for raw in owed.split("\n"):
@@ -682,72 +604,13 @@ func _s2_the_citations() -> void:
 	ok(n_scripts > 20 and code_found.is_empty(), "§2: a line-number citation stands in the game's code: %s" % str(code_found.slice(0, 8)))
 	# C06 — THE RULE.
 	ok(_flat(_doc("res://docs/ways-of-working.md")).contains(CITE_RULE), "§2: the citation rule is not in docs/ways-of-working.md")
-	# THE STATE's REPLACEMENTS QUOTE WHAT STANDS.
-	var gone: Array = []
-	var unsaid: Array = []
-	var st_flat := _flat(_doc("res://docs/state.md"))
-	for q in STATE_QUOTES:
-		var path := "res://" + String(q[0])
-		var body := preload("res://battle_source.gd").get_file_as_string(path) if String(q[1]) == "" else Gate.fn_body(String(q[0]), String(q[1]), _cache)
-		if not body.contains(String(q[2])):
-			gone.append("%s %s: %s" % [q[0], q[1], q[2]])
-		if String(q[3]) != "" and not st_flat.contains(_flat(String(q[3]))):
-			unsaid.append("%s: %s" % [q[0], q[3]])
-	print("    the state's words for them: %d of %d stand" % [STATE_QUOTES.size() - unsaid.size(), STATE_QUOTES.size()])
-	ok(unsaid.is_empty(), "§2: the state no longer cites a quote this gate holds — re-point the pair: %s" % str(unsaid))
-	print("    the state's quotes: %d of %d stand" % [STATE_QUOTES.size() - gone.size(), STATE_QUOTES.size()])
-	ok(gone.is_empty(), "§2: a quote the state cites no longer stands where it says: %s" % str(gone))
 
 
 # ── §3 — THE INDEX AND THREE STALE CLAIMS ─────────────────────────────────────
 
 func _s3_the_index() -> void:
-	print("\n§3 — every owed trigger in its row; the dials named; no row names nothing; three stale claims put right")
+	print("\n§3 — three stale claims put right")
 	var state := _doc("res://docs/state.md")
-	var missing: Array = []
-	var over: Array = []
-	var archived_rows: Array = []
-	for head in OWED:
-		var row := _row(state, String(head))
-		if row == "" and not state.contains("\n" + String(head)):
-			archived_rows.append(head)
-			continue
-		var trig := _triggers(row)
-		if row.to_utf8_buffer().size() > ROW_CEILING:
-			over.append("%s (%d B)" % [head, row.to_utf8_buffer().size()])
-		for want in OWED[head]:
-			var met := false
-			for t in trig:
-				if String(t) == String(want) or (String(t).length() >= 4 and String(want).contains(String(t))):
-					met = true
-			if not met:
-				missing.append("%s: %s" % [head, want])
-	print("    owed triggers: %d rows, %d still owed; rows over %d B: %s; rows gone with their archived blocks: %s" % [OWED.size(), missing.size(), ROW_CEILING, str(over), str(archived_rows)])
-	ok(missing.is_empty(), "§3: a trigger a close-read owed is still owed: %s" % str(missing))
-	ok(over.is_empty(), "§3: a row passes %d bytes: %s" % [ROW_CEILING, str(over)])
-	for head in DIAL_ROWS:
-		var named := false
-		for t in _triggers(_row(state, head)):
-			if String(t).begins_with("dial"):
-				named = true
-		ok(named, "§3: %s took a dial and no trigger in its row names one" % head)
-	# C12 — EVERY BLOCK A ROW NAMES EXISTS.
-	var a := state.find("<!-- INDEX:BEGIN")
-	var b := state.find("<!-- INDEX:END")
-	var dead: Array = []
-	for m in _rx("`` (#{2,3} [^`]+?) ``").search_all(state.substr(a, b - a)):
-		var h := m.get_string(1)
-		if not state.contains("\n" + h):
-			dead.append(h)
-	for m in _rx("holds others \\(([^)]*)\\)").search_all(state.substr(a, b - a)):
-		for nm in m.get_string(1).split(", "):
-			var name := String(nm).strip_edges()
-			if name == "" or name.begins_with("the ") or name.begins_with("its "):
-				continue
-			if not state.contains("\n### " + name) and not state.contains("\n## " + name):
-				dead.append(name)
-	print("    blocks the index names that do not exist: %s" % str(dead))
-	ok(dead.is_empty(), "§3: the index names a block that does not exist: %s" % str(dead))
 	# C13 — THE LEDGER's COMMENT.
 	var bsrc := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	var at := bsrc.find("\nvar malice_ledger")
@@ -770,21 +633,6 @@ func _s3_the_index() -> void:
 	print("    KNOWN_STRAYS holds %d; the state says %s" % [n, said.get_string(1) if said != null else "nothing (the item closed)"])
 	ok(n > 0 and (said == null or (COUNT_WORDS.has(n) and said.get_string(1) == COUNT_WORDS[n])),
 		"§3: the strays' count the state gives is not KNOWN_STRAYS' %d" % n)
-
-
-# ── §4 — THE TWO READINGS ─────────────────────────────────────────────────────
-
-func _s4_the_readings() -> void:
-	print("\n§4 — both files read at the open and the close, and the room projected for the next batch")
-	var where := _block(_doc("res://docs/state.md"), "## WHERE THE PROJECT IS")
-	for f in READINGS:
-		var hit := false
-		for raw in where.split("\n"):
-			var line := String(raw)
-			if line.contains(String(f)) and line.contains("at the open") and line.contains("at the close"):
-				hit = true
-		ok(hit, "§4: the WHERE block does not read %s at the open and at the close" % f)
-	ok(_rx(PROJECTED).search(where) != null, "§4: the WHERE block projects no room for the next batch (no PROJECTED FOR line)")
 
 
 # ── §5 — WHAT IS DELIBERATELY NOT DONE ────────────────────────────────────────

@@ -1,14 +1,14 @@
 # THE GATE FOR THE FROZEN PLAINS.
 #
-#   §0   THE RECORD: JR's five rulings answered and archived; the batch's own choices each owed as a ruling with its reversal; the
-#        state's ceiling at 520 KiB in the sentence `check_fg` §4 reads, its reason beside it and the 440 it supersedes recorded (C15).
+#   §0   THE RECORD: JR's five rulings answered and archived; the batch's own choices each owed as a ruling with its reversal. (The
+#        state's ceiling, C15, and §6's two readings policed the archived `docs/state.md`'s size and are retired.)
 #   §1   THE ZONE: JS's placement (slots 1 and 3, never 2) and its two rosters replayed as JS's; since JX (the designer's ruling) the
 #        Frozen Plains a candidate at every stage, the stage count three (C01); a roster for each slot
 #        it hosts (C02); every kind tagged for all three old rosters takes both new ones, and no kind tagged for fewer travels (C04);
 #        each new roster fields four to six bodies, DERIVED through the composer's list (which the game's draw counts, `check_jv`)
 #        for every budget a fight node rolls
 #        (C03); a player's run and a sim's draw every zone at every stage (since JX), and a sim's flag
-#        holds the first (DRIVEN); each of the six's shares of a fight node as the state records it (JS's world replayed: since
+#        holds the first (DRIVEN); each of the six's shares of a fight node printed (JS's world replayed: since
 #        KJ its kits, tiers and healths as KJ found them); and every background dict
 #        names the zone and a zone it does not name falls back (C05: the battle's DRIVEN, the map's and the event screen's read).
 #   §2   THE SIX KINDS: each its role, power and enemy role, its Attack its role's (C07), the zone's signature — frost resisted,
@@ -19,7 +19,7 @@
 #        warband's door, DRIVEN — and the Stillwrought a second carrier of Sap (C09); the kept table `JS-kinds.tsv` re-derived
 #        row by row, and master §9's table row for each of the seven read against the data (H02). Since KJ what §2 asks of JS's
 #        authorship — the kind each stands for, the second moves, what they lay, the spends, Sap's carriers, the Matron's Raise, the
-#        board, the kept table and the state's record — is asked of the six as KJ found them (`Gate.warband_before_kj()`); their
+#        board and the kept table — is asked of the six as KJ found them (`Gate.warband_before_kj()`); their
 #        shape and master's rows are read live.
 #   §3   THE ICEWROUGHT TITAN: the Frozen Plains' boss lays Chilled stacks for 3 turns on one hero with a blow (C10; a freeze
 #        for one turn from JS to KL, the designer's answer 2 at KL); DRIVEN on a real board — the chill lands on a hit, a Block or
@@ -29,9 +29,9 @@
 #   §5   WHAT IS DELIBERATELY NOT DONE: the warband's data with JS's additions taken out (and since KJ, KJ's rework set aside)
 #        reads as JR landed it, the Cleric's cut
 #        stands (C14); the deck closed at twenty-five (C16).
-#   §6   the two readings and the projection; the player's files, as this gate found them.
+#   §6   the player's files, as this gate found them.
 #   Every needle is the rule's own words, never the batch code beside them — but for the blocks' headings §0 reads, which are named for
-#   their batches, the ceiling's record of the raise it supersedes (*raised at JJ §1*), and §4's row label (*a JS kind*), the count's own.
+#   their batches, and §4's row label (*a JS kind*), the count's own.
 #   Every new kind is asked for before it is read, so HEAD's tree reds here (H01, H02) rather than throwing.
 #
 #   /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script check_js.gd
@@ -109,9 +109,6 @@ const STATUSES_SINCE := ["black_rot", "noxious_fumes", "submerged",
 const KJ_FIELDS := ["abilities", "power", "max_hp"]
 # THE REFERENCE BOARD THE LINE PRICES HEALS AND SPENDS ON (`check_ji` §1a, `check_jk` §2): the median composable body and the
 # median basic, DERIVED with the seven taken out and with them in. JS's six straddle both, so no band of an existing kind moved.
-# THE STATE's RECORD OF THE SIX SECOND MOVES' FIGURES (R01): the sentence and the moves it names, each read against the data.
-const RECORD_HEAD := "### THE FROZEN PLAINS"
-const RECORD_SAYS := "each the least whole damage that clears the line"
 # ── §3's TITAN ────────────────────────────────────────────────────────────────
 const FREEZE := "Entomb"
 # WHAT ENTOMB LAYS SINCE KL (the designer's answer 2, *"One Chilled stack"*): Chilled for 3 turns, two stacks since KS, the clock an
@@ -137,17 +134,9 @@ const CLERIC_CUT := 0.5
 const DECK_MD5 := "1d1f37491e4611bb78f94577074ede99"
 # ── §0 and §6 ─────────────────────────────────────────────────────────────────
 const ANSWERED := "all accepted as taken"
-const OWED_HEAD := "### JR's RULINGS OWED"
 const STRUCK_HEAD := "### ~~JR's RULINGS OWED~~"
-const NEW_OWED_HEAD := "### JS's RULINGS OWED"
 const NEW_STRUCK_HEAD := "### ~~JS's RULINGS OWED~~"
 const REVERSAL := "**Reversing it**"
-const CEILING_KIB := 520
-const CEILING_REASON := "THE CEILING's JOB WAS TO BOUND WHAT A BATCH READS, AND THE ROUTING DOES THAT NOW"
-const CEILING_SUPERSEDED := "raised at JJ §1"
-const CEILING_WAS := "above the 440 KiB"
-const READINGS := ["`CLAUDE.md`", "`docs/state.md`"]
-const PROJECTED := "\\*\\*PROJECTED FOR [A-Z]{2}\\*\\*"
 
 var _g := Gate.new()
 var _docs := {}
@@ -216,7 +205,6 @@ func _initialize() -> void:
 	await _s3_the_lost_turn(s2)
 	_s4_the_count()
 	_s5_not_done()
-	_s6_the_readings()
 	_s6_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_g.report(self)
@@ -324,9 +312,7 @@ func _dot(s: Node) -> Dictionary:
 # ── §0 — THE RECORD ───────────────────────────────────────────────────────────
 
 func _s0_the_record() -> void:
-	print("\n§0 — JR's five rulings answered and archived; the batch's own choices owed with their reversals; the ceiling at 520 KiB")
-	var state := _doc("res://docs/state.md")
-	ok(not state.contains("\n" + OWED_HEAD), "§0: %s is still in the open queue — it was answered" % OWED_HEAD)
+	print("\n§0 — JR's five rulings answered and archived; the batch's own choices owed with their reversals")
 	var struck := _flat(_block(_doc("res://DoD-archive/state-archive.md"), STRUCK_HEAD))
 	var items := 0
 	for n in range(1, 6):
@@ -334,10 +320,8 @@ func _s0_the_record() -> void:
 			items += 1
 	print("    the archive's struck block: %d of its five rulings, answered: %s" % [items, str(struck.contains(ANSWERED))])
 	ok(struck.contains(ANSWERED) and items == 5, "§0: the archive does not hold JR's five rulings struck and answered (%d items)" % items)
-	var owed := _block(state, NEW_OWED_HEAD)
-	if owed == "":
-		owed = _block(_doc("res://DoD-archive/state-archive.md"), NEW_STRUCK_HEAD)
-		print("    JS's rulings answered and archived: read struck in the archive")
+	# JS's rulings were answered and archived: read struck in the archive.
+	var owed := _block(_doc("res://DoD-archive/state-archive.md"), NEW_STRUCK_HEAD)
 	var n_owed := 0
 	var bare: Array = []
 	for raw in owed.split("\n"):
@@ -348,20 +332,6 @@ func _s0_the_record() -> void:
 				bare.append(line.substr(0, 60))
 	print("    the rulings owed: %d items" % n_owed)
 	ok(n_owed >= 3 and bare.is_empty(), "§0: the batch's own choices are not each owed with a reversal (%d items; without one: %s)" % [n_owed, bare])
-	# C15 — THE CEILING, IN THE SENTENCE `check_fg` §4 PARSES, WITH ITS REASON AND THE RAISE IT SUPERSEDES.
-	var st := _flat(state)
-	var rx := RegEx.new()
-	rx.compile("THIS FILE'S CEILING IS ([0-9]+) KiB")
-	var bars: Array = []
-	for m in rx.search_all(st):
-		if not bars.has(int(m.get_string(1))):
-			bars.append(int(m.get_string(1)))
-	print("    the state's ceiling reads %s KiB" % str(bars))
-	ok(bars == [CEILING_KIB], "§0: the state's ceiling reads %s KiB, not %d" % [str(bars), CEILING_KIB])
-	var at := st.find("THIS FILE'S CEILING IS")
-	var para := st.substr(at, 3500) if at >= 0 else ""
-	ok(para.contains(CEILING_REASON), "§0: the ceiling was raised without its reason beside it — the routing bounds what a batch reads")
-	ok(para.contains(CEILING_SUPERSEDED) and para.contains(CEILING_WAS), "§0: the raise the new ceiling supersedes, or the figure it set, is gone from beside it — a supersession is recorded, never deleted")
 
 
 # ── §1 — THE ZONE ─────────────────────────────────────────────────────────────
@@ -447,28 +417,18 @@ func _s1_the_zone() -> void:
 			var each := FOUR_TO_SIX.filter(func(x): return float(sz.get(x, 0.0)) > 0.0)
 			ok(each.size() == FOUR_TO_SIX.size() and four >= FOUR_TO_SIX_SHARE,
 				"§1: roster %d cannot field four to six bodies: it fields %s of them, and four to six in %.3f of fight draws" % [int(r4), str(each), four])
-	# R01 — THE SHARES THE STATE RECORDS, DERIVED THROUGH THE SAME DOOR: every roster's four-to-six share, each of the six's share of a
-	# fight node on each new roster it is in, and the finale's Sap carriers together and the Orc Hexer alone. Each figure, to one
-	# place, stands in THE FROZEN PLAINS' block, so a re-tune that moves one leaves a text that reds here.
-	var rec := _flat(_block(_doc("res://docs/state.md"), RECORD_HEAD))
-	var said: Array = []
-	for r6 in fours:
-		said.append("%.1f%%" % (100.0 * float(fours[r6])))
+	# THE SHARES, DERIVED THROUGH THE SAME DOOR AND PRINTED: each of the six's share of a fight node on each new roster it is in, and
+	# the finale's Sap carriers together and the Orc Hexer alone. (The archived state's record of them is no longer read.)
 	var shares: Array = []
 	for k5 in SIX:
 		for r7 in ids:
 			if data.has(k5) and _zones(data[k5]).has(r7):
 				var sh := float((_cache.get("kinds_%d" % r7, {}) as Dictionary).get(k5, 0.0))
 				shares.append("%s %d %.1f%%" % [k5, r7, 100.0 * sh])
-				said.append("%.1f%%" % (100.0 * sh))
 	var fin: int = int(ids[ids.size() - 1]) if not ids.is_empty() else -1
 	var sap_all := float(_cache.get("sap_%d" % fin, 0.0))
 	var sap_hexer := float((_cache.get("kinds_%d" % fin, {}) as Dictionary).get("hexer", 0.0))
-	said.append("%.1f%%" % (100.0 * sap_all))
-	said.append("%.1f%%" % (100.0 * sap_hexer))
 	print("    a fight node fields: %s; in roster %d a Sap carrier %.1f%%, the Orc Hexer %.1f%%" % [", ".join(shares), fin, 100.0 * sap_all, 100.0 * sap_hexer])
-	var unstated := said.filter(func(x): return not rec.contains(String(x)))
-	ok(not rec.is_empty() and unstated.is_empty(), "§1: the state's record of the Frozen Plains does not state a share as the composer fields it: %s" % [unstated])
 
 
 func _fight_themes() -> Array:
@@ -637,8 +597,8 @@ func _s2_the_six() -> void:
 	# tier and gave each kind a move of the designer's (the Thrall and the Hailcaster a bite on the basic alone, the Bulwark a
 	# brace, the Rimehorn a fury, the Matron a heal without the Raise, the Stillwrought a Silence), and moved the Totemist a tier.
 	# What §2 asks of JS's authorship — the kind each stands for, each second move at JI's line and what it lays, the spends,
-	# Sap's carriers, the Matron's Raise, no status laid but those standing before JS, the reference board, the kept table and
-	# the state's record — is asked of the six as KJ found them; their shape is read live, and master §9's rows against the data.
+	# Sap's carriers, the Matron's Raise, no status laid but those standing before JS, the reference board and the kept
+	# table — is asked of the six as KJ found them; their shape is read live, and master §9's rows against the data.
 	var js_data: Dictionary = Gate.warband_before_kj()
 	var price := float(JI.break_figures().get("price", -1.0))
 	ok(price > 0.0, "§2: the Break price could not be read off check_ji")
@@ -784,20 +744,6 @@ func _s2_the_six() -> void:
 	print("    the reference board: the median composable body %.1f (%.1f without the seven), the median basic %.3f (%.3f without)" % [body, body_before, med, med_before])
 	ok(absf(body - body_before) < 0.001 and absf(med - med_before) < 0.001,
 		"§2: the seven moved the line's reference board — the median body %.1f against %.1f without them, the median basic %.3f against %.3f — so an existing kind's heal or spend is priced anew" % [body, body_before, med, med_before])
-	# R01 — THE STATE's RECORD OF THE SIX SECOND MOVES' DAMAGE FOLLOWS THE DATA.
-	var rec := _flat(_block(_doc("res://docs/state.md"), RECORD_HEAD))
-	ok(rec.contains(RECORD_SAYS), "§2: the state holds no record of the second moves' figures (%s)" % RECORD_HEAD)
-	var stale: Array = []
-	for k7 in SIX.keys() + [BOSS]:
-		if not js_data.has(k7):
-			continue
-		var nm := String(SIX[k7][5]) if SIX.has(k7) else FREEZE
-		var mv := _move(js_data[k7], nm)
-		if mv.is_empty() or int(mv.get("damage", 0)) <= 0:
-			continue
-		if not rec.contains("%s %d" % [nm, int(mv["damage"])]):
-			stale.append("%s %d" % [nm, int(mv["damage"])])
-	ok(stale.is_empty(), "§2: the state's record does not state the second moves as the data holds them: %s" % [stale])
 	_s2_the_kept_table(js_data, dot, price)
 	_s2_the_master_rows(data)
 
@@ -1258,22 +1204,7 @@ func _s5_not_done() -> void:
 		"§5: the deck holds %d, not the twenty-five it closed at, or a card was swapped in it" % deck.size())
 
 
-# ── §6 — THE TWO READINGS AND THE PLAYER's FILES ─────────────────────────────
-
-func _s6_the_readings() -> void:
-	print("\n§6 — both files read at the open and the close, and the room projected for the next batch")
-	var where := _block(_doc("res://docs/state.md"), "## WHERE THE PROJECT IS")
-	for f in READINGS:
-		var hit := false
-		for raw in where.split("\n"):
-			var line := String(raw)
-			if line.contains(String(f)) and line.contains("at the open") and line.contains("at the close") and line.contains("%d KiB" % CEILING_KIB if f == "`docs/state.md`" else "KiB"):
-				hit = true
-		ok(hit, "§6: the WHERE block does not read %s at the open and at the close%s" % [f, " against its 520 KiB" if f == "`docs/state.md`" else ""])
-	var rx := RegEx.new()
-	rx.compile(PROJECTED)
-	ok(rx.search(where) != null, "§6: the WHERE block projects no room for the next batch (no PROJECTED FOR line)")
-
+# ── §6 — THE PLAYER's FILES ───────────────────────────────────────────────────
 
 func _s6_the_players_files() -> void:
 	print("\n§6 — the player's files, as this gate found them")
