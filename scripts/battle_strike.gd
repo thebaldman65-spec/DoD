@@ -545,8 +545,7 @@ func _impact_sfx(attacker: BattleUnit, ab: Ability) -> String:
 # where its lines stood** — so a strike runs what it ran, in the order it ran it, and a `special`'s blow (`_special_raw`,
 # `_special_bd`, `_special_landed`) runs the same lines. Four edits move no strike: the card's school (`dmg_type`) and a
 # status's id are passed in, *deals a blow* is `_blow_deals`, and the one armor-bypass `if` is split (the general bypasses
-# here, the card-keyed ones in the loop). Freezing Advance alone stays in the loop, among the card lines
-# beside Icy Veins: nothing writes it. A second copy for the special path would be two answers to one question.
+# here, the card-keyed ones in the loop).
 # **The pieces break at the strike loop's CARD lines that add to or re-set `raw`** (Suppressing Fire to Coup de
 # Grâce, Overpower, Debt of Iron): a multiplier moved across one of those would move a strike's figure, so they stay in the
 # loop between the calls. A card-keyed multiplier inside a run of general lines moved with its run; it names its card and
@@ -960,9 +959,6 @@ func _blow_guard(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, r
 	# Blood Price: strength bought with his own blood.
 	if attacker.has_status("blood_price"):
 		raw *= 1.25
-	# Scent of Blood: every bleedout this battle feeds the fury.
-	if attacker.scent_ranks > 0 and attacker.bleedouts_this_battle > 0:
-		raw *= 1.0 + 0.10 * attacker.scent_ranks * attacker.bleedouts_this_battle
 	# Deathwish: nothing left to lose below 35% health.
 	if attacker.deathwish_ranks > 0 and attacker.hp < attacker.max_hp * 0.35:
 		raw *= 1.0 + 0.25 * attacker.deathwish_ranks
@@ -1626,10 +1622,6 @@ func _blow_ward(attacker: BattleUnit, strike_target: BattleUnit, raw: float, def
 # The resistance a blow of this school meets, after the piercers. An arm passes the school it reads.
 func _blow_resist(attacker: BattleUnit, strike_target: BattleUnit, dmg_type: String) -> float:
 	var resist := float(strike_target.resists.get(dmg_type, 0.0))
-	# Avatar of Flame: the Pyromancer's fire ignores fire RESISTANCE
-	# (weaknesses — negative resists — still count in full).
-	if dmg_type == "fire" and attacker.avatar_flame > 0 and resist > 0.0:
-		resist = 0.0
 	# Rune of the White Flame (rune_resist_pierce, its ONLY read site):
 	# a POSITIVE resistance is thinned by this fraction. Weaknesses are
 	# untouched — the rune never shrinks a vulnerability.
@@ -1647,14 +1639,7 @@ func _blow_resist(attacker: BattleUnit, strike_target: BattleUnit, dmg_type: Str
 # and the Open Guard Precision Strike's Defensive branch lays).
 func _blow_armor(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit) -> float:
 	# Armor Penetration: each % negates a % of the target's armor.
-	# Crushing Blows (talent): pen scales with the enemy party's bleed.
 	var pen := ab.armor_pierce + attacker.pierce_bonus
-	if attacker.crushing_blows_ranks > 0:
-		var party_bleed := 0
-		for foe in enemies:
-			if not foe.dead:
-				party_bleed += foe.bleed_buildup
-		pen += 0.09 * int(party_bleed / float(_crushing_step(attacker)))
 	var effective_armor := strike_target.effective_armor() \
 		* (1.0 - clampf(pen, 0.0, 1.0))
 	# Through and Through ignores armor entirely, as Held Breath's promised shot and a One Shot execution

@@ -104,6 +104,9 @@ const STATUSES_SINCE := ["black_rot", "noxious_fumes", "submerged",
 	"seize", "marrowfire", "foxglove", "reckoning",  # BATCH KU — Seize, the second conjunction, built after JS (the designer's *Yes, Seize next*); KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
 	"stand_together",  # BATCH LB — Stand Together, a move the heroes' Resolve buys (the designer's pick, 4 December)
 	"blood_loss"]  # BATCH LP — Blood Loss, what an enemy that survives its bleedout suffers (the designer's *a blood loss*)
+# fix/twin-hunt-and-dormant — THE STATUSES RETIRED SINCE, put back into the digest: Rampage and Scent of Blood, whose entries
+# left STATUS_INFO with the dormant talent code that alone could lay them (docs/rune-seeds.md).
+const STATUSES_RETIRED := ["rampage", "scent"]
 # BATCH KJ — WHAT KJ's REWORK MOVED IN A KIND (the designer's picks: each kit cut to its tier, two kinds a tier up, seven healths
 # into their band): §1's replay of JS's world reads these as KJ found them, and the live ones come back after it.
 const KJ_FIELDS := ["abilities", "power", "max_hp"]
@@ -755,6 +758,9 @@ func _s2_the_six() -> void:
 				bad.append("%s lays %s" % [k5, id])
 	var info: Dictionary = (load("res://scripts/battle.gd") as Script).get_script_constant_map().get("STATUS_INFO", {})
 	var ids: Array = info.keys().filter(func(k): return not STATUSES_SINCE.has(String(k)))
+	for r in STATUSES_RETIRED:
+		if not ids.has(r):
+			ids.append(r)
 	ids.sort()
 	var dig := ("|".join(ids)).md5_text()
 	print("    STATUS_INFO holds %d ids (%s); JR landed %d" % [ids.size(), dig, STATUS_IDS_AT_HEAD])

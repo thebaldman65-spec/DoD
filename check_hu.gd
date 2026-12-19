@@ -1103,9 +1103,10 @@ func _s4_chips_and_broken() -> void:
 		"§4a: Frostbite and Frostbind wear one tag")
 	ok(not (counters.get("bleed", []) as Array).has(_stem(String(info["blight"][1]))),
 		"§4a: Blighted's tag is Bleed's counter's letters")
-	# The re-tagged: HU's fourteen and HV's nine (the rarer of each pair that differed only in case).
+	# The re-tagged: HU's fourteen and HV's nine (the rarer of each pair that differed only in case). Scent of Blood's
+	# `scent` left the walk with its status entry at fix/twin-hunt-and-dormant (`docs/rune-seeds.md`): nothing wrote it.
 	var fresh: Array = ["frostbind", "blight", "cripple", "faith", "blood_price", "covering_guard", "caught",
-		"retaliate", "rally_heal", "spirit_heal", "scent", "unslaked", "anvil", "deathwish",
+		"retaliate", "rally_heal", "spirit_heal", "unslaked", "anvil", "deathwish",
 		"bear_brunt", "bulwark_line", "bestial", "discipline", "downwind", "feigned_guard", "stalking_horse",
 		"snare_line", "threshold_lock"]
 	var reserved := ""
