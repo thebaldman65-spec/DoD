@@ -551,10 +551,13 @@ The card stays in `bm_abilities` and `bm_equipped`; the engine rune's `equipped`
 ### The screens say why, in one sentence [GT §3; IH §3; CO §3]
 `Run.sits_out_note`: the Kit panel (Abilities tab) names the rune that brings it back, on the row and its hover; the kit preview greys the card with the sentence on hover.
 
-### The contagion space is reserved [BA §1; GC, designer; KY]
+### The contagion space is reserved [BA §1; GC, designer; KY; FC §2, designer 18 Dec]
 A future spec's fantasy is disease and virality; nothing self-propagating may be authored into any existing spec until it is
 built. Off-limits: transmission between enemies, from a corpse, field-wide infection — anything spreading WITHOUT the hero
-acting. Poison itself is not reserved (craft, not plague). In the draft it is the Survivalist's: every pool card that lays
+acting. One move between enemies is allowed, and it is not contagion: the Shared Ruin rune moves half of a detonating Ruin
+mark to the enemy carrying the most Ruin. It creates no stacks, fires only off a mark the Occultist primed himself, and jumps
+once (a mark a jump primed does not jump on). A new effect that moves a status between enemies meets the same three bounds
+or is off-limits. Poison itself is not reserved (craft, not plague). In the draft it is the Survivalist's: every pool card that lays
 it is in his pool. Every Hunter also lays it through Snare Trap, the class kit's card, on the snare's spring [GS §1; HF §6].
 Snares and guerilla are untouched.
 Foxglove grows a Poison within one body and spreads nothing.
