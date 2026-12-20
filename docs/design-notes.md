@@ -4,6 +4,22 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Two mini-games an event can launch — 2026-12-19
+
+**Why a champion's blows are a share of the hero's health.** The design says the duel is the same for every hero and that
+the hero fights at their current health. Blows written as a share of the hero's maximum health make both true: a 99-health
+Mage and a 200-health Warden at full health face the same duel, and who should go is decided by how hurt each is and who
+should receive the Essence. It also makes the solver exact for every hero at once, since every number scales together.
+
+**Why the solver proves "from full health".** Strike never stops dealing damage, so a hero with enough health always beats
+any pattern by Striking. The claim the design asks for, *cannot be beaten by repeating Strike*, is only true up to some
+health, and full health is the most any hero can bring. The solver states it there, and also says how much health good play
+needs, which is the number a player weighs when choosing whom to send.
+
+**Why the bar is the battle's bar.** The brief said the existing press bar. The new control reads the battle's own five
+numbers and applies its grading rule, and the gate compares them at every thousandth of the bar, so the event's bar cannot
+drift from the fight's.
+
 ## Fight modifiers from events — 2026-12-19
 
 **Why a modifier is laid on the run, not on the encounter.** An event happens before the fight it changes, often several nodes

@@ -81,6 +81,10 @@
 #   schedule {event, steps: N} | {event, at: "before_boss"} | {event, at: "choose", within: N} ·
 #   fight {enemies: [kinds]} | {group: "fight" | "elite"} | {elite: kind}, + win_step, win_text, theme — the party fights
 #   (`Run.begin_event_fight`); a win reopens the event on `win_step` (or ends it, with none); a loss is any lost fight.
+# THE MINI-GAMES (feat/minigames): press_sequence {presses, sweep_times | sweep_start + sweep_factor, profile, on_perfect,
+#   on_good, on_fail, end_if} — up to N presses of the timing bar, each grade's effects applied as it lands, the player
+#   free to stop between presses · duel {champion, win_step, lose_step, decline_step} — one hero against a champion of
+#   `data/duel.json`. Both hold the event until they end, then go on to a page; `scripts/minigames.gd` has the rules.
 # MORE CONDITIONS: flags [names] (all set) · not_flags [names] (none set) · counter_min {name: n} ·
 #   counter_max {name: n} · reason "text" (the greyed sentence for any of these four).
 # ══ feat/fight-modifiers ══
@@ -94,7 +98,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -752,6 +756,13 @@ static func apply(run: Node, fx: Dictionary) -> String:
 		"fight_mod_remove":
 			var gone := FightMods.remove(run, fx)
 			return "" if gone == 0 else "%d fight modifier%s lifted" % [gone, "" if gone == 1 else "s"]
+		# THE MINI-GAMES — the game opens on the screen after the choice; the choice's outcome is what tells the player.
+		"press_sequence":
+			MiniGames.press_open(run, fx)
+			return ""
+		"duel":
+			MiniGames.duel_open(run, fx)
+			return ""
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 
