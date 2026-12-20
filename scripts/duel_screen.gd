@@ -53,7 +53,7 @@ func _redraw() -> void:
 	add_child(_body)
 	var bg := ColorRect.new()
 	bg.size = Vector2(W, H)
-	bg.color = Color(0.05, 0.06, 0.05, 0.97)
+	bg.color = Color(0.05, 0.06, 0.05)
 	_body.add_child(bg)
 	_label(String(champ.get("name", "A Champion")), Vector2(0, 26), Vector2(W, 52), 44, GOLD, true)
 	_label(String(champ.get("style", "")), Vector2(0, 80), Vector2(W, 24), 17, TEXT)
@@ -70,12 +70,13 @@ func _redraw() -> void:
 
 func _label(text: String, pos: Vector2, sz: Vector2, font_size: int, color: Color, title := false,
 		align := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
+	# The wrap is set before the size, or the label grows to its text instead of wrapping inside the box.
 	var l := Label.new()
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.text = text
 	l.position = pos
 	l.size = sz
 	l.horizontal_alignment = align
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	if title:
@@ -113,11 +114,11 @@ func _draw_pattern(at: Vector2) -> void:
 		var words := String(Duel.CHAMPION_MOVE_NAMES.get(step, step))
 		var size_line := _step_size_words(step)
 		var l := Label.new()
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.text = words + ("\n" + size_line if size_line != "" else "")
 		l.size = TILE
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.add_theme_font_size_override("font_size", 14)
 		l.add_theme_color_override("font_color", TEXT if not (staggered and i == next_idx) else DIM)
 		tile.add_child(l)
@@ -143,29 +144,42 @@ func _draw_pick() -> void:
 	_draw_kit(Vector2(0, 360), false)
 	var party: Array = run.get("party")
 	var picks: Array = MiniGames.duel_candidates(run)
-	var bw := 300.0
 	var count := picks.size() + 1
+	var bw := minf(280.0, (W - 120.0 - (count - 1) * 16.0) / count)
 	var x0 := (W - (count * bw + (count - 1) * 16.0)) / 2.0
 	var k := 0
 	for i in picks:
 		var m: Dictionary = party[int(i)]
 		var b := _button("Send %s\n%d / %d health" % [String(run.nameplate(m)), int(m["hp"]), int(m["max_hp"])],
-			Vector2(x0 + k * (bw + 16.0), 700), Vector2(bw, 72))
+			Vector2(x0 + k * (bw + 16.0), 640), Vector2(bw, 72))
 		b.set_meta("duel_pick", int(i))
 		b.pressed.connect(_pick.bind(int(i)))
 		k += 1
-	var walk := _button("Walk away", Vector2(x0 + k * (bw + 16.0), 700), Vector2(bw, 72))
+	var walk := _button("Walk away", Vector2(x0 + k * (bw + 16.0), 640), Vector2(bw, 72))
 	walk.set_meta("duel_walk", true)
 	walk.pressed.connect(_walk_away)
 
 
-func _button(text: String, pos: Vector2, sz: Vector2) -> Button:
+# A button whose words wrap inside it: the words are a label over an empty button, so the button keeps the size given
+# (a button's own text would widen it to the longest line). The words are also the button's tooltip.
+func _button(text: String, pos: Vector2, sz: Vector2, font_size := 16, align := HORIZONTAL_ALIGNMENT_CENTER) -> Button:
 	var b := Button.new()
-	b.text = text
 	b.position = pos
+	b.custom_minimum_size = sz
 	b.size = sz
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.add_theme_font_size_override("font_size", 16)
+	b.clip_contents = true
+	b.tooltip_text = text
+	b.set_meta("words", text)
+	var l := Label.new()
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.text = text
+	l.position = Vector2(10, 6)
+	l.size = sz - Vector2(20, 12)
+	l.horizontal_alignment = align
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size", font_size)
+	b.add_child(l)
 	b.pressed.connect(Music.click)
 	_body.add_child(b)
 	return b
@@ -200,8 +214,7 @@ func _draw_kit(at: Vector2, live: bool) -> void:
 		var text := "%d  %s  —  %d Stamina\n%s" % [i + 1, Duel.MOVE_NAMES[mv], Duel.cost(mv), Duel.move_text(mv)]
 		var pos := Vector2(x0 + i * (MOVE_SIZE.x + MOVE_GAP), at.y)
 		if live:
-			var b := _button(text, pos, MOVE_SIZE)
-			b.add_theme_font_size_override("font_size", 14)
+			var b := _button(text, pos, MOVE_SIZE, 14, HORIZONTAL_ALIGNMENT_LEFT)
 			b.set_meta("duel_move", mv)
 			b.disabled = stage != "duel" or Duel.cost(mv) > st
 			b.pressed.connect(choose.bind(mv))
@@ -211,10 +224,10 @@ func _draw_kit(at: Vector2, live: bool) -> void:
 			p.size = MOVE_SIZE
 			_body.add_child(p)
 			var l := Label.new()
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.text = text
 			l.position = Vector2(10, 8)
 			l.size = MOVE_SIZE - Vector2(20, 16)
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.add_theme_font_size_override("font_size", 14)
 			l.add_theme_color_override("font_color", TEXT)
 			p.add_child(l)

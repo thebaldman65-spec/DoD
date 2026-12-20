@@ -340,7 +340,7 @@
         "kind": "boon",
         "test": true,
         "weight": 0,
-        "text": "A test event for the timing-bar sequence. It is never drawn in a run.\nA smith offers to temper a blade: up to five strikes, each faster than the last. A Perfect adds Quality; a Fail cracks the blade, and two cracks shatter it. Stop after any strike.",
+        "text": "A test event for the timing-bar sequence. It is never drawn in a run.\nA smith offers to temper a blade: up to five strikes, each faster than the last.\nA Perfect adds Quality; a Fail cracks the blade, and two cracks shatter it.\nStop after any strike.",
         "counters": {
             "quality": {"label": "Quality", "start": 0, "min": 0, "max": 5},
             "cracks": {"label": "Cracks", "start": 0, "min": 0, "max": 2}

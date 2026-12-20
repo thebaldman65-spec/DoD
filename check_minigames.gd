@@ -113,7 +113,9 @@ func _new_run() -> void:
 
 func _press(scene: Node, method: String, prefix: String) -> bool:
 	for b in Gate.bound_buttons(scene, method):
-		if (b as Button).text.begins_with(prefix) and not (b as Button).disabled:
+		# The duel screen's buttons carry their words on a label over the button (`words` meta), the event's on the button.
+		var said := (b as Button).text if (b as Button).text != "" else String((b as Button).get_meta("words", ""))
+		if said.begins_with(prefix) and not (b as Button).disabled:
 			(b as Button).pressed.emit()
 			return true
 	return false
