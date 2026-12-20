@@ -25,15 +25,15 @@ static func open(parent: Node) -> GlossaryPanel:
 func _ready() -> void:
 	z_index = 95
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.7)
 	# STOP so hovers/clicks never leak to the screen underneath.
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 
 	var frame := PanelContainer.new()
-	frame.position = Vector2(140, 50)
-	frame.custom_minimum_size = Vector2(1000, 620)
+	frame.position = Vector2(168, 60)
+	frame.custom_minimum_size = Vector2(1200, 744)
 	add_child(frame)
 	var root_box := VBoxContainer.new()
 	root_box.add_theme_constant_override("separation", 8)
@@ -60,7 +60,7 @@ func _ready() -> void:
 
 	_tree = Tree.new()
 	_tree.hide_root = true
-	_tree.custom_minimum_size = Vector2(300, 0)
+	_tree.custom_minimum_size = Vector2(340, 0)
 	_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tree.item_selected.connect(_on_term_selected)
 	split.add_child(_tree)
@@ -81,7 +81,7 @@ func _ready() -> void:
 	_body = RichTextLabel.new()
 	_body.bbcode_enabled = true
 	_body.fit_content = true
-	_body.custom_minimum_size = Vector2(620, 0)
+	_body.custom_minimum_size = Vector2(780, 0)
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_font_size_override("normal_font_size", 15)
 	_body.meta_clicked.connect(_on_link)

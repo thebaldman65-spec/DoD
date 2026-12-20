@@ -43,7 +43,7 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Look.GROUND
 	add_child(bg)
 
@@ -52,8 +52,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
 	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	title.position = Vector2(0, 22)
-	title.size = Vector2(1280, 52)
+	title.position = Vector2(0, 26)
+	title.size = Vector2(1536, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -63,8 +63,8 @@ func _draw_screen() -> void:
 		Run.gold, price, Run.zone_idx + 1, Run.SLOT_COUNT]
 	sub.add_theme_font_size_override("font_size", 18)
 	sub.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	sub.position = Vector2(0, 80)
-	sub.size = Vector2(1280, 24)
+	sub.position = Vector2(0, 96)
+	sub.size = Vector2(1536, 24)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(sub)
 
@@ -73,8 +73,8 @@ func _draw_screen() -> void:
 		"Choose what he sharpens; the rest goes back on the rack.")
 	flavor.add_theme_font_size_override("font_size", 14)
 	flavor.add_theme_color_override("font_color", Look.QUIET)
-	flavor.position = Vector2(0, 112)
-	flavor.size = Vector2(1280, 44)
+	flavor.position = Vector2(0, 134)
+	flavor.size = Vector2(1536, 44)
 	flavor.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(flavor)
 
@@ -86,8 +86,8 @@ func _draw_screen() -> void:
 			"Every upgrade the heroes' abilities can take, they already have.")
 		none.add_theme_font_size_override("font_size", 17)
 		none.add_theme_color_override("font_color", Look.QUIET)
-		none.position = Vector2(0, 300)
-		none.size = Vector2(1280, 60)
+		none.position = Vector2(0, 360)
+		none.size = Vector2(1536, 60)
 		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(none)
 	for i in offer.size():
@@ -96,7 +96,7 @@ func _draw_screen() -> void:
 	var leave := Button.new()
 	leave.text = "Leave the forge" if not offer.is_empty() else "Walk on"
 	leave.custom_minimum_size = Vector2(240, 48)
-	leave.position = Vector2(520, 630)
+	leave.position = Vector2(648, 756)
 	leave.add_theme_color_override("font_color", Look.GOLD)
 	leave.pressed.connect(Music.click)
 	leave.pressed.connect(_leave)
@@ -111,7 +111,7 @@ func _draw_pairing(i: int, price: int) -> void:
 		String(member["key"]).capitalize()))
 
 	var panel := PanelContainer.new()
-	panel.position = Vector2(70 + i * 385, 190)
+	panel.position = Vector2(124 + i * 462, 228)
 	panel.custom_minimum_size = Vector2(365, 400)
 	add_child(panel)
 	var vbox := VBoxContainer.new()

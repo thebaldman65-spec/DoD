@@ -18,19 +18,19 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.06, 0.05, 0.08)
 	add_child(bg)
 	var art_path := BG_PATH if ResourceLoader.exists(BG_PATH) else BG_FALLBACK
 	var art := TextureRect.new()
 	art.texture = load(art_path)
-	art.size = Vector2(1280, 720)
+	art.size = Vector2(1536, 864)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0.03, 0.02, 0.05, 0.45)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
@@ -42,8 +42,8 @@ func _draw_screen() -> void:
 	title.add_theme_color_override("font_color", Color(0.88, 0.8, 0.62))
 	title.add_theme_constant_override("outline_size", 8)
 	title.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.08))
-	title.position = Vector2(0, 90)
-	title.size = Vector2(1280, 90)
+	title.position = Vector2(0, 108)
+	title.size = Vector2(1536, 90)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -69,8 +69,8 @@ func _draw_screen() -> void:
 		warn.add_theme_color_override("font_outline_color", Color(0.09, 0.02, 0.02))
 		warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		warn.position = Vector2(140, 600)
-		warn.size = Vector2(1000, 110)
+		warn.position = Vector2(168, 720)
+		warn.size = Vector2(1200, 110)
 		add_child(warn)
 
 	var entries: Array = [
@@ -95,7 +95,7 @@ func _draw_screen() -> void:
 		var btn := Button.new()
 		btn.text = entries[i][0]
 		btn.custom_minimum_size = Vector2(300, 54)
-		btn.position = Vector2(490, 240 + i * 66)
+		btn.position = Vector2(618, 288 + i * 79)
 		btn.add_theme_font_size_override("font_size", 22)
 		btn.disabled = not entries[i][2]
 		btn.pressed.connect(Music.click)

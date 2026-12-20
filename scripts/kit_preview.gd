@@ -55,17 +55,17 @@ func setup(idx: int, walk_all: bool) -> Control:
 
 func _ready() -> void:
 	z_index = 90
-	size = Vector2(1280, 720)
+	size = Vector2(1536, 864)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.72)
 	# STOP so no click leaks to the choice underneath while the preview is up.
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 	var frame := PanelContainer.new()
-	frame.position = Vector2(240, 60)
-	frame.custom_minimum_size = Vector2(800, 600)
-	frame.size = Vector2(800, 600)
+	frame.position = Vector2(288, 72)
+	frame.custom_minimum_size = Vector2(960, 720)
+	frame.size = Vector2(960, 720)
 	# OPAQUE, so the choice underneath does not read through the preview.
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.08, 0.06, 0.10, 0.98)
@@ -109,12 +109,12 @@ func _ready() -> void:
 	note.add_theme_color_override("font_color", Color(0.6, 0.58, 0.55))
 	root_box.add_child(note)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(784, 520)
+	scroll.custom_minimum_size = Vector2(944, 640)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	root_box.add_child(scroll)
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 4)
-	_body.custom_minimum_size = Vector2(760, 0)
+	_body.custom_minimum_size = Vector2(920, 0)
 	scroll.add_child(_body)
 	_fill()
 
@@ -137,7 +137,7 @@ func _line(text: String, size_px: int, color: Color, tip := "") -> Label:
 	l.text = text
 	l.add_theme_font_size_override("font_size", size_px)
 	l.add_theme_color_override("font_color", color)
-	l.custom_minimum_size = Vector2(760, 0)
+	l.custom_minimum_size = Vector2(920, 0)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if tip != "":
 		l.tooltip_text = tip
@@ -151,7 +151,7 @@ func _line(text: String, size_px: int, color: Color, tip := "") -> Label:
 func _rich_line(text: String, size_px: int, color: Color, tip := "") -> RichTextLabel:
 	var l := Keywords.rich(size_px, color)
 	Keywords.set_words(l, text)
-	l.custom_minimum_size = Vector2(760, 0)
+	l.custom_minimum_size = Vector2(920, 0)
 	if tip != "":
 		l.tooltip_text = tip
 		l.mouse_filter = Control.MOUSE_FILTER_STOP

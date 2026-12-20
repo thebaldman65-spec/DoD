@@ -44,7 +44,7 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.07, 0.05, 0.09)
 	add_child(bg)
 
@@ -53,8 +53,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
 	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
-	title.position = Vector2(0, 26)
-	title.size = Vector2(1280, 50)
+	title.position = Vector2(0, 31)
+	title.size = Vector2(1536, 50)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -75,8 +75,8 @@ func _draw_screen() -> void:
 		+ "the condition costs your heroes, and the payment lands when the warband falls."
 	sub.add_theme_font_size_override("font_size", 15)
 	sub.add_theme_color_override("font_color", Color(0.72, 0.68, 0.6))
-	sub.position = Vector2(0, 80)
-	sub.size = Vector2(1280, 44)
+	sub.position = Vector2(0, 96)
+	sub.size = Vector2(1536, 44)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(sub)
 
@@ -86,13 +86,13 @@ func _draw_screen() -> void:
 	scout.text = _warband_line()
 	scout.add_theme_font_size_override("font_size", 14)
 	scout.add_theme_color_override("font_color", Color(0.62, 0.6, 0.66))
-	scout.position = Vector2(0, 130)
-	scout.size = Vector2(1280, 22)
+	scout.position = Vector2(0, 156)
+	scout.size = Vector2(1536, 22)
 	scout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(scout)
 
 	for i in offer.size():
-		_draw_option(i, Vector2(70.0 + i * 390.0, 180.0))
+		_draw_option(i, Vector2(125.0 + i * 468.0, 216.0))
 
 	# The party's state, right where the decision is made: choosing a
 	# severity-4 bargain at 30% health is a real choice, and it should be an
@@ -108,8 +108,8 @@ func _draw_screen() -> void:
 	status.text = "   ·   ".join(parts)
 	status.add_theme_font_size_override("font_size", 15)
 	status.add_theme_color_override("font_color", Color(0.8, 0.76, 0.7))
-	status.position = Vector2(0, 640)
-	status.size = Vector2(1280, 22)
+	status.position = Vector2(0, 768)
+	status.size = Vector2(1536, 22)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(status)
 
@@ -117,8 +117,8 @@ func _draw_screen() -> void:
 	gold_lbl.text = "Gold: %d" % Run.gold
 	gold_lbl.add_theme_font_size_override("font_size", 15)
 	gold_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	gold_lbl.position = Vector2(0, 668)
-	gold_lbl.size = Vector2(1280, 20)
+	gold_lbl.position = Vector2(0, 800)
+	gold_lbl.size = Vector2(1536, 20)
 	gold_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(gold_lbl)
 

@@ -57,25 +57,25 @@ const NODE_COLORS := {
 # The lattice geometry. Column c sits at LAT_X0 + c * LAT_X_STEP inside the
 # scrolled content; row r at LAT_Y0 + r * LAT_Y_STEP. The content is wider
 # than the viewport by design — see _draw_lattice.
-const LAT_X0 := 44.0
-const LAT_X_STEP := 78.0
-const LAT_Y0 := 46.0
-const LAT_Y_STEP := 128.0
+const LAT_X0 := 53.0
+const LAT_X_STEP := 94.0
+const LAT_Y0 := 55.0
+const LAT_Y_STEP := 154.0
 const NODE_W := 68.0
 const NODE_H := 30.0
 # The viewport the lattice is clipped to: the right two thirds, above the
 # potion footer.
-const VIEW_X := 316.0
-const VIEW_Y := 84.0
-const VIEW_W := 956.0
-const VIEW_H := 452.0
+const VIEW_X := 379.0
+const VIEW_Y := 101.0
+const VIEW_W := 1147.0
+const VIEW_H := 542.0
 # BATCH CT §1: the pouch row, sized so SIX slots fit inside the 1280 viewport.
 # VIEW_W is exactly the space from VIEW_X to the right edge, so the pitch is
 # derived from it rather than guessed: 6 * 158 = 948, and the last button ends
 # at VIEW_X + 4 + 5 * 158 + 150 = 1265. The old 190/182 pair fit five and ran
 # the sixth 172px off-screen — see the note in the footer for the whole story.
-const POUCH_PITCH := 158.0
-const POUCH_BTN_W := 150.0
+const POUCH_PITCH := 190.0
+const POUCH_BTN_W := 180.0
 
 # How far the lattice is scrolled, kept across the redraws a pick or a potion
 # triggers — a screen that jumped back to column 1 every time a point was
@@ -214,12 +214,12 @@ func _maybe_show_framing() -> bool:
 			or Profile.flag("run_framing_seen"):
 		return false
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.72)
 	dim.z_index = 90
 	add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(310, 150)
+	panel.position = Vector2(372, 180)
 	panel.z_index = 91
 	add_child(panel)
 	var vbox := VBoxContainer.new()
@@ -268,7 +268,7 @@ func _maybe_show_framing() -> bool:
 	# BATCH IR — THE CARD IS PLACED BY ITS OWN HEIGHT, SO ITS BUTTON IS ON THE SCREEN. It stood at y=150
 	# and measured 660 px tall, so "Take the road" — the one way past it — sat below the 720-px screen on a
 	# first run. Centred on what it holds (GT §1: make room for the text first, shrink nothing).
-	panel.position.y = maxf((720.0 - panel.get_combined_minimum_size().y) * 0.5, 0.0)
+	panel.position.y = maxf((864.0 - panel.get_combined_minimum_size().y) * 0.5, 0.0)
 	return true
 
 
@@ -300,7 +300,7 @@ func _draw_screen() -> void:
 	_hero_draft_for = -1
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.08, 0.06, 0.10)
 	add_child(bg)
 	var zone_backgrounds := {
@@ -317,13 +317,13 @@ func _draw_screen() -> void:
 	art.texture = art_tex
 	# BATCH KL — a zone on the Forest's art wears its own colour (`Run.PLACEHOLDER_TINT`).
 	art.modulate = Run.PLACEHOLDER_TINT.get(Run.zone_name, Color.WHITE)
-	art.size = Vector2(1280, 720)
+	art.size = Vector2(1536, 864)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0.05, 0.04, 0.08, 0.62)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
@@ -340,8 +340,8 @@ func _draw_header() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 40)
 	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
-	title.position = Vector2(0, 10)
-	title.size = Vector2(1280, 46)
+	title.position = Vector2(0, 12)
+	title.size = Vector2(1536, 46)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -364,15 +364,15 @@ func _draw_header() -> void:
 			Run.run_slot_number(), Run.total_slots(), boss_name]
 	subtitle.add_theme_font_size_override("font_size", 15)
 	subtitle.add_theme_color_override("font_color", Color(0.72, 0.64, 0.52))
-	subtitle.position = Vector2(0, 56)
-	subtitle.size = Vector2(1280, 20)
+	subtitle.position = Vector2(0, 67)
+	subtitle.size = Vector2(1536, 20)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(subtitle)
 
 	var burger := MenuButton.new()
 	burger.text = "☰"
 	burger.custom_minimum_size = Vector2(52, 40)
-	burger.position = Vector2(20, 14)
+	burger.position = Vector2(24, 17)
 	burger.flat = false
 	var bpop := burger.get_popup()
 	# BATCH LK §4 — the battle's ☰'s words, in the map's own order (Quit to Desktop is the map's alone): Settings joins
@@ -418,7 +418,7 @@ func _draw_header() -> void:
 # The clock as a bar, its three marks drawn on it, its count on it, and its rule on the hover with every figure read off a
 # constant (`Run.decay_words`). The fill takes a new tint at each mark passed (`DECAY_METER_TINTS`). The marks are drawn under the count, so the
 # count stays legible.
-const DECAY_METER_POS := Vector2(1076.0, 20.0)
+const DECAY_METER_POS := Vector2(1328.0, 24.0)
 const DECAY_METER_W := 184.0
 const DECAY_METER_H := 18.0
 const DECAY_METER_TINTS := [Color(0.42, 0.50, 0.40), Color(0.55, 0.52, 0.30), Color(0.62, 0.38, 0.26), Color(0.56, 0.22, 0.36)]
@@ -740,11 +740,11 @@ func _debug_tint(c: Color) -> Color:
 # gave up is the inline pick row, which is a screen now (the hero's own,
 # `_open_hero_draft`, since ID §1 for every kind) — three choice buttons never fit
 # a 152-tall card and a card that scrolled would be worse than a click.
-const CARD_W := 300.0
+const CARD_W := 340.0
 const CARD_H := 152.0
-const CARD_X := 8.0
-const CARD_Y := 84.0
-const CARD_STEP := 158.0
+const CARD_X := 20.0
+const CARD_Y := 101.0
+const CARD_STEP := 186.0
 # BATCH IH §6 — the card's lines, each as tall as the line its text needs (measured at IH, Open Sans
 # SemiBold: font 14 → 20 px, font 11 → 16, font 8 → 12).
 const CARD_NAME_H := 20.0
@@ -1199,11 +1199,11 @@ func _open_drop_overlay(idx: int, kind: String, incoming: String,
 	overlay.z_index = 64
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.82)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(320, 180)
+	panel.position = Vector2(448, 216)
 	panel.custom_minimum_size = Vector2(640, 300)
 	overlay.add_child(panel)
 	var box := VBoxContainer.new()
@@ -1619,21 +1619,21 @@ static func _joined(items: PackedStringArray, and_word: String) -> String:
 const PK_BACK := Color(0.05, 0.045, 0.065, 1.0)
 const PK_KINDS := ["draft", "boss", "upgrade", "rune"]
 const PK_ROWS_PER_PAGE := 5
-const PK_ROWS_Y := 82.0
-const PK_ROW_H := 112.0
-const PK_LABEL_X := 16.0
-const PK_LABEL_W := 176.0
-const PK_TILES_X := 200.0
-const PK_TILE_W := 214.0
-const PK_TILE_H := 104.0
-const PK_TILE_GAP := 8.0
-const PK_ACT_X := 866.0
-const PK_ACT_W := 112.0
+const PK_ROWS_Y := 98.0
+const PK_ROW_H := 134.0
+const PK_LABEL_X := 19.0
+const PK_LABEL_W := 211.0
+const PK_TILES_X := 240.0
+const PK_TILE_W := 257.0
+const PK_TILE_H := 126.0
+const PK_TILE_GAP := 10.0
+const PK_ACT_X := 1039.0
+const PK_ACT_W := 134.0
 # The detail box's text is 258 px at font 11 — the width and the size the text standard's 44-character line was measured
 # in (the draft card's label until LJ §1; `check_cl_width`), so a description read in full here breaks where it was
 # written to break.
-const PK_DETAIL_TEXT_W := 258.0
-const PK_DETAIL_RECT := Rect2(988, 82, PK_DETAIL_TEXT_W + 24, 552)
+const PK_DETAIL_TEXT_W := 310.0
+const PK_DETAIL_RECT := Rect2(1186, 98, PK_DETAIL_TEXT_W + 24, 662)
 const PK_DESC_LINES := 3
 const PK_COUNT_WORDS := ["a", "two", "three", "four", "five", "six", "seven", "eight"]
 var _picks_page := 0
@@ -1828,7 +1828,7 @@ func _draw_picks() -> void:
 	add_child(overlay)
 	_draft_overlay = overlay
 	var back := ColorRect.new()
-	back.size = Vector2(1280, 720)
+	back.size = Vector2(1536, 864)
 	back.color = PK_BACK
 	overlay.add_child(back)
 	var title := Label.new()
@@ -1836,16 +1836,16 @@ func _draw_picks() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 34)
 	title.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	title.position = Vector2(0, 8)
-	title.size = Vector2(1280, 42)
+	title.position = Vector2(0, 10)
+	title.size = Vector2(1536, 42)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(title)
 	var sub := Label.new()
 	sub.text = _owed_line_all()
 	sub.add_theme_font_size_override("font_size", 13)
 	sub.add_theme_color_override("font_color", Color(0.66, 0.63, 0.58))
-	sub.position = Vector2(0, 52)
-	sub.size = Vector2(1280, 18)
+	sub.position = Vector2(0, 62)
+	sub.size = Vector2(1536, 18)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(sub)
 	_picks_detail(overlay)
@@ -1858,7 +1858,7 @@ func _draw_picks() -> void:
 	if pages.size() > 1:
 		var prev := Button.new()
 		prev.text = "◀"
-		prev.position = Vector2(16, 650)
+		prev.position = Vector2(19, 780)
 		prev.custom_minimum_size = Vector2(44, 40)
 		prev.disabled = _picks_page == 0
 		prev.pressed.connect(Music.click)
@@ -1867,13 +1867,13 @@ func _draw_picks() -> void:
 		var marker := Label.new()
 		marker.text = "%d of %d" % [_picks_page + 1, pages.size()]
 		marker.add_theme_font_size_override("font_size", 14)
-		marker.position = Vector2(66, 660)
+		marker.position = Vector2(79, 792)
 		marker.size = Vector2(70, 20)
 		marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		overlay.add_child(marker)
 		var next := Button.new()
 		next.text = "▶"
-		next.position = Vector2(142, 650)
+		next.position = Vector2(170, 780)
 		next.custom_minimum_size = Vector2(44, 40)
 		next.disabled = _picks_page >= pages.size() - 1
 		next.pressed.connect(Music.click)
@@ -1881,7 +1881,7 @@ func _draw_picks() -> void:
 		overlay.add_child(next)
 	var confirm := Button.new()
 	confirm.text = _confirm_text()
-	confirm.position = Vector2(490, 650)
+	confirm.position = Vector2(618, 780)
 	confirm.custom_minimum_size = Vector2(300, 44)
 	confirm.add_theme_font_size_override("font_size", 17)
 	confirm.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
@@ -1894,8 +1894,8 @@ func _draw_picks() -> void:
 		if _has_road() else "Done takes what you chose. Anything left waits on the hero's card."
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(0.55, 0.53, 0.5))
-	hint.position = Vector2(0, 698)
-	hint.size = Vector2(1280, 16)
+	hint.position = Vector2(0, 838)
+	hint.size = Vector2(1536, 16)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(hint)
 
@@ -2425,7 +2425,7 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 # The row says so before Done. Staged by name (`_road_stage`) and committed at Done before any pick, each in the order it
 # came (`_commit_road`); a rune pick the Done takes into a full holding makes a new row, and the screen opens again for it.
 const PK_ROAD_COLS := 4
-const PK_ROAD_TILE_W := 160.0
+const PK_ROAD_TILE_W := 192.0
 const PK_ROAD_TILE_H := 48.0
 const ROAD_LEFT := "— left on the road unless chosen —"
 const OWED_TAIL_ROAD := "One click chooses. A pick you leave waits; what has no room is left on the road."
@@ -2999,16 +2999,16 @@ const HELD_DROP_W := 64
 # tiles with nothing pressable. IB §0.1's sectioned scroller and HZ §1's separate flat list are retired by the
 # designer's word; the shop's Peddler still opens `scripts/kit_preview.gd`.
 const HW_BACK := Color(0.05, 0.045, 0.065, 1.0)
-const HW_X := 40.0
-const HW_W := 1200.0
-const HW_BODY_Y := 92.0
-const HW_GAP := 12.0
-const HW_SLOT_H := 100.0
+const HW_X := 48.0
+const HW_W := 1440.0
+const HW_BODY_Y := 110.0
+const HW_GAP := 14.0
+const HW_SLOT_H := 120.0
 const HW_HELD_COLS := 4
-const HW_HELD_H := 92.0
+const HW_HELD_H := 110.0
 const HW_HELD_PAGE := 8
 const HW_AB_COLS := 5
-const HW_AB_H := 58.0
+const HW_AB_H := 70.0
 var _hero_window: Control = null
 var _hw_held_page := 0
 
@@ -3061,7 +3061,7 @@ func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
 		_hero_window = overlay
 	add_child(overlay)
 	var back := ColorRect.new()
-	back.size = Vector2(1280, 720)
+	back.size = Vector2(1536, 864)
 	back.color = HW_BACK
 	overlay.add_child(back)
 	var portrait := TextureRect.new()
@@ -3084,7 +3084,7 @@ func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
 		int(member["max_hp"]), " · read only while you choose" if read_only else ""]
 	sub.add_theme_font_size_override("font_size", 12)
 	sub.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
-	sub.position = Vector2(HW_X + 66, 52)
+	sub.position = Vector2(HW_X + 66, 62)
 	overlay.add_child(sub)
 	var tabs := [["abilities", "Abilities  %d / %d" % [Run.ability_slots_used(member), Run.ability_slot_cap()]],
 		["runes", "Runes  %d / %d" % [Run.engines_worn(member) + Run.runes_worn(member),
@@ -3093,8 +3093,8 @@ func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
 		var key := String(tabs[t][0])
 		var tb := Button.new()
 		tb.text = String(tabs[t][1])
-		tb.position = Vector2(700 + t * 184, 20)
-		tb.custom_minimum_size = Vector2(176, 40)
+		tb.position = Vector2(840 + t * 221, 24)
+		tb.custom_minimum_size = Vector2(211, 40)
 		tb.add_theme_font_size_override("font_size", 15)
 		var on := key == tab
 		tb.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5) if on else Color(0.7, 0.68, 0.65))
@@ -3107,8 +3107,8 @@ func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
 		overlay.add_child(tb)
 	var close := Button.new()
 	close.text = "Close"
-	close.position = Vector2(1088, 20)
-	close.custom_minimum_size = Vector2(152, 40)
+	close.position = Vector2(1306, 24)
+	close.custom_minimum_size = Vector2(182, 40)
 	close.add_theme_font_size_override("font_size", 15)
 	close.set_meta("hero_close", true)
 	close.pressed.connect(Music.click)
@@ -3583,11 +3583,11 @@ func _open_swap_chooser(idx: int, kind: String, bag_row: int, parent: Control) -
 	overlay.z_index = 80
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.6)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(340, 200)
+	panel.position = Vector2(468, 240)
 	overlay.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -3679,7 +3679,7 @@ func _draw_footer() -> void:
 	gold_lbl.text = "Gold: %d" % Run.gold
 	gold_lbl.add_theme_font_size_override("font_size", 18)
 	gold_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-	gold_lbl.position = Vector2(VIEW_X + 4, 556)
+	gold_lbl.position = Vector2(VIEW_X + 4, 667)
 	add_child(gold_lbl)
 
 	# §6: potions are usable HERE, not only in battle. Each item is a button;
@@ -3705,7 +3705,7 @@ func _draw_footer() -> void:
 		Run.slots_used(), slot_cap]
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(0.6, 0.57, 0.55))
-	hint.position = Vector2(VIEW_X + 120, 560)
+	hint.position = Vector2(VIEW_X + 120, 671)
 	add_child(hint)
 	# ITEM_IDS order, so the row does not reshuffle as the pouch changes shape.
 	var held: Array = Run.ITEM_IDS.filter(func(i): return Run.items.has(i))
@@ -3715,7 +3715,7 @@ func _draw_footer() -> void:
 		var btn := Button.new()
 		btn.text = "%s  x%d" % [Run.ITEM_INFO[id][0].replace(" Potion", ""), have]
 		btn.custom_minimum_size = Vector2(POUCH_BTN_W, 32)
-		btn.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 584)
+		btn.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 700)
 		btn.add_theme_font_size_override("font_size", 12)
 		btn.tooltip_text = _map_item_tooltip(id)
 		btn.disabled = have < 1 or not _usable_on_map(id)
@@ -3733,7 +3733,7 @@ func _draw_footer() -> void:
 		var drop := Button.new()
 		drop.text = "Discard"
 		drop.custom_minimum_size = Vector2(POUCH_BTN_W, 20)
-		drop.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 618)
+		drop.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 742)
 		drop.add_theme_font_size_override("font_size", 10)
 		drop.add_theme_color_override("font_color", Color(0.78, 0.55, 0.5))
 		drop.tooltip_text = "Give up the slot and everything in it (%d %s).\nThe stack is lost." % [
@@ -3747,7 +3747,7 @@ func _draw_footer() -> void:
 		var empty := Label.new()
 		empty.text = "— empty slot —"
 		empty.custom_minimum_size = Vector2(POUCH_BTN_W, 32)
-		empty.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 590)
+		empty.position = Vector2(VIEW_X + 4 + i * POUCH_PITCH, 708)
 		empty.add_theme_font_size_override("font_size", 11)
 		empty.add_theme_color_override("font_color", Color(0.42, 0.40, 0.38))
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3764,7 +3764,7 @@ func _draw_footer() -> void:
 # is empty. **Since HR §1 the bag is the crest's**, and **HR §2 puts the crest's own
 # marker on it**: the count of crest runes waiting in the bag, read off the bag at
 # every draw, as a hero's is read off his holding.
-const BAG_ROW_Y := 648.0
+const BAG_ROW_Y := 778.0
 
 
 func _draw_bag_row() -> void:
@@ -3787,7 +3787,7 @@ func _draw_bag_row() -> void:
 		"  (+%d waiting)" % waiting if waiting > 0 else ""]
 	bag_btn.set_meta("crest_marker", crest_waiting)
 	bag_btn.set_meta("bag_door", true)
-	bag_btn.custom_minimum_size = Vector2(540, 30)
+	bag_btn.custom_minimum_size = Vector2(648, 30)
 	bag_btn.position = Vector2(VIEW_X + 4, BAG_ROW_Y)
 	bag_btn.add_theme_font_size_override("font_size", 12)
 	bag_btn.add_theme_color_override("font_color", Color(0.85, 0.6, 1.0))
@@ -3820,7 +3820,7 @@ func _open_bag_panel() -> void:
 	overlay.set_meta("bag_window", true)
 	add_child(overlay)
 	var back := ColorRect.new()
-	back.size = Vector2(1280, 720)
+	back.size = Vector2(1536, 864)
 	back.color = HW_BACK
 	overlay.add_child(back)
 	var title := Label.new()
@@ -3838,8 +3838,8 @@ func _open_bag_panel() -> void:
 	overlay.add_child(sub)
 	var close := Button.new()
 	close.text = "Close"
-	close.position = Vector2(1088, 20)
-	close.custom_minimum_size = Vector2(152, 40)
+	close.position = Vector2(1306, 24)
+	close.custom_minimum_size = Vector2(182, 40)
 	close.add_theme_font_size_override("font_size", 15)
 	close.set_meta("bag_close", true)
 	close.pressed.connect(Music.click)
@@ -4021,11 +4021,11 @@ func _open_target_picker(id: String, eligible: Array) -> void:
 	overlay.z_index = 70
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.75)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(440, 240)
+	panel.position = Vector2(568, 288)
 	overlay.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
@@ -4067,11 +4067,11 @@ func _confirm_discard(id: String) -> void:
 	overlay.z_index = 70
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.75)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(440, 264)
+	panel.position = Vector2(568, 317)
 	overlay.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
@@ -4123,11 +4123,11 @@ func _open_relic_handout() -> void:
 	overlay.z_index = 66
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.8)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(408, 150)
+	panel.position = Vector2(536, 180)
 	overlay.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -4286,15 +4286,15 @@ func _open_restart_confirm() -> void:
 	if _restart_panel != null and is_instance_valid(_restart_panel):
 		return
 	var overlay := Control.new()
-	overlay.size = Vector2(1280, 720)
+	overlay.size = Vector2(1536, 864)
 	overlay.z_index = 95
 	overlay.set_meta("restart_confirm", true)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.7)
 	overlay.add_child(dim)
 	var center := CenterContainer.new()
-	center.size = Vector2(1280, 720)
+	center.size = Vector2(1536, 864)
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", _lk_window_box(Color(0.5, 0.3, 0.3)))
@@ -4355,16 +4355,16 @@ func _do_restart() -> void:
 
 func _open_settings_overlay() -> void:
 	var overlay := Control.new()
-	overlay.size = Vector2(1280, 720)
+	overlay.size = Vector2(1536, 864)
 	overlay.z_index = 95
 	overlay.set_meta("settings_window", true)
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.55)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(440, 220)
+	panel.position = Vector2(568, 264)
 	panel.custom_minimum_size = Vector2(400, 240)
 	panel.add_theme_stylebox_override("panel", _lk_window_box(Color(0.3, 0.28, 0.34)))
 	overlay.add_child(panel)
@@ -4623,12 +4623,12 @@ func _open_event_picker() -> void:
 	_picker = overlay
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.82)
 	overlay.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(150, 40)
-	panel.custom_minimum_size = Vector2(980, 640)
+	panel.position = Vector2(186, 48)
+	panel.custom_minimum_size = Vector2(1164, 768)
 	overlay.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
@@ -4652,11 +4652,11 @@ func _open_event_picker() -> void:
 	vbox.add_child(note)
 
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(940, 500)
+	scroll.custom_minimum_size = Vector2(1124, 620)
 	vbox.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 4)
-	list.custom_minimum_size = Vector2(920, 0)
+	list.custom_minimum_size = Vector2(1104, 0)
 	scroll.add_child(list)
 	var ids := _event_picker_ids()
 	for idx in ids.size():
@@ -4778,8 +4778,8 @@ func _toast(text: String) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.z_index = 50
 	add_child(label)
-	label.position = Vector2(40, 100)
-	label.size = Vector2(1200, 26)
+	label.position = Vector2(48, 120)
+	label.size = Vector2(1440, 26)
 	label.text = text
 	var tween := create_tween()
 	tween.tween_interval(1.4)

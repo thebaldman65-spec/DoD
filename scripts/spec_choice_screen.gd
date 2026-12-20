@@ -30,15 +30,16 @@ const Look := preload("res://scripts/look.gd")
 # `Keywords.give_tip` (`scripts/keywords.gd`).
 const Keywords := preload("res://scripts/keywords.gd")
 # The card's text window, sized at GQ against every rune's text so that the kit
-# still fits under the cards on a 720px screen — `check_gq` asserts that fit and
+# still fits under the cards on an 864-unit screen — `check_gq` asserts that fit and
 # prints which cards' texts outgrow the window, on every battery. A text that
 # outgrows it scrolls in it; the text is never shrunk to fit.
-const CARD_SCROLL_H := 280
-const ROW_W := 1100
+const CARD_SCROLL_H := 336
+const ROW_W := 1320
 # A card's width and the gap between cards (LO): the card's inner margin (`Look.CARD_PAD` at each side) is paid by a
-# card that wide, so its words keep the width they had at 340 with no margin, and the three still span `ROW_W`.
-const CARD_W := 340 + 2 * Look.CARD_PAD
-const CARD_GAP := 16
+# card that wide, so its words keep the width they had with no margin (412 since feat/1080p, 340 at 1280 x 720), and the
+# three still span `ROW_W`.
+const CARD_W := 412 + 2 * Look.CARD_PAD
+const CARD_GAP := 18
 
 
 func _ready() -> void:
@@ -67,7 +68,7 @@ func _draw_screen() -> void:
 		return
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Look.GROUND
 	add_child(bg)
 
@@ -78,8 +79,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
 	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	title.position = Vector2(0, 30)
-	title.size = Vector2(1280, 52)
+	title.position = Vector2(0, 36)
+	title.size = Vector2(1536, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -90,8 +91,8 @@ func _draw_screen() -> void:
 		Run.ENGINE_SLOTS - 1, idx + 1, Run.party.size()]
 	subtitle.add_theme_font_size_override("font_size", 15)
 	subtitle.add_theme_color_override("font_color", Look.QUIET)
-	subtitle.position = Vector2(0, 86)
-	subtitle.size = Vector2(1280, 20)
+	subtitle.position = Vector2(0, 100)
+	subtitle.size = Vector2(1536, 20)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(subtitle)
 
@@ -102,15 +103,15 @@ func _draw_screen() -> void:
 		class_p["desc"].replace("\n", " ")]
 	passive_line.add_theme_font_size_override("font_size", 14)
 	passive_line.add_theme_color_override("font_color", Look.HEAD_AMBER)
-	passive_line.position = Vector2(0, 110)
-	passive_line.size = Vector2(1280, 20)
+	passive_line.position = Vector2(0, 126)
+	passive_line.size = Vector2(1536, 20)
 	passive_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(passive_line)
 
 	var back := Button.new()
 	back.text = "< Back to Draft"
 	back.custom_minimum_size = Vector2(150, 42)
-	back.position = Vector2(20, 16)
+	back.position = Vector2(24, 19)
 	back.pressed.connect(func():
 		Run.active = false
 		get_tree().change_scene_to_file("res://scenes/draft.tscn"))
@@ -125,7 +126,7 @@ func _draw_screen() -> void:
 	# The cards and the kit stack in one column, so the kit sits under the
 	# cards however tall the card's name renders.
 	var column := VBoxContainer.new()
-	column.position = Vector2(90, 140)
+	column.position = Vector2(108, 160)
 	column.add_theme_constant_override("separation", 12)
 	add_child(column)
 	var row := HBoxContainer.new()
@@ -150,7 +151,7 @@ func _draw_screen() -> void:
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(name_label)
 		var scroll := ScrollContainer.new()
-		scroll.custom_minimum_size = Vector2(316, CARD_SCROLL_H)
+		scroll.custom_minimum_size = Vector2(388, CARD_SCROLL_H)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		vbox.add_child(scroll)
 		var body := Keywords.rich(12)
@@ -175,7 +176,7 @@ func _draw_screen() -> void:
 		if leaves != "":
 			words += "\n\nOpens without: %s" % leaves
 		Keywords.set_words(body, words)
-		body.custom_minimum_size = Vector2(298, 0)
+		body.custom_minimum_size = Vector2(370, 0)
 		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scroll.add_child(body)
 		var choose := Button.new()
@@ -303,7 +304,7 @@ func _finish_and_fade() -> void:
 	Profile.note_run_started(Run.chronicle_keys())
 	Music.play_intro_then("boss_intro", "map")
 	var fade := ColorRect.new()
-	fade.size = Vector2(1280, 720)
+	fade.size = Vector2(1536, 864)
 	fade.color = Color(0, 0, 0, 0.0)
 	add_child(fade)
 	var tween := create_tween()

@@ -21,17 +21,17 @@ const Keywords := preload("res://scripts/keywords.gd")
 
 # BATCH GT §1 — the rune column's bounds. It starts where it always did (x 620,
 # clear of the Sell buttons that end at 604), runs to the screen's right margin,
-# and ends above the Leave button at y 640; a panel leaves the scrollbar room.
-const RUNE_COLUMN_W := 640
-const RUNE_COLUMN_BOTTOM := 632
-const RUNE_PANEL_W := 620
+# and ends above the Leave button at y 768; a panel leaves the scrollbar room.
+const RUNE_COLUMN_W := 768
+const RUNE_COLUMN_BOTTOM := 758
+const RUNE_PANEL_W := 744
 # BATCH LN §2 — a rune card's words and the gap between cards: in the look each offer is a card with an inner margin
 # (`Look.CARD_PAD`), and four ordinary offers — every seat's longest — still fit the column unscrolled (`check_gt` §2).
 const RUNE_WORDS_SIZE := 13
 const RUNE_CARD_GAP := 6
 const RUNE_BUY_H := 30
 # The rule under the top band: below Treat a Wound and Ward the Road (y 84 to 116), above the columns' headings (y 130).
-const RULE_Y := 122
+const RULE_Y := 146
 
 # BATCH CT: the prices and the sell fraction moved to `Run`, beside ITEM_INFO
 # and the stack caps — §6's "single place these numbers are written" covers a
@@ -112,7 +112,7 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Look.GROUND
 	add_child(bg)
 
@@ -121,8 +121,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 42)
 	title.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	title.position = Vector2(0, 22)
-	title.size = Vector2(1280, 52)
+	title.position = Vector2(0, 26)
+	title.size = Vector2(1536, 52)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -130,14 +130,14 @@ func _draw_screen() -> void:
 	gold_label.text = "Gold: %d" % Run.gold
 	gold_label.add_theme_font_size_override("font_size", 20)
 	gold_label.add_theme_color_override("font_color", Look.TITLE_GOLD)
-	gold_label.position = Vector2(0, 80)
-	gold_label.size = Vector2(1280, 24)
+	gold_label.position = Vector2(0, 96)
+	gold_label.size = Vector2(1536, 24)
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(gold_label)
 	# LN §2 — a one-pixel rule under the top band, as under the hero window's header. It takes no clicks.
 	var rule := ColorRect.new()
-	rule.position = Vector2(20, RULE_Y)
-	rule.size = Vector2(1240, 1)
+	rule.position = Vector2(24, RULE_Y)
+	rule.size = Vector2(1488, 1)
 	rule.color = Look.RULE
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(rule)
@@ -190,7 +190,7 @@ func _draw_screen() -> void:
 	# from underneath. **THE 36 PITCH IS NOT WIDENED BACK**: the ninth item type
 	# is the next thing to arrive here and it lands at 450 under this pitch and
 	# at 610 under the old one, so the measured layout is the one that survives
-	# growth. **The left column is empty from 452 to the Leave button at 640
+	# growth. **The left column is empty from 542 to the Leave button at 768
 	# now** — a cosmetic consequence of the ruling, reported and not redesigned.
 	#
 	# EVERY TYPE IS LISTED, HELD OR NOT. The shop is where a type you do not own
@@ -202,7 +202,7 @@ func _draw_screen() -> void:
 		Run.slots_used(), Run.item_slots()]
 	items_header.add_theme_font_size_override("font_size", 17)
 	items_header.add_theme_color_override("font_color", Look.HEAD_AMBER)
-	items_header.position = Vector2(140, 130)
+	items_header.position = Vector2(168, 156)
 	add_child(items_header)
 	var row := 0
 	for id in Run.ITEM_IDS:
@@ -219,8 +219,8 @@ func _draw_screen() -> void:
 		var btn := Button.new()
 		btn.text = "%s — %dg   (have %d/%d)%s" % [Run.ITEM_INFO[id][0], price,
 			have, cap, "  FULL" if full else ("  NO SLOT" if no_slot else "")]
-		btn.custom_minimum_size = Vector2(360, 32)
-		btn.position = Vector2(140, 162 + row * 36)
+		btn.custom_minimum_size = Vector2(432, 32)
+		btn.position = Vector2(168, 194 + row * 36)
 		btn.add_theme_font_size_override("font_size", 13)
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		# Batch AN §6: a full stack greys the button rather than taking the
@@ -249,7 +249,7 @@ func _draw_screen() -> void:
 			var armed: bool = _sell_pending == id
 			sell.text = "Sure? +%dg" % value if armed else "Sell +%dg" % value
 			sell.custom_minimum_size = Vector2(96, 32)
-			sell.position = Vector2(508, 162 + row * 36)
+			sell.position = Vector2(610, 194 + row * 36)
 			sell.add_theme_font_size_override("font_size", 12)
 			if armed:
 				sell.add_theme_color_override("font_color", Color(0.95, 0.75, 0.4))
@@ -285,7 +285,7 @@ func _draw_screen() -> void:
 	rune_header.text = "RUNES  (one of each, %dg — each to the hero it is for)" % _price_line()
 	rune_header.add_theme_font_size_override("font_size", 17)
 	rune_header.add_theme_color_override("font_color", Look.HEAD_GREEN)
-	rune_header.position = Vector2(620, 130)
+	rune_header.position = Vector2(744, 156)
 	add_child(rune_header)
 	# ══ BATCH GT §1 — THE OFFERS STACK, THE COLUMN SCROLLS, LEAVE STAYS PUT ═══
 	#
@@ -302,8 +302,8 @@ func _draw_screen() -> void:
 	# what lets four ordinary offers — every seat's longest — fit unscrolled.
 	# Nothing was shrunk or cut; `docs/reports/GT.md` §1 has the measurements.
 	var rune_scroll := ScrollContainer.new()
-	rune_scroll.position = Vector2(620, 162)
-	rune_scroll.size = Vector2(RUNE_COLUMN_W, RUNE_COLUMN_BOTTOM - 162)
+	rune_scroll.position = Vector2(744, 194)
+	rune_scroll.size = Vector2(RUNE_COLUMN_W, RUNE_COLUMN_BOTTOM - 194)
 	rune_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rune_scroll)
 	var rune_list := VBoxContainer.new()
@@ -411,7 +411,7 @@ func _draw_screen() -> void:
 	var kits := Button.new()
 	kits.text = "See the heroes' kits"
 	kits.custom_minimum_size = Vector2(220, 48)
-	kits.position = Vector2(290, 640)
+	kits.position = Vector2(348, 768)
 	kits.set_meta("kit_preview", -1)
 	kits.pressed.connect(func():
 		var kp: Control = load("res://scripts/kit_preview.gd").new()
@@ -422,7 +422,7 @@ func _draw_screen() -> void:
 	var leave := Button.new()
 	leave.text = "Leave the Shop"
 	leave.custom_minimum_size = Vector2(220, 48)
-	leave.position = Vector2(530, 640)
+	leave.position = Vector2(636, 768)
 	leave.add_theme_color_override("font_color", Look.GOLD)
 	leave.pressed.connect(_leave)
 	add_child(leave)
@@ -445,7 +445,7 @@ func _price(base: int) -> int:
 
 
 # BATCH LC — Ward the Road's place on the top band, and its press (the one door decides; a refusal costs nothing).
-const WARD_POS := Vector2(920, 84)
+const WARD_POS := Vector2(1172, 101)
 const WARD_W := 340
 
 
@@ -458,7 +458,7 @@ func _ward_the_road() -> void:
 
 
 # BATCH LD — Treat a Wound's place on the top band, and its press (the one door decides; a refusal costs nothing).
-const TREAT_POS := Vector2(20, 84)
+const TREAT_POS := Vector2(24, 101)
 const TREAT_W := 380
 
 
@@ -562,8 +562,8 @@ func _price_line() -> int:
 # **Worn runes are not listed**: unequipping one on the map keeps it held, and it is
 # sold from there. The rows live in ONE bounded scroller that ends above Leave (GT
 # §1: text never moves the way out).
-const SALE_TOP := 452
-const SALE_W := 464
+const SALE_TOP := 542
+const SALE_W := 556
 
 
 # Every rune the counter will buy, in the order the rows draw: `{rune, hero, at}` —
@@ -586,10 +586,10 @@ func _draw_bag_sale() -> void:
 	head.text = "SELL A RUNE NOBODY WEARS  (%d — a third of the price back)" % rows_d.size()
 	head.add_theme_font_size_override("font_size", 15)
 	head.add_theme_color_override("font_color", Look.HEAD_VIOLET)
-	head.position = Vector2(140, SALE_TOP)
+	head.position = Vector2(168, SALE_TOP)
 	add_child(head)
 	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(140, SALE_TOP + 24)
+	scroll.position = Vector2(168, SALE_TOP + 24)
 	scroll.size = Vector2(SALE_W, RUNE_COLUMN_BOTTOM - SALE_TOP - 24)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)

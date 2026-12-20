@@ -22,12 +22,12 @@ extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 
-const BACK_POS := Vector2(300, 96)
-const BACK_SIZE := Vector2(956, 592)
+const BACK_POS := Vector2(360, 115)
+const BACK_SIZE := Vector2(1148, 704)
 # Nine cells across each tier band, and three bands down the board.
-const COL_X0 := 452.0
-const COL_STEP := 98.0
-const TIER_Y := [168.0, 358.0, 548.0]
+const COL_X0 := 542.0
+const COL_STEP := 118.0
+const TIER_Y := [202.0, 430.0, 658.0]
 const NODE := 42.0
 const LABEL_W := 94.0
 
@@ -62,14 +62,14 @@ func _draw_screen() -> void:
 		child.queue_free()
 
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.07, 0.06, 0.09)
 	add_child(bg)
 
 	var back := Button.new()
 	back.text = "< Back"
 	back.custom_minimum_size = Vector2(110, 42)
-	back.position = Vector2(20, 16)
+	back.position = Vector2(24, 19)
 	back.pressed.connect(Music.click)
 	back.pressed.connect(_on_back)
 	add_child(back)
@@ -79,8 +79,8 @@ func _draw_screen() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 40)
 	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
-	title.position = Vector2(0, 20)
-	title.size = Vector2(1280, 48)
+	title.position = Vector2(0, 24)
+	title.size = Vector2(1536, 48)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -118,7 +118,7 @@ func _class_specs_line(key: String) -> String:
 
 
 func _draw_class_list() -> void:
-	var y := 96.0
+	var y := 115.0
 	for key in Classes.SPEC_IDS:
 		var ck := String(key)
 		var btn := Button.new()
@@ -134,7 +134,7 @@ func _draw_class_list() -> void:
 		btn.pressed.connect(Music.click)
 		btn.pressed.connect(_select_class.bind(ck))
 		add_child(btn)
-		y += 64.0
+		y += 77.0
 
 
 func _select_class(key: String) -> void:
@@ -156,7 +156,7 @@ func _draw_header() -> void:
 		Talents.full_tree_cost()]
 	hdr.add_theme_font_size_override("font_size", 14)
 	hdr.add_theme_color_override("font_color", Color(0.88, 0.8, 0.62))
-	hdr.position = Vector2(BACK_POS.x, 66)
+	hdr.position = Vector2(BACK_POS.x, 79)
 	hdr.size = Vector2(BACK_SIZE.x, 18)
 	add_child(hdr)
 
@@ -166,7 +166,7 @@ func _draw_header() -> void:
 		% Talents.TIER_SPEND_MIN
 	legend.add_theme_font_size_override("font_size", 11)
 	legend.add_theme_color_override("font_color", Color(0.6, 0.56, 0.5))
-	legend.position = Vector2(BACK_POS.x, 86)
+	legend.position = Vector2(BACK_POS.x, 103)
 	legend.size = Vector2(BACK_SIZE.x, 14)
 	add_child(legend)
 
@@ -175,7 +175,7 @@ func _draw_header() -> void:
 		lock.text = "A RUN IS IN FLIGHT — talents are locked until it ends."
 		lock.add_theme_font_size_override("font_size", 13)
 		lock.add_theme_color_override("font_color", Color(0.95, 0.5, 0.45))
-		lock.position = Vector2(BACK_POS.x, 694)
+		lock.position = Vector2(BACK_POS.x, 829)
 		lock.size = Vector2(BACK_SIZE.x, 16)
 		add_child(lock)
 		return
@@ -184,7 +184,7 @@ func _draw_header() -> void:
 	respec.text = "Respec %s" % _class_name(class_key)
 	respec.tooltip_text = "Every point back and every cell cleared. Costs nothing, ever."
 	respec.custom_minimum_size = Vector2(220, 30)
-	respec.position = Vector2(BACK_POS.x, 690)
+	respec.position = Vector2(BACK_POS.x, 825)
 	respec.add_theme_font_size_override("font_size", 13)
 	respec.pressed.connect(Music.click)
 	respec.pressed.connect(_on_respec)
@@ -226,8 +226,8 @@ func _draw_tree() -> void:
 		var y: float = TIER_Y[tier - 1]
 		var shut := _tier_shut_reason(tier, tree, cells, diff_tier)
 		var band := ColorRect.new()
-		band.position = Vector2(BACK_POS.x + 8, y - 44)
-		band.size = Vector2(BACK_SIZE.x - 16, 170)
+		band.position = Vector2(BACK_POS.x + 8, y - 53)
+		band.size = Vector2(BACK_SIZE.x - 16, 204)
 		band.color = Color(1, 1, 1, 0.03) if shut == "" else Color(0.35, 0.10, 0.10, 0.10)
 		add_child(band)
 		var lbl := Label.new()
@@ -237,12 +237,12 @@ func _draw_tree() -> void:
 		lbl.add_theme_font_size_override("font_size", 11)
 		lbl.add_theme_color_override("font_color",
 			Color(0.62, 0.55, 0.38) if shut == "" else Color(0.85, 0.45, 0.40))
-		lbl.position = Vector2(BACK_POS.x + 16, y - 40)
+		lbl.position = Vector2(BACK_POS.x + 16, y - 49)
 		lbl.size = Vector2(BACK_SIZE.x - 32, 14)
 		add_child(lbl)
 		var col := 0
 		for t in Talents.tier_nodes(tree, tier):
-			_make_node(t, cells, shut != "", Vector2(COL_X0 + COL_STEP * col - 118.0, y))
+			_make_node(t, cells, shut != "", Vector2(COL_X0 + COL_STEP * col - 142.0, y))
 			col += 1
 
 
@@ -369,7 +369,7 @@ func _show_tip(t: Dictionary, center: Vector2) -> void:
 	if pos.x + _tip.size.x > 1268.0:
 		pos.x = center.x - NODE / 2.0 - _tip.size.x - 10
 	pos.x = maxf(pos.x, 12.0)
-	pos.y = clampf(pos.y, 12.0, 720.0 - _tip.size.y - 12.0)
+	pos.y = clampf(pos.y, 12.0, 864.0 - _tip.size.y - 12.0)
 	_tip.position = pos
 
 

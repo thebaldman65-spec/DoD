@@ -7,7 +7,7 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 
 func _ready() -> void:
 	var bg := ColorRect.new()
-	bg.size = Vector2(1280, 720)
+	bg.size = Vector2(1536, 864)
 	bg.color = Color(0.08, 0.06, 0.10)
 	add_child(bg)
 
@@ -16,8 +16,8 @@ func _ready() -> void:
 	title.add_theme_font_override("font", NAME_FONT)
 	title.add_theme_font_size_override("font_size", 48)
 	title.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
-	title.position = Vector2(0, 50)
-	title.size = Vector2(1280, 60)
+	title.position = Vector2(0, 60)
+	title.size = Vector2(1536, 60)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
@@ -30,17 +30,17 @@ func _ready() -> void:
 			Profile.distinct_events_seen(), Events.ids().size()]
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5))
-	hint.position = Vector2(0, 112)
-	hint.size = Vector2(1280, 20)
+	hint.position = Vector2(0, 130)
+	hint.size = Vector2(1536, 20)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(hint)
 
 	Relics.load_data()
 	# 25 relics need a scrolling shelf; commons first, rares after.
 	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(140, 150)
-	scroll.custom_minimum_size = Vector2(1020, 470)
-	scroll.size = Vector2(1020, 470)
+	scroll.position = Vector2(168, 176)
+	scroll.custom_minimum_size = Vector2(1200, 560)
+	scroll.size = Vector2(1200, 560)
 	add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -57,7 +57,7 @@ func _ready() -> void:
 			continue
 		var owned: bool = Relics.unlocked.has(id)
 		var panel := PanelContainer.new()
-		panel.custom_minimum_size = Vector2(320, 128)
+		panel.custom_minimum_size = Vector2(384, 128)
 		if not owned:
 			panel.modulate = Color(0.5, 0.45, 0.55)
 		grid.add_child(panel)
@@ -75,6 +75,6 @@ func _ready() -> void:
 	var back := Button.new()
 	back.text = "< Back"
 	back.custom_minimum_size = Vector2(160, 46)
-	back.position = Vector2(560, 640)
+	back.position = Vector2(688, 768)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	add_child(back)
