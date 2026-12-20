@@ -4,7 +4,7 @@
 # What this gate asserts, section by section (`scripts/events.gd`'s header is the data's reference):
 #
 #   §0  This process writes the harness save, never the player's.
-#   §1  EVERY AUTHORED EVENT READS AS IT DID: its first page is the event, it opens with no counters and draws no counters line,
+#   §1  EVERY AUTHORED EVENT NOT BUILT ON THE ENGINE READS AS IT DID: its first page is the event, it opens with no counters and draws no counters line,
 #       its text and every choice are its own (a choice is the same dictionary, never a copy), and no choice turns a page.
 #   §2  A TEST EVENT IS NEVER DRAWN: the test events resolve, are marked test, are not in `Events.ids()`, and 400 draws find
 #       neither.
@@ -136,8 +136,14 @@ func _s1_legacy() -> void:
 	print("\n§1 — every authored event reads as it did")
 	_new_run()
 	var n := 0
+	var engine_events := 0
 	for id in Events.ids():
 		var cfg := Events.config(String(id))
+		# feat/event-caravan — an authored event built ON the engine (pages, counters or a deal: the Ice-Locked Caravan)
+		# is not one that must read as it did; its own gate holds it (`check_event_caravan`).
+		if cfg.has("steps") or cfg.has("counters") or cfg.has("deal"):
+			engine_events += 1
+			continue
 		ok(Events.step_cfg(String(id), "") == cfg, "§1: %s's first page is not the event" % id)
 		var st := Events.session(_run, String(id))
 		ok(String(st["step"]) == "" and (st["counters"] as Dictionary).is_empty(),
@@ -149,7 +155,8 @@ func _s1_legacy() -> void:
 			ok(is_same(Events.reveal_choice(_run, c), c), "§1: a choice of %s was copied" % id)
 			ok(Events.next_step(_run, String(id), c) == "", "§1: a choice of %s turns a page" % id)
 		_run.event_state = {}
-	print("    CHECKED %d events, %d choices" % [Events.ids().size(), n])
+	print("    CHECKED %d events, %d choices (%d authored on the engine, held by their own gate)" % [
+		Events.ids().size() - engine_events, n, engine_events])
 	ok(Events.ids().size() > 0 and n > 0, "§1: read no authored event — the sweep is matching nothing")
 
 

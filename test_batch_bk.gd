@@ -485,12 +485,18 @@ func _section_events() -> void:
 			continue
 		var conversions := 0
 		var decline := false
-		for choice in cfg.get("choices", []):
-			if choice.get("effects", []).is_empty():
+		# feat/event-caravan — an event of pages (the Ice-Locked Caravan) offers its conversions across its pages, and its
+		# decline is a free, open choice on the page it opens on that ends the event.
+		var opening: Dictionary = Events.step_cfg(String(id2), String(cfg.get("start", "")))
+		var pages: Array = [cfg] if not cfg.has("steps") else (cfg["steps"] as Dictionary).values()
+		for page in pages:
+			for choice in page.get("choices", []):
+				if not choice.get("effects", []).is_empty():
+					conversions += 1
+		for choice in opening.get("choices", []):
+			if choice.get("effects", []).is_empty() and String(choice.get("next", "")) == "":
 				# A free option with no requirement: that is the decline.
 				decline = decline or not choice.has("requires")
-			else:
-				conversions += 1
 		ok(conversions >= 2, "§4: %s offers 2-3 conversions (%d)" % [id2, conversions])
 		ok(decline, "§4: %s can always be declined" % id2)
 
