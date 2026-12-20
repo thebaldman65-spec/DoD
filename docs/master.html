@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080)</b></p>
+<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -492,8 +492,10 @@ Crest &mdash; and a core rune that dismisses the pet, held unworn by a Hunter wh
 slotting it sends the companion away and Summon Companion leaves the kit (so does the toast when one is
 taken from a cache). <b>A rune that drops onto a full holding is such a row on the picks screen</b>: its
 tiles are the runes of the holding it is bound for &mdash; that hero's unworn runes, or the bag's.
-<br><b>The lattice</b> reads LEFT TO RIGHT inside a clipped viewport with a horizontal
-scrollbar, so <b>the whole zone can be read before the first step</b>. Edges are drawn.
+<br><b>The lattice</b> reads LEFT TO RIGHT and <b>fits the screen whole</b>: its columns close up until the zone's
+board fits the view, the final board's seventeen included, so <b>the whole zone can be read before the first step</b>
+without scrolling. Edges are drawn. Every node's word is legible whatever its state; a long one (MINI-BOSS) is set a
+size smaller to fit its column.
 Cleared nodes are dim green and their edges gold; the nodes the heroes may step onto wear their
 full type colour, are larger, and are the only ones clickable; the road ahead recedes grey;
 and <b>a node this route can no longer reach is drawn nearly out</b>, which is the only way a
@@ -509,7 +511,8 @@ A step is any node, a merchant, a blacksmith or an event as much as a fight; a f
 <p><b>Past each mark, every ordinary fight carries a twist with no reward</b>: one modifier drawn from the bargain deck (&sect;3a) &mdash; severity 1&ndash;2 past the first mark, up to 3 past the second, up to 4 past the third; never severity 5 and never Ambushed. <b>Never two at once</b>: an elite and the mini-boss fight the bargain they were dealt, and a boss takes none (on Ruin the mini-boss and every boss keep their fixed one, &sect;2). The battle's strip names a twist the Decay laid <b>THE DECAY</b>, and its hover says it pays nothing.</p>
 <p><b>Past each mark, events turn grimmer</b>: every gold cost and every harm an event deals grows by a quarter for each mark passed (half again past the second, three quarters past the third), and a gold requirement grows with the cost it guards. The choice shows the grown figure, and the event says that the Decay presses on it. Good outcomes stay the same, and a loss of maximum health or an item taken is not a harm that grows.</p>
 <p><b>What pushes it back</b>: the mini-boss and the zone bosses as they fall; <b>Ward the Road</b> at the Peddler (&sect;8); and three events, each with a choice that lowers it at a cost &mdash; the Withered Shrine (40 gold), the Blood Altar (every hero 15% of its maximum health, as a blow) and the Cursed Idol (every hero 5% of its maximum health); past a mark the first two costs grow as every event's do. The Decay is the same on every rung, Wanderer's included: a rung's own twist (&sect;2) and the Decay's are two things. It is not the dormant status called Decay in the status table, which nothing in the game applies.</p>
-<p><b>Its meter stands on the map's top right</b>: a bar with its three marks drawn on it and its count out of 100; its hover states the rule.</p>
+<p><b>Its meter stands on the map's top right</b>: a framed gauge, its count out of 100 above a bar whose fill takes a
+new tint at each mark passed, a notch at each of its three marks with the mark's number under it; its hover states the rule.</p>
 
 <h3>3e. Lasting wounds</h3>
 <p><b>A fall can outlast its fight.</b> A hero still down when a fight is won takes one lasting wound, drawn at random: Deep Gash (10% less maximum health), Broken Hand (10% less Attack), Lame Leg (10% less Speed) or Concussion (20% less maximum Mana or Rage); a hero carries at most 3, and the Peddler treats the oldest wound of the hero carrying the most for 50 gold.
@@ -3498,7 +3501,11 @@ Deeper-zone enemies keep their scorched tint.</p>
 <li><b>The screen:</b> the window is <b>1920&times;1080</b>. Every screen is laid out on a frame of <b>1536&times;864 UI
 units</b>, each drawn as 1.25 px (Godot's stretch scale), so text, panels, buttons and icons are a quarter larger than they
 were at 1280&times;720 and read at 1080. A pixel-art body keeps its own size on screen: it is drawn at its scale times 0.8,
-which undoes the stretch, so the 96&times;96 strips still show at exactly 2&times; and the field gains room around them.</li>
+which undoes the stretch, so the 96&times;96 strips still show at exactly 2&times; and the field gains room around them.
+The pixel-art panel frames and buttons are drawn the same way, every pixel of their art 2 screen pixels, so every border
+pixel is the same size; a button's words stand clear of its end ornaments, and a button too small for them (the
+fight's &#9776; and the log's toggle) wears the plain box instead. A status chip's 16-pixel icon is drawn at 1 screen
+pixel a pixel, the whole multiple that fits its chip.</li>
 <li><b>Layout:</b> the camera shows the whole battle scene at 1:1 (legacy sprites scaled up
 to compensate — Soldier heroes ×3.2, Chief ×3.9, zone bosses ×4.4, the end boss ×4.6, Berserker ×1.25; the
 Pyromancer's template-size art runs at true 1:1). The battlefield art (each zone's own)

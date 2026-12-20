@@ -69,6 +69,11 @@ const SKIN_BUTTON := {
 const SKIN_BUTTON_SIDE := 15
 const SKIN_BUTTON_TOP := 5
 const SKIN_BUTTON_FOOT := 6
+# fix/1080p-polish — THE SKIN AT 2x: every pixel of the art is drawn as 2 screen pixels, the sprites' own scale, whatever the
+# stretch scale (`SKIN_PX` UI units an art pixel: 2 / 1.25 = 1.6), so every border pixel is the same size. A drawn rim is
+# its art's slice times `SKIN_PX`; a box keeps its words clear of it (`SKIN_CLEAR` beyond it).
+const SKIN_PX := 2.0 / UI_SCALE
+const SKIN_CLEAR := 4
 # A shut button wears the rest state, darkened.
 const SKIN_DISABLED_TINT := Color(0.55, 0.55, 0.6, 0.9)
 # The three status chips drawn as icons; every other status keeps its letters.
@@ -90,7 +95,7 @@ static func skin_panel(margin: int, flat: StyleBox, inside_rim := false) -> Styl
 		return flat
 	# `inside_rim`: a card's words stand inside the frame's rim, `margin` clear of it (the menu screens' cards). The fight's
 	# panels keep `margin` alone: their geometry is laid out by hand around it.
-	var pad := margin + (SKIN_PANEL_CORNER if inside_rim else 0)
+	var pad := margin + (skin_rim() if inside_rim else 0)
 	var sb := _skin_box(SKIN_PANEL, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, SKIN_PANEL_CORNER, pad)
 	if sb == null:
 		return flat
@@ -106,9 +111,27 @@ static func skin_button(state: String, margin: int, flat: StyleBox) -> StyleBox:
 	var sb := _skin_box(path, SKIN_BUTTON_SIDE, SKIN_BUTTON_TOP, SKIN_BUTTON_FOOT, margin)
 	if sb == null:
 		return flat
+	# The words stand clear of the end ornaments at the sides. Above and below the clear is the rim less the line's own
+	# leading, so a one-line button keeps its height and its glyphs stay off the rim.
+	sb.content_margin_left = ceili(SKIN_BUTTON_SIDE * SKIN_PX) + SKIN_CLEAR
+	sb.content_margin_right = ceili(SKIN_BUTTON_SIDE * SKIN_PX) + SKIN_CLEAR
+	sb.content_margin_top = maxi(ceili(SKIN_BUTTON_TOP * SKIN_PX) - 4, margin)
+	sb.content_margin_bottom = maxi(ceili(SKIN_BUTTON_FOOT * SKIN_PX) - 4, margin)
 	if state == "disabled":
 		sb.modulate_color = SKIN_DISABLED_TINT
 	return sb
+
+
+# fix/1080p-polish — A BUTTON TOO SMALL FOR THE ART's ENDS (a glyph or a short word: the fight's ☰ and the log's toggle):
+# the button art's ornaments drawn at 2x would cover its words, so it wears the flat box, in the fight's colours, where the
+# skin is worn. A headless run keeps the theme's own box, which is the same flat box.
+static func compact(b: Button) -> void:
+	if not skin_on():
+		return
+	var looks := {"normal": box(FILL, EDGE, 4), "hover": box(FILL_HOVER, EDGE_HOVER, 4), "pressed": box(FILL_LIT, GOLD, 4),
+		"hover_pressed": box(FILL_LIT, GOLD, 4), "disabled": box(FILL_DARK, EDGE_DARK, 4)}
+	for state in looks:
+		b.add_theme_stylebox_override(state, looks[state])
 
 
 # The icon a status's chip wears in place of its letters, or null where it keeps them (and wherever the skin is not worn).
@@ -118,20 +141,43 @@ static func status_icon(id: String) -> Texture2D:
 	return load(SKIN_STATUS_ICONS[id])
 
 
-static func _skin_box(path: String, side: int, top: int, foot: int, margin: int) -> StyleBoxTexture:
+# The panel's drawn rim in UI units, which a card's words stand inside.
+static func skin_rim() -> int:
+	return ceili(SKIN_PANEL_CORNER * SKIN_PX)
+
+
+static func _skin_box(path: String, side: int, top: int, foot: int, margin: int) -> PixelBox:
 	if not ResourceLoader.exists(path):
 		return null
 	var tex: Texture2D = load(path)
 	if tex == null:
 		return null
-	var sb := StyleBoxTexture.new()
+	var sb := PixelBox.new()
 	sb.texture = tex
-	sb.texture_margin_left = side
-	sb.texture_margin_right = side
-	sb.texture_margin_top = top
-	sb.texture_margin_bottom = foot
+	sb.margins = [side, top, side, foot]
 	sb.set_content_margin_all(margin)
 	return sb
+
+
+# A 9-slice of pixel art drawn at `k` UI units an art pixel (`SKIN_PX`: 2 screen pixels), the corners whole and the edges
+# and centre stretched between them. A StyleBoxTexture draws a slice at 1 unit a pixel, which the stretch scale makes
+# 1.25 px: borders of uneven pixels. This draws the slice in a space scaled by `k`, then puts the space back for the
+# words the control draws after it.
+class PixelBox extends StyleBox:
+	var texture: Texture2D
+	var margins: Array = [0, 0, 0, 0]  # art pixels: left, top, right, bottom
+	var modulate_color := Color.WHITE
+	var k: float = 2.0 / 1.25
+
+	func _draw(to_canvas_item: RID, rect: Rect2) -> void:
+		if texture == null:
+			return
+		RenderingServer.canvas_item_add_set_transform(to_canvas_item, Transform2D(0.0, Vector2(k, k), 0.0, rect.position))
+		RenderingServer.canvas_item_add_nine_patch(to_canvas_item, Rect2(Vector2.ZERO, rect.size / k),
+			Rect2(Vector2.ZERO, texture.get_size()), texture.get_rid(),
+			Vector2(margins[0], margins[1]), Vector2(margins[2], margins[3]),
+			RenderingServer.NINE_PATCH_STRETCH, RenderingServer.NINE_PATCH_STRETCH, true, modulate_color)
+		RenderingServer.canvas_item_add_set_transform(to_canvas_item, Transform2D.IDENTITY)
 
 
 # A button drawn as a card (the draft's tall hero picks): the panel frame for each state, where the skin is worn — the
@@ -143,8 +189,8 @@ static func skin_card_button(b: Button) -> void:
 		"hover_pressed": Color(1.35, 1.25, 1.05), "disabled": SKIN_DISABLED_TINT}
 	for state in states:
 		var sb := skin_panel(4, null)
-		if sb is StyleBoxTexture:
-			(sb as StyleBoxTexture).modulate_color = states[state]
+		if sb is PixelBox:
+			(sb as PixelBox).modulate_color = states[state]
 			b.add_theme_stylebox_override(state, sb)
 
 
@@ -203,7 +249,7 @@ static func theme() -> Theme:
 			bare.set_content_margin_all(4)
 			t.set_stylebox(state, kind, bare)
 	var card := skin_panel(CARD_PAD, box(CARD, CARD_EDGE, CARD_PAD), true)
-	var rim := SKIN_PANEL_CORNER if card is StyleBoxTexture else 0
+	var rim := skin_rim() if card is PixelBox else 0
 	card.content_margin_top = CARD_PAD_V + rim
 	card.content_margin_bottom = CARD_PAD_V + rim
 	for kind in ["PanelContainer", "Panel"]:

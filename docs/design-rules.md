@@ -1132,7 +1132,7 @@ for the designer.
 ## Screens and player-facing text
 
 ### The screen is 1536x864 UI units on a 1920x1080 window [feat/1080p, designer]
-The window is 1920x1080 with a stretch scale of 1.25 (`project.godot`): every screen is laid out on `Look.SCREEN` (1536x864 units), so the UI draws a quarter larger than at 1280x720. A pixel-art body is drawn at its scale times `Look.SPRITE_FIT` and keeps 2 px a pixel; a background authored at 960x540 draws at exactly 2x. The battle stands two rows a side (`HERO_SLOTS`, `COMPANION_SLOTS`, `ENEMY_LAYOUTS`), the front row drawn over the back, about 400 px open in the middle, no body more than a third hidden.
+The window is 1920x1080 with a stretch scale of 1.25 (`project.godot`): every screen is laid out on `Look.SCREEN` (1536x864 units), so the UI draws a quarter larger than at 1280x720. A pixel-art body is drawn at its scale times `Look.SPRITE_FIT` and keeps 2 px a pixel; a background authored at 960x540 draws at exactly 2x. The battle stands two rows a side (`HERO_SLOTS`, `COMPANION_SLOTS`, `ENEMY_LAYOUTS`), the front row drawn over the back, about 400 px open in the middle, no body more than a third hidden. The pixel-art skin draws at 2 px an art pixel too (`Look.PixelBox`, `SKIN_PX`); a skinned box's words stand inside the rim drawn, and a button too small for the art's ends wears `Look.compact`. The map's lattice fits the view whole, never scrolling (`_lat_step`). [fix/1080p-polish]
 
 ### Terminology: Break damage [Working agreement]
 Damage against the Break meter is "Break damage (BD)" everywhere.

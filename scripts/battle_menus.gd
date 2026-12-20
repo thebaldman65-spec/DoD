@@ -21,6 +21,7 @@ func _build_ui() -> void:
 	burger.custom_minimum_size = Vector2(37, 34)
 	burger.position = Vector2(12, 10)
 	burger.flat = false
+	Look.compact(burger)  # fix/1080p-polish — a glyph: too small for the button art's ends
 	var bpop := burger.get_popup()
 	bpop.add_item("Restart Run", 0)
 	# Batch AA: the tester's exit from a fight that will not end. Real play
@@ -66,6 +67,8 @@ func _build_ui() -> void:
 	history.bbcode_enabled = true
 	history.scroll_following = true
 	history.custom_minimum_size = Vector2(240, 152)
+	if Look.skin_on():  # fix/1080p-polish — the panel keeps its outer size; its words stand inside the 2x rim
+		history.custom_minimum_size -= Vector2.ONE * 2.0 * Look.skin_rim()
 	history.add_theme_font_size_override("normal_font_size", 10)
 	history_panel.add_child(history)
 	# The log can be tucked away; the little button stays to bring it back.
@@ -74,6 +77,7 @@ func _build_ui() -> void:
 	_log_toggle.custom_minimum_size = Vector2(24, 20)
 	_log_toggle.position = Vector2(1502, 11)
 	_log_toggle.tooltip_text = "Hide / show the combat log"
+	Look.compact(_log_toggle)  # fix/1080p-polish — a glyph or a short word: too small for the button art's ends
 	_log_toggle.pressed.connect(_toggle_log)
 	ui.add_child(_log_toggle)
 

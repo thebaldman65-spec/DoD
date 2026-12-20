@@ -4,6 +4,21 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Polish after the move to 1080 — 2026-12-19
+
+**Why the skin is drawn in a scaled space.** A StyleBoxTexture draws a 9-slice at one UI unit an art pixel, which the
+1.25 stretch makes 1.25 px: borders with pixels of two widths. `Look.PixelBox` draws the slice in a space scaled by 1.6,
+so an art pixel is exactly 2 screen pixels, the sprites' own size. The rims are thicker for it, so every skinned box's
+words were moved inside the rim drawn, and a button too small for the art's ends wears the flat box rather than covering
+its glyph.
+
+**Why the status icons are 1x and not 2x.** A chip is 12 units high and its icon 16 pixels; at 2x it would be twice the
+chip. 1 px a pixel is the whole multiple that fits and keeps every pixel equal, which was the point.
+
+**Why the map's columns close up rather than the view growing.** The view sits beside the hero cards and keeps that
+arrangement; the 16 or 17 columns fit it at a pitch of about 67 units, so the node is 60 wide and a long word is set a
+size smaller instead of wrapping (MINI-BOSS has no space to wrap at, and a gate reads the word).
+
 ## The game at 1920x1080 — 2026-12-19
 
 **Why the stretch scale and not new numbers everywhere.** The designer asked for a 1920x1080 viewport with the UI about
