@@ -542,7 +542,7 @@ func _resolve_strike_setup(ctx: ResolveCtx) -> void:
 				strike_targets.size(), "#7cc8f0")
 	if ab.aoe:
 		strike_targets = enemies.filter(func(t): return _pickable(t)) \
-			if attacker.is_hero else _hero_side()
+			if attacker.is_hero else _fm_aimable(_hero_side())
 		# Shatter only detonates what he is HOLDING (Batch AS): the
 		# capstone is the mass release, so its victims are the prisons.
 		if ab.display_name == "Shatter":
@@ -770,7 +770,7 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		if ab.random_hits > 0:
 			# Each shard picks a fresh living target at launch time.
 			var live_pool: Array = enemies.filter(func(t): return _pickable(t)) \
-				if attacker.is_hero else _hero_side()
+				if attacker.is_hero else _fm_aimable(_hero_side())
 			if live_pool.is_empty():
 				break
 			# Arcane Barrage hounds the weakest: every bolt picks among the

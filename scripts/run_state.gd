@@ -522,6 +522,14 @@ var event_state := {}
 # The event a fight interrupted (`fight` verb): {id, step, counters, prev}, waiting for the fight to be won. The map's
 # arrival after the win reopens it on `step` (`arm_due_event`); a lost fight ends the run, and a new run clears it.
 var event_fight := {}
+# ══ feat/fight-modifiers — WHAT AN EVENT LAYS ON THE FIGHTS AHEAD, AND WHAT THE RUN HAS SEEN ═════════════════════════
+# `fight_mods`: the modifiers events have laid (`FightMods`, scripts/fight_mods.gd, holds the kinds, the scopes and every
+# rule): each {uid, mod, scope, ...}, where scope "run" binds every fight until removed, "next" the next fight (of the
+# types it names), and "node" the fight on one map node. `fight_mod_seq` numbers them. `run_track`: counts an event can
+# read (`FightMods.TRACK_KEYS`; the `track_min` / `track_max` conditions). All three ride the save (v20).
+var fight_mods: Array = []
+var fight_mod_seq := 0
+var run_track := {}
 # RunSim harness (Batch S): simulated runs live entirely in memory — while
 # set, save_run/clear_save are no-ops so a sim can never touch (or delete)
 # the player's real save file.
@@ -835,6 +843,9 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	events_due = []
 	event_state = {}
 	event_fight = {}
+	fight_mods = []
+	fight_mod_seq = 0
+	run_track = {}
 	pending_modifier = ""
 	pending_reward = {}
 	pending_item_offers = []
@@ -1170,6 +1181,8 @@ func advance(node: int) -> void:
 	add_decay(DECAY_PER_STEP)
 	# THE EVENT ENGINE — every step counts the returning events down, the one place a step is taken.
 	_tick_scheduled_events()
+	# feat/fight-modifiers — and a modifier laid on a node the party has passed goes with it.
+	FightMods.drop_passed(self)
 
 
 # Each scheduled event, one step on: a count of steps falls by one and comes due at zero; a column comes due when the
@@ -4764,6 +4777,7 @@ func save_run() -> void:
 		"decay": decay, "decay_ward_slot": decay_ward_slot,
 		"run_flags": run_flags, "scheduled_events": scheduled_events,
 		"events_due": events_due, "event_state": event_state, "event_fight": event_fight,
+		"fight_mods": fight_mods, "fight_mod_seq": fight_mod_seq, "run_track": run_track,
 	}, true)
 
 
@@ -4801,7 +4815,10 @@ func has_save() -> bool:
 # `scheduled_events`, `events_due`, `event_state`). A v18 build would write all four away on its next save — a key an older
 # build drops (IB §0.2). A v18 save loads here with none of them: no flags, nothing scheduled, and an event it was in the
 # middle of opened again on its first page. The floor does not move. (And `event_fight`, the event a fight interrupted.)
-const SAVE_VERSION := 19
+# **feat/fight-modifiers — v20: THE FIGHT MODIFIERS EVENTS LAY AND THE RUN's TRACKING** (`fight_mods`, `fight_mod_seq`,
+# `run_track`). A v19 build would write all three away on its next save — a key an older build drops (IB §0.2). A v19 save
+# loads here with none: no modifier laid, every count at 0. The floor does not move.
+const SAVE_VERSION := 20
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -4954,6 +4971,12 @@ func load_run() -> bool:
 	event_state = ee_state if ee_state is Dictionary else {}
 	var ee_fight: Variant = data.get("event_fight", {})
 	event_fight = ee_fight if ee_fight is Dictionary else {}
+	# feat/fight-modifiers — read with defaults: a v19 save carries none of the three. `_drop_stale_save_keys` drops a
+	# modifier whose kind this build does not hold.
+	fight_mods = _array_or_empty(data.get("fight_mods", []))
+	fight_mod_seq = maxi(int(data.get("fight_mod_seq", 0)), 0)
+	var fm_track: Variant = data.get("run_track", {})
+	run_track = fm_track if fm_track is Dictionary else {}
 	var saved_reward: Variant = data.get("pending_reward", {})
 	pending_reward = saved_reward if saved_reward is Dictionary else {}
 	var saved_encounter: Variant = data.get("encounter", {})
@@ -5068,6 +5091,10 @@ func _drop_stale_save_keys() -> void:
 		event_state = {}
 	if not event_fight.is_empty() and not Events.exists(String(event_fight.get("id", ""))):
 		event_fight = {}
+	# feat/fight-modifiers — a modifier of a kind this build does not hold is dropped, and a count is a number.
+	fight_mods = fight_mods.filter(func(m): return m is Dictionary and FightMods.KINDS.has(String((m as Dictionary).get("mod", ""))))
+	for fm_k in run_track.keys():
+		run_track[fm_k] = maxi(int(run_track[fm_k]), 0)
 	# BATCH LD — a member's lasting wounds: a list of this build's kinds, the oldest first, no longer than the limit.
 	for ld_m in party:
 		if not (ld_m is Dictionary) or not (ld_m as Dictionary).has(WOUNDS):
@@ -6542,6 +6569,7 @@ func treat_one(member: Dictionary) -> String:
 		member[WOUNDS] = w
 	_rescale_wounded(member, was_hp, was_bar)
 	tally_add("wounds_treated")
+	track_add("wounds_treated")
 	return kind
 
 
@@ -7571,3 +7599,28 @@ func roll_draft_fallback_offer(member: Dictionary) -> Array:
 # is not overturned: the baseline it replaced was SILENCE —
 # `_award_ability_picks` skipped the hero with no acknowledgement at all, so a
 # boss died and the victory card did not name them.
+
+
+# ══ feat/fight-modifiers — THE RUN's TRACKING ════════════════════════════════════════════════════════════════════════
+# One writer for every count (`FightMods.TRACK_KEYS` names them and says what moves each). A count only ever grows, and a
+# sim's or a gate's run counts in memory like any other run.
+func track_add(key: String, amount := 1) -> void:
+	if amount <= 0:
+		return
+	run_track[key] = int(run_track.get(key, 0)) + amount
+
+
+func track(key: String) -> int:
+	return int(run_track.get(key, 0))
+
+
+# A fight's end, booked once: its length in unit turns, and whether a hero fell in it (raised again or not).
+func track_fight(turns: int, heroes_fell: int) -> void:
+	track_add("fights")
+	run_track["fight_turns_last"] = maxi(turns, 0)
+	track_add("fight_turns_total", turns)
+	run_track["fight_turns_longest"] = maxi(track("fight_turns_longest"), turns)
+	run_track["hero_fell_last_fight"] = 1 if heroes_fell > 0 else 0
+	if heroes_fell > 0:
+		track_add("fights_a_hero_fell")
+		track_add("heroes_fallen", heroes_fell)

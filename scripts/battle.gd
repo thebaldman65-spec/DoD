@@ -879,6 +879,23 @@ var _turns_taken := 0
 var _decay_line := ""
 # BATCH LD — the wounds the won fight's fallen took (`Run.wound_line`), said on the victory screen and, at a boss, on its own.
 var _wound_line := ""
+# ══ feat/fight-modifiers — THE MODIFIERS EVENTS LAID, AS THIS FIGHT READS THEM (`FightMods`; the doors in battle_strike.gd) ══
+var _fight_mods: Array = []        # the modifiers this fight is fought under (`FightMods.for_fight`, read once at the spawn)
+var _fm_loaded := false
+var _fm_closed := false            # the fight's end is booked once (`_fm_close`)
+var _fm_hidden := {}               # hero -> true while hidden (the first round)
+var _fm_cancel := {}               # enemy -> true: its first move is cancelled, and its first turn with it
+var _fm_spend_lock := {}           # enemy -> its first turns on which it may not spend Malice
+var _fm_body_turns := {}           # unit -> the turns it has started this fight
+var _fm_wards := 0                 # killing blows the ward still absorbs this fight
+var _fm_strikers: Array = []       # heroes who strike once, free, as the fight opens
+var _fm_order: Array = []          # [unit, "front" | "back"] for the opening turn order
+var _fm_heroes_fell := 0           # hero falls this fight (raised again or not), for the run's tracking
+var _fm_heal_line := ""            # what heal_after_win healed, said on the victory card
+const FM_ROUND_TICKS := 100.0      # the first round: the timeline's first 100 ticks, one turn of a body at speed 100
+const FM_CHIP_HIDDEN := "fm_hidden"
+const FM_CHIP_CANCEL := "fm_cancelled"
+const FM_COLOR := "#e0c070"
 var empower_armed := false  # Mercy: the next heal cast spends +1 stack
 var overdraw_armed := 0  # BATCH KB — the Ambusher: copies asked for the next attack, clamped per card at the cast
 var _debug_popup: PopupMenu
@@ -4290,6 +4307,9 @@ func _grade_skill_check() -> void:
 		grade = "perfect"
 	elif dist <= float(sc_profile["good_half"]):
 		grade = "good"
+	# feat/fight-modifiers — the worst grade (Sloppy, "fail") is counted for the run's tracking.
+	if grade == "fail" and Run.active:
+		Run.track_add("sloppy_presses")
 	_skill_done.emit(grade)
 
 
@@ -4338,7 +4358,8 @@ func _bank_party_losses() -> void:
 	for i in mini(heroes.size(), Run.party.size()):
 		var h: BattleUnit = heroes[i]
 		var m: Dictionary = Run.party[i]
-		m["hp"] = 0 if h.dead else h.hp
+		# feat/fight-modifiers — a fight-only maximum-health gain is not banked above the maximum the member keeps.
+		m["hp"] = 0 if h.dead else mini(h.hp, maxi(h.max_hp - h.mod_hp_gained, 1))
 		if h.resource_name == "Mana":
 			m["mana"] = h.resource
 			# BATCH IG §4 — the bar's own maximum rides with it, as the victory's sync writes it.
@@ -6278,3 +6299,41 @@ class ResolveCtx extends RefCounted:
 	var opening_mult: float
 	var butchers_paid: bool
 	var hit_i: int
+
+
+# ══ feat/fight-modifiers — THE DOORS EVERY PART OF THE BATTLE SCRIPT ASKS ════════════════════════════════════════════
+# `FightMods` (scripts/fight_mods.gd) holds the kinds and the scopes. These are asked from files below `battle_scene.gd` in
+# the chain; the rest of the battle's doors stand at the foot of `battle_scene.gd`.
+func _fm_load() -> void:
+	if _fm_loaded:
+		return
+	_fm_loaded = true
+	_fight_mods = FightMods.for_fight(Run) if Run.active else []
+
+
+func _fm_hidden_now(h: BattleUnit) -> bool:
+	return h != null and _fm_hidden.has(h) and _clock < FM_ROUND_TICKS
+
+
+# The heroes' side an enemy may aim at: a hidden hero is left out — unless that would leave nothing, since a hero
+# standing alone cannot hide.
+func _fm_aimable(side: Array) -> Array:
+	if _fm_hidden.is_empty():
+		return side
+	var out: Array = side.filter(func(h): return not _fm_hidden_now(h))
+	return side if out.is_empty() else out
+
+
+# spend_lock: a spend declared for a turn `ticks_ahead` of the body's own turns away is refused while that turn is one of
+# its first N.
+func _fm_spend_locked(u: BattleUnit, ticks_ahead := 1) -> bool:
+	return _fm_spend_lock.has(u) and int(_fm_body_turns.get(u, 0)) + maxi(ticks_ahead, 1) <= int(_fm_spend_lock[u])
+
+
+# The fight's end, booked once (`_check_end`): the run's tracking, and the modifiers that were for this fight alone spent.
+func _fm_close() -> void:
+	if _fm_closed or not Run.active:
+		return
+	_fm_closed = true
+	Run.track_fight(_turns_taken, _fm_heroes_fell)
+	FightMods.spend(Run, _fight_mods)

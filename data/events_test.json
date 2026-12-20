@@ -177,5 +177,162 @@
                 "outcome": "The note fades."
             }
         ]
+    },
+    "test_fight_mods": {
+        "title": "TEST — The Omen Stones",
+        "kind": "boon",
+        "test": true,
+        "weight": 0,
+        "text": "A test event for fight modifiers. It is never drawn in a run.\nEach stone lays something on the fights ahead.",
+        "choices": [
+            {
+                "label": "The red stone: the next elite is weakened",
+                "effects": [
+                    {
+                        "effect": "fight_mod",
+                        "mod": "malice_start",
+                        "amount": 0.5,
+                        "scope": "node",
+                        "node_type": "elite",
+                        "tag": "test_red"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "cancel_intent",
+                        "target": "enemy:chief",
+                        "scope": "node",
+                        "node_type": "elite",
+                        "tag": "test_red"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "remove_escort",
+                        "count": 1,
+                        "scope": "node",
+                        "node_type": "elite",
+                        "tag": "test_red"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "spend_lock",
+                        "target": "enemy:all",
+                        "turns": 2,
+                        "scope": "node",
+                        "node_type": "elite",
+                        "tag": "test_red"
+                    }
+                ],
+                "outcome": "The stone cracks. Somewhere ahead, a warband stirs uneasily."
+            },
+            {
+                "label": "The white stone: the heroes go into the next fight ready",
+                "effects": [
+                    {
+                        "effect": "fight_mod",
+                        "mod": "resolve_start",
+                        "amount": 75
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "hero_damage",
+                        "amount": 0.2
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "hero_max_hp",
+                        "amount": 0.2
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "turn_order",
+                        "target": "random",
+                        "place": "front"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "hidden_hero",
+                        "target": "random"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "free_strike",
+                        "target": "random"
+                    },
+                    {
+                        "effect": "fight_mod",
+                        "mod": "death_ward",
+                        "count": 1
+                    }
+                ],
+                "outcome": "The stone is warm in the hand, and then it is gone."
+            },
+            {
+                "label": "The green stone: a blessing on every fight",
+                "requires": {
+                    "not_flags": [
+                        "test_green_stone"
+                    ],
+                    "reason": "The green stone already shines on the heroes."
+                },
+                "effects": [
+                    {
+                        "effect": "fight_mod",
+                        "mod": "heal_after_win",
+                        "amount": 0.1,
+                        "scope": "run",
+                        "tag": "test_green"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "test_green_stone"
+                    }
+                ],
+                "outcome": "A green light settles over the heroes. It will stay."
+            },
+            {
+                "label": "Put out the green stone",
+                "requires": {
+                    "flags": [
+                        "test_green_stone"
+                    ],
+                    "reason": "No green stone shines on the heroes."
+                },
+                "effects": [
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "test_green"
+                    },
+                    {
+                        "effect": "unflag",
+                        "name": "test_green_stone"
+                    }
+                ],
+                "outcome": "The green light goes out."
+            },
+            {
+                "label": "The black stone (only for heroes who have bled)",
+                "requires": {
+                    "track_min": {
+                        "heroes_fallen": 1
+                    },
+                    "reason": "The black stone answers only heroes who have fallen."
+                },
+                "effects": [
+                    {
+                        "effect": "fight_mod",
+                        "mod": "death_ward",
+                        "count": 1,
+                        "scope": "run",
+                        "tag": "test_black"
+                    }
+                ],
+                "outcome": "The black stone remembers the fallen, and guards them."
+            },
+            {
+                "label": "Leave the stones",
+                "effects": [],
+                "outcome": "The stones stay where they are."
+            }
+        ]
     }
 }

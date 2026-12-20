@@ -67,6 +67,9 @@ extends RefCounted
 #                           loadout set afterwards is a rune the fight never saw.
 #                           The reset above clears `runes` unconditionally, which
 #                           is why a caller cannot simply set it first.
+#   encounter     : Dict  — the fight to open instead of the fixture's three bodies.
+#   fight_mods    : Array — `fight_mod` verbs laid on the run before the spawn
+#                           (feat/fight-modifiers), each through `FightMods.add`.
 #
 # THE `Profile.set_flag` LINES ARE GONE AND THEY ARE NOT COMING BACK — see
 # `flags_are_inert()` below for the proof, which is asserted rather than argued.
@@ -110,6 +113,12 @@ static func spawn(tree: SceneTree, specs: Array, opts: Dictionary = {}) -> Node:
 		run.party_runes = opts["party_runes"]
 	run.encounter = {"type": "fight", "theme": "Warband",
 		"enemies": ["raider", "raider", "archer"]}
+	# feat/fight-modifiers — a caller may name the encounter, and lay fight modifiers on it, in the same window: `new_run`
+	# empties both, and the spawn reads them. Additive: a caller that passes neither gets the fight above, unmodified.
+	if opts.has("encounter"):
+		run.encounter = opts["encounter"]
+	for fm in opts.get("fight_mods", []):
+		FightMods.add(run, fm)
 	OS.set_environment("DOD_AUTOPLAY", "")
 	OS.set_environment("DOD_ENEMIES_OFF", "1")
 	var scene: Node = load("res://scenes/battle.tscn").instantiate()

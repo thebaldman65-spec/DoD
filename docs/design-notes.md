@@ -4,6 +4,23 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Fight modifiers from events — 2026-12-19
+
+**Why a modifier is laid on the run, not on the encounter.** An event happens before the fight it changes, often several nodes
+before; the encounter does not exist yet. So the modifier sits on the run with a scope (the next fight, one node, every fight)
+and the battle reads the ones that bind it at the spawn. A quit fight restarts from its opening (GH), so it reads them again,
+and a fight's end is what spends them.
+
+**Why a cancelled move costs the enemy its first turn.** Throwing the intent away alone would change nothing: the body
+re-declares and acts on its turn. Losing the turn, as a stun does, is what makes "its first move is cancelled" true. NEEDS A
+RULING if the designer meant only that the shown move changes.
+
+**Why the ward sits below every other save.** A hero's own refusals (Undying Rage, Ashes) and the Holy Cleric's net answer
+first, so the event's ward is spent only when nothing else would have caught the blow.
+
+**Why the tracking is its own ledger.** The run summary's tally is switched off under a summoned debug node; an event reading a
+count should see every fight the designer plays while testing, so the tracking has its own store and one writer.
+
 ## Polish after the move to 1080 — 2026-12-19
 
 **Why the skin is drawn in a scaled space.** A StyleBoxTexture draws a 9-slice at one UI unit an art pixel, which the

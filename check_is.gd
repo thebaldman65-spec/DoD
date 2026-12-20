@@ -73,6 +73,9 @@ const SAVE_KEYS := {
 	"events_due": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
 	"event_state": "the event engine: kept only for the pending event and a page it still holds, else cleared",
 	"event_fight": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
+	"fight_mods": "feat/fight-modifiers: a modifier of a kind `FightMods.KINDS` does not hold is dropped (`_drop_stale_save_keys`)",
+	"fight_mod_seq": "feat/fight-modifiers: a number, read floored at 0; it names nothing a later build can lose",
+	"run_track": "feat/fight-modifiers: counts by name, each floored at 0; a name nothing reads is inert",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",

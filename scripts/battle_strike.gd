@@ -2447,6 +2447,8 @@ func _on_unit_died(u: BattleUnit) -> void:
 		return
 	if _readout != null and u.is_hero:
 		_readout.hero_fell(u)
+	if u.is_hero and not u.is_companion:
+		_fm_heroes_fell += 1  # feat/fight-modifiers — a fall, for the run's tracking
 	if not u.is_hero:
 		# BATCH KS §1 — AND A BODY THAT ENTOMBS FALLS: every hero it Entombed thaws.
 		if u.entombs:
