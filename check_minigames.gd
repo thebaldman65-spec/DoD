@@ -22,6 +22,9 @@
 #   §6  THE DUEL ON THE SCREEN: the pattern is shown whole before a hero is sent; one button a living hero; the solver's
 #       line, played through the screen's own moves, wins and comes back to the event's win page with the health left;
 #       a loss leaves the hero at 1 health with one wound more and goes to the loss page; a walk-away changes nothing.
+#   §6b A QUIT MID-DUEL IS A LOSS (the designer, 20 Dec): sending a hero saves it; a reload with the duel running leaves
+#       that hero at 1 health with a Lasting Wound and goes to the loss page; a quit at the pick reopens the pick; a quit
+#       at the end screen keeps the duel's result.
 #   §7  THE BOT plays both demos through `RunSim._play_event` and leaves no event in progress.
 #   §8  The player's files are as this gate found them.
 #
@@ -75,6 +78,7 @@ func _initialize() -> void:
 	_s4_duel_rules()
 	_s5_solver()
 	await _s6_duel_screen()
+	await _s6b_duel_quit()
 	_s7_bot()
 	_s8_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -486,6 +490,75 @@ func _s6_duel_screen() -> void:
 	s = await _wait_scene_settled()
 	ok(String(_run.pending_event) == "" and _run.party.map(func(x): return int(x["hp"])) == hp0,
 		"§6: walking away did not end the event untouched")
+	_run.event_state = {}
+	_run.pending_event = ""
+
+
+# ── §6b ──────────────────────────────────────────────────────────────────────
+
+# Save, forget, load, and open the event again: what a closed window and a resume do.
+func _quit_and_resume() -> Node:
+	_run.save_run()
+	_run.event_state = {}
+	_run.pending_event = ""
+	ok(bool(_run.load_run()), "§6b: the load failed")
+	_run.pending_event = CAIRN
+	change_scene_to_file("res://scenes/event.tscn")
+	await Gate.frames(self, 4)
+	return await _wait_scene_settled()
+
+
+func _s6b_duel_quit() -> void:
+	print("\n§6b — a quit mid-duel is a loss")
+	# A quit at the pick, before anyone is sent: the pick again, nobody hurt.
+	_new_run()
+	var s := await _open_event(CAIRN)
+	_press(s, "_choose", "Wake the Oakbound Knight")
+	s = await _wait_scene_settled()
+	var hp0: Array = _run.party.map(func(x): return int(x["hp"]))
+	s = await _quit_and_resume()
+	var ds := _duel_screen(s)
+	ok(ds != null and ds.stage == "pick" and _run.party.map(func(x): return int(x["hp"])) == hp0,
+		"§6b: a quit at the pick did not reopen the pick untouched")
+	if ds == null:
+		return
+	# A quit mid-duel, the hero at full health and a turn played: a loss.
+	var m: Dictionary = _run.party[0]
+	m["hp"] = int(m["max_hp"])
+	var wounds: int = _run.wounds_of(m).size()
+	(Gate.bound_buttons(ds, "_pick")[0] as Button).pressed.emit()
+	await Gate.frames(self, 2)
+	ds.choose("guard")
+	ok(ds.stage == "duel" and int(MiniGames.duel(_run).get("hero", -1)) == 0,
+		"§6b: sending the hero did not save who was sent (%s)" % [MiniGames.duel(_run)])
+	s = await _quit_and_resume()
+	var back: Dictionary = _run.party[0]
+	ok(_duel_screen(s) == null, "§6b: the duel screen reopened after a quit mid-duel")
+	ok(String(_run.event_state.get("step", "")) == "lost" and int(back["hp"]) == 1
+		and _run.wounds_of(back).size() == wounds + 1
+		and String((_run.event_state.get("duel_result", {}) as Dictionary).get("outcome", "")) == "lost",
+		"§6b: a quit mid-duel did not leave the hero at 1 health with one wound more on the loss page (step %s, hp %d, wounds %d of %d)" % [
+			_run.event_state.get("step", ""), int(back["hp"]), _run.wounds_of(back).size(), wounds + 1])
+	ok(Gate.texts(s).any(func(t): return String(t).begins_with("The duel was left mid-fight, and is lost.\n")),
+		"§6b: the loss page does not say the duel was left")
+	# A quit at the end screen after a win keeps the win.
+	_new_run()
+	s = await _open_event(CAIRN)
+	_press(s, "_choose", "Wake the Oakbound Knight")
+	s = await _wait_scene_settled()
+	ds = _duel_screen(s)
+	m = _run.party[0]
+	m["hp"] = int(m["max_hp"])
+	(Gate.bound_buttons(ds, "_pick")[0] as Button).pressed.emit()
+	await Gate.frames(self, 2)
+	for mv in Duel.cheapest_win(Duel.champion("oakbound_knight"), ds.state)["line"]:
+		ds.choose(String(mv))
+	var left: int = int(ceil(float(ds.state["hero"])))
+	ok(ds.stage == "end" and String(ds.state["over"]) == "won", "§6b: the solver's line did not reach the end screen")
+	s = await _quit_and_resume()
+	ok(String(_run.event_state.get("step", "")) == "won" and int(_run.party[0]["hp"]) == left,
+		"§6b: a quit at the end screen did not keep the win (step %s, hp %d of %d)" % [
+			_run.event_state.get("step", ""), int(_run.party[0]["hp"]), left])
 	_run.event_state = {}
 	_run.pending_event = ""
 

@@ -4,6 +4,15 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## A duel quit mid-fight is lost (feat/minigames) — 2026-12-20
+
+**Why a quit counts as a loss.** The designer's ruling. The duel shows its whole pattern before a hero is sent, so a
+player who could quit and come back to the pick could try a hero, see a fight going badly, and walk away free: the loss
+would be the only outcome a player never has to take. Once a hero is sent, the duel is saved with that hero's name; a
+resume with the duel still running pays the loss's price (1 health, a Lasting Wound). A quit at the pick costs nothing,
+since nobody has gone yet, and a quit at the end screen keeps what the duel reached, so a won duel is never lost to a
+closed window.
+
 ## Two mini-games an event can launch — 2026-12-19
 
 **Why a champion's blows are a share of the hero's health.** The design says the duel is the same for every hero and that

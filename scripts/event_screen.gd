@@ -164,7 +164,12 @@ func _draw_screen() -> void:
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(status)
 	if st.has("duel"):
-		_open_duel()
+		# A duel quit mid-fight comes back as a loss; one quit after it ended, as its result (`duel_quit_result`).
+		var quit := MiniGames.duel_quit_result(Run)
+		if quit.is_empty():
+			_open_duel()
+		else:
+			_on_duel_finished.call_deferred(quit)
 
 
 func _choose(choice: Dictionary) -> void:
@@ -329,6 +334,8 @@ func _on_duel_finished(result: Dictionary) -> void:
 	var out := MiniGames.duel_finish(Run, Run.pending_event, result)
 	var said: String = {"won": "The duel is won.", "lost": "The duel is lost."}.get(String(result.get("outcome", "")),
 		"You walk away from the duel.")
+	if bool(result.get("quit", false)):
+		said = "The duel was left mid-fight, and is lost."
 	_go_on(String(out["next"]), said, out["lines"])
 
 

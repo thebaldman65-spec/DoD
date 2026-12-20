@@ -135,6 +135,27 @@ static func duel_candidates(run: Node) -> Array:
 	return out
 
 
+# A duel saves the hero the moment one is sent, and the result the moment the duel ends, so a quit can be answered:
+# a quit after the duel ended keeps its result; a quit while it runs counts as a loss (the designer, 20 Dec) — the
+# hero is left at 1 health with a Lasting Wound. A quit at the pick, before anyone is sent, reopens the pick.
+static func duel_sent(run: Node, hero: int) -> void:
+	duel(run)["hero"] = hero
+
+
+static func duel_ended(run: Node, result: Dictionary) -> void:
+	duel(run)["result"] = result.duplicate(true)
+
+
+# What a duel the player quit comes back as: its saved result, a loss for a hero sent, or {} (back to the pick).
+static func duel_quit_result(run: Node) -> Dictionary:
+	var cfg: Dictionary = duel(run)
+	if cfg.has("result"):
+		return (cfg["result"] as Dictionary).duplicate(true)
+	if cfg.has("hero"):
+		return {"outcome": "lost", "hero": int(cfg["hero"]), "quit": true}
+	return {}
+
+
 # The duel's result written to the run: {outcome: "won" | "lost" | "declined", hero: line-up index, hp: health left}.
 # Returns {next, lines}.
 static func duel_finish(run: Node, id: String, result: Dictionary) -> Dictionary:
@@ -152,7 +173,8 @@ static func duel_finish(run: Node, id: String, result: Dictionary) -> Dictionary
 		else:
 			outcome = "lost"
 			m["hp"] = 1
-			lines.append("%s yields at 1 health" % who)
+			lines.append("%s left the duel mid-fight and yields at 1 health" % who if bool(result.get("quit", false))
+				else "%s yields at 1 health" % who)
 			var kind := String(run.WOUND_KINDS.pick_random())
 			if run.add_wound(m, kind):
 				lines.append("%s takes a %s (%s)" % [who, String(run.WOUND_INFO[kind][0]), run.wound_cut_words(kind, m)])

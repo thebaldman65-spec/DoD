@@ -196,6 +196,9 @@ func _pick(i: int) -> void:
 	hero = i
 	state = Duel.start(champ, float(m["hp"]), float(m["max_hp"]))
 	stage = "duel"
+	# Saved now: quitting from here on counts as a loss (`MiniGames.duel_quit_result`).
+	MiniGames.duel_sent(run, i)
+	run.save_run()
 	_redraw()
 
 
@@ -319,6 +322,9 @@ func choose(move: String) -> void:
 	last_log = state.get("log", {})
 	if String(state["over"]) != "":
 		stage = "end"
+		# Saved now: a quit at the end screen keeps the result the duel reached.
+		MiniGames.duel_ended(run, _result())
+		run.save_run()
 	_redraw()
 
 
@@ -343,7 +349,11 @@ func _continue() -> void:
 	if stage != "end":
 		return
 	stage = "done"
-	finished.emit({"outcome": String(state.get("over", "lost")), "hero": hero, "hp": float(state.get("hero", 0.0))})
+	finished.emit(_result())
+
+
+func _result() -> Dictionary:
+	return {"outcome": String(state.get("over", "lost")), "hero": hero, "hp": float(state.get("hero", 0.0))}
 
 
 func _unhandled_input(event: InputEvent) -> void:

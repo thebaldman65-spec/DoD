@@ -16,6 +16,12 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; A duel quit mid-fight is lost (feat/minigames)</h2>
+<p><b>The designer's ruling.</b> Once a hero is sent into a duel, quitting the game counts as losing it: on resume the
+hero is left at 1 health with a Lasting Wound and the event goes to its loss page, which says the duel was left. A quit at
+the hero pick still reopens the pick, and a quit at the end screen keeps the duel's result. <code>check_minigames</code>
+&sect;6b holds all three (98 checks, was 88).</p>
+
 <h2>2026-12-19 &mdash; Two mini-games an event can launch (feat/minigames)</h2>
 <p><b>No event a player meets has changed</b>: both games are reached only through two new test events in
 <code>data/events_test.json</code>, listed at the foot of the map's debug event picker. They are the engine for two

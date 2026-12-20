@@ -3193,8 +3193,8 @@
   "check_minigames": {
    "kind": "gate",
    "checks": [
-    88,
-    88
+    98,
+    98
    ],
    "checks_obs": 1,
    "fails": [
@@ -3207,7 +3207,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**feat/minigames: 88.** The two mini-games an event can launch: §1 the press bar grades as the battle's bar on its numbers at every thousandth, and the control grades where it lands; §2 the sequence's rules — each press faster, each grade's effects as it lands, the end at N presses or at `end_if`, the page after (the event's `when` first); §3 the Forge demo on the screen — Stop shut during a sweep, a Perfect drawn, the press in progress through the save, Stop to the next page, two Fails shatter; §4 the duel's rules one turn at a time; §5 the solver — every champion in `data/duel.json` beaten by good play from full health and not by repeating Strike, its line replayed for exactly its cost, and three synthetic champions proved unfair; §6 the duel on the screen — the whole pattern before the pick, the solver's line through the screen's moves wins back to the win page, a loss at 1 health with a wound, a walk-away untouched; §7 the bot plays both demos; §8 the player's files. Five controls bit: the Perfect window doubled (§1), a Parry that holds against a Crushing Blow (§4, §5, §7), every champion at 30 health (§5, six reds), Stop left open during a sweep (§3), no wound on a loss (§6)."
+   "note": "**feat/minigames: 98** (was 88; §6b, ten checks, added when the designer ruled on 20 Dec that a quit mid-duel is a loss). §6b: a quit at the pick reopens the pick untouched; sending a hero saves who went; a quit mid-duel comes back on the loss page with that hero at 1 health and one wound more, saying the duel was left; a quit at the end screen keeps the win. Two controls bit: a sent hero reopening the pick (§6b, three reds), and an end-screen result not kept (§6b, one red). **feat/minigames: 88.** The two mini-games an event can launch: §1 the press bar grades as the battle's bar on its numbers at every thousandth, and the control grades where it lands; §2 the sequence's rules — each press faster, each grade's effects as it lands, the end at N presses or at `end_if`, the page after (the event's `when` first); §3 the Forge demo on the screen — Stop shut during a sweep, a Perfect drawn, the press in progress through the save, Stop to the next page, two Fails shatter; §4 the duel's rules one turn at a time; §5 the solver — every champion in `data/duel.json` beaten by good play from full health and not by repeating Strike, its line replayed for exactly its cost, and three synthetic champions proved unfair; §6 the duel on the screen — the whole pattern before the pick, the solver's line through the screen's moves wins back to the win page, a loss at 1 health with a wound, a walk-away untouched; §7 the bot plays both demos; §8 the player's files. Five controls bit: the Perfect window doubled (§1), a Parry that holds against a Crushing Blow (§4, §5, §7), every champion at 30 health (§5, six reds), Stop left open during a sweep (§3), no wound on a loss (§6)."
   }
  }
 }
