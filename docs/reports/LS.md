@@ -1,0 +1,126 @@
+# Batch LS — The Lineage Ruling
+
+Branch `feat/lineage-ruling`, cut from `origin/class-merge` at `ce8cc59`. Lane B (content): the verification is the one the
+designer's brief set — the quick tier during the work, one full run in three lanes at the end.
+
+## IN PLAIN WORDS
+
+The designer's *Lineage ruling* (`design/draft-and-builds.md`, 20 Dec) is built:
+
+- **Stats belong to the class.** Each class has one stat block (health, Constitution, armor, Attack, resistances), whatever
+  cores the hero holds. The figures are placeholders: the middle value of the class's three old lineage blocks.
+- **Block and parry belong to their core.** Heavy Plating carries the 10% base Block that was the Warden's; Seasoned Fighter
+  carries the 12% parry that was the Swordmaster's. Any Warrior holding the core has it; drop the core and it goes.
+- **The core rune keeps its passive and its opening abilities** (nothing about them moved).
+- **The zone boss's pool is the class's**, no longer chosen by the core taken at class selection.
+- **Heroes are named "Class · Core"** ("Warrior · Berserker"), or the class alone with no core, everywhere a hero is named.
+
+## §1 — THE CLASS STAT BLOCKS (the figures chosen)
+
+`Classes.CLASS_STATS`. Each figure is the middle of the three old lineage figures; a resistance a block did not name counted
+as 0, school by school. Speed and the resource bar did not move (they were always the class's).
+
+| Class | Health | Constitution | Armor | Attack | Resistances | The three it is the middle of |
+|---|---|---|---|---|---|---|
+| Warrior | **175** | **120** | **22%** | **100** | **none** | Berserker 175/110/15%/100; Warden 200/130/32%/75; Swordmaster 165/120/22%/100 |
+| Mage | **135** | **85** | **8%** | **100** | **none** | Pyromancer 135/85/8%; Cryomancer 135/85/8%; Arcanist 155/90/6% (all Attack 100) |
+| Cleric | **155** | **100** | **10%** | **50** | **Holy 15%, Shadow −10%** | Holy 150/100/10%/50; Devout 175/110/18%/50; Occultist 155/95/8%/100 |
+| Hunter | **160** | **100** | **15%** | **100** | **Nature 20%** | Beastmaster 160/100/15%; Sharpshooter 140/90/10%; Survivalist 170/100/18% (all Attack 100) |
+
+Resistances, school by school (the three, then the middle): Warrior shadow (10, 0, 0) → 0, nature (10, 0, 0) → 0, frost
+(−15, 15, 0) → 0, fire (0, 15, 0) → 0, arcane (0, −20, 0) → 0. Mage fire (30, −20, 0) → 0, frost (−20, 30, 0) → 0, arcane
+(0, 0, 20) → 0, shadow (0, 0, 10) → 0, physical (0, 0, −15) → 0. Cleric holy (20, 15, 0) → **15**, shadow (−15, −10, 25) →
+**−10**, fire (0, 10, −20) → 0, nature (0, 0, 10) → 0. Hunter nature (20, 10, 25) → **20**, physical (5, −10, 0) → 0, shadow
+(0, 0, 10) → 0, arcane (0, 0, −15) → 0.
+
+Block and parry (`Classes.CORE_STATS`): Heavy Plating **10% base Block** (its 15% slice and climb unchanged on top);
+Seasoned Fighter **12% parry** (in place of the 5% hero baseline). Both are the old Warden and Swordmaster figures, unchanged.
+
+**What moved for whom.** A hero who took a spine or rule engine at class selection had the old class bases (Warrior 154 /
+25% / Con 110, Mage 99 / 10% / 85, Cleric 121 / 15% / 100, Hunter 110 / 12% / 95, no resistances) and has the class block now.
+Every lineage hero moved to his class's block (the Warden lost 25 health and 10 points of armor; the Arcanist lost 20 health
+and gained 2 points of armor; and so on). The Occultist's Attack falls from 100 to 50 (two of the Cleric's three lineages
+were Support at 50).
+
+## §2 — THE CODE
+
+- `scripts/classes.gd`: `CLASS_STATS` read into `_class_config`; `CORE_STATS` and `apply_core_stats(cfg, engines)`;
+  `hero_title(class, engines)` and `member_title(member)`; `boss_pool(class)`. `SPEC_INFO` carries no stat field now.
+  `spec_attack` / `spec_resists` answer the class's figures for a spec id (two readers keep them). **Deleted**:
+  `apply_spec_stats`, `apply_passive` (empty since Batch G). The Heavy Plating and Seasoned Fighter texts open with their
+  figure, built from `CORE_STATS` (CL §1's rule: no typed number).
+- `scripts/battle_scene.gd` (the spawn) and `Run.hero_live_config` (the sheet): the title into `unit_name`, then
+  `apply_core_stats`; the lineage stat block and its `base_hp` re-read went.
+- `Run.sync_spec_hp`: lifts a member below his class's health (a save from before LS), same amount to max and current.
+- `Run.roll_spec_ability_offer` reads `Classes.boss_pool(key)` for any awakened hero; the debug grant (`Run.debug_grant_all`)
+  grants the class's boss pool.
+- Names: `Run.nameplate`, `battle._hero_label` / `_member_summary`, `Events._who`, the map cards and tooltips, the hero
+  window, the sheet's title and switcher, the Peddler, the Blacksmith, the bargain screen, the item and potion pickers, and
+  every map/run message that named a hero by class alone. Class-level text (the talent tree, class selection, rune class
+  tags, an event's "needs a Berserker") names the class or the core on purpose and was left.
+
+## §3 — THE SUITES AND GATES RE-POINTED
+
+Suites encode decisions, so the ones that encoded the overturned ones were re-pointed to the ruling, not deleted:
+`test_batch_ah` §3 (the boss offer is the class pool; nothing from another class), `test_batch_an` (the Warrior's pool holds
+all three shelves; nothing from another class), `test_batch_au` §5 (the debug grant holds the class's boss pool and no other
+class's), `test_run_harness` and `test_batch_bq` (class health), `check_ji` (the Break meters read the class Constitution).
+The rest are listed in §5 with what the runs found.
+
+## §4 — THE DOCUMENTS
+
+`docs/design-rules.md` (the lineage paragraph; two new rules, *Stats belong to the class* and *"Class · Core"*; the enabler
+rule; the boss-pool lines), `docs/master.html` (§4.3 parry, §5's class table, §6's lineage and Constitution paragraphs, the
+twelve lineage stat lines, the boss award and debug grant, the sheet's title), `docs/changelog.html`, `docs/design-notes.md`,
+`docs/state.md`.
+
+## §5 — VERIFICATION
+
+@@VERIFICATION@@
+
+## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
+
+- **Every hero's name** reads "Class · Core": map cards, hero sheet, hero window, battle plates and turn strip, the log, the
+  victory card, the Peddler, the Blacksmith, bargains, events.
+- **The hero sheet's stats**: the class block (§1); a Warrior holding Heavy Plating shows Block 10%, holding Seasoned Fighter
+  Parry 12%.
+- **Heavy Plating's and Seasoned Fighter's texts** (class selection, the core rune's tile and hover, the battle chip) now open
+  with their figure.
+- **A zone boss's ability offer** draws from all of the class's boss cards.
+
+## FOUND AT LS
+
+1. **The brief's stat list and the ruling's differ by one word**: the brief names Constitution, the ruling does not. Built with
+   Constitution moved too (it was in every lineage block, and leaving it lineage-keyed would keep the lineage as a stat source).
+2. **Two lineages' Attack was not their role's figure in every reading**: the Occultist (Pressure, a Damage role) attacked at 100
+   on a Support class; the class's middle is 50, so he halves. A figure, laid before the designer below.
+3. **The resistance median leaves two classes with none** (their lineages' resistances cancel). Laid before the designer below.
+
+## NEEDS A RULING — LS's OWN CALLS
+
+1. **The boss pool read as the class's three shelves** (§2). "Zone-only, no longer shaped by the party's cores" was read as:
+   the pool belongs to the zone-boss award and does not depend on the core. **Else**: a pool per zone, which is new content
+   (no zone-keyed card lists exist). Cost of reversing: one function (`Classes.boss_pool`) and the three suites of §3.
+2. **The title's core is the first held, in slot order.** **Else**: the core taken at class selection, even after it is
+   dropped. One function (`Classes.hero_title`).
+3. **The two core texts' new opening clauses** are LS's words: *"the Warrior has a base 10% Block chance, and +15% more"* and
+   *"the Warrior parries 12% of melee blows, and fights in one of two stances"*. Rune and engine text is the designer's.
+4. **Every class figure is a placeholder** (the designer's own instruction): options when the designer tunes — (a) keep the
+   middles; (b) take each class's highest health and lowest armor or the reverse; (c) give the Warrior and Mage a resistance
+   pair back. Recommendation: (a) until play says otherwise.
+
+## THE CHECKS THIS REPORT NAMES FOR RETIREMENT
+
+The sibling-lineage arms of `test_batch_ah` §3, `test_batch_an` and `test_batch_au` §5 are re-pointed, not retired: the
+question each asked of a sibling lineage is asked of another class.
+
+## WHAT THE NEXT DECISION RECORD OWES
+
+1. **The lane, declared** — Lane B, with the verification the designer's brief set (the quick tier during the work, one full
+   run in three lanes at the end); no routing of record, no new gate.
+2. **What was decided, and what is out of scope** — the lineage ruling of 20 Dec as built (§1–§2). **Out of scope at LS**: the
+   rest of `design/draft-and-builds.md` (party picks, engine labels, earned cores, Burn and Break), every tuned figure, and
+   moving the suites to `tests/` (once named LS).
+3. **What this was written from** — the designer's brief in the session of 20 Dec and `design/draft-and-builds.md`'s *Lineage
+   ruling*; `origin/class-merge` at `ce8cc59`.
+4. **The open questions** — LS's NEEDS A RULING items 1–4; the class figures to tune in play.

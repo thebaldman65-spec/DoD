@@ -45,9 +45,9 @@ static func class_icon(key: String, spec := "") -> Texture2D:
 	return crop
 
 
-# Class bases; the spec's Attack (spec_attack) replaces "attack" once
-# awakened. Hunters and Mages attack from range — their hits can't be
-# parried (parry is a melee answer).
+# Class bases: since the lineage ruling the class carries the hero's one stat block
+# (`CLASS_STATS`), whatever cores he holds. Hunters and Mages attack from range —
+# their hits can't be parried (parry is a melee answer).
 #
 # **BATCH HO §0 — AND IT CARRIES EVERY NUMERIC DEFAULT THE UNIT DECLARES THAT IS
 # NOT ZERO, BEFORE ANY PAYLOAD** (ruled). A `stat` payload adds into this config
@@ -55,8 +55,8 @@ static func class_icon(key: String, spec := "") -> Texture2D:
 # REPLACED by a payload's figure rather than added to (`docs/reports/HN.md` §3a:
 # healing received, the parry chance). The defaults are the unit's own, read off
 # its declarations (`BattleUnit.hero_spawn_defaults`), never a second list here;
-# a class's own figure below always wins, and a lineage's stat block still
-# replaces what it names (`apply_spec_stats`). Every reader of a hero's config
+# a class's own figure below always wins; a held core adds its Block or parry
+# (`apply_core_stats`). Every reader of a hero's config
 # comes through here — the spawn, the hero sheet and the map — so they agree.
 static func hero_config(key: String) -> Dictionary:
 	var cfg := _class_config(key)
@@ -69,31 +69,92 @@ static func hero_config(key: String) -> Dictionary:
 
 static func _class_config(key: String) -> Dictionary:
 	var soldier := "res://assets/sprites/soldier"
+	var cfg: Dictionary
 	match key:
 		"hunter":
-			return {"unit_name": "Hunter", "is_hero": true, "sheet_dir": soldier,
-				"max_hp": 110, "attack": 100, "armor": 0.12, "speed": 105.0,
-				"stability": 100, "constitution": 95, "is_ranged": true,
+			cfg = {"unit_name": "Hunter", "is_hero": true, "sheet_dir": soldier,
+				"speed": 105.0, "stability": 100, "is_ranged": true,
 				"resource_name": "Mana", "resource": 100, "max_resource": 100,
 				"abilities": kit(key)}
 		"warrior":
-			return {"unit_name": "Warrior", "is_hero": true, "sheet_dir": soldier,
-				"max_hp": 154, "attack": 100, "armor": 0.25, "speed": 95.0,
-				"stability": 100, "constitution": 110,
+			cfg = {"unit_name": "Warrior", "is_hero": true, "sheet_dir": soldier,
+				"speed": 95.0, "stability": 100,
 				"resource_name": "Rage", "resource": 0, "max_resource": 100,
 				"abilities": kit(key)}
 		"mage":
-			return {"unit_name": "Mage", "is_hero": true, "sheet_dir": soldier,
-				"max_hp": 99, "attack": 100, "armor": 0.10, "speed": 110.0,
-				"stability": 100, "constitution": 85, "is_ranged": true,
+			cfg = {"unit_name": "Mage", "is_hero": true, "sheet_dir": soldier,
+				"speed": 110.0, "stability": 100, "is_ranged": true,
 				"resource_name": "Mana", "resource": 100, "max_resource": 100,
 				"abilities": kit(key)}
 		_:
-			return {"unit_name": "Cleric", "is_hero": true, "sheet_dir": soldier,
-				"max_hp": 121, "attack": 50, "armor": 0.15, "speed": 85.0,
-				"stability": 100, "constitution": 100,
+			key = "cleric"
+			cfg = {"unit_name": "Cleric", "is_hero": true, "sheet_dir": soldier,
+				"speed": 85.0, "stability": 100,
 				"resource_name": "Mana", "resource": 100, "max_resource": 100,
 				"abilities": kit(key)}
+	var stats: Dictionary = CLASS_STATS[key]
+	cfg["max_hp"] = int(stats["max_hp"])
+	cfg["constitution"] = int(stats["constitution"])
+	cfg["armor"] = float(stats["armor"])
+	cfg["attack"] = int(stats["attack"])
+	cfg["resists"] = (stats["resists"] as Dictionary).duplicate()
+	return cfg
+
+
+# LINEAGE RULING (the designer, 20 Dec) — STATS BELONG TO THE CLASS. One stat block a class:
+# health, Constitution, armor, Attack and resistances, whatever cores the hero holds. Each
+# figure is a PLACEHOLDER, the middle value of that figure across the class's three old
+# lineage blocks (a resistance missing from a block counted as 0), to be tuned in play.
+# Speed and the resource stay where they were, on the class config above. Block and parry
+# are not here: they belong to the core that grants them (`CORE_STATS`).
+const CLASS_STATS := {
+	"warrior": {"max_hp": 175, "constitution": 120, "armor": 0.22, "attack": 100,
+		"resists": {}},
+	"mage": {"max_hp": 135, "constitution": 85, "armor": 0.08, "attack": 100,
+		"resists": {}},
+	"cleric": {"max_hp": 155, "constitution": 100, "armor": 0.10, "attack": 50,
+		"resists": {"holy": 0.15, "shadow": -0.10}},
+	"hunter": {"max_hp": 160, "constitution": 100, "armor": 0.15, "attack": 100,
+		"resists": {"nature": 0.20}},
+}
+
+
+# LINEAGE RULING — BLOCK AND PARRY FOLD INTO THE OWNING CORE'S PASSIVE. A hero holding Heavy
+# Plating carries its base Block chance and a hero holding Seasoned Fighter its parry chance,
+# whichever class lineage he opened with; drop the core and the figure goes with it. The
+# figures are the old Warden and Swordmaster blocks' own. Applied by `apply_core_stats`, which
+# the battle spawn and the hero sheet both call.
+const CORE_STATS := {
+	"heavy_plating": {"block_chance": 0.10},
+	"seasoned": {"parry_chance": 0.12},
+}
+
+
+static func apply_core_stats(cfg: Dictionary, engines: Array) -> void:
+	for pid in engines:
+		var add: Dictionary = CORE_STATS.get(String(pid), {})
+		if add.has("block_chance"):
+			cfg["block_chance"] = maxf(float(cfg.get("block_chance", 0.0)),
+				float(add["block_chance"]))
+		if add.has("parry_chance"):
+			cfg["parry_chance"] = maxf(float(cfg.get("parry_chance", 0.0)),
+				float(add["parry_chance"]))
+
+
+# LINEAGE RULING — A HERO IS SHOWN AS "CLASS · CORE": his class, then the first core he holds
+# (slot order; a core's player-facing name, `engine_title`); with no core, the class alone.
+# Every surface that names a hero reads it here, so they cannot disagree.
+static func hero_title(class_key: String, engines: Array) -> String:
+	var cls := class_key.capitalize()
+	for pid in engines:
+		var t := engine_title(String(pid))
+		if t != "":
+			return "%s · %s" % [cls, t]
+	return cls
+
+
+static func member_title(member: Dictionary) -> String:
+	return hero_title(String(member.get("key", "")), Runes.held_engines(member))
 
 
 static func kit(key: String) -> Array:
@@ -2412,6 +2473,20 @@ static func lineage_slots(spec: String) -> int:
 
 static func spec_pool(spec: String) -> Array:
 	return SPEC_POOLS.get(spec, [])
+
+
+# LINEAGE RULING (the designer, 20 Dec) — THE ZONE BOSS'S POOL IS NO LONGER SHAPED BY THE
+# HERO'S CORES. It was his lineage's shelf of `SPEC_POOLS`, set by the core he took at class
+# selection; it is now every boss card of his CLASS, the three shelves in one list in shelf
+# order, a name on two shelves listed once. `SPEC_POOLS` stays as the shelves the cards were
+# authored on; this is the one pool a zone-boss award reads (`Run.roll_spec_ability_offer`).
+static func boss_pool(class_key: String) -> Array:
+	var out: Array = []
+	for spec in SPEC_IDS.get(class_key, []):
+		for nm in SPEC_POOLS.get(spec, []):
+			if not out.has(nm):
+				out.append(nm)
+	return out
 
 
 # `class_pool()` STOOD HERE AND WENT WITH `CLASS_POOLS` AT BATCH DY §3. It was
@@ -6895,45 +6970,19 @@ const ARCHETYPE_ROLE := {
 const ROLE_ATTACK := {"Damage": 100, "Tank": 75, "Support": 50}
 
 
-# A spec's base Attack: explicit "attack" in SPEC_INFO wins (per-spec stat
-# blocks are coming class by class), else the archetype role's base.
+# A lineage's Attack and resistances are its CLASS's since the lineage ruling (`CLASS_STATS`):
+# these two answer for a spec id so a reader that holds one still reads the one block.
 static func spec_attack(spec: String) -> int:
-	var info: Dictionary = SPEC_INFO[spec]
-	return int(info.get("attack",
-		ROLE_ATTACK[ARCHETYPE_ROLE[info["archetype"]]]))
+	return int(CLASS_STATS[class_of_spec(spec)]["attack"])
 
 
-# A spec's innate resistances (fraction reduced per damage type, like armor
-# for that type). Specs override via "resists" in SPEC_INFO — being filled
-# in class by class; missing keys mean 0%.
 static func spec_resists(spec: String) -> Dictionary:
-	return SPEC_INFO[spec].get("resists", {})
+	return CLASS_STATS[class_of_spec(spec)]["resists"]
 
 
-# THE spec stat block, one source of truth: the battle spawn and the
-# party sheet both call this (master.html §11 — the two must never
-# drift; same precedent as apply_passive). Constitution/Attack/resists
-# always; max_hp and armor only once a spec declares them (the
-# Berserker leads — 175 HP / 15% armor keeps his effective HP against
-# physical within 0.3% of the old 154 / 25%, trading mitigation for a
-# bigger visible pool: more Frenzy runway, more Rage from being hit).
-# parry_chance replaces the hero baseline outright (the Swordmaster is
-# the only parry-stat character, as the Warden is the only Block one).
-static func apply_spec_stats(cfg: Dictionary, spec: String) -> void:
-	if spec == "" or not SPEC_INFO.has(spec):
-		return
-	var info: Dictionary = SPEC_INFO[spec]
-	cfg["constitution"] = info.get("constitution", cfg.get("constitution", 100))
-	cfg["attack"] = spec_attack(spec)
-	cfg["resists"] = spec_resists(spec).duplicate()
-	if info.has("max_hp"):
-		cfg["max_hp"] = int(info["max_hp"])
-	if info.has("armor"):
-		cfg["armor"] = float(info["armor"])
-	if info.has("parry_chance"):
-		cfg["parry_chance"] = float(info["parry_chance"])
-	if info.has("block_chance"):
-		cfg["block_chance"] = float(info["block_chance"])
+# `apply_spec_stats` (the lineage's stat block, laid over the class's) is DELETED by the
+# lineage ruling: the class config carries the one block (`CLASS_STATS`), and block and parry
+# ride their cores (`apply_core_stats`).
 
 
 const ARCHETYPE_DESC := {
@@ -6989,93 +7038,47 @@ static func rotated_specs(n: int) -> Array:
 	return out
 
 
-# Spec passives that are plain stat changes live here so both the battle
-# spawner and the character sheet apply them identically.
-# VAULTED — Bulwark (was the Warden passive): +10% armor, +30 Constitution.
-static func apply_passive(cfg: Dictionary, spec: String) -> void:
-	match SPEC_INFO[spec]["passive"]:
-		"heavy_plating":
-			# The Warden's Block stat moved into the spec stat block (Batch G:
-			# 10% base via apply_spec_stats); the passive's +15% and its
-			# climbing pity bonus live inside the block roll (battle.gd).
-			pass
+# `apply_passive` (the plain-stat half of a spec passive, empty since Batch G) is DELETED by the
+# lineage ruling: Heavy Plating's base Block rides the core (`apply_core_stats`).
 
 const SPEC_INFO := {
-	"berserker": {"name": "Berserker", "constitution": 110, "archetype": "Ramp", "passive": "bloodrage",
-		"max_hp": 175, "armor": 0.15,
-		"resists": {"shadow": 0.10, "nature": 0.10, "frost": -0.15},
+	"berserker": {"name": "Berserker", "archetype": "Ramp", "passive": "bloodrage",
 		"passive_desc": "Blood Frenzy: the Warrior gains a step of\n+2% damage for every 5% of maximum health\nmissing and every {=Unit.FRENZY_RAGE_PER_STEP} Rage spent, up to +{=Unit.FRENZY_MAX_STEPS*2}%.\nHalf the highest bonus reached in a battle is\nkept as a floor for the rest of it.",
 		"blurb": "Reckless savagery — grows stronger as their blood spills."},
-	"warden": {"name": "Warden", "constitution": 130, "archetype": "Tank", "passive": "heavy_plating",
-		"max_hp": 200, "armor": 0.32, "block_chance": 0.10,
-		"resists": {"fire": 0.15, "frost": 0.15, "arcane": -0.20},
-		"passive_desc": "Heavy Plating: +15% Block chance for the Warrior.\nEvery attack that hits the Warrior and is NOT\nBlocked raises Block chance by 8% for the rest\nof the battle (up to +40%), unless it is a\ncounter or the Warrior is Broken; Blocking\nresets the bonus.",
+	"warden": {"name": "Warden", "archetype": "Tank", "passive": "heavy_plating",
+		"passive_desc": "Heavy Plating: the Warrior has a base {=Classes.CORE_STATS.heavy_plating.block_chance*100}% Block\nchance, and +15% more.\nEvery attack that hits the Warrior and is NOT\nBlocked raises Block chance by 8% for the rest\nof the battle (up to +40%), unless it is a\ncounter or the Warrior is Broken; Blocking\nresets the bonus.",
 		"blurb": "Protector of the weak — shields allies with their own body."},
-	"swordmaster": {"name": "Swordmaster", "constitution": 120, "archetype": "Bruiser", "passive": "seasoned",
-		"max_hp": 165, "armor": 0.22, "parry_chance": 0.12,
-		"passive_desc": "Seasoned Fighter: the Warrior fights in one of two\nstances, starting each battle Aggressive;\nGuard Change swaps.\nAGGRESSIVE — {=Unit.SEASONED_AGG_DEALT*100}% more damage dealt, 10% more taken.\nDEFENSIVE — 15% less damage taken, 10% less dealt.",
+	"swordmaster": {"name": "Swordmaster", "archetype": "Bruiser", "passive": "seasoned",
+		"passive_desc": "Seasoned Fighter: the Warrior parries {=Classes.CORE_STATS.seasoned.parry_chance*100}% of melee\nblows, and fights in one of two\nstances, starting each battle Aggressive;\nGuard Change swaps.\nAGGRESSIVE — {=Unit.SEASONED_AGG_DEALT*100}% more damage dealt, 10% more taken.\nDEFENSIVE — 15% less damage taken, 10% less dealt.",
 		"blurb": "Precision and technique — presses hard, then weathers the storm."},
-	# The Pyromancer and Cryomancer are mirror-image glass cannons: armoured
-	# in their own element, soft to the opposite — a fire warband and a frost
-	# warband ask different questions of the same party.
-	"pyromancer": {"name": "Pyromancer", "constitution": 85, "archetype": "Nuker", "passive": "overburn",
-		"max_hp": 135, "armor": 0.08,
-		"resists": {"fire": 0.30, "frost": -0.20},
+	"pyromancer": {"name": "Pyromancer", "archetype": "Nuker", "passive": "overburn",
 		"passive_desc": "Overburn: the Mage deals +{=Battle.OVERBURN_STEP}% damage for every turn\nof Burn standing on the enemy team, up to +{=Battle.OVERBURN_CAP}%.\nEvery turn of Burn CONSUMED refunds 1 Mana.",
 		"blurb": "Aggressive flame — spend everything, or the fire spends you."},
 	# The passive ID stays "permafrost" (Batch AS renamed the PASSIVE to
 	# GLACIAL HOLD; the id is a key battle.gd matches on, like the
 	# Survivalist's spec id "mystic", and renaming it buys nothing).
-	"cryomancer": {"name": "Cryomancer", "constitution": 85, "archetype": "Control", "passive": "permafrost",
-		"max_hp": 135, "armor": 0.08,
-		"resists": {"frost": 0.30, "fire": -0.20},
+	"cryomancer": {"name": "Cryomancer", "archetype": "Control", "passive": "permafrost",
 		"passive_desc": "Glacial Hold: Chilled stacks the Cryomancer applies\nnever expire, and a Frozen enemy stays Frozen\nINDEFINITELY — it leaves the turn order until Ice Lance\nor Shatter releases it, Cryoclasm moves the hold, a new\nFreeze passes the limit of ONE held enemy (which frees\nthe oldest), or the Cryomancer falls. Nothing else\nthaws it: not ally damage, not Blizzard, not time. A held\nenemy takes +{=Battle.HOLD_WINDOW}% damage from every hero's strike and\ncomes back on {=Battle.HOLD_RELEASE_STACKS} stack of Chilled. Bosses resist the\nFreeze until Broken and shrug a hold after one turn.",
 		"blurb": "Battlefield control — you decide when the enemy acts."},
-	# The Arcanist's health bar is a resource he spends (like the Devout's):
-	# Resonance bills him a COMPOUNDING damage-taken penalty and Cannon recoils
-	# 15%, so he carries the class's biggest pool — and no armor to speak of,
-	# because raw energy in robes stops nothing that closes the distance.
-	"arcanist": {"name": "Arcanist", "constitution": 90, "archetype": "Ramp", "passive": "resonance",
-		"max_hp": 155, "armor": 0.06,
-		"resists": {"arcane": 0.20, "shadow": 0.10, "physical": -0.15},
+	"arcanist": {"name": "Arcanist", "archetype": "Ramp", "passive": "resonance",
 		"passive_desc": "Runaway Resonance: damaging casts build {=Battle.RESONANCE_PER_CAST} Resonance,\n2 on a critical hit, with NO MAXIMUM, and nothing\nremoves it but Arcane Bolt, Stabilize and Threshold.\nEach stack deepens the one before it — damage dealt\nand damage taken both climb faster the more are held —\nand each stack adds +1% critical chance.",
 		"blurb": "Unstable raw magic — nothing early, everything late."},
-	"holy": {"name": "Holy", "constitution": 100, "archetype": "Healer", "passive": "mercy",
-		"max_hp": 150, "armor": 0.10,
-		"resists": {"holy": 0.20, "shadow": -0.15},
+	"holy": {"name": "Holy", "archetype": "Healer", "passive": "mercy",
 		"passive_desc": "Mercy: a hero falling below 50% health gives\nthe Cleric a stack (max 5): +5% healing done\nand {=Battle.MERCY_TAKEN_PER_STACK*100}% less damage taken each. Stacks pay\nfor Hymn of Hope, Resurrection and Divine Plea,\nor one Empowers any of those, Greater Heal or\nRenewal, losing its Perfect bonus.",
 		"blurb": "Pure vessel of light — mercy hardens into miracles."},
-	"inquisitor": {"name": "Devout", "constitution": 110, "archetype": "Warder", "passive": "conviction",
-		"max_hp": 175, "armor": 0.18,
-		"resists": {"holy": 0.15, "fire": 0.10, "shadow": -0.10},
+	"inquisitor": {"name": "Devout", "archetype": "Warder", "passive": "conviction",
 		"passive_desc": "Conviction: a hero builds Faith whenever Divine Shield or\nMantle absorbs damage for that hero — {=Battle.FAITH_PER_ABSORB} a hit, max {=Battle.FAITH_RELEASE}\nstacks, doubled under Blessing of Zeal. Each stack: {=Battle.FAITH_MITIGATION_PCT}%\ndamage mitigation and +{=Battle.FAITH_DAMAGE_PCT}% damage dealt, PAID ON THE\nHIGHEST COUNT HELD THIS BATTLE. At {=Battle.FAITH_RELEASE} the hero is healed for\n{mhp:{=Battle.FAITH_RELEASE_HEAL*100}|ally}, and the COUNT resets while the peak does not.\nThe Devout recovers {res:{=Battle.FAITH_RELEASE_MANA*100}}, carries Faith as well, and that\ncount never releases. While the Devout is down, Faith does\nnothing.",
 		"blurb": "A living shrine — faith made armor for every hero."},
-	"occultist": {"name": "Occultist", "constitution": 95, "archetype": "Pressure", "passive": "old_gods",
-		"max_hp": 155, "armor": 0.08,
-		"resists": {"shadow": 0.25, "nature": 0.10, "fire": -0.20},
+	"occultist": {"name": "Occultist", "archetype": "Pressure", "passive": "old_gods",
 		"passive_desc": "Wrath of the Old Gods: every debuff the Occultist\napplies marks the target with {=Battle.OLD_GODS_MARK} Ruin. The marks have NO\nMAXIMUM and do not wear off; an enemy's cleanse washes\nthe marks away. Each stack: +2% damage taken, and heroes\nstriking a Ruined target heal 2% of the damage dealt per\nstack (up to {=Battle.RUIN_LEECH_CAP*100}%). One turn after every tenth stack, Ruin\ndetonates — 90% of Attack as shadow damage, the heroes\neach heal 25% of the Occultist's maximum health, and\nTHE STACKS SURVIVE IT. While the Occultist is down, the\nstacks do nothing.",
 		"blurb": "Forbidden rites — leech life and trade blood for power."},
-	# Hunter stat blocks (Batch Q). The Beastmaster's armor is a multiplier
-	# across up to three bodies — companions inherit it at summon — so it
-	# sits below the Survivalist's despite similar Constitution.
-	"beastmaster": {"name": "Beastmaster", "constitution": 100, "archetype": "Ramp", "passive": "pack",
-		"max_hp": 160, "armor": 0.15,
-		"resists": {"nature": 0.20, "physical": 0.05},
+	"beastmaster": {"name": "Beastmaster", "archetype": "Ramp", "passive": "pack",
 		"passive_desc": "Pack Bond — the active companion grants its boon. Ursus,\nSavage Presence: enemies are drawn to the bear and the\nBeastmaster takes {=Battle.SAVAGE_MITIGATION_STEP*100}% less damage. Canis: the\nBeastmaster deals +15% damage per enemy under 35%\nhealth. Aguila: every hero gains +10% critical chance.\nLOYALTY (per companion, NO MAXIMUM): +1 each turn the\ncompanion stands, and on summon or swap; the companion\ndeals +5% strike damage per stack plus a\ncompanion-specific gift, and the boon itself grows\n{=Battle.BOND_STEP*100}% a stack — x2 at five. PAST {=Battle.BOND_CONVERT}, LOYALTY\nCONVERTS: further stacks stop adding to the strike\nand count twice in the boon instead; for Ursus, a\nstack its boon can no longer use returns to the\nstrike. A companion's Loyalty is lost when it falls.",
 		"blurb": "The wilds hunt beside them — every kill is shared."},
-	# The lightest Hunter: a marksman who wants to be at range and pays for
-	# being reached.
-	"sharpshooter": {"name": "Sharpshooter", "constitution": 90, "archetype": "Nuker", "passive": "lethal_aim",
-		"max_hp": 140, "armor": 0.10,
-		"resists": {"nature": 0.10, "physical": -0.10},
+	"sharpshooter": {"name": "Sharpshooter", "archetype": "Nuker", "passive": "lethal_aim",
 		"passive_desc": "Lethal Aim: critical hits deal x2.5 damage instead of\nx1.5. Each consecutive attack against the same enemy\ngrants +20 FOCUS (NO CEILING; cleared on switching\ntargets, 50 retained on a kill; an attack on every\nenemy neither builds nor clears it). The basic attack\nbecomes a press sequence, longer as Focus grows: each\npress that lands grants Focus. The first {=Unit.FOCUS_CONVERT} points\neach grant +{=Unit.FOCUS_STEP*100}% critical chance; every point past {=Unit.FOCUS_CONVERT}\ngrants +{=Unit.FOCUS_STEP*100}% CRITICAL MULTIPLIER instead. Every attack\nthat lands without a critical adds +{=Unit.PITY_CRIT_STEP*100}% critical\nchance, kept through a target switch; a critical\nhit resets it. The Sharpshooter fields no companion:\nSummon Companion leaves the kit, and its slot is free.",
 		"blurb": "Every arrow an execution — patient, precise, final."},
-	# The toughest Hunter by design: his passive rewards being struck and
-	# Tripwire wants him in the fray. Deep nature affinity from a life
-	# spent in it; raw arcane is the thing the woods teach nothing about.
-	"mystic": {"name": "Survivalist", "constitution": 100, "archetype": "Pressure", "passive": "trapper",
-		"max_hp": 170, "armor": 0.18,
-		"resists": {"nature": 0.25, "shadow": 0.10, "arcane": -0.15},
+	"mystic": {"name": "Survivalist", "archetype": "Pressure", "passive": "trapper",
 		"passive_desc": "Trapper: each enemy strike on the Hunter has a 25%\nchance to fire the barb, which Poisons the striker for\n5 turns. The Hunter's abilities deal +8% damage per\nDIFFERENT affliction on the target.",
 		"blurb": "Endures the wilds and bleeds them dry — traps, powder, and steel."},
 }

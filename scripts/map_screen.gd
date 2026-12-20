@@ -894,8 +894,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	open.position = at
 	open.size = Vector2(CARD_W, CARD_H)
 	open.flat = true
-	open.tooltip_text = "Open %s's talents and full sheet." % (
-		Classes.SPEC_INFO[spec]["name"] if spec != "" else key.capitalize())
+	open.tooltip_text = "Open %s's talents and full sheet." % Run.nameplate(member)
 	# BATCH KD — and the relics he holds, each with its words: the card's own place for them (the hand-out's buttons name them too).
 	for rid in Run.hero_relics(idx):
 		open.tooltip_text += "\n\nRelic held: %s\n%s" % [String(Relics.POOL.get(String(rid), {}).get("name", rid)),
@@ -917,9 +916,8 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	add_child(portrait)
 
 	var name_lbl := Label.new()
-	name_lbl.text = Classes.SPEC_INFO[spec]["name"] if spec != "" \
-		else (key.capitalize() if bool(member.get("awakened", false))
-			else "%s — Unawakened" % key.capitalize())
+	name_lbl.text = Run.nameplate(member) if spec != "" or bool(member.get("awakened", false)) \
+		else "%s — Unawakened" % key.capitalize()
 	name_lbl.add_theme_font_size_override("font_size", 14)
 	name_lbl.add_theme_color_override("font_color", Color(0.9, 0.86, 0.76))
 	name_lbl.clip_text = true
@@ -987,7 +985,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 		else:
 			slot_btn.text = String(rune["name"])
 			slot_btn.tooltip_text = "%s\n%s\n\nClick to open %s's runes." % [
-				rune["name"], Runes.shown_desc(rune), key.capitalize()]
+				rune["name"], Runes.shown_desc(rune), Run.nameplate(member)]
 			Keywords.give_tip(slot_btn)
 			slot_btn.add_theme_color_override("font_color",
 				Runes.RUNE_TINT)  # HE §4 — no scope band; one tint
@@ -1011,7 +1009,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 					rune["name"],
 					Run.rune_sits_out_note(String(rune.get("id", "")), Run.held_engines(member),
 						Run.worn_rune_ids(member)),
-					key.capitalize()]
+					Run.nameplate(member)]
 				slot_btn.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
 		slot_btn.pressed.connect(Music.click)
 		slot_btn.pressed.connect(_open_rune_panel.bind(idx))
@@ -1273,7 +1271,7 @@ func _open_drop_overlay(idx: int, kind: String, incoming: String,
 		# Nothing carried to bench and the kit still reads full — the protected
 		# core alone cannot exceed the cap, so this is unreachable today. It
 		# refuses rather than silently exceeding the cap.
-		_toast("%s has nothing that can be benched." % String(member["key"]).capitalize())
+		_toast("%s has nothing that can be benched." % Run.nameplate(member))
 		return
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1641,7 +1639,7 @@ func _spend_boss_pick(idx: int) -> String:
 		queue.pop_front()
 		member["bm_candidates"] = queue
 	member["bm_picks_owed"] = int(member.get("bm_picks_owed", 0)) - 1
-	return "%s: the zone boss had nothing left to offer. The pick is spent." % String(member["key"]).capitalize()
+	return "%s: the zone boss had nothing left to offer. The pick is spent." % Run.nameplate(member)
 
 
 func _spend_upgrade_pick(idx: int) -> String:
@@ -1653,7 +1651,7 @@ func _spend_upgrade_pick(idx: int) -> String:
 		queue.pop_front()
 		member["up_candidates"] = queue
 	member["up_picks_owed"] = int(member.get("up_picks_owed", 0)) - 1
-	return "%s: the mini-boss had nothing left to offer. The pick is spent." % String(member["key"]).capitalize()
+	return "%s: the mini-boss had nothing left to offer. The pick is spent." % Run.nameplate(member)
 
 
 # **WHAT HE CAN ANSWER NOW.** A section is ANSWERABLE when the Confirm could commit it today: the
@@ -2832,7 +2830,7 @@ func _commit_hero_picks(idx: int) -> Dictionary:
 		return out
 	var member: Dictionary = Run.party[idx]
 	var st := _stage_of(idx)
-	var who := String(member["key"]).capitalize()
+	var who := Run.nameplate(member)
 	var can: Array = _answerable(idx).filter(func(k): return _row_decided(idx, String(k)))
 	if can.is_empty():
 		return out
@@ -2983,7 +2981,7 @@ func _spend_rune_pick(idx: int) -> Dictionary:
 	if not Run.spend_rune_pick(member):
 		return {}
 	return {"landed": "spent", "text": "%s: the cache had nothing left to offer. The pick is spent." % \
-		String(member["key"]).capitalize()}
+		Run.nameplate(member)}
 
 
 # The rune cache's pick, answered: the rune by its name, out of the list the screen drew
@@ -3164,7 +3162,7 @@ func _open_hero_window(idx: int, tab: String, read_only := false) -> Control:
 	title.position = Vector2(HW_X + 64, 10)
 	overlay.add_child(title)
 	var sub := Label.new()
-	sub.text = "%s · %d / %d health%s" % [String(member["key"]).capitalize(), int(member["hp"]),
+	sub.text = "%s · %d / %d health%s" % [Run.nameplate(member), int(member["hp"]),
 		int(member["max_hp"]), " · read only while you choose" if read_only else ""]
 	sub.add_theme_font_size_override("font_size", 12)
 	sub.add_theme_color_override("font_color", Color(0.62, 0.6, 0.56))
@@ -4121,11 +4119,8 @@ func _open_target_picker(id: String, eligible: Array) -> void:
 	box.add_child(title)
 	for i in eligible:
 		var member: Dictionary = Run.party[int(i)]
-		var spec := String(member.get("spec", ""))
 		var b := Button.new()
-		b.text = "%s — %d/%d HP" % [
-			Classes.SPEC_INFO[spec]["name"] if spec != "" \
-				else String(member["key"]).capitalize(),
+		b.text = "%s — %d/%d HP" % [Run.nameplate(member),
 			int(member["hp"]), int(member["max_hp"])]
 		b.custom_minimum_size = Vector2(320, 34)
 		b.pressed.connect(Music.click)
@@ -4266,17 +4261,17 @@ func _apply_item(id: String, idx: int, overlay: Control) -> void:
 			var before := int(member["hp"])
 			member["hp"] = mini(before + Run.health_potion_heal(int(member["max_hp"])),
 				int(member["max_hp"]))
-			line = "%s recovers %d HP." % [String(member["key"]).capitalize(),
+			line = "%s recovers %d HP." % [Run.nameplate(member),
 				int(member["hp"]) - before]
 		"mana":
 			if String(member["key"]) not in ["mage", "cleric", "hunter"]:
-				_toast("%s has no Mana to restore." % String(member["key"]).capitalize())
+				_toast("%s has no Mana to restore." % Run.nameplate(member))
 				return
 			var mana_was := int(member["mana"])
 			member["mana"] = mini(
 				mana_was + Run.mana_potion_restore(int(member["max_mana"])),
 				int(member["max_mana"]))
-			line = "%s recovers %d Mana." % [String(member["key"]).capitalize(),
+			line = "%s recovers %d Mana." % [Run.nameplate(member),
 				int(member["mana"]) - mana_was]
 		_:
 			return
@@ -4572,9 +4567,8 @@ func _on_burger(id: int) -> void:
 			Run.debug_grant_all = not Run.debug_grant_all
 			_draw_screen()
 			# BATCH HJ §3: it grants each hero his CLASS's one draft pool and
-			# his lineage's boss pool (it was his lineage's alone from AU §5) —
-			# the toast says so, or a tester waits for a sibling's boss card
-			# that is deliberately never coming.
+			# his class's boss pool (the lineage ruling; it was his lineage's
+			# alone from AU §5 until then).
 			_toast("DEBUG: each hero's class pool and boss cards %s" % (
 				"UNLOCKED for every battle" if Run.debug_grant_all else "gated again"))
 		20:

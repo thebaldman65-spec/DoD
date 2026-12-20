@@ -16,6 +16,24 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; Batch LS: the lineage ruling (feat/lineage-ruling)</h2>
+<ul>
+<li><b>Stats belong to the class.</b> One stat block a class &mdash; health, Constitution, armor, Attack and resistances
+&mdash; whatever cores the hero holds. Each figure is a placeholder, the middle value of the class's three old lineage
+blocks: Warrior 175 health, 22% armor, Constitution 120, Attack 100, no resistances; Mage 135, 8%, 85, 100, none;
+Cleric 155, 10%, 100, 50, Holy 15% and Shadow &minus;10%; Hunter 160, 15%, 100, 100, Nature 20%. A hero who took a
+spine or rule engine at class selection now has these too (he had the old class bases).</li>
+<li><b>Block and parry ride their core.</b> Heavy Plating carries the base 10% Block that was the Warden's, and Seasoned
+Fighter the 12% parry that was the Swordmaster's, on whichever Warrior holds the core; drop it and the figure goes. Both
+cores' texts say so. The core rune keeps its passive and its opening abilities.</li>
+<li><b>The zone boss's pool is the class's.</b> A zone-boss award draws from every boss card of the hero's class (the
+three lineages' shelves as one pool, 8&ndash;15 cards), no longer from the one shelf his class-selection core chose; a
+hero who took a spine is paid from it too. The draft fallback behind it is unchanged.</li>
+<li><b>Heroes are named "Class &middot; Core"</b> &mdash; &ldquo;Warrior &middot; Berserker&rdquo;: the class and the
+first core he holds, the class alone with no core. On the map cards, hero sheet and window, battle plates, turn strip and
+log, the victory card, the Peddler, the Blacksmith, events, bargains and every message that names a hero.</li>
+</ul>
+
 <h2>2026-12-20 &mdash; One pair of core-rune and class conditions (feat/event-ash-market, merged after feat/event-caravan)</h2>
 <p>The Ice-Locked Caravan and the Ash Market each built a "hero wears a core rune" and a "class among the heroes" condition.
 One pair remains, the Ash Market's: <code>core_worn</code> (names core runes by engine, so it reaches any engine) and

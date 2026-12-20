@@ -219,23 +219,15 @@ func _spawn_units() -> void:
 			cfg["second_resource_name"] = "Mercy"
 			cfg["second_resource"] = 0
 			cfg["second_max"] = 5
+		# LINEAGE RULING — the hero goes by "Class · Core" (`Classes.hero_title`); his stat block
+		# is his class's, already in the config, and a held core adds its Block or parry.
+		cfg["unit_name"] = Classes.hero_title(hero_keys[i], engines)
+		Classes.apply_core_stats(cfg, engines)
 		if spec != "":
-			# Once awakened, the hero goes by their spec, not their class.
-			cfg["unit_name"] = Classes.SPEC_INFO[spec]["name"]
-			# Spec stat block (constitution/Attack/resists, plus max_hp and
-			# armor once a spec declares them) — the party sheet calls the
-			# SAME helper, so the two can never drift.
-			Classes.apply_spec_stats(cfg, spec)
 			# Specs with their own battle art override the shared Soldier sheet.
 			if SPEC_ART.has(spec):
 				for art_key in SPEC_ART[spec]:
 					cfg[art_key] = SPEC_ART[spec][art_key]
-			Classes.apply_passive(cfg, spec)
-			# Spec stat blocks may override max_hp (Berserker 175): re-read
-			# the scaling baseline AFTER the spec block so node scaling
-			# (+2% of base per win) compounds off the spec's base, not the
-			# class's 154 — the ordering trap from the batch doc.
-			base_hp = cfg["max_hp"]
 		# BATCH GK — EARNED CARDS AND THE CLASS TREE NO LONGER WAIT ON A SPEC. A
 		# hero who took a spine at class selection has no lineage and still
 		# carries what he drafted and wears what his class bought.
@@ -336,7 +328,7 @@ func _spawn_units() -> void:
 			# toggle exists at all — an "all unlocked" that skipped cards would
 			# be a testing aid that lies — and HJ widened it to the pool the
 			# draft reads.
-			var granted_pool: Array = Classes.spec_pool(spec) \
+			var granted_pool: Array = Classes.boss_pool(String(hero_keys[i])) \
 				+ Classes.draft_pool(String(hero_keys[i]))
 			for pool_name in granted_pool:
 				var pool_ab := Classes.spec_pool_ability(spec, pool_name)

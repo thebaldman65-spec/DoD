@@ -194,10 +194,10 @@ func _setup_run(run: Node) -> void:
 func _gate_win_scaling() -> void:
 	var run: Node = root.get_node("Run")
 	_setup_run(run)
-	# Awakening HP sync (Batch T stage 1): the spec stat block's max HP
-	# raise must reach CURRENT hp too, or the party fights at ~75% health.
+	# Awakening HP sync (Batch T stage 1): the class stat block's max HP (the lineage
+	# ruling) must reach CURRENT hp too, or the party fights below health.
 	for i in run.party.size():
-		var spec_hp: int = int(Classes.SPEC_INFO[SPECS[i]]["max_hp"])
+		var spec_hp: int = int(Classes.CLASS_STATS[Classes.class_of_spec(SPECS[i])]["max_hp"])
 		_check("sync max_hp %s" % SPECS[i], int(run.party[i]["max_hp"]), spec_hp)
 		_check("sync hp %s" % SPECS[i], int(run.party[i]["hp"]), spec_hp)
 	# The raise matches the delta, never heals to full: damage carries over.
@@ -205,7 +205,7 @@ func _gate_win_scaling() -> void:
 	run.party[0]["hp"] = 100  # 54 damage on the class chassis
 	run.sync_spec_hp(0)
 	_check("sync preserves damage", int(run.party[0]["hp"]),
-		int(Classes.SPEC_INFO["berserker"]["max_hp"]) - 54)
+		int(Classes.CLASS_STATS["warrior"]["max_hp"]) - 54)
 	run.party[0]["hp"] = int(run.party[0]["max_hp"])
 	# Win scaling: +2% of the SPEC base Attack/HP per combat win, linear,
 	# compounding off the spec stat block (the Batch T ordering trap).
@@ -220,7 +220,7 @@ func _gate_win_scaling() -> void:
 	for i in battle.heroes.size():
 		var spec: String = SPECS[i]
 		var base_atk: int = Classes.spec_attack(spec)
-		var spec_hp: int = int(Classes.SPEC_INFO[spec]["max_hp"])
+		var spec_hp: int = int(Classes.CLASS_STATS[Classes.class_of_spec(spec)]["max_hp"])
 		var u = battle.heroes[i]
 		_check("win-scaled attack %s" % spec, int(u.attack),
 			int(round(base_atk * (1.0 + 0.02 * wins))))

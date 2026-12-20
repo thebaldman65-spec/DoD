@@ -99,10 +99,7 @@ func _draw_screen() -> void:
 	# informed one.
 	var parts := PackedStringArray()
 	for member in Run.party:
-		var spec := String(member.get("spec", ""))
-		parts.append("%s %d/%d" % [
-			Classes.SPEC_INFO[spec]["name"] if spec != "" \
-				else String(member["key"]).capitalize(),
+		parts.append("%s %d/%d" % [Run.nameplate(member),
 			int(member["hp"]), int(member["max_hp"])])
 	var status := Label.new()
 	status.text = "   ·   ".join(parts)

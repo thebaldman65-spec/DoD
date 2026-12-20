@@ -187,7 +187,6 @@ static func break_figures() -> Dictionary:
 	var sum := 0.0
 	for spec in BREAK_SEATS:
 		var cfg := Classes.hero_config(Classes.class_of_spec(String(spec)))
-		Classes.apply_spec_stats(cfg, String(spec))
 		var m := float(cfg.get("stability", 0)) * float(cfg.get("constitution", 0)) / 100.0
 		meters[spec] = m
 		sum += m

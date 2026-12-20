@@ -4517,10 +4517,7 @@ func _fight_drop_line() -> String:
 
 
 func _hero_label(member: Dictionary) -> String:
-	var spec := String(member.get("spec", ""))
-	if Classes.SPEC_INFO.has(spec):
-		return String(Classes.SPEC_INFO[spec]["name"])
-	return String(member["key"]).capitalize()
+	return Classes.member_title(member)
 
 
 # BATCH BL §1 — THE THREE RE-VALIDATION RATES, as a share of declarations made.
@@ -5504,10 +5501,7 @@ func _top_rows(rows: Dictionary) -> String:
 
 # One party member, one line: class/spec, talent tier spread, runes, trophies.
 func _member_summary(member: Dictionary) -> String:
-	var spec := String(member.get("spec", ""))
-	var spec_name: String = Classes.SPEC_INFO[spec]["name"] \
-		if Classes.SPEC_INFO.has(spec) else String(member["key"]).capitalize()
-	var text := "%s (%s)" % [spec_name, String(member["key"]).capitalize()]
+	var text := Classes.member_title(member)
 	# BATCH FX — the spread is by TIER now: the one class tree has no lanes, so
 	# what a summary can say about a build is how deep into the tree it reaches.
 	var learned: Dictionary = member.get("talents", {})

@@ -368,7 +368,7 @@ func _weaker_half() -> void:
 	# THE KIT HEAL AGAINST HOLY'S. Greater Heal (Holy's Heal until KB) is 40% of the CLERIC's maximum; the kit's Heal
 	# (Ministration until KB) read 35% of the TARGET's at KA and reads 20% of the CLERIC's since KB (the designer's), so
 	# on any one Cleric it is the smaller of the two whatever the ally.
-	var holy_max := int(Classes.SPEC_INFO["holy"].get("max_hp", 150))
+	var holy_max := int(Classes.CLASS_STATS["cleric"]["max_hp"])
 	var heal_on_holy := int(round(holy_max * 0.40))
 	var kit_heal_on_holy := int(round(holy_max * 0.20))
 	_retired(kit_heal_on_holy < heal_on_holy,
