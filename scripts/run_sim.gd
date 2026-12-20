@@ -858,6 +858,12 @@ static func _play_event(run: Node, id: String) -> bool:
 		if st.has("fight"):
 			run.pending_event = id
 			return bool(run.start_event_fight(String(choice.get("outcome", "")), []))
+		# THE MINI-GAMES — the bot presses every press Good (no gain, no harm) and plays a duel on the solver's line.
+		if st.has("press"):
+			st["press"]["then"] = nxt
+			nxt = String(load("res://scripts/minigames.gd").bot_press(run, id))
+		elif st.has("duel"):
+			nxt = String(load("res://scripts/minigames.gd").bot_duel(run, id)["next"])
 		if st.has("choose"):
 			var opts: Array = (st["choose"] as Dictionary).get("options", [])
 			if not opts.is_empty():

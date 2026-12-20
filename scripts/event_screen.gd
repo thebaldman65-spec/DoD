@@ -7,12 +7,25 @@
 # counters line under its text and the last choice's outcome above it; a choice with a `next` turns the page and saves,
 # one with none ends the event as every event always ended. A `schedule {at: "choose"}` puts a pick of the nodes ahead
 # up instead of the choices. An event with no pages and no counters draws exactly what it drew before.
+#
+# THE MINI-GAMES (feat/minigames): a `press_sequence` puts the press bar on the page in place of the choices — a press
+# button and a stop button between presses, the grades so far under the bar — and a `duel` opens the duel screen over
+# the page. Each goes on to the page its result names (`scripts/minigames.gd`).
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# THE MINI-GAMES, reached by preload (no global class names).
+const MiniGames := preload("res://scripts/minigames.gd")
+const PressBar := preload("res://scripts/press_bar.gd")
+const DuelScreen := preload("res://scripts/duel_screen.gd")
 
 var _resolved := false
 var _outcome_shown := false
+# THE MINI-GAMES — the press bar on the page while a sequence runs, and the duel screen while a duel runs.
+var _bar: Control = null
+var _press_btn: Button = null
+var _stop_btn: Button = null
+var _duel: Control = null
 
 
 func _ready() -> void:
@@ -123,7 +136,10 @@ func _draw_screen() -> void:
 
 	if st.has("choose"):
 		_draw_node_pick(vbox, st["choose"])
-	for raw in ([] if st.has("choose") else page.get("choices", [])):
+	var playing: bool = st.has("choose") or st.has("press") or st.has("duel")
+	if st.has("press"):
+		_draw_press(vbox)
+	for raw in ([] if playing else page.get("choices", [])):
 		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)
 		var btn := Button.new()
@@ -147,6 +163,13 @@ func _draw_screen() -> void:
 	status.size = Vector2(1536, 20)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(status)
+	if st.has("duel"):
+		# A duel quit mid-fight comes back as a loss; one quit after it ended, as its result (`duel_quit_result`).
+		var quit := MiniGames.duel_quit_result(Run)
+		if quit.is_empty():
+			_open_duel()
+		else:
+			_on_duel_finished.call_deferred(quit)
 
 
 func _choose(choice: Dictionary) -> void:
@@ -172,6 +195,18 @@ func _go_on(next: String, outcome: String, lines: PackedStringArray) -> void:
 		Run.save_run()
 		get_tree().change_scene_to_file("res://scenes/battle.tscn")
 		return
+	# THE MINI-GAMES — a sequence waits with the page it leads to; a duel names its own pages by its result.
+	if st.has("press") and not (st["press"] as Dictionary).has("then"):
+		st["press"]["then"] = next
+		st["prev"] = {"outcome": outcome, "lines": Array(lines)}
+		Run.save_run()
+		_redraw()
+		return
+	if st.has("duel"):
+		st["prev"] = {"outcome": outcome, "lines": Array(lines)}
+		Run.save_run()
+		_redraw()
+		return
 	if st.has("choose") and not st.has("then"):
 		st["then"] = next
 		st["prev"] = {"outcome": outcome, "lines": Array(lines)}
@@ -194,7 +229,114 @@ func _redraw() -> void:
 	for child in get_children():
 		child.queue_free()
 	_resolved = false
+	_bar = null
+	_press_btn = null
+	_stop_btn = null
+	_duel = null
 	_draw_screen()
+
+
+# ── THE MINI-GAMES ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+# The press bar on the page: which press this is, the grades so far, the bar, and Press / Stop.
+func _draw_press(vbox: VBoxContainer) -> void:
+	var p := MiniGames.press(Run)
+	var cfg: Dictionary = p.get("cfg", {})
+	var done := int(p.get("done", 0))
+	var head := Label.new()
+	head.text = "%s %d of %d" % [String(cfg.get("press_label", "Press")), done + 1, MiniGames.press_total(Run)]
+	head.add_theme_font_size_override("font_size", 18)
+	head.add_theme_color_override("font_color", Color(0.95, 0.82, 0.4))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.set_meta("press_head", true)
+	vbox.add_child(head)
+	if done > 0:
+		var so_far := Label.new()
+		so_far.text = "So far: " + MiniGames.grade_words(p.get("grades", []))
+		so_far.add_theme_font_size_override("font_size", 15)
+		so_far.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
+		so_far.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		so_far.set_meta("press_grades", true)
+		vbox.add_child(so_far)
+	var holder := CenterContainer.new()
+	vbox.add_child(holder)
+	_bar = PressBar.new()
+	_bar.graded.connect(_on_press_graded)
+	holder.add_child(_bar)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 20)
+	vbox.add_child(row)
+	_press_btn = Button.new()
+	_press_btn.text = "%s  (Space)" % String(cfg.get("press_label", "Press"))
+	_press_btn.custom_minimum_size = Vector2(330, 46)
+	_press_btn.set_meta("press_go", true)
+	_press_btn.pressed.connect(Music.click)
+	_press_btn.pressed.connect(_press_start)
+	row.add_child(_press_btn)
+	_stop_btn = Button.new()
+	_stop_btn.text = String(cfg.get("stop_label", "Stop here"))
+	_stop_btn.custom_minimum_size = Vector2(330, 46)
+	_stop_btn.set_meta("press_stop", true)
+	_stop_btn.pressed.connect(Music.click)
+	_stop_btn.pressed.connect(_press_stop)
+	row.add_child(_stop_btn)
+
+
+# The bar starts its sweep at this press's speed; Space or a click on the bar grades it.
+func _press_start() -> void:
+	if _bar == null or _bar.active or _resolved:
+		return
+	_press_btn.disabled = true
+	_stop_btn.disabled = true
+	_press_btn.text = "SPACE or CLICK!"
+	_bar.sweep(MiniGames.next_profile(Run))
+
+
+func _on_press_graded(grade: String) -> void:
+	var lines := MiniGames.press_record(Run, grade)
+	var st := Events.session(Run, Run.pending_event)
+	st["prev"] = {"outcome": "%s!" % grade.capitalize(), "lines": Array(lines)}
+	Run.save_run()
+	if MiniGames.press_over(Run):
+		_press_end(lines)
+	else:
+		_redraw()
+
+
+func _press_stop() -> void:
+	if _bar == null or _bar.active or _resolved:
+		return
+	_press_end(PackedStringArray())
+
+
+func _press_end(lines: PackedStringArray) -> void:
+	_resolved = true
+	var grades: Array = MiniGames.press(Run).get("grades", [])
+	var said := "%s: %s" % [String((MiniGames.press(Run).get("cfg", {}) as Dictionary).get("press_label", "Press")),
+		MiniGames.grade_words(grades)] if not grades.is_empty() else "You stop before the first."
+	_go_on(MiniGames.press_finish(Run, Run.pending_event), said, lines)
+
+
+# The duel screen over the page; its result names the page the event goes to.
+func _open_duel() -> void:
+	_duel = DuelScreen.new()
+	_duel.setup(Run, String(MiniGames.duel(Run).get("champion", "")))
+	_duel.z_index = 50
+	_duel.finished.connect(_on_duel_finished)
+	add_child(_duel)
+
+
+func _on_duel_finished(result: Dictionary) -> void:
+	if _resolved:
+		return
+	_resolved = true
+	var out := MiniGames.duel_finish(Run, Run.pending_event, result)
+	var said: String = {"won": "The duel is won.", "lost": "The duel is lost."}.get(String(result.get("outcome", "")),
+		"You walk away from the duel.")
+	if bool(result.get("quit", false)):
+		said = "The duel was left mid-fight, and is lost."
+	_go_on(String(out["next"]), said, out["lines"])
 
 
 # The nodes ahead a `schedule {at: "choose"}` offers, one button each: the event comes due on the one taken.
@@ -277,11 +419,23 @@ func _show_outcome(outcome: String, lines: PackedStringArray) -> void:
 # that does nothing, through `_choose` as its button would — and leaves; an event with no walk-away and one choice takes that
 # one, as there is nothing else to do there; an event with no walk-away and several choices waits for one.
 func _unhandled_input(event: InputEvent) -> void:
+	# THE MINI-GAMES — Space starts the next press while the bar waits (the bar itself grades a running sweep).
+	if _bar != null and not _bar.active and not _resolved and event is InputEventKey and event.pressed \
+			and not event.is_echo() and (event as InputEventKey).keycode == KEY_SPACE:
+		get_viewport().set_input_as_handled()
+		_press_start()
+		return
 	if not event.is_action_pressed("ui_cancel") or event.is_echo():
 		return
 	get_viewport().set_input_as_handled()
 	if _outcome_shown:
 		_leave()
+		return
+	# THE MINI-GAMES — Escape stops a sequence between presses; a duel is left by its own walk-away.
+	if _duel != null:
+		return
+	if _bar != null:
+		_press_stop()
 		return
 	var choice := _walk_away()
 	if choice.is_empty() or _resolved:

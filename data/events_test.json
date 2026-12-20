@@ -334,5 +334,90 @@
                 "outcome": "The stones stay where they are."
             }
         ]
+    },
+    "test_forge_demo": {
+        "title": "TEST — The Forge-Bell",
+        "kind": "boon",
+        "test": true,
+        "weight": 0,
+        "text": "A test event for the timing-bar sequence. It is never drawn in a run.\nA smith offers to temper a blade: up to five strikes, each faster than the last.\nA Perfect adds Quality; a Fail cracks the blade, and two cracks shatter it.\nStop after any strike.",
+        "counters": {
+            "quality": {"label": "Quality", "start": 0, "min": 0, "max": 5},
+            "cracks": {"label": "Cracks", "start": 0, "min": 0, "max": 2}
+        },
+        "when": [
+            {"requires": {"counter_min": {"cracks": 2}}, "next": "shattered"}
+        ],
+        "choices": [
+            {
+                "label": "Temper the blade",
+                "effects": [
+                    {
+                        "effect": "press_sequence",
+                        "presses": 5,
+                        "sweep_start": 1.0,
+                        "sweep_factor": 0.8,
+                        "on_perfect": [{"effect": "counter", "name": "quality", "amount": 1}],
+                        "on_fail": [{"effect": "counter", "name": "cracks", "amount": 1}],
+                        "end_if": {"counter_min": {"cracks": 2}},
+                        "press_label": "Strike",
+                        "stop_label": "Stop and keep the Quality"
+                    }
+                ],
+                "outcome": "The bell-forge roars.",
+                "next": "cooled"
+            },
+            {"label": "Walk on", "outcome": "You leave the smith to the bell."}
+        ],
+        "steps": {
+            "cooled": {
+                "text": "The blade cools in the trough.",
+                "choices": [{"label": "Leave", "outcome": "The test is over."}]
+            },
+            "shattered": {
+                "text": "The second crack runs the length of the blade, and it shatters.",
+                "choices": [{"label": "Leave", "outcome": "The test is over."}]
+            }
+        }
+    },
+    "test_duel_demo": {
+        "title": "TEST — The Duel at the Cairn",
+        "kind": "boon",
+        "test": true,
+        "weight": 0,
+        "text": "A test event for the duel. It is never drawn in a run.\nA moss-grown cairn. Choose which ghost to wake, then send one hero to duel it.",
+        "choices": [
+                    {
+                        "label": "Wake the Oakbound Knight",
+                        "effects": [{"effect": "duel", "champion": "oakbound_knight", "win_step": "won", "lose_step": "lost"}],
+                        "outcome": "A ghost rises from the cairn."
+                    },
+                    {
+                        "label": "Wake the Bloodied Worgen",
+                        "effects": [{"effect": "duel", "champion": "bloodied_worgen", "win_step": "won", "lose_step": "lost"}],
+                        "outcome": "A ghost rises from the cairn."
+                    },
+                    {
+                        "label": "Wake the Astral Sage",
+                        "effects": [{"effect": "duel", "champion": "astral_sage", "win_step": "won", "lose_step": "lost"}],
+                        "outcome": "A ghost rises from the cairn."
+                    },
+                    {
+                        "label": "Wake whichever ghost answers",
+                        "effects": [{"effect": "duel", "champion": "random", "win_step": "won", "lose_step": "lost"}],
+                        "outcome": "A ghost rises from the cairn."
+                    },
+            {"label": "Walk away", "outcome": "You leave the cairn to its vigil."}
+        ],
+        "steps": {
+            "won": {
+                "text": "The ghost bows and fades into the stones.",
+                "choices": [{"label": "Leave", "outcome": "The test is over."}]
+            },
+            "lost": {
+                "text": "The ghost stands over the fallen hero, then returns to its vigil.",
+                "choices": [{"label": "Leave", "outcome": "The test is over."}]
+            }
+        }
     }
 }

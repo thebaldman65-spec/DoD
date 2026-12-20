@@ -16,6 +16,39 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; A duel quit mid-fight is lost (feat/minigames)</h2>
+<p><b>The designer's ruling.</b> Once a hero is sent into a duel, quitting the game counts as losing it: on resume the
+hero is left at 1 health with a Lasting Wound and the event goes to its loss page, which says the duel was left. A quit at
+the hero pick still reopens the pick, and a quit at the end screen keeps the duel's result. <code>check_minigames</code>
+&sect;6b holds all three (98 checks, was 88).</p>
+
+<h2>2026-12-19 &mdash; Two mini-games an event can launch (feat/minigames)</h2>
+<p><b>No event a player meets has changed</b>: both games are reached only through two new test events in
+<code>data/events_test.json</code>, listed at the foot of the map's debug event picker. They are the engine for two
+designed events still to be built, the Forge-Bell and the Duel at the Cairn.</p>
+<ul>
+<li><b>The timing-bar sequence</b> (event verb <code>press_sequence</code>). An event's choice puts the battle's press bar on
+the event page &mdash; the same Perfect and Good windows, graded the same way &mdash; for up to N presses, each press sweeping
+faster than the last (a list of sweep times, or a start and a factor). Each grade's effects land as it is graded (usually
+moving one of the event's counters), the grades so far are drawn under the bar, and the player can stop between presses.
+The sequence ends after N presses, when a condition holds (two cracks), or at a stop, and the event goes on to the next page.
+<i>TEST &mdash; The Forge-Bell</i>: five strikes, Perfect adds Quality, Fail cracks, two cracks shatter.</li>
+<li><b>The duel</b> (event verb <code>duel</code>). A one-on-one fight on its own screen: the champion and its whole looping
+pattern are shown first, the player sends one living hero (or walks away), and the hero duels at their current health with
+five moves shared by every hero &mdash; Strike, Guard, Parry, Break, Steady &mdash; and Stamina (3 at most, +1 a turn). The
+champion plays Blow, Crushing Blow, Guard and Wind-up in its loop. A win leaves the hero on the health they finished with; a
+loss leaves them at 1 health with a Lasting Wound; the event goes on to its win, loss or walk-away page. Three champions are
+drafted in <code>data/duel.json</code>: the Oakbound Knight, the Bloodied Worgen and the Astral Sage.
+<i>TEST &mdash; The Duel at the Cairn</i> wakes any of them.</li>
+<li><b>The solver.</b> <code>Duel.prove</code> finds the cheapest winning line against a pattern and the cost of only ever
+Striking. A pattern is fair when good play wins from full health and repeating Strike loses from full health. Today good play
+beats the Knight from more than 50% health, the Worgen from more than 20%, the Sage from more than 30%; Strike alone would
+need 140%, 150% and 160%.</li>
+<li><b>A new gate, <code>check_minigames</code></b>, holds both games every battery: the bar's grading against the battle's,
+the sequence's rules and its page, the duel's rules turn by turn, every champion proved fair (and three synthetic champions
+proved unfair), the duel on its screen, the bot playing both demos, and the player's files.</li>
+</ul>
+
 <h2>2026-12-19 &mdash; Polish after the move to 1080 (fix/1080p-polish)</h2>
 <ul>
 <li><b>The pixel-art skin at exactly 2&times;.</b> Panel frames and buttons are drawn at 2 screen pixels an art pixel

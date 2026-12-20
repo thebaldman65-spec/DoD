@@ -1,0 +1,43 @@
+{
+ "kit": {
+  "stamina_max": 3,
+  "stamina_start": 3,
+  "stamina_regen": 1,
+  "steady_regen": 2,
+  "strike_damage": 10,
+  "guard_keeps": 0.5,
+  "break_mult": 2
+ },
+ "champions": {
+  "oakbound_knight": {
+   "name": "The Oakbound Knight",
+   "style": "Slow, armored, huge telegraphed blows.",
+   "essence": "5% chance to negate an attack.",
+   "health": 80,
+   "blow": 20,
+   "crushing": 30,
+   "windup_mult": 2,
+   "pattern": ["guard", "windup", "crushing", "blow", "guard", "blow", "windup", "blow"]
+  },
+  "bloodied_worgen": {
+   "name": "The Bloodied Worgen",
+   "style": "Fast and relentless.",
+   "essence": "5% chance for a physical attack to strike twice.",
+   "health": 80,
+   "blow": 20,
+   "crushing": 30,
+   "windup_mult": 2,
+   "pattern": ["blow", "blow", "crushing", "blow", "windup", "blow", "guard"]
+  },
+  "astral_sage": {
+   "name": "The Astral Sage",
+   "style": "Delays and tempo tricks.",
+   "essence": "5% chance to duplicate any magic ability.",
+   "health": 80,
+   "blow": 20,
+   "crushing": 30,
+   "windup_mult": 2,
+   "pattern": ["guard", "windup", "guard", "blow", "windup", "crushing", "guard", "blow"]
+  }
+ }
+}
