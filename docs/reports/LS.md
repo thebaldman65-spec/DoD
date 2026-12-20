@@ -76,7 +76,18 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
 
 ## §5 — VERIFICATION
 
-@@VERIFICATION@@
+- **HEAD control**: the quick tier on `class-merge` (ce8cc59) in its own lane: `check_de` 363 / 0, clean.
+- **Quick tier during the work** (three runs): the first went red where the overturned rules were encoded — `test_batch_ah`,
+  `test_batch_an`, `test_batch_au`, `test_batch_bs`, `check_ho`, `check_hx` (dead names in backticks), `check_jp` (its readout
+  quoted the old lines), `check_ku` (it found heroes by their old name). Each was re-pointed (§3); the subset re-run was green.
+- **The first full run, three lanes**: `check_de` 910 / 21. Reds and what each was: `check_ea`, `check_eh`, `check_fh`,
+  `check_ie` (they read the lineage boss pool; now `Classes.boss_pool`, and `check_ea` pins one class whose pool a draft can
+  empty, measured); `check_hk`, `check_hr`, `check_hs`, `check_kx` (they found or quoted heroes by the old name); `check_ij`,
+  `check_ii` (parry and a "Mage · Channel" premise); `check_iu` (state.md's last-batch line lacked its lane); `check_io` and
+  `check_fe` (FOUND 7, 8); `check_kl` (FOUND 4, a code fix); `check_gq` (FOUND 5); `check_gp` (its seeded road re-rolled).
+  Baseline rows moved for `check_gp`, `check_gq`, `check_fe` with HEAD's copy run on HEAD's tree beside each (452, 5038, 79);
+  the changelog and each row's note say why. A subset re-run of every red on the repaired tree was green.
+- **The final full run, three lanes, on the committed tree**: see the line below.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -95,6 +106,20 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
 2. **Two lineages' Attack was not their role's figure in every reading**: the Occultist (Pressure, a Damage role) attacked at 100
    on a Support class; the class's middle is 50, so he halves. A figure, laid before the designer below.
 3. **The resistance median leaves two classes with none** (their lineages' resistances cancel). Laid before the designer below.
+4. **A second copy of the starting health lived in `run_state.gd`** (`HERO_BASE`, the old 154 / 99 / 121 / 110): a new run
+   opened every hero below the class's maximum, and the first fight lifted them. Found by `check_kl` in the full run; fixed —
+   `new_run` reads `Classes.CLASS_STATS`, and `HERO_BASE` keeps only mana.
+5. **The class-selection note can no longer show.** It named a dealt core that set a different Attack (*"Figures are for the
+   Cleric with no core rune: … sets Attack to 100"*); no core sets Attack now, so `spec_choice_screen.gd`'s note code is
+   unreachable. Left in place (its words are the designer's, JZ); `check_gq` §3 now asserts it shows on no screen.
+6. **The Mage's boss pool is the one a draft can empty**: 2 of its 8 cards no draft can take, against 3 awards (Warrior 6,
+   Cleric 3, Hunter 15). The draft fallback answers that case, as it did for the short lineage pools before; `check_ea` pins
+   the count at one class.
+7. **Through and Through paid no refund on a killing blow** in `check_io` §4's fixture once the Warden's Attack rose to 100
+   (both arms ended at the same Rage). The field is dormant in play (nothing writes it since FX); the gate's foe was deepened so
+   the arm measures the refund again. Not fixed in the game: nothing reaches it.
+8. **`check_fe` §2b had stopped reaching its fault**: the stranded third pick needs a pool smaller than three picks, which the
+   Inquisitor's own shelf gave and the Cleric's eight do not. The arm now benches all but two of the class pool first.
 
 ## NEEDS A RULING — LS's OWN CALLS
 

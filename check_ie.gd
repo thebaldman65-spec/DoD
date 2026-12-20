@@ -657,7 +657,7 @@ func _s5a_the_refill() -> void:
 	var slots: Array = _run.held_engines(m)
 	var gated := ""
 	var gate_engine := ""
-	var pool: Array = Classes.draft_pool("cleric") + Classes.spec_pool(String(m.get("spec", "")))
+	var pool: Array = Classes.draft_pool("cleric") + Classes.boss_pool("cleric")  # LS: the class's boss pool
 	for n in pool:
 		var e := Classes.engine_read(String(n))
 		if e != "" and not slots.has(e) and Classes.engine_class(e) == "cleric":
@@ -737,7 +737,7 @@ func _s5a_the_refill() -> void:
 func _spent_boss() -> Dictionary:
 	_new_run()
 	var m: Dictionary = _run.party[2]
-	var pool: Array = Classes.draft_pool("cleric") + Classes.spec_pool(String(m.get("spec", "")))
+	var pool: Array = Classes.draft_pool("cleric") + Classes.boss_pool("cleric")  # LS: the class's boss pool
 	for n in pool:
 		if not _run.owned_ability_names(m).has(String(n)):
 			_run.hold_ability(m, String(n), false)

@@ -831,10 +831,14 @@ func _s4_the_door_price() -> void:
 			h.mod_cost_mult = float(arm[1])
 			h.free_ability = int(arm[2])
 			h.cooldowns.clear()
-			h.resource = 50
+			# LS: the Warden's Attack rose to his class's 100 at LS, and the blow now kills the foe
+			# outright, which ends the cast before the crit's refund. A deep foe keeps the refund in
+			# reach; the bar opens at the price, so the Rage the blow earns cannot clip it at the cap.
 			for f in _foes(s):
+				(f as BattleUnit).max_hp = maxi((f as BattleUnit).max_hp, 100000)
 				(f as BattleUnit).hp = (f as BattleUnit).max_hp
 			paid = int(s.call("_eff_cost", h, crush, foes[0]))
+			h.resource = paid
 			seed(909)
 			await s.call("_resolve", h, crush, foes[0], "good")
 			ends.append(h.resource)

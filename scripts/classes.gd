@@ -7046,7 +7046,7 @@ const SPEC_INFO := {
 		"passive_desc": "Blood Frenzy: the Warrior gains a step of\n+2% damage for every 5% of maximum health\nmissing and every {=Unit.FRENZY_RAGE_PER_STEP} Rage spent, up to +{=Unit.FRENZY_MAX_STEPS*2}%.\nHalf the highest bonus reached in a battle is\nkept as a floor for the rest of it.",
 		"blurb": "Reckless savagery — grows stronger as their blood spills."},
 	"warden": {"name": "Warden", "archetype": "Tank", "passive": "heavy_plating",
-		"passive_desc": "Heavy Plating: the Warrior has a base {=Classes.CORE_STATS.heavy_plating.block_chance*100}% Block\nchance, and +15% more.\nEvery attack that hits the Warrior and is NOT\nBlocked raises Block chance by 8% for the rest\nof the battle (up to +40%), unless it is a\ncounter or the Warrior is Broken; Blocking\nresets the bonus.",
+		"passive_desc": "Heavy Plating: a base {=Classes.CORE_STATS.heavy_plating.block_chance*100}% Block chance for the\nWarrior, and +15% Block chance more.\nEvery attack that hits the Warrior and is NOT\nBlocked raises Block chance by 8% for the rest\nof the battle (up to +40%), unless it is a\ncounter or the Warrior is Broken; Blocking\nresets the bonus.",
 		"blurb": "Protector of the weak — shields allies with their own body."},
 	"swordmaster": {"name": "Swordmaster", "archetype": "Bruiser", "passive": "seasoned",
 		"passive_desc": "Seasoned Fighter: the Warrior parries {=Classes.CORE_STATS.seasoned.parry_chance*100}% of melee\nblows, and fights in one of two\nstances, starting each battle Aggressive;\nGuard Change swaps.\nAGGRESSIVE — {=Unit.SEASONED_AGG_DEALT*100}% more damage dealt, 10% more taken.\nDEFENSIVE — 15% less damage taken, 10% less dealt.",

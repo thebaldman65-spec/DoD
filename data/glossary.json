@@ -110,7 +110,7 @@
   "term": "Parry",
   "category": "combat",
   "short": "A parried hit still lands, but at a quarter strength.",
-  "long": "Heroes parry incoming melee attacks {=Unit.HERO_PARRY_CHANCE*100}% of the time at base, the Swordmaster {=Classes.SPEC_INFO.swordmaster.parry_chance*100}% (enemies {=Battle.ENEMY_PARRY_CHANCE*100}%); talents and buffs raise it; no stance does. A parried hit is not negated - it lands at 25% damage and 25% Break damage. Ranged attacks cannot be parried unless the defender holds the Deflection talent, area attacks cannot be parried, and a Broken unit cannot parry at all.",
+  "long": "Heroes parry incoming melee attacks {=Unit.HERO_PARRY_CHANCE*100}% of the time at base, a Warrior holding Seasoned Fighter {=Classes.CORE_STATS.seasoned.parry_chance*100}% (enemies {=Battle.ENEMY_PARRY_CHANCE*100}%); talents and buffs raise it; no stance does. A parried hit is not negated - it lands at 25% damage and 25% Break damage. Ranged attacks cannot be parried unless the defender holds the Deflection talent, area attacks cannot be parried, and a Broken unit cannot parry at all.",
   "see_also": [
    "miss",
    "status_broken"

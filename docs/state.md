@@ -6,7 +6,7 @@ What is true about the game today, and what is still open. Rewritten each batch;
 
 ## Where the project is
 
-- Last batch: LS, the lineage ruling on `feat/lineage-ruling` (stats to the class, block/parry to their cores, the class boss pool, "Class · Core" names); open as a pull request into `class-merge`. Before it: LR, Lane A, then refactor/battle-resolve (PR #1), the event engine, 1080p and its polish.
+- Last batch: LS, Lane B, the lineage ruling on `feat/lineage-ruling` (stats to the class, block/parry to their cores, the class boss pool, "Class · Core" names); open as a pull request into `class-merge`. Before it: LR, Lane A, then refactor/battle-resolve (PR #1), the event engine, 1080p and its polish.
 - Branch `class-merge`, not merged to `main`; tag `b722cc4` before merging if the pre-merge game should stay one checkout away (nothing tags it).
 - Do not open a `class-merge` save (v20 since feat/fight-modifiers) in a build older than HL; HL's ceiling refuses newer saves, `main` carries none.
 - Next named: moving the suites to `tests/` (named LS until LS went to the lineage ruling; not done: no `tests/` folder yet). The rest of `design/draft-and-builds.md` (party picks, engine labels, earned cores, Burn and Break) is RULED, NOT BUILT.

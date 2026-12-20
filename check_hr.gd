@@ -542,7 +542,7 @@ func _s1_the_bag_splits() -> void:
 	var refused_buy := Runes.build(String(c_ords[k]))
 	var g0: int = _run.gold
 	var refusal: String = _run.buy_refusal(refused_buy, cleric)
-	ok(not _run.buy_rune(refused_buy, cleric) and _run.gold == g0 and refusal.begins_with("Cleric holds %d unworn runes" % int(_run.HERO_HOLD_CAP)),
+	ok(not _run.buy_rune(refused_buy, cleric) and _run.gold == g0 and refusal.begins_with("%s holds %d unworn runes" % [_run.nameplate(cleric), int(_run.HERO_HOLD_CAP)]),
 		"§1d: a purchase for a full holding was not refused before the gold moved (%s)" % refusal)
 	ok(_run.buy_refusal(Runes.build(String(_class_ids("warrior", false)[0])), _run.party[wi]) == "",
 		"§1d: ...the Warrior's purchase is refused too, with only the Cleric full")

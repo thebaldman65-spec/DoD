@@ -412,10 +412,20 @@ func _s2b_ability_choice() -> void:
 	# (3) THE INQUISITOR — THE SPEC THE STRANDED PICK WAS MEASURED ON.
 	# Three picks queued and answered in order used to leave the third with
 	# every button dead in 20 of 20 driven runs.
+	# **LS — THE BOSS POOL IS THE CLASS'S NOW** (`Classes.boss_pool`, eight for the Cleric), so the
+	# Inquisitor alone no longer leaves a pool smaller than three picks. The arm benches all but two
+	# of the Cleric's pool first: the two left are the short pool this fault was measured on.
 	var inq := _member("cleric", "inquisitor")
-	ok((Classes.spec_pool("inquisitor") as Array).size() == 2,
-		"§2b: the Inquisitor's boss pool is %d, not the 2 this arm was measured on"
-			% (Classes.spec_pool("inquisitor") as Array).size())
+	var cpool: Array = Classes.boss_pool("cleric")
+	ok(cpool.size() == 8, "§2b: the Cleric's boss pool is %d, not the 8 this arm was measured on at LS" % cpool.size())
+	for pre in cpool.slice(2):
+		run.hold_ability(inq, String(pre), false)
+	var left := 0
+	for c2 in cpool:
+		if not (run.owned_ability_names(inq) as Array).has(String(c2)):
+			left += 1
+	ok(left == 2, "§2b: %d of the Cleric's boss pool are left to offer, not the 2 this arm needs" % left)
+	var pre_held: Array = (inq["bm_abilities"] as Array).duplicate()
 	var queued := 0
 	for b in 3:
 		if run.award_ability_pick(inq):
@@ -440,8 +450,9 @@ func _s2b_ability_choice() -> void:
 		if held.count(n2) > 1 and not dup.has(n2):
 			dup.append(n2)
 	ok(dup.is_empty(), "§2b: the Inquisitor holds a duplicate ability — %s" % [held])
-	print("    Inquisitor (boss pool 2) answered %d of 3 deferred picks, holding %s"
-		% [answered, held])
+	var fresh: Array = held.filter(func(x): return not pre_held.has(x))
+	print("    Inquisitor (boss pool 2 left of 8) answered %d of 3 deferred picks, taking %s"
+		% [answered, fresh])
 
 
 func _member(class_key: String, spec: String) -> Dictionary:

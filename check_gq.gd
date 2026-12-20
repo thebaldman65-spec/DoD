@@ -350,9 +350,11 @@ func _s1_every_deal() -> void:
 				ok(String(r["kit"]) == kit_seen,
 					"§2: the %s's kit reads the same on every deal (%s)" % [key, str(deal)])
 	ok(screens == 80, "§1: every deal of every class was drawn (%d of 80)" % screens)
-	# BOTH ARMS OF THE NOTE ARE POPULATED, or the equality above proves nothing.
-	ok(notes_owed > 0 and notes_owed < screens,
-		"§3: the note is owed on some deals and not others (%d of %d)" % [notes_owed, screens])
+	# **LS — THE NOTE IS OWED ON NO DEAL NOW.** It named a dealt rune whose LINEAGE set another
+	# Attack; since the lineage ruling Attack is the class's (`Classes.CLASS_STATS`), so no rune
+	# moves it and the note must stand on no screen. (Until LS both arms were populated.)
+	ok(notes_owed == 0 and notes_shown == 0 and raised_no_note == 0,
+		"§3: the note is owed on %d of %d deals and shown on %d — no core sets Attack since LS" % [notes_owed, screens, notes_shown])
 	print("  §3: the note shown on %d of %d screens, owed on %d; on %d more a dealt rune moves the hero's Attack and no figure the kit shows"
 		% [notes_shown, screens, notes_owed, raised_no_note])
 	# §4 — THE SCROLL CENSUS. Printed, not asserted: GQ's brief asked which card

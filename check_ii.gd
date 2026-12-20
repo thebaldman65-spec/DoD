@@ -1056,11 +1056,12 @@ func _s3_credit_by_layer() -> void:
 	s = await _board(["warden", "", "inquisitor", "sharpshooter"], {1: {"engines": [_rune(Runes.engine_rune_id("channel"))]}})
 	var mg := _hero(s, "mage")
 	var ss := _hero(s, "hunter")
-	if mg == null or ss == null or mg.unit_name != "Mage":
-		ok(false, "§3: the premise — a Mage on his spine, named Mage (%s)" % [mg.unit_name if mg != null else "none"])
+	# LS: a hero on a spine is "Mage · Channel" — the spine is a core he holds (`Classes.hero_title`).
+	if mg == null or ss == null or mg.unit_name != Classes.hero_title("mage", ["channel"]):
+		ok(false, "§3: the premise — a Mage on his spine, named Mage · Channel (%s)" % [mg.unit_name if mg != null else "none"])
 	else:
 		var a := await _tick_credit(s, _melee(s), "burn", mg)
-		ok(a.size() == 2 and is_equal_approx(float(a.get("Mage", 0.0)), float(a["lost"])),
+		ok(a.size() == 2 and is_equal_approx(float(a.get(mg.unit_name, 0.0)), float(a["lost"])),
 			"§3: a Mage on his spine laid a Burn that booked %s — his; HEAD booked it to nobody" % [a])
 		var b := await _tick_credit(s, _melee(s), "poison", ss)
 		ok(b.size() == 2 and is_equal_approx(float(b.get(ss.unit_name, 0.0)), float(b["lost"])),

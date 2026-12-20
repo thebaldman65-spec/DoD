@@ -1643,12 +1643,12 @@ func _s6_the_exhausted_pool() -> void:
 	# manipulating.
 	var spec := String(hero.get("spec", ""))
 	var everything: Array = []
-	for n in Classes.spec_pool(spec):
+	for n in Classes.boss_pool(String(hero.get("key", ""))):  # LS: the class's boss pool
 		everything.append(String(n))
 	hero["bm_abilities"] = everything.duplicate()
 	hero["bm_equipped"] = []
 	ok(_run.roll_spec_ability_offer(hero).is_empty(),
-		"§6: the spec BOSS pool is not empty with every one of its names held")
+		"§6: the class BOSS pool is not empty with every one of its names held")
 	# AND THE POSITIVE ARM BESIDE IT: the fallback is not empty, so what pays
 	# below is the fallback paying rather than the boss pool quietly refilling.
 	ok(not _run.roll_draft_fallback_offer(hero).is_empty(),

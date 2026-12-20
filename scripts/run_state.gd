@@ -663,11 +663,13 @@ func tally_bank_final(dealt: Dictionary, taken: Dictionary,
 		"taken_total": taken_total.duplicate(true), "kills": kills.duplicate(true)}
 
 
+# A member's opening bar. His health is NOT here: it is his class's stat block
+# (`Classes.CLASS_STATS`, LS), read by `new_run`, so the run and the fight agree.
 const HERO_BASE := {
-	"warrior": {"hp": 154, "mana": 0},
-	"mage": {"hp": 99, "mana": 100},
-	"cleric": {"hp": 121, "mana": 100},
-	"hunter": {"hp": 110, "mana": 100},
+	"warrior": {"mana": 0},
+	"mage": {"mana": 100},
+	"cleric": {"mana": 100},
+	"hunter": {"mana": 100},
 }
 
 
@@ -779,7 +781,8 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 		# BATCH BM: no in-run talent purse. `talents` is the EQUIPPED loadout,
 		# copied off Profile the moment a spec is confirmed and locked for the
 		# rest of the run (equip_spec_talents).
-		party.append({"key": key, "hp": base["hp"], "max_hp": base["hp"],
+		var class_hp := int(Classes.CLASS_STATS[key]["max_hp"])
+		party.append({"key": key, "hp": class_hp, "max_hp": class_hp,
 			"mana": base["mana"], "max_mana": 100, "spec": "",
 			"talents": {}, "runes": [], "engines": []})
 	# ZONE FIRST, THEN THE POUCH. `add_item` reads `item_slots()`, which reads

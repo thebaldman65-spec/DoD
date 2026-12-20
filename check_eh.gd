@@ -102,7 +102,7 @@ func _arm(run: Node, arm: String, party: Array, hold_boss: bool,
 		var sp := String(m["spec"])
 		var held: Array = []
 		if hold_boss:
-			held.append_array(Classes.spec_pool(sp))
+			held.append_array(Classes.boss_pool(Classes.class_of_spec(sp)))  # LS: the class's
 		if hold_draft:
 			# BATCH HJ — every card the class tier can offer him, but two. It held
 			# the lineage's own shelf until HJ (the tier GP deleted, above).
@@ -146,7 +146,7 @@ func _arm(run: Node, arm: String, party: Array, hold_boss: bool,
 			"§1%s: %s's offer was never queued" % [arm, sp4])
 		if q.size() != 1:
 			continue
-		var wanted: Array = Classes.spec_pool(sp4)
+		var wanted: Array = Classes.boss_pool(Classes.class_of_spec(sp4))  # LS: the class's
 		if hold_boss:
 			wanted = Classes.draft_pool(Classes.class_of_spec(sp4))
 		var stray: Array = []
@@ -226,7 +226,7 @@ func _s2_depth_fully_held() -> void:
 			# A member without one throws rather than measuring a shallower
 			# pool, which is the failure mode worth having.
 			var m := {"key": String(cls), "spec": spec, "bm_abilities":
-				Classes.spec_pool(spec).duplicate()
+				Classes.boss_pool(String(cls)).duplicate()
 				+ Classes.spec_draft_pool(spec).duplicate()}
 			var t1: Array = run.roll_spec_ability_offer(m)
 			ok(t1.is_empty(), "§2: %s's boss tier is not dry under a fully-held loadout" % spec)
