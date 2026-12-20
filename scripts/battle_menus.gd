@@ -46,7 +46,7 @@ func _build_ui() -> void:
 	# cards' list stands up from *Abilities ▾*). LL laid the cards face up in a tray here for one batch.
 	_bar_holder = CenterContainer.new()
 	_bar_holder.position = Vector2(0, _bar_top())
-	_bar_holder.size = Vector2(1280, BAR_BTN_H + 2 * BAR_PAD)
+	_bar_holder.size = Vector2(1536, BAR_BTN_H + 2 * BAR_PAD)
 	_bar_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(_bar_holder)
 	action_panel = PanelContainer.new()
@@ -59,7 +59,7 @@ func _build_ui() -> void:
 	_build_card_detail()
 
 	history_panel = PanelContainer.new()
-	history_panel.position = Vector2(1028, 8)
+	history_panel.position = Vector2(1276, 10)
 	history_panel.self_modulate = Color(1, 1, 1, 0.85)
 	ui.add_child(history_panel)
 	history = RichTextLabel.new()
@@ -72,7 +72,7 @@ func _build_ui() -> void:
 	_log_toggle = Button.new()
 	_log_toggle.text = "–"
 	_log_toggle.custom_minimum_size = Vector2(24, 20)
-	_log_toggle.position = Vector2(1246, 9)
+	_log_toggle.position = Vector2(1502, 11)
 	_log_toggle.tooltip_text = "Hide / show the combat log"
 	_log_toggle.pressed.connect(_toggle_log)
 	ui.add_child(_log_toggle)
@@ -119,7 +119,7 @@ func _open_restart_confirm() -> void:
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.set_meta("restart_confirm", true)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.7)
 	overlay.add_child(dim)
 	var center := CenterContainer.new()
@@ -196,7 +196,7 @@ func _open_forfeit_confirm() -> void:
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.7)
 	overlay.add_child(dim)
 	var center := CenterContainer.new()
@@ -276,11 +276,11 @@ func _open_glossary() -> void:
 # In-battle settings: a small overlay so the fight isn't lost to a scene change.
 func _open_settings_overlay() -> void:
 	var dim := ColorRect.new()
-	dim.size = Vector2(1280, 720)
+	dim.size = Vector2(1536, 864)
 	dim.color = Color(0, 0, 0, 0.55)
 	ui.add_child(dim)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(440, 220)
+	panel.position = Vector2(568, 264)
 	panel.custom_minimum_size = Vector2(400, 240)
 	ui.add_child(panel)
 	_settings_panel = panel   # BATCH LL §5 — held, so `_modal_open` sees it and Esc closes it
@@ -1010,9 +1010,9 @@ func _list_panel(title_text: String, title_color: Color, anchor: Control, keys_t
 func _place_list(p: Control, anchor: Control) -> void:
 	if p == null or not is_instance_valid(p) or not p.is_inside_tree():
 		return
-	var x := (1280.0 - p.size.x) / 2.0
+	var x := (1536.0 - p.size.x) / 2.0
 	if anchor != null and is_instance_valid(anchor) and anchor.is_inside_tree():
-		x = clampf(anchor.global_position.x, LIST_EDGE, 1280.0 - LIST_EDGE - p.size.x)
+		x = clampf(anchor.global_position.x, LIST_EDGE, 1536.0 - LIST_EDGE - p.size.x)
 	p.global_position = Vector2(x, maxf(0.0, _bar_top() - LIST_GAP - p.size.y))
 
 
@@ -1033,17 +1033,17 @@ func _detail_spot(w: float, h: float, near: Control) -> Vector2:
 		var r := list.get_global_rect()
 		var right := r.end.x + LIST_GAP
 		var left := r.position.x - LIST_GAP - w
-		var foot := clampf(r.end.y - h, 0.0, 720.0 - h)
+		var foot := clampf(r.end.y - h, 0.0, 864.0 - h)
 		if right + w <= ENEMY_PLATE_X - LIST_GAP:
 			return Vector2(right, foot)
 		if left >= HERO_PLATE_X + BattleUnit.PLATE_W + LIST_GAP:
 			return Vector2(left, foot)
 		if r.position.y - LIST_GAP - h >= DETAIL_TOP_MIN:
-			return Vector2(clampf(r.position.x, LIST_EDGE, 1280.0 - LIST_EDGE - w), r.position.y - LIST_GAP - h)
-		return Vector2(clampf(right, LIST_EDGE, 1280.0 - LIST_EDGE - w), foot)
-	var x := (1280.0 - w) / 2.0
+			return Vector2(clampf(r.position.x, LIST_EDGE, 1536.0 - LIST_EDGE - w), r.position.y - LIST_GAP - h)
+		return Vector2(clampf(right, LIST_EDGE, 1536.0 - LIST_EDGE - w), foot)
+	var x := (1536.0 - w) / 2.0
 	if near != null and is_instance_valid(near) and near.is_inside_tree():
-		x = clampf(near.global_position.x, LIST_EDGE, 1280.0 - LIST_EDGE - w)
+		x = clampf(near.global_position.x, LIST_EDGE, 1536.0 - LIST_EDGE - w)
 	return Vector2(x, maxf(0.0, _bar_top() - LIST_GAP - h))
 
 

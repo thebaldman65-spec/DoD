@@ -314,6 +314,8 @@ func _make_unit(config: Dictionary, pos: Vector2, tint: Color,
 		plate_pos: Vector2) -> BattleUnit:
 	var u := BattleUnit.new()
 	u.position = pos
+	# feat/1080p — the front row is drawn over the back.
+	u.z_index = FIELD_Z_FRONT if pos.y >= FIELD_ROW_FRONT_Y else FIELD_Z_BACK
 	add_child(u)
 	u.setup(config)
 	u.log_proc = _log  # unit-side talent procs reach the combat log
@@ -2761,9 +2763,9 @@ func _do_summon(hunter: BattleUnit, kind: String, target: BattleUnit = null,
 		func(b): return int(b.get_meta("plate_slot", -1)))
 	while plate_slot in used_slots:
 		plate_slot += 1
-	var comp := _make_unit(cfg, hunter.position + Vector2(110, -16)
-		+ Vector2(58, 52) * (plate_slot - heroes.size()), stats[1],
-		_hero_plate_pos(plate_slot))
+	# feat/1080p — a beast takes its own place in the rows (`COMPANION_SLOTS`), by the plate it takes after the party's.
+	var comp := _make_unit(cfg, COMPANION_SLOTS[clampi(plate_slot - heroes.size(), 0, COMPANION_SLOTS.size() - 1)],
+		stats[1], _hero_plate_pos(plate_slot))
 	comp.set_meta("plate_slot", plate_slot)
 	comp.is_companion = true
 	comp.companion_kind = kind
@@ -3783,7 +3785,7 @@ func _break_impact() -> void:
 	Engine.time_scale = 1.0
 	# Purple fracture flash over the whole screen.
 	var overlay := ColorRect.new()
-	overlay.size = Vector2(1280, 720)
+	overlay.size = Vector2(1536, 864)
 	overlay.color = Color(0.60, 0.20, 0.90, 0.0)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(overlay)
