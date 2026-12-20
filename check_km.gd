@@ -347,8 +347,8 @@ func _s2_to_s4_every_kind() -> void:
 			prev_foot = pr.end.y
 		print("    six plates, %d with Rage: the stack from %.1f to %.1f, the MALICE row's foot %.0f, %d plates over the last" % [
 			six.count("chief") + six.count("rimeclad_warlord"), span.x, span.y, head_foot, overlaps])
-		ok((s6.get("enemies") as Array).size() == 6 and span.y <= 678.0 - 4.0 + 0.01 and span.x >= head_foot and overlaps == 0,
-			"§3: six plates stand from %.1f to %.1f, not between the MALICE row's foot (%.0f) and the DEBUG menu's top less the gap (674), or overlap (%d)" % [
+		ok((s6.get("enemies") as Array).size() == 6 and span.y <= 814.0 - 4.0 + 0.01 and span.x >= head_foot and overlaps == 0,
+			"§3: six plates stand from %.1f to %.1f, not between the MALICE row's foot (%.0f) and the DEBUG menu's top less the gap (810), or overlap (%d)" % [
 			span.x, span.y, head_foot, overlaps])
 		await _end(s6)
 	var s2 := await _battle("Warband", ["raider"])

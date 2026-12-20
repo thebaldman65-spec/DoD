@@ -5,7 +5,7 @@
 #        DRIVEN through the real map: Ruin's mini-boss walks straight into its fight under a modifier of the fixed band,
 #        with no offer and no reward; Warden's mini-boss and Ruin's elite still meet the offer screen; a resumed Ruin
 #        mini-boss goes back to its fight; the sim asks the same question; the map's hover says what the node does; and the
-#        first run's framing card says it too, its one button on the 720-px screen (it stood below it).
+#        first run's framing card says it too, its one button on the 864-unit screen (it stood below it).
 #   §1b  A CARD WHOSE WORDS SAY *HERO* OFFERS ONLY THE HEROES. Every ally-target card in the game, sorted by the words
 #        that name its pick (the census's table, which must be the population), read against `_ally_pick_pool` with a
 #        companion standing — and Undying Vigil DRIVEN through the player's real turn and real picker.
@@ -380,7 +380,7 @@ func _s1a_fixed_modifier() -> void:
 	var said := Gate.has_text(card, "every mini-boss but Ruin's") if card != null else false
 	var bottom := card.get_global_rect().end.y if card != null else 9999.0
 	ok(card != null and said, "§1a: the first map's framing card does not say Ruin's mini-boss offers no bargain")
-	ok(bottom <= 720.0, "§1a: the framing card runs to y=%d on a 720-px screen — its one button is off it" % int(bottom))
+	ok(bottom <= 864.0, "§1a: the framing card runs to y=%d on a 864-unit screen — its one button is off it" % int(bottom))
 	print("    the framing card: Ruin's mini-boss named, its foot at y=%d" % int(bottom))
 	Profile.set_flag("run_framing_seen")
 	change_scene_to_file("res://scenes/main_menu.tscn")

@@ -1632,7 +1632,7 @@ const PK_ACT_W := 134.0
 # The detail box's text is 258 px at font 11 — the width and the size the text standard's 44-character line was measured
 # in (the draft card's label until LJ §1; `check_cl_width`), so a description read in full here breaks where it was
 # written to break.
-const PK_DETAIL_TEXT_W := 310.0
+const PK_DETAIL_TEXT_W := 258.0
 const PK_DETAIL_RECT := Rect2(1186, 98, PK_DETAIL_TEXT_W + 24, 662)
 const PK_DESC_LINES := 3
 const PK_COUNT_WORDS := ["a", "two", "three", "four", "five", "six", "seven", "eight"]

@@ -503,7 +503,7 @@ func _s4_button() -> void:
 	print("    the widest face '%s' draws %.0f px in a %.0f px button" % [widest, ww, b.size.x])
 	ok(ww + 16.0 <= b.size.x, "§4: the widest face draws %.0f px in a %.0f px button" % [ww, b.size.x])
 	var box := Rect2(b.global_position, b.size)
-	ok(Rect2(0, 0, 1280, 720).encloses(box), "§4: the button's box %s leaves the screen" % str(box))
+	ok(Rect2(0, 0, 1536, 864).encloses(box), "§4: the button's box %s leaves the screen" % str(box))
 	var hits: Array = []
 	var all: Array = []
 	_controls(shop, all)

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-18 (Batch LQ, then fix/twin-hunt-and-dormant &mdash; two dormant chips off the nameplate list)</b></p>
+<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -3495,15 +3495,22 @@ Deeper-zone enemies keep their scorched tint.</p>
 
 <h2>10. Battle Screen &amp; Controls</h2>
 <ul>
+<li><b>The screen:</b> the window is <b>1920&times;1080</b>. Every screen is laid out on a frame of <b>1536&times;864 UI
+units</b>, each drawn as 1.25 px (Godot's stretch scale), so text, panels, buttons and icons are a quarter larger than they
+were at 1280&times;720 and read at 1080. A pixel-art body keeps its own size on screen: it is drawn at its scale times 0.8,
+which undoes the stretch, so the 96&times;96 strips still show at exactly 2&times; and the field gains room around them.</li>
 <li><b>Layout:</b> the camera shows the whole battle scene at 1:1 (legacy sprites scaled up
 to compensate — Soldier heroes ×3.2, Chief ×3.9, zone bosses ×4.4, the end boss ×4.6, Berserker ×1.25; the
 Pyromancer's template-size art runs at true 1:1). The battlefield art (each zone's own)
 is zoomed out as far as the screen allows — the smallest scale that still fills the
-1280×720 view (+ shake margin); any smaller would show void at the edges, so making scenery
-read smaller from here means new background art at the template density. Burger menu (☰)
+1536×864 view (+ shake margin), stretched where it must; any smaller would show void at the edges. Pixel-art
+backgrounds authored at 960×540 are drawn at exactly 2 px a pixel. Burger menu (☰)
 top-left; initiative bar beside it; combat log top-right (scrolling, color-coded, with a
 small <b>– / Log</b> button to hide or restore it); action bar bottom-center on the acting
-hero's turn. <b>Each side is grouped tight</b> (heroes ~x350–430, enemies ~x905–990) and
+hero's turn. <b>Each side stands in two rows</b>, a back row and a front row lower on the screen and drawn over it, the
+columns alternating so a body in front stands between two behind (heroes in the columns x265&ndash;565, a beast in the
+back row's innermost column or, The Pack's second, the front row's outermost; the warband mirrored at x971&ndash;1271, its
+back row filled first); about 400 px of open ground stays in the middle, and no body is more than a third hidden. And
 every unit's readouts live on a <b>172px nameplate</b> in a stack behind its side —
 heroes' plates along the LEFT edge, enemies' along the RIGHT, each stack spaced so no plate reaches the next. A plate holds a
 <b>portrait</b> in a column of its own (for every hero the close-up of his class sheet's figure, whatever
@@ -4001,8 +4008,7 @@ east-facing frame is extracted).</li>
 <li><b>Resolution template:</b> all character art matches the Pyromancer — a standing
 figure ≈110–120px tall inside a <b>236px frame, rendered at 1:1</b> (never scaled),
 original colors. The Berserker (124px @1.25×) is legacy-sized and should be re-generated
-at the template when convenient. Battle backgrounds: authored at ≈1280×720 (up to
-~1670×940) and shown at/near native size — never blown up.</li>
+at the template when convenient. Battle backgrounds: pixel art at 960×540, shown at exactly 2×.</li>
 <li><b>Combat pacing:</b> global PACE multiplier 0.85 on battle waits.</li>
 </ul>
 

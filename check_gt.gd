@@ -361,7 +361,7 @@ func _cut_of(shown: String, whole: String) -> bool:
 	return head != "" and flat.begins_with(head + " ")
 
 
-const SCREEN := Rect2(0, 0, 1280, 720)
+const SCREEN := Rect2(0, 0, 1536, 864)
 
 
 # Where a tile's words are DRAWN: from the label's top, its width, as tall as its wrapped lines. **Not the label's own
@@ -594,8 +594,8 @@ func _s1_the_pouch() -> void:
 			if not have_pin:
 				pinned = cr
 				have_pin = true
-			ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1280.0 and cr.end.y <= 720.0,
-				"§1: %s — Close is not wholly on the 1280 x 720 screen (%s)" % [label, str(cr)])
+			ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1536.0 and cr.end.y <= 864.0,
+				"§1: %s — Close is not wholly on the 1536 x 864 screen (%s)" % [label, str(cr)])
 			ok(cr == pinned, "§1: %s — Close moved to %s from %s" % [label, str(cr), str(pinned)])
 			ok(not _inside_scroll(close), "§1: %s — Close is inside a scroller, where text can carry it off" % label)
 			# EVERY RULE, WHOLE, AT ITS SIZE, IN THE SCROLLER.
@@ -890,7 +890,7 @@ func _s1_a_bag_of_twenty(mp: Node, pinned: Rect2, slots_n: int) -> void:
 				("§1: %s — the last tile, or its Drop, is not wholly on the screen (%s, Drop %s), or the tiles fault (%s), or %d empty slots for %d" % [
 					label, str(last.get_global_rect()), str(last_drop.get_global_rect()) if last_drop != null else "none",
 					str(faults.slice(0, 2)), empties.size(), want_empty]) + " — %s" % last_pick)
-			tall.append("%s (%d tiles) the last ends at %d of 720" % [key, tile_btns.size(), int(last.get_global_rect().end.y)])
+			tall.append("%s (%d tiles) the last ends at %d of 864" % [key, tile_btns.size(), int(last.get_global_rect().end.y)])
 		# [record] — A HELD TILE'S WORDS AND ITS DROP: measured, not asserted (no gate asked it before LJ). Where the cut
 		# text's last line reaches under the Drop button, the button covers the end of the words.
 		for hb in drops:
@@ -965,8 +965,8 @@ func _s2_the_peddler() -> void:
 		var sr := sc.get_global_rect()
 		var lr := leave.get_global_rect()
 		ok(not _inside_scroll(leave), "§2: %s — Leave is inside a scroller" % dl)
-		ok(lr.end.y <= 720.0 and lr.position.y >= 0.0, "§2: %s — Leave is off the screen (%s)" % [dl, str(lr)])
-		ok(sr.end.y <= lr.position.y and sr.end.y <= 720.0 and sr.end.x <= 1280.0,
+		ok(lr.end.y <= 864.0 and lr.position.y >= 0.0, "§2: %s — Leave is off the screen (%s)" % [dl, str(lr)])
+		ok(sr.end.y <= lr.position.y and sr.end.y <= 864.0 and sr.end.x <= 1536.0,
 			"§2: %s — the rune column (%s) runs under Leave (%s) or off the screen" % [dl, str(sr), str(lr)])
 		var list: Control = sc.get_child(0)
 		# EVERY OFFER'S PANEL, WHEREVER IT IS DRAWN — so a column laid at a fixed

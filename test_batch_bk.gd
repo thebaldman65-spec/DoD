@@ -594,7 +594,7 @@ func _section_removals(rsrc: String, ssrc: String, bsrc: String, msrc: String) -
 		"§5: AO's two line constants are gone with the line")
 	ok(msrc.contains("clip_contents = true") and msrc.contains("HScrollBar"),
 		"§5: the lattice scrolls horizontally inside a clipped viewport")
-	ok(msrc.contains("const CARD_X := 8.0"), "§5: the hero cards sit on the left edge")
+	ok(msrc.contains("const CARD_X := 20.0"), "§5: the hero cards sit on the left edge")
 	ok(msrc.contains("res://scenes/party.tscn"),
 		"§5: clicking a hero card opens their sheet")
 	ok(ssrc.contains("const ROUTE_ORDER") and ssrc.contains("\"greedy\"")

@@ -449,7 +449,7 @@ func _s3_bag() -> void:
 	if win == null:
 		await _leave()
 		return
-	var back: Array = win.get_children().filter(func(c): return c is ColorRect and (c as ColorRect).size == Vector2(1280, 720))
+	var back: Array = win.get_children().filter(func(c): return c is ColorRect and (c as ColorRect).size == Vector2(1536, 864))
 	ok(not back.is_empty() and is_equal_approx((back[0] as ColorRect).color.a, 1.0), "§3: the window is see-through")
 	var tiles: Array = _with_meta(win, "hero_tile")
 	ok(tiles.size() == 2, "§3: the window draws %d tiles for 2 runes in the bag" % tiles.size())

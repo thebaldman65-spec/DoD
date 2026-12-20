@@ -249,7 +249,7 @@ func _first_scroll(n: Node) -> ScrollContainer:
 
 # BATCH LJ — and the read-only window (z 90) the draft's kit preview opens.
 # BATCH LJ §2 — the lowest edge the window draws: every visible Control of it (its back,
-# full-screen, aside), so the reading is where its content ends on the 720-px screen.
+# full-screen, aside), so the reading is where its content ends on the 864-unit screen.
 var _foot_who := ""
 
 
@@ -270,7 +270,7 @@ func _drawn_bottom(ov: Node) -> float:
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		if n is Control and not n.is_queued_for_deletion() and (n as Control).is_visible_in_tree() \
-				and not (n is ColorRect and (n as Control).size.y >= 720.0):
+				and not (n is ColorRect and (n as Control).size.y >= 864.0):
 			var e := _drawn_rect(n as Control).end.y
 			if e > foot:
 				foot = e
@@ -892,7 +892,7 @@ func _s3c_the_battle_log() -> void:
 # ── §4 — THE POUCH WITH SIX HELD AND TWO SITTING OUT ────────────────────────
 #
 # **A TELL ADDED TO A LIST THAT ALREADY OVERFLOWED IS WORTH MEASURING.** GT
-# found this panel's Close button drew off the 720-px screen for all sixty pairs
+# found this panel's Close button drew off the 864-unit screen for all sixty pairs
 # of one class's engines before it fixed the layout; GX puts a two-line sentence
 # into rune rows that were one line. The brief asks what the pouch measures with
 # six runes held and two sitting out, so that is what this drives.
@@ -965,14 +965,14 @@ func _s4_the_pouch_with_six_held() -> void:
 		if not have_pin:
 			pinned = cr
 			have_pin = true
-		ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1280.0 and cr.end.y <= 720.0,
-			"§4 (%s): Close is not wholly on the 1280 x 720 screen (%s) — %s" % [arm, str(cr), pick_s])
+		ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1536.0 and cr.end.y <= 864.0,
+			"§4 (%s): Close is not wholly on the 1536 x 864 screen (%s) — %s" % [arm, str(cr), pick_s])
 		ok(cr == pinned, "§4 (%s): Close moved to %s from %s — %s" % [arm, str(cr), str(pinned), pick_s])
 		ok(not _inside_scroll(close), "§4 (%s): Close is inside a scroller — %s" % [arm, pick_s])
 		# BATCH LJ §2 — THE RUNES TAB DOES NOT SCROLL (held runes page, eight a page), so the
-		# reading is how far down the 720-px screen the window draws, and the scroller it had is absent.
+		# reading is how far down the 864-unit screen the window draws, and the scroller it had is absent.
 		ok(_first_scroll(ov) == null, "§4 (%s): the Runes tab draws a scroller — it pages, it does not scroll — %s" % [arm, pick_s])
-		rows[arm] = [_drawn_bottom(ov), 720.0]
+		rows[arm] = [_drawn_bottom(ov), 864.0]
 		# AND THE PLAYER LEAVES THROUGH IT.
 		close.emit_signal("pressed")
 		await Gate.frames(self, 2)
@@ -1055,8 +1055,8 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	if close == null:
 		return
 	var cr := close.get_global_rect()
-	ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1280.0 and cr.end.y <= 720.0,
-		"§4 (worst case): Close is not wholly on the 1280 x 720 screen (%s) — %s" % [str(cr), pick_s])
+	ok(cr.position.x >= 0.0 and cr.position.y >= 0.0 and cr.end.x <= 1536.0 and cr.end.y <= 864.0,
+		"§4 (worst case): Close is not wholly on the 1536 x 864 screen (%s) — %s" % [str(cr), pick_s])
 	ok(cr == pinned, "§4 (worst case): Close moved to %s from %s — %s" % [str(cr), str(pinned), pick_s])
 	ok(not _inside_scroll(close), "§4 (worst case): Close is inside a scroller — %s" % pick_s)
 	# THE TELL IS DRAWN, WHOLE, INSIDE THE SCROLLER — the paired positive, so
@@ -1066,7 +1066,7 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	# drawn at — the first ungated filler's worn tile is the yardstick — and whole on the tile's hover.
 	var yard: Control = _tile_desc(_tile(ov, String(Runes.config(String(others[0])).get("name", "")))) if not others.is_empty() else null
 	var yard_size: int = _fsize(yard) if yard != null else -1
-	var screen := Rect2(0, 0, 1280, 720)
+	var screen := Rect2(0, 0, 1536, 864)
 	var sitting_ids := {}
 	for rw in runes:
 		sitting_ids[String((rw as Dictionary).get("name", ""))] = String((rw as Dictionary).get("id", ""))
@@ -1079,7 +1079,7 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 			continue
 		ok(screen.encloses(t.get_global_rect()) and screen.encloses(_drawn_rect(l))
 				and String(t.tooltip_text).contains(_run.rune_sits_out_note(String(sitting_ids.get(nm, "")))),
-			"§4 (worst case): %s's tell is drawn off the 1280 x 720 screen, or its hover lacks the whole sentence (tile %s, text %s)" % [
+			"§4 (worst case): %s's tell is drawn off the 1536 x 864 screen, or its hover lacks the whole sentence (tile %s, text %s)" % [
 				nm, str(t.get_global_rect()), str(_drawn_rect(l))])
 		ok(yard_size > 0 and _fsize(l) == yard_size,
 			"§4 (worst case): %s's tell is drawn at size %d, not the %d every other rune's text is — the text was shrunk" % [
@@ -1088,9 +1088,9 @@ func _s4b_the_panels_worst_case(mp: Node, seat: int, gated_two: Array, others: A
 	ok(told == 2, "§4 (worst case): %d of 2 tells drawn — %s" % [told, pick_s])
 	# BATCH LJ §2 — no scroller to measure: how far down the screen the window draws.
 	var foot := _drawn_bottom(ov)
-	ok(_first_scroll(ov) == null and foot <= 720.0,
-		"§4 (worst case): the Runes tab scrolls, or draws past the 720-px screen (to y %.0f, %s) — %s" % [foot, _foot_who, pick_s])
-	print("    the panel's worst case — six engine rules and six runes, two sitting out: the Runes tab draws down to y %.0f of 720, no scroller" % foot)
+	ok(_first_scroll(ov) == null and foot <= 864.0,
+		"§4 (worst case): the Runes tab scrolls, or draws past the 864-unit screen (to y %.0f, %s) — %s" % [foot, _foot_who, pick_s])
+	print("    the panel's worst case — six engine rules and six runes, two sitting out: the Runes tab draws down to y %.0f of 864, no scroller" % foot)
 	print("    Close at %s on the worst case too" % str(cr))
 	close.emit_signal("pressed")
 	await Gate.frames(self, 2)

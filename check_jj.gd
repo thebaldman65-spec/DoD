@@ -653,7 +653,7 @@ func _s4_the_bar(s: Node) -> void:
 			stack = pr if not seen else stack.merge(pr)
 			seen = true
 	ok(seen and row_top >= log_foot and row_foot <= stack.position.y, "§4: the pool's row (y %.0f to %.0f) runs into the combat log (foot %.0f) or the warband's stack (top %.0f)" % [row_top, row_foot, log_foot, stack.position.y])
-	ok(col.position.x >= stack.end.x and col.end.x <= 1280.0, "§4: the pool's column (x %.0f to %.0f) does not stand right of the warband's plates (their edge %.0f)" % [col.position.x, col.end.x, stack.end.x])
+	ok(col.position.x >= stack.end.x and col.end.x <= 1536.0, "§4: the pool's column (x %.0f to %.0f) does not stand right of the warband's plates (their edge %.0f)" % [col.position.x, col.end.x, stack.end.x])
 	ok(col.position.y <= stack.position.y + 0.5 and col.end.y >= stack.end.y - 0.5 and col.size.x >= 16.0,
 		"§4: the pool's column %s does not run the stack's height %s, or is thinner than 16 px" % [col, stack])
 	ok(absf(fill.end.y - track.end.y) < 0.6 and absf(fill.size.y - track.size.y * 87.0 / cap) < 0.6,

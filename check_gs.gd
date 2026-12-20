@@ -930,7 +930,7 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	var spill_pouch: Array = []
 	var cut_pouch := 0
 	for e2 in fit["pouch"]:
-		if int(e2[1]) > 720:
+		if int(e2[1]) > 864:
 			over_pouch += 1
 		if int(e2[1]) > int(worst_pouch[1]):
 			worst_pouch = e2
@@ -943,10 +943,10 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		worst_offer = maxi(worst_offer, int(e3[1]))
 	print("    FIT — the Peddler: %d of 24 rune panels outgrow their 130 px row (the tallest %s, %d px, %d over)" % [
 		over_shop, worst_shop[0], worst_shop[1], int(worst_shop[1]) - 130])
-	print("    FIT — the hero window's Runes tab, one engine worn: %d of 24 tiles run past the 720 px screen (the lowest %s, bottom %d, %d over); %d of 24 draw their words past their tile%s; %d of 24 rules cut to the tile, read whole on hover" % [
-		over_pouch, worst_pouch[0], worst_pouch[1], int(worst_pouch[1]) - 720, spill_pouch.size(),
+	print("    FIT — the hero window's Runes tab, one engine worn: %d of 24 tiles run past the 864-unit screen (the lowest %s, bottom %d, %d over); %d of 24 draw their words past their tile%s; %d of 24 rules cut to the tile, read whole on hover" % [
+		over_pouch, worst_pouch[0], worst_pouch[1], int(worst_pouch[1]) - 864, spill_pouch.size(),
 		"" if spill_pouch.is_empty() else " (%s)" % ", ".join(PackedStringArray(spill_pouch)), cut_pouch])
-	print("    FIT — an offer of three on the picks screen: the lowest card ends at %d of 720" % worst_offer)
+	print("    FIT — an offer of three on the picks screen: the lowest card ends at %d of 864" % worst_offer)
 	ok(fit["shop"].size() == 24 and fit["pouch"].size() == 24 and fit["offer"].size() == 8,
 		"§4: the fit was measured on %d / %d / %d surfaces" % [fit["shop"].size(), fit["pouch"].size(), fit["offer"].size()])
 

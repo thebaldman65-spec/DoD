@@ -1005,7 +1005,7 @@ func _s2e_the_fit() -> void:
 	var mp := await _to_map()
 	var hd: Node = Gate.hero_draft(mp)
 	# BATCH LJ §1 — THE SCREEN IS ROWS AND NOTHING ON IT SCROLLS: the two rows (the looter's draft and his cache) and
-	# every card, action and the detail box inside 1,280 × 720 and above Done; no scroller anywhere on it.
+	# every card, action and the detail box inside 1,536 × 864 and above Done; no scroller anywhere on it.
 	var parts: Array = []
 	var scrollers := 0
 	var stack: Array = [hd]
@@ -1025,7 +1025,7 @@ func _s2e_the_fit() -> void:
 	var outside: Array = []
 	for p in parts:
 		var r: Rect2 = (p as Control).get_global_rect()
-		if r.position.x < 0 or r.end.x > 1280 or r.position.y < 0 or r.end.y > floor_y:
+		if r.position.x < 0 or r.end.x > 1536 or r.position.y < 0 or r.end.y > floor_y:
 			outside.append(String(p.get_meta("pick_row", p.get_meta("pick_tile", "detail"))))
 	var row_n: int = parts.filter(func(p): return p.has_meta("pick_row")).size()
 	print("    CHECKED %d of the screen's rows, cards and detail box against the screen and Done's top (%.0f)" % [parts.size(), floor_y])
@@ -1069,7 +1069,7 @@ func _window(mp: Node) -> Node:
 	return w if w != null and w.has_meta("hero_window") else null
 
 
-# What the Runes tab lays: its tiles and empty slots (each inside 1,280 × 720 or not), the held cards on the page (each
+# What the Runes tab lays: its tiles and empty slots (each inside 1,536 × 864 or not), the held cards on the page (each
 # carries a Drop), its scrollers, and its pager (the buttons bound to `_hw_held_turn`, and the marker's words).
 func _tab_read(w: Node) -> Dictionary:
 	var out := {"cards": 0, "outside": 0, "held": 0, "scrollers": 0, "pager": 0, "marker": ""}
@@ -1083,7 +1083,7 @@ func _tab_read(w: Node) -> Dictionary:
 		if cur.has_meta("hero_tile") or cur.has_meta("hero_slot_empty"):
 			out["cards"] = int(out["cards"]) + 1
 			var r: Rect2 = (cur as Control).get_global_rect()
-			if r.position.x < 0 or r.position.y < 0 or r.end.x > 1280 or r.end.y > 720:
+			if r.position.x < 0 or r.position.y < 0 or r.end.x > 1536 or r.end.y > 864:
 				out["outside"] = int(out["outside"]) + 1
 		if cur is Button and (cur as Button).has_meta("held_drop"):
 			out["held"] = int(out["held"]) + 1

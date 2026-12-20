@@ -320,7 +320,7 @@ func _s1_cards(b: Node) -> void:
 	await Gate.frames(self, 3)
 	var lr := list.get_global_rect()
 	var bx := (ab_btn as Control).global_position.x
-	var want_x := clampf(bx, _num(b, "LIST_EDGE"), 1280.0 - _num(b, "LIST_EDGE") - lr.size.x)
+	var want_x := clampf(bx, _num(b, "LIST_EDGE"), 1536.0 - _num(b, "LIST_EDGE") - lr.size.x)
 	print("    the list %s, its button at x %.0f, the bar's top %.0f" % [lr, bx, _bar_top(b)])
 	ok(list.visible and absf(lr.end.y - (_bar_top(b) - _num(b, "LIST_GAP"))) <= 1.0 and absf(lr.position.x - want_x) <= 1.0
 		and lr.position.y >= 0.0 and (ab_btn as Button).button_pressed,
@@ -369,7 +369,7 @@ func _s1b_detail(b: Node, bar: Array) -> void:
 	var words := _labels(d)
 	ok(d.visible and words.has(String(t.get_meta("card_name", ""))) and words.has(String(t.get_meta("card_text", ""))),
 		"§1b: pointing at %s did not read its name and whole text in the detail box" % t.get_meta("card_name", ""))
-	ok(dr.position.y >= 0.0 and dr.position.x >= 0.0 and dr.end.x <= 1280.0 and dr.end.y <= br.position.y
+	ok(dr.position.y >= 0.0 and dr.position.x >= 0.0 and dr.end.x <= 1536.0 and dr.end.y <= br.position.y
 		and not dr.intersects(lr) and not dr.intersects(br),
 		"§1b: the detail box %s does not stand beside the list %s, above the bar %s, inside the screen" % [dr, lr, br])
 	var body = b.get("_card_detail_body")
@@ -391,7 +391,7 @@ func _s1b_detail(b: Node, bar: Array) -> void:
 	await process_frame
 	# The button read is the bar's one with words standing farthest from where a box centred on the screen would: the basic
 	# stood 1 px from it, and K18's centred box passed (LM). The gap is part of the check: under 8 px it could not tell.
-	var mid := (1280.0 - _num(b, "DETAIL_TEXT_W") - 2.0 * _num(b, "DETAIL_PAD")) / 2.0
+	var mid := (1536.0 - _num(b, "DETAIL_TEXT_W") - 2.0 * _num(b, "DETAIL_PAD")) / 2.0
 	var b0: Button = bar[0]
 	for c in bar:
 		if String((c as Button).get_meta("card_text", "")) != "" and absf((c as Control).global_position.x - mid) > absf(b0.global_position.x - mid):
@@ -399,7 +399,7 @@ func _s1b_detail(b: Node, bar: Array) -> void:
 	b0.mouse_entered.emit()
 	await process_frame
 	var dr0 := d.get_global_rect()
-	var want0 := clampf(b0.global_position.x, _num(b, "LIST_EDGE"), 1280.0 - _num(b, "LIST_EDGE") - dr0.size.x)
+	var want0 := clampf(b0.global_position.x, _num(b, "LIST_EDGE"), 1536.0 - _num(b, "LIST_EDGE") - dr0.size.x)
 	print("    the bar's %s pointed at with no list open: the box %s, the button at x %.0f, a centred box's x %.0f" % [
 		b0.text, dr0, b0.global_position.x, mid])
 	ok(not list.visible and d.visible and _labels(d).has(String(b0.get_meta("card_text", "")))
@@ -523,7 +523,7 @@ func _s2_pickers(b: Node) -> void:
 		var r := p.get_global_rect()
 		var anchor = b.get(String(o[3]))
 		var ax: float = (anchor as Control).global_position.x if anchor is Control and is_instance_valid(anchor) else -1.0
-		var want_x := clampf(ax, _num(b, "LIST_EDGE"), 1280.0 - _num(b, "LIST_EDGE") - r.size.x)
+		var want_x := clampf(ax, _num(b, "LIST_EDGE"), 1536.0 - _num(b, "LIST_EDGE") - r.size.x)
 		var stands := ax >= 0.0 and absf(r.position.x - want_x) <= 1.0 and absf(r.end.y - (_bar_top(b) - _num(b, "LIST_GAP"))) <= 1.0
 		if stands:
 			places.append(String(o[3]))
