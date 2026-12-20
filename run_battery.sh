@@ -443,6 +443,20 @@ else
       exit 1
     fi
     rm -rf "$OUT/lane$k"; mkdir -p "$OUT/lane$k"
+    # EACH LANE'S USER FOLDER IS CLEARED, SAVES AND ALL, BEFORE IT RUNS ANYTHING (the designer's, 20 Dec). The lane
+    # copy is rebuilt every run, but its `user://` is keyed by the fixed name and outlived it: a harness save left by
+    # one branch's build (a newer save version) made every save-loading gate on an older branch refuse it (8 reds
+    # on feat/minigames, 19 Dec). The folder is cleared only under the exact lane name, never another; Godot
+    # makes it again on the first launch. The one-lane run above is the live project and is never cleared here.
+    lane_user="$HOME/Library/Application Support/Godot/app_userdata/DoD battery lane $k"
+    [[ $OSTYPE != darwin* ]] && lane_user="${XDG_DATA_HOME:-$HOME/.local/share}/godot/app_userdata/DoD battery lane $k"
+    if [[ ${lane_user:t} == "DoD battery lane $k" && -d "$lane_user" ]]; then
+      rm -rf "$lane_user"
+      if [[ -e "$lane_user" ]]; then
+        echo "REFUSING: lane $k's user folder could not be cleared ($lane_user)."
+        exit 1
+      fi
+    fi
   done
 
   # The queue, longest first.

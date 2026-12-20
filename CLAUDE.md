@@ -53,7 +53,7 @@ phrase `RULED, NOT BUILT`; the batch that builds it removes the marker. `docs/ma
     `TIER:` line that a quick run does not certify the tree. Names instead of a tier run exactly those
     targets: `./run_battery.sh bo check_hx` (a suite by its code, a gate by its name).
   - **Lanes.** `--lanes 3` splits a run across three lane copies at once (`DoD battery lane 1`–`3`, rebuilt
-    each run under `/tmp/dod_battery_lanes`), longest target first; the logs are merged into
+    each run under `/tmp/dod_battery_lanes`, their user folders cleared first, saves included), longest target first; the logs are merged into
     `DOD_BATTERY_OUT` and `check_de` reads the merge. A full run takes about 84 min in one lane and about
     30 in three. One lane-run battery at a time per machine: the lane names are fixed, and a lock refuses a
     second.
