@@ -1,6 +1,6 @@
 # THE ICE-LOCKED CARAVAN (feat/event-caravan): the Frozen Plains' puzzle event, built on the event engine from
 # `data/events.json` (design: `DoD/design/event-designs.md`, Event 5), and the four engine features it needed — the deal,
-# `effects_if` / `requires_if`, `hide_unmet`, the `core_rune` and `class_among_heroes` conditions, and `mana_pct {of: current}`.
+# `effects_if` / `requires_if`, `hide_unmet`, the core rune and class conditions (the Ash Market's `core_worn` and `class_present`, which the caravan reads), and `mana_pct {of: current}`.
 #
 # What this gate asserts, section by section:
 #

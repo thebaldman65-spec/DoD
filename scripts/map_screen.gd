@@ -109,6 +109,8 @@ const PICKER_ID_BASE := 100
 const FIGHT_MODS_PANEL := preload("res://scripts/fight_mods_panel.gd")
 # feat/event-caravan — the event the Test a node menu starts directly (id 27).
 const CARAVAN_EVENT := "ice_locked_caravan"
+# THE ASH MARKET — the market's rules, for the debug door that deals it (`_summon_market`).
+const EventAuction := preload("res://scripts/event_auction.gd")
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -431,6 +433,9 @@ func _draw_header() -> void:
 		summon.add_item("Mini-boss", 26)
 		# feat/event-caravan — the Ice-Locked Caravan straight away, wherever the party stands.
 		summon.add_item("The Ice-Locked Caravan", 27)
+		# THE ASH MARKET — straight into the market, with the covered lot dealt or rolled as a run rolls it.
+		summon.add_item("The Ash Market", 28)
+		summon.add_item("The Ash Market (covered lot)", 29)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -4591,6 +4596,10 @@ func _on_burger(id: int) -> void:
 			_summon("miniboss")
 		27:
 			_summon_event(CARAVAN_EVENT)
+		28:
+			_summon_market(-1)
+		29:
+			_summon_market(1)
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4635,6 +4644,10 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: Mini-boss"
 		27:
 			return "Test a node: event %s" % String(Events.config(CARAVAN_EVENT).get("title", CARAVAN_EVENT))
+		28:
+			return "Test a node: The Ash Market"
+		29:
+			return "Test a node: The Ash Market (covered lot)"
 	if id >= PICKER_ID_BASE:
 		var ids := _event_picker_ids()
 		var pick := id - PICKER_ID_BASE
@@ -4806,6 +4819,15 @@ func _summon_event(id: String) -> void:
 	Run.debug_summon = true
 	Run.pending_event = id
 	get_tree().change_scene_to_file("res://scenes/event.tscn")
+
+
+# THE ASH MARKET — the market summoned in place, as the picker summons an event, dealt fresh: `covered` 1 deals the covered
+# lot, -1 rolls it as a run does (1 market in 3).
+func _summon_market(covered: int) -> void:
+	Run.event_state = {}
+	Run.pending_event = "ash_market"
+	EventAuction.state(Run, "ash_market", covered)
+	_summon_event("ash_market")
 
 
 # The hover card for a combat slot: theme, lineup, and the warband's damage

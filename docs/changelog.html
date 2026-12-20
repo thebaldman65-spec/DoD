@@ -16,6 +16,14 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; One pair of core-rune and class conditions (feat/event-ash-market, merged after feat/event-caravan)</h2>
+<p>The Ice-Locked Caravan and the Ash Market each built a "hero wears a core rune" and a "class among the heroes" condition.
+One pair remains, the Ash Market's: <code>core_worn</code> (names core runes by engine, so it reaches any engine) and
+<code>class_present</code>, each taking a requirement's <code>reason</code> when it has one. The caravan now reads them
+(Permafrost, Overburn, Trapper for its Cryomancer, Pyromancer and Survivalist), and its own <code>core_rune</code> and
+<code>class_among_heroes</code> are gone. Nothing a player sees changed: the strongbox still says <i>Needs a Warrior among the
+heroes.</i> without a Warrior, and the storm's sentence once one is there. Both events stay in <code>data/events.json</code>.</p>
+
 <h2>2026-12-20 &mdash; A duel quit mid-fight is lost (feat/minigames)</h2>
 <p><b>The designer's ruling.</b> Once a hero is sent into a duel, quitting the game counts as losing it: on resume the
 hero is left at 1 health with a Lasting Wound and the event goes to its loss page, which says the duel was left. A quit at
@@ -63,6 +71,25 @@ a Warrior can break free (2) for a relic; the Cryomancer's thin crate (chips for
 <li><b>Debug:</b> the map's Test a node menu has <i>The Ice-Locked Caravan</i>, which starts it wherever the heroes stand.</li>
 <li>New gate <code>check_event_caravan</code>; <code>check_event_engine</code> §1 reads only events not built on the engine;
 <code>test_batch_bk</code> §4 reads an event of pages by its pages.</li>
+</ul>
+
+<h2>2026-12-19 &mdash; The Ash Market (feat/event-ash-market)</h2>
+<ul>
+<li><b>A new event in the Scarlands, the Ash Market</b> (Event 6 of the event designs): a sealed-bid market for three lots
+&mdash; a bundle of two consumables, a rune pick, a relic &mdash; against three rival crews whose rules never change (the
+Ash Widow bids her whole purse on a relic, the Cinder Brothers 50 on every lot, Old Scratch everything on the cheapest lot).
+Only the winning bid is announced; a tie goes to the rival. One market in three the first lot is a covered lot (scrap worth
+20 gold, consumables or a second relic). An Ambusher core spies on a crew's purse, an Arcanist core appraises the covered
+lot, a Warrior stares a crew out of one lot, and an Arbiter core wins ties.</li>
+<li>The event screen draws a market on a wider panel: the three crews with their purse words, the lot up, a sealed-bid box
+(type a figure, or step it by 1 or 10; <i>Seal the bid</i> or <i>Bid nothing</i>), the readings, and the results so far.</li>
+<li>Event data can now say <code>auction</code> (the market), the verb <code>rune_pick</code>, and the conditions
+<code>core_worn</code> and <code>class_present</code>. The market rides the save with the event (v19, unchanged).</li>
+<li>Debug: the map's <i>Test a node</i> menu opens <i>The Ash Market</i> directly, or <i>The Ash Market (covered lot)</i>
+with the covered lot dealt.</li>
+<li>A new gate, <code>check_ash_market</code>, holds it: the design's numbers, the deal over 3000 markets, each rival's rule
+lot by lot, the sale (ties, the Arbiter, clamped bids, unsold lots, what each lot pays), the readings, the screen, the save
+and the bot. <code>test_batch_bk</code> counts a market's lots as its conversions, and <code>check_gp</code>'s whole run takes a market's walk-away (its first button is a bid nudge).</li>
 </ul>
 
 <h2>2026-12-19 &mdash; Polish after the move to 1080 (fix/1080p-polish)</h2>
