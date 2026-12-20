@@ -24,7 +24,11 @@
 # event goes to `win_step`, `lose_step` or `decline_step` ("" or absent ends it), and the result is kept in the event's
 # state under `duel_result` ({outcome, champion, hero}). A random champion is drawn once, when the duel opens, and kept.
 # A duel quit before it ends is not saved: it opens again from the hero pick, as a quit fight restarts.
-class_name MiniGames
+# Reached by `preload`, not a global class name: a game launched without the editor reads a class list cached
+# before this script existed.
+
+const Duel := preload("res://scripts/duel.gd")
+const PressBar := preload("res://scripts/press_bar.gd")
 
 
 static func _st(run: Node) -> Dictionary:

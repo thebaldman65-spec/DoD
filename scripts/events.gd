@@ -93,6 +93,9 @@
 # CONDITIONS: track_min {key: n} · track_max {key: n} — the run's tracking (`FightMods.TRACK_KEYS`); `reason` greys them too.
 class_name Events
 
+# THE MINI-GAMES' glue (feat/minigames), reached by preload.
+const MiniGames := preload("res://scripts/minigames.gd")
+
 const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",

@@ -7,7 +7,8 @@
 #
 # One sweep at a time: `sweep(profile)` starts the needle at the left end; a press (Space, Enter or a click on the bar,
 # or `press()` from code) grades where the needle stands and emits `graded(grade)`. A gate can call `press_at(pos)`.
-class_name PressBar
+# Reached by `preload`, not a global class name: a game launched without the editor reads a class list cached
+# before this script existed.
 extends Control
 
 signal graded(grade: String)

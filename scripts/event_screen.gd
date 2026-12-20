@@ -14,14 +14,18 @@
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
+# THE MINI-GAMES, reached by preload (no global class names).
+const MiniGames := preload("res://scripts/minigames.gd")
+const PressBar := preload("res://scripts/press_bar.gd")
+const DuelScreen := preload("res://scripts/duel_screen.gd")
 
 var _resolved := false
 var _outcome_shown := false
 # THE MINI-GAMES — the press bar on the page while a sequence runs, and the duel screen while a duel runs.
-var _bar: PressBar = null
+var _bar: Control = null
 var _press_btn: Button = null
 var _stop_btn: Button = null
-var _duel: DuelScreen = null
+var _duel: Control = null
 
 
 func _ready() -> void:

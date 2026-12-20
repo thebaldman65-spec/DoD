@@ -5,8 +5,12 @@
 # health bars, the hero's Stamina, the five moves with their cost and effect — keys 1 to 5 — and what the last turn
 # did), and THE END (who won, and Continue). The rules are `Duel`'s; this screen only draws them and takes the moves.
 # `finished` carries the result `MiniGames.duel_finish` writes: {outcome, hero, hp}.
-class_name DuelScreen
+# Reached by `preload`, not a global class name: a game launched without the editor reads a class list cached
+# before this script existed.
 extends Control
+
+const Duel := preload("res://scripts/duel.gd")
+const MiniGames := preload("res://scripts/minigames.gd")
 
 signal finished(result: Dictionary)
 

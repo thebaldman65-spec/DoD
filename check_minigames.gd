@@ -39,6 +39,8 @@ const SEATS := ["warrior", "mage", "cleric", "hunter"]
 const ENG4 := ["bloodrage", "overburn", "mercy", "pack"]
 const FORGE := "test_forge_demo"
 const CAIRN := "test_duel_demo"
+const Duel := preload("res://scripts/duel.gd")
+const MiniGames := preload("res://scripts/minigames.gd")
 const SCRATCH_PROFILE := "user://minigames_profile.json"
 const SCRATCH_RELICS := "user://minigames_relics.json"
 

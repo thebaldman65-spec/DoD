@@ -25,7 +25,8 @@
 # THE HERO's HEALTH IS COUNTED IN THE HERO's OWN POINTS, and a champion's blows are a share of the hero's maximum
 # health, so the duel is the same duel for every hero (the design's "identical for every hero") and the solver, run on
 # a maximum of 100, is exact for any hero: every number scales together.
-class_name Duel
+# Reached by `preload`, not a global class name: a game launched without the editor reads a class list cached
+# before this script existed.
 
 const DATA_PATH := "res://data/duel.json"
 const MOVES := ["strike", "guard", "parry", "break", "steady"]
