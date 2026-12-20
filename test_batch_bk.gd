@@ -497,6 +497,9 @@ func _section_events() -> void:
 			if choice.get("effects", []).is_empty() and String(choice.get("next", "")) == "":
 				# A free option with no requirement: that is the decline.
 				decline = decline or not choice.has("requires")
+		# THE ASH MARKET (feat/event-ash-market) — a market's conversions are its lots, each gold for goods at a sealed bid;
+		# its one choice is the walk-away.
+		conversions += (cfg.get("auction", {}).get("lots", []) as Array).size()
 		ok(conversions >= 2, "§4: %s offers 2-3 conversions (%d)" % [id2, conversions])
 		ok(decline, "§4: %s can always be declined" % id2)
 

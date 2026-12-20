@@ -40,7 +40,9 @@ OPAQUE = {GOLD: "a small crate, heavy for its size",
 LEVEL = {2: ("clear", CLEAR), 1: ("frosted", FROSTED), 0: ("opaque", OPAQUE)}
 LEVEL_WORDS = {2: "Through clear ice", 1: "Through frosted ice", 0: "Through opaque ice"}
 
-CRYO, PYRO, SURV = ["cryomancer"], ["pyromancer"], ["mystic"]
+# The core runes the caravan reads, by engine id (the `core_worn` condition, shared with the Ash Market): the Cryomancer's
+# Permafrost, the Pyromancer's Overburn, the Survivalist's Trapper.
+CRYO, PYRO, SURV = ["permafrost"], ["overburn"], ["trapper"]
 
 
 def k(i): return "crate%d_holds" % i
@@ -62,7 +64,7 @@ def both(*reqs):
     return out
 
 
-def thin(i): return both({"core_rune": CRYO}, eq("thin", i))
+def thin(i): return both({"core_worn": CRYO}, eq("thin", i))
 
 
 def grant(c):
@@ -146,11 +148,11 @@ def crate_step(i):
              "outcome": "The ice shatters.", "outcome_if": smash_out, "next": "yard"}
     inspect = {
         "label": "Inspect it (1 storm: the ice clears one level)",
-        "label_if": [{"requires": both({"core_rune": SURV}, eq("free_inspect", 0)),
+        "label_if": [{"requires": both({"core_worn": SURV}, eq("free_inspect", 0)),
                       "text": "Inspect it (free: the Survivalist reads the ice once)"}],
         "requires": {"counter_max": {v(i): 1}, "reason": "The ice over it is already clear."},
         "effects": [storm(1), {"effect": "counter", "name": v(i), "amount": 1}],
-        "effects_if": [{"requires": both({"core_rune": SURV}, eq("free_inspect", 0)),
+        "effects_if": [{"requires": both({"core_worn": SURV}, eq("free_inspect", 0)),
                         "value": [setc("free_inspect", 1), {"effect": "counter", "name": v(i), "amount": 1}]}],
         "outcome": "The heroes scrape and breathe on the ice until it clears.",
         "next": "crate%d" % i,
@@ -158,7 +160,7 @@ def crate_step(i):
     thaw = {
         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
         "hide_unmet": True,
-        "requires": both({"core_rune": PYRO}, eq("thaw_used", 0)),
+        "requires": both({"core_worn": PYRO}, eq("thaw_used", 0)),
         "effects": [storm(1), setc("thaw_used", 1), setc(s(i), 1)],
         "effects_if": [{"requires": eq(k(i), c), "value": [storm(1), setc("thaw_used", 1), setc(s(i), 1)] + grant(c)}
                        for c in CONTENTS],
@@ -180,10 +182,14 @@ def yard():
     choices.append({
         "label": "Break the caravan master's strongbox free (2 storm; a Warrior's work)",
         "label_if": [{"requires": eq("strongbox", 1), "text": "The caravan master's strongbox — broken open"}],
-        "requires": {"class_among_heroes": ["warrior"], "counter_min": {"storm": 2},
-                     "reason": "The blizzard is too close to break it free."},
+        # A Warrior first, in its own sentence: `class_present` takes the requirement's `reason` when it has one, so the
+        # storm's reason is laid only once a Warrior is among the heroes.
+        "requires": {"class_present": ["warrior"]},
         "requires_if": [{"requires": eq("strongbox", 1),
-                         "value": {"counter_max": {"strongbox": 0}, "reason": "It is already open."}}],
+                         "value": {"counter_max": {"strongbox": 0}, "reason": "It is already open."}},
+                        {"requires": {"class_present": ["warrior"]},
+                         "value": {"class_present": ["warrior"], "counter_min": {"storm": 2},
+                                   "reason": "The blizzard is too close to break it free."}}],
         "effects": [storm(2), setc("strongbox", 1), {"effect": "relic_grant"}],
         "outcome": "The Warrior wrenches the strongbox out of the ice and breaks its lock. Inside: a relic.",
         "next": "yard",

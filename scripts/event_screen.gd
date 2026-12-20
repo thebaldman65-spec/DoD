@@ -11,6 +11,8 @@
 # THE MINI-GAMES (feat/minigames): a `press_sequence` puts the press bar on the page in place of the choices — a press
 # button and a stop button between presses, the grades so far under the bar — and a `duel` opens the duel screen over
 # the page. Each goes on to the page its result names (`scripts/minigames.gd`).
+# THE ASH MARKET (feat/event-ash-market): an event with an `auction` block draws its market (`scripts/auction_panel.gd`) above its
+# choices on a wider panel; the market's last sale ends the event through `_go_on`, as a choice with no `next` does.
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
@@ -18,6 +20,8 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 const MiniGames := preload("res://scripts/minigames.gd")
 const PressBar := preload("res://scripts/press_bar.gd")
 const DuelScreen := preload("res://scripts/duel_screen.gd")
+const EventAuction := preload("res://scripts/event_auction.gd")
+const AuctionPanel := preload("res://scripts/auction_panel.gd")
 
 var _resolved := false
 var _outcome_shown := false
@@ -79,9 +83,13 @@ func _draw_screen() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(title)
 
+	var market: bool = EventAuction.is_auction(Run.pending_event) and not st.has("choose")
 	var panel := PanelContainer.new()
 	panel.position = Vector2(408, 168)
 	panel.custom_minimum_size = Vector2(720, 0)
+	if market:
+		panel.position = Vector2(168, 150)
+		panel.custom_minimum_size = Vector2(1200, 0)
 	add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
@@ -122,7 +130,8 @@ func _draw_screen() -> void:
 	# BATCH LC — THE DECAY GROWS THIS ROAD's COSTS, said once above the choices; each choice below is drawn as the Decay
 	# makes it (`Events.choice_now`), its figure, its requirement and its greyed reason the grown ones.
 	var mult: float = Run.decay_event_mult()
-	if mult > 1.0:
+	# THE ASH MARKET — a bid is the heroes' own figure, paid exactly as bid (the design), so the Decay grows nothing here.
+	if mult > 1.0 and not market:
 		var dk := Label.new()
 		dk.text = "The Decay presses on this road (mark %d): every gold cost and all damage here is %d%% greater." % [
 			Run.decay_mark(), int(round((mult - 1.0) * 100.0))]
@@ -139,6 +148,11 @@ func _draw_screen() -> void:
 	var playing: bool = st.has("choose") or st.has("press") or st.has("duel")
 	if st.has("press"):
 		_draw_press(vbox)
+	if market:
+		var auction: VBoxContainer = AuctionPanel.new()
+		vbox.add_child(auction.call("setup", Run.pending_event))
+		auction.connect("changed", _redraw)
+		auction.connect("finished", func(outcome: String, lines: Array): _go_on("", outcome, PackedStringArray(lines)))
 	for raw in ([] if playing else page.get("choices", [])):
 		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)

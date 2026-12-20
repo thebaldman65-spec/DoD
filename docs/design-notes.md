@@ -4,6 +4,14 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## One pair of core-rune and class conditions — 2026-12-20
+
+**Why the Ash Market's pair was kept.** Both events built the same two conditions. The Ash Market's names a core rune by its
+engine, so it can name any engine, a spine or a rule engine as well as a spec's; the caravan's named a spec and looked up its
+engine, which only reaches spec engines. The Ash Market's also takes a requirement's `reason`. The caravan's strongbox
+combines its Warrior condition with a storm count and a storm sentence, so it asks for the Warrior first and lays the storm
+requirement through `requires_if` once one is there, which keeps its two sentences apart.
+
 ## A duel quit mid-fight is lost (feat/minigames) — 2026-12-20
 
 **Why a quit counts as a loss.** The designer's ruling. The duel shows its whole pattern before a hero is sent, so a
@@ -72,6 +80,25 @@ puzzle is what to trust. The clue stays honest at every level.
 
 **Why the field kit is used on the spot.** There is no field-kit item to carry; the kit treats one lasting wound when the
 crate is freed (the treatment door every event uses). The Silt Crown that blocks it does not exist yet.
+
+## The Ash Market — 2026-12-19
+
+**Why the market is a block of data with a small rules file, not pages of choices.** A sealed bid is a number the player
+types, and three rivals bidding by rule against a hidden purse is arithmetic no fixed choice can say. So the event keeps the
+engine's shape (one page, a walk-away choice) and adds one field, `auction`, which holds every figure and word the designer
+would tune: the rivals, their purses and purse words, which rule each follows, the lots, the covered lot's chance and
+contents, and which hero or core each reading needs. The code holds only the three rules, the deal and the sale, in its own
+file (`scripts/event_auction.gd`), so a later market can be authored in JSON with the same three rules.
+
+**Why the event is in `events.json` and not a file of its own.** The engine reads two files, the authored events and the
+test events; it has no per-event file. Adding a third door for one event would have been code for a convenience, and the
+draw, the chronicle and every gate already walk `events.json`.
+
+**Why the bot leaves.** The sim's bot takes the first open choice, and the market's one choice is the walk-away. Teaching
+the bot to bid would be a bidding policy, which is a balance question, and balance is parked.
+
+**Why the Decay does not grow a bid.** The design says the winner pays exactly what it bid. The Decay grows the costs an
+event sets; a bid is a figure the player sets.
 
 ## Polish after the move to 1080 — 2026-12-19
 

@@ -868,7 +868,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 1, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 1, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: a purse of gold (+40 gold) (thin ice)"
                             },
@@ -876,7 +876,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 2, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 2, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: 2 Health Potions (thin ice)"
                             },
@@ -884,7 +884,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 3, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 3, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: 2 Mana Potions (thin ice)"
                             },
@@ -892,7 +892,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 4, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 4, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: 2 Bombs (thin ice)"
                             },
@@ -900,7 +900,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: a field kit (treats one Lasting Wound) (thin ice)"
                             },
@@ -908,7 +908,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 6, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 6, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: a rune (thin ice)"
                             },
@@ -916,7 +916,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 1, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 1, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: the glint of coin (thin ice)"
                             },
@@ -924,7 +924,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 2, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 2, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -932,7 +932,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 3, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 3, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -940,7 +940,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 4, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 4, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: something heavy and round, packed in straw (thin ice)"
                             },
@@ -948,7 +948,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 5, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 5, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: rolled cloth and small tools (thin ice)"
                             },
@@ -956,7 +956,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 1, "crate1_holds": 6, "thin": 1},
                                     "counter_max": {"crate1_clarity": 1, "crate1_holds": 6, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — frosted: a carved stone with a faint light in it (thin ice)"
                             },
@@ -964,7 +964,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 1, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 1, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -972,7 +972,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 2, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 2, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a long crate, light (thin ice)"
                             },
@@ -980,7 +980,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 3, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 3, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a long crate, light (thin ice)"
                             },
@@ -988,7 +988,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 4, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 4, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -996,7 +996,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 5, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 5, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a flat crate, light (thin ice)"
                             },
@@ -1004,7 +1004,7 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 0, "crate1_holds": 6, "thin": 1},
                                     "counter_max": {"crate1_clarity": 0, "crate1_holds": 6, "thin": 1},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — opaque: a small crate, almost weightless (thin ice)"
                             },
@@ -1098,7 +1098,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 1, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 1, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: a purse of gold (+40 gold) (thin ice)"
                             },
@@ -1106,7 +1106,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 2, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 2, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: 2 Health Potions (thin ice)"
                             },
@@ -1114,7 +1114,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 3, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 3, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: 2 Mana Potions (thin ice)"
                             },
@@ -1122,7 +1122,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 4, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 4, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: 2 Bombs (thin ice)"
                             },
@@ -1130,7 +1130,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: a field kit (treats one Lasting Wound) (thin ice)"
                             },
@@ -1138,7 +1138,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 2, "crate2_holds": 6, "thin": 2},
                                     "counter_max": {"crate2_clarity": 2, "crate2_holds": 6, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: a rune (thin ice)"
                             },
@@ -1146,7 +1146,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 1, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 1, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: the glint of coin (thin ice)"
                             },
@@ -1154,7 +1154,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 2, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 2, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1162,7 +1162,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 3, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 3, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1170,7 +1170,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 4, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 4, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: something heavy and round, packed in straw (thin ice)"
                             },
@@ -1178,7 +1178,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 5, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 5, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: rolled cloth and small tools (thin ice)"
                             },
@@ -1186,7 +1186,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 1, "crate2_holds": 6, "thin": 2},
                                     "counter_max": {"crate2_clarity": 1, "crate2_holds": 6, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — frosted: a carved stone with a faint light in it (thin ice)"
                             },
@@ -1194,7 +1194,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 1, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 1, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1202,7 +1202,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 2, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 2, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a long crate, light (thin ice)"
                             },
@@ -1210,7 +1210,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 3, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 3, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a long crate, light (thin ice)"
                             },
@@ -1218,7 +1218,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 4, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 4, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1226,7 +1226,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 5, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 5, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a flat crate, light (thin ice)"
                             },
@@ -1234,7 +1234,7 @@
                                 "requires": {
                                     "counter_min": {"crate2_clarity": 0, "crate2_holds": 6, "thin": 2},
                                     "counter_max": {"crate2_clarity": 0, "crate2_holds": 6, "thin": 2},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — opaque: a small crate, almost weightless (thin ice)"
                             },
@@ -1328,7 +1328,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 1, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 1, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: a purse of gold (+40 gold) (thin ice)"
                             },
@@ -1336,7 +1336,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 2, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 2, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: 2 Health Potions (thin ice)"
                             },
@@ -1344,7 +1344,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 3, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 3, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: 2 Mana Potions (thin ice)"
                             },
@@ -1352,7 +1352,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 4, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 4, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: 2 Bombs (thin ice)"
                             },
@@ -1360,7 +1360,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: a field kit (treats one Lasting Wound) (thin ice)"
                             },
@@ -1368,7 +1368,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 2, "crate3_holds": 6, "thin": 3},
                                     "counter_max": {"crate3_clarity": 2, "crate3_holds": 6, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: a rune (thin ice)"
                             },
@@ -1376,7 +1376,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 1, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 1, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: the glint of coin (thin ice)"
                             },
@@ -1384,7 +1384,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 2, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 2, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1392,7 +1392,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 3, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 3, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1400,7 +1400,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 4, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 4, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: something heavy and round, packed in straw (thin ice)"
                             },
@@ -1408,7 +1408,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 5, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 5, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: rolled cloth and small tools (thin ice)"
                             },
@@ -1416,7 +1416,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 1, "crate3_holds": 6, "thin": 3},
                                     "counter_max": {"crate3_clarity": 1, "crate3_holds": 6, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — frosted: a carved stone with a faint light in it (thin ice)"
                             },
@@ -1424,7 +1424,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 1, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 1, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1432,7 +1432,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 2, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 2, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a long crate, light (thin ice)"
                             },
@@ -1440,7 +1440,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 3, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 3, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a long crate, light (thin ice)"
                             },
@@ -1448,7 +1448,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 4, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 4, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1456,7 +1456,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 5, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 5, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a flat crate, light (thin ice)"
                             },
@@ -1464,7 +1464,7 @@
                                 "requires": {
                                     "counter_min": {"crate3_clarity": 0, "crate3_holds": 6, "thin": 3},
                                     "counter_max": {"crate3_clarity": 0, "crate3_holds": 6, "thin": 3},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — opaque: a small crate, almost weightless (thin ice)"
                             },
@@ -1558,7 +1558,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 1, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 1, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: a purse of gold (+40 gold) (thin ice)"
                             },
@@ -1566,7 +1566,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 2, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 2, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: 2 Health Potions (thin ice)"
                             },
@@ -1574,7 +1574,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 3, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 3, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: 2 Mana Potions (thin ice)"
                             },
@@ -1582,7 +1582,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 4, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 4, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: 2 Bombs (thin ice)"
                             },
@@ -1590,7 +1590,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: a field kit (treats one Lasting Wound) (thin ice)"
                             },
@@ -1598,7 +1598,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 2, "crate4_holds": 6, "thin": 4},
                                     "counter_max": {"crate4_clarity": 2, "crate4_holds": 6, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: a rune (thin ice)"
                             },
@@ -1606,7 +1606,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 1, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 1, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: the glint of coin (thin ice)"
                             },
@@ -1614,7 +1614,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 2, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 2, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1622,7 +1622,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 3, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 3, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1630,7 +1630,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 4, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 4, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: something heavy and round, packed in straw (thin ice)"
                             },
@@ -1638,7 +1638,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 5, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 5, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: rolled cloth and small tools (thin ice)"
                             },
@@ -1646,7 +1646,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 1, "crate4_holds": 6, "thin": 4},
                                     "counter_max": {"crate4_clarity": 1, "crate4_holds": 6, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — frosted: a carved stone with a faint light in it (thin ice)"
                             },
@@ -1654,7 +1654,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 1, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 1, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1662,7 +1662,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 2, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 2, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a long crate, light (thin ice)"
                             },
@@ -1670,7 +1670,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 3, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 3, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a long crate, light (thin ice)"
                             },
@@ -1678,7 +1678,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 4, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 4, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1686,7 +1686,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 5, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 5, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a flat crate, light (thin ice)"
                             },
@@ -1694,7 +1694,7 @@
                                 "requires": {
                                     "counter_min": {"crate4_clarity": 0, "crate4_holds": 6, "thin": 4},
                                     "counter_max": {"crate4_clarity": 0, "crate4_holds": 6, "thin": 4},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — opaque: a small crate, almost weightless (thin ice)"
                             },
@@ -1788,7 +1788,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 1, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 1, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: a purse of gold (+40 gold) (thin ice)"
                             },
@@ -1796,7 +1796,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 2, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 2, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: 2 Health Potions (thin ice)"
                             },
@@ -1804,7 +1804,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 3, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 3, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: 2 Mana Potions (thin ice)"
                             },
@@ -1812,7 +1812,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 4, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 4, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: 2 Bombs (thin ice)"
                             },
@@ -1820,7 +1820,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: a field kit (treats one Lasting Wound) (thin ice)"
                             },
@@ -1828,7 +1828,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 2, "crate5_holds": 6, "thin": 5},
                                     "counter_max": {"crate5_clarity": 2, "crate5_holds": 6, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: a rune (thin ice)"
                             },
@@ -1836,7 +1836,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 1, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 1, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: the glint of coin (thin ice)"
                             },
@@ -1844,7 +1844,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 2, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 2, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1852,7 +1852,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 3, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 3, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: glass vials packed in straw (thin ice)"
                             },
@@ -1860,7 +1860,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 4, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 4, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: something heavy and round, packed in straw (thin ice)"
                             },
@@ -1868,7 +1868,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 5, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 5, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: rolled cloth and small tools (thin ice)"
                             },
@@ -1876,7 +1876,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 1, "crate5_holds": 6, "thin": 5},
                                     "counter_max": {"crate5_clarity": 1, "crate5_holds": 6, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — frosted: a carved stone with a faint light in it (thin ice)"
                             },
@@ -1884,7 +1884,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 1, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 1, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1892,7 +1892,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 2, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 2, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a long crate, light (thin ice)"
                             },
@@ -1900,7 +1900,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 3, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 3, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a long crate, light (thin ice)"
                             },
@@ -1908,7 +1908,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 4, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 4, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a small crate, heavy for its size (thin ice)"
                             },
@@ -1916,7 +1916,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 5, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 5, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a flat crate, light (thin ice)"
                             },
@@ -1924,7 +1924,7 @@
                                 "requires": {
                                     "counter_min": {"crate5_clarity": 0, "crate5_holds": 6, "thin": 5},
                                     "counter_max": {"crate5_clarity": 0, "crate5_holds": 6, "thin": 5},
-                                    "core_rune": ["cryomancer"]
+                                    "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — opaque: a small crate, almost weightless (thin ice)"
                             },
@@ -2014,11 +2014,15 @@
                                 "text": "The caravan master's strongbox — broken open"
                             }
                         ],
-                        "requires": {"class_among_heroes": ["warrior"], "counter_min": {"storm": 2}, "reason": "The blizzard is too close to break it free."},
+                        "requires": {"class_present": ["warrior"]},
                         "requires_if": [
                             {
                                 "requires": {"counter_min": {"strongbox": 1}, "counter_max": {"strongbox": 1}},
                                 "value": {"counter_max": {"strongbox": 0}, "reason": "It is already open."}
+                            },
+                            {
+                                "requires": {"class_present": ["warrior"]},
+                                "value": {"class_present": ["warrior"], "counter_min": {"storm": 2}, "reason": "The blizzard is too close to break it free."}
                             }
                         ],
                         "effects": [
@@ -2049,7 +2053,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 1, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 1, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: A purse of gold (+40 gold).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2057,7 +2061,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 2, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 2, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: 2 Health Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2065,7 +2069,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 3, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 3, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: 2 Mana Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2073,7 +2077,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 4, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 4, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: 2 Bombs.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2081,7 +2085,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2089,7 +2093,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 6, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 6, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: A rune.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2097,7 +2101,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 1, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 1, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: The glint of coin.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2105,7 +2109,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 2, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 2, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2113,7 +2117,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 3, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 3, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2121,7 +2125,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 4, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 4, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: Something heavy and round, packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2129,7 +2133,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 5, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 5, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: Rolled cloth and small tools.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2137,7 +2141,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 1, "crate1_holds": 6, "thin": 1},
                             "counter_max": {"crate1_clarity": 1, "crate1_holds": 6, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through frosted ice: A carved stone with a faint light in it.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2145,7 +2149,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 1, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 1, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2153,7 +2157,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 2, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 2, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2161,7 +2165,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 3, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 3, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2169,7 +2173,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 4, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 4, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2177,7 +2181,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 5, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 5, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A flat crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2185,7 +2189,7 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 0, "crate1_holds": 6, "thin": 1},
                             "counter_max": {"crate1_clarity": 0, "crate1_holds": 6, "thin": 1},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through opaque ice: A small crate, almost weightless.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2267,17 +2271,17 @@
                         "label": "Chip it free carefully (2 storm)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 1}, "counter_max": {"thin": 1}},
+                                "requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 1}, "counter_max": {"thin": 1}},
                                 "text": "Chip it free carefully (1 storm: thin ice)"
                             }
                         ],
                         "requires": {"counter_min": {"storm": 2}, "reason": "The blizzard is too close to chip it carefully."},
-                        "requires_if": [{"requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 1}, "counter_max": {"thin": 1}}, "value": {}}],
+                        "requires_if": [{"requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 1}, "counter_max": {"thin": 1}}, "value": {}}],
                         "effects": [{"effect": "counter", "name": "storm", "amount": -2}, {"effect": "counter_set", "name": "crate1_state", "value": 1}],
                         "effects_if": [
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 1},
                                     "counter_max": {"thin": 1, "crate1_holds": 1}
                                 },
@@ -2289,7 +2293,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 2},
                                     "counter_max": {"thin": 1, "crate1_holds": 2}
                                 },
@@ -2301,7 +2305,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 3},
                                     "counter_max": {"thin": 1, "crate1_holds": 3}
                                 },
@@ -2313,7 +2317,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 4},
                                     "counter_max": {"thin": 1, "crate1_holds": 4}
                                 },
@@ -2325,7 +2329,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 5},
                                     "counter_max": {"thin": 1, "crate1_holds": 5}
                                 },
@@ -2337,7 +2341,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 1, "crate1_holds": 6},
                                     "counter_max": {"thin": 1, "crate1_holds": 6}
                                 },
@@ -2503,7 +2507,7 @@
                         "label": "Inspect it (1 storm: the ice clears one level)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "text": "Inspect it (free: the Survivalist reads the ice once)"
                             }
                         ],
@@ -2511,7 +2515,7 @@
                         "effects": [{"effect": "counter", "name": "storm", "amount": -1}, {"effect": "counter", "name": "crate1_clarity", "amount": 1}],
                         "effects_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "value": [
                                     {"effect": "counter_set", "name": "free_inspect", "value": 1},
                                     {"effect": "counter", "name": "crate1_clarity", "amount": 1}
@@ -2524,7 +2528,7 @@
                     {
                         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
                         "hide_unmet": true,
-                        "requires": {"core_rune": ["pyromancer"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
+                        "requires": {"core_worn": ["overburn"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
                         "effects": [
                             {"effect": "counter", "name": "storm", "amount": -1},
                             {"effect": "counter_set", "name": "thaw_used", "value": 1},
@@ -2625,7 +2629,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 1, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 1, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: A purse of gold (+40 gold).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2633,7 +2637,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 2, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 2, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: 2 Health Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2641,7 +2645,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 3, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 3, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: 2 Mana Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2649,7 +2653,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 4, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 4, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: 2 Bombs.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2657,7 +2661,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2665,7 +2669,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 6, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 6, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: A rune.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2673,7 +2677,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 1, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 1, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: The glint of coin.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2681,7 +2685,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 2, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 2, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2689,7 +2693,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 3, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 3, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2697,7 +2701,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 4, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 4, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: Something heavy and round, packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2705,7 +2709,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 5, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 5, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: Rolled cloth and small tools.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2713,7 +2717,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 1, "crate2_holds": 6, "thin": 2},
                             "counter_max": {"crate2_clarity": 1, "crate2_holds": 6, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through frosted ice: A carved stone with a faint light in it.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2721,7 +2725,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 1, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 1, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2729,7 +2733,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 2, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 2, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2737,7 +2741,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 3, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 3, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2745,7 +2749,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 4, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 4, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2753,7 +2757,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 5, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 5, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A flat crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2761,7 +2765,7 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 0, "crate2_holds": 6, "thin": 2},
                             "counter_max": {"crate2_clarity": 0, "crate2_holds": 6, "thin": 2},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through opaque ice: A small crate, almost weightless.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -2843,17 +2847,17 @@
                         "label": "Chip it free carefully (2 storm)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 2}, "counter_max": {"thin": 2}},
+                                "requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 2}, "counter_max": {"thin": 2}},
                                 "text": "Chip it free carefully (1 storm: thin ice)"
                             }
                         ],
                         "requires": {"counter_min": {"storm": 2}, "reason": "The blizzard is too close to chip it carefully."},
-                        "requires_if": [{"requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 2}, "counter_max": {"thin": 2}}, "value": {}}],
+                        "requires_if": [{"requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 2}, "counter_max": {"thin": 2}}, "value": {}}],
                         "effects": [{"effect": "counter", "name": "storm", "amount": -2}, {"effect": "counter_set", "name": "crate2_state", "value": 1}],
                         "effects_if": [
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 1},
                                     "counter_max": {"thin": 2, "crate2_holds": 1}
                                 },
@@ -2865,7 +2869,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 2},
                                     "counter_max": {"thin": 2, "crate2_holds": 2}
                                 },
@@ -2877,7 +2881,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 3},
                                     "counter_max": {"thin": 2, "crate2_holds": 3}
                                 },
@@ -2889,7 +2893,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 4},
                                     "counter_max": {"thin": 2, "crate2_holds": 4}
                                 },
@@ -2901,7 +2905,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 5},
                                     "counter_max": {"thin": 2, "crate2_holds": 5}
                                 },
@@ -2913,7 +2917,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 2, "crate2_holds": 6},
                                     "counter_max": {"thin": 2, "crate2_holds": 6}
                                 },
@@ -3079,7 +3083,7 @@
                         "label": "Inspect it (1 storm: the ice clears one level)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "text": "Inspect it (free: the Survivalist reads the ice once)"
                             }
                         ],
@@ -3087,7 +3091,7 @@
                         "effects": [{"effect": "counter", "name": "storm", "amount": -1}, {"effect": "counter", "name": "crate2_clarity", "amount": 1}],
                         "effects_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "value": [
                                     {"effect": "counter_set", "name": "free_inspect", "value": 1},
                                     {"effect": "counter", "name": "crate2_clarity", "amount": 1}
@@ -3100,7 +3104,7 @@
                     {
                         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
                         "hide_unmet": true,
-                        "requires": {"core_rune": ["pyromancer"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
+                        "requires": {"core_worn": ["overburn"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
                         "effects": [
                             {"effect": "counter", "name": "storm", "amount": -1},
                             {"effect": "counter_set", "name": "thaw_used", "value": 1},
@@ -3201,7 +3205,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 1, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 1, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: A purse of gold (+40 gold).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3209,7 +3213,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 2, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 2, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: 2 Health Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3217,7 +3221,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 3, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 3, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: 2 Mana Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3225,7 +3229,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 4, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 4, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: 2 Bombs.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3233,7 +3237,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3241,7 +3245,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 6, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 6, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: A rune.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3249,7 +3253,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 1, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 1, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: The glint of coin.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3257,7 +3261,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 2, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 2, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3265,7 +3269,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 3, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 3, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3273,7 +3277,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 4, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 4, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: Something heavy and round, packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3281,7 +3285,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 5, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 5, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: Rolled cloth and small tools.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3289,7 +3293,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 1, "crate3_holds": 6, "thin": 3},
                             "counter_max": {"crate3_clarity": 1, "crate3_holds": 6, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through frosted ice: A carved stone with a faint light in it.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3297,7 +3301,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 1, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 1, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3305,7 +3309,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 2, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 2, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3313,7 +3317,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 3, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 3, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3321,7 +3325,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 4, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 4, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3329,7 +3333,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 5, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 5, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A flat crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3337,7 +3341,7 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 0, "crate3_holds": 6, "thin": 3},
                             "counter_max": {"crate3_clarity": 0, "crate3_holds": 6, "thin": 3},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through opaque ice: A small crate, almost weightless.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3419,17 +3423,17 @@
                         "label": "Chip it free carefully (2 storm)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 3}, "counter_max": {"thin": 3}},
+                                "requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 3}, "counter_max": {"thin": 3}},
                                 "text": "Chip it free carefully (1 storm: thin ice)"
                             }
                         ],
                         "requires": {"counter_min": {"storm": 2}, "reason": "The blizzard is too close to chip it carefully."},
-                        "requires_if": [{"requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 3}, "counter_max": {"thin": 3}}, "value": {}}],
+                        "requires_if": [{"requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 3}, "counter_max": {"thin": 3}}, "value": {}}],
                         "effects": [{"effect": "counter", "name": "storm", "amount": -2}, {"effect": "counter_set", "name": "crate3_state", "value": 1}],
                         "effects_if": [
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 1},
                                     "counter_max": {"thin": 3, "crate3_holds": 1}
                                 },
@@ -3441,7 +3445,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 2},
                                     "counter_max": {"thin": 3, "crate3_holds": 2}
                                 },
@@ -3453,7 +3457,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 3},
                                     "counter_max": {"thin": 3, "crate3_holds": 3}
                                 },
@@ -3465,7 +3469,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 4},
                                     "counter_max": {"thin": 3, "crate3_holds": 4}
                                 },
@@ -3477,7 +3481,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 5},
                                     "counter_max": {"thin": 3, "crate3_holds": 5}
                                 },
@@ -3489,7 +3493,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 3, "crate3_holds": 6},
                                     "counter_max": {"thin": 3, "crate3_holds": 6}
                                 },
@@ -3655,7 +3659,7 @@
                         "label": "Inspect it (1 storm: the ice clears one level)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "text": "Inspect it (free: the Survivalist reads the ice once)"
                             }
                         ],
@@ -3663,7 +3667,7 @@
                         "effects": [{"effect": "counter", "name": "storm", "amount": -1}, {"effect": "counter", "name": "crate3_clarity", "amount": 1}],
                         "effects_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "value": [
                                     {"effect": "counter_set", "name": "free_inspect", "value": 1},
                                     {"effect": "counter", "name": "crate3_clarity", "amount": 1}
@@ -3676,7 +3680,7 @@
                     {
                         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
                         "hide_unmet": true,
-                        "requires": {"core_rune": ["pyromancer"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
+                        "requires": {"core_worn": ["overburn"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
                         "effects": [
                             {"effect": "counter", "name": "storm", "amount": -1},
                             {"effect": "counter_set", "name": "thaw_used", "value": 1},
@@ -3777,7 +3781,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 1, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 1, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: A purse of gold (+40 gold).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3785,7 +3789,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 2, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 2, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: 2 Health Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3793,7 +3797,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 3, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 3, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: 2 Mana Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3801,7 +3805,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 4, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 4, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: 2 Bombs.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3809,7 +3813,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3817,7 +3821,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 6, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 6, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: A rune.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3825,7 +3829,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 1, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 1, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: The glint of coin.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3833,7 +3837,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 2, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 2, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3841,7 +3845,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 3, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 3, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3849,7 +3853,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 4, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 4, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: Something heavy and round, packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3857,7 +3861,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 5, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 5, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: Rolled cloth and small tools.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3865,7 +3869,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 1, "crate4_holds": 6, "thin": 4},
                             "counter_max": {"crate4_clarity": 1, "crate4_holds": 6, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through frosted ice: A carved stone with a faint light in it.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3873,7 +3877,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 1, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 1, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3881,7 +3885,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 2, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 2, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3889,7 +3893,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 3, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 3, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3897,7 +3901,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 4, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 4, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3905,7 +3909,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 5, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 5, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A flat crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3913,7 +3917,7 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 0, "crate4_holds": 6, "thin": 4},
                             "counter_max": {"crate4_clarity": 0, "crate4_holds": 6, "thin": 4},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through opaque ice: A small crate, almost weightless.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -3995,17 +3999,17 @@
                         "label": "Chip it free carefully (2 storm)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 4}, "counter_max": {"thin": 4}},
+                                "requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 4}, "counter_max": {"thin": 4}},
                                 "text": "Chip it free carefully (1 storm: thin ice)"
                             }
                         ],
                         "requires": {"counter_min": {"storm": 2}, "reason": "The blizzard is too close to chip it carefully."},
-                        "requires_if": [{"requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 4}, "counter_max": {"thin": 4}}, "value": {}}],
+                        "requires_if": [{"requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 4}, "counter_max": {"thin": 4}}, "value": {}}],
                         "effects": [{"effect": "counter", "name": "storm", "amount": -2}, {"effect": "counter_set", "name": "crate4_state", "value": 1}],
                         "effects_if": [
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 1},
                                     "counter_max": {"thin": 4, "crate4_holds": 1}
                                 },
@@ -4017,7 +4021,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 2},
                                     "counter_max": {"thin": 4, "crate4_holds": 2}
                                 },
@@ -4029,7 +4033,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 3},
                                     "counter_max": {"thin": 4, "crate4_holds": 3}
                                 },
@@ -4041,7 +4045,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 4},
                                     "counter_max": {"thin": 4, "crate4_holds": 4}
                                 },
@@ -4053,7 +4057,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 5},
                                     "counter_max": {"thin": 4, "crate4_holds": 5}
                                 },
@@ -4065,7 +4069,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 4, "crate4_holds": 6},
                                     "counter_max": {"thin": 4, "crate4_holds": 6}
                                 },
@@ -4231,7 +4235,7 @@
                         "label": "Inspect it (1 storm: the ice clears one level)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "text": "Inspect it (free: the Survivalist reads the ice once)"
                             }
                         ],
@@ -4239,7 +4243,7 @@
                         "effects": [{"effect": "counter", "name": "storm", "amount": -1}, {"effect": "counter", "name": "crate4_clarity", "amount": 1}],
                         "effects_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "value": [
                                     {"effect": "counter_set", "name": "free_inspect", "value": 1},
                                     {"effect": "counter", "name": "crate4_clarity", "amount": 1}
@@ -4252,7 +4256,7 @@
                     {
                         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
                         "hide_unmet": true,
-                        "requires": {"core_rune": ["pyromancer"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
+                        "requires": {"core_worn": ["overburn"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
                         "effects": [
                             {"effect": "counter", "name": "storm", "amount": -1},
                             {"effect": "counter_set", "name": "thaw_used", "value": 1},
@@ -4353,7 +4357,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 1, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 1, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: A purse of gold (+40 gold).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4361,7 +4365,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 2, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 2, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: 2 Health Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4369,7 +4373,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 3, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 3, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: 2 Mana Potions.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4377,7 +4381,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 4, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 4, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: 2 Bombs.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4385,7 +4389,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4393,7 +4397,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 6, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 6, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: A rune.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4401,7 +4405,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 1, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 1, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: The glint of coin.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4409,7 +4413,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 2, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 2, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4417,7 +4421,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 3, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 3, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: Glass vials packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4425,7 +4429,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 4, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 4, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: Something heavy and round, packed in straw.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4433,7 +4437,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 5, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 5, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: Rolled cloth and small tools.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4441,7 +4445,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 1, "crate5_holds": 6, "thin": 5},
                             "counter_max": {"crate5_clarity": 1, "crate5_holds": 6, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through frosted ice: A carved stone with a faint light in it.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4449,7 +4453,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 1, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 1, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4457,7 +4461,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 2, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 2, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4465,7 +4469,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 3, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 3, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A long crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4473,7 +4477,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 4, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 4, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A small crate, heavy for its size.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4481,7 +4485,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 5, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 5, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A flat crate, light.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4489,7 +4493,7 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 0, "crate5_holds": 6, "thin": 5},
                             "counter_max": {"crate5_clarity": 0, "crate5_holds": 6, "thin": 5},
-                            "core_rune": ["cryomancer"]
+                            "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through opaque ice: A small crate, almost weightless.\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
                     },
@@ -4571,17 +4575,17 @@
                         "label": "Chip it free carefully (2 storm)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 5}, "counter_max": {"thin": 5}},
+                                "requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 5}, "counter_max": {"thin": 5}},
                                 "text": "Chip it free carefully (1 storm: thin ice)"
                             }
                         ],
                         "requires": {"counter_min": {"storm": 2}, "reason": "The blizzard is too close to chip it carefully."},
-                        "requires_if": [{"requires": {"core_rune": ["cryomancer"], "counter_min": {"thin": 5}, "counter_max": {"thin": 5}}, "value": {}}],
+                        "requires_if": [{"requires": {"core_worn": ["permafrost"], "counter_min": {"thin": 5}, "counter_max": {"thin": 5}}, "value": {}}],
                         "effects": [{"effect": "counter", "name": "storm", "amount": -2}, {"effect": "counter_set", "name": "crate5_state", "value": 1}],
                         "effects_if": [
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 1},
                                     "counter_max": {"thin": 5, "crate5_holds": 1}
                                 },
@@ -4593,7 +4597,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 2},
                                     "counter_max": {"thin": 5, "crate5_holds": 2}
                                 },
@@ -4605,7 +4609,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 3},
                                     "counter_max": {"thin": 5, "crate5_holds": 3}
                                 },
@@ -4617,7 +4621,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 4},
                                     "counter_max": {"thin": 5, "crate5_holds": 4}
                                 },
@@ -4629,7 +4633,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 5},
                                     "counter_max": {"thin": 5, "crate5_holds": 5}
                                 },
@@ -4641,7 +4645,7 @@
                             },
                             {
                                 "requires": {
-                                    "core_rune": ["cryomancer"],
+                                    "core_worn": ["permafrost"],
                                     "counter_min": {"thin": 5, "crate5_holds": 6},
                                     "counter_max": {"thin": 5, "crate5_holds": 6}
                                 },
@@ -4807,7 +4811,7 @@
                         "label": "Inspect it (1 storm: the ice clears one level)",
                         "label_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "text": "Inspect it (free: the Survivalist reads the ice once)"
                             }
                         ],
@@ -4815,7 +4819,7 @@
                         "effects": [{"effect": "counter", "name": "storm", "amount": -1}, {"effect": "counter", "name": "crate5_clarity", "amount": 1}],
                         "effects_if": [
                             {
-                                "requires": {"core_rune": ["mystic"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
+                                "requires": {"core_worn": ["trapper"], "counter_min": {"free_inspect": 0}, "counter_max": {"free_inspect": 0}},
                                 "value": [
                                     {"effect": "counter_set", "name": "free_inspect", "value": 1},
                                     {"effect": "counter", "name": "crate5_clarity", "amount": 1}
@@ -4828,7 +4832,7 @@
                     {
                         "label": "Thaw it (1 storm: the Pyromancer, once; nothing breaks)",
                         "hide_unmet": true,
-                        "requires": {"core_rune": ["pyromancer"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
+                        "requires": {"core_worn": ["overburn"], "counter_min": {"thaw_used": 0}, "counter_max": {"thaw_used": 0}},
                         "effects": [
                             {"effect": "counter", "name": "storm", "amount": -1},
                             {"effect": "counter_set", "name": "thaw_used", "value": 1},
@@ -4923,5 +4927,181 @@
                 ]
             }
         }
+    },
+    "ash_market": {
+        "title": "The Ash Market",
+        "kind": "tradeoff",
+        "weight": 10,
+        "requires": {
+            "zone": [
+                "scarlands"
+            ]
+        },
+        "text": "Scavenger crews have laid out their finds in a burned hall.\nThree lots go one at a time, each to the highest sealed bid, and the winner pays what they bid.",
+        "auction": {
+            "rivals": [
+                {
+                    "id": "widow",
+                    "name": "The Ash Widow",
+                    "purse": [
+                        180,
+                        220
+                    ],
+                    "hint": "bulging",
+                    "rule": "kind_only",
+                    "kinds": [
+                        "relic"
+                    ]
+                },
+                {
+                    "id": "brothers",
+                    "name": "The Cinder Brothers",
+                    "plural": true,
+                    "purse": [
+                        150,
+                        150
+                    ],
+                    "hint": "heavy",
+                    "rule": "flat",
+                    "amount": 50
+                },
+                {
+                    "id": "scratch",
+                    "name": "Old Scratch",
+                    "purse": [
+                        60,
+                        80
+                    ],
+                    "hint": "light",
+                    "rule": "all_on_cheapest"
+                }
+            ],
+            "lots": [
+                {
+                    "id": "bundle",
+                    "name": "A bundle of consumables",
+                    "kind": "consumables",
+                    "rank": 1,
+                    "text": "Two consumables from a scavenger's sack.",
+                    "effects": [
+                        {
+                            "effect": "random_item",
+                            "count": 2
+                        }
+                    ]
+                },
+                {
+                    "id": "rune",
+                    "name": "A rune pick",
+                    "kind": "rune",
+                    "rank": 2,
+                    "text": "One hero chooses one of three runes.",
+                    "effects": [
+                        {
+                            "effect": "rune_pick"
+                        }
+                    ]
+                },
+                {
+                    "id": "relic",
+                    "name": "A relic",
+                    "kind": "relic",
+                    "rank": 3,
+                    "text": "An old relic, dug out of the ash.",
+                    "effects": [
+                        {
+                            "effect": "relic_grant"
+                        }
+                    ]
+                }
+            ],
+            "covered": {
+                "one_in": 3,
+                "replaces": 0,
+                "id": "covered",
+                "name": "The covered lot",
+                "kind": "covered",
+                "rank": 0,
+                "text": "Something under a scorched cloth. Nobody may look before the bidding.",
+                "contents": [
+                    {
+                        "id": "scrap",
+                        "name": "Scrap",
+                        "text": "scrap worth about 20 gold",
+                        "effects": [
+                            {
+                                "effect": "gold",
+                                "amount": 20
+                            }
+                        ]
+                    },
+                    {
+                        "id": "bundle",
+                        "name": "A bundle of consumables",
+                        "text": "a bundle of two consumables",
+                        "effects": [
+                            {
+                                "effect": "random_item",
+                                "count": 2
+                            }
+                        ]
+                    },
+                    {
+                        "id": "relic",
+                        "name": "A second relic",
+                        "text": "a second relic",
+                        "effects": [
+                            {
+                                "effect": "relic_grant"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "readings": {
+                "spy": {
+                    "requires": {
+                        "core_worn": [
+                            "ambusher"
+                        ]
+                    },
+                    "label": "Spy on a crew (Ambusher)",
+                    "ask": "Which crew does the Ambusher spy on?"
+                },
+                "appraise": {
+                    "requires": {
+                        "core_worn": [
+                            "resonance"
+                        ]
+                    },
+                    "label": "Appraise the covered lot (Arcanist)"
+                },
+                "stare": {
+                    "requires": {
+                        "class_present": [
+                            "warrior"
+                        ]
+                    },
+                    "label": "Stare a crew down (Warrior)",
+                    "ask": "Which crew does the Warrior stare down? They sit out this lot."
+                },
+                "ties": {
+                    "requires": {
+                        "core_worn": [
+                            "judgment"
+                        ]
+                    },
+                    "label": "The Arbiter is here: ties go to the heroes."
+                }
+            },
+            "end_text": "The last lot is sold, and the crews pack up their stalls."
+        },
+        "choices": [
+            {
+                "label": "Leave the market",
+                "effects": [],
+                "outcome": "The heroes leave the crews to their haggling."
+            }
+        ]
     }
 }

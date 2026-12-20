@@ -99,8 +99,13 @@
 #   choice.effects_if / choice.requires_if  [{requires, value}]   the first variant whose requirement holds replaces the
 #                                             choice's `effects` or `requires`, so what a choice does can read the deal.
 #   choice.hide_unmet true                    a choice whose requirement fails is not drawn at all (a core rune's own way).
-# MORE CONDITIONS: core_rune [spec ids] (a hero wears that spec's core rune) · class_among_heroes [class keys].
+# MORE CONDITIONS: the caravan reads the Ash Market's core_worn and class_present (below).
 #   mana_pct {of: "current"} takes its share of the Mana each hero has now, and passes over a Warrior's Rage.
+# THE ASH MARKET (feat/event-ash-market): `auction` {rivals, lots, covered, readings, end_text} makes the event's page a
+#   sealed-bid market, played by scripts/event_auction.gd ( the rivals' rules, the covered lot, the sale) and
+#   drawn by scripts/auction_panel.gd. Its page's `choices` are kept (the market's are the walk-away), so the sim's bot leaves.
+#   Verb: rune_pick {} — one hero is owed a pick of three runes, as the elite cache's (`Run.queue_rune_pick`).
+#   Conditions: core_worn [engine ids] (a hero wears one: a core rune) · class_present [class keys].
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -111,7 +116,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -318,27 +323,28 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 	if req.has("wounded") and run.wound_to_treat(_targets(run, {"target": String(req["wounded"])})).is_empty():
 		return "Needs a hero carrying a wound." if String(req["wounded"]) != "fell" \
 			else "Needs a hero left down by the last fight who carries a wound."
-	# THE ICE-LOCKED CARAVAN — a core rune worn (the spec's own engine, slotted) and a class among the heroes.
-	if req.has("core_rune"):
-		var worn := false
+	# THE ASH MARKET — a core rune worn by a hero (`Runes.held_engines`: the worn engines), or a class among the heroes.
+	if req.has("core_worn"):
 		var cores := PackedStringArray()
-		for spec in req["core_rune"]:
-			cores.append(String(Classes.SPEC_INFO.get(String(spec), {}).get("name", spec)))
-			for member in run.get("party"):
-				if Runes.held_engines(member).has(Classes.engine_of_spec(String(spec))):
+		var worn := false
+		for eng in req["core_worn"]:
+			cores.append(Classes.engine_title(String(eng)))
+		for member in run.get("party"):
+			for eng2 in Runes.held_engines(member):
+				if (req["core_worn"] as Array).has(eng2):
 					worn = true
 		if not worn:
-			return "Needs a hero wearing the %s core rune." % " or ".join(cores)
-	if req.has("class_among_heroes"):
-		var have_class := false
-		var classes := PackedStringArray()
-		for ck in req["class_among_heroes"]:
-			classes.append(String(ck).capitalize())
-			for member in run.get("party"):
-				if String(member.get("key", "")) == String(ck):
-					have_class = true
-		if not have_class:
-			return "Needs a %s among the heroes." % " or ".join(classes)
+			return String(req.get("reason", "Needs a hero wearing the %s core rune." % " or ".join(cores)))
+	if req.has("class_present"):
+		var here_class := false
+		for member in run.get("party"):
+			if (req["class_present"] as Array).has(String(member.get("key", ""))):
+				here_class = true
+		if not here_class:
+			var classes := PackedStringArray()
+			for ck in req["class_present"]:
+				classes.append(String(ck).capitalize())
+			return String(req.get("reason", "Needs a %s among the heroes." % " or ".join(classes)))
 	# THE EVENT ENGINE — the run's flags and the event's own counters. A flag is hidden state, so its sentence is the
 	# requirement's own `reason` when it carries one, and a plain one when it does not.
 	if req.has("flags"):
@@ -851,6 +857,24 @@ static func apply(run: Node, fx: Dictionary) -> String:
 		"duel":
 			MiniGames.duel_open(run, fx)
 			return ""
+		"rune_pick":
+			# THE ASH MARKET — a pick of three runes for one hero, the elite cache's: the taker is a hero something is left
+			# for (the crest's runes excluded, as the cache's triple excludes them), the triple is rolled now, and it opens
+			# on the map as every owed pick does.
+			var held_names: Array = run.party_rune_names()
+			var scoped: Array = held_names + run.crest_rune_names()
+			var takers: Array = []
+			for m in run.get("party"):
+				if not Runes.pool_empty_for(m, scoped, run.party_builds()):
+					takers.append(m)
+			var looter: Dictionary = (takers if not takers.is_empty() else run.get("party")).pick_random()
+			var candidates: Array = run.roll_rune_candidates(looter)
+			if candidates.is_empty():
+				if run.runes_mode() == "off":
+					return ""
+				return "RUNE: nothing left to hand over — %s." % Runes.empty_offer_reason(looter, held_names, run.party_builds())
+			run.queue_rune_pick(looter, candidates)
+			return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(looter), candidates.size()]
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 
