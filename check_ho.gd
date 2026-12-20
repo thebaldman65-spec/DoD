@@ -530,7 +530,7 @@ func _s1c_the_peddler() -> void:
 	var named_a_hero := false
 	for k in SEATS:
 		for n in [1, 2, 3, 4]:
-			if Gate.has_text(shop, "(for %s %d)" % [String(k).capitalize(), n]):
+			if Gate.has_text(shop, "(for %s" % String(k).capitalize()):
 				named_a_hero = true
 	ok(not named_a_hero, "§1c: a crest rune's row names a hero — the row says it is his")
 	var first := String(((offers[0] as Dictionary)["rune"] as Dictionary).get("name", "")) if not offers.is_empty() else ""
@@ -548,8 +548,9 @@ func _s1c_the_peddler() -> void:
 	for o3 in shop2.get("offers"):
 		rows += 1
 		var mi := int((o3 as Dictionary)["member_idx"])
+		# LS: a hero's row names him as every surface does, "Class · Core" (`Run.nameplate`).
 		if Gate.has_text(shop2, "%s  (for %s %d)" % [String(((o3 as Dictionary)["rune"] as Dictionary)["name"]),
-				String(_run.party[mi]["key"]).capitalize(), mi + 1]):
+				_run.nameplate(_run.party[mi]), mi + 1]):
 			rows_named += 1
 	ok(rows > 0 and rows_named == rows, "§1c: %d of %d class-rune rows name their hero — the crest's word replaced the hero's" % [rows_named, rows])
 	_unpark()
@@ -1017,7 +1018,8 @@ func _s4_the_trap() -> void:
 			and is_equal_approx(float(mage_cfg.get("parry_chance", -99.0)), BattleUnit.HERO_PARRY_CHANCE),
 		"§4: the parry sentinel is carried as %s, not the hero's baseline" % mage_cfg.get("parry_chance"))
 	# THE POSITIVE ARM OF "A CLASS'S OWN FIGURE WINS": the Warrior's armor is his.
-	ok(is_equal_approx(float(Classes.hero_config("warrior")["armor"]), 0.25),
+	# LS: the class's figure is its `CLASS_STATS` block's (the lineage ruling), read there, never typed.
+	ok(is_equal_approx(float(Classes.hero_config("warrior")["armor"]), float(Classes.CLASS_STATS["warrior"]["armor"])),
 		"§4: the defaults overwrote a class's own figure")
 	# THE DOOR: a payload adds into the config, from what the config carries.
 	var cfg2: Dictionary = Classes.hero_config("warrior")

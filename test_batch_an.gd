@@ -864,13 +864,17 @@ func _test_rewards(RunState) -> void:
 	# **The sibling question retires with the lineage boss pool**: a Warden's and a
 	# Swordmaster's boss cards are every Warrior's now, so what AN's check still asks is
 	# that the roller reads the pool the design names and nothing from another class.
-	var spec_pool: Array = Classes.boss_pool("warrior")
-	for sib in ["berserker", "warden", "swordmaster"]:
+	# This section seats every hero with the Berserker's lineage whatever his class, which is
+	# the point now: the pool follows the hero's CLASS (`key`), never the lineage.
+	var ck := String(run.party[1]["key"])
+	var spec_pool: Array = Classes.boss_pool(ck)
+	for sib in Classes.SPEC_IDS[ck]:
 		for n in Classes.spec_pool(String(sib)):
-			ok(spec_pool.has(n), "the Warrior's boss pool holds %s's %s (LS)" % [sib, n])
+			ok(spec_pool.has(n), "the %s's boss pool holds %s's %s (LS)" % [ck, sib, n])
 	var other_pools: Array = []
-	for other in ["mage", "cleric", "hunter"]:
-		other_pools += Classes.boss_pool(other)
+	for other in Classes.SPEC_IDS:
+		if String(other) != ck:
+			other_pools += Classes.boss_pool(String(other))
 	for trial2 in 300:
 		var ab_offer: Array = run.roll_spec_ability_offer(run.party[1])
 		for n in ab_offer:
