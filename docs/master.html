@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish)</b></p>
+<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -519,6 +519,31 @@ new tint at each mark passed, a notch at each of its three marks with the mark's
 Each wound weakens one thing until it is treated: a <b>Deep Gash</b> the hero's maximum health, a <b>Broken Hand</b> the hero's Attack (the figure most of the hero's blows are reckoned from), a <b>Lame Leg</b> the hero's Speed (every turn comes later) and a <b>Concussion</b> the hero's own bar &mdash; a Mana hero opens a fight with less because the bar holds less, and a Warrior's Rage tops out lower; the Sharpshooter's Focus is untouched. The same wound can be drawn again and counts again: two Lame Legs are twice the cut. A hero raised inside the fight (a Revive Potion, Resurrection, Rise Again) or kept from falling (Rite of Return) is standing when it is won and takes none; a hero who falls carrying the limit already takes no more, and still gets back up at the floor (&sect;3c). Companions take none.</p>
 <p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. A hero's wounds ride that hero's entry in the run save.</p>
 <p><b>They show</b> as a chip on the hero in a fight, one for each kind carried (Gh, Bh, Lg, Cn), its hover naming the wound, its cut and its count; and as a mark on the map card for each wound, on the right of the held-count line, its hover listing them and the ways back. The victory card names who took which wound, and a zone boss's card who was treated.</p>
+
+<h3>3f. Fight modifiers from events, and the run&rsquo;s tracking</h3>
+<p><b>An event can lay a modifier on the fights ahead</b> (the <code>fight_mod</code> verb). It binds <b>one upcoming fight</b> &mdash;
+the next fight (or the next of the kinds it names), or the fight on one map node, the nearest upcoming node of its kind (an elite
+by default), whose hover then says what it carries; passed by, it is gone &mdash; or <b>every fight until an event removes it</b>
+(<code>fight_mod_remove</code>, by kind or by a tag). Every figure is the event&rsquo;s own. The kinds:</p>
+<ul>
+<li><b>Malice primed</b>: the warband&rsquo;s Malice opens at a share of its cap. <b>Resolve primed</b>: the heroes&rsquo; Resolve opens at a number.</li>
+<li><b>Turn order</b>: a hero or an enemy opens at the front of the turn order (behind only the Tracker) or at the back.</li>
+<li><b>First move cancelled</b>: an enemy (the warband&rsquo;s chief by default) has its first declared move thrown away and loses its first turn, as a stun takes one; a chip says so until then.</li>
+<li><b>Escort removed</b>: beside a chief (an elite or a boss), the last-listed escort is not fielded. A warband with no chief keeps every body.</li>
+<li><b>Hidden</b>: one hero cannot be aimed at by the warband during the first round, which ends when every unit present at the start of the fight has had its turn (a lost turn counts; a unit that falls or is held first is not waited on); a chip says so. A hero standing alone cannot hide.</li>
+<li><b>Malice held</b>: an enemy cannot spend Malice on its first N turns.</li>
+<li><b>Damage</b> and <b>Maximum health</b>: heroes deal a share more damage, or carry a share more maximum health, for the fight alone.</li>
+<li><b>Heal after a win</b>: after each won fight, heroes heal a share of maximum health (said on the victory card).</li>
+<li><b>Free strike</b>: one hero&rsquo;s basic attack lands on a random enemy before the first turn, costing no turn.</li>
+<li><b>Killing blow absorbed</b>: once a fight, a blow that would fell a hero leaves the hero at 1 health instead, after every save of the hero&rsquo;s own. A spent ward stays spent if the fight is quit and resumed.</li>
+</ul>
+<p><b>The run&rsquo;s tracking</b> counts what an event can ask about (<code>track_min</code> / <code>track_max</code> conditions): fights
+fought; the last fight&rsquo;s length in turns, the longest and the total; whether a hero fell in the last fight, in how many fights one
+fell and how many falls; consumables used (in a fight or on the map); enemy moves cancelled; Sloppy presses; enemy bleedouts; Peddler
+purchases (an item, a rune, Ward the Road, Treat a Wound); and wounds treated. Modifiers and counts ride the run save (v20). No
+authored event uses them yet; the test event <i>TEST &mdash; The Omen Stones</i> (the map&rsquo;s debug event picker) lays them, and the
+map&rsquo;s debug menu opens <b>Fight Modifiers and Tracking</b>, which lists every modifier laid and every count and can lay each kind
+on the next fight at a test figure.</p>
 
 <h2>4. Combat System</h2>
 <h3>4.1 Initiative timeline</h3>

@@ -4143,6 +4143,9 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 			# The battle's bleedout tally — every hero carries the counter.
 			for tally_h in heroes:
 				tally_h.bleedouts_this_battle += 1
+			# feat/fight-modifiers — and the run's tracking.
+			if Run.active:
+				Run.track_add("enemies_bled_out")
 			# BATCH LP §5 — BLOOD LOSS: a body that survives its bleedout is bled white for a while, whoever filled its meter.
 			if not victim.dead:
 				_apply_status(victim, "blood_loss", BLOOD_LOSS_TURNS)

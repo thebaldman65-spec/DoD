@@ -13,6 +13,8 @@ func _check_end() -> void:
 	if not victory and not defeat:
 		return
 	battle_over = true
+	# feat/fight-modifiers — the run's tracking and the spent modifiers, booked once whoever ends the fight.
+	_fm_close()
 	if _readout != null:
 		_readout.finish(victory, stalemate)
 	if sim:
@@ -201,6 +203,8 @@ func _check_end() -> void:
 		# Dawn already used, so the relic\'s 10% stacks on top of the base 15%.
 		# BATCH JD §2, JE §1: and a hero still down at the end of this fight takes the relics and not the base.
 		Run.clearing_heal()
+		# feat/fight-modifiers — an event's heal after a won fight, after the clearing heal.
+		_fm_heal_line = FightMods.heal_after_win(Run, _fight_mods)
 		var v_mana := Run.relic_add("victory_mana_pct")
 		if v_mana > 0.0:
 			Run.restore_mana(v_mana)
@@ -230,6 +234,7 @@ func _check_end() -> void:
 		_decay_line = Run.decay_after_victory(node_type, _turns_taken)
 		_spoil_row(rows, _decay_line)
 		_spoil_row(rows, _wound_line)
+		_spoil_row(rows, _fm_heal_line)
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
@@ -387,6 +392,7 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		var rows: Array = []
 		_spoil_row(rows, _decay_line)
 		_spoil_row(rows, _wound_line)
+		_spoil_row(rows, _fm_heal_line)
 		Run.bank_zone_boss_points()
 		# BATCH GF — "EACH SPEC" UNTIL GF, AND NO SPEC HAS BANKED ANYTHING SINCE FX:
 		# the purse keys to the class, and `award_zone_boss_points` pays a class

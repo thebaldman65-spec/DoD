@@ -472,7 +472,9 @@ func _s1a_the_population(s: Node) -> void:
 func _s1b_the_tick(s: Node) -> void:
 	print("\n§1b — a cooldown ticks in the enemy's own turns, and a move is back after exactly its cooldown of them")
 	var src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
-	ok(src.count("tick_cooldowns()") == 3, "§1b: battle.gd ticks a unit's cooldowns at %d sites, not the turn loop's three" % src.count("tick_cooldowns()"))
+	# **feat/fight-modifiers moved it 3 -> 4**: the fourth is `_fm_lose_first_turn`, the turn an enemy loses when an event
+	# cancelled its first move — a lost turn ticks its cooldowns, as the stunned and the frozen turn do.
+	ok(src.count("tick_cooldowns()") == 4, "§1b: battle.gd ticks a unit's cooldowns at %d sites, not the turn loop's three and the cancelled first move's one" % src.count("tick_cooldowns()"))
 	var loop := Gate.fn_body("scripts/battle.gd", "_run_battle", _cache)
 	ok(loop.contains("\t\tu.tick_statuses()\n\t\tu.tick_cooldowns()\n"), "§1b: the loop does not tick every unit's cooldowns at its own turn's start")
 	ok(loop.count("\t\t\tu.tick_cooldowns()\n") == 2, "§1b: the stunned and the frozen turn do not each tick the unit's own cooldowns")

@@ -348,6 +348,8 @@ func _close_settings_overlay(dim: ColorRect, panel: PanelContainer) -> void:
 func _refund_item(item_id: String) -> void:
 	items[item_id][1] += 1
 	item_used = false
+	if Run.active:
+		Run.run_track["consumables_used"] = maxi(Run.track("consumables_used") - 1, 0)  # feat/fight-modifiers — handed back
 	_bank_party_losses()  # BATCH GH: the save gives it back with the pouch
 	if current_hero != null and not current_hero.dead:
 		_show_actions(current_hero)
@@ -365,6 +367,8 @@ func _use_item(item_id: String) -> void:
 	_target_what = String(items[item_id][0])  # BATCH LL §3 — the target line names the item
 	action_panel.visible = false
 	items[item_id][1] -= 1
+	if Run.active:
+		Run.track_add("consumables_used")  # feat/fight-modifiers — the run's tracking
 	# BATCH GH — AN ITEM IS SPENT THE MOMENT IT IS USED, and the save says so
 	# before its effect resolves; a target picker cancelled hands it back through
 	# `_refund_item`, which writes the pouch again.

@@ -106,6 +106,7 @@ const DEBUG_OUTLINE := Color(1.0, 0.35, 0.85)
 # Burger ids: 0-3 are the real entries, 10-16 the pre-AC debug block,
 # 20-26 the summon block, and 100+ one per event in the picker.
 const PICKER_ID_BASE := 100
+const FIGHT_MODS_PANEL := preload("res://scripts/fight_mods_panel.gd")
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -416,6 +417,7 @@ func _draw_header() -> void:
 		bpop.add_item("Reroll Specs", 15)
 		bpop.add_check_item("All Class Abilities Unlocked", 16)
 		bpop.set_item_checked(bpop.get_item_index(16), Run.debug_grant_all)
+		bpop.add_item("Fight Modifiers and Tracking", 18)
 		bpop.add_check_item("Free Travel", 20)
 		bpop.set_item_checked(bpop.get_item_index(20), Run.debug_free_travel)
 		var summon := PopupMenu.new()
@@ -673,7 +675,7 @@ func _draw_node(inner: Node2D, s: int, j: int, is_next: bool, reach: Array,
 		btn.modulate = NODE_TINT_CUT
 	btn.pressed.connect(Music.click)
 	btn.pressed.connect(_on_node_pressed.bind(j))
-	btn.tooltip_text = _node_tooltip(node, s, reachable_still)
+	btn.tooltip_text = _node_tooltip(node, s, reachable_still) + _fm_node_note(s, j)
 	if debug_only:
 		btn.tooltip_text = "[DEBUG] " + btn.tooltip_text
 	inner.add_child(btn)
@@ -715,6 +717,15 @@ func _fit_node_words(btn: Button, w: float) -> void:
 # their identity, because learning which pair you drew by fighting the
 # mini-boss is the point. The three EVENT kinds share one line: an event that
 # announced itself as a bane would never be walked onto.
+# feat/fight-modifiers — a node an event laid a modifier on says so on its hover.
+func _fm_node_note(s: int, j: int) -> String:
+	var lines := PackedStringArray()
+	for m in FightMods.on_node(Run, s, j):
+		var d := FightMods.describe(m)
+		lines.append("• " + d.left(1).to_upper() + d.substr(1))
+	return "" if lines.is_empty() else "\n\nThis fight carries what an event laid on it:\n" + "\n".join(lines)
+
+
 func _node_tooltip(node: Dictionary, s: int, reachable_still: bool) -> String:
 	var ty := String(node["type"])
 	var closed := "" if reachable_still or bool(node["visited"]) \
@@ -4261,6 +4272,7 @@ func _apply_item(id: String, idx: int, overlay: Control) -> void:
 		_:
 			return
 	Run.items[id] = int(Run.items.get(id, 0)) - 1
+	Run.track_add("consumables_used")  # feat/fight-modifiers — the run's tracking
 	Run.save_run()
 	_draw_screen()
 	_toast(line)
@@ -4561,6 +4573,8 @@ func _on_burger(id: int) -> void:
 			_draw_screen()
 			_toast("DEBUG: free travel %s" % ("ON — every node in the next column is clickable"
 				if Run.debug_free_travel else "off"))
+		18:
+			_open_fight_mods_panel()
 		21:
 			_summon("shop")
 		23:
@@ -4597,6 +4611,8 @@ func _debug_action_name(id: int) -> String:
 			return "Reroll Specs"
 		17:
 			return "Send Run to the Frozen Plains"
+		18:
+			return "Fight Modifiers and Tracking (the list)"
 		16:
 			return "All Class Abilities Unlocked: %s" % ("off" if Run.debug_grant_all else "on")
 		20:
@@ -4674,6 +4690,16 @@ func _event_picker_ids() -> Array:
 	var tests: Array = Events.test_ids().duplicate()
 	tests.sort()
 	return ids + tests
+
+
+# feat/fight-modifiers — THE DEBUG SCREEN: every modifier the events have laid, the run's tracking, and an arm button for
+# each kind at a test figure (`scripts/fight_mods_panel.gd`).
+func _open_fight_mods_panel() -> void:
+	if _picker != null and is_instance_valid(_picker):
+		return
+	_picker = FIGHT_MODS_PANEL.new()
+	_picker.redraw_map = _draw_screen
+	add_child(_picker)
 
 
 func _open_event_picker() -> void:

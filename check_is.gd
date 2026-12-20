@@ -73,6 +73,9 @@ const SAVE_KEYS := {
 	"events_due": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
 	"event_state": "the event engine: kept only for the pending event and a page it still holds, else cleared",
 	"event_fight": "the event engine: an event the table does not hold is dropped (`_drop_stale_save_keys`)",
+	"fight_mods": "feat/fight-modifiers: a modifier of a kind `FightMods.KINDS` does not hold is dropped (`_drop_stale_save_keys`)",
+	"fight_mod_seq": "feat/fight-modifiers: a number, read floored at 0; it names nothing a later build can lose",
+	"run_track": "feat/fight-modifiers: counts by name, each floored at 0; a name nothing reads is inert",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",
@@ -114,6 +117,7 @@ const HERO_SIDE_FUNCS := {
 	"_kl_blood_water_aim": "ENEMY — Blood in the Water's target as the blow goes (KL)",
 	"_psychotic_support": "ENEMY — a maddened support's pick",
 	"_conj_maker_tick": "WALK — a Rupture's, a Marrowfire's or a Foxglove's maker's turn: every body wearing one he made (JZ §1, KX, KY)",
+	"_apply_fight_mods": "WALK — feat/fight-modifiers: every unit standing at the opening, the first round a hidden hero waits out",
 }
 
 # §6 — A BATCH NAMED AS ONE, AND WHAT THE GAME WAS. Every letter, not the letters so far: `[A-I]` went blind at JA, the first J code.

@@ -709,6 +709,10 @@ var melted := 0.0             # armor shredded off THIS unit by Melt Armor
 # sitting behind a cast that costs a turn and a boss pick.
 var ashes_return := 0         # Ashes of Al'ar: % of max HP the phoenix returns at
 var ashes_used := false       # the phoenix rises once per battle
+# feat/fight-modifiers — a hero's fight-only maximum-health gain (`hero_max_hp`), taken back off at the victory's sync as
+# `tenacity_hp_gained` is; and the killing-blow ward (`death_ward`), the battle's, asked below every death refusal.
+var mod_hp_gained := 0
+var fight_ward_cb := Callable()
 var scorched_ranks := 0       # no node: Scorched Earth
 var living_flame_ranks := 0   # no node: Living Flame
 var implosion_ranks := 0      # no node: Implosion
@@ -1180,7 +1184,7 @@ func sync_victory_state(member: Dictionary) -> void:
 	# reasoned about them.
 	expire_fortified_spirit()
 	var save_max: int = max_hp - tenacity_hp_gained - conviction_hp_gained \
-		+ rot_hp_lost
+		+ rot_hp_lost - mod_hp_gained
 	# The fallen refuse to stay down: heroes return from a won fight at the floor,
 	# and hp is clamped under the restored maximum in the same step.
 	member["hp"] = clampi(maxi(hp, int(save_max * RETURN_FLOOR_PCT)), 1, save_max)
@@ -2083,6 +2087,12 @@ func _ashes_guard() -> void:
 	float_text("REBORN IN ASH", Color(1.0, 0.6, 0.2), true)
 	_proc_log("Ashes of Al'ar — %s rises from the ashes (%d%% HP)" % [
 		unit_name, ashes_return])
+
+
+# feat/fight-modifiers — THE WARD AN EVENT LAID: the party's last net, below the unit's own saves and the Holy Cleric's.
+func _fight_ward() -> void:
+	if hp == 0 and fight_ward_cb.is_valid() and bool(fight_ward_cb.call(self)):
+		hp = 1
 
 
 func _proc_log(text: String) -> void:
@@ -5311,6 +5321,7 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 		_proc_log("Talent: Undying Rage — %s refuses to die (1 HP; the rage ends)" % unit_name)
 	_ashes_guard()
 	_holy_reversal()
+	_fight_ward()
 	# BATCH BL §2 — BOOKED BELOW ALL FOUR DEATH-REFUSALS (Hold the Line, Undying
 	# Rage, Ashes of Al'ar, Intercession/Martyrdom), never above them. Above,
 	# the delta would count health the hero got straight back, and a refused
@@ -5701,6 +5712,7 @@ func take_tick_damage(amount: int, label: String, color: Color) -> bool:
 		_proc_log("Talent: Undying Rage — %s refuses to die (1 HP; the rage ends)" % unit_name)
 	_ashes_guard()
 	_holy_reversal()
+	_fight_ward()
 	# BATCH BL §2 — same rule as take_hit: below every death-refusal.
 	_report_taken(amount, tick_hp_before)
 	# Blood Frenzy v2: tick-driven dives bank their floor too.

@@ -511,6 +511,8 @@ func _spawn_units() -> void:
 		# to one hero: `Run.hero_relic_add`, hero i's own sum; a held relic nobody
 		# holds yet pays nobody). Outside the Run.active gate so DOD_SIM_RELICS
 		# loadouts drive the same code in standalone sims.
+		# feat/fight-modifiers — hero_damage lands here, in the field the strike loop reads, as the relics' does below.
+		cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) + _fm_spawn_damage(i, hero_keys)
 		if not Run.hero_relics(i).is_empty():
 			cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) \
 				+ Run.hero_relic_add(i, "hero_attack_mult")
@@ -854,6 +856,8 @@ func _spawn_units() -> void:
 		# BATCH KJ — THE FIGHT's RECIPE CARRIES ITS COMBO: the theme the map drew beside the warband it drew.
 		var kj_theme := String(Run.encounter.get("theme", ""))
 		_kj_combo = kj_theme if KJ_COMBOS.has(kj_theme) else ""
+	# feat/fight-modifiers — an escort an event kept away is never fielded.
+	composition = _fm_drop_escorts(composition)
 	var layout: Array = ENEMY_LAYOUTS[clampi(composition.size(), 1, 6)]
 	# BATCH LA — EACH BODY IS FIELDED BY `_field_enemy`, the one door an Overrun's body passes too (the designer's *as strong as
 	# any body in that fight*): the zone's and the slot's scaling, the mini-boss's health, the warpaint and the Glass Prison's hook.
@@ -872,6 +876,8 @@ func _spawn_units() -> void:
 	_kl_refresh_passives()
 
 	_apply_battle_modifier()
+	# feat/fight-modifiers — what the events laid on this fight, stamped beside the bargain's.
+	_apply_fight_mods()
 	_stamp_fk_enemy_runes()
 	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`).
 	_mech_builds = _fight_builds()
@@ -890,6 +896,8 @@ func _spawn_units() -> void:
 	for u in heroes:
 		if u.hero_key == "hunter":
 			u.next_time = -0.01
+	# feat/fight-modifiers — a unit an event put at the front or the back of the opening order.
+	_fm_turn_order()
 	# BATCH GH — THE PARTY'S LOSSES, LAID ON THE OPENING. Everything above is the
 	# fight's opening as it always ran, the warband's reset included; what the
 	# party lost before the quit goes on it here, last, so no stamp above reads it.
@@ -1268,6 +1276,11 @@ func _run_battle() -> void:
 	# opening-oath and Faith hooks above because those move hero state the
 	# selection policy reads.
 	_declare_all_intents()
+	# feat/fight-modifiers — a move an event cancelled is thrown away now, and a free strike lands before the first turn.
+	_fm_open_intents()
+	await _fm_free_strikes()
+	if battle_over:
+		return
 	# BATCH BA: EPIDEMIC'S BATTLE-START HOOK IS GONE WITH THE DESIGN. It
 	# poisoned every enemy on the field the moment the fight opened — a
 	# pandemic, i.e. the reserved contagion spec's whole idea spent early. The
@@ -1339,6 +1352,7 @@ func _run_battle() -> void:
 		if u == null:
 			break
 		_clock = u.next_time  # where "now" is, for anything rejoining the timeline
+		_fm_note_turn(u)  # feat/fight-modifiers — the body's own turn count, and the end of a hiding
 		_ambush_spend(u)
 		# BATCH KJ — A NEW TURN: the guards may each take one blow in it, and a healer's turn moves The Rite.
 		_kj_guard_used.clear()
@@ -1777,6 +1791,12 @@ func _run_battle() -> void:
 				_cancel_charge(u, "FROZEN")
 			elif u.broken_pending:
 				_cancel_charge(u, "BROKEN")
+		# feat/fight-modifiers — a body whose first move an event cancelled loses its first turn, as a stun takes one.
+		if _fm_lose_first_turn(u):
+			await _wait(0.8)
+			if _wasting_tick(u):
+				_check_end()
+			continue
 		if u.has_status("stunned"):
 			u.remove_status("stunned")
 			u.float_text("STUNNED", Color(0.95, 0.9, 0.4))
@@ -2776,7 +2796,7 @@ func _enemy_turn(u: BattleUnit) -> void:
 		u.remove_status("charging")
 		u.intent = {}
 		_refresh_intent_plate(u)
-		var ch_pool := _hero_side()
+		var ch_pool := _fm_aimable(_hero_side())
 		if ch_stored != null and not ch_pool.is_empty():
 			var ch_copy: Ability = Ability.make({"display_name": ch_stored.display_name,
 				"damage": ch_stored.damage, "pressure": ch_stored.pressure,
@@ -3505,3 +3525,279 @@ func _play_cast_vfx(u: BattleUnit, ab: Ability, target: BattleUnit) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	_vfx_play(vfx, u.position, target.position)
+
+
+# ══ feat/fight-modifiers — THE MODIFIERS EVENTS LAID, READ BY THE FIGHT ═══════════════════════════════════════════════
+# `_fm_drop_escorts` thins the warband before it is fielded; `_apply_fight_mods` stamps everything the opening needs (after
+# the bargain's stamp, before the clocks are seeded); `_fm_turn_order` places units once the clocks are; `_fm_open_intents`
+# and `_fm_free_strikes` run once every intent is declared (`_run_battle`); `_fm_lose_first_turn` and `_fm_note_turn` ride the
+# turn loop. `_run_battle` cannot be driven headlessly, so each is its own function a gate can call. The doors asked from
+# lower in the chain (`_fm_load`, `_fm_aimable`, `_fm_hidden_now`, `_fm_spend_locked`, `_fm_close`) stand in battle.gd.
+func _fm_of(kind: String) -> Array:
+	return _fight_mods.filter(func(m): return String(m.get("mod", "")) == kind)
+
+
+# A body is a CHIEF when its kind carries the elite or boss role; every other body is an escort.
+func _fm_is_chief_kind(kind: String) -> bool:
+	var cfg: Dictionary = Enemies._load().get(String(Enemies.RETIRED.get(kind, kind)), {})
+	var roles: Array = cfg.get("roles", [])
+	return roles.has("elite") or roles.has("boss")
+
+
+# remove_escort: with a chief in the warband, its last-listed escorts stay away (one each, or `count`). A warband with no
+# chief has no escort, and keeps every body.
+func _fm_drop_escorts(composition: Array) -> Array:
+	_fm_load()
+	var out: Array = composition.duplicate()
+	for m in _fm_of("remove_escort"):
+		if not out.any(func(k): return _fm_is_chief_kind(String(k))):
+			_log("No escort stands beside a chief here, so none stays away", FM_COLOR)
+			continue
+		for _i in maxi(int(m.get("count", 1)), 1):
+			var at := -1
+			for i in range(out.size() - 1, -1, -1):
+				if not _fm_is_chief_kind(String(out[i])):
+					at = i
+					break
+			if at < 0:
+				break
+			out.remove_at(at)
+	return out
+
+
+# hero_damage, at the spawn: what the hero in party slot `i` gains. A class target names its slot; "random" and
+# "lowest_hp" pick one slot per modifier (lowest by the party's carried health), the same slot for every hero asked.
+func _fm_spawn_damage(i: int, hero_keys: Array) -> float:
+	_fm_load()
+	var total := 0.0
+	for m in _fm_of("hero_damage"):
+		var target := String(m.get("target", ""))
+		var hit := true
+		if target.begins_with("class:"):
+			hit = String(hero_keys[i]) == target.trim_prefix("class:")
+		elif target == "random" or target == "lowest_hp":
+			var uid := int(m.get("uid", 0))
+			if not _fm_dmg_pick.has(uid):
+				var pick := randi() % maxi(hero_keys.size(), 1)
+				if target == "lowest_hp" and Run.active:
+					var low := 2.0
+					for j in Run.party.size():
+						var pm: Dictionary = Run.party[j]
+						var frac := float(pm.get("hp", 0)) / maxf(float(pm.get("max_hp", 1)), 1.0)
+						if frac < low:
+							low = frac
+							pick = j
+				_fm_dmg_pick[uid] = pick
+			hit = int(_fm_dmg_pick[uid]) == i
+		if hit:
+			total += float(m.get("amount", 0.0))
+	return total
+
+
+# The heroes a modifier's target names, standing and fielded (companions are no target). "random" names one.
+func _fm_heroes(target: String) -> Array:
+	var pool: Array = heroes.filter(func(h): return not h.dead)  # `heroes` holds no companion (check_dj §5)
+	if pool.is_empty():
+		return []
+	if target.begins_with("class:"):
+		return pool.filter(func(h): return h.hero_key == target.trim_prefix("class:"))
+	if target == "random":
+		return [pool.pick_random()]
+	if target == "lowest_hp":
+		var low: BattleUnit = pool[0]
+		for h in pool:
+			if float(h.hp) / maxf(float(h.max_hp), 1.0) < float(low.hp) / maxf(float(low.max_hp), 1.0):
+				low = h
+		return [low]
+	return pool
+
+
+# The bodies an enemy target names. The chief is the first body of the elite or boss role, else the first body.
+func _fm_enemies(target: String) -> Array:
+	var pool: Array = enemies.filter(func(e): return not e.dead)
+	if pool.is_empty():
+		return []
+	if target.begins_with("enemy:kind:"):
+		return pool.filter(func(e): return e.enemy_kind == target.trim_prefix("enemy:kind:"))
+	match target:
+		"enemy:all":
+			return pool
+		"enemy:random":
+			return [pool.pick_random()]
+		"enemy:first":
+			return [pool[0]]
+	for e in pool:
+		if _fm_is_chief_kind(e.enemy_kind):
+			return [e]
+	return [pool[0]]
+
+
+func _fm_units(target: String) -> Array:
+	return _fm_enemies(target) if target.begins_with("enemy:") else _fm_heroes(target)
+
+
+func _fm_say(m: Dictionary) -> void:
+	_log("[b]%s[/b] — %s" % [String(FightMods.KINDS[String(m["mod"])]["name"]).to_upper(), FightMods.describe(m)], FM_COLOR)
+
+
+func _apply_fight_mods() -> void:
+	_fm_load()
+	for m in _fight_mods:
+		var kind := String(m.get("mod", ""))
+		var target := String(m.get("target", ""))
+		match kind:
+			"malice_start":
+				malice = clampi(int(round(MALICE_CAP * float(m.get("amount", 0.0)))), 0, MALICE_CAP)
+				if not sim:
+					_refresh_malice_strip()
+			"resolve_start":
+				resolve = clampi(int(m.get("amount", 0)), 0, RESOLVE_CAP)
+				if not sim:
+					_refresh_resolve_strip()
+			"turn_order":
+				for u in _fm_units(target):
+					_fm_order.append([u, String(m.get("place", "front"))])
+			"cancel_intent":
+				for e in _fm_enemies(target):
+					_fm_cancel[e] = true
+			"hidden_hero":
+				for h in _fm_heroes(target).slice(0, 1):
+					_fm_hidden[h] = true
+					h.set_display_chip(FM_CHIP_HIDDEN, "Hidden", "Hd", Color(0.55, 0.6, 0.75),
+						"Hidden: no enemy can aim at this hero\nuntil the first round ends.")
+			"spend_lock":
+				for e in _fm_enemies(target):
+					_fm_spend_lock[e] = maxi(int(_fm_spend_lock.get(e, 0)), maxi(int(m.get("turns", 1)), 1))
+			"hero_damage":
+				pass  # laid at the spawn, in the hero's `dmg_bonus` beside the relics' (`_fm_spawn_damage`)
+			"hero_max_hp":
+				for h in _fm_heroes(target):
+					var gain := maxi(int(round(h.max_hp * float(m.get("amount", 0.0)))), 0)
+					h.max_hp += gain
+					h.hp += gain
+					h.mod_hp_gained += gain
+					h.refresh_bars()
+			"free_strike":
+				for h in _fm_heroes(target).slice(0, 1):
+					_fm_strikers.append(h)
+			"death_ward":
+				_fm_wards += maxi(int(m.get("count", 1)), 1)
+			"remove_escort", "heal_after_win":
+				pass  # read at the warband's fielding and at the victory
+		_fm_say(m)
+	# A ward spent before a quit stays spent: the encounter carries the count, saved as each ward lands (`_fm_ward`).
+	if _fm_wards > 0 and Run.active:
+		var spent := int(Run.encounter.get(FM_WARDS_SPENT, 0))
+		if spent > 0:
+			_fm_wards = maxi(_fm_wards - spent, 0)
+			_log("The ward was spent before the fight was left (%d of the fight's)" % spent, FM_COLOR)
+	if _fm_wards > 0:
+		for h in heroes:
+			if not h.is_companion:
+				h.fight_ward_cb = _fm_ward
+	# The first round: every unit standing at the opening, each crossed off as its turn comes (`_fm_note_turn`).
+	if not _fm_hidden.is_empty():
+		for u in _hero_side() + enemies:
+			if not u.dead:
+				_fm_round_left[u] = true
+
+
+# turn_order, once the opening clocks are seeded: FRONT is ahead of every opening roll and behind only the Tracker's
+# -0.01 (a class passive outranks a modifier, IO §0.5); BACK is behind the slowest opening on the field.
+func _fm_turn_order() -> void:
+	for pair in _fm_order:
+		var u: BattleUnit = pair[0]
+		if u == null or u.dead:
+			continue
+		if String(pair[1]) == "back":
+			var last := 0.0
+			for o in heroes + enemies:
+				if o != u and not o.dead and o.next_time < INF:
+					last = maxf(last, o.next_time)
+			u.next_time = last + 0.01
+		else:
+			u.next_time = -0.005
+
+
+# cancel_intent, once every intent is declared: the move is thrown away now and the body loses its first turn
+# (`_fm_lose_first_turn`); the chip says so until then.
+func _fm_open_intents() -> void:
+	for e in _fm_cancel.keys():
+		if e == null or not is_instance_valid(e) or e.dead:
+			continue
+		_discard_intent(e, "cancelled")
+		e.set_display_chip(FM_CHIP_CANCEL, "Cancelled", "Cx", Color(0.85, 0.75, 0.4),
+			"Its first move is cancelled:\nit loses its first turn.")
+		e.float_text("CANCELLED", Color(0.85, 0.75, 0.4))
+
+
+# The body's first turn, lost to a cancelled move: true when it was (the loop moves on), as a stun's is.
+func _fm_lose_first_turn(u: BattleUnit) -> bool:
+	if u.is_hero or not _fm_cancel.has(u):
+		return false
+	_fm_cancel.erase(u)
+	u.remove_display_chip(FM_CHIP_CANCEL)
+	_log("%s's first move was cancelled — it loses the turn" % u.unit_name, FM_COLOR)
+	_discard_intent(u, "cancelled")
+	_declare_intent(u, 2)
+	u.tick_statuses()
+	u.tick_cooldowns()
+	u.next_time += BASIC_DELAY * 100.0 / u.effective_speed()
+	return true
+
+
+# A turn begins: the body's own count moves, and a hidden hero steps out once the first round is over — at the start of
+# the first turn after every unit present at the opening has had one (a lost turn is a turn had). A unit that fell or is
+# off the timeline (held) before its turn is crossed off, so the round cannot wait on it forever.
+func _fm_note_turn(u: BattleUnit) -> void:
+	_fm_body_turns[u] = int(_fm_body_turns.get(u, 0)) + 1
+	if _fm_hidden.is_empty():
+		return
+	for w in _fm_round_left.keys():
+		if not is_instance_valid(w) or w.dead or is_inf(w.next_time):
+			_fm_round_left.erase(w)
+	if _fm_round_left.is_empty():
+		for h in _fm_hidden.keys():
+			if is_instance_valid(h):
+				h.remove_display_chip(FM_CHIP_HIDDEN)
+				if not h.dead:
+					_log("%s steps out of hiding" % h.unit_name, FM_COLOR)
+		_fm_hidden.clear()
+		return
+	_fm_round_left.erase(u)
+
+
+# death_ward: the unit's last net (`fight_ward_cb`, below every death refusal of its own). True when it caught the blow.
+func _fm_ward(u: BattleUnit) -> bool:
+	if _fm_wards <= 0 or u == null or not u.is_hero or u.is_companion:
+		return false
+	_fm_wards -= 1
+	# Saved as it lands (GH's rule for a loss): a quit and a resume do not give the ward back.
+	if Run.active and not Run.encounter.is_empty():
+		Run.encounter[FM_WARDS_SPENT] = int(Run.encounter.get(FM_WARDS_SPENT, 0)) + 1
+		_bank_party_losses()
+	u.float_text("WARDED", Color(0.95, 0.85, 0.5), true)
+	_log("A ward catches the killing blow — %s stands at 1 health" % u.unit_name, FM_COLOR)
+	if _fm_wards <= 0:
+		for h in heroes:
+			h.fight_ward_cb = Callable()
+	return true
+
+
+# free_strike: each striker's basic, at a random pickable enemy, before the first turn — a free blow that moves no clock.
+func _fm_free_strikes() -> void:
+	for h in _fm_strikers:
+		if battle_over or h == null or h.dead or h.abilities.is_empty():
+			continue
+		var basic: Ability = h.abilities[0]
+		if basic.damage <= 0:
+			continue
+		var pool: Array = enemies.filter(func(e): return _pickable(e))
+		if pool.is_empty():
+			break
+		var t: BattleUnit = pool.pick_random()
+		h.float_text("FIRST STRIKE", Color(0.95, 0.85, 0.5))
+		_log("%s strikes first — a free blow as the fight opens" % h.unit_name, FM_COLOR)
+		await _resolve(h, _free_copy(basic), t, "good", true)
+		_check_end()
+	_fm_strikers.clear()

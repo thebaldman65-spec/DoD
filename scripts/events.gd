@@ -83,6 +83,10 @@
 #   (`Run.begin_event_fight`); a win reopens the event on `win_step` (or ends it, with none); a loss is any lost fight.
 # MORE CONDITIONS: flags [names] (all set) · not_flags [names] (none set) · counter_min {name: n} ·
 #   counter_max {name: n} · reason "text" (the greyed sentence for any of these four).
+# ══ feat/fight-modifiers ══
+# VERBS: fight_mod {mod, scope, amount, turns, count, target, place, types, node_type, within, tag} — a modifier laid on
+#   the fights ahead (`FightMods`, scripts/fight_mods.gd, has every field and kind) · fight_mod_remove {mod | tag}.
+# CONDITIONS: track_min {key: n} · track_max {key: n} — the run's tracking (`FightMods.TRACK_KEYS`); `reason` greys them too.
 class_name Events
 
 const DATA_PATH := "res://data/events.json"
@@ -90,7 +94,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -313,6 +317,19 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 			if have < int(req["counter_min"][cn]):
 				return String(req.get("reason", "Needs %s at %d or more (it is %d)." % [
 					counter_label(run, String(cn)), int(req["counter_min"][cn]), have]))
+	# feat/fight-modifiers — the run's tracking, read by name (`Run.track`).
+	if req.has("track_min"):
+		for tk in req["track_min"]:
+			var have := int((run.get("run_track") as Dictionary).get(String(tk), 0))
+			if have < int(req["track_min"][tk]):
+				return String(req.get("reason", "Needs %s at %d or more (it is %d)." % [
+					String(FightMods.TRACK_WORDS.get(String(tk), tk)), int(req["track_min"][tk]), have]))
+	if req.has("track_max"):
+		for tk in req["track_max"]:
+			var have := int((run.get("run_track") as Dictionary).get(String(tk), 0))
+			if have > int(req["track_max"][tk]):
+				return String(req.get("reason", "Needs %s at %d or less (it is %d)." % [
+					String(FightMods.TRACK_WORDS.get(String(tk), tk)), int(req["track_max"][tk]), have]))
 	if req.has("counter_max"):
 		for cn in req["counter_max"]:
 			var have := counter_value(run, String(cn))
@@ -726,6 +743,15 @@ static func apply(run: Node, fx: Dictionary) -> String:
 		"fight":
 			run.begin_event_fight(fx)
 			return ""
+		# feat/fight-modifiers — a modifier laid on the fights ahead, named for the event that laid it; and taken off.
+		"fight_mod":
+			var fm := fx.duplicate()
+			if not fm.has("source"):
+				fm["source"] = String(config(String(run.get("pending_event"))).get("title", run.get("pending_event")))
+			return FightMods.add(run, fm)
+		"fight_mod_remove":
+			var gone := FightMods.remove(run, fx)
+			return "" if gone == 0 else "%d fight modifier%s lifted" % [gone, "" if gone == 1 else "s"]
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 

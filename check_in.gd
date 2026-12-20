@@ -443,9 +443,10 @@ func _s1f_wasting() -> void:
 	h.remove_status("barrier")
 	ok(bool(s.call("_wasting_tick", h)) and h.dead, "§1f: a hero at 3 health under Wasting did not fall")
 	# EVERY PLACE A TURN ENDS CALLS IT: the hero's turn, the enemy's (since IO §1), and a turn a stun, a freeze or a Break
-	# cost either side.
+	# cost either side. **feat/fight-modifiers moved it 5 -> 6**: an enemy whose first move an event cancelled loses its
+	# first turn (`_fm_lose_first_turn`), and a lost turn is still a turn.
 	var rb := _body("scripts/battle.gd", "_run_battle")
-	ok(rb.count("_wasting_tick(u)") == 5, "§1f: `_run_battle` calls the tick %d times, want 5 (the hero's turn, the enemy's, stunned, frozen, Broken)" % rb.count("_wasting_tick(u)"))
+	ok(rb.count("_wasting_tick(u)") == 6, "§1f: `_run_battle` calls the tick %d times, want 6 (the hero's turn, the enemy's, stunned, frozen, Broken, a cancelled first move)" % rb.count("_wasting_tick(u)"))
 	ok(_body("scripts/battle.gd", "_wasting_tick").contains("take_tick_damage("),
 		"§1f: Wasting does not go through the tick door")
 	await _clear(s)

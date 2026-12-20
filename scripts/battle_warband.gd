@@ -312,7 +312,7 @@ func _declare_intent(u: BattleUnit, ticks_ahead := 1) -> void:
 	# wounded hero (no die spent) — so the telegraph never shows a move the enemy can no longer make.
 	if u.silenced(chosen["ability"] as Ability):
 		var ls_basic := _cheapest_attack(u)
-		var ls_pool := _hero_side()
+		var ls_pool := _fm_aimable(_hero_side())
 		if ls_basic == null or ls_pool.is_empty():
 			u.intent = {}
 			_refresh_intent_plate(u)
@@ -386,6 +386,9 @@ func _discard_intent(u: BattleUnit, cause: String) -> void:
 		_log("%s is thrown away (Broken) — it waits until it is ready again" % (dc_ab as Ability).display_name, "#f08040")
 	u.intent = {}
 	_istat("intent_discarded")
+	# feat/fight-modifiers — every enemy move thrown away is counted for the run's tracking.
+	if Run.active and not u.is_hero:
+		Run.track_add("intents_cancelled")
 	_istat("intent_discard_" + cause)
 	_refresh_intent_plate(u)
 
@@ -426,7 +429,7 @@ func _revalidate_intent(u: BattleUnit) -> Dictionary:
 		# side — a Fen Lurker's refused Submerge at the Lurker itself — and the basic it falls back to strikes the heroes. The Long
 		# Silence's shape (`_declare_intent`): the most wounded of them, no die spent.
 		var fb_raw = decl.get("target")
-		var fb_side := _hero_side()
+		var fb_side := _fm_aimable(_hero_side())
 		if fb_raw == null or not is_instance_valid(fb_raw) or not fb_side.has(fb_raw):
 			decl["target"] = _lowest_hp(fb_side) if not fb_side.is_empty() else null
 	# --- 1: is the target still there? ---
@@ -445,9 +448,9 @@ func _revalidate_intent(u: BattleUnit) -> Dictionary:
 	# BATCH JL §1 — JK's RAISE CASE STOOD HERE (a Raise's target is down by design) and is deleted: a spend is never the
 	# declared action now, so no Raise reaches this branch; a spend's own re-validation is `_warband_free_spend`'s.
 	if target == null or not _pickable(target) \
-			or (not want_ally and _is_held(target)):
+			or (not want_ally and (_is_held(target) or (_fm_hidden_now(target) and not _fm_aimable(_hero_side()).has(target)))):
 		var pool: Array = enemies.filter(func(e): return _pickable(e)) if want_ally \
-			else _hero_side()
+			else _fm_aimable(_hero_side())
 		if pool.is_empty():
 			return {}
 		_istat("intent_retarget")
@@ -555,7 +558,7 @@ func _refresh_intent_plate(u: BattleUnit) -> void:
 # Returns {} when there is nothing to declare (no living heroes, no affordable
 # attack); resolution treats that as "fall back to the basic attack".
 func _choose_enemy_action(u: BattleUnit, ticks_ahead := 1) -> Dictionary:
-	var living := _hero_side()
+	var living := _fm_aimable(_hero_side())  # feat/fight-modifiers — a hidden hero is no aim
 	if living.is_empty():
 		return {}
 	var is_mocked := false
@@ -1084,6 +1087,9 @@ func _spend_price(ab: Ability, body: BattleUnit) -> int:
 # `MALICE_RALLY_BODIES` or more bodies stand and none is rallied or about to be; an Entrench while none is entrenched or about to be.
 # Each asks `_enemy_ready` its cooldown and its price on the body it names — the selection's one door, no second gate.
 func _warband_spend(u: BattleUnit, ticks_ahead := 1, held := 0) -> Array:
+	# feat/fight-modifiers — a body an event holds back spends no Malice on its first turns.
+	if _fm_spend_locked(u, ticks_ahead):
+		return []
 	var standing: Array = enemies.filter(func(e): return not e.dead)
 	var raise := _find_spend(u, "malice_raise")
 	if raise != null and _enemy_ready(u, raise, ticks_ahead):

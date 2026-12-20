@@ -4,6 +4,33 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Fight modifiers from events — 2026-12-19
+
+**Why a modifier is laid on the run, not on the encounter.** An event happens before the fight it changes, often several nodes
+before; the encounter does not exist yet. So the modifier sits on the run with a scope (the next fight, one node, every fight)
+and the battle reads the ones that bind it at the spawn. A quit fight restarts from its opening (GH), so it reads them again,
+and a fight's end is what spends them.
+
+**Why a cancelled move costs the enemy its first turn.** Throwing the intent away alone would change nothing: the body
+re-declares and acts on its turn. Losing the turn, as a stun does, is what makes "its first move is cancelled" true. NEEDS A
+RULING if the designer meant only that the shown move changes.
+
+**Why the ward and the first round changed (the designer, 20 Dec).** A quit fight restarts from its opening, but the party's
+losses do not (GH); a spent ward is the party's loss, so it is written on the encounter as it lands, the way health is, and a
+resume subtracts it. The first round is every unit at the opening having its turn, not 100 ticks, so a slow warband cannot
+find a hero who hid; a unit that falls or is held before its turn is crossed off, or the round would never end.
+
+**Why the ward sits below every other save.** A hero's own refusals (Undying Rage, Ashes) and the Holy Cleric's net answer
+first, so the event's ward is spent only when nothing else would have caught the blow.
+
+**Why the tracking is its own ledger.** The run summary's tally is switched off under a summoned debug node; an event reading a
+count should see every fight the designer plays while testing, so the tracking has its own store and one writer.
+
+**Why the damage lands at the spawn.** The strike loop reads a hero's `dmg_bonus` in one place, and the runes and relics
+write it at the spawn only (IM, HP); a modifier is one more writer there, so a "random" or "lowest health" target picks its
+party slot at the spawn too. The cancelled first move is a fourth lost-turn path beside stunned, frozen and Broken, so the
+gates that count those paths (`check_in`, `check_io`, `check_ji`) were moved by one each, with a note where they count.
+
 ## Polish after the move to 1080 — 2026-12-19
 
 **Why the skin is drawn in a scaled space.** A StyleBoxTexture draws a 9-slice at one UI unit an art pixel, which the

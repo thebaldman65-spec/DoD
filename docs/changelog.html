@@ -30,6 +30,22 @@ and stay legible in every state.</li>
 floating combat text of the bear's summon (Guardian's Roar, and Mocked on the orc it taunted), caught mid-fade. Kept.</li>
 </ul>
 
+<h2>2026-12-19 &mdash; Fight modifiers from events, and the run&rsquo;s tracking</h2>
+<p><b>No event a player meets has changed</b>; what is new is what an event may now lay on the fights ahead. A choice&rsquo;s
+<code>fight_mod</code> verb lays a modifier on the next fight (or the next of the kinds it names), on the fight at one map node (the
+nearest elite ahead by default, named on that node&rsquo;s hover), or on every fight until an event lifts it
+(<code>fight_mod_remove</code>). Twelve kinds: the warband&rsquo;s Malice or the heroes&rsquo; Resolve opening primed; a unit at the
+front or back of the turn order; an enemy&rsquo;s first move cancelled (it loses its first turn); an escort kept away from a chief;
+a hero hidden from the warband for the first round; an enemy unable to spend Malice for its first turns; heroes dealing more
+damage or carrying more maximum health for the fight; a heal after every won fight; a free strike before the first turn; and a
+ward that turns one killing blow a fight into 1 health, which stays spent if the fight is quit and resumed. The first round a hero hides
+lasts until every unit present at the start of the fight has had its turn. <b>The run now counts</b> what an event can ask about through
+<code>track_min</code> / <code>track_max</code>: fight lengths, heroes falling, consumables used, enemy moves cancelled, Sloppy
+presses, enemy bleedouts, Peddler purchases and wounds treated. <b>The run save is v20</b>; a v19 save loads with no modifier
+and every count at 0. A test event, <i>TEST &mdash; The Omen Stones</i>, lays them from the debug event picker, and the map&rsquo;s
+debug menu has <b>Fight Modifiers and Tracking</b>, a screen listing both that can also lay each kind for testing. A new gate,
+<code>check_fight_mods</code>, holds all of it every full battery.</p>
+
 <h2>2026-12-19 &mdash; The game at 1920&times;1080</h2>
 <p><b>Nothing about the rules or balance changed.</b> The window is 1920&times;1080. Every screen keeps its arrangement and
 is re-proportioned to the larger frame, with its text, panels, buttons and icons a quarter larger than at 1280&times;720 so

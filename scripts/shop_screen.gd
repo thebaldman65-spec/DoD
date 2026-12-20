@@ -452,6 +452,7 @@ const WARD_W := 340
 func _ward_the_road() -> void:
 	if not Run.ward_the_road():
 		return
+	Run.track_add("peddler_purchases")  # feat/fight-modifiers
 	_sell_pending = ""
 	_rune_sell_pending = ""
 	_draw_screen()
@@ -465,6 +466,7 @@ const TREAT_W := 380
 func _treat_a_wound() -> void:
 	if not Run.treat_wound():
 		return
+	Run.track_add("peddler_purchases")  # feat/fight-modifiers
 	_sell_pending = ""
 	_rune_sell_pending = ""
 	_draw_screen()
@@ -481,6 +483,7 @@ func _buy_item(id: String) -> void:
 		return
 	Run.gold -= price
 	Run.tally_add("gold_spent", price)
+	Run.track_add("peddler_purchases")  # feat/fight-modifiers
 	# Buying is the opposite intent to selling: an armed Sell is stale now.
 	_sell_pending = ""
 	_draw_screen()
@@ -534,6 +537,7 @@ func _buy_rune(offer_idx: int) -> void:
 	# hero it was rolled for (HR §1), a crest rune in the bag.
 	if not Run.buy_rune(rune, Run.party[int(offer["member_idx"])]):
 		return
+	Run.track_add("peddler_purchases")  # feat/fight-modifiers
 	offers.remove_at(offer_idx)
 	_draw_screen()
 
