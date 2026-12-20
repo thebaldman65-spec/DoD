@@ -147,6 +147,10 @@ func _draw_screen() -> void:
 		btn.custom_minimum_size = Vector2(680, 46)
 		var req: Dictionary = now.get("requires", {})
 		var fail := Events.failed_reason(Run, req)
+		# THE ICE-LOCKED CARAVAN — a choice marked `hide_unmet` is not drawn while it is closed (a core rune's own way).
+		if fail != "" and bool(now.get("hide_unmet", false)):
+			btn.free()
+			continue
 		if fail != "":
 			btn.disabled = true
 			btn.tooltip_text = fail
@@ -453,6 +457,12 @@ func _walk_away() -> Dictionary:
 	if st.has("choose"):
 		return {}
 	var choices: Array = Events.step_cfg(Run.pending_event, String(st.get("step", ""))).get("choices", [])
+	# THE ICE-LOCKED CARAVAN — a choice that does nothing and ENDS the event is the walk-away first; a page whose
+	# do-nothing choices only turn pages (the caravan's crates) is left by its own leave, not by its first crate.
+	for c in choices:
+		if (c as Dictionary).get("effects", []).is_empty() and String((c as Dictionary).get("next", "")) == "" \
+				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":
+			return c
 	for c in choices:
 		if (c as Dictionary).get("effects", []).is_empty() \
 				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":

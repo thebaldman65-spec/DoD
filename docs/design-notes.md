@@ -55,6 +55,23 @@ count should see every fight the designer plays while testing, so the tracking h
 write it at the spawn only (IM, HP); a modifier is one more writer there, so a "random" or "lowest health" target picks its
 party slot at the spawn too. The cancelled first move is a fourth lost-turn path beside stunned, frozen and Broken, so the
 gates that count those paths (`check_in`, `check_io`, `check_ji`) were moved by one each, with a note where they count.
+## The Ice-Locked Caravan — 2026-12-19
+
+**Why it lives in `data/events.json` and not a file of its own.** The engine reads two files, the authored events and the
+test events; a file per event would have meant a loader change shared with every branch building an event. The brief said
+to add it to `events.json` when the engine could not take its own file.
+
+**Why the engine grew, and only by general pieces.** The design needs a random caravan (1 Clear, 2 Frosted, 2 Opaque, at most
+one bomb, a rare rune that is usually Opaque), choices whose effect depends on what a crate holds, and buttons only some
+parties see. None of that was expressible in data, so the engine learned a `deal`, `effects_if` / `requires_if`,
+`hide_unmet` and two conditions, each usable by any later event; the caravan itself is data only. Its JSON is generated
+(`gen_event_caravan.py`) because every crate repeats its clue for each clarity and content.
+
+**Why Opaque gold and the Opaque bomb read alike.** Opaque is size and shape only, and both are small heavy crates; the
+puzzle is what to trust. The clue stays honest at every level.
+
+**Why the field kit is used on the spot.** There is no field-kit item to carry; the kit treats one lasting wound when the
+crate is freed (the treatment door every event uses). The Silt Crown that blocks it does not exist yet.
 
 ## Polish after the move to 1080 — 2026-12-19
 

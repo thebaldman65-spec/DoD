@@ -49,6 +49,22 @@ the sequence's rules and its page, the duel's rules turn by turn, every champion
 proved unfair), the duel on its screen, the bot playing both demos, and the player's files.</li>
 </ul>
 
+<h2>2026-12-19 &mdash; The Ice-Locked Caravan (feat/event-caravan)</h2>
+<ul>
+<li><b>New event: The Ice-Locked Caravan</b>, the Frozen Plains' own (Event 5 of the event designs). Five crates locked in
+ice, read through Clear, Frosted or Opaque ice; a storm of 6 actions; chip (2), smash (1, potions break) or inspect (1, the ice
+one level clearer) a crate; a bomb crate that explodes when smashed (every hero 15%); the caravan master's strongbox, which only
+a Warrior can break free (2) for a relic; the Cryomancer's thin crate (chips for 1), the Pyromancer's thaw (one crate whole for
+1) and the Survivalist's free inspect. At 0 the blizzard takes 75% of the Mana each hero holds and every closed crate.</li>
+<li><b>The event engine learned</b> a <code>deal</code> (numbers dealt onto an event's counters as it opens),
+<code>effects_if</code> / <code>requires_if</code> on a choice, <code>hide_unmet</code> (a choice drawn only when open), the
+<code>core_rune</code> and <code>class_among_heroes</code> conditions, and <code>mana_pct</code> of the Mana held now.</li>
+<li>Escape on an event page now takes a do-nothing choice that ends the event before one that only turns a page.</li>
+<li><b>Debug:</b> the map's Test a node menu has <i>The Ice-Locked Caravan</i>, which starts it wherever the heroes stand.</li>
+<li>New gate <code>check_event_caravan</code>; <code>check_event_engine</code> §1 reads only events not built on the engine;
+<code>test_batch_bk</code> §4 reads an event of pages by its pages.</li>
+</ul>
+
 <h2>2026-12-19 &mdash; Polish after the move to 1080 (fix/1080p-polish)</h2>
 <ul>
 <li><b>The pixel-art skin at exactly 2&times;.</b> Panel frames and buttons are drawn at 2 screen pixels an art pixel

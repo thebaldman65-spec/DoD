@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers)</b></p>
+<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -366,7 +366,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 8 authored.</li>
+buttons.</b> 9 authored, the Ice-Locked Caravan among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -381,13 +381,32 @@ entry &mdash; so authoring a ninth boon does not make boons commoner.</p>
 applied at battle spawn) / item / random_item / revive_pct (the fallen
 return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full) / <b>rune_grant</b>
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
+mana_pct may take its share of the Mana each hero holds now rather than of the bar, and then passes over a Warrior's Rage /
 <b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
 other owed pick) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, &sect;3e) —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
-fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e)). Adding an event is a JSON edit; adding a verb is one handler. <b>20 events</b>
+fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
+<code>core_rune</code> (a hero wears that spec's core rune), <code>class_among_heroes</code> (a hero of that class)). Adding an event is a JSON edit; adding a verb is one handler. <b>21 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
+<p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
+returning events, text and labels a condition reveals, a deal (numbers dealt at random onto its counters as it opens), choices
+whose effects and requirements a condition picks, choices drawn only for the heroes who can take them, and a fight that
+returns to the event on a win.</p>
+<p><b>The Ice-Locked Caravan</b> (the Frozen Plains only) is a puzzle with no fight: five crates locked in ice and the caravan
+master's strongbox, and a storm of <b>6 actions</b> shown under the text. Each crate shows its contents through the ice at one of
+three levels, honest at each: <b>Clear</b> (exactly what is inside), <b>Frosted</b> (the kind of thing: "glass vials packed in
+straw") or <b>Opaque</b> (size and shape only); every caravan deals 1 Clear, 2 Frosted and 2 Opaque. On a crate the heroes can
+<b>chip it free carefully</b> (2 storm, contents whole), <b>smash it</b> (1 storm; potions break), or <b>inspect it</b> (1 storm,
+the ice one level clearer); the heroes may leave at any time with what it freed. The contents: 40 gold; 2 Health Potions;
+2 Mana Potions; a field kit (treats one lasting wound at once); a rune (in about one caravan in three, and Opaque four times in
+five); and, in half the caravans and never twice, 2 Bombs, whose Frosted clue is "something heavy and round, packed in straw":
+smashed, it explodes on the heroes (every hero takes 15% of maximum health as damage) and is lost. A <b>Warrior</b> can break the
+strongbox free (2 storm) for a relic; without a Warrior it cannot be opened. A hero wearing the <b>Cryomancer</b> core rune reads
+one crate as thin ice that chips for 1; the <b>Pyromancer</b> core rune thaws one crate, whole, for 1; the <b>Survivalist</b> core
+rune inspects once for nothing. When the storm reaches 0 the blizzard hits: every hero loses <b>75% of the Mana they hold</b>
+(the Warrior's Rage is untouched) and every crate still closed is lost.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>

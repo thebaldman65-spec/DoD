@@ -91,6 +91,16 @@
 # VERBS: fight_mod {mod, scope, amount, turns, count, target, place, types, node_type, within, tag} — a modifier laid on
 #   the fights ahead (`FightMods`, scripts/fight_mods.gd, has every field and kind) · fight_mod_remove {mod | tag}.
 # CONDITIONS: track_min {key: n} · track_max {key: n} — the run's tracking (`FightMods.TRACK_KEYS`); `reason` greys them too.
+# ══ THE ICE-LOCKED CARAVAN (feat/event-caravan) — what its puzzle needed that the engine could not say ═══════════════
+#   deal         [{counters, hands, unless}]  dealt once, when the event opens, in order: one of `hands` is drawn by its
+#                                             `weight`, its `values` shuffled onto the entry's counters that no earlier
+#                                             entry dealt (a short hand deals some of them, a long one a random few of its
+#                                             values); `unless` [values] skips the entry when an earlier one dealt any.
+#   choice.effects_if / choice.requires_if  [{requires, value}]   the first variant whose requirement holds replaces the
+#                                             choice's `effects` or `requires`, so what a choice does can read the deal.
+#   choice.hide_unmet true                    a choice whose requirement fails is not drawn at all (a core rune's own way).
+# MORE CONDITIONS: core_rune [spec ids] (a hero wears that spec's core rune) · class_among_heroes [class keys].
+#   mana_pct {of: "current"} takes its share of the Mana each hero has now, and passes over a Warrior's Rage.
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -308,6 +318,27 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 	if req.has("wounded") and run.wound_to_treat(_targets(run, {"target": String(req["wounded"])})).is_empty():
 		return "Needs a hero carrying a wound." if String(req["wounded"]) != "fell" \
 			else "Needs a hero left down by the last fight who carries a wound."
+	# THE ICE-LOCKED CARAVAN — a core rune worn (the spec's own engine, slotted) and a class among the heroes.
+	if req.has("core_rune"):
+		var worn := false
+		var cores := PackedStringArray()
+		for spec in req["core_rune"]:
+			cores.append(String(Classes.SPEC_INFO.get(String(spec), {}).get("name", spec)))
+			for member in run.get("party"):
+				if Runes.held_engines(member).has(Classes.engine_of_spec(String(spec))):
+					worn = true
+		if not worn:
+			return "Needs a hero wearing the %s core rune." % " or ".join(cores)
+	if req.has("class_among_heroes"):
+		var have_class := false
+		var classes := PackedStringArray()
+		for ck in req["class_among_heroes"]:
+			classes.append(String(ck).capitalize())
+			for member in run.get("party"):
+				if String(member.get("key", "")) == String(ck):
+					have_class = true
+		if not have_class:
+			return "Needs a %s among the heroes." % " or ".join(classes)
 	# THE EVENT ENGINE — the run's flags and the event's own counters. A flag is hidden state, so its sentence is the
 	# requirement's own `reason` when it carries one, and a plain one when it does not.
 	if req.has("flags"):
@@ -361,7 +392,47 @@ static func session(run: Node, id: String) -> Dictionary:
 		for cn in defs:
 			counters[String(cn)] = int((defs[cn] as Dictionary).get("start", 0))
 		st["counters"] = counters
+		_deal(config(id).get("deal", []), counters)
 	return st
+
+
+# THE ICE-LOCKED CARAVAN — the event's `deal`, onto its counters, once, as the event opens (see the header).
+static func _deal(entries: Array, counters: Dictionary) -> void:
+	var dealt := {}
+	for e in entries:
+		if not (e is Dictionary):
+			continue
+		var entry: Dictionary = e
+		var skip := false
+		for cn in dealt:
+			if (entry.get("unless", []) as Array).has(counters[cn]) \
+					or (entry.get("unless", []) as Array).has(float(counters[cn])):
+				skip = true
+		if skip:
+			continue
+		var open: Array = []
+		for cn in entry.get("counters", []):
+			if not dealt.has(String(cn)):
+				open.append(String(cn))
+		var hands: Array = entry.get("hands", [])
+		if open.is_empty() or hands.is_empty():
+			continue
+		var total := 0
+		for h in hands:
+			total += int((h as Dictionary).get("weight", 1))
+		var roll := randi_range(1, maxi(total, 1))
+		var hand: Dictionary = hands.back()
+		for h in hands:
+			roll -= int((h as Dictionary).get("weight", 1))
+			if roll <= 0:
+				hand = h
+				break
+		var values: Array = (hand.get("values", []) as Array).duplicate()
+		values.shuffle()
+		open.shuffle()
+		for i in mini(values.size(), open.size()):
+			counters[open[i]] = int(values[i])
+			dealt[open[i]] = true
 
 
 # The page `step` of event `id`: the event itself for the step "", an entry of its `steps` otherwise.
@@ -429,11 +500,18 @@ static func reveal(run: Node, entry: Dictionary, field: String) -> String:
 
 # A choice with its label and outcome revealed. A choice with no variants is returned as it is, not a copy.
 static func reveal_choice(run: Node, choice: Dictionary) -> Dictionary:
-	if not (choice.has("label_if") or choice.has("outcome_if")):
+	if not (choice.has("label_if") or choice.has("outcome_if") or choice.has("effects_if") or choice.has("requires_if")):
 		return choice
 	var out: Dictionary = choice.duplicate(true)
 	out["label"] = reveal(run, choice, "label")
 	out["outcome"] = reveal(run, choice, "outcome")
+	# THE ICE-LOCKED CARAVAN — what the choice does, and what it needs, as the deal and the counters stand.
+	for field in ["effects", "requires"]:
+		for v in choice.get(field + "_if", []):
+			if v is Dictionary and failed_reason(run, (v as Dictionary).get("requires", {})) == "":
+				var val: Variant = (v as Dictionary).get("value", [] if field == "effects" else {})
+				out[field] = val.duplicate(true) if (val is Array or val is Dictionary) else val
+				break
 	return out
 
 
@@ -530,6 +608,13 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			return "%s lose%s %d%% health" % [", ".join(hurt),
 				"s" if hurt.size() == 1 else "", int(round(amount * 100))]
 		"mana_pct":
+			# THE ICE-LOCKED CARAVAN — `of: "current"`: a share of the Mana each hero holds now, and never the Warrior's
+			# Rage (it opens every fight at zero and is not carried between them).
+			if String(fx.get("of", "")) == "current":
+				for m in _targets(run, fx):
+					if int((run.HERO_BASE.get(String(m.get("key", "")), {}) as Dictionary).get("mana", 0)) > 0:
+						m["mana"] = clampi(int(m["mana"]) + int(round(int(m["mana"]) * amount)), 0, int(m["max_mana"]))
+				return "%+d%% of the Mana each hero held" % int(round(amount * 100))
 			for m in _targets(run, fx):
 				m["mana"] = clampi(int(m["mana"])
 					+ int(round(int(m["max_mana"]) * amount)), 0, int(m["max_mana"]))
