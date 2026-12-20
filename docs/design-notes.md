@@ -12,7 +12,7 @@ have found included (tooltips, pop-ups, chips), and renders the text at the wind
 is that code lays out in UI units (1536x864) rather than pixels; sprites undo the scale (`Look.SPRITE_FIT`) so they stay at
 2 px a pixel, and backgrounds authored at 960x540 land on exactly 2x.
 
-**Why the rows alternate.** A front body between two back bodies hides neither; with a beast in the party and six enemies,
+**Why the rows alternate.** A front body between two back bodies hides neither; with a companion in the party and six enemies,
 no body is more than a quarter hidden, and the middle stays open for the eye and the effects.
 
 ## The event engine — 2026-12-18
