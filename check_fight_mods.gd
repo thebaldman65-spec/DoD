@@ -14,8 +14,8 @@
 #   §4  THE SAVE: written at `Run.SAVE_VERSION` (20) with the modifiers, their numbering and the tracking, and read back
 #       whole; a v19 save loads with none; a modifier of a kind this build does not hold is dropped.
 #   §5  IN A FIGHT: Malice and Resolve open primed; damage and maximum health raised for the fight alone (the victory's sync
-#       writes the member's own maximum); the ward catches one killing blow; the spend lock refuses the first N turns; a
-#       hidden hero is no enemy's aim and the lone hero cannot hide; an escort stays away beside a chief; the chief's first
+#       writes the member's own maximum); the ward catches one killing blow and stays spent through a quit and a resume; the spend lock refuses the first N turns; a
+#       hidden hero is no enemy's aim until every unit at the opening has acted and the lone hero cannot hide; an escort stays away beside a chief; the chief's first
 #       move is thrown away and its first turn lost; the turn order front and back; a free strike lands before the first turn;
 #       heal after a win; the fight's end spends what it was fought under and books the tracking.
 #   §6  THE TRACKING: each count is moved by its door (cancelled moves, Sloppy presses, a hero's fall, wounds treated), and
@@ -342,6 +342,15 @@ func _s5_fight() -> void:
 	cler.hp = 5
 	cler.take_hit(9999, 0)
 	ok(not cler.dead and cler.hp == 1 and int(sc._fm_wards) == 0, "§5: the ward catches a killing blow — the hero stands at 1")
+	ok(int(_run.encounter.get(sc.FM_WARDS_SPENT, 0)) == 1, "§5: the spent ward is written on the encounter (%s)" % str(_run.encounter.get(sc.FM_WARDS_SPENT)))
+	var on_disk := {}
+	var sf := FileAccess.open(String(_run.save_path), FileAccess.READ)
+	if sf != null:
+		var d: Variant = sf.get_var(true)
+		sf.close()
+		if d is Dictionary:
+			on_disk = (d as Dictionary).get("encounter", {})
+	ok(int(on_disk.get(sc.FM_WARDS_SPENT, 0)) == 1, "§5: and saved as it lands, so a quit keeps it spent (on disk: %s)" % str(on_disk.get(sc.FM_WARDS_SPENT)))
 	cler.take_hit(9999, 0)
 	ok(cler.dead, "§5: the ward is spent: the next killing blow lands")
 	ok(int(sc._fm_heroes_fell) == 1, "§5: the fall is counted for the tracking")
@@ -350,10 +359,18 @@ func _s5_fight() -> void:
 	sc._fm_body_turns[e0] = 0
 	ok(sc._fm_spend_locked(e0, 1) and sc._fm_spend_locked(e0, 2) and not sc._fm_spend_locked(e0, 3),
 		"§5: the spend lock refuses the body's first two turns and not its third")
+	# A resume: the same fight opened again on the encounter the save carries. The ward stays spent.
+	var resumed_enc: Dictionary = _run.encounter.duplicate(true)
+	sc.queue_free()
+	await process_frame
+	sc = await Gate.spawn(self, NO_SPECS, {"fight_mods": fm, "encounter": resumed_enc})
+	ok(int(sc._fm_wards) == 0 and not sc.heroes[2].fight_ward_cb.is_valid(),
+		"§5: a fight resumed after the ward was spent opens with no ward (wards %d)" % int(sc._fm_wards))
 	# Hidden: a fresh spawn, the Cleric standing.
 	sc.queue_free()
 	await process_frame
 	sc = await Gate.spawn(self, NO_SPECS, {"fight_mods": fm})
+	ok(int(sc._fm_wards) == 1 and sc.heroes[2].fight_ward_cb.is_valid(), "§5: a fresh fight arms the ward again")
 	cler = sc.heroes[2]
 	var aim: Array = sc._fm_aimable(sc._hero_side())
 	ok(sc._fm_hidden_now(cler) and not aim.has(cler) and aim.size() == sc._hero_side().size() - 1,
@@ -367,12 +384,27 @@ func _s5_fight() -> void:
 				aimed_at_her += 1
 	ok(aimed_at_her == 0, "§5: 40 choices a body never aim at her (got %d)" % aimed_at_her)
 	ok(sc._fm_aimable([cler]) == [cler], "§5: a hero standing alone cannot hide")
-	var was_clock: float = sc._clock
-	sc._clock = 100.0
-	sc._fm_note_turn(sc.enemies[0])
+	# The first round is every unit present at the opening having its turn: she stays hidden through the last of them,
+	# and steps out as the next turn begins.
+	var opening: Array = []
+	for u in sc._hero_side() + sc.enemies:
+		if not u.dead:
+			opening.append(u)
+	# The spawn runs to the first press, so the unit due first (the Tracker's Hunter) has already begun its turn.
+	var begun := opening.filter(func(u): return int(sc._fm_body_turns.get(u, 0)) > 0)
+	var waits_ok := begun.size() >= 1 and begun.all(func(u): return not sc._fm_round_left.has(u)) \
+		and opening.filter(func(u): return not begun.has(u)).all(func(u): return sc._fm_round_left.has(u))
+	ok(waits_ok, "§5: the first round waits on every unit at the opening that has not had its turn (%d waiting, %d begun, of %d)" % [sc._fm_round_left.size(), begun.size(), opening.size()])
+	var saved_turns: Dictionary = sc._fm_body_turns.duplicate()
+	var hid_through := true
+	for u in opening:
+		sc._fm_note_turn(u)
+		hid_through = hid_through and sc._fm_hidden_now(cler)
+	ok(hid_through and sc._fm_round_left.is_empty(), "§5: she is hidden through every opening unit's first turn, the last one's included")
+	sc._fm_note_turn(opening[0])
 	ok(not sc._fm_hidden_now(cler) and not cler.has_display_chip(sc.FM_CHIP_HIDDEN) and sc._fm_hidden.is_empty(),
-		"§5: once the first round is over she steps out, her chip gone")
-	sc._clock = was_clock
+		"§5: once every unit at the opening has acted she steps out as the next turn begins, her chip gone")
+	sc._fm_body_turns = saved_turns
 	# The turn order (read before any of these bodies has acted: the Hunter's turn waits on a press).
 	var mage: BattleUnit = sc.heroes[1]
 	ok(is_equal_approx(mage.next_time, -0.005), "§5: the Mage is placed at the front, behind only the Tracker (%.3f)" % mage.next_time)

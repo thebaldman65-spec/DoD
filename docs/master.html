@@ -530,12 +530,12 @@ by default), whose hover then says what it carries; passed by, it is gone &mdash
 <li><b>Turn order</b>: a hero or an enemy opens at the front of the turn order (behind only the Tracker) or at the back.</li>
 <li><b>First move cancelled</b>: an enemy (the warband&rsquo;s chief by default) has its first declared move thrown away and loses its first turn, as a stun takes one; a chip says so until then.</li>
 <li><b>Escort removed</b>: beside a chief (an elite or a boss), the last-listed escort is not fielded. A warband with no chief keeps every body.</li>
-<li><b>Hidden</b>: one hero cannot be aimed at by the warband during the first round (the timeline&rsquo;s first 100 ticks); a chip says so. A hero standing alone cannot hide.</li>
+<li><b>Hidden</b>: one hero cannot be aimed at by the warband during the first round, which ends when every unit present at the start of the fight has had its turn (a lost turn counts; a unit that falls or is held first is not waited on); a chip says so. A hero standing alone cannot hide.</li>
 <li><b>Malice held</b>: an enemy cannot spend Malice on its first N turns.</li>
 <li><b>Damage</b> and <b>Maximum health</b>: heroes deal a share more damage, or carry a share more maximum health, for the fight alone.</li>
 <li><b>Heal after a win</b>: after each won fight, heroes heal a share of maximum health (said on the victory card).</li>
 <li><b>Free strike</b>: one hero&rsquo;s basic attack lands on a random enemy before the first turn, costing no turn.</li>
-<li><b>Killing blow absorbed</b>: once a fight, a blow that would fell a hero leaves the hero at 1 health instead, after every save of the hero&rsquo;s own.</li>
+<li><b>Killing blow absorbed</b>: once a fight, a blow that would fell a hero leaves the hero at 1 health instead, after every save of the hero&rsquo;s own. A spent ward stays spent if the fight is quit and resumed.</li>
 </ul>
 <p><b>The run&rsquo;s tracking</b> counts what an event can ask about (<code>track_min</code> / <code>track_max</code> conditions): fights
 fought; the last fight&rsquo;s length in turns, the longest and the total; whether a hero fell in the last fight, in how many fights one

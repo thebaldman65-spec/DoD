@@ -3174,8 +3174,8 @@
   "check_fight_mods": {
    "kind": "gate",
    "checks": [
-    116,
-    116
+    122,
+    122
    ],
    "checks_obs": 1,
    "fails": [
@@ -3188,7 +3188,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**feat/fight-modifiers: 116.** Fight modifiers and the run's tracking: §1 every kind lays and says it, an unknown kind lays nothing, a node modifier finds its node or falls back; §2 run / next / node binding, spending and passing; §3 the `fight_mod` and `fight_mod_remove` verbs, the `track_min` / `track_max` conditions, the test event's stones; §4 the save at 20 round trip, a v19 save, an unknown kind dropped; §5 in a fight — Malice and Resolve primed, damage and maximum health for the fight alone, the ward, the spend lock, hiding, an escort away, the chief's cancelled first move, turn order front and back, the free strike, heal after a win, the fight's end; §6 the tracking's doors; §7 the debug screen and the node hover; §8 the player's files. Four planted breaks (the ward's hook, the spend, the save's tracking key, the enemy's hidden filter) each turned it red on its own line. Read 116 / 0 in the work lane."
+   "note": "**feat/fight-modifiers, the designer's two rulings (20 Dec): 116 → 122.** Six checks more in §5: the spent ward written on the encounter and on disk as it lands, a resumed fight opening with no ward, a fresh fight arming it again, the first round waiting on every unit at the opening and the hidden hero kept through the last one's turn. Three planted breaks (the ward not saved, the resume ignoring it, hiding ending at the first turn) each turned it red on its own line. Read 122 / 0 in the work lane.  |  **feat/fight-modifiers: 116.** Fight modifiers and the run's tracking: §1 every kind lays and says it, an unknown kind lays nothing, a node modifier finds its node or falls back; §2 run / next / node binding, spending and passing; §3 the `fight_mod` and `fight_mod_remove` verbs, the `track_min` / `track_max` conditions, the test event's stones; §4 the save at 20 round trip, a v19 save, an unknown kind dropped; §5 in a fight — Malice and Resolve primed, damage and maximum health for the fight alone, the ward, the spend lock, hiding, an escort away, the chief's cancelled first move, turn order front and back, the free strike, heal after a win, the fight's end; §6 the tracking's doors; §7 the debug screen and the node hover; §8 the player's files. Four planted breaks (the ward's hook, the spend, the save's tracking key, the enemy's hidden filter) each turned it red on its own line. Read 116 / 0 in the work lane."
   }
  }
 }

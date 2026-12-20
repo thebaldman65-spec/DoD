@@ -3685,10 +3685,21 @@ func _apply_fight_mods() -> void:
 			"remove_escort", "heal_after_win":
 				pass  # read at the warband's fielding and at the victory
 		_fm_say(m)
+	# A ward spent before a quit stays spent: the encounter carries the count, saved as each ward lands (`_fm_ward`).
+	if _fm_wards > 0 and Run.active:
+		var spent := int(Run.encounter.get(FM_WARDS_SPENT, 0))
+		if spent > 0:
+			_fm_wards = maxi(_fm_wards - spent, 0)
+			_log("The ward was spent before the fight was left (%d of the fight's)" % spent, FM_COLOR)
 	if _fm_wards > 0:
 		for h in heroes:
 			if not h.is_companion:
 				h.fight_ward_cb = _fm_ward
+	# The first round: every unit standing at the opening, each crossed off as its turn comes (`_fm_note_turn`).
+	if not _fm_hidden.is_empty():
+		for u in _hero_side() + enemies:
+			if not u.dead:
+				_fm_round_left[u] = true
 
 
 # turn_order, once the opening clocks are seeded: FRONT is ahead of every opening roll and behind only the Tracker's
@@ -3735,16 +3746,25 @@ func _fm_lose_first_turn(u: BattleUnit) -> bool:
 	return true
 
 
-# A turn begins: the body's own count moves, and a hidden hero steps out once the first round is over.
+# A turn begins: the body's own count moves, and a hidden hero steps out once the first round is over — at the start of
+# the first turn after every unit present at the opening has had one (a lost turn is a turn had). A unit that fell or is
+# off the timeline (held) before its turn is crossed off, so the round cannot wait on it forever.
 func _fm_note_turn(u: BattleUnit) -> void:
 	_fm_body_turns[u] = int(_fm_body_turns.get(u, 0)) + 1
-	if not _fm_hidden.is_empty() and _clock >= FM_FIRST_ROUND:
+	if _fm_hidden.is_empty():
+		return
+	for w in _fm_round_left.keys():
+		if not is_instance_valid(w) or w.dead or is_inf(w.next_time):
+			_fm_round_left.erase(w)
+	if _fm_round_left.is_empty():
 		for h in _fm_hidden.keys():
 			if is_instance_valid(h):
 				h.remove_display_chip(FM_CHIP_HIDDEN)
 				if not h.dead:
 					_log("%s steps out of hiding" % h.unit_name, FM_COLOR)
 		_fm_hidden.clear()
+		return
+	_fm_round_left.erase(u)
 
 
 # death_ward: the unit's last net (`fight_ward_cb`, below every death refusal of its own). True when it caught the blow.
@@ -3752,6 +3772,10 @@ func _fm_ward(u: BattleUnit) -> bool:
 	if _fm_wards <= 0 or u == null or not u.is_hero or u.is_companion:
 		return false
 	_fm_wards -= 1
+	# Saved as it lands (GH's rule for a loss): a quit and a resume do not give the ward back.
+	if Run.active and not Run.encounter.is_empty():
+		Run.encounter[FM_WARDS_SPENT] = int(Run.encounter.get(FM_WARDS_SPENT, 0)) + 1
+		_bank_party_losses()
 	u.float_text("WARDED", Color(0.95, 0.85, 0.5), true)
 	_log("A ward catches the killing blow — %s stands at 1 health" % u.unit_name, FM_COLOR)
 	if _fm_wards <= 0:

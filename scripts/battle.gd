@@ -884,16 +884,17 @@ var _fight_mods: Array = []        # the modifiers this fight is fought under (`
 var _fm_loaded := false
 var _fm_closed := false            # the fight's end is booked once (`_fm_close`)
 var _fm_hidden := {}               # hero -> true while hidden (the first round)
+var _fm_round_left := {}           # the first round: unit -> true for each unit present at the opening that has not yet had its turn
 var _fm_cancel := {}               # enemy -> true: its first move is cancelled, and its first turn with it
 var _fm_spend_lock := {}           # enemy -> its first turns on which it may not spend Malice
 var _fm_body_turns := {}           # unit -> the turns it has started this fight
-var _fm_wards := 0                 # killing blows the ward still absorbs this fight
+var _fm_wards := 0                 # killing blows the ward still absorbs this fight (less those spent before a quit)
+const FM_WARDS_SPENT := "fm_wards_spent"  # the encounter's key: wards this fight spent, saved as each lands, so a resume does not re-arm them
 var _fm_strikers: Array = []       # heroes who strike once, free, as the fight opens
 var _fm_order: Array = []          # [unit, "front" | "back"] for the opening turn order
 var _fm_heroes_fell := 0           # hero falls this fight (raised again or not), for the run's tracking
 var _fm_heal_line := ""            # what heal_after_win healed, said on the victory card
 var _fm_dmg_pick: Dictionary = {}   # hero_damage aimed at "random" / "lowest_hp": modifier uid -> the party slot picked
-const FM_FIRST_ROUND := 100.0      # the first round: the timeline's first 100 ticks, one turn of a body at speed 100
 const FM_CHIP_HIDDEN := "fm_hidden"
 const FM_CHIP_CANCEL := "fm_cancelled"
 const FM_COLOR := "#e0c070"
@@ -6313,7 +6314,7 @@ func _fm_load() -> void:
 
 
 func _fm_hidden_now(h: BattleUnit) -> bool:
-	return h != null and _fm_hidden.has(h) and _clock < FM_FIRST_ROUND
+	return h != null and _fm_hidden.has(h)
 
 
 # The heroes' side an enemy may aim at: a hidden hero is left out — unless that would leave nothing, since a hero

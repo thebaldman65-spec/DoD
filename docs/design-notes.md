@@ -15,6 +15,11 @@ and a fight's end is what spends them.
 re-declares and acts on its turn. Losing the turn, as a stun does, is what makes "its first move is cancelled" true. NEEDS A
 RULING if the designer meant only that the shown move changes.
 
+**Why the ward and the first round changed (the designer, 20 Dec).** A quit fight restarts from its opening, but the party's
+losses do not (GH); a spent ward is the party's loss, so it is written on the encounter as it lands, the way health is, and a
+resume subtracts it. The first round is every unit at the opening having its turn, not 100 ticks, so a slow warband cannot
+find a hero who hid; a unit that falls or is held before its turn is crossed off, or the round would never end.
+
 **Why the ward sits below every other save.** A hero's own refusals (Undying Rage, Ashes) and the Holy Cleric's net answer
 first, so the event's ward is spent only when nothing else would have caught the blow.
 
