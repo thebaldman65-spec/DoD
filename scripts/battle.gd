@@ -892,7 +892,8 @@ var _fm_strikers: Array = []       # heroes who strike once, free, as the fight 
 var _fm_order: Array = []          # [unit, "front" | "back"] for the opening turn order
 var _fm_heroes_fell := 0           # hero falls this fight (raised again or not), for the run's tracking
 var _fm_heal_line := ""            # what heal_after_win healed, said on the victory card
-const FM_ROUND_TICKS := 100.0      # the first round: the timeline's first 100 ticks, one turn of a body at speed 100
+var _fm_dmg_pick: Dictionary = {}   # hero_damage aimed at "random" / "lowest_hp": modifier uid -> the party slot picked
+const FM_FIRST_ROUND := 100.0      # the first round: the timeline's first 100 ticks, one turn of a body at speed 100
 const FM_CHIP_HIDDEN := "fm_hidden"
 const FM_CHIP_CANCEL := "fm_cancelled"
 const FM_COLOR := "#e0c070"
@@ -6312,7 +6313,7 @@ func _fm_load() -> void:
 
 
 func _fm_hidden_now(h: BattleUnit) -> bool:
-	return h != null and _fm_hidden.has(h) and _clock < FM_ROUND_TICKS
+	return h != null and _fm_hidden.has(h) and _clock < FM_FIRST_ROUND
 
 
 # The heroes' side an enemy may aim at: a hidden hero is left out — unless that would leave nothing, since a hero

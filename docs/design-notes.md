@@ -21,6 +21,11 @@ first, so the event's ward is spent only when nothing else would have caught the
 **Why the tracking is its own ledger.** The run summary's tally is switched off under a summoned debug node; an event reading a
 count should see every fight the designer plays while testing, so the tracking has its own store and one writer.
 
+**Why the damage lands at the spawn.** The strike loop reads a hero's `dmg_bonus` in one place, and the runes and relics
+write it at the spawn only (IM, HP); a modifier is one more writer there, so a "random" or "lowest health" target picks its
+party slot at the spawn too. The cancelled first move is a fourth lost-turn path beside stunned, frozen and Broken, so the
+gates that count those paths (`check_in`, `check_io`, `check_ji`) were moved by one each, with a note where they count.
+
 ## Polish after the move to 1080 — 2026-12-19
 
 **Why the skin is drawn in a scaled space.** A StyleBoxTexture draws a 9-slice at one UI unit an art pixel, which the

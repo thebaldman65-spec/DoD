@@ -324,8 +324,9 @@ func _s1b_wasting() -> void:
 	h.hp = 3
 	ok(bool(s.call("_wasting_tick", h)) and h.dead, "§1b: a hero at 3 health under Wasting did not fall")
 	# EVERY PLACE A TURN ENDS CALLS IT: the hero's, the enemy's, and the three lost-turn branches either side meets.
+	# **feat/fight-modifiers moved it 5 -> 6**: the fourth lost turn, an enemy's first move an event cancelled.
 	var rb := _body("scripts/battle.gd", "_run_battle")
-	ok(rb.count("_wasting_tick(u)") == 5, "§1b: `_run_battle` calls the tick %d times, want 5 (the hero's turn, the enemy's, stunned, frozen, Broken)" % rb.count("_wasting_tick(u)"))
+	ok(rb.count("_wasting_tick(u)") == 6, "§1b: `_run_battle` calls the tick %d times, want 6 (the hero's turn, the enemy's, stunned, frozen, Broken, a cancelled first move)" % rb.count("_wasting_tick(u)"))
 	ok(rb.find("await _enemy_turn(u)") >= 0 and rb.find("_wasting_tick(u)", rb.find("await _enemy_turn(u)")) > rb.find("_declare_intent(u)", rb.find("await _enemy_turn(u)")),
 		"§1b: the enemy's tick does not stand below its declaration (BL §1: the declaration is right after the turn)")
 	var wt := _body("scripts/battle.gd", "_wasting_tick")

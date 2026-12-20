@@ -511,6 +511,8 @@ func _spawn_units() -> void:
 		# to one hero: `Run.hero_relic_add`, hero i's own sum; a held relic nobody
 		# holds yet pays nobody). Outside the Run.active gate so DOD_SIM_RELICS
 		# loadouts drive the same code in standalone sims.
+		# feat/fight-modifiers — hero_damage lands here, in the field the strike loop reads, as the relics' does below.
+		cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) + _fm_spawn_damage(i, hero_keys)
 		if not Run.hero_relics(i).is_empty():
 			cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) \
 				+ Run.hero_relic_add(i, "hero_attack_mult")
@@ -3563,9 +3565,38 @@ func _fm_drop_escorts(composition: Array) -> Array:
 	return out
 
 
+# hero_damage, at the spawn: what the hero in party slot `i` gains. A class target names its slot; "random" and
+# "lowest_hp" pick one slot per modifier (lowest by the party's carried health), the same slot for every hero asked.
+func _fm_spawn_damage(i: int, hero_keys: Array) -> float:
+	_fm_load()
+	var total := 0.0
+	for m in _fm_of("hero_damage"):
+		var target := String(m.get("target", ""))
+		var hit := true
+		if target.begins_with("class:"):
+			hit = String(hero_keys[i]) == target.trim_prefix("class:")
+		elif target == "random" or target == "lowest_hp":
+			var uid := int(m.get("uid", 0))
+			if not _fm_dmg_pick.has(uid):
+				var pick := randi() % maxi(hero_keys.size(), 1)
+				if target == "lowest_hp" and Run.active:
+					var low := 2.0
+					for j in Run.party.size():
+						var pm: Dictionary = Run.party[j]
+						var frac := float(pm.get("hp", 0)) / maxf(float(pm.get("max_hp", 1)), 1.0)
+						if frac < low:
+							low = frac
+							pick = j
+				_fm_dmg_pick[uid] = pick
+			hit = int(_fm_dmg_pick[uid]) == i
+		if hit:
+			total += float(m.get("amount", 0.0))
+	return total
+
+
 # The heroes a modifier's target names, standing and fielded (companions are no target). "random" names one.
 func _fm_heroes(target: String) -> Array:
-	var pool: Array = heroes.filter(func(h): return not h.dead and not h.is_companion)
+	var pool: Array = heroes.filter(func(h): return not h.dead)  # `heroes` holds no companion (check_dj §5)
 	if pool.is_empty():
 		return []
 	if target.begins_with("class:"):
@@ -3638,8 +3669,7 @@ func _apply_fight_mods() -> void:
 				for e in _fm_enemies(target):
 					_fm_spend_lock[e] = maxi(int(_fm_spend_lock.get(e, 0)), maxi(int(m.get("turns", 1)), 1))
 			"hero_damage":
-				for h in _fm_heroes(target):
-					h.dmg_bonus += float(m.get("amount", 0.0))
+				pass  # laid at the spawn, in the hero's `dmg_bonus` beside the relics' (`_fm_spawn_damage`)
 			"hero_max_hp":
 				for h in _fm_heroes(target):
 					var gain := maxi(int(round(h.max_hp * float(m.get("amount", 0.0)))), 0)
@@ -3708,7 +3738,7 @@ func _fm_lose_first_turn(u: BattleUnit) -> bool:
 # A turn begins: the body's own count moves, and a hidden hero steps out once the first round is over.
 func _fm_note_turn(u: BattleUnit) -> void:
 	_fm_body_turns[u] = int(_fm_body_turns.get(u, 0)) + 1
-	if not _fm_hidden.is_empty() and _clock >= FM_ROUND_TICKS:
+	if not _fm_hidden.is_empty() and _clock >= FM_FIRST_ROUND:
 		for h in _fm_hidden.keys():
 			if is_instance_valid(h):
 				h.remove_display_chip(FM_CHIP_HIDDEN)
