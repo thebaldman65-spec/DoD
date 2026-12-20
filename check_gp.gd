@@ -1010,7 +1010,9 @@ func _leave(s: Node, nm: String) -> String:
 					return "bargain"
 			return Gate.press(s, ["Walk on", "Leave", "Onward"])
 		"Event":
-			var choice := Gate.press(s, [""])
+			# THE ASH MARKET (feat/event-ash-market) — a market's first live button is a bid nudge, not a choice, and pressing
+			# it forever held the road in the market; the road takes the market's walk-away, as the sim's bot does.
+			var choice := Gate.press(s, ["Leave the market", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)
