@@ -257,7 +257,7 @@ func _title(mp: Node) -> String:
 	if hd == null:
 		return ""
 	var top: Array = hd.get_children().filter(func(c): return (c is Label and not c.is_queued_for_deletion()
-		and int((c as Label).position.y) == 8))
+		and int((c as Label).position.y) == 10))
 	return String((top[0] as Label).text) if top.size() == 1 else ""
 
 
