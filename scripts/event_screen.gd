@@ -174,6 +174,7 @@ func _draw_screen() -> void:
 		vbox.add_child(debts.call("setup", Run.pending_event))
 		debts.connect("changed", _redraw)
 		debts.connect("finished", func(outcome: String, lines: Array): _go_on("", outcome, PackedStringArray(lines)))
+	# THE FORGE-BELL — through `Events.page_choices` too, so a choice drawn for each hero is a button per hero.
 	for raw in ([] if playing else Events.page_choices(Run, page)):
 		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)

@@ -111,6 +111,8 @@ const FIGHT_MODS_PANEL := preload("res://scripts/fight_mods_panel.gd")
 const CARAVAN_EVENT := "ice_locked_caravan"
 # feat/event-ossuary — the Ossuary Descent, straight away, wherever the party stands.
 const OSSUARY_EVENT := "ossuary_descent"
+# feat/event-forge-bell — the smith, straight away (Test a node id 45).
+const FORGE_BELL_EVENT := "forge_bell"
 # THE ASH MARKET — the market's rules, for the debug door that deals it (`_summon_market`).
 const EventAuction := preload("res://scripts/event_auction.gd")
 # THE DEBT-TAKER — the ledger, for the "Settle the debt" buttons and the debug doors (`_draw_debts`).
@@ -467,6 +469,8 @@ func _draw_header() -> void:
 			summon.add_item(String(STRANGER_ITEMS[sid][2]), int(sid))
 		# feat/event-ridge-watch — Ridge Watch on the nearest elite fight ahead (it needs one on the path).
 		summon.add_item("Ridge Watch", 41)
+		# THE FORGE-BELL — straight to the smith, wherever the party stands.
+		summon.add_item("The Forge-Bell", 45)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -4682,6 +4686,8 @@ func _on_burger(id: int) -> void:
 				_toast("DEBUG: Ridge Watch needs an elite fight ahead on the heroes' path — none lies ahead")
 				return
 			_summon_event(RIDGE_WATCH_EVENT)
+		45:
+			_summon_event(FORGE_BELL_EVENT)
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4740,6 +4746,8 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: The Debt-Taker's reckoning"
 		41:
 			return "Test a node: event %s" % String(Events.config(RIDGE_WATCH_EVENT).get("title", RIDGE_WATCH_EVENT))
+		45:
+			return "Test a node: event %s" % String(Events.config(FORGE_BELL_EVENT).get("title", FORGE_BELL_EVENT))
 	if STRANGER_ITEMS.has(id):
 		return "Test a node: %s" % String(STRANGER_ITEMS[id][2])
 	if id >= PICKER_ID_BASE:
