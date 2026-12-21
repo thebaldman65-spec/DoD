@@ -996,7 +996,10 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 	# §3: the accepted bargain pays out, and the modifier is cleared. A rune reward queues its cache on
 	# a hero (`Run.claim_reward`), answered with the elite's below.
 	var owed_before := _owed_runes(run)
+	var pp_before: int = run.party_picks.size()
 	var bargain: Dictionary = run.claim_reward()
+	if run.party_picks.size() > pp_before:
+		rune_bargain_offered += 1
 	# BATCH LC — the Decay's door, as the battle's victory asks it: the long fight, then a boss's push-back.
 	decay_long_points += int(run.decay_long_fight_points(int(battle._turns_taken)))
 	run.decay_after_victory(node_type, int(battle._turns_taken))
@@ -1007,9 +1010,7 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 	# policy stated at `rune_drops` above.
 	if node_type == "fight":
 		_sim_take_drop(run)
-	var drafting: Array = []
 	if node_type == "elite":
-		var looter: Dictionary = run.party.pick_random()
 		# Batch AN §6: drops honour the per-type stack cap, through the same
 		# Run.add_item every other grant uses — a sim that could stockpile
 		# past the cap would report an economy the game cannot produce.
@@ -1037,19 +1038,12 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 		#
 		# BATCH IV §1a — ROLLED HERE, ANSWERED ON THE MAP (`_award_draft`, below): every living hero's
 		# offer is drawn before the elite's cache is, as `battle._check_end` draws them.
-		for d_m in run.party:
-			if int(d_m.get("hp", 0)) > 0:
-				if _roll_draft(run, d_m):
-					drafting.append(d_m)
-		# The rune cache (Batch X): candidates rolled NOW and stored on the looter, never rerolled, and
-		# answered on the map — the player's order since IV §1a. Empty = DOD_SIM_RUNES=off, or a pool
-		# with nothing left for him; the elite still drops its item.
-		var elite_before := _owed_runes(run)
-		var candidates: Array = run.roll_rune_candidates(looter)
-		if not candidates.is_empty():
-			rune_elite_offered += candidates.size()
-			run.queue_rune_pick(looter, candidates)
-		answering.append_array(_newly_owed(run, elite_before, "elite"))
+		# feat/party-picks — ONE PARTY PICK AND ONE PARTY CACHE, as `battle_end` queues them; answered below.
+		draft_attempts += 1
+		if not run.award_party_draft("elite"):
+			draft_refused_pool += 1
+		if run.award_party_runes("elite"):
+			rune_elite_offered += ((run.party_picks.back() as Dictionary)["offer"] as Array).size()
 		for extra_i in int(run.relic_add("loot_extra")):
 			_sim_drop(run, run.random_loot())
 	# §4: the mini-boss pays an ABILITY UPGRADE now, not an ability.
@@ -1071,7 +1065,9 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 		# slot further, which the walk below reaches like any other fight.
 		run.note_zone_boss_cleared()
 		wounds_treated_boss += run.zone_boss_treated.size()  # BATCH LD — the boss's fall treats every hero's oldest
-		_award_trophies(run)  # never Relics.unlock_random — that persists
+		# feat/party-picks — two party picks, as `battle_end` queues them (never Relics.unlock_random — that persists).
+		run.award_party_draft("boss")
+		run.award_party_draft("boss")
 		if not run.has_next_zone():
 			third_boss_kills += 1
 		# BATCH JE §0.2: the game's own door out of a zone boss, and the third restores like the other two.
@@ -1091,8 +1087,7 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 			_shop_visit(run)
 	# BATCH IV §1a — THE MAP's ARRIVAL: what the fight left owed is answered through the doors the hero's
 	# own screen commits through, in its order (`map_screen._confirm_hero_draft`: the draft, then the rune).
-	for d_m in drafting:
-		_award_draft(run, d_m)
+	_answer_party_picks(run)
 	_answer_rune_picks(run, answering)
 	if run_over:
 		_finish_run(run, battle, true)
@@ -1245,6 +1240,85 @@ static func _award_trophies(run: Node) -> void:
 # **BATCH IV §1a — ROLLED AT THE VICTORY, ANSWERED ON THE MAP**, the player's two moments: `_roll_draft`
 # draws the offer where `battle._check_end` draws it, before the elite's cache, and this answers it after
 # the victory, where the hero's screen does.
+# ══ feat/party-picks — THE BOT ANSWERS THE PARTY's PICKS, oldest first ═══════════════════════════════════════════════
+# It takes the first entry that waits on no core (a core rune last), a zone boss's DOD_SIM_TROPHIES first; at the cap it
+# benches the first card carried, as the draft's answer did. A pick with nothing left is passed.
+static func _answer_party_picks(run: Node) -> void:
+	var wanted: Array = []
+	for trophy_name in OS.get_environment("DOD_SIM_TROPHIES").split(",", false):
+		wanted.append(trophy_name.strip_edges())
+	for p in run.party_picks.duplicate():
+		var serial := int((p as Dictionary)["serial"])
+		var kind := String(p["kind"])
+		var source := String(p["source"])
+		var offer: Array = p["offer"]
+		var live: Array = run.party_pick_choice(serial)
+		if live.is_empty():
+			run.pass_party_pick(serial)
+			if kind == "rune":
+				rune_picks_spent += 1
+			continue
+		var pick: Dictionary = {}
+		if source == "boss":
+			for e in live:
+				if wanted.has(String((e as Dictionary).get("name", ""))):
+					pick = e
+					break
+		if pick.is_empty():
+			for e in live:
+				if run.party_pick_needs(e) == "" and not bool((e as Dictionary).get("core", false)) \
+						and String(((e as Dictionary).get("rune", {}) as Dictionary).get("engine", "")) == "":
+					pick = e
+					break
+		if pick.is_empty():
+			pick = live[0]
+		var k := -1
+		for j in offer.size():
+			if is_same(offer[j], pick):
+				k = j
+		var bench := ""
+		var m: Dictionary = run.party[int(pick["hero"])]
+		if pick.has("name") and run.ability_slots_full(m):
+			var carried: Array = run.equipped_ability_names(m)
+			if carried.is_empty():
+				run.pass_party_pick(serial)
+				continue
+			bench = String(carried[0])
+		var took: Dictionary = run.take_party_pick(serial, k, bench)
+		if took.has("refused"):
+			run.pass_party_pick(serial)
+			continue
+		if kind == "draft":
+			if source == "boss":
+				ability_offered += offer.size()
+				ability_taken += 1
+			else:
+				draft_offered += offer.size()
+				if offer.size() < run.PARTY_PICK_SIZE:
+					draft_short += 1
+				draft_taken += 1
+				if bench != "":
+					draft_at_cap += 1
+					draft_dropped += 1
+			continue
+		var rune: Dictionary = took["rune"]
+		var worn := String(took["landed"]) == "worn"
+		if String(took["landed"]) == "pending":
+			var pq: Array = run.pending_rune_drops
+			for pi in pq.size():
+				if is_same(pq[pi], rune):
+					pq.remove_at(pi)
+					break
+		if source == "bargain":
+			rune_bargain_taken += 1
+			if worn:
+				rune_bargain_equipped += 1
+		else:
+			rune_elite_taken += 1
+			if worn:
+				rune_elite_equipped += 1
+
+
 static func _roll_draft(run: Node, m: Dictionary) -> bool:
 	draft_attempts += 1
 	if not run.award_draft_pick(m):

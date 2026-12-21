@@ -44,7 +44,7 @@ const NO_WORD := ["Call of the Wild", "Call the Wilds", "Summon Companion"]
 const READERS := {
 	"Runes.shown_desc(": ["kit_preview.gd::_fill", "map_screen.gd::_bag_tile_args", "map_screen.gd::_draw_bag_row",
 		"map_screen.gd::_draw_hero_card_parts", "map_screen.gd::_hw_engine_tile_args", "map_screen.gd::_hw_rune_tile_args",
-		"map_screen.gd::_open_swap_chooser", "map_screen.gd::_pk_road_row", "map_screen.gd::_pk_rune_row",
+		"map_screen.gd::_open_swap_chooser", "map_screen.gd::_pk_party_row", "map_screen.gd::_pk_road_row", "map_screen.gd::_pk_rune_row",
 		"shop_screen.gd::_draw_bag_sale", "shop_screen.gd::_draw_screen"],
 	"engine_desc(": ["battle.gd::_spawn_units", "classes.gd::engine_desc", "party_screen.gd::_passive_desc_live",
 		"runes.gd::engine_text", "spec_choice_screen.gd::_draw_screen", "unit.gd::refresh_bars", "unit.gd::refresh_meter_chips"],

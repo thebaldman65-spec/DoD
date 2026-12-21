@@ -1,6 +1,6 @@
 # BATCH EH — THE THIRD TIER, AND A SWEEP FOR PRECEDENT THAT WAS NEVER TRUE.
 #
-#   §1  the award chain's two tiers, DRIVEN LIVE on real zone bosses (three arms)
+#   §1  the award, DRIVEN LIVE on real zone bosses (three arms) — two picks for the heroes since feat/party-picks
 #   §2  every class's depth across both tiers, under a FULLY-HELD loadout, per engine set held
 #   §3  the three things EG left on the record, re-derived rather than quoted
 #   §4  the `master.html` sweep — is any useful subset mechanically checkable?
@@ -124,6 +124,7 @@ func _arm(run: Node, arm: String, party: Array, hold_boss: bool,
 		# lineage's own cards are gone, not that the tier is dry.
 		ok(not (run.roll_draft_fallback_offer(m2) as Array).is_empty(),
 			"§1%s: %s's class draft pool is dry — the arm cannot be read" % [arm, sp2])
+	run.party_picks = []
 	scene.call("_resolve_boss", 120, false)
 	await process_frame
 
@@ -131,51 +132,30 @@ func _arm(run: Node, arm: String, party: Array, hold_boss: bool,
 	var txt := _label_text(scene, "NEW ABILITY")
 	ok(txt != "",
 		"§1%s: the victory card does not announce the award — this is the SILENCE the chain exists to end" % arm)
+	# feat/party-picks — RE-POINTED: the zone boss pays TWO PICKS FOR THE HEROES, each four cards drawn from every hero's
+	# draft pool and his lineage's boss pool together — there is no tier order left to read, so what each arm asks is that
+	# the award is paid in full whatever the heroes hold, and that every card it offers a hero is one of his pools' and not
+	# already his. No hero is owed a per-hero pick.
 	for m3 in run.party:
-		ok(txt.contains(String(scene.call("_hero_label", m3))),
-			"§1%s: the card does not name the %s" % [arm, m3["spec"]])
-		ok(int(m3.get("bm_picks_owed", 0)) == 1,
-			"§1%s: %s was not owed the pick the card just promised" % [arm, m3["spec"]])
-
-	# (2) AND THE CARD THAT WAS PAID CAME OUT OF THE TIER THIS ARM REACHES.
-	# The announcement cannot tell the tiers apart; the queued offer can.
-	for m4 in run.party:
+		ok(int(m3.get("bm_picks_owed", 0)) == 0,
+			"§1%s: %s was owed a per-hero pick — the zone boss gives picks for the heroes now" % [arm, m3["spec"]])
+	var picks: Array = run.party_picks
+	ok(picks.size() == 2 and picks.all(func(pk): return ((pk as Dictionary)["offer"] as Array).size() == int(run.PARTY_PICK_SIZE)),
+		"§1%s: the zone boss queued %d picks for the heroes, not two of four (%s)" % [arm, picks.size(), str(picks)])
+	for mi in run.party.size():
+		var m4: Dictionary = run.party[mi]
 		var sp4 := String(m4["spec"])
-		var q: Array = m4.get("bm_candidates", [])
-		ok(q.size() == 1 and (q[0] as Array).size() > 0,
-			"§1%s: %s's offer was never queued" % [arm, sp4])
-		if q.size() != 1:
-			continue
-		var wanted: Array = Classes.boss_pool(Classes.class_of_spec(sp4))  # LS: the class's
-		if hold_boss:
-			wanted = Classes.draft_pool(Classes.class_of_spec(sp4))
+		var wanted: Array = Classes.draft_pool(Classes.class_of_spec(sp4)) + Classes.boss_pool(Classes.class_of_spec(sp4))  # LS: the class's
 		var stray: Array = []
-		for n in q[0]:
-			if not wanted.has(String(n)):
-				stray.append(String(n))
+		for pk in picks:
+			for e in (pk as Dictionary)["offer"]:
+				if (e as Dictionary).has("name") and int(e["hero"]) == mi \
+						and (not wanted.has(String(e["name"])) or (m4["bm_abilities"] as Array).has(String(e["name"]))):
+					stray.append(String(e["name"]))
 		ok(stray.is_empty(),
-			"§1%s: %s was paid %s, which is not in the %s the arm reaches" % [
-				arm, sp4, stray, expect])
-		# **THE OFFER IS THREE, OR IT IS EVERYTHING THE TIER HAD.** Written as
-		# a full three first and repaired to intent: the Devout's boss pool is
-		# TWO cards, so arm A's tier fills SHORT — which is AP §3's shipped rule
-		# ("fill short rather than pad with repeats") doing exactly its job, not
-		# a defect. Asserting a flat 3 would have made the one spec this whole
-		# thread was written for the one spec the gate could not measure.
-		# **BATCH HJ — WHAT THE TIER HAD IS WHAT IT CAN OFFER HIM.** Both tiers ask
-		# the offer door (`Classes.offerable`, the boss since HE §3), so a card that
-		# reads an engine he does not hold, or a companion he has dismissed, is not
-		# one the tier had for him; this counted the raw pool until HJ, and the day
-		# a hero stands without an engine the rule's own fill-short read as a defect.
-		var left := 0
-		for w in Classes.offerable(wanted, run.held_engines(m4)):
-			if not (m4["bm_abilities"] as Array).has(String(w)):
-				left += 1
-		ok(int((q[0] as Array).size()) == mini(3, left),
-			"§1%s: %s was offered %d cards out of a tier holding %d — the offer is neither full nor short-by-the-rule" % [
-				arm, sp4, int((q[0] as Array).size()), left])
-	print("    %s: %s → %s offered %s" % [arm, expect,
-		run.party[0]["spec"], run.party[0].get("bm_candidates", [[]])[0]])
+			"§1%s: %s was offered %s, outside the %s the arm leaves him or already his" % [arm, sp4, stray, expect])
+	print("    %s: %s → the heroes offered %s" % [arm, expect, str(picks.map(func(pk): return ((pk as Dictionary)["offer"] as Array).map(
+		func(e): return String((e as Dictionary).get("name", "a core rune")))))])
 	scene.queue_free()
 	await process_frame
 	await process_frame
@@ -442,13 +422,14 @@ func _s3_the_record() -> void:
 	# LEDGER. Driven on a real member rather than read off the source: a bench
 	# that wrote the ledger would keep the card off every future offer, which is
 	# the exact behaviour EG §2 removed.
-	ok(rs.count("_refuse_draft(") == 2,
-		"§3: `_refuse_draft` has %d mentions in the stripped source — one definition and one caller is the rule" % rs.count("_refuse_draft("))
+	# feat/party-picks RETIRED THE LEDGER: `_refuse_draft` and `draft_refused` are gone, and a decline refuses nothing.
+	ok(rs.count("_refuse_draft(") == 0,
+		"§3: `_refuse_draft` has %d mentions in the stripped source — the ledger is retired, none is the rule" % rs.count("_refuse_draft("))
 	var dec := rs.find("func decline_draft")
 	var dbody := Gate.block(rs, dec)
 	ok(Gate.within(rs, dec, dbody), "§3: the decline's slice ends inside `decline_draft`")
-	ok(dbody.contains("_refuse_draft("),
-		"§3: `decline_draft` no longer writes the ledger")
+	ok(not dbody.contains("_refuse_draft(") and not dbody.contains("draft_refused"),
+		"§3: `decline_draft` writes a ledger again — party picks retired it")
 	var m3 := {"key": "warrior", "spec": "berserker",
 		"bm_abilities": [], "bm_equipped": []}
 	var card := String(Classes.spec_draft_pool("berserker")[0])
@@ -460,7 +441,7 @@ func _s3_the_record() -> void:
 	run.hold_ability(m3, card, true)
 	ok(run.equipped_ability_names(m3).has(card), "§3: the card was not taken — %s" % pick_s)
 	ok(run.unequip_earned_ability(m3, card), "§3: the card could not be benched — %s" % pick_s)
-	ok(run.draft_refused(m3).is_empty(),
+	ok(not m3.has("draft_refused"),
 		"§3: BENCHING wrote the no-return ledger — a benched card is being refused, not kept — %s"
 			% pick_s)
 	ok((m3["bm_abilities"] as Array).has(card),

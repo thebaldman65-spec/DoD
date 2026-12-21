@@ -16,6 +16,20 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; Party picks, engine labels, core runes in a pick (feat/party-picks)</h2>
+<p>The designer's <i>Drafting and builds</i> (20 Dec), sections 1&ndash;3. <b>A draft reward is one party pick</b>: four
+cards drawn from across the party's classes, one taken for the hero of its class, the rest back in the pool. An elite gives
+one, each zone boss two (reading every hero's class boss pool, LS's, beside his draft pool), an event's draft grant one; one row of
+the picks screen each, with <b>Pass</b>. <b>Rune caches are party caches too</b> (the elite's, the bargain's, the Ash Market's
+<code>rune_pick</code>): four runes, one taken. The per-hero draft offers, the per-hero zone-boss award and the <b>no-return
+ledger</b> (<code>draft_refused</code>) are retired; an older save's per-hero picks are still answered on their rows.
+<b>Engine requirements are labels</b>: a card or rune that needs a core its hero does not wear may be offered, labelled
+<i>Needs: &lt;core&gt; core</i>, at most one of the four, and it sits out until the core is worn; every card that reads a core
+now sits out without it (Lunge and Venom Coating included). <b>A draft's party pick sometimes offers a core rune</b> to a hero
+with a free core slot (one pick in four, a figure owed a ruling), slotted when taken; never at the Peddler. Player text never
+says <i>party</i> (DL &sect;2): the screens call it <b>the heroes' pick</b>, and the map shows <b>The heroes' pick &mdash; n
+waiting</b> under the hero cards. A core rune rides inside an offer that holds a card, never alone. The run save is v21
+(<code>shared_picks</code>); a saved pick's removed card or unknown seat is dropped as it loads.</p>
 <h2>2026-12-20 &mdash; The Duel at the Cairn (feat/event-duel)</h2>
 <ul>
 <li><b>A new event in the Forest of Old, the Duel at the Cairn</b> (Event 2 of the event designs): one of the three champion

@@ -541,8 +541,9 @@ func _cap_and_slots() -> void:
 	# protecting is asserted directly beside it: **the benched card still cannot
 	# be re-offered.** It is blocked by OWNERSHIP now rather than by refusal,
 	# which is the same guarantee reached through the set that is true of it.
-	ok(not run.draft_refused(m).has("Firestorm"),
-		"§2: benching does NOT write the no-return ledger (EG §2)")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER (draft_refused): a passed card goes back to the pool.
+	ok(not m.has("draft_refused"),
+		"§2: benching does NOT write a no-return ledger — there is none (EG §2; party picks)")
 	ok(run.earned_ability_names(m).has("Firestorm"),
 		"§2: ...because the card is KEPT in the pool")
 	ok(not run.roll_draft_offer(m).has("Firestorm"),
@@ -605,8 +606,8 @@ func _offer_and_ratio() -> void:
 	# against `Classes.draft_pool` it cannot go stale a fifth time: refuse
 	# everything but two, whatever the pool is.
 	var wp: Array = Classes.draft_pool("warrior")
-	var thin := {"key": "warrior", "spec": "berserker", "bm_abilities": [],
-		"draft_refused": wp.slice(0, wp.size() - 2)}
+	var thin := {"key": "warrior", "spec": "berserker",
+		"bm_abilities": wp.slice(0, wp.size() - 2)}  # party picks: worn by OWNERSHIP, the ledger is retired
 	var thin_offer: Array = run.roll_draft_offer(thin)
 	ok(thin_offer.size() == 2,
 		"§3: a pool worn down to two still fills SHORT (2 cards, not 3) — never padding (got %d)" % thin_offer.size())
@@ -716,8 +717,8 @@ func _take_decline_drop() -> void:
 		"§2: ...and the offer it came from, whole" + " — %s" % card_pick)
 	# THE OTHER CARDS OF A TAKEN OFFER ARE NOT REFUSED — only a DECLINE and a
 	# DROP write the no-return ledger, which is what the rule says.
-	ok(run.draft_refused(m).is_empty(),
-		"§2: taking one card refuses nothing")
+	ok(not m.has("draft_refused"),
+		"§2: taking one card refuses nothing — no ledger is written (party picks)")
 	# DECLINING IS ALWAYS ALLOWED, and it refuses the WHOLE offer.
 	var m2 := {"key": "cleric", "spec": "holy", "bm_abilities": [],
 		"talents": {}, "tree": []}
@@ -726,9 +727,10 @@ func _take_decline_drop() -> void:
 	ok(run.decline_draft(m2), "§2: declining is allowed")
 	ok(m2["bm_abilities"].is_empty(), "§2: ...and leaves the kit untouched")
 	ok(int(m2["draft_picks_owed"]) == 0, "§2: ...spending the pick")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER (draft_refused): a passed card goes back to the pool.
 	for d in declined:
-		ok(run.draft_refused(m2).has(d),
-			"§2: a declined card does not return to this run's pool (%s)" % d)
+		ok(run.draft_pool_left(m2).has(d),
+			"§2: a declined card goes BACK to this run's pool (%s)" % d)
 	# RE-POINTED BY BATCH BQ. This used to read `.is_empty()`, which was true
 	# only because a Holy hero's whole draft was the two cards she had just
 	# declined. Her class pool holds six now, so the pool is not exhausted —
@@ -739,8 +741,12 @@ func _take_decline_drop() -> void:
 	ok(not after.is_empty(),
 		"§2: the next offer still has cards to draw (Batch BQ filled her class pool)")
 	for d2 in declined:
-		ok(not after.has(d2),
-			"§2: ...and cannot re-present a declined card (%s)" % d2)
+		var back := false
+		for _r in 400:
+			if run.roll_draft_offer(m2).has(d2):
+				back = true
+				break
+		ok(back, "§2: ...and a later offer CAN present a declined card again (%s; party picks)" % d2)
 	# AT THE CAP AN OFFER IS TAKE-ONE-AND-DROP-ONE.
 	# BATCH GN — THE FILL IS RELATIVE TO THE LIVE OPENING (BO's rule): the
 	# class kit's two he does not already hold count too, so two earned cards
@@ -785,14 +791,14 @@ func _take_decline_drop() -> void:
 	ok(m3["bm_abilities"].has(c3) and m3["bm_abilities"].has("Pinning Shot"),
 		"§2: ...and BOTH are in the pool (EG §2)" + " — %s" % c3_pick)
 	ok(int(run.ability_slots_used(m3)) == CAP, "§2: ...and the cap still holds at 7")
-	ok(not run.draft_refused(m3).has("Pinning Shot"),
-		"§2: the benched ability does not enter the no-return ledger (EG §2)")
+	ok(not m3.has("draft_refused"),
+		"§2: the benched ability enters no no-return ledger (EG §2; party picks)")
 	# A DECLINED OR DROPPED ABILITY IS GONE FOR THE RUN, NOT FOR THE HERO'S
 	# LIFE: the ledger rides the member dict, so a new run starts clean.
 	var fresh := {"key": "hunter", "spec": "sharpshooter", "bm_abilities": [],
 		"talents": {}, "tree": []}
-	ok(run.draft_refused(fresh).is_empty(),
-		"§2: the no-return ledger is per RUN — a fresh member has none")
+	ok(not fresh.has("draft_refused") and not (_src("res://scripts/run_state.gd")).contains("func draft_refused("),
+		"§2: there is no no-return ledger at all (party picks retired it)")
 
 
 # ---------- §3 THE FOUR SOURCES ----------
@@ -810,8 +816,8 @@ func _sources() -> void:
 	ok(el > 0, "§3: the elite victory branch is where it was")
 	if el > 0:
 		var body := bat.substr(el, 2600)
-		ok(body.contains("Run.award_draft_pick(d_taker)"),
-			"§3: an elite ALWAYS offers a draft on victory")
+		ok(body.contains("Run.award_party_draft(\"elite\")"),
+			"§3: an elite ALWAYS offers a draft on victory (one party pick, party picks)")
 		ok(not body.contains("randf()"),
 			"§3: ...unconditionally — no roll stands between the elite and the offer")
 	# RE-POINTED AT BATCH BX §2, AND IT IS AN INVERSION. BO offered to ONE hero
@@ -819,11 +825,10 @@ func _sources() -> void:
 	# LIVING hero, so what is worth asserting is that the sim's walk still
 	# MATCHES battle.gd's victory branch — a sim measuring a draft rate the game
 	# does not have is worse than a sim that skips the draft entirely.
-	ok(sim.contains("_award_draft(run, d_m)")
-		and sim.contains("for d_m in run.party:"),
-		"§3: ...and the sim's elite branch offers it to every living hero too")
-	ok(sim.contains("run.take_draft_ability(m, String(offer[0]), drop)"),
-		"§3: ...resolved through the SAME door the map screen calls")
+	ok(sim.contains("run.award_party_draft(\"elite\")"),
+		"§3: ...and the sim's elite branch offers the same party pick (party picks)")
+	ok(sim.contains("run.take_party_pick(serial, k, bench)"),
+		"§3: ...resolved through the SAME door the map screen calls (`take_party_pick`)")
 	# ── MERCHANT — RE-POINTED AT BATCH FD §1, IN THE OPPOSITE DIRECTION ──────
 	#
 	# **THE DESIGNER HAS RULED THAT THE MERCHANT SELLS NO DRAFT PICK.** These
@@ -868,10 +873,12 @@ func _sources() -> void:
 					offering += 1
 	ok(offering >= 2, "§3: at least two events trade for one (got %d)" % offering)
 	# ZONE BOSSES — the existing pick, unchanged.
-	ok(bat.contains("var picked: Array = _award_ability_picks()"),
-		"§3: the zone-boss pick is untouched")
-	ok(bat.contains("func _award_ability_picks() -> Array:"),
-		"§3: ...through the function it always used")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER (draft_refused): a passed card goes back to the pool.
+	# The zone boss gives TWO party picks now; the per-hero boss pick is retired.
+	ok(bat.contains("Run.award_party_draft(\"boss\")) + int(Run.award_party_draft(\"boss\"))"),
+		"§3: the zone boss gives two party picks")
+	ok(not bat.contains("func _award_ability_picks("),
+		"§3: ...and the per-hero boss pick is retired")
 	# THE CAP BINDS THE BOSS PICK TOO — it is a rule about a KIT, not about one
 	# pool, and a boss pick that walked past it would not be a cap at all.
 	# **BATCH ID §1 — RE-POINTED, THE QUESTION UNMOVED.** The boss's pick is an offer of the hero's
@@ -880,7 +887,8 @@ func _sources() -> void:
 	# BATCH LJ §1 — RE-POINTED, THE QUESTION UNMOVED: the bench step is a row's action button on the one picks screen
 	# now (`_pk_action`), so the pin is the ONE binding both ability rows share — counted, so a second drop step drawn
 	# for the boss's row apart from the draft's reds — and the commit door's refusal, unmoved.
-	ok(map.count("_open_drop_overlay.bind(") == 1
+	ok(map.count("_open_drop_overlay.bind(") == 2  # party picks: the party row's bench is the second binding
+			and map.contains("_open_drop_overlay.bind(i, \"draft\", _pp_entry_name(e_st), _stage_party_bench.bind(serial),")
 			and map.contains("_open_drop_overlay.bind(idx, \"draft\" if is_draft else \"ability\",")
 			and map.contains("if Run.ability_slots_full(member):\n\t\tif bench_name == \"\":\n\t\t\treturn \"the kit is full — name an ability to bench\""),
 		"§3: a boss pick at the cap opens the same drop step")

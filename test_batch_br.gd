@@ -676,10 +676,12 @@ func _draft_flow() -> void:
 	# ledger holding "Iron Will" refuses a name the pool never carried, so the
 	# `has()` below would read false for the wrong reason and the check would
 	# pass without asking its question — the exact fault CD §1 exists to close.
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool,
+	# and a stale `draft_refused` key (an old save's) is read by nothing.
 	warrior["draft_refused"] = ["Ironclad"]
 	var refused_left: Array = run.draft_pool_left(warrior)
-	ok(not refused_left.has("Ironclad"),
-		"§4: a refused class card does not come back this run")
+	ok(refused_left.has("Ironclad"),
+		"§4: a once-refused class card is back in the pool — the ledger is retired (party picks)")
 	warrior["draft_refused"] = []
 	# AND A REAL OFFER NOW HOLDS THEM. Rolled many times because the seam is a
 	# per-card roll: one offer proves nothing about which side it drew from.
@@ -754,7 +756,7 @@ func _draft_flow() -> void:
 	# `Classes.draft_pool` it cannot go stale again, which is what the comment
 	# above already promised of the shape.
 	var wn_pool: Array = Classes.draft_pool("warrior")
-	worn_hero["draft_refused"] = wn_pool.slice(0, wn_pool.size() - 2)
+	worn_hero["bm_abilities"] = wn_pool.slice(0, wn_pool.size() - 2)  # party picks: worn by ownership
 	var worn: Array = run.roll_draft_offer(worn_hero)
 	ok(worn.size() == 2,
 		"§4: a pool worn down to two fills SHORT rather than padding (%d)" % worn.size())

@@ -1499,7 +1499,9 @@ static func mechanics_waited_on(ids: Array) -> String:
 # vestigial parameter is a place a later batch re-invents a tier. Its four
 # callers — `generate`, `grant_rune`, `_start_rune_pool` and this file's own
 # fallback — all passed "".
-static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant = null) -> Array:
+# **feat/party-picks — `waiting`**: true returns instead the runes the offer gate holds back ONLY for a core the hero does
+# not wear (every other door passes), which a party pick may offer under a `Needs: <core> core` label.
+static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant = null, waiting := false) -> Array:
 	var kit := kit_names(member)
 	var out: Array = []
 	var data := _load()
@@ -1526,7 +1528,11 @@ static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant
 		if req != "" and not kit.has(req):
 			continue
 		# BATCH GV — A RUNE THAT READS AN ENGINE HE HAS NOT EQUIPPED IS NOT ROLLED.
-		if not offerable(String(id), equipped):
+		if waiting:
+			if offerable(String(id), equipped) or not _engine_withheld(String(id), equipped) \
+					or (reads_companion(String(id)) and Classes.dismisses_pet(equipped)):
+				continue
+		elif not offerable(String(id), equipped):
 			continue
 		# BATCH LP §4 — A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS IS NOT ROLLED.
 		if builds != null and not mechanic_ok(String(id), builds):
@@ -2041,6 +2047,14 @@ static func is_engine_rune(id: String) -> bool:
 # The rune that carries engine `pid`, or "". An EMPTY id names no engine and
 # returns "" — every ordinary rune's `engine` is empty too, so without the
 # guard a member with no spec was handed the first ordinary rune as his engine.
+# The core's short name for engine `pid`, as a label says it: *Berserker* for the Rune of the Berserker (core).
+static func core_name(pid: String) -> String:
+	var rid := engine_rune_id(pid)
+	var nm := String(config(rid).get("name", "")) if rid != "" else ""
+	nm = nm.replace(" (core)", "").trim_prefix("Rune of the ").trim_prefix("Rune of ")
+	return nm if nm != "" else pid.capitalize()
+
+
 static func engine_rune_id(pid: String) -> String:
 	if pid == "":
 		return ""

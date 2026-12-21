@@ -153,8 +153,10 @@ func _s0_premises() -> void:
 		"§0: the fallback now filters on the no-return ledger — that is the defect the chain exists to close")
 	# (3) THE SILENT ARM IS GONE FROM THE VICTORY CARD'S LOOP.
 	var bs := preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
-	ok(bs.contains("func _award_ability_picks() -> Array:"),
-		"§0: `_award_ability_picks` is gone — §2 is driving a loop that moved")
+	# feat/party-picks — RE-POINTED: the zone boss's award is TWO PARTY PICKS (`Run.award_party_draft("boss")`), each four
+	# cards from across the party's classes, the lineage boss pools beside the draft pools; the per-hero loop is retired.
+	ok(bs.contains("Run.award_party_draft(\"boss\")") and not bs.contains("func _award_ability_picks("),
+		"§0: the zone boss no longer awards party picks — §2 is driving a branch that moved")
 	# BATCH GF — RE-POINTED, NOT DELETED. The card said a hero may choose one
 	# of THREE, and an award can offer fewer (FM §3: a count written into a
 	# sentence is a lie the day the offer can come back short), so GF took the
@@ -162,7 +164,7 @@ func _s0_premises() -> void:
 	# is the award announced on the victory card.
 	# BATCH LK §1 — RE-POINTED, NOT DELETED: the card is rows, and the award is the NEW ABILITY row, every hero it pays
 	# named in one line. The pin asks what it was written to ask: is the award announced on the victory card.
-	ok(bs.contains("rows.append([\"NEW ABILITY\", _may_choose(PackedStringArray(picked), \"one\")])"),
+	ok(bs.contains("rows.append([\"NEW ABILITY\", \"the heroes may choose %s, on the map.\" % ("),
 		"§0: the victory card's award announcement has moved or been reworded")
 	# (4) THE ARITHMETIC §1 IS DERIVED FROM.
 	var run_gd := load("res://scripts/run_state.gd")
@@ -478,16 +480,27 @@ func _s2_announcement() -> void:
 	var txt := _label_text(scene, "NEW ABILITY")
 	ok(txt != "",
 		"§2A: the victory card does not announce the award — this is the SILENCE EA §1 exists to end")
-	for m in run.party:
-		# THE LABEL IS THE CARD'S OWN, NOT THE SPEC KEY. `_hero_label` reads
-		# `SPEC_INFO`, so the Devout is announced as "Devout" and never as
-		# "Inquisitor" — asserting the key here would have been a check that
-		# fails on the one spec §1 was written for.
-		var label: String = scene._hero_label(m)
-		ok(txt.contains(label),
-			"§2A: the card does not name the %s (label '%s')" % [m["spec"], label])
-		ok(int(m.get("bm_picks_owed", 0)) == 1,
-			"§2A: %s was not owed the pick the card just promised" % m["spec"])
+	# feat/party-picks — RE-POINTED: the award is two PARTY picks, so what the card promises is checked on the run's
+	# queue: no hero is owed a per-hero pick, and every card the picks hold for a hero is one he does not own, from his
+	# class's draft pool or his lineage's boss pool.
+	var pp_cards := {}
+	for pk in run.party_picks:
+		for e in (pk as Dictionary).get("offer", []):
+			if (e as Dictionary).has("name"):
+				var hi := int(e.get("hero", -1))
+				if not pp_cards.has(hi):
+					pp_cards[hi] = []
+				pp_cards[hi].append(String(e["name"]))
+	ok(run.party_picks.size() == 2, "§2A: the zone boss queued %d party picks, not two" % run.party_picks.size())
+	for mi in run.party.size():
+		var m: Dictionary = run.party[mi]
+		ok(int(m.get("bm_picks_owed", 0)) == 0,
+			"§2A: %s was owed a per-hero pick — the zone boss gives party picks now" % m["spec"])
+		var legal: Array = Classes.draft_pool(String(m["key"])) + Classes.boss_pool(String(m["key"]))  # LS: the class boss pool
+		var strays: Array = (pp_cards.get(mi, []) as Array).filter(
+			func(c): return not legal.has(c) or run.owned_ability_names(m).has(c))
+		ok(strays.is_empty(),
+			"§2A: the party picks offer the %s cards outside his pools or already his: %s" % [m["spec"], str(strays)])
 	print("    A: %s" % txt.replace("\n", " "))
 	scene.queue_free()
 	await process_frame
@@ -495,6 +508,7 @@ func _s2_announcement() -> void:
 
 	var scene2: Node = await Gate.spawn(self,
 		["berserker", "pyromancer", "inquisitor", "beastmaster"])
+	run.party_picks = []
 	for m2 in run.party:
 		var sp := String(m2["spec"])
 		# BATCH GP — the chain is the boss pool and the CLASS pool now.

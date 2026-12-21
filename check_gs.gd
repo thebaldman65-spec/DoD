@@ -683,7 +683,9 @@ func _s4_the_rule_everywhere() -> void:
 	# bag's, so those two surfaces ask twice between them), the waiting rune on a row with no room (`_pk_road_row`, its
 	# whole for the detail box) and each rune its hero holds, a tile of that row (its foot and its hover, twice). The
 	# crest's tooltip is the one bag door's now (`_draw_bag_row`), one call as it was.
-	ok(calls == 16, "§4: the four screens ask the door %d times — thirteen surfaces render a rune's text, the hero window's two tiles twice each (their words and their hover) and a held rune's tile on a row with no room twice (its foot and its hover), the bag window's crest and bag tiles one builder's two: sixteen" % calls)
+	# **feat/party-picks — SEVENTEEN CALLS, FOURTEEN SURFACES**: a pick of runes for the heroes is a row of tiles
+	# (`_pk_party_row`), each rune tile's words and its detail drawn from one call.
+	ok(calls == 17, "§4: the four screens ask the door %d times — fourteen surfaces render a rune's text, the hero window's two tiles twice each (their words and their hover) and a held rune's tile on a row with no room twice (its foot and its hover), the bag window's crest and bag tiles one builder's two, a rune tile of a pick for the heroes once: seventeen" % calls)
 	await _s4b_the_surfaces(ids)
 
 

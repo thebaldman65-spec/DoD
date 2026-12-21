@@ -23,7 +23,8 @@ extends SceneTree
 const Gate = preload("res://gate_fixture.gd")
 
 const DECK_CLOSED_AT := 25
-const GV_HEAD := "### A rune that reads an engine is offered only while that engine is equipped"
+# feat/party-picks — the heading says *unlabelled* now: a rune reading a missing core may be offered labelled (the designer's §2).
+const GV_HEAD := "### A rune that reads an engine is offered unlabelled only while that engine is equipped"
 # THE KEY THE DESIGNER AUTHORIZED, AND THE COUNT ITS SHAPE NAMES: every hero who stands wears two or more.
 const KEY := "heroes_all_hold_cores"
 const CORES := 2

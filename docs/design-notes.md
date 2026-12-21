@@ -4,6 +4,34 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Party picks, engine labels, core runes in a pick (feat/party-picks) — 2026-12-20
+
+**Why one pick for the party.** The designer's goal: less time in menus, every pick a real decision, and builds blended
+within a hero and across the party. Four cards across the classes make each pick a choice between heroes as well as cards,
+and one screen row per reward replaces a row per hero.
+
+**Why the ledger went.** It existed so an offer would not keep re-presenting what was just turned down. A party pick offers
+four of roughly 180 cards across the classes, so a passed card coming back is rare and no longer a churn problem; and a
+card passed on for one hero's sake should not be lost to the run.
+
+**Why a zone boss's pick reads the class boss pools too.** The per-hero zone-boss award was the only door to the boss
+cards; drawing a boss pick from draft pools alone would have made them unreachable. It reads each hero's class boss pool
+(`Classes.boss_pool`, the lineage ruling's), as the per-hero award did once LS landed.
+
+**Why every card that reads a core now sits out without it.** A labelled card must keep the label's promise: nothing pretends
+to work. Only seventeen engine cards sat out before; the other twenty-four (Lunge and Venom Coating, ruled as usable without
+their engine, among them) could be cast and pay little or nothing. Offering them labelled to a hero without the core made
+that reachable in play, so the seat door now answers the offer table where the sit-out table has no row.
+
+**Why a core rune taken from a party pick is slotted.** It is chosen deliberately, and the design says it is earned there;
+holding it unworn made it a second step for the same choice. A draft's pick offers one only to a hero with a free core slot,
+so the cap of three holds. How often (one pick in four) is a figure, and is the designer's to set. It rides inside an offer
+that holds a card: a pick of nothing but a core rune would be a core-rune reward the design never named.
+
+**Why the screens say "the heroes' pick".** The text standard retired *party* from player-facing text (DL §2): it reads as
+heroes or heroes-and-companions, and that ambiguity once let a card pay four where it promised more. The code keeps the
+brief's name (`party_picks`); the save key is `shared_picks` because a save key is a string the same sweep reads.
+
 ## The Duel at the Cairn — 2026-12-20
 
 **Why the Essences are data on the duel, not on the champions.** The brief put the event's data in `data/events.json`, and

@@ -270,13 +270,14 @@ func _s1_card() -> void:
 	ok(all.contains(String(b.get("SPOILS_PICKS_FOOT"))), "§1: the card awards picks and never says they open on the map")
 	var heroes: Array = _run.party.map(func(m): return String(b.call("_hero_label", m)))
 	for r in rows:
+		# feat/party-picks — RE-POINTED, THE QUESTION UNMOVED (whom the row pays): the draft and the cache are each one pick
+		# for the heroes, four from across their classes, so the row names the heroes rather than each hero.
 		if String(r[0]) == "THE DRAFT":
-			var named: Array = heroes.filter(func(h): return String(r[1]).contains(h))
-			ok(named.size() == heroes.size() and String(r[1]).contains(" and "),
-				"§1: THE DRAFT names %d of %d heroes, joined with *and* — `%s`" % [named.size(), heroes.size(), r[1]])
+			ok(String(r[1]).begins_with("the heroes may choose one new ability of "),
+				"§1: THE DRAFT does not say the heroes choose — `%s`" % r[1])
 		if String(r[0]) == "RUNE CACHE":
-			ok(heroes.any(func(h): return String(r[1]).contains(h)),
-				"§1: RUNE CACHE names its hero by no card label — `%s`" % r[1])
+			ok(String(r[1]).begins_with("the heroes may choose one of "),
+				"§1: RUNE CACHE does not say the heroes choose — `%s`" % r[1])
 	ok((b.get("_end_action") as Callable).is_valid(), "§1: Space presses nothing on the card")
 	b.queue_free()
 	await process_frame

@@ -871,6 +871,7 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	rune_bag = []
 	party_runes = []
 	pending_rune_drops = []
+	party_picks = []
 	last_drop = {}
 	load_notes = []
 	pending_shop = false
@@ -4187,7 +4188,7 @@ func ability_slots_full(member: Dictionary) -> bool:
 # a swap cost the card for the rest of the run. Benching is free and reversible
 # now, and the card cannot come back as an offer for the ordinary reason — it
 # is still in the pool, so `owned_ability_names` already blocks it. **THE
-# LEDGER IS UNCHANGED AND STILL BITES; ITS ONE WRITER IS `decline_draft`.**
+# LEDGER WAS UNCHANGED; ITS ONE WRITER WAS `decline_draft`** — retired since feat/party-picks (below).
 func unequip_earned_ability(member: Dictionary, name: String) -> bool:
 	var carried: Array = equipped_ability_names(member)
 	if not carried.has(name):
@@ -4227,29 +4228,9 @@ func hold_ability(member: Dictionary, name: String, equip: bool) -> void:
 	member["bm_equipped"] = carried
 
 
-# THE NO-RETURN LEDGER, AND IT STILL BITES. A DECLINED ability does not come
-# back to that run's pool — otherwise the offer keeps re-presenting exactly what
-# was just refused. Per hero, per run; it rides the member dict, so it is saved
-# and loaded with everything else.
-#
-# **BATCH EG §2 — IT HAS ONE WRITER NOW AND IT USED TO HAVE TWO.** A DROP wrote
-# it as well, because a drop was permanent. Benching is not a drop: the card
-# stays in the pool and is blocked from being re-offered by `owned_ability_names`
-# rather than by this list, which is the same guarantee reached through the set
-# that is actually true of it. **THE LEDGER IS WHAT KEEPS A LOADOUT A BUILD
-# RATHER THAN A SOLVED OPTIMISATION** — the pool is still exactly what the run
-# dealt you, and a refused card is refused for good.
-func draft_refused(member: Dictionary) -> Array:
-	return member.get("draft_refused", [])
-
-
-func _refuse_draft(member: Dictionary, name: String) -> void:
-	if name == "":
-		return
-	var refused: Array = member.get("draft_refused", [])
-	if not refused.has(name):
-		refused.append(name)
-	member["draft_refused"] = refused
+# THE NO-RETURN LEDGER IS RETIRED (feat/party-picks, the designer's, 20 Dec): a card declined or passed on goes back to
+# the pool and may be offered again. `draft_refused` and its writer are gone; a save that carries the key keeps it
+# unread on the member.
 
 
 # ══ BATCH GP — WHAT THIS HERO COULD STILL BE OFFERED: **ONE LIST** ══════════
@@ -4262,7 +4243,7 @@ func _refuse_draft(member: Dictionary, name: String) -> void:
 # loudly instead of reading an empty side as an empty pool.
 #
 # Nothing in it may be something already owned (from ANY source — kit, talent
-# grant, boss pick or an earlier draft) or already refused this run.
+# grant, boss pick or an earlier draft). Nothing is refused for the run (feat/party-picks).
 #
 # **AND THE ENGINE GATE IS HERE, AT THE ONE DOOR** (GP §2, ruled). A card that
 # READS an engine is offered only to a hero holding it: `Classes.offerable` is
@@ -4277,7 +4258,6 @@ func draft_pool_left(member: Dictionary) -> Array:
 	if spec == "" and not bool(member.get("awakened", false)):
 		return []
 	var blocked: Array = owned_ability_names(member)
-	blocked.append_array(draft_refused(member))
 	var left: Array = Classes.draft_pool(String(member.get("key", ""))).filter(
 		func(n): return not blocked.has(n))
 	return Classes.offerable(left, held_engines(member))
@@ -4314,6 +4294,280 @@ func award_draft_pick(member: Dictionary, source := "elite") -> bool:
 	note_pick_earned(member, "draft", source)
 	member["draft_candidates"] = member.get("draft_candidates", []) + [offer]
 	member["draft_picks_owed"] = int(member.get("draft_picks_owed", 0)) + 1
+	return true
+
+
+# ══ PARTY PICKS (feat/party-picks — `DoD/design/draft-and-builds.md` §1–§3, the designer's, 20 Dec) ══════════════════
+#
+# **A DRAFT REWARD IS ONE PICK FOR THE PARTY, NOT ONE A HERO.** Four cards are drawn from across the party's classes; the
+# player takes one and it goes to the hero of its class; the rest go back to the pool and may be offered again (the
+# no-return ledger is retired: passing refuses nothing). An elite gives one party pick, a zone boss two, an event's draft
+# grant one; each is one row of the picks screen. **A rune cache works the same way**: four runes from across the party's
+# classes, one taken (the elite's cache, the bargain's rune, the Ash Market's pick).
+# - **A card or rune that needs a core rune its hero does not wear may be offered, labelled** (`party_pick_needs`, the
+#   screen's `Needs: <core> core`); taken, it sits out until that core is worn (`Classes.sits_out`). **At most one of the
+#   four needs a missing core**, at the roll.
+# - **A draft's party pick may sometimes offer a core rune** (`core`): one of the hero's class's cores he does not hold,
+#   only while he has a free core slot; taken, it is slotted. The Peddler still never sells one (`peddler_rune`).
+# - A zone boss's pick reads each hero's class boss pool (`Classes.boss_pool`, LS) beside his draft pool, so no card the zone boss awarded is lost.
+# Kept on the run (`party_picks`, saved since v22): `{kind, source, serial, offer}`; an offer entry is `{hero, name}` for a
+# card, `{hero, rune}` for a rune (`core: true` for a core rune). `hero` is the party seat. The per-hero draft, zone-boss
+# and cache doors below are no longer awarded by any game door; they stay only to answer a pick an older save carries.
+const PARTY_PICK_SIZE := 4
+# How often a draft's party pick holds a core rune: a figure, so the designer's (NEEDS A RULING, feat/party-picks).
+const PARTY_PICK_CORE_CHANCE := 0.25
+var party_picks: Array = []
+
+
+# The seats a party pick draws for: every hero past class selection.
+func party_pick_seats() -> Array:
+	var out: Array = []
+	for i in party.size():
+		var m: Dictionary = party[i]
+		if String(m.get("spec", "")) != "" or bool(m.get("awakened", false)):
+			out.append(i)
+	return out
+
+
+# The core (engine id) card `card_name` waits on for a hero wearing `held`, or "": a card that reads a core he does not wear,
+# and that no dismissed pet holds back as well.
+static func card_waits_on(card_name: String, held: Array) -> String:
+	var eng := Classes.engine_read(card_name)
+	if eng == "" or held.has(eng) or Classes.pet_withholds(card_name, held):
+		return ""
+	return eng
+
+
+# What seat `i` could be offered by a party draft: `ready` (what `Classes.offerable` passes for the cores he wears) and
+# `needs` (what waits only on a core of his class he does not wear). Owned cards are never offered.
+func party_draft_cards(i: int, boss := false) -> Dictionary:
+	var m: Dictionary = party[i]
+	var owned: Array = owned_ability_names(m)
+	var names: Array = Classes.draft_pool(String(m.get("key", "")))
+	# LINEAGE RULING (LS) — a zone boss's pick reads his CLASS's boss pool (`Classes.boss_pool`), as the per-hero award
+	# `roll_spec_ability_offer` does, whichever core he took; and only once he has a lineage or is awakened, as there.
+	if boss and (String(m.get("spec", "")) != "" or bool(m.get("awakened", false))):
+		names = names + Classes.boss_pool(String(m.get("key", "")))
+	var pool: Array = []
+	for n in names:
+		if not owned.has(String(n)) and not pool.has(String(n)):
+			pool.append(String(n))
+	var held: Array = held_engines(m)
+	var ready: Array = Classes.offerable(pool, held)
+	var needs: Array = pool.filter(func(n): return not ready.has(n) and card_waits_on(String(n), held) != "")
+	return {"ready": ready, "needs": needs}
+
+
+# What seat `i` could be offered by a party rune cache: `ready` (`Runes.eligible_ids`) and `needs` (the runes it holds back
+# only for a core he does not wear). The crest's runes stay out, as the cache's triple left them out (HW §1c).
+func party_rune_ids(i: int) -> Dictionary:
+	var m: Dictionary = party[i]
+	var owned: Array = Runes.owned_names(m, party_rune_names()) + crest_rune_names()
+	return {"ready": Runes.eligible_ids(m, owned, party_builds()), "needs": Runes.eligible_ids(m, owned, party_builds(), true)}
+
+
+# Four of `entries` at random, no key twice, at most one that `needs` a missing core.
+static func _draw_party_offer(entries: Array) -> Array:
+	entries.shuffle()
+	var out: Array = []
+	var keys: Array = []
+	var needs_in := false
+	for e in entries:
+		if out.size() >= PARTY_PICK_SIZE:
+			break
+		var key := String(e.get("name", e.get("id", "")))
+		if keys.has(key):
+			continue
+		if bool(e.get("needs", false)):
+			if needs_in:
+				continue
+			needs_in = true
+		keys.append(key)
+		out.append(e)
+	return out
+
+
+func roll_party_draft(boss := false) -> Array:
+	var entries: Array = []
+	for i in party_pick_seats():
+		var cards := party_draft_cards(i, boss)
+		for n in cards["ready"]:
+			entries.append({"hero": i, "name": String(n)})
+		for n in cards["needs"]:
+			entries.append({"hero": i, "name": String(n), "needs": true})
+	var offer: Array = _draw_party_offer(entries)
+	for e in offer:
+		(e as Dictionary).erase("needs")
+	# A core rune rides INSIDE a draft's offer, never as an offer of its own: a pick with no card left holds none.
+	if not offer.is_empty() and runes_mode() == "full" and randf() < PARTY_PICK_CORE_CHANCE:
+		var core := _party_core_entry()
+		if not core.is_empty():
+			if offer.size() >= PARTY_PICK_SIZE:
+				offer.pop_back()
+			offer.insert(randi() % (offer.size() + 1), core)
+	return offer
+
+
+# One core rune a seat with a free core slot could take: a core of his class he does not hold.
+func _party_core_entry() -> Dictionary:
+	var choices: Array = []
+	for i in party_pick_seats():
+		var m: Dictionary = party[i]
+		if engines_worn(m) >= ENGINE_SLOTS:
+			continue
+		for id in Runes.eligible_ids(m, Runes.owned_names(m, party_rune_names()), party_builds()):
+			if Runes.is_engine_rune(String(id)):
+				choices.append([i, String(id)])
+	if choices.is_empty():
+		return {}
+	var pick: Array = choices.pick_random()
+	return {"hero": int(pick[0]), "rune": _apply_rune_power(Runes.build(String(pick[1]))), "core": true}
+
+
+func roll_party_runes() -> Array:
+	match runes_mode():
+		"off":
+			return []
+		"stats":
+			var out: Array = []
+			var taken: Array = []
+			for i in party_pick_seats():
+				var r := generate_rune(party[i], taken)
+				if not r.is_empty() and out.size() < PARTY_PICK_SIZE:
+					out.append({"hero": i, "rune": r})
+					taken.append(String(r.get("name", "")))
+			return out
+	var entries: Array = []
+	for i in party_pick_seats():
+		var ids := party_rune_ids(i)
+		for id in ids["ready"]:
+			entries.append({"hero": i, "id": String(id)})
+		for id in ids["needs"]:
+			entries.append({"hero": i, "id": String(id), "needs": true})
+	var offer: Array = []
+	for e in _draw_party_offer(entries):
+		offer.append({"hero": int(e["hero"]), "rune": _apply_rune_power(Runes.build(String(e["id"])))})
+	return offer
+
+
+# Queue a party pick: `kind` "draft" or "rune", `source` its door ("elite", "boss", "event", "bargain", "market").
+# Returns false, queueing nothing, when the offer is empty.
+func queue_party_pick(kind: String, source: String, offer: Array) -> bool:
+	if offer.is_empty():
+		return false
+	var top := 0
+	for p in party_picks:
+		top = maxi(top, int((p as Dictionary).get("serial", 0)))
+	party_picks.append({"kind": kind, "source": source, "serial": top + 1, "offer": offer})
+	return true
+
+
+func award_party_draft(source := "elite") -> bool:
+	return queue_party_pick("draft", source, roll_party_draft(source == "boss"))
+
+
+func award_party_runes(source := "elite") -> bool:
+	return queue_party_pick("rune", source, roll_party_runes())
+
+
+func party_pick(serial: int) -> Dictionary:
+	for p in party_picks:
+		if int((p as Dictionary).get("serial", 0)) == serial:
+			return p
+	return {}
+
+
+# The entries of pick `serial` that can still be taken (the stored dictionaries, never copies): a card its hero does not
+# own, a rune the party does not hold and that is not retired, a core rune only while its hero has a free core slot.
+# A choice rolled at one moment and answered at another is re-asked at the answer (FD §1); nothing is rerolled.
+func party_pick_choice(serial: int) -> Array:
+	var p := party_pick(serial)
+	var out: Array = []
+	if p.is_empty():
+		return out
+	var held_names: Array = party_rune_names()
+	for e in p.get("offer", []):
+		var entry: Dictionary = e
+		var i := int(entry.get("hero", -1))
+		if i < 0 or i >= party.size():
+			continue
+		var m: Dictionary = party[i]
+		if entry.has("name"):
+			if owned_ability_names(m).has(String(entry["name"])):
+				continue
+		else:
+			var rune: Dictionary = entry.get("rune", {})
+			if rune.is_empty() or Runes.is_retired(String(rune.get("id", ""))):
+				continue
+			var nm := String(rune.get("name", ""))
+			if Runes.owned_names(m, held_names).has(nm):
+				continue
+			var held_ids: Array = (m.get("engines", []) as Array).map(func(r): return String((r as Dictionary).get("id", "")))
+			if held_ids.has(String(rune.get("id", ""))):
+				continue
+			if bool(entry.get("core", false)) and engines_worn(m) >= ENGINE_SLOTS:
+				continue
+		out.append(entry)
+	return out
+
+
+# The core (engine id) entry `entry` waits on now — "" when it waits on none. Read live, so equipping the core clears it.
+func party_pick_needs(entry: Dictionary) -> String:
+	var i := int(entry.get("hero", -1))
+	if i < 0 or i >= party.size() or bool(entry.get("core", false)):
+		return ""
+	var held: Array = held_engines(party[i])
+	if entry.has("name"):
+		return card_waits_on(String(entry["name"]), held)
+	var id := String((entry.get("rune", {}) as Dictionary).get("id", ""))
+	var eng := Runes.engine_read(id)
+	return eng if eng != "" and not held.has(eng) else ""
+
+
+# The label the screen draws on such an entry: `Needs: Berserker core`.
+func party_pick_needs_label(entry: Dictionary) -> String:
+	var eng := party_pick_needs(entry)
+	return "" if eng == "" else "Needs: %s core" % Runes.core_name(eng)
+
+
+# Take entry `k` of pick `serial`. A card at the cap benches `bench` (an earned card, kept in the pool). A rune is worn when
+# a slot of its kind is free — a core rune in a free core slot (§3) — and held otherwise. Returns `{refused}` or what was
+# taken: `{hero, name}` or `{hero, rune, landed}`.
+func take_party_pick(serial: int, k: int, bench := "") -> Dictionary:
+	var p := party_pick(serial)
+	if p.is_empty():
+		return {"refused": "no such pick is owed"}
+	var offer: Array = p.get("offer", [])
+	if k < 0 or k >= offer.size():
+		return {"refused": "that is not in the offer"}
+	var entry: Dictionary = offer[k]
+	if not party_pick_choice(serial).any(func(e): return is_same(e, entry)):
+		return {"refused": "that can no longer be taken"}
+	var i := int(entry["hero"])
+	var m: Dictionary = party[i]
+	if entry.has("name"):
+		var card := String(entry["name"])
+		if ability_slots_full(m):
+			if bench == "":
+				return {"refused": "the kit is full — name an ability to bench"}
+			if not unequip_earned_ability(m, bench):
+				return {"refused": "%s cannot be benched" % bench}
+		hold_ability(m, card, true)
+		party_picks.erase(p)
+		return {"hero": i, "name": card}
+	var rune: Dictionary = (entry["rune"] as Dictionary).duplicate(true)
+	rune["equipped"] = true
+	var landed: String = hold_rune(m, rune)
+	party_picks.erase(p)
+	return {"hero": i, "rune": rune, "landed": landed}
+
+
+# Pass on pick `serial`: every entry goes back to the pool, and nothing is refused.
+func pass_party_pick(serial: int) -> bool:
+	var p := party_pick(serial)
+	if p.is_empty():
+		return false
+	party_picks.erase(p)
 	return true
 
 
@@ -4531,7 +4785,8 @@ func take_draft_ability(member: Dictionary, name: String,
 
 # DECLINING IS ALWAYS ALLOWED, at any point, full or not. A settled kit is a
 # legitimate end state, and being forced to churn would make a good build worse
-# as the run goes on. The WHOLE offer is refused, not just one card of it —
+# as the run goes on. **feat/party-picks: it refuses nothing now** — the offer is cleared and its cards go back to the
+# pool (the ledger is retired). What follows was the old reason: the WHOLE offer was refused, not just one card of it —
 # otherwise the next offer keeps re-presenting exactly what was just turned
 # down, which is the rule's stated reason for existing.
 func decline_draft(member: Dictionary) -> bool:
@@ -4539,8 +4794,7 @@ func decline_draft(member: Dictionary) -> bool:
 		return false
 	var queue: Array = member.get("draft_candidates", [])
 	if not queue.is_empty():
-		for card in queue.pop_front():
-			_refuse_draft(member, String(card))
+		queue.pop_front()
 		member["draft_candidates"] = queue
 	member["draft_picks_owed"] = int(member.get("draft_picks_owed", 0)) - 1
 	return true
@@ -4831,6 +5085,7 @@ func save_run() -> void:
 		"events_due": events_due, "event_state": event_state, "event_fight": event_fight,
 		"fight_mods": fight_mods, "fight_mod_seq": fight_mod_seq, "run_track": run_track,
 		"debts": debts, "debt_seq": debt_seq,
+		"shared_picks": party_picks,
 	}, true)
 
 
@@ -4873,7 +5128,10 @@ func has_save() -> bool:
 # loads here with none: no modifier laid, every count at 0. The floor does not move.
 # **feat/event-debt-taker — v21: THE RUN's OPEN DEBTS** (`debts`, `debt_seq`). A v20 build would write them away on its next
 # save — a key an older build drops (IB §0.2). A v20 save loads here with no debt open. The floor does not move.
-const SAVE_VERSION := 21
+# **feat/party-picks — v22: THE HEROES' PICKS** (`party_picks`, saved as `shared_picks`). A v21 build would write them away
+# on its next save — a key an older build drops (IB §0.2). An older save loads here with none queued; a per-hero pick it
+# carries is still answered on its hero's row. The floor does not move.
+const SAVE_VERSION := 22
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -5050,6 +5308,7 @@ func load_run() -> bool:
 	rune_bag = _array_or_empty(data.get("rune_bag", []))
 	party_runes = _array_or_empty(data.get("crest", []))
 	pending_rune_drops = _array_or_empty(data.get("pending_rune_drops", []))
+	party_picks = _array_or_empty(data.get("shared_picks", []))
 	# BATCH HR §1 — AND THE BAG IS HANDED OUT: every class and core rune in it goes to
 	# the hero of its class, unworn. A v15 save's bag holds crest runes only, so on it
 	# this is a no-op; a v13 save never had a bag, and its unworn runes stay where it
@@ -5062,6 +5321,7 @@ func load_run() -> bool:
 	_rebuild_stale_payloads()
 	_reseat_former_cores()
 	_rename_saved_cards()
+	_shared_picks_door()
 	# BATCH KD — the holders, read with a default: a v16 save carries none, so its held relics are owed and the next map
 	# arrival hands them (a load onto the map is one; a save resumed into a fight hands them after it — KD's reading 5).
 	# After `load_notes` is cleared, so a dropped entry is said.
@@ -5557,6 +5817,49 @@ func _rename_saved_cards() -> void:
 		for r in lst:
 			if r is Dictionary and (r as Dictionary).get("payload") is Dictionary:
 				_rename_payload_cards((r as Dictionary)["payload"])
+
+
+# feat/party-picks — THE SAVED PICKS FOR THE HEROES (`shared_picks`) THROUGH THE SAME DOORS (`check_is` §2 sorts the key): a
+# card's name is read by `_renamed_card` (renamed, or dropped from the offer when removed — it was never the hero's, so no
+# note), a rune by `_rune_answer` (dropped from the offer when today's game defines it nowhere, else rebuilt as the bag's
+# are), and an entry naming no seat is dropped. A pick left with nothing in its offer is dropped whole.
+func _shared_picks_door() -> void:
+	var kept: Array = []
+	var was_dropped: Array = _dropped_here
+	for p in party_picks:
+		if not (p is Dictionary):
+			continue
+		var offer: Array = []
+		for e in (p as Dictionary).get("offer", []):
+			if not (e is Dictionary):
+				continue
+			var ed: Dictionary = e
+			var hi := int(ed.get("hero", -1))
+			if hi < 0 or hi >= party.size():
+				continue
+			if ed.has("name"):
+				_dropped_here = []
+				var now := _renamed_card(String(ed["name"]))
+				if now == "":
+					continue
+				ed["name"] = now
+			elif ed.get("rune") is Dictionary:
+				if _rune_answer(ed["rune"]) == "drop":
+					continue
+				var rb: Array = _rebuilt_rune_list([ed["rune"]], nameplate(party[hi]))
+				if rb.is_empty():
+					continue
+				ed["rune"] = rb[0]
+				if (ed["rune"] as Dictionary).get("payload") is Dictionary:
+					_rename_payload_cards((ed["rune"] as Dictionary)["payload"])
+			else:
+				continue
+			offer.append(ed)
+		if not offer.is_empty():
+			(p as Dictionary)["offer"] = offer
+			kept.append(p)
+	_dropped_here = was_dropped
+	party_picks = kept
 
 
 # One saved card name, read today: a row's new name, or the name as it stands; "" for a removed card,
@@ -6873,32 +7176,14 @@ func claim_reward() -> Dictionary:
 			# take one; now a random pick can land on the one exhausted hero in
 			# a party of four and throw the reward away. The fallback keeps the
 			# random pick so the empty case still names a hero.
-			var takers: Array = []
-			# BATCH HK §2 — asked against what the PARTY holds, as the roll is.
-			var held_names := party_rune_names()
-			# BATCH HW §1c — and without the crest's runes, which this pick of three
-			# no longer draws: a hero with only crest runes left cannot be paid here.
-			var scoped_names: Array = held_names + crest_rune_names()
-			for m in party:
-				if not Runes.pool_empty_for(m, scoped_names, party_builds()):
-					takers.append(m)
-			var looter: Dictionary = (takers if not takers.is_empty()
-				else party).pick_random()
-			var candidates: Array = roll_rune_candidates(looter)
-			if candidates.is_empty():
+			# feat/party-picks — the bargain's rune is a party cache now: four runes from across the classes, one taken.
+			if not award_party_runes("bargain"):
 				if runes_mode() == "off":
 					return {"text": "", "shop": false}
-				return {"text": "RUNE (the bargain): nothing left to hand over — %s."
-					% Runes.empty_offer_reason(looter, held_names, party_builds()), "shop": false}
-			queue_rune_pick(looter, candidates)
-			# **AND THE COUNT IS READ OFF THE TRIPLE**, for the elite cache's
-			# reason: a short triple is ordinary now and "one of three" would be
-			# the screen lying about a reward.
-			# BATCH LK §1 — the hero by his spec's name, as the victory card names every hero (`nameplate`), and `pick`
-			# set so the card's foot says the pick opens on the map.
-			return {"text": "RUNE (the bargain): the %s may choose one of %d."
-				% [nameplate(looter), candidates.size()],
-				"shop": false, "pick": true}
+				return {"text": "RUNE (the bargain): nothing left to hand over — no rune is left that any hero can take.",
+					"shop": false}
+			return {"text": "RUNE (the bargain): the heroes may choose one of %d."
+				% (party_picks.back() as Dictionary)["offer"].size(), "shop": false, "pick": true}
 		"shop":
 			pending_shop = true
 			return {"text": "A merchant follows the fight.", "shop": true}

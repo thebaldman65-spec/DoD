@@ -176,12 +176,12 @@ func _reach_source() -> void:
 	ok(not sim.contains("_award_draft(run, run.party.pick_random())"),
 		"§2: RunSim no longer draws ONE hero for the draft")
 	# ...and both now walk the party behind the same health gate.
-	ok(bat.contains("for d_taker in Run.party:")
-		and bat.contains("if int(d_taker.get(\"hp\", 0)) <= 0:"),
-		"§2: battle.gd offers to every LIVING hero")
-	ok(sim.contains("for d_m in run.party:")
-		and sim.contains("if int(d_m.get(\"hp\", 0)) > 0:"),
-		"§2: RunSim walks the party under the same gate")
+	# feat/party-picks — RE-POINTED: an elite's draft is ONE pick for the heroes, four cards from across every hero's
+	# pool (`Run.award_party_draft`), so neither walk loops the heroes any more; the sim calls the same door.
+	ok(bat.contains("Run.award_party_draft(\"elite\")") and not bat.contains("for d_taker in Run.party:"),
+		"§2: battle.gd offers ONE pick for the heroes, reading every hero's pool")
+	ok(sim.contains("run.award_party_draft(\"elite\")") and not sim.contains("for d_m in run.party:"),
+		"§2: RunSim offers the same pick through the same door")
 	# THE RATE FIGURE §2 ASKS FOR IS REPORTED, and it is counted at the OFFER
 	# rather than at the take, so a policy that declined would still book it.
 	ok(sim.contains("static var draft_at_cap := 0"),
@@ -315,13 +315,14 @@ func _ledger_per_member() -> void:
 	var a_offer: Array = (a["draft_candidates"] as Array)[0].duplicate()
 	ok(a_offer.size() == 3, "§2: ...of three cards (got %d)" % a_offer.size())
 	ok(run.decline_draft(a), "§2: hero A declines the whole offer")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool.
 	for card in a_offer:
-		ok(run.draft_refused(a).has(String(card)),
-			"§2: %s entered A's no-return ledger" % card)
+		ok(run.draft_pool_left(a).has(String(card)),
+			"§2: %s went back to A's pool — the decline refused nothing" % card)
 	# THE HALF THAT MATTERS.
-	ok(run.draft_refused(b).is_empty(),
-		"§2: B's ledger is UNTOUCHED by A's decline (holds %d)"
-			% run.draft_refused(b).size())
+	ok((b.get("draft_refused", []) as Array).is_empty(),
+		"§2: B is UNTOUCHED by A's decline (a stale ledger key holds %d)"
+			% (b.get("draft_refused", []) as Array).size())
 	# BATCH GP — ONE LIST since the pool merge.
 	var b_left: Array = run.draft_pool_left(b)
 	var hidden := 0
@@ -337,8 +338,8 @@ func _ledger_per_member() -> void:
 	var c_offer: Array = (c["draft_candidates"] as Array)[0].duplicate()
 	ok(run.take_draft_ability(c, String(c_offer[0])) == "",
 		"§2: hero C takes a card")
-	ok(run.draft_refused(c).is_empty(),
-		"§2: taking one refuses NOTHING (ledger holds %d)" % run.draft_refused(c).size())
+	ok((c.get("draft_refused", []) as Array).is_empty(),
+		"§2: taking one refuses NOTHING (a stale ledger key holds %d)" % (c.get("draft_refused", []) as Array).size())
 
 
 # ---------- §2: the offer fills short rather than repeating ----------
@@ -357,7 +358,7 @@ func _fill_short() -> void:
 	var refused: Array = []
 	# Leave exactly TWO cards standing in it.
 	refused.append_array(whole.slice(0, whole.size() - 2))
-	m["draft_refused"] = refused
+	m["bm_abilities"] = refused  # party picks: worn by OWNERSHIP, the ledger is retired
 	var left: Array = run.draft_pool_left(m)
 	ok(left.size() == 2,
 		"§2: the harness wore the pool down to two cards (got %d)" % left.size())
@@ -375,7 +376,7 @@ func _fill_short() -> void:
 	ok(padded == 0, "§2: ...and NEVER pads with a repeat (%d padded)" % padded)
 	# Worn to nothing, `award_draft_pick` REFUSES rather than queueing an empty
 	# column — a hero with nothing left simply has no column on the screen.
-	m["draft_refused"] = whole.duplicate()
+	m["bm_abilities"] = whole.duplicate()
 	ok(not run.award_draft_pick(m),
 		"§2: an exhausted pool queues NO pick at all")
 	ok(int(m.get("draft_picks_owed", 0)) == 0,
@@ -445,8 +446,8 @@ func _cap_and_drop() -> void:
 		"§2: the named one leaves the loadout")
 	ok((m["bm_abilities"] as Array).has(benched),
 		"§2: ...and is KEPT in the pool (EG §2)")
-	ok(not run.draft_refused(m).has(benched),
-		"§2: a BENCH does not write the no-return ledger (EG §2)")
+	ok(not (m.get("draft_refused", []) as Array).has(benched),
+		"§2: a BENCH writes no no-return ledger (EG §2; party picks: there is none)")
 	ok(not run.roll_draft_offer(m).has(benched),
 		"§2: ...and it is still never re-offered, being owned")
 	ok(run.ability_slots_used(m) == run.ability_slot_cap(),
@@ -462,7 +463,7 @@ func _fallen_hero() -> void:
 	# all and never by an accident). Both live in the victory branch, and the
 	# sync is asserted ABOVE the draft block by source position.
 	var sync_at := bat.find("heroes[i].sync_victory_state(Run.party[i])")
-	var draft_at := bat.find("for d_taker in Run.party:")
+	var draft_at := bat.find("Run.award_party_draft(\"elite\")")  # feat/party-picks: the one pick for the heroes
 	ok(sync_at > 0 and draft_at > 0, "§2: both sites found in the victory branch")
 	ok(sync_at < draft_at,
 		"§2: the post-battle revive runs BEFORE the draft is awarded")
@@ -611,7 +612,7 @@ func _live_one_action() -> void:
 			moved += 1
 		if int(run.party[i].get("draft_picks_owed", 0)) != 1:
 			moved += 1
-		if not run.draft_refused(run.party[i]).is_empty():
+		if not (run.party[i].get("draft_refused", []) as Array).is_empty():
 			moved += 1
 	ok(moved == 0,
 		"§2: with all four chosen, NOTHING has been committed yet (%d moved)" % moved)
@@ -640,7 +641,7 @@ func _live_one_action() -> void:
 	for i in [0, 1, 2]:
 		decided_owed += int(run.party[i].get("draft_picks_owed", 0))
 	ok(decided_owed == 0 and int(run.party[3].get("draft_picks_owed", 0)) == 1
-			and (run.party[3]["bm_abilities"] as Array).is_empty() and run.draft_refused(run.party[3]).is_empty(),
+			and (run.party[3]["bm_abilities"] as Array).is_empty() and (run.party[3].get("draft_refused", []) as Array).is_empty(),
 		"§2: the Done did not commit every decided hero's pick and leave the undecided hero's owed (%d of the three decided still owed, hero 3 owes %d)" % [
 			decided_owed, int(run.party[3].get("draft_picks_owed", 0))])
 	# His row waits on the map; his Choose opens the screen again, and the Done takes what he decides there.
@@ -654,15 +655,16 @@ func _live_one_action() -> void:
 	for i in [0, 1, 3]:
 		ok((run.party[i]["bm_abilities"] as Array).has(staged[i]),
 			"§2: hero %d took %s" % [i, staged[i]])
-		ok(run.draft_refused(run.party[i]).is_empty(),
+		ok((run.party[i].get("draft_refused", []) as Array).is_empty(),
 			"§2: ...and refused nothing by taking it")
 	ok((run.party[2]["bm_abilities"] as Array).is_empty(),
 		"§2: the declining hero learned nothing")
-	ok(run.draft_refused(run.party[2]).size() == 3,
-		"§2: ...and refused their whole offer (%d cards)"
-			% run.draft_refused(run.party[2]).size())
-	ok(run.draft_refused(run.party[0]).is_empty(),
-		"§2: one hero's decline still did not reach another's ledger")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool.
+	ok((run.party[2].get("draft_refused", []) as Array).is_empty(),
+		"§2: ...and refused NOTHING by declining — the offer went back to the pool (%d in a stale ledger)"
+			% (run.party[2].get("draft_refused", []) as Array).size())
+	ok((run.party[0].get("draft_refused", []) as Array).is_empty(),
+		"§2: one hero's decline reached nobody else either")
 	map.free()
 	await process_frame
 
@@ -741,37 +743,27 @@ func _live_elite_victory() -> void:
 		e.dead = true
 	await scene.call("_check_end")
 	await process_frame
-	ok(run.owed_draft_picks() == 4,
-		"§2: a REAL elite victory owes FOUR draft picks (got %d)"
-			% run.owed_draft_picks())
-	var withcards := 0
-	for m in run.party:
-		if int(m.get("draft_picks_owed", 0)) == 1 \
-				and not (m.get("draft_candidates", []) as Array).is_empty():
-			withcards += 1
-	ok(withcards == 4, "§2: ...and every hero has cards waiting (got %d)" % withcards)
+	# feat/party-picks — RE-POINTED: a real elite victory queues ONE pick for the heroes, four cards from across every
+	# hero's pool, and no hero is owed a per-hero draft.
+	var pp_drafts: Array = run.party_picks.filter(func(pk): return String((pk as Dictionary).get("kind", "")) == "draft")
+	ok(pp_drafts.size() == 1 and run.owed_draft_picks() == 0,
+		"§2: a REAL elite victory queues ONE pick for the heroes and no per-hero draft (%d picks, %d per-hero)"
+			% [pp_drafts.size(), run.owed_draft_picks()])
+	var pp_offer: Array = (pp_drafts[0] as Dictionary).get("offer", []) if not pp_drafts.is_empty() else []
+	ok(pp_offer.size() == run.PARTY_PICK_SIZE, "§2: ...and it holds four (got %d)" % pp_offer.size())
 	ok(int(run.party[1].get("hp", 0)) > 0,
 		"§2: the hero who FELL is up again (%d HP)" % int(run.party[1].get("hp", 0)))
-	ok(int(run.party[1].get("draft_picks_owed", 0)) == 1,
-		"§2: ...and holds a column like anyone else")
+	ok(not (run.party_draft_cards(1)["ready"] as Array).is_empty(),
+		"§2: ...and can be offered a card like anyone else")
 	# The offers are still each hero's OWN, coming out of the live branch.
 	var strays := 0
-	for m in run.party:
-		var spec := String(m["spec"])
-		# **BATCH GP — "THEIR OWN POOLS" IS ONE POOL AND IT IS THE CLASS'S.**
-		# The merge dissolved the three lineage shelves and the class-wide shelf
-		# of a class into one, so a Swordmaster is offered Berserker and Warden
-		# cards on purpose now. The question this section asks is unchanged and
-		# is still worth asking at volume: a hero is never offered a card from
-		# ANOTHER CLASS.
-		var mine: Array = Classes.draft_pool(Classes.class_of_spec(spec))
-		var queue: Array = m.get("draft_candidates", [])
-		if queue.is_empty():
-			strays += 1        # no column at all is itself a stray result here
+	for e in pp_offer:
+		if not (e as Dictionary).has("name"):
 			continue
-		for card in queue[0]:
-			if not mine.has(String(card)):
-				strays += 1
+		var em: Dictionary = run.party[int(e["hero"])]
+		if not Classes.draft_pool(String(em["key"])).has(String(e["name"])):
+			strays += 1
+	# **BATCH GP — "THEIR OWN POOLS" IS ONE POOL AND IT IS THE CLASS'S**: a hero is never offered a card from ANOTHER CLASS.
 	ok(strays == 0, "§2: ...drawn from their own pools (%d strays)" % strays)
 	scene.queue_free()
 	await process_frame
@@ -1236,8 +1228,9 @@ func _docs() -> void:
 	ok(_stamped >= "BX",
 		"§5: ...stamped no older than this suite's own batch (reads '%s')" % _stamped)
 	var low := master.to_lower()
-	ok(low.contains("every living hero") or low.contains("all four heroes"),
-		"§5: master.html says an elite offers a draft to every living hero")
+	# feat/party-picks — RE-POINTED: an elite's draft is one pick for the heroes, four cards from across their classes.
+	ok(low.contains("four cards drawn from across the heroes'"),
+		"§5: master.html says an elite offers one pick for the heroes, from across their classes")
 	ok(low.contains("one screen") or low.contains("four columns"),
 		"§5: ...on one screen")
 	# ANCHORED ON THE `id` FIELD, NOT THE BARE NAME. `"ability_draft"` appears
@@ -1254,17 +1247,18 @@ func _docs() -> void:
 	var entry_raw := Gate.subject(gloss, at, "\n }")
 	ok(Gate.ends_inside(entry_raw, "\n }"), "§5: the draft glossary slice ends inside its own entry (%d chars)" % entry_raw.length())
 	var draft_entry := entry_raw.to_lower()
-	ok(draft_entry.contains("every living hero") or draft_entry.contains("all four"),
+	# feat/party-picks — RE-POINTED: the draft is ONE pick for the party, four cards from across its classes.
+	ok(draft_entry.contains("across the heroes' classes"),
 		"§5: ...and it states the party-wide offer")
 	ok(draft_entry.contains("one screen"), "§5: ...and that it is one screen")
-	ok(draft_entry.contains("per hero"),
-		"§5: ...and that the no-return ledger is per hero")
+	ok(draft_entry.contains("refuses nothing") and draft_entry.contains("back to the pool"),
+		"§5: ...and that passing refuses nothing (party picks retired the ledger)")
 	# RE-POINTED AT docs/cleanup: the draft's standing rules live in
 	# docs/design-rules.md. RETIRED there: the check that CLAUDE.md stated CW §1's
 	# "no batch block" line, which policed the old file's wording.
 	var claude := _src("res://docs/design-rules.md")
-	ok(claude.contains("`draft_refused` is the per-hero, per-run no-return ledger"),
-		"§5: ...and names the per-member ledger as load-bearing")
+	ok(claude.contains("the player takes one and it goes to the hero of its class; the rest return to the pool"),
+		"§5: ...and states the party pick's rule (party picks retired the per-member ledger)")
 	# RE-POINTED AT THE ARCHIVE BY BATCH CX. The live changelog passed CW's 400 KB
 	# threshold, so CX cut it at the CN/CO boundary: Batch BX — with everything
 	# from BP to CN — moved OUT OF THE REPO into `changelog-archive.html`. The old

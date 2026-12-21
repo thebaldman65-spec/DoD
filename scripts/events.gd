@@ -909,13 +909,13 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			# rune verb's own "say nothing rather than lie" rule. A Warrior's
 			# draft pool is empty until its tranche lands, so this branch is
 			# reachable today and not a theoretical guard.
-			var drafted := PackedStringArray()
-			for m in _targets(run, fx):
-				if run.award_draft_pick(m, String(fx.get("source", "event"))):
-					drafted.append(_who(m))
-			if drafted.is_empty():
+			#
+			# **feat/party-picks — ONE PARTY PICK** (`draft-and-builds.md` §1): four cards from across the party's classes,
+			# one taken, on the map. The selector still asks that someone stands to receive it; `source` (Ridge Watch's raid:
+			# the elite's) names the pick's door.
+			if _targets(run, fx).is_empty() or not run.award_party_draft(String(fx.get("source", "event"))):
 				return ""
-			return "THE DRAFT: %s may choose a new ability" % ", ".join(drafted)
+			return "THE DRAFT: the heroes may choose a new ability, on the map"
 		"relic_grant":
 			# Optional {"tier": "common"|"rare"} narrows the pool (Batch 39
 			# tiering exists exactly so events can promise rarity).
@@ -1049,20 +1049,12 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				var bearer: Dictionary = (run.get("party") as Array).pick_random()
 				run.queue_rune_pick(bearer, outside)
 				return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(bearer), outside.size()]
-			var held_names: Array = run.party_rune_names()
-			var scoped: Array = held_names + run.crest_rune_names()
-			var takers: Array = []
-			for m in run.get("party"):
-				if not Runes.pool_empty_for(m, scoped, run.party_builds()):
-					takers.append(m)
-			var looter: Dictionary = (takers if not takers.is_empty() else run.get("party")).pick_random()
-			var candidates: Array = run.roll_rune_candidates(looter)
-			if candidates.is_empty():
+			# feat/party-picks — the cache is the party's now: four runes from across its classes, one taken.
+			if not run.award_party_runes("market"):
 				if run.runes_mode() == "off":
 					return ""
-				return "RUNE: nothing left to hand over — %s." % Runes.empty_offer_reason(looter, held_names, run.party_builds())
-			run.queue_rune_pick(looter, candidates)
-			return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(looter), candidates.size()]
+				return "RUNE: nothing left to hand over — no rune is left that any hero can take."
+			return "RUNE: the heroes may choose one of %d, on the map." % ((run.party_picks as Array).back() as Dictionary)["offer"].size()
 		"elite_hunts":
 			# RIDGE WATCH — the raided elite comes for the heroes at their next step (`RidgeWatch.mark_hunt`).
 			RidgeWatch.mark_hunt(run)

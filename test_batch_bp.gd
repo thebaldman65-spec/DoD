@@ -494,8 +494,8 @@ func _warrior_draft_flow() -> void:
 		"§7: ...but is KEPT in the pool (EG §2)")
 	ok(run.equipped_ability_names(m).has(cands[1]),
 		"§7: ...replaced by the card taken")
-	ok(not run.draft_refused(m).has("Shatterpoint"),
-		"§7: ...and a BENCH does not write the no-return ledger (EG §2)")
+	ok(not m.has("draft_refused"),
+		"§7: ...and a BENCH writes no no-return ledger (EG §2; party picks: there is none)")
 	ok(run.ability_slots_used(m) == CAP,
 		"§7: the cap still binds after the swap")
 	# DECLINING REFUSES THE WHOLE OFFER, for a Warrior as for anyone else.
@@ -503,18 +503,23 @@ func _warrior_draft_flow() -> void:
 	ok(run.award_draft_pick(m2), "§7: a Berserker is owed a pick")
 	var m2_offer: Array = m2["draft_candidates"][0]
 	ok(run.decline_draft(m2), "§7: ...and may decline it")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool,
+	# and a stale `draft_refused` key (an old save's) is read by nothing.
 	for c2 in m2_offer:
-		ok(run.draft_refused(m2).has(String(c2)),
-			"§7: ...which refuses the WHOLE offer, not one card (%s)" % c2)
+		ok(run.draft_pool_left(m2).has(String(c2)),
+			"§7: ...which refuses nothing: every card of the offer goes back to the pool (%s)" % c2)
 	# RE-POINTED BY BATCH BR: with the class six behind him a Berserker's pool
 	# is eight, so one decline no longer empties it. The question the check was
 	# always asking is the one kept — a declined card never returns — and it is
 	# now asserted directly rather than through a pool that happened to be two
 	# deep.
-	var m2_left: Array = run.roll_draft_offer(m2)
 	for c2b in m2_offer:
-		ok(not m2_left.has(String(c2b)),
-			"§7: ...so a declined card is never offered again this run (%s)" % c2b)
+		var back := false
+		for _rb in 400:
+			if run.roll_draft_offer(m2).has(String(c2b)):
+				back = true
+				break
+		ok(back, "§7: ...so a declined card CAN be offered again this run (%s; party picks)" % c2b)
 	# **A WARDEN IS OFFERED HIS WHOLE CLASS POOL NOW, AND THE CHECK IS INVERTED
 	# RATHER THAN DELETED.** BP asserted the opposite — nothing cross-pollinates
 	# between the three Warrior specs, which is what made them SPEC pools — and

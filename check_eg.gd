@@ -114,7 +114,7 @@ func _s0_premises() -> void:
 		"§0: `battle.gd` grants the slot in exactly one place")
 	var head := bs.find("func _resolve_boss")
 	var grant := bs.find("Run.note_zone_boss_cleared()")
-	var award := bs.find("_award_ability_picks()")
+	var award := bs.find("Run.award_party_draft(\"boss\")")  # party picks: the zone boss's award is two party picks
 	ok(head >= 0 and grant > head and award > grant,
 		"§0: the grant sits inside `_resolve_boss` and BEFORE the award — a hero at cap must be able to receive both")
 
@@ -164,11 +164,12 @@ func _s1_ladder_live() -> void:
 				boss + 1, int(caps[boss]), int(caps[boss + 1])])
 		ok(not run.ability_slots_full(run.party[0]),
 			"§1: ...and the hero seated at the old cap has room again")
-		# AND THE AWARD LANDS INTO IT. `_award_ability_picks` runs inside
-		# `_resolve_boss`, AFTER the grant, so a hero at cap receives both.
-		ok(int(run.party[0].get("bm_picks_owed", 0)) >= 1
-				or run.roll_spec_ability_offer(run.party[0]).is_empty(),
-			"§1: ...and the award it pays is owed on the hero, not skipped")
+		# AND THE AWARD LANDS INTO IT. The award runs inside `_resolve_boss`, AFTER the grant, so a hero at cap receives
+		# both. feat/party-picks — RE-POINTED: the award is two picks for the heroes, queued on the run, never skipped
+		# while a hero has a card left to be offered.
+		ok((run.party_picks as Array).size() >= 2 * (boss + 1)
+				or (run.roll_party_draft(true) as Array).is_empty(),
+			"§1: ...and the award it pays is queued for the heroes, not skipped")
 		# Re-seat him at the NEW cap for the next stage, so every rung is
 		# measured against a hero the cap binds.
 		var sp := String(run.party[0]["spec"])
@@ -231,8 +232,8 @@ func _s2_pool_and_loadout() -> void:
 		"§2: ...and out of the loadout")
 	ok(run.benched_ability_names(m) == ["Shatterpoint"],
 		"§2: ...and the bench names it")
-	ok(run.draft_refused(m).is_empty(),
-		"§2: a BENCH does not write the no-return ledger")
+	ok(not m.has("draft_refused"),
+		"§2: a BENCH writes no no-return ledger (party picks: there is none)")
 	ok(int(run.ability_slots_used(m)) == core + 1,
 		"§2: ...and it frees its slot")
 	ok(run.equip_earned_ability(m, "Shatterpoint"), "§2: and it carries again")
@@ -274,22 +275,25 @@ func _s2_pool_and_loadout() -> void:
 	ok(not run.equip_earned_ability(m, prot),
 		"§2: ...nor carried through this door, which would double it (%s)" % prot)
 
-	# **THE LEDGER STILL BITES, AND `decline_draft` IS ITS ONLY WRITER.**
+	# **THE LEDGER STILL BITES, AND `decline_draft` IS ITS ONLY WRITER.** — RE-POINTED AT feat/party-picks:
+	# the ledger is retired, so the question becomes the opposite one: a decline refuses nothing.
 	var m2 := {"key": "warrior", "spec": "berserker", "bm_abilities": [],
 		"talents": {}, "tree": []}
 	ok(run.award_draft_pick(m2), "§2: an offer is queued")
 	var offered: Array = (m2["draft_candidates"][0] as Array).duplicate()
 	ok(run.decline_draft(m2), "§2: ...and declined")
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool, and
+	# `draft_refused` / `_refuse_draft` are gone from the run state (a stale key in an old save is read by nothing).
 	for d in offered:
-		ok(run.draft_refused(m2).has(String(d)),
-			"§2: a DECLINED card is refused for the run (%s)" % d)
+		ok(Array(run.draft_pool_left(m2)).has(String(d)),
+			"§2: a DECLINED card goes back to the pool (%s)" % d)
 	var rs := _strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/run_state.gd"))
-	ok(rs.count("_refuse_draft(") == 2,
-		"§2: `_refuse_draft` has exactly one caller besides its own definition")
+	ok(rs.count("_refuse_draft(") == 0 and not rs.contains("func draft_refused("),
+		"§2: the ledger's writer and reader are gone (party picks)")
 	var decl := rs.find("func decline_draft")
-	var refuse := rs.find("_refuse_draft(member, String(card))")
-	ok(decl >= 0 and refuse > decl,
-		"§2: ...and that caller is `decline_draft`")
+	var decl_body := rs.substr(decl, rs.find("\nfunc ", decl + 1) - decl) if decl >= 0 else ""
+	ok(decl >= 0 and not decl_body.contains("draft_refused"),
+		"§2: ...and `decline_draft` writes no ledger")
 
 	# THE POOL HAS ONE WRITER AND THE TWO CHANNELS SHARE IT.
 	ok(rs.count("member[\"bm_abilities\"] = ") == 1,

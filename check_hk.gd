@@ -382,8 +382,11 @@ func _s1_the_drop() -> void:
 	var owed0 := 0
 	for m in _run.party:
 		owed0 += int((m as Dictionary).get("rune_picks_owed", 0))
+	# feat/party-picks — the elite's cache is a pick of runes for the heroes now (`Run.award_party_runes`), counted on
+	# `Run.party_picks` beside any per-hero pick an older save still owes.
+	owed0 += (_run.party_picks as Array).filter(func(pk): return String(pk["kind"]) == "rune").size()
 	s = await _fight("elite")
-	var owed1 := 0
+	var owed1 := (_run.party_picks as Array).filter(func(pk): return String(pk["kind"]) == "rune").size()
 	for m in _run.party:
 		owed1 += int((m as Dictionary).get("rune_picks_owed", 0))
 	ok(_is_battle(s) and bool(s.get("battle_over")), "§1b: the elite fight did not end")
@@ -411,10 +414,10 @@ func _s1_the_drop() -> void:
 	# (d) A ZONE BOSS WON DROPS NONE — it pays an ability pick.
 	bag0 = _held().size()
 	_run.slot_idx = _run.BOSS_SLOT
+	var drafts0 := (_run.party_picks as Array).filter(func(pk): return String(pk["kind"]) == "draft").size()
 	s = await _fight("boss")
-	var picks := 0
-	for m in _run.party:
-		picks += int((m as Dictionary).get("bm_picks_owed", 0))
+	# feat/party-picks — a zone boss pays two picks for the heroes (`Run.award_party_draft("boss")` twice), not a pick per hero.
+	var picks := (_run.party_picks as Array).filter(func(pk): return String(pk["kind"]) == "draft").size() - drafts0
 	var rows_d := _card_rows(_spoils_card(s))
 	ok(_held().size() == bag0 and not _has_row(rows_d, "RUNE DROP"),
 		"§1d: a zone boss won dropped a rune")

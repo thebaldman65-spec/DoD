@@ -95,8 +95,9 @@ func _member(class_key: String, spec: String) -> Dictionary:
 # different claims and only the second one stays true on its own.
 const OFFER_SITES := [
 	["scripts/shop_screen.gd", "Run.peddler_rune(member, on_counter)"],
-	["scripts/battle.gd", "Run.roll_rune_candidates(looter)"],
-	["scripts/run_state.gd", "roll_rune_candidates(looter)"],
+	# feat/party-picks — the elite's cache and the bargain's rune are caches for the heroes now (`roll_party_runes`).
+	["scripts/battle.gd", "Run.award_party_runes(\"elite\")"],
+	["scripts/run_state.gd", "award_party_runes(\"bargain\")"],
 	["scripts/events.gd", "run.grant_rune(taker)"],
 	["scripts/battle.gd", "Run.drop_after_fight()"],
 ]
@@ -191,6 +192,14 @@ func _s1_the_offer_sites() -> void:
 	# **BATCH HK §1 — AND THE FIFTH DOOR, THE DROP**, driven on the party §1 opened
 	# with: it draws from what every hero could be offered, through the same
 	# `eligible_ids`, so a retirement holds at it as at the other four.
+	# feat/party-picks — AND THE CACHE FOR THE HEROES, driven on the party §1 opened with: it draws through the same
+	# `eligible_ids` (`Run.party_rune_ids`), so a retirement holds at it as at the other doors.
+	for _pp in 40:
+		for pe in run.roll_party_runes():
+			drawn += 1
+			var pr: Dictionary = (pe as Dictionary).get("rune", {})
+			if Runes.is_retired(String(pr.get("id", ""))):
+				leaked.append("party cache -> %s" % pr.get("id", ""))
 	var drops := 0
 	for _dd in 60:
 		var dr: Dictionary = run.roll_fight_drop()
@@ -503,11 +512,12 @@ func _s1f_the_merchant_sells_no_draft() -> void:
 	# THE THREE SOURCES THAT REMAIN.
 	var bat := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd"))
 	var ev := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://scripts/events.gd"))
-	ok(bat.contains("Run.award_draft_pick(d_taker)"),
+	# feat/party-picks — RE-POINTED, THE QUESTION UNMOVED: the elite and the zone boss award PARTY picks now.
+	ok(bat.contains("Run.award_party_draft(\"elite\")"),
 		"§1f: an elite no longer offers a draft — the ruling took a source it did not name")
 	ok(ev.contains("\"ability_draft\""), "§1f: the event verb is gone too")
 	ok(Events.VERBS.has("ability_draft"), "§1f: ...and out of the vocabulary")
-	ok(bat.contains("func _award_ability_picks() -> Array:"),
+	ok(bat.contains("Run.award_party_draft(\"boss\")"),
 		"§1f: the zone-boss pick is gone too")
 
 

@@ -561,11 +561,10 @@ func _s1_to_s4_the_elite() -> void:
 	var d4 := _disk()
 	ok(bool((d4.get("encounter", {}) as Dictionary).get("resolved", false)),
 		"§4: the victory's save does not mark the elite resolved")
-	var draft_owed := 0
-	var rune_owed := 0
-	for m in d4.get("party", []):
-		draft_owed += int(m.get("draft_picks_owed", 0))
-		rune_owed += int(m.get("rune_picks_owed", 0))
+	# feat/party-picks — the elite's draft and cache are picks for the heroes, saved on the run (`shared_picks`).
+	var saved_picks: Array = d4.get("shared_picks", [])
+	var draft_owed: int = saved_picks.filter(func(pk): return String((pk as Dictionary).get("kind", "")) == "draft").size()
+	var rune_owed: int = saved_picks.filter(func(pk): return String((pk as Dictionary).get("kind", "")) == "rune").size()
 	ok(draft_owed > 0, "§4: the elite's victory saved no draft owed")
 	await _quit(false)
 	landed = await _continue()
@@ -574,9 +573,7 @@ func _s1_to_s4_the_elite() -> void:
 	ok(int(_run.gold) == gold_won, "§4: the gold is %d, not the %d the victory left — paid twice or lost" % [int(_run.gold), gold_won])
 	ok(int(_run.combat_wins) == wins_won, "§4: the win count is %d, not %d" % [int(_run.combat_wins), wins_won])
 	ok(_overlay(current_scene, 62) != null, "§4: the draft the elite awarded did not reopen on the map")
-	var owed_after := 0
-	for m2 in _run.party:
-		owed_after += int(m2.get("rune_picks_owed", 0))
+	var owed_after: int = (_run.party_picks as Array).filter(func(pk): return String((pk as Dictionary).get("kind", "")) == "rune").size()
 	ok(owed_after == rune_owed, "§4: the rune cache owed changed across the quit (%d, was %d)" % [owed_after, rune_owed])
 	ok([int(_run.slot_idx), int(_run.node_idx)] == at, "§4: the party moved across the quit")
 
