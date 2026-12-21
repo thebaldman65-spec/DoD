@@ -220,9 +220,11 @@ func _s1_the_cache() -> void:
 	# then answers the draft and then the cache — `battle._check_end`'s order and the hero's screen's.
 	var obe := Gate.block(sim, sim.find("static func on_battle_end(run: Node, battle, victory: bool) -> void:"))
 	var at_claim := obe.find("run.claim_reward()")
-	var at_roll := obe.find("_roll_draft(run, d_m)")
-	var at_cache := obe.find("run.roll_rune_candidates(looter)")
-	var at_take := obe.find("_award_draft(run, d_m)")
+	# feat/party-picks — RE-POINTED, THE ORDER UNMOVED: the elite queues one pick of cards and one of runes for the heroes
+	# (draft first), and `_answer_party_picks` answers them in the order they were queued, before an older save's triples.
+	var at_roll := obe.find("run.award_party_draft(\"elite\")")
+	var at_cache := obe.find("run.award_party_runes(\"elite\")")
+	var at_take := obe.find("_answer_party_picks(run)")
 	var at_ans := obe.find("_answer_rune_picks(run, answering)")
 	ok(at_claim > 0 and at_roll > at_claim and at_cache > at_roll and at_take > at_cache and at_ans > at_take,
 		"§1a: THE ORDER — the sim's victory does not claim, roll the draft, roll the cache, answer the draft and then the cache (%d, %d, %d, %d, %d)" % [at_claim, at_roll, at_cache, at_take, at_ans])

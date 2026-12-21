@@ -192,8 +192,8 @@ Every surface that names a hero reads `Classes.member_title` / `Run.nameplate` (
 ### A card that stops travelling lands on its shelf [GS §1]
 It lands on its lineage's shelf in `SPEC_DRAFT_POOLS` in the same batch — never nowhere. A card entering the pool is cast both ways (with and without engine) before it enters; one refused without its engine becomes an `ENGINE_READ` row.
 
-### The second engine is found, never bought, and waits unworn [HL §1; HR §1; IA §2; IB §0.4; HN §2, designer]
-The Peddler never offers an engine rune (`Run.peddler_rune`); a cache, the bargain and the drop still do. `Run.hold_rune` slots an engine only when its caller asks; the cache answer and the event verb never ask, so it waits unslotted on its hero. The event verb's fallback can grant a core rune once his ordinary pool is spent — kept; whether that happens in play is watched (`docs/state.md`). Class selection still slots the one taken, and its card names what it brings.
+### A core rune is never bought; a party pick may offer one [HL §1; HR §1; IA §2; IB §0.4; HN §2, designer; feat/party-picks, designer 20 Dec]
+The Peddler never offers an engine rune (`Run.peddler_rune`); a party pick (a draft's, sometimes — `Run.PARTY_PICK_CORE_CHANCE` — or a cache's), the drop and the event verb do. "The second engine is found, never bought" is OVERTURNED for party picks: a core rune taken there is slotted when its hero has a free core slot (`Run.take_party_pick`), and a draft's party pick offers one only to a hero with a free slot (up to three cores, `Run.ENGINE_SLOTS`). `Run.hold_rune` slots an engine only when its caller asks; the drop and the event verb never ask, so theirs waits unslotted on its hero. The event verb's fallback can grant a core rune once his ordinary pool is spent — kept; whether that happens in play is watched (`docs/state.md`). Class selection still slots the one taken, and its card names what it brings.
 
 ### An enabler cannot be a stat [GK]
 An enabler names abilities, never a stat. Since LS Heavy Plating carries its own base Block (`Classes.CORE_STATS`), so it reads the same on any Warrior who holds it.
@@ -222,8 +222,8 @@ Wherever a rune's text renders, an engine rune renders its engine's rule (the cl
 ### One sentence, two noun sets [GX §1; HC §5]
 `Run.rune_sits_out_note` beside `Run.sits_out_note`: the opening clause is byte-identical; a rune is WORN/UNEQUIPPED where a card is CARRIED/BENCHED. An engine rune that sits out takes the rune's sentence unchanged. Both hand-broken at 44 characters (rendered as non-wrapping tooltips). `check_gx` §5 asserts shared and divergent clauses.
 
-### No tell on offer surfaces [GX §1]
-The Peddler and a cache get no sits-out tell (a gated rune cannot be offered while its engine is out). Add a tell only where a rune the player already holds is shown.
+### No tell on the Peddler [GX §1; feat/party-picks, designer 20 Dec]
+The Peddler gets no sits-out tell (a gated rune cannot be offered there while its engine is out). RETIRED for engine requirements on party picks: a party pick's card or rune that needs a core its hero does not wear says `Needs: <core> core` on its tile (`Run.party_pick_needs_label`).
 
 ### A rune whose branch needs an engine [IK §0.2, designer]
 Never drafted dead (`Runes.ENGINE_READ` gates the offer); worn without its engine it sits out — GX's sentence on hover, ○ on its slot. Its words describe it as drafted and as it pays; a text false only without its engine is not false (N010, N026, N027, N030, N033, N036, N043 stand). A census reads a rune's words beside the engine its row names, never bare.
@@ -377,8 +377,8 @@ A rune that SUBTRACTS from a threshold needs a FLOOR, chosen as where the mechan
 
 ### Re-ask a stored offer at resolution [FD §1; FE §2; GV; HE §3]
 A choice ROLLED at one moment and ANSWERED at another is re-asked at the answer. A permanently illegal candidate (retired, owned) is repaired in place and WRITTEN BACK; this is never a reroll (`check_fd` §1c: a clean triple comes back unchanged; a cache does not reroll when a screen opens [X]). A candidate withheld for a state the player can undo (engine unslotted) is FILTERED, stays stored, and is not written back [GV].
-- Stored offers: `rune_candidates`, `draft_candidates`, `bm_candidates`, `up_candidates`, `pending_item_offers` (re-asks the pouch, `Run.needs_slot`). Shop and blacksmith roll screen-locally and are not stored.
-- `Run.draft_choice` is the one list the draft screen draws and `take_draft_ability` takes: the stored triple less owned cards and what `Classes.offerable` withholds for engines slotted NOW; no button for a held card; the screen says what it holds; declining refuses the whole stored offer, held cards included (`check_he` §5).
+- Stored offers: `party_picks` (re-asked by `Run.party_pick_choice`: owned cards, held or retired runes, a core rune with no free slot drop out), `up_candidates`, `pending_item_offers` (re-asks the pouch, `Run.needs_slot`); `rune_candidates`, `draft_candidates`, `bm_candidates` only as an older save carries them. Shop and blacksmith roll screen-locally and are not stored.
+- `Run.draft_choice` (an older save's per-hero draft) is the one list its row draws and `take_draft_ability` takes: the stored triple less owned cards and what `Classes.offerable` withholds for engines slotted NOW; declining clears the pick and refuses nothing.
 - `up_candidates` re-asks once-per-run in `upgrade_choice` (`_stamp_upgrade` is not idempotent for six of eight upgrades).
 - A guard that refuses by RETURNING is not a repair: remove the stale option from the offer. A top-up preserves the roll's tiering and may come back short (the picker shows what exists rather than padding).
 - Quote the pool size beside any collision rate.
@@ -444,8 +444,8 @@ Hero-side debuff supply is 0.296 a round; a crest rune that cleanses cannot be w
 - Applied to each of the four heroes through `Talents.apply_payload` (live ones via the live door); hero sheet mirrors it. HERO, not ally: no companion exists at the spawn (text standard §4.9b). Beyond a stat or card on each hero, a crest rune needing more than the census in `docs/reports/HK.md` §4b owes new machinery first. `condition` reads the four through `ctx.party` (`Talents.party_condition_met`: class present/absent/counted, core carried, all standing).
 - A crest rune is authored against HN §3's census (`docs/reports/HN.md` §3); a live one against its read-fresh rows only. A `stat` payload with a key the unit does not declare is DROPPED silently; a party-wide stamp takes the best holder's figure ONCE (We Do Not Break, Heal More When Low). A payload ADDS to the hero's defaults: `BattleUnit.hero_spawn_defaults` (derived off declarations, handed in `Classes.hero_config`, never a second list); Holy Conduit adds its share; the parry sentinel is the baseline. Fields the spawn re-derives after payloads are still overwritten (a core rune's second-resource ceiling, health, an armed battle modifier's multiplier). Condition keys are ANDed, one key once; `heroes_class_count` reads a named class. A card a crest grants lands on the battle's copy of every hero, every fight, priced in his own resource (`check_hn` §3, `check_ho` §4).
 
-### The crest rune is offered through every roll, never in a hero's own pick of three [HW §1c]
-The elite's rune cache and the bargain's rune are one hero's class draft: `Run.roll_rune_candidates` leaves crest runes out by name (`Run.crest_rune_names`), `Run.rune_choice` repairs a queued triple holding one, the bargain pays a hero who has a class rune left. `Runes._scope_ok` passes it for every hero, so the drop's union holds it once and the Peddler excludes what is already on his counter. No roll reads its condition (offered whether or not it could hold for these four). The picks screen's RUNES section draws `Run.rune_choice`; a hero's answer does not touch the crest's bag (`check_ib` §2d). `check_hk` §4, `check_ho` §1, `check_hp` §2 drive the doors.
+### The crest rune is offered through every roll, never in a cache [HW §1c; feat/party-picks]
+The elite's rune cache, the bargain's rune and the Ash Market's pick are party caches of class runes: `Run.party_rune_ids` leaves crest runes out by name (`Run.crest_rune_names`), as `Run.roll_rune_candidates` and `Run.rune_choice` still do for an older save's queued triple. `Runes._scope_ok` passes it for every hero, so the drop's union holds it once and the Peddler excludes what is already on his counter. No roll reads its condition (offered whether or not it could hold for these four). The picks screen's RUNES section draws `Run.rune_choice`; a hero's answer does not touch the crest's bag (`check_ib` §2d). `check_hk` §4, `check_ho` §1, `check_hp` §2 drive the doors.
 
 ### Retired content is kept, and said to be kept [EO §3; FO §2; FY, designer]
 - Retiring content stops it being OFFERED; the entry is not deleted and suites keep driving it. A retired rune keeps its `data/runes.json` entry with a `retired` string naming what is lost; `Runes.config`/`build`/`display_name` still resolve it; `Runes.eligible_ids` (the single door for both offer paths) skips it. Filter at the single door, not at callers.
@@ -464,10 +464,11 @@ An entry for something nothing produces keeps its `id` and text in `data/glossar
 - `divine_presence_pct`, `entropy_ranks`, `pleasure_pct`: a rune field of their own each, summed at the drip's existing tick. There is no second tick and must not be one. The set is closed (`check_em` §4).
 - `lane` fields are still authored, shown nowhere, and describe history (`docs/design-notes.md`).
 
-### A rune that reads an engine is offered only while that engine is equipped [GV; GW §3–§4; HC §1–§2; HE §1; HF §6; LP §4]
+### A rune that reads an engine is offered unlabelled only while that engine is equipped [GV; GW §3–§4; HC §1–§2; HE §1; HF §6; LP §4; feat/party-picks]
 `Runes.ENGINE_READ` is the table (41 rows of the live ordinary runes; an engine and a `why` apiece). `Runes.offerable` is the
-one answer: `Runes.eligible_ids` asks it at every roll (Peddler, elite cache, bargain, event verb) and `Run.rune_choice` at a
-queued offer's answer. It also withholds a rune that needs a companion from a hero who dismissed the pet (`Runes.COMPANION_READ`) [HB].
+one answer: `Runes.eligible_ids` asks it at every roll (Peddler, party cache, event verb, drop) and `Run.rune_choice` at an older
+save's queued offer. A party cache may also offer, labelled, a row whose core its hero does not wear (`Runes.eligible_ids(...,
+waiting = true)`; at most one of the four); worn, it sits out until the core is worn. It also withholds a rune that needs a companion from a hero who dismissed the pet (`Runes.COMPANION_READ`) [HB].
 - Rows are derived at the read site and driven both ways (equipped vs merely owned; `check_gv` §1): a row pays equipped and moves
   nothing owned. Not gated: a rune that half-works, or needs only a card, a status any card lays, the stance, or nothing.
 - EQUIPPED, never owned: the fight, the card gate and a rune's `requires_ability` on an enabler all read the equipped set.
@@ -559,7 +560,7 @@ A resource that pays while HELD and is CONSUMED at a threshold has two effects w
 ### A dump is priced against the ordinary turn [HZ §2; IA §0.1, §0.5; JN §0; JO §0, designer]
 A card that pours out a whole bar is shaped so a full bar beats the hero's best ordinary turn and not two, and a cast at its floor is worse than an ordinary card; its floor is a fraction of the bar; where an engine multiplies the dump, the figure with the engine is read. Nothing is authored onto a card nobody has cast: changes come from the designer's play, not a batch's arithmetic. Boil Over is EXEMPT since JN §0 (the designer's hand): flat `Classes.BOIL_OVER_DMG_PER_RAGE` per Rage; `check_hz` §2 prints its shape rather than asserting it. A later dump a batch authors is still shaped to this rule.
 
-### A card that cannot pay without its engine sits out [GT §3, designer]
+### A card that cannot pay without its engine sits out [GT §3, designer; feat/party-picks]
 An earned card the usability door refuses on every board without its engine is left out of every fight while none of the hero's slotted engines is its own, and seated again when one is. Never destroyed. `ENGINE_READ` gates the offer; `Classes.SITS_OUT` gates the seat (a card in both names one engine in both). `Run.seated_ability_names` is the ONE door (battle spawn and `Run.hero_live_config` both ask it).
 
 ### The sits-out population is derived [GT §3; HF §7; HD §1]
@@ -592,9 +593,25 @@ No card carries BREAK as its PRIMARY; former BREAK-primary cards read `["OFFENSE
 - Draft pools (`Classes.draft_pool`, shelves `SPEC_DRAFT_POOLS` / `CLASS_DRAFT_POOLS`) are separate from the zone boss's pool (`Classes.boss_pool`); sharing would re-weight boss offers. A drafted ability lands in `member["bm_abilities"]`, the same list a boss pick writes; a drafted card leaves the boss offer and vice versa. Member keys `draft_candidates`, `draft_picks_owed`, `draft_refused`, `bm_equipped` ride the party dict.
 - The cap is a ladder binding every source: `Run.ability_slots_used` = `Classes.lineage_slots(spec)` + `Classes.kit_slots` + loadout, compared against `Run.ability_slot_cap()`, never a constant.
 - Protected = the opening kit; earned = benchable, never lost. `Run.unequip_earned_ability` is the one exit from the loadout (refuses anything not in `bm_abilities`); `Run.hold_ability` the one entry; both pick paths call both.
-- Declining refuses the whole offer; taking or benching refuses nothing. `draft_refused` is the per-hero, per-run no-return ledger; `decline_draft` its only writer.
+- Nothing is refused: the per-hero no-return ledger (`draft_refused`) is RETIRED; a card passed on or left goes back to the pool and may be offered again.
 - An offer fills short rather than padding with repeats.
-- The merchant is not a draft source [FD §1, designer]: a draft pick is earned, never bought. Sources: elite, event, zone boss. `Run.draft_price()` kept with no game caller (`check_fd` §1f).
+- The merchant is not a draft source [FD §1, designer]: a draft pick is earned, never bought. Sources: elite, event, zone boss (party picks, below). `Run.draft_price()` kept with no game caller (`check_fd` §1f).
+
+### Party picks [feat/party-picks; the designer's *Drafting and builds* §1–§3, 20 Dec]
+- A draft reward is ONE pick for the party: four cards drawn from across the party's classes (`Run.roll_party_draft`, uniform over
+  every hero's pool, no card twice); the player takes one and it goes to the hero of its class; the rest return to the pool.
+  An elite gives one, a zone boss two (each also reads every hero's class boss pool, `Classes.boss_pool`), an event's draft grant one. Per-hero
+  offers are RETIRED as a reward: no game door awards `award_draft_pick`, `award_ability_pick` or `queue_rune_pick`; they stay to
+  answer an older save's picks.
+- A rune cache is the same (`Run.roll_party_runes`): the elite's cache, the bargain's rune and the event verb `rune_pick`.
+- Queued on the run (`Run.party_picks`, saved since v21), one row of the picks screen each, four tiles naming their hero; Pass
+  sends all four back (`Run.pass_party_pick`); a card at its hero's cap names its bench (`Run.take_party_pick`).
+- A card or rune needing a core its hero does not wear may be offered, labelled *Needs: <core> core*; at most one of the four
+  at the roll; the label is read live. Taken, it sits out until that core is worn.
+- A draft's party pick sometimes holds a core rune (`PARTY_PICK_CORE_CHANCE`, a figure owed a ruling), inside an offer that
+  holds a card, never alone; never at the Peddler.
+- Player text never says *party* (DL §2): the screens call it the heroes' pick (*The heroes*, *The heroes' pick — n waiting* — no ◆, which is the card's Choose alone (LJ §3) —, *the
+  heroes may choose*); the save key is `shared_picks`.
 
 ### The twelve protected cores [BO; GK; GS §1; HB; HL §1]
 `Classes.PROTECTED_CORES`, authored with a `why` per row (read the table in `classes.gd`). A lineage's protected core IS its enablers (one card for six engines, none for the other six); `lineage_slots` is zero for every lineage. Every named enabler is in its spec's opening kit and in NO pool (`test_batch_bo`): an enabler becoming draftable silently breaks its spine. Enablers travel with the engine rune: `Classes.engine_enablers`, `Classes.opening_kit` hands them to any class hero holding that engine, outside the slot count.
@@ -611,11 +628,11 @@ Authoring: deliberately untied and general (would read on-theme for ANY spec of 
 ### One draft pool a class [GP §1]
 A class's three lineage shelves and class-wide shelf are ONE pool; `Classes.draft_pool(class_key)` is the only thing a draw may read. `spec_draft_pool()` / `class_draft_pool()` are shelves (where a card was authored), not channels. Boss pools are a second, separate merge [LS, designer 20 Dec]: `Classes.boss_pool(class_key)` is the class's three `SPEC_POOLS` shelves in one list (a name on two shelves once), no longer shaped by the hero's cores; `roll_spec_ability_offer` reads it for any awakened hero, spine-takers included; its first tier asks all of `offerable`.
 
-### A card that reads an engine is offered only to its holder [GP §2; HD §1; HE §2–3; HF §7; HL §1; HB]
-- `Classes.ENGINE_READ`: 41 rows, a `why` each — 39 found by the cast test, two RULED (Lunge, Venom Coating; `ruled`, `Classes.engine_read_ruled`). `Classes.offerable` is the one answer, asked by the draft offer and the zone-boss fallback; it also refuses a companion-needing card to a hero who dismissed the pet.
+### A card that reads an engine is offered unlabelled only to its holder [GP §2; HD §1; HE §2–3; HF §7; HL §1; HB; feat/party-picks]
+- `Classes.ENGINE_READ`: 41 rows, a `why` each — 39 found by the cast test, two RULED (Lunge, Venom Coating; `ruled`, `Classes.engine_read_ruled`). `Classes.offerable` is the one answer for an unlabelled offer; it also refuses a companion-needing card to a hero who dismissed the pet. "Offered only to its holder" is RETIRED for party picks: a row whose core its hero does not wear may be offered labelled (`Run.card_waits_on`), at most one of four.
 - The table is authored, derived at the read site, and driven both ways (`check_gp` §2, with a control of six engine-free cards; a control card may not be one the engine buffs in passing). A ruled row is driven as a ruling (offer both ways; premise asserted: usable with no engine — `check_gp` §2e, `check_gm` §2, `check_gs` §2).
 - Three groups, one gated: CANNOT-work is gated; HALF-works is not; FEEDS-without-reading is not.
-- A card that sits out without its engine is a row naming the same engine (`check_he` §0: every `SITS_OUT` row is a row here). A door that starts asking this table owes the derivation over the pools it reaches. Venom Coating is a row at the offer only; a copy carried without Trapper stays seated.
+- A card that sits out without its engine is a row naming the same engine (`check_he` §0: every `SITS_OUT` row is a row here). A door that starts asking this table owes the derivation over the pools it reaches. Every row now sits out without its engine (`Classes.sits_out_engine` answers `ENGINE_READ` where `SITS_OUT` has no row), the ruled two included: "a copy of Venom Coating carried without Trapper stays seated" is RETIRED.
 - Rows whose payout is a later strike or event (Unslaked, Anvil, Recompense, Intercession, Last Howl, Succession) are found by reading the site and driven by their own event.
 - The gate is the holder's; the code's producers are party-level. They coincide only because the party is one hero per class.
 - `CLASS_DRAFT_SHARE`, `Run.draft_card_is_class` and EH §1's third zone-boss tier are deleted; the award chain is two tiers.
@@ -631,10 +648,11 @@ A class's three lineage shelves and class-wide shelf are ONE pool; `Classes.draf
 - Three questions: CARRY → loadout (`Run.equipped_ability_names`: slot count, Kit panel, bench). SEAT next fight → loadout less
   what sits out (`Run.seated_ability_names`: battle spawn and `Run.hero_live_config` only). OWN, so not re-offered → pool
   (`bm_abilities` via `Runes.kit_names` → `Talents.ability_names` → `Run.owned_ability_names`: draft, boss award, fallback).
-- A bench is not a drop and never writes the ledger; `decline_draft` is the ledger's only writer; a declined offer is gone for the run.
+- A bench is not a drop; nothing writes a ledger (retired, feat/party-picks).
 - Anything listing what may be benched lists the loadout, never the pool — the bot too.
 
-### A zone-boss award always pays [EA §1; EH §1; EG §2; GP]
+### A zone-boss award always pays [EA §1; EH §1; EG §2; GP; feat/party-picks]
+- RETIRED as the zone boss's reward: it gives two party picks (above). What follows holds for an older save's queued award.
 - The award is a chain: his CLASS's BOSS pool (`Classes.boss_pool`, LS), then his CLASS's one DRAFT pool (class-locked, reads `CLASS_DRAFT_POOLS`; not
   the deleted `CLASS_POOLS`), each read only when the one above is empty; every tier offers three and is announced like any award.
 - A fallback excludes what the hero owns (`owned_ability_names`); `bm_abilities` is one list, so pools are not disjoint.
@@ -1259,10 +1277,10 @@ If the block overflows, fix the layout: never shrink the font or truncate the bl
 *description* lines, never `perfect_text` (autowraps).
 
 ### Owed picks open themselves on arrival, on one picks screen [IB §1; IC §0.1–0.3; ID §0.5, §1; IE §0.3, §5; LJ §1, designer]
-- Every pick a hero carries out of a fight or event (draft, rune cache, zone boss ability, mini-boss upgrade) opens by itself when the party arrives at the map, in the order earned. A holding never does (a rune held unworn is shown by ✦ N).
+- Every pick carried out of a fight or event (the party's picks first, then a hero's mini-boss upgrade, and an older save's per-hero draft, cache or zone boss ability) opens by itself when the party arrives at the map, in the order earned. A holding never does (a rune held unworn is shown by ✦ N).
 - One picks screen for every hero (`map_screen._open_hero_draft`, z 62, meta `hero_draft`): a row per hero per kind owed (*new ability* — draft's or zone boss's offer, *upgrade*, *rune*), up to three compact cards a row (`pick_row` meta `"<hero>:<kind>"`), five rows a page, a hero's rows never split, full text and computed block in a box on hover. One click picks; Done (`_confirm_hero_draft`, *Done — n of m chosen*) takes what was chosen and leaves every undecided row owed; a kind answered and still owed reopens the screen at once. No Later button. The card's *◆ Choose — n waiting* opens it on that hero's rows. Pick counts not moved.
 - Nothing on it scrolls: cards, actions and detail box inside 1,280 px; the box's text 258 px at font 11; Done and pager outside the rows (`check_id` §1b).
-- Each pick is still its hero's own offer, pool, ledger and take; rules live in `run_state.gd`, rune half `_take_rune_pick`. The pick overlay is retired.
+- A party pick is one row (`pick_row` meta `"party:<serial>"`): four tiles, 190 px, each naming its hero; Pass; the bench step for a card at its hero's cap; committed before any hero's row (`_commit_party_picks`). The map's *◆ Party pick — n waiting* under the hero cards opens the screen. A hero's row is still his own offer, pool and take; rules live in `run_state.gd`. The pick overlay is retired.
 - Abilities: draft's and zone boss's offers together, each labelled with its door (*from the elite*, *from an event*, *from the zone boss* — `Run.pick_source`). Upgrades named *card: upgrade* with sentence and figures moved. Done commits rows in drawn order; the cap is counted across the two offers in that order (`_bench_needed`): the draft card takes a free slot first; a card one offer benches is not offered to the other; a card in both is drawn dead in the second.
 - A section with nothing takeable now says why and stays owed; an offer with NOTHING LEFT AT ALL is SPENT (*Let it go*) (`map_screen._boss_spent`, `_upgrade_spent`; `check_ie` §5). A boss offer held back for an engine or the pet stays owed. ◆ may not stand on a pick that cannot be answered and cannot become answerable.
 - Words: title *THE DRAFT* whenever the draft is on the screen, else names the kinds joined (*THE ABILITY*, *THE UPGRADE*, *THE CACHE*); never misnames its screen. The owed line enumerates precisely, then *One click picks a card; whatever you leave waits on the map.* Done counts chosen of answerable rows, in figures.

@@ -199,7 +199,14 @@ func _offerable_now() -> Array:
 # PARK every rune the party could be offered but `keep` on the waiting list, where `Run.party_rune_names` reads it
 # as held — so what a real roll has left to hand over is `keep`. A dressing of the POOL; the roll is the game's.
 func _park_all_but(keep: Array) -> void:
-	for id in _offerable_now():
+	# feat/party-picks — and every rune held back only for a core its hero does not wear, which a cache for the heroes may
+	# offer with its label (`Runes.eligible_ids(..., true)`).
+	var waiting: Array = []
+	for m in _run.party:
+		for wid in Runes.eligible_ids(m, Runes.owned_names(m, _run.party_rune_names()), _run.party_builds(), true):
+			if not waiting.has(String(wid)):
+				waiting.append(String(wid))
+	for id in _offerable_now() + waiting:
 		if not keep.has(String(id)):
 			_run.pending_rune_drops.append(Runes.build(String(id)))
 
@@ -310,19 +317,22 @@ func _s1c_the_class_draft() -> void:
 			keep_war = String(id)
 			break
 	_park_all_but(CRESTS + [keep_war])
+	# feat/party-picks — RE-POINTED, THE QUESTION UNMOVED: the bargain's rune is a cache for the heroes now, so what it
+	# must pay is the Warrior's one class rune, offered for him, and never a crest rune.
 	var paid := {}
 	for _j in 12:
-		war["rune_candidates"] = []
-		mage["rune_candidates"] = []
+		_run.party_picks = []
 		_run.pending_reward = {"kind": "rune"}
 		var line: String = String(_run.claim_reward().get("text", ""))
-		for m2 in _run.party:
-			if not (m2.get("rune_candidates", []) as Array).is_empty():
-				paid[String(m2["key"])] = int(paid.get(String(m2["key"]), 0)) + 1
+		for pk in _run.party_picks:
+			for e in (pk as Dictionary).get("offer", []):
+				var rid := String(((e as Dictionary).get("rune", {}) as Dictionary).get("id", ""))
+				var who := "crest" if CRESTS.has(rid) else String(_run.party[int(e["hero"])]["key"])
+				paid[who] = int(paid.get(who, 0)) + 1
 		if line.contains("nothing left"):
 			paid["nothing"] = int(paid.get("nothing", 0)) + 1
 	print("    the bargain's rune over 12 claims, the Warrior holding the one class rune left: paid %s" % str(paid))
-	ok(int(paid.get("warrior", 0)) == 12, "§1c: the bargain picked a hero it could not pay: %s" % str(paid))
+	ok(int(paid.get("warrior", 0)) == 12 and paid.size() == 1, "§1c: the bargain picked a hero it could not pay: %s" % str(paid))
 	war["rune_candidates"] = []
 	war["rune_picks_owed"] = 0
 	mage["rune_picks_owed"] = 0
@@ -688,7 +698,8 @@ func _s5_the_record() -> void:
 	print("\n§5 — the rulings recorded where they are read")
 	var cm := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	ok(cm.contains("ranked and thawed by the chill"), "§5: docs/design-rules.md does not record the rite's rank as confirmed")
-	ok(cm.contains("never in a hero's own pick of three"), "§5: docs/design-rules.md does not record that a hero's own pick holds no crest rune")
+	# feat/party-picks — RE-POINTED, THE QUESTION UNMOVED: the cache and the bargain's rune are picks for the heroes now.
+	ok(cm.contains("The crest rune is offered through every roll, never in a cache"), "§5: docs/design-rules.md does not record that a cache holds no crest rune")
 	var ww := preload("res://battle_source.gd").get_file_as_string("res://docs/ways-of-working.md")
 	ok(ww.contains("EVERY RULING LANDS IN THE NEXT BRIEF"), "§5: docs/ways-of-working.md does not hold the rule that every ruling reaches a brief")
 

@@ -443,7 +443,7 @@ func _s1d_dismissing() -> void:
 	_run.award_draft_pick(m1)
 	_run.award_draft_pick(m2)
 	var offer1: Array = (m1["draft_candidates"] as Array)[0].duplicate()
-	var refused1: Array = _run.draft_refused(m1).duplicate()
+	var refused1: Array = (m1.get("draft_refused", []) as Array).duplicate()  # feat/party-picks: the ledger is retired
 	var mp := await _to_map()
 	var up := _up(mp)
 	ok(not up.is_empty() and int(up["hero"]) == 1, "§1d: the first earned (the Mage's) did not open first (%s)" % [up])
@@ -466,7 +466,7 @@ func _s1d_dismissing() -> void:
 		"§1d: the second was not taken (%s)" % [card2])
 	ok(_modals(mp).is_empty(), "§1d: the dismissed screen came back on the same arrival — a modal loop")
 	ok(int(m1["draft_picks_owed"]) == 1, "§1d: the dismissed draft is no longer owed (%d)" % int(m1["draft_picks_owed"]))
-	ok((m1["draft_candidates"] as Array)[0] == offer1 and _run.draft_refused(m1) == refused1,
+	ok((m1["draft_candidates"] as Array)[0] == offer1 and (m1.get("draft_refused", []) as Array) == refused1,
 		"§1d: dismissing changed the offer or wrote the no-return ledger — dismissing LOST something")
 	var choose: Button = Gate.bound_button(mp, "_open_hero_draft", [1])
 	ok(choose != null and String(choose.text) == "◆ Choose — 1 waiting" and Gate.bound_button(mp, "_open_hero_draft", [2]) == null,
@@ -1280,7 +1280,7 @@ func _s6a_the_helper() -> void:
 				"§6a: at the cap the helper did not take the card and bench a carried one: %s" % [a])
 		else:
 			ok(bool(a.get("declined", false)) and String(a.get("bench", "")) == ""
-					and not _run.draft_refused(m).is_empty()
+					and (m.get("draft_refused", []) as Array).is_empty()  # feat/party-picks: a decline refuses nothing
 					and _run.owned_ability_names(m).size() == pool0,
 				"§6a: the helper did not decline the card at the cap: %s" % [a])
 	# THE EMPTIEST: a rune alone, the cache empty.

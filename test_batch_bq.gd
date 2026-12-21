@@ -467,11 +467,13 @@ func _draft_flow() -> void:
 	# class kit, and a refusal of a card the pool no longer holds passes without
 	# asking anything, so the check stands on Mirror Image, and asserts first that
 	# the pool holds it.
+	# feat/party-picks RETIRED THE NO-RETURN LEDGER: a declined card goes back to the pool,
+	# and a stale `draft_refused` key (an old save's) is read by nothing.
 	mage["draft_refused"] = ["Mirror Image"]
 	var refused_left: Array = run.draft_pool_left(mage)
 	ok(Classes.class_draft_pool("mage").has("Mirror Image")
-			and not refused_left.has("Mirror Image"),
-		"§1: a refused class card does not come back this run")
+			and refused_left.has("Mirror Image"),
+		"§1: a once-refused class card is back in the pool — the ledger is retired (party picks)")
 	mage["draft_refused"] = []
 	# AND A REAL OFFER NOW HOLDS THEM. Rolled many times because the seam is a
 	# per-card roll: one offer proves nothing about which side it drew from.
@@ -535,7 +537,7 @@ func _draft_flow() -> void:
 	# staleness CI's comment above rebuilt against, arriving through the merge.
 	# Written against `Classes.draft_pool` it cannot go stale a third time.
 	var wq_pool: Array = Classes.draft_pool("warrior")
-	worn_hero["draft_refused"] = wq_pool.slice(0, wq_pool.size() - 2)
+	worn_hero["bm_abilities"] = wq_pool.slice(0, wq_pool.size() - 2)  # party picks: worn by ownership
 	var worn: Array = run.roll_draft_offer(worn_hero)
 	ok(worn.size() == 2,
 		"§1: a pool worn down to two still fills SHORT rather than padding (%d)" % worn.size())

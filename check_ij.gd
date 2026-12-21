@@ -508,7 +508,8 @@ const REPAIRS := [
 	["glossary:class_draft:long", "from the same class pool as everyone else.", "every later card from the class pool alone."],
 	["glossary:ability_slots:long", "the basic attack and", "except a"],
 	["glossary:ability_slots:long", "every hero opens with his class kit's 3 filled, and the Sharpshooter, who fields no companion, with 2.", "most heroes open with 4 or 5 filled, and a hero who took a spine with 3."],
-	["glossary:ability_slots:long", "needs a bench only when a draft card taken on the same screen fills the new slot first.", "never needs a bench."],
+	# feat/party-picks — the repaired clause re-worded with the heroes' pick (a card, not a draft card); still the same claim.
+	["glossary:ability_slots:long", "need a bench only when a card taken on the same screen fills the new slot first.", "never needs a bench."],
 	["glossary:protected_core:long", "held, save that a Lethal Aim holder opens without Summon Companion", "is held -"],
 	["glossary:frenzy_floor:long", "one past", "which is exactly"],
 	["glossary:frenzy_floor:long", "tops out while he lives:", "already topped out:"],
@@ -696,6 +697,8 @@ func _s3_pins() -> void:
 	# BATCH IY §2 — SIX MORE LEFT IT, FOR `check_iy` §2: Tinderbox's, Frenzied's (Leaden's), Slick Footing's, Muffled's, Fleeting's and
 	# Bloodletting's figures are `Run` constants now (IU §0.4: a figure a batch re-tunes gets a constant then), read bare at the
 	# stamp and formatted in the words, so the pin's premise is gone; `check_iy` §2 holds each text's figure to its constant.
+	# feat/party-picks — THREE MORE LEFT IT, FOR `check_party_picks` §3: the cache's and the draft's *three* became the heroes'
+	# pick of four (`Run.PARTY_PICK_SIZE`), a constant, so each text's *four* is held to it there.
 	ok(PINS.size() >= 400, "§3: only %d pins — the table has lost rows" % PINS.size())
 	print("    CHECKED %d pins: %d holders unread, %d texts moved, %d codes moved" % [
 		PINS.size(), bad_holder.size(), bad_text.size(), bad_code.size()])
@@ -1105,14 +1108,12 @@ const PINS := [
 	["glossary:node_scaling:long", "+2.5% HP per slot", "scripts/battle.gd", "_field_enemy", "(1.0 + 0.025 * zone_tier)"],
 	["glossary:node_scaling:long", "roughly +2% Attack", "scripts/battle.gd", "_field_enemy", "(1.0 + 0.02 * zone_tier)"],
 	["glossary:runes:long", "carries three slots", "scripts/run_state.gd", "rune_slots", "return 3"],
-	["glossary:runes:long", "a cache of three", "scripts/run_state.gd", "roll_rune_candidates", "while out.size() < 3:"],
 	["glossary:runes:long", "dealt three of the class's core runes", "scripts/run_state.gd", "deal_engines", "dealt = pool.slice(0, 3)"],
 	["glossary:relics_vs_runes:long", "choose up to 3 unlocked relics", "scripts/draft_screen.gd", "_toggle_relic", "relic_picks.size() < 3"],
 	["glossary:consumables:long", "enemy for the rest of the battle", "scripts/battle.gd", "_use_item", "_apply_status(vs_e, \"hexed\", -1)"],
 	["glossary:consumables:long", "armor for 3 turns", "scripts/battle.gd", "_use_item", "_apply_status(h, \"fortify\", 3)"],
 	["glossary:consumables:long", "+10% armor", "scripts/unit.gd", "effective_armor", "a += 0.10"],
 	["glossary:consumables:long", "fallen hero at 50% health", "scripts/battle.gd", "_use_item", "target.revive(0.5)"],
-	["glossary:elites:long", "picks from up to three runes", "scripts/run_state.gd", "roll_rune_candidates", "while out.size() < 3:"],
 	["glossary:elites:long", "80-100 gold", "scripts/run_state.gd", "award_gold", "randi_range(80, 100)"],
 	["glossary:blacksmith:long", "Three pairings on the counter", "scripts/run_state.gd", "roll_blacksmith_offer", "if offer.size() == 3:"],
 	# BATCH IM §1 RE-POINTED THIS ROW: the three are dealt by the gamble loop's own stop now, the fallback gone.
@@ -1122,7 +1123,6 @@ const PINS := [
 	["glossary:modifier:long", "deals 25% more damage", "scripts/battle.gd", "_stamp_modifier", "u.attack = int(round(u.attack * 1.25))"],
 	["glossary:end_boss:long", "a talent point apiece", "scripts/profile.gd", "award_zone_boss_points", "int(purse.get(cls, 0)) + 1"],
 	["glossary:pouch_slots:long", "for the whole fight", "scripts/battle.gd", "_use_item", "_apply_status(vs_e, \"hexed\", -1)"],
-	["glossary:ability_draft:short", "offered three at a time", "scripts/run_state.gd", "roll_draft_offer", "return left.slice(0, 3)"],
 	["glossary:frenzy_floor:long", "+2% damage for every", "scripts/unit.gd", "frenzy_bonus", "(2.0 + bloodrage_step_bonus"],
 	["glossary:frenzy_floor:long", "every 5% of maximum health", "scripts/unit.gd", "frenzy_bonus", "* 100.0 / 5.0)"],
 	["glossary:plating_climb:long", "a flat 15% Block chance", "scripts/battle.gd", "_plating_slice", "(0.15 + u.plating_bonus)"],

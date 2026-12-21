@@ -884,6 +884,31 @@ const CARD_RES_Y := 49.0
 func _draw_hero_cards() -> void:
 	for i in Run.party.size():
 		_draw_hero_card(i, Vector2(CARD_X, CARD_Y + i * CARD_STEP))
+	_party_pick_button()
+
+
+# feat/party-picks — THE PARTY's PICKS WAITING, under the hero cards: ◆, how many, and the one picks screen on a press.
+func _party_pick_button() -> void:
+	var n := Run.party_picks.size()
+	if n <= 0:
+		return
+	var b := Button.new()
+	b.text = "The heroes' pick — %d waiting" % n
+	var drafts := Run.party_picks.filter(func(p): return String((p as Dictionary)["kind"]) == "draft").size()
+	var words := PackedStringArray()
+	if drafts > 0:
+		words.append("%d new %s" % [drafts, "ability" if drafts == 1 else "abilities"])
+	if n - drafts > 0:
+		words.append("%d rune%s from the cache" % [n - drafts, "" if n - drafts == 1 else "s"])
+	b.tooltip_text = "Waiting for the heroes: %s." % _joined(words, "and")
+	b.position = Vector2(CARD_X, CARD_Y + 4 * CARD_STEP - 26)
+	b.custom_minimum_size = Vector2(CARD_W, 30)
+	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	b.set_meta("pp_pick_button", n)
+	b.pressed.connect(Music.click)
+	b.pressed.connect(_open_picks_screen)
+	add_child(b)
 
 
 func _draw_hero_card(idx: int, at: Vector2) -> void:
@@ -1518,7 +1543,11 @@ const ARRIVAL_MODALS := [60, 62, 64, 66, 70, 80, 90, 91, 95]
 func _begin_arrival() -> void:
 	if Run.sim_run:
 		return
-	_arrival_queue = Run.pending_picks()
+	# feat/party-picks — the party's picks first, in the order they came, then every hero's.
+	_arrival_queue = []
+	for p in Run.party_picks:
+		_arrival_queue.append({"party": int((p as Dictionary)["serial"]), "hero": -1, "kind": "party"})
+	_arrival_queue.append_array(Run.pending_picks())
 	_arrival_live = true
 	_arrival_next()
 
@@ -1545,6 +1574,11 @@ func _arrival_next() -> void:
 	_settle_road()   # BATCH LK §2
 	while not _arrival_queue.is_empty():
 		var t: Dictionary = _arrival_queue.pop_front()
+		if t.has("party"):
+			if Run.party_pick(int(t["party"])).is_empty():
+				continue
+			_open_picks_screen()
+			return
 		var i := int(t["hero"])
 		var kind := String(t["kind"])
 		if i < 0 or i >= Run.party.size() or Run.pick_owed(Run.party[i], kind) <= 0:
@@ -1774,6 +1808,8 @@ var _picks_detail_body: RichTextLabel = null
 # offer is empty is still a row (its note says why, and Let it go where the pick can be spent).
 func _picks_rows() -> Array:
 	var out: Array = []
+	for p in Run.party_picks:   # feat/party-picks — one row a party pick, first
+		out.append({"hero": -1, "kind": "party", "serial": int((p as Dictionary)["serial"])})
 	for i in Run.party.size():
 		var m: Dictionary = Run.party[i]
 		for kind in PK_KINDS:
@@ -1789,6 +1825,12 @@ func _picks_pages() -> Array:
 	var pages: Array = []
 	var cur: Array = []
 	var rows := _picks_rows()
+	# feat/party-picks — the party's rows first, one at a time: a page breaks between any two of them.
+	for r in rows.filter(func(r): return String((r as Dictionary)["kind"]) == "party"):
+		if cur.size() >= PK_ROWS_PER_PAGE:
+			pages.append(cur)
+			cur = []
+		cur.append(r)
 	for i in Run.party.size():
 		var mine: Array = rows.filter(func(r): return int(r["hero"]) == i)
 		if mine.is_empty():
@@ -1826,6 +1868,11 @@ func _row_decided(idx: int, kind: String) -> bool:
 # is on it, otherwise the kinds on it joined — HEAD's one-hero rule (gone at LJ), asked of each hero and merged.
 func _screen_name_all() -> String:
 	var kinds := PackedStringArray()
+	for p in Run.party_picks:
+		if String((p as Dictionary)["kind"]) == "draft":
+			return "THE DRAFT"
+	if not Run.party_picks.is_empty():
+		kinds.append("THE CACHE")
 	for i in Run.party.size():
 		var m: Dictionary = Run.party[i]
 		if Run.pick_owed(m, "draft") > 0:
@@ -1858,6 +1905,11 @@ func _owed_line_all() -> String:
 	var runes := 0
 	for r in _picks_rows():
 		match String(r["kind"]):
+			"party":
+				if String(Run.party_pick(int(r["serial"])).get("kind", "")) == "draft":
+					abilities += 1
+				else:
+					runes += 1
 			"draft", "boss":
 				abilities += 1
 			"upgrade":
@@ -1899,6 +1951,10 @@ func _confirm_text(_idx := -1) -> String:
 		if (r as Dictionary).has("road"):   # BATCH LK §2 — always answerable; decided once staged
 			total += 1
 			done += int(_road_stage.has(_road_key(r)))
+			continue
+		if String(r["kind"]) == "party":   # feat/party-picks — always answerable: Pass is always a button
+			total += 1
+			done += int(_party_decided(int(r["serial"])))
 			continue
 		var i := int(r["hero"])
 		var kind := String(r["kind"])
@@ -1982,6 +2038,8 @@ func _draw_picks() -> void:
 	for r in page.size():
 		if (page[r] as Dictionary).has("road"):
 			_pk_road_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
+		elif String((page[r] as Dictionary)["kind"]) == "party":
+			_pk_party_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
 		else:
 			_picks_row(overlay, page[r], PK_ROWS_Y + r * PK_ROW_H)
 	if pages.size() > 1:
@@ -2095,9 +2153,23 @@ func _pk_clip(font: Font, text: String, width: float, size: int, lines: int) -> 
 
 # One card of an offer: a button whose own text is the card's name (the top line), the tag line, the text cut to
 # PK_DESC_LINES, and a foot (cost and cooldown, or what holds it back). Its whole reads in the detail box on hover.
+# feat/party-picks — A CARD TILE'S TEXT, BUILT ONCE for every row that shows a card (a hero's draft or trophy row and the
+# heroes' pick row): its description, its computed block, the cost-and-cooldown foot, and its tag line (`card_tag_line`, which
+# check_ek holds to one caller here).
+func _pk_card_text(card_name: String, res_name: String) -> Dictionary:
+	var ab: Ability = Classes.pool_ability(card_name)
+	var block := "" if ab == null else Classes.computed_block(ab, 0, res_name)
+	var foot_bits := PackedStringArray()
+	for line in block.split("\n"):
+		if line.begins_with("Costs") or line.begins_with("Cooldown"):
+			foot_bits.append(line)
+	return {"desc": "" if ab == null else Classes.resolve_values(ab.description), "block": block,
+		"foot": " · ".join(foot_bits), "tag": Classes.card_tag_line(card_name)}
+
+
 func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc: String, foot: String,
 		chosen: bool, taken: String, on_press: Callable, head: String, detail: String,
-		name_color: Color) -> Button:
+		name_color: Color, w := PK_TILE_W, foot_color := Color(0.6, 0.62, 0.56)) -> Button:
 	var b := Button.new()
 	# The button's own text is the old screen's — the name, ▸ when chosen — clipped and drawn clear: what a reader of the
 	# button finds is what it always found, and the name the eye reads is the label below, cut to the card.
@@ -2107,8 +2179,8 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 			"font_disabled_color"]:
 		b.add_theme_color_override(fc, Color(0, 0, 0, 0))
 	b.position = at
-	b.size = Vector2(PK_TILE_W, PK_TILE_H)
-	b.custom_minimum_size = Vector2(PK_TILE_W, PK_TILE_H)
+	b.size = Vector2(w, PK_TILE_H)
+	b.custom_minimum_size = Vector2(w, PK_TILE_H)
 	var gold := Color(1.0, 0.9, 0.5)
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var sb := _pk_box(Color(0.16, 0.14, 0.09) if chosen else Color(0.11, 0.1, 0.13),
@@ -2141,14 +2213,14 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 	b.add_child(nm)
 	nm.text = ("▸ " if chosen else "") + name_text
 	nm.position = Vector2(8, 4)
-	nm.size = Vector2(PK_TILE_W - 16, 19)
+	nm.size = Vector2(w - 16, 19)
 	b.set_meta("tile_name", nm)
 	var y := 25.0
 	if tag != "":
 		var t := Label.new()
-		t.text = _pk_clip(font, tag, PK_TILE_W - 16, 10, 1)
+		t.text = _pk_clip(font, tag, w - 16, 10, 1)
 		t.position = Vector2(8, y)
-		t.size = Vector2(PK_TILE_W - 16, 14)
+		t.size = Vector2(w - 16, 14)
 		t.add_theme_font_size_override("font_size", 10)
 		t.add_theme_color_override("font_color", Color(0.75, 0.62, 0.9) if chosen else Color(0.62, 0.55, 0.72))
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2157,18 +2229,18 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 	var d := Keywords.rich(11, Color(0.82, 0.78, 0.68) if chosen else Color(0.66, 0.64, 0.6))
 	b.add_child(d)
 	# Parented, then sized, then given its words (IH §6), so its rect is the words' and not a character-wide column's.
-	d.custom_minimum_size = Vector2(PK_TILE_W - 16, 0)
+	d.custom_minimum_size = Vector2(w - 16, 0)
 	d.position = Vector2(8, y)
-	d.size = Vector2(PK_TILE_W - 16, 0)
+	d.size = Vector2(w - 16, 0)
 	# The cut measures plain words and the keywords draw bold, a little wider: it measures `Keywords.slack` narrower, so a bold
 	# word never wraps onto a line the cut did not count.
-	Keywords.set_words(d, _pk_clip(font, desc, PK_TILE_W - 16 - Keywords.slack(desc, 11), 11, PK_DESC_LINES - (0 if tag == "" else 1)))
+	Keywords.set_words(d, _pk_clip(font, desc, w - 16 - Keywords.slack(desc, 11), 11, PK_DESC_LINES - (0 if tag == "" else 1)))
 	var f := Label.new()
-	f.text = taken if taken != "" else _pk_clip(font, foot, PK_TILE_W - 16, 10, 1)
+	f.text = taken if taken != "" else _pk_clip(font, foot, w - 16, 10, 1)
 	f.position = Vector2(8, PK_TILE_H - 19)
-	f.size = Vector2(PK_TILE_W - 16, 14)
+	f.size = Vector2(w - 16, 14)
 	f.add_theme_font_size_override("font_size", 10)
-	f.add_theme_color_override("font_color", Color(0.85, 0.6, 0.45) if taken != "" else Color(0.6, 0.62, 0.56))
+	f.add_theme_color_override("font_color", Color(0.85, 0.6, 0.45) if taken != "" else foot_color)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(f)
 	return b
@@ -2362,7 +2434,7 @@ func _pk_ability_row(overlay: Control, idx: int, which: String, y: float, state:
 	if not hb_owned.is_empty():
 		notes.append("The offer holds %d this hero already knows." % hb_owned.size())
 	if is_draft and offer.is_empty() and not held_back.is_empty():
-		notes.append("Nothing in this offer can be taken now. Leaving it keeps the pick owed; declining refuses the whole offer."
+		notes.append("Nothing in this offer can be taken now. Leaving it keeps the pick owed; declining clears the pick."
 			if hb_owned.size() < held_back.size()
 			else "Nothing in this offer is new to this hero. Declining clears the pick.")
 	var boss_spent := not is_draft and _boss_spent(idx)
@@ -2375,16 +2447,13 @@ func _pk_ability_row(overlay: Control, idx: int, which: String, y: float, state:
 	var tail := "" if notes.is_empty() else "\n\n" + "\n".join(notes)
 	for k in offer.size():
 		var card_name := String(offer[k])
-		var ab: Ability = Classes.pool_ability(card_name)
-		var desc := "" if ab == null else Classes.resolve_values(ab.description)
-		var block := "" if ab == null else Classes.computed_block(ab, 0, res_name)
-		var foot_bits := PackedStringArray()
-		for line in block.split("\n"):
-			if line.begins_with("Costs") or line.begins_with("Cooldown"):
-				foot_bits.append(line)
-		var tag := Classes.card_tag_line(card_name)
+		# feat/party-picks — one builder of a card tile's text, shared with the heroes' pick row (`_pk_card_text`).
+		var ct := _pk_card_text(card_name, res_name)
+		var desc := String(ct["desc"])
+		var block := String(ct["block"])
+		var tag := String(ct["tag"])
 		var taken := ("chosen %s" % other_from) if card_name == other else ""
-		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), card_name, tag, desc, " · ".join(foot_bits),
+		_pk_tile(overlay, Vector2(_pk_tile_x(k), y), card_name, tag, desc, String(ct["foot"]),
 			card_name == staged and not declined, taken,
 			(_stage_draft if is_draft else _stage_boss).bind(idx, card_name),
 			card_name, "\n\n".join(PackedStringArray([tag, desc, block].filter(func(s): return s != ""))) + tail,
@@ -2540,6 +2609,281 @@ func _pk_rune_row(overlay: Control, idx: int, y: float, state: Label) -> PackedS
 	else:
 		state.text = "takes %s" % staged
 	return notes
+
+
+# ══ feat/party-picks — THE PARTY's PICK: ONE ROW, FOUR CARDS FROM ACROSS THE PARTY's CLASSES ═════════════════════════════
+#
+# **`draft-and-builds.md` §1–§3, the designer's (20 Dec).** A party pick is one row: four tiles, each naming the hero it is
+# for; one click stages it, the same press again unstages it, and **Pass** sends all four back to the pool (nothing is
+# refused). A card for a hero at the cap names its bench first, as a hero's draft did. A tile that waits on a core the hero
+# does not wear says `Needs: <core> core` on its foot; a core rune says so on its tag line. Staged by the pick's serial
+# (`_party_stage`), committed at Done before any hero's row (`_commit_party_picks`), each in the order it came.
+const PP_TILE_W := 190.0
+var _party_stage: Dictionary = {}
+
+
+func _pp_stage(serial: int) -> Dictionary:
+	var st: Dictionary = _party_stage.get(serial, {})
+	if not st.has("k"):
+		st["k"] = -1
+	if not st.has("bench"):
+		st["bench"] = ""
+	if not st.has("passed"):
+		st["passed"] = false
+	_party_stage[serial] = st
+	return st
+
+
+# The staged entry of pick `serial`, or {} when none is staged.
+func _pp_entry(serial: int) -> Dictionary:
+	var st := _pp_stage(serial)
+	var offer: Array = Run.party_pick(serial).get("offer", [])
+	var k := int(st["k"])
+	return offer[k] if k >= 0 and k < offer.size() else {}
+
+
+# Whether the staged card needs a bench: its hero's free slots, less one for each card an earlier party pick in this Done
+# hands him into a free slot.
+func _pp_bench_needed(serial: int) -> bool:
+	var e := _pp_entry(serial)
+	if e.is_empty() or not e.has("name") or bool(_pp_stage(serial)["passed"]):
+		return false
+	var i := int(e["hero"])
+	var member: Dictionary = Run.party[i]
+	var free: int = Run.ability_slot_cap() - Run.ability_slots_used(member)
+	for p in Run.party_picks:
+		var s2 := int((p as Dictionary)["serial"])
+		if s2 == serial:
+			break
+		var e2 := _pp_entry(s2)
+		if not e2.is_empty() and e2.has("name") and int(e2["hero"]) == i and not bool(_pp_stage(s2)["passed"]) \
+				and free > 0:
+			free -= 1
+	return free <= 0
+
+
+# The cards earlier party picks in this Done bench from hero `i`: never offered to a later bench.
+func _pp_benched_before(serial: int, i: int) -> Array:
+	var out: Array = []
+	for p in Run.party_picks:
+		var s2 := int((p as Dictionary)["serial"])
+		if s2 == serial:
+			break
+		var e2 := _pp_entry(s2)
+		if not e2.is_empty() and int(e2.get("hero", -1)) == i and String(_pp_stage(s2)["bench"]) != "" \
+				and _pp_bench_needed(s2):
+			out.append(String(_pp_stage(s2)["bench"]))
+	return out
+
+
+func _party_decided(serial: int) -> bool:
+	var st := _pp_stage(serial)
+	if bool(st["passed"]):
+		return true
+	if _pp_entry(serial).is_empty():
+		return false
+	return not _pp_bench_needed(serial) or String(st["bench"]) != ""
+
+
+func _stage_party(serial: int, k: int) -> void:
+	var st := _pp_stage(serial)
+	st["k"] = -1 if int(st["k"]) == k else k
+	st["bench"] = ""
+	st["passed"] = false
+	_draw_picks()
+
+
+func _stage_party_bench(_idx: int, drop_name: String, serial: int) -> void:
+	_pp_stage(serial)["bench"] = drop_name
+	_draw_picks()
+
+
+func _stage_party_pass(serial: int) -> void:
+	var st := _pp_stage(serial)
+	st["passed"] = not bool(st["passed"])
+	st["k"] = -1
+	st["bench"] = ""
+	_draw_picks()
+
+
+func _pp_source_words(pick: Dictionary) -> String:
+	var src := String(pick.get("source", ""))
+	var from: String = {"elite": "from the elite", "boss": "from the zone boss", "event": "from an event",
+		"bargain": "from the bargain", "market": "from the market"}.get(src, "")
+	var what := "New ability" if String(pick.get("kind", "")) == "draft" else "Rune · from the cache"
+	if what == "New ability":
+		return "%s · %s" % [what, from] if from != "" else what
+	return "Rune · %s" % from if src != "elite" and from != "" else what
+
+
+# What an entry is called on its tile and in the toast.
+func _pp_entry_name(e: Dictionary) -> String:
+	return String(e["name"]) if e.has("name") else String((e.get("rune", {}) as Dictionary).get("name", ""))
+
+
+func _pk_party_row(overlay: Control, row: Dictionary, y: float) -> void:
+	var serial := int(row["serial"])
+	var pick := Run.party_pick(serial)
+	var st := _pp_stage(serial)
+	var box := Panel.new()
+	box.position = Vector2(PK_LABEL_X, y)
+	box.size = Vector2(PK_LABEL_W, PK_TILE_H)
+	box.add_theme_stylebox_override("panel", _pk_box(Color(0.08, 0.075, 0.1), Color(0.22, 0.2, 0.26), 1))
+	box.set_meta("pick_row", "pp:%d" % serial)
+	overlay.add_child(box)
+	var nm := Label.new()
+	nm.text = "The heroes"
+	nm.position = Vector2(8, 8)
+	nm.size = Vector2(PK_LABEL_W - 16, 20)
+	nm.add_theme_font_size_override("font_size", 14)
+	nm.add_theme_color_override("font_color", Color(0.92, 0.88, 0.78))
+	box.add_child(nm)
+	var from := Label.new()
+	from.text = _pp_source_words(pick)
+	from.position = Vector2(8, 32)
+	from.size = Vector2(PK_LABEL_W - 16, 16)
+	from.clip_text = true
+	from.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	from.add_theme_font_size_override("font_size", 11)
+	from.add_theme_color_override("font_color", Color(0.85, 0.75, 0.5))
+	box.add_child(from)
+	var hint := Label.new()
+	box.add_child(hint)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_font_size_override("font_size", 11)
+	hint.add_theme_color_override("font_color", Color(0.6, 0.58, 0.55))
+	hint.position = Vector2(8, 50)
+	hint.size = Vector2(PK_LABEL_W - 16, 30)
+	hint.text = "Take one, for the hero it names. The rest go back to the pool."
+	var state := Label.new()
+	box.add_child(state)
+	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	state.add_theme_font_size_override("font_size", 11)
+	state.position = Vector2(8, 84)
+	state.size = Vector2(PK_LABEL_W - 16, PK_TILE_H - 88)
+	var live := Run.party_pick_choice(serial)
+	var offer: Array = pick.get("offer", [])
+	var shown := 0
+	for k in offer.size():
+		var e: Dictionary = offer[k]
+		if not live.any(func(x): return is_same(x, e)):
+			continue
+		var i := int(e["hero"])
+		var member: Dictionary = Run.party[i]
+		var who := Run.nameplate(member)
+		var needs := Run.party_pick_needs_label(e)
+		var needs_line := ""
+		if needs != "":
+			needs_line = "%s: taken now, it sits out of every fight until the %s core is equipped." % [
+				needs, Runes.core_name(Run.party_pick_needs(e))]
+		var name_text := _pp_entry_name(e)
+		var tag := ""
+		var desc := ""
+		var foot := ""
+		var detail := ""
+		var tint := Color(0.9, 0.87, 0.8)
+		if e.has("name"):
+			var ct := _pk_card_text(name_text,
+				String(Classes.hero_config(String(member["key"])).get("resource_name", "Mana")))
+			desc = String(ct["desc"])
+			var block := String(ct["block"])
+			var tags := String(ct["tag"])
+			tag = "for the %s%s" % [who, (" · " + tags) if tags != "" else ""]
+			foot = String(ct["foot"])
+			detail = "\n\n".join(PackedStringArray(["For the %s." % who, needs_line, tags, desc, block].filter(
+				func(t): return t != "")))
+		else:
+			var rune: Dictionary = e["rune"]
+			desc = Runes.shown_desc(rune)
+			var core := String(rune.get("engine", "")) != ""
+			tag = "for the %s%s" % [who, " · Core rune" if core else ""]
+			tint = Runes.RUNE_TINT
+			detail = "\n\n".join(PackedStringArray(["For the %s%s." % [who,
+				" — a core rune, slotted when a core slot is free" if core else ""], needs_line, desc].filter(
+				func(t): return t != "")))
+		if needs != "":
+			foot = needs
+		var tile := _pk_tile(overlay, Vector2(PK_TILES_X + shown * (PP_TILE_W + PK_TILE_GAP), y), name_text, tag, desc,
+			foot, int(st["k"]) == k and not bool(st["passed"]), "", _stage_party.bind(serial, k), name_text, detail,
+			tint, PP_TILE_W, Color(0.95, 0.62, 0.42) if needs != "" else Color(0.6, 0.62, 0.56))
+		tile.set_meta("pp_entry", k)
+		if needs != "":
+			tile.set_meta("needs", needs)
+		shown += 1
+	if shown == 0:
+		var note := Label.new()
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.add_theme_font_size_override("font_size", 11)
+		note.add_theme_color_override("font_color", Color(0.7, 0.66, 0.6))
+		overlay.add_child(note)
+		note.position = Vector2(PK_TILES_X + 6, y + 6)
+		note.size = Vector2(4 * PP_TILE_W + 3 * PK_TILE_GAP - 12, PK_TILE_H - 12)
+		note.text = "Nothing in this offer can be taken now: every card or rune in it is already the heroes'. Pass clears the pick."
+	var ay := y
+	var e_st := _pp_entry(serial)
+	var needs_bench := _pp_bench_needed(serial)
+	var bench := String(st["bench"])
+	if needs_bench:
+		var i := int(e_st["hero"])
+		var bb := _pk_action(overlay, Vector2(PK_ACT_X, ay),
+			"benches %s  (change)" % bench if bench != "" else "Choose what %s replaces" % _pp_entry_name(e_st),
+			bench != "", _open_drop_overlay.bind(i, "draft", _pp_entry_name(e_st), _stage_party_bench.bind(serial),
+				_pp_benched_before(serial, i)), true)
+		if bench == "":
+			bb.add_theme_color_override("font_color", Color(0.95, 0.6, 0.45))
+		ay += 46
+	var pass_b := _pk_action(overlay, Vector2(PK_ACT_X, ay), "▸ Passed" if bool(st["passed"]) else "Pass",
+		bool(st["passed"]), _stage_party_pass.bind(serial))
+	pass_b.set_meta("pp_pass", serial)
+	if bool(st["passed"]):
+		state.text = "passes: all of it goes back to the pool"
+	elif e_st.is_empty():
+		state.text = "— undecided —"
+	else:
+		var who2 := Run.nameplate(Run.party[int(e_st["hero"])])
+		if needs_bench and bench == "":
+			state.text = "name what it replaces"
+		elif needs_bench:
+			state.text = "the %s takes %s, benching %s" % [who2, _pp_entry_name(e_st), bench]
+		else:
+			state.text = "the %s takes %s" % [who2, _pp_entry_name(e_st)]
+	state.add_theme_color_override("font_color",
+		Color(0.6, 0.85, 0.6) if _party_decided(serial) else Color(0.58, 0.56, 0.53))
+
+
+# Every decided party pick, in the order they came; an undecided one stays owed. Returns the toast's words.
+func _commit_party_picks() -> PackedStringArray:
+	var said := PackedStringArray()
+	var serials: Array = Run.party_picks.map(func(p): return int((p as Dictionary)["serial"]))
+	var benches := {}
+	for serial in serials:
+		if _party_stage.has(serial) and _party_decided(serial):
+			benches[serial] = String(_pp_stage(serial)["bench"]) if _pp_bench_needed(serial) else ""
+	for serial in serials:
+		if not benches.has(serial):
+			continue
+		var st := _pp_stage(serial)
+		if bool(st["passed"]):
+			Run.pass_party_pick(serial)
+			said.append("The heroes pass")
+			continue
+		var took: Dictionary = Run.take_party_pick(serial, int(st["k"]), String(benches[serial]))
+		if took.has("refused"):
+			said.append("The heroes: %s" % String(took["refused"]))
+			continue
+		var who := Run.nameplate(Run.party[int(took["hero"])])
+		if took.has("name"):
+			var b := String(benches[serial])
+			said.append("The %s takes %s%s" % [who, String(took["name"]), (", benching %s" % b) if b != "" else ""])
+		else:
+			var where := ""
+			match String(took.get("landed", "")):
+				"held":
+					where = " — held, not worn"
+				"pending":
+					where = " — every place he holds is taken: choose on the map"
+			said.append("The %s takes %s%s" % [who, String((took["rune"] as Dictionary).get("name", "")), where])
+	return said
 
 
 # ══ BATCH LK §2 — NO ROOM: THE POUCH's OFFER AND THE FULL HOLDING ARE ROWS OF THIS SCREEN ═════════════════════════════
@@ -2835,6 +3179,7 @@ func _shut_hero_draft() -> void:
 	_draft_overlay = null
 	_draft_stage.clear()
 	_road_stage.clear()
+	_party_stage.clear()
 	_hero_draft_for = -1
 	_picks_detail_head = null
 	_picks_detail_body = null
@@ -2850,8 +3195,9 @@ func _shut_hero_draft() -> void:
 func _confirm_hero_draft() -> void:
 	if _hero_draft_for < 0:
 		return
-	# BATCH LK §2 — the rows with no room first, in the order they came, then every hero's picks.
+	# BATCH LK §2 — the rows with no room first, in the order they came, then the party's picks, then every hero's.
 	var said := _commit_road()
+	said.append_array(_commit_party_picks())
 	var again: Array = []
 	for i in Run.party.size():
 		var out := _commit_hero_picks(i)
@@ -2942,7 +3288,7 @@ func _offer_source(idx: int, which: String) -> String:
 
 # Clicking the staged card again UNSTAGES it, so a section can be taken back to
 # undecided without declining — declining is a real decision with a real cost (the whole
-# offer enters that hero's no-return ledger) and must never be the only way out of a
+# offer goes back to the pool, feat/party-picks) and must never be the only way out of a
 # misclick. Each stage writes its own section's keys and leaves the other's alone — and a card the
 # OTHER ability offer has staged is not staged here (ID §1: its button is drawn and cannot be
 # pressed; one Confirm takes a card once).

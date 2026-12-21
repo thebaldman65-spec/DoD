@@ -278,7 +278,9 @@ func _s2_every_site_says_so() -> void:
 func _drain_the_party() -> void:
 	for m in _run.party:
 		var worn: Array = []
-		for id in Runes.eligible_ids(m, []):
+		# feat/party-picks — and every rune held back only for a core he does not wear, which a cache may now offer with
+		# its label: drained means nothing left to offer at all.
+		for id in Runes.eligible_ids(m, []) + Runes.eligible_ids(m, [], null, true):
 			var r: Dictionary = Runes.build(String(id))
 			r["equipped"] = false
 			worn.append(r)
@@ -448,9 +450,8 @@ func _s2c_the_bargain() -> void:
 	print("    full pool, the bargain says: %s" % String(paid.get("text", "")))
 	ok(String(paid.get("text", "")).contains("may choose one of"),
 		"§2c: the bargain paid nothing at a full pool — `%s`" % String(paid.get("text", "")))
-	var owed := 0
-	for m in _run.party:
-		owed += int(m.get("rune_picks_owed", 0))
+	# feat/party-picks — the bargain's rune is one pick of runes for the heroes (`Run.party_picks`).
+	var owed: int = (_run.party_picks as Array).size()
 	ok(owed == 1, "§2c: the bargain owed %d rune picks, not one" % owed)
 	# ARM 2 — AN EXHAUSTED POOL. **THE MODIFIER IS THE PRICE**, so a blank line
 	# here is a reward the player already fought for, vanishing.
@@ -458,6 +459,7 @@ func _s2c_the_bargain() -> void:
 	for m2 in _run.party:
 		m2["rune_picks_owed"] = 0
 		m2["rune_candidates"] = []
+	_run.party_picks = []
 	_run.accept_offer({"modifier": "", "reward": {"kind": "rune"}})
 	var unpaid: Dictionary = _run.claim_reward()
 	print("    exhausted, the bargain says: %s" % String(unpaid.get("text", "")))

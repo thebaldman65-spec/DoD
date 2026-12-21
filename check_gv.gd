@@ -1339,6 +1339,7 @@ func _s2c_the_cache() -> void:
 	# THE BARGAIN, THROUGH ITS OWN DOOR: a rune reward claimed on victory rolls
 	# for a hero it can pay, and a party whose lineage engines are all unequipped
 	# is paid no row — and the same party equipped is.
+	# feat/party-picks — the bargain's rune is a pick of runes for the heroes: a row offered unequipped must carry its label.
 	var bargain_rows := {true: 0, false: 0}
 	for equip in [false, true]:
 		for _t2 in 12:
@@ -1350,14 +1351,14 @@ func _s2c_the_cache() -> void:
 					_run.party[i][k] = mm[k]
 			_run.pending_reward = {"kind": "rune"}
 			_run.claim_reward()
-			for m2 in _run.party:
-				for trip3 in m2.get("rune_candidates", []):
-					for c3 in trip3:
-						if ROWS.has(String((c3 as Dictionary).get("id", ""))):
-							bargain_rows[equip] = int(bargain_rows[equip]) + 1
+			for pk3 in _run.party_picks:
+				for e3 in (pk3 as Dictionary).get("offer", []):
+					var c3: Dictionary = (e3 as Dictionary).get("rune", {})
+					if ROWS.has(String(c3.get("id", ""))) and String(_run.party_pick_needs_label(e3)) == "":
+						bargain_rows[equip] = int(bargain_rows[equip]) + 1
 	print("    the bargain's rune reward, twelve claims an arm: %d rows unequipped, %d equipped" % [
 		bargain_rows[false], bargain_rows[true]])
-	ok(int(bargain_rows[false]) == 0, "§2c: a bargain paid a row to a hero whose engine is unequipped")
+	ok(int(bargain_rows[false]) == 0, "§2c: a bargain paid a row to a hero whose engine is unequipped, without its Needs label")
 	ok(int(bargain_rows[true]) > 0, "§2c: twelve bargains with every engine equipped paid no row — the gate refuses everyone")
 	_run.sim_run = had
 
@@ -1742,18 +1743,25 @@ var _battles := 0
 var _set_aside := 0
 
 
+var _pp_recorded: Array = []  # feat/party-picks: the serials of the picks of runes already recorded
+
+
 func _where() -> String:
 	return "zone %d slot %d" % [int(_run.zone_idx) + 1, int(_run.slot_idx) + 1]
 
 
 # ONE OFFER, READ AS THE PLAYER IS SHOWN IT: a row offered to a hero whose
 # engine is not equipped is the leak this batch closes.
-func _record(idx: int, rune: Dictionary, door: String) -> void:
+func _record(idx: int, rune: Dictionary, door: String, labelled := false) -> void:
 	var m: Dictionary = _run.party[idx]
 	var spec := String(m.get("spec", ""))
 	var id := String(rune.get("id", ""))
 	var seen: Dictionary = _shown.get(spec, {})
 	var nm := String(rune.get("name", id))
+	# feat/party-picks — a rune offered with its Needs label is recorded under its name and *(labelled)*, so §4's count of
+	# rows shown to an engine-less party counts only the rows offered as live.
+	if labelled:
+		nm += " (labelled)"
 	var at: Array = seen.get(nm, [])
 	if not at.has(door):
 		at.append(door)
@@ -1761,7 +1769,9 @@ func _record(idx: int, rune: Dictionary, door: String) -> void:
 	_shown[spec] = seen
 	_doors[door] = int(_doors.get(door, 0)) + 1
 	var eng := Runes.engine_read(id)
-	if eng != "" and not Runes.held_engines(m).has(eng):
+	# feat/party-picks — a row may be offered to a hero without its engine when it says so (*Needs: <core> core*, the
+	# designer's §2); the leak is a row shown unequipped WITHOUT its label.
+	if eng != "" and not Runes.held_engines(m).has(eng) and not labelled:
 		_leaks.append("%s shown %s at the %s with %s unequipped, %s" % [spec, nm, door, eng, _where()])
 
 
@@ -1798,6 +1808,13 @@ func _answer_draft(s: Node) -> void:
 		if int(_run.party[idx].get("rune_picks_owed", 0)) > 0:
 			for c in _run.rune_choice(_run.party[idx]):
 				_record(idx, c, "cache or bargain")
+	# feat/party-picks — every pick of runes for the heroes waiting, each rune under its hero, its label read live.
+	for pk in _run.party_picks:
+		if String((pk as Dictionary).get("kind", "")) != "rune" or _pp_recorded.has(int(pk["serial"])):
+			continue
+		_pp_recorded.append(int(pk["serial"]))
+		for e in _run.party_pick_choice(int(pk["serial"])):
+			_record(int(e["hero"]), (e as Dictionary)["rune"], "cache or bargain", String(_run.party_pick_needs_label(e)) != "")
 	var a: Dictionary = await Gate.answer_hero_draft(self, s, true)
 	if not bool(a.get("confirmed", false)):
 		_stall = "the draft screen at %s would not confirm" % _where()
@@ -1910,6 +1927,7 @@ func _leave(s: Node, nm: String) -> String:
 func _road(lineup: Array, bare: bool) -> void:
 	_bare = bare
 	_stall = ""
+	_pp_recorded = []
 	_battles = 0
 	_fresh_meta()
 	seed(ROAD_SEED)

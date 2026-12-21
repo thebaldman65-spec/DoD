@@ -63,6 +63,9 @@ var _maps_read := 0
 var _battles := 0
 var _dead: Array = []
 var _offers: Dictionary = {}     # hero key -> every card offered, by name
+var _labelled: Dictionary = {}   # feat/party-picks: hero key -> every card offered labelled *Needs: <core> core*
+var _two_labelled := 0           # feat/party-picks: picks for the heroes holding more than one labelled card
+var _pp_seen: Array = []         # feat/party-picks: the serials already recorded
 # BATCH GS — §4's no-engine arm, kept one (`_unslot_engines`): whether this road
 # is that arm, how many slotted engines it set aside, and any member found
 # holding one where a draft is rolled.
@@ -901,6 +904,32 @@ func _record(m: Dictionary) -> void:
 			_offers[key] = seen
 
 
+# feat/party-picks — EVERY PICK FOR THE HEROES WAITING, recorded before it is answered: each card under its hero's key, a
+# card labelled *Needs: <core> core* also under `_labelled`, and an offer holding two labelled cards counted.
+func _record_party_picks() -> void:
+	for pk in _run.party_picks:
+		var serial := int((pk as Dictionary).get("serial", 0))
+		if _pp_seen.has(serial) or String((pk as Dictionary).get("kind", "")) != "draft":
+			continue
+		_pp_seen.append(serial)
+		var labelled := 0
+		for e in (pk as Dictionary).get("offer", []):
+			if not (e as Dictionary).has("name"):
+				continue
+			var key := String((_run.party[int(e["hero"])] as Dictionary).get("key", ""))
+			var seen: Array = _offers.get(key, [])
+			if not seen.has(String(e["name"])):
+				seen.append(String(e["name"]))
+			_offers[key] = seen
+			if String(_run.party_pick_needs_label(e)) != "":
+				labelled += 1
+				var lab: Array = _labelled.get(key, [])
+				if not lab.has(String(e["name"])):
+					lab.append(String(e["name"]))
+				_labelled[key] = lab
+		_two_labelled += int(labelled > 1)
+
+
 # BATCH IB §6a — THE DRAFT, ANSWERED ON THE HERO'S OWN SCREEN THROUGH ITS OWN BUTTONS
 # (`Gate.answer_hero_draft`, the one helper). It was answered through the run's doors from
 # here — the two BX's party screen called — and the screen's buttons go through the same
@@ -916,6 +945,7 @@ func _answer_the_draft(s: Node) -> void:
 	var ov: Node = Gate.hero_draft(s)
 	if ov != null:
 		_record(_run.party[int(ov.get_meta("hero_draft"))])
+	_record_party_picks()
 	var a: Dictionary = await Gate.answer_hero_draft(self, s, true)
 	if not bool(a.get("confirmed", false)):
 		_dead.append("the draft screen at %s would not confirm" % _where())
@@ -1058,6 +1088,9 @@ func _road(label: String, per_hero: int) -> void:
 	_battles = 0
 	_dead = []
 	_offers = {}
+	_labelled = {}
+	_two_labelled = 0
+	_pp_seen = []
 	# BATCH GS — the no-engine arm is kept one (`_unslot_engines`).
 	_keep_bare = per_hero == 0
 	_set_aside = 0
@@ -1145,20 +1178,29 @@ func _s4_the_road() -> void:
 		print("      %-8s was offered %d: %s" % [key, names.size(), ", ".join(names)])
 		# THE MEASUREMENT THAT SAYS WHETHER THE MERGE WORKED: not one card he
 		# cannot use, across a whole run.
+		# feat/party-picks — RE-POINTED: a card that reads a core he does not wear may now be offered, LABELLED (the
+		# designer's §2); what must never happen is one offered without its label.
 		for n in names:
-			ok(Classes.engine_read(String(n)) == "",
-				"§4: the engine-less %s was OFFERED %s, which reads %s" % [
+			ok(Classes.engine_read(String(n)) == "" or (_labelled.get(key, []) as Array).has(String(n)),
+				"§4: the engine-less %s was OFFERED %s, which reads %s, without its Needs label" % [
 					key, n, Classes.engine_read(String(n))])
-		# AND THE MERGE'S OWN CLAIM: what he is shown is not one lineage's shelf.
-		var shelves := 0
-		for spec in Classes.SPEC_IDS[key]:
-			if names.any(func(n): return Classes.spec_draft_pool(String(spec)).has(String(n))):
-				shelves += 1
-		ok(shelves >= 2,
-			"§4: every card the %s was offered came from %d lineage shelf — the pool did not merge" % [
-				key, shelves])
-	ok(bare_total >= 12,
-		"§4: a whole run showed the party only %d cards in all — too few to read anything off" % bare_total)
+	# AND THE MERGE'S OWN CLAIM: what the heroes are shown is not one lineage's shelf. **feat/party-picks — ASKED OF THE
+	# WHOLE PARTY, NOT EACH HERO**: a run now shows the heroes four cards a reward, shared out across four classes, so one
+	# hero may be shown three cards in a road and all from one shelf by chance; across the party the cards come from at least
+	# three lineage shelves, or the draw is one shelf's.
+	var shelves_all := 0
+	for key2 in bare:
+		for spec in Classes.SPEC_IDS[key2]:
+			if (bare[key2] as Array).any(func(n): return Classes.spec_draft_pool(String(spec)).has(String(n))):
+				shelves_all += 1
+	ok(shelves_all >= 3,
+		"§4: every card the heroes were offered came from %d lineage shelves — the pool did not merge" % shelves_all)
+	ok(_two_labelled == 0, "§4: %d picks for the heroes held more than one card labelled with a core its hero lacks" % _two_labelled)
+	# feat/party-picks — A ROAD SHOWS FOUR CARDS A PICK: the floor is two picks recorded (an elite and a zone boss's first,
+	# the least a road of twelve maps meets), at least six distinct cards between them (a card returned may come again).
+	print("      the road recorded %d picks for the heroes" % _pp_seen.size())
+	ok(_pp_seen.size() >= 2 and bare_total >= 6,
+		"§4: a whole run showed the heroes only %d picks, %d cards in all — too few to read anything off" % [_pp_seen.size(), bare_total])
 
 	await _road("two engines", 2)
 	var two_total := 0

@@ -236,13 +236,10 @@ func _s4_sale() -> void:
 	ok(EventAuction.announce(EV, (EventAuction.state(_run, EV)["log"] as Array)[0]) == "A bundle of consumables: Old Scratch wins it for 70 gold.",
 		"§4: the announcement reads '%s'" % EventAuction.announce(EV, (EventAuction.state(_run, EV)["log"] as Array)[0]))
 	# Over it: the heroes win and pay exactly their bid; the rune pick is owed.
-	var owed_before := 0
-	for m in _run.party:
-		owed_before += int(m.get("rune_picks_owed", 0))
+	# feat/party-picks — the rune pick verb queues one pick of runes for the heroes (`Run.party_picks`), not a hero's triple.
+	var owed_before: int = (_run.party_picks as Array).size()
 	r = EventAuction.sell(_run, EV, 51)
-	var owed_after := 0
-	for m in _run.party:
-		owed_after += int(m.get("rune_picks_owed", 0))
+	var owed_after: int = (_run.party_picks as Array).size()
 	ok(String(r["winner"]) == "heroes" and int(r["price"]) == 51 and _run.gold == 449,
 		"§4: a bid of 51 against the Brothers' 50: %s, gold %d" % [r, _run.gold])
 	ok(owed_after == owed_before + 1, "§4: winning the rune pick owed %d picks (was %d)" % [owed_after, owed_before])

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn)</b></p>
+<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then feat/party-picks &mdash; the heroes' picks: four cards for the heroes, engine labels, core runes in a pick)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -105,9 +105,8 @@ Chalice of Dawn relic stacks its 10% on top for 25%). <b>No victory in a run pay
 point</b> except a zone boss's, which banks one for each class among the heroes to the profile
 (§7). The <b>mini-boss</b>
 hands every hero a <b>generic ability upgrade, up to three offered</b>; <b>all three zone bosses</b>
-hand every hero an <b>ability pick, up to three offered</b>, and <b>one more ability slot</b>, drawn
-from that hero's spec pool first — and when that is spent, from his CLASS DRAFT POOL, so the
-award pays nothing only once he owns every card of that pool he can be offered (§6a). The <b>final boss</b> awards a relic unlock and big gold and <i>ends the run</i> — no
+give the heroes <b>two picks for the heroes</b> &mdash; each four cards from across the heroes' classes, one taken &mdash; and every hero
+<b>one more ability slot</b> (§6a, §6b). The <b>final boss</b> awards a relic unlock and big gold and <i>ends the run</i> — no
 ability pick, because nothing follows it to use one on. Fallen heroes return after a won
 battle at 20% max HP ("the Untouched refuse to stay down"), and each under the limit takes a lasting wound, the end boss's fight excepted (&sect;3e).
 <b>The victory card lists what the fight paid in rows</b>: the gold and the recovery under its title, then each award
@@ -249,8 +248,8 @@ longer fight, not a harder-hitting one). It pays <b>elite gold (80&ndash;100)</b
 upgrade</b> (§6a). <b>The offer precedes
 it</b> (§3a) &mdash; except on Ruin, where it carries a fixed modifier instead and no offer comes (§2). <b>Bosses</b> remain fixed encounters: no offer, and no modifier except on Ruin, which lays one of severity 3&ndash;4 on each (§2).</p>
 <p><b>Elites are the snowball engine.</b> An elite kill drops a
-<b>rune cache</b> for a random hero (three candidates rolled at the kill, one chosen on that
-hero's own draft screen), plus a random consumable and a bigger gold purse (80&ndash;100). Six stand in a
+<b>pick for the heroes</b> and a <b>rune cache</b> for the heroes (each four from across the heroes' classes, rolled at the kill,
+one taken on the picks screen &mdash; §6b), plus a random consumable and a bigger gold purse (80&ndash;100). Six stand in a
 zone and a route meets two to four of them.</p>
 <p><b>Blacksmith</b> and <b>Merchant</b> are §8's trade nodes. <b>Event (???)</b> is §3b.</p>
 
@@ -379,8 +378,8 @@ applied at battle spawn) / item / random_item / revive_pct (the fallen
 return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full; or one relic named, the Silt Crown, outside the slots) / <b>rune_grant</b>
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 mana_pct may take its share of the Mana each hero holds now rather than of the bar, and then passes over a Warrior's Rage /
-<b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
-other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as from an elite's cache, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / <b>debt</b> (opens a debt and lends what the loan gives, the Debt-Taker below) / rune_pick may draw from the classes no hero belongs to —
+<b>ability_draft</b> (one pick for the heroes, four cards from across the heroes' classes, answered on the picks screen like any
+other owed pick) / <b>rune_pick</b> (a rune cache for the heroes, four runes, as from an elite, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / <b>debt</b> (opens a debt and lends what the loan gives, the Debt-Taker below) / rune_pick may draw from the classes no hero belongs to (one hero's pick of three) —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
@@ -406,7 +405,7 @@ one crate as thin ice that chips for 1; the <b>Pyromancer</b> core rune thaws on
 rune inspects once for nothing. When the storm reaches 0 the blizzard hits: every hero loses <b>75% of the Mana they hold</b>
 (the Warrior's Rage is untouched) and every crate still closed is lost.</p>
 <p><b>The Ash Market</b> (the Scarlands only): a scavengers' market of three lots, sold one at a time in a fixed order &mdash;
-a bundle of two consumables, a rune pick (one hero chooses one of three runes), then a relic. For each lot the heroes and
+a bundle of two consumables, a rune pick (the heroes choose one of four runes), then a relic. For each lot the heroes and
 three rival crews each make one <b>sealed bid</b>; the highest wins and pays exactly its bid, and only the winning bid is
 announced. A tie goes to the rival. The heroes may bid nothing on a lot, and may leave at any point; nothing is sold to the
 market. The rivals are the same in every run, and each is shown with a rough purse at the start:
@@ -440,7 +439,7 @@ the Decay pushed back 15</b>.</p>
 <p><b>The Debt-Taker</b> (any zone, at most once a zone, so a run may hold several debts): a pale figure with a ledger offers
 <b>one loan</b>; declining ends the event with nothing lost. No class or core rune changes it. The loans:
 <b>Strength</b> &mdash; one hero of the player's choice deals <b>25% more damage</b> in every fight until this debt is settled
-(price 150); <b>Gold</b> &mdash; +150 gold (price 180); <b>A rune</b> &mdash; one hero chooses one of three runes, as from an
+(price 150); <b>Gold</b> &mdash; +150 gold (price 180); <b>A rune</b> &mdash; the heroes choose one of four runes, as from an
 elite's cache (price 200); <b>Mercy</b> &mdash; every Lasting Wound treated, offered only while a hero carries one, and greyed while the Silt Crown is held (&sect;3e) (price 200).
 <b>Interest:</b> each debt's price rises by <b>10% of its base price every map step</b>, to at most <b>double</b>; each debt
 keeps its own ledger. <b>Settling:</b> from the loan on, the map shows <b>Settle the debt</b> for each open debt (under the
@@ -486,7 +485,7 @@ player's choice does not show up (+6); <b>Lay an ambush</b>, one hero, drawn at 
 the first round (+3). Two are safe. <b>A third is allowed but always gets the heroes spotted</b>: the fight then starts with the
 warband's Malice 25% full. Three is the most.</li>
 <li><b>Raid the camp</b> (better tools, a harder fight): the heroes take the elite fight's spoils now &mdash; its purse, its
-item, a draft for every hero and its rune cache &mdash; and that fight pays none of its own spoils. It starts with the
+item, its pick for the heroes (four cards) and its rune cache (four runes) &mdash; and that fight pays none of its own spoils. It starts with the
 warband's Malice 25% full and the elite at the front of the turn order. <b>The raided elite comes for the heroes</b>: its
 fight is fought at the next node they step onto, whichever path they take, in place of whatever stood there, and the camp it
 left holds an ordinary fight. Hovering the camp before that step says so.</li>
@@ -603,8 +602,9 @@ bring, outside the slot count), <b>CARRIED</b> and <b>BENCHED</b>; one click ben
 one, and a card's hover holds its whole text and numbers.
 <br><b>Every pick a hero is owed opens by itself when the heroes arrive at the map</b> &mdash; after a fight, an event,
 a shop or a load, never on a return from the hero sheet &mdash; a held relic still owed first, its hand-out one relic
-at a time (Relics, below); then <b>one picks screen for every hero</b>: a row for each hero and each kind of pick he is owed &mdash;
-a new ability from a draft or a zone boss, a mini-boss's upgrade, a rune cache &mdash; each row up to three compact cards
+at a time (Relics, below); then <b>one picks screen</b>: first a row for each <b>pick for the heroes</b> &mdash; four compact cards, each
+naming the hero it is for, and <b>Pass</b> &mdash; then a row for each hero and each kind of pick he is owed (a mini-boss's
+upgrade, and anything an older save still owed him), each row up to three compact cards
 (the start of its text, and an ability's cost), and pointing at a card shows the whole of it in the box beside the rows.
 <b>One click picks a card</b>, and <b>Done</b> takes what was chosen; where the screen opened by itself, a hero owed a
 second pick of a kind he just answered sees it again at once; whatever is left stays owed, his card keeps
@@ -1647,12 +1647,12 @@ a Warrior can never hold Burn.</p>
 <li><b>Class selection deals three.</b> Before the first battle each hero is dealt three of his
 class's engine runes and takes one. Every class has six, so every deal leaves three out.</li>
 <li><b>Three engine slots.</b> A hero may hold three engine runes, in three slots of their own that do
-not compete with the three ordinary rune slots. The others are found in play &mdash; a drop after a
-normal fight, an elite's cache or a bargain &mdash; mixed in with everything else, and only ever his
-class's; <b>the Peddler never sells one</b>, and an event hands one over only once every ordinary rune
-he could be given is held already. One taken from a cache or an event is held unworn by the hero, as a
-dropped one is, and is worn from the Runes tab of his Loadout: taking it adds no ability to his kit until he
-slots it.</li>
+not compete with the three ordinary rune slots. The others are earned in play &mdash; a pick for the heroes sometimes
+offers one to a hero with a free core slot, a rune cache may hold one, and a drop after a normal fight can be one &mdash; only
+ever his class's; <b>the Peddler never sells one</b>, and an event hands one over only once every ordinary rune
+he could be given is held already. One taken from a pick for the heroes or a cache is slotted at once when he has a free core
+slot (its cards join his kit), and held unworn otherwise; one dropped or handed over by an event is held unworn, and is worn
+from the Runes tab of his Loadout.</li>
 <li><b>Drop and swap, to nothing.</b> The Runes tab of the hero's Loadout on the map equips and unequips
 engine runes. An unequipped engine rune stays with the hero, unworn, one of his eight, and its engine is out
 of the next fight; with every engine slot full, one he holds can be swapped for one slotted. <b>A hero with no
@@ -1662,8 +1662,9 @@ lost when an engine is dropped. <b>A drop changes the next fight, never the one 
 progress.</b> His runes are his Loadout's Runes tab, under three heads &mdash; <b>CORE RUNES</b> (his engine slots, an empty one
 drawn too), <b>RUNES</b> (his ordinary slots) and <b>HELD, NOT WORN</b> (engine runes first, eight to a page) &mdash; each engine rune a
 tile with its engine's rule, cut to the tile and whole on its hover; nothing scrolls, so no rule's length can move its <b>Close</b>.</li>
-<li><b>A card that cannot be cast without its engine sits out while the engine is gone.</b> Seventeen
-drafted or earned cards are refused on every board by a hero who does not hold their engine, and
+<li><b>A card that cannot be cast, or cannot pay, without its engine sits out while the engine is gone.</b> Every card
+that reads an engine sits out of every fight while its hero does not wear that engine &mdash; a pick for the heroes may offer one,
+labelled <i>Needs: &lt;core&gt; core</i>, at most one in four. Seventeen of them are refused on every board by a hero who does not hold their engine, and
 while none of his slotted engines is theirs they sit out of every fight and come back the moment it
 is equipped again: Winter's Toll, Rimebinding, Cryoclasm and Shatter (Glacial Hold); Arcane Bolt,
 Unmaking, Death Ray and Stabilize (Runaway Resonance); Divine Plea, Hymn of Hope and Resurrection
@@ -1680,11 +1681,13 @@ Loadout's Abilities tab says which rune brings it back, on its card, in amber, a
 Peddler's kit preview shows it greyed as &ldquo;sits out&rdquo;. A card that opens without any engine &mdash; Battle Poise and Counter Time on a stance swap,
 Kill Command and the companion cards on the companion every Hunter but the Sharpshooter summons
 &mdash; always fights.</li>
-<li><b>A rune that reads an engine is offered only while that engine is equipped.</b> Forty-one of
+<li><b>A rune that reads an engine is offered without a label only while that engine is equipped</b>; a rune cache
+for the heroes may hold one more, at most one in four, labelled <i>Needs: &lt;core&gt; core</i>, which sits out while worn until the
+core is. Forty-one of
 the eighty-five ordinary runes pay nothing at all to a hero whose engine slots do not hold their engine &mdash;
 a Ruin rune to a Cleric who has unequipped the Rune of the Occultist (core), a Focus rune to a Hunter who has
-unequipped the Rune of the Sharpshooter (core) &mdash; and none of them is rolled for him, at the Peddler, in
-an elite's cache, in a bargain or from an event. <b>A rune that still does part of its job without its
+unequipped the Rune of the Sharpshooter (core) &mdash; and none of them is rolled for him at the Peddler or from an event,
+or offered in a cache without its label. <b>A rune that still does part of its job without its
 engine is offered</b>: Glass Prison still freezes a second body, and the runes that read a card or
 nothing at all are offered to every hero of their class. <b>A rune that reads a status or a stance is
 the rune of the engine that lays it</b>, and is offered, and pays, only while that engine rune is
@@ -1827,13 +1830,15 @@ health and sheds one harmful effect, a hex first.</li>
 <h3>6a. Ability progression</h3>
 <p>Every hero <b>opens a run with its core attack, its class kit (&sect;5.2: three abilities, or two for a hero holding the Rune of the Sharpshooter (core)) and
 the enablers of every engine rune it holds</b> (&sect;6.0) — which sit outside the slot count (see
-the protected-core table in §6b) — and <b>earns one boss pick from each of the three zone
-bosses</b>. The end boss awards none: the run is over and the pick would be dead value.
+the protected-core table in §6b) — and the heroes <b>earn two picks for the heroes from each of the three zone
+bosses</b> (§6b). The end boss awards none: the run is over and the pick would be dead value.
 <b>There is a cap and there is a swap step</b>: the cap is a ladder from seven carried
 abilities to ten, one rung per zone boss, and past the cap an incoming card is taken by
 BENCHING a carried one rather than by losing it. Both are §6b's, and the boss pick obeys the
 same cap the draft does.</p>
-<p><b>Each award offers up to 3 abilities the hero does not already own, and it reads two
+<p><b>A zone boss's pick for the heroes reads every hero's draft pool and his class's boss pool together</b>, so no card a
+zone boss awarded is lost. <i>What follows is how a per-hero zone-boss award an older save still carries is answered.</i>
+<b>Each such award offers up to 3 abilities the hero does not already own, and it reads two
 pools in order: his CLASS boss pool, then his CLASS DRAFT POOL.</b> The boss pool is every boss
 card of his class, whichever cores he took or holds, and nothing here reaches a sibling CLASS.
 The fallback reads all 42 to 52 cards of the hero's class. Class boss pools are 8&ndash;15 deep, so
@@ -1954,56 +1959,48 @@ and ten by the end</b>, so past that point every new one benches an old one. <b>
 lost</b>: the card stays in the hero's pool and can be swapped back at any time. The cap and
 the ladder are set out in full further down this section.
 
-<p><b>Where picks come from.</b></p>
+<p><b>Where picks come from.</b> Every draft is a <b>pick for the heroes</b>: <b>four cards drawn from across the heroes'
+classes</b>; the player takes <b>one</b>, and it goes to the hero of its class. <b>The cards not taken go back to the pool</b>
+and may be offered again.</p>
 <table border="1" cellpadding="4">
 <tr><th>Source</th><th>Offer</th></tr>
-<tr><td><b>Elite</b></td><td><b>Always</b>, on victory — <b>to every living hero</b>, each
-from their own pool, each on <b>a draft screen of his own</b>. Six elites stand in every zone, so drafts
+<tr><td><b>Elite</b></td><td><b>One pick for the heroes, always</b>, on victory. Six elites stand in every zone, so drafts
 are <b>route-dependent</b>: a greedy route drafts far more than a cautious one.</td></tr>
-<tr><td><b>Event</b></td><td>Some events trade for one — the Ancient Training Grounds sells a
+<tr><td><b>Event</b></td><td>Some events trade for one pick for the heroes &mdash; the Ancient Training Grounds sells a
 new form for 200 gold, and the Echo of the Warden teaches one for a hero's health.</td></tr>
-<tr><td><b>Zone bosses</b></td><td>The §6a pick: same timing and same overlay. Its draw is
-the two-tier chain — the class's zone-boss pool, then the class's one draft pool — and the
-second is the pool on this page.</td></tr>
+<tr><td><b>Zone bosses</b></td><td><b>Two picks for the heroes</b>, each reading every hero's draft pool and his
+class's zone-boss pool (§6a).</td></tr>
 </table>
-<p><b>Every offer is 3 cards</b>, and if the pool cannot fill three it <b>fills short rather
-than padding with repeats</b> — the same rule ability upgrades already follow.</p>
-<p><b>THE MERCHANT DOES NOT SELL ONE.</b> <b>A draft pick is earned and never bought.</b></p>
+<p><b>Every offer is 4 cards</b>, drawn evenly from every hero's pool, and if the pools cannot fill four it <b>fills
+short rather than padding with repeats</b>. <b>A rune cache works the same way</b>: four runes from across the
+heroes' classes, one taken.</p>
+<p><b>A card or a rune that needs a core rune its hero does not wear may be offered</b>, labelled on its foot
+<i>Needs: Berserker core</i> (the core it waits on); taken now, it sits out of every fight until that core is worn.
+<b>At most one of the four</b> needs a core the hero lacks, so an offer stays useful. <b>A pick for the heroes may sometimes
+offer a core rune</b> to a hero with a free core slot; taken, it is slotted at once. A hero holds up to three.</p>
+<p><b>THE MERCHANT DOES NOT SELL ONE.</b> <b>A draft pick is earned and never bought</b>, and the Peddler never sells a core rune.</p>
 
-<p><b>The hero's draft screen.</b> An elite victory offers a draft to <b>every living hero</b>, and
-<b>every hero's owed picks share one screen</b>, which opens by itself when the heroes
-reach the map. Each hero draws <b>their own three cards</b> from their class's
-one pool — a Pyromancer is never shown a Warden card, and is shown the Cryomancer's and the Arcanist's —
-less what the engine gate keeps from him. <b>The elite's rune cache goes to one of them, and it is answered
-on the same screen</b>, as is <b>every pick any hero is owed</b>: the screen gives each hero a row for each kind he is owed
-&mdash; a <b>new ability</b> for a draft and for a zone boss's ability, each saying where it came from
-(<i>from the elite</i>, <i>from an event</i>, <i>from the zone boss</i>), an <b>upgrade</b> for a mini-boss's, naming each choice
-<i>card: upgrade</i> with what the upgrade does and the figures it moves on that card (<i>Damage: 35% &rarr; 53%</i>),
-and a <b>rune</b> for a cache &mdash; each only while it is owed, so a bargain's rune comes alone. Its title names what
-is on it &mdash; <b>THE DRAFT</b> whenever a draft is on it, and otherwise the kinds it holds, joined &mdash;
-<b>THE ABILITY</b> (a zone boss's), <b>THE UPGRADE</b> and <b>THE CACHE</b>, as in
-<b>THE ABILITY, THE UPGRADE AND THE CACHE</b> &mdash; and the line under it says what is owed in one sentence, then <i>One click picks a card; whatever you
-leave waits on the map.</i> Five rows fit a page and more turn pages, a hero's rows never split across two. A hero who
-<b>fell</b> during the fight is back on their feet before the screen opens (every won battle returns the
-fallen at 20% of maximum), so they draft like anyone else. A hero whose pool has nothing left
-to show is simply not offered one.</p>
+<p><b>The picks screen.</b> <b>Every pick for the heroes is one row</b>, and every owed pick shares one screen, which opens by itself when the
+heroes reach the map: four cards, each naming the hero it is for (<i>for the Mage &middot; OFFENSE</i>), the start of its
+text and its cost, and pointing at one shows the whole of it in the box beside the rows. One click picks; <b>Pass</b> sends
+all four back to the pool and refuses nothing. While a pick for the heroes waits, the map shows <b>The heroes' pick &mdash; n
+waiting</b> under the hero cards, and it opens the screen. A hero's own row follows the heroes' for a mini-boss's upgrade
+(and for any per-hero pick an older save still owes) &mdash; an <b>upgrade</b> naming each choice <i>card: upgrade</i> with what
+it does and the figures it moves (<i>Damage: 35% &rarr; 53%</i>). Its title names what is on it &mdash; <b>THE DRAFT</b> whenever
+a draft is on it, and otherwise the kinds it holds, joined (<b>THE UPGRADE</b>, <b>THE CACHE</b>) &mdash; and the line under it says
+what is owed in one sentence, then <i>One click picks a card; whatever you leave waits on the map.</i> Five rows fit a page
+and more turn pages. A hero who <b>fell</b> during the fight is back on their feet before the screen opens (every won battle
+returns the fallen at 20% of maximum).</p>
 <ul>
 <li><b>Every hero's row carries Kit</b>, and it opens that hero's Loadout <b>read-only</b> over the screen &mdash;
 his cards and his runes as its two tabs show them, what sits out and what is benched. It changes nothing, and closing it
 leaves the choices exactly as they were.</li>
-<li><b>Declining is per hero and always allowed.</b> One hero taking a card does not commit the
-others, and a settled kit is a legitimate end state.</li>
-<li><b>A card held back is not a button.</b> The cards are drawn when the elite falls and chosen later,
-and a hero can unequip an engine in between. A card that reads an engine he has not equipped at the moment
-he chooses &mdash; or needs a companion the Rune of the Sharpshooter (core) has dismissed &mdash; stays in his offer
-but is not shown as a card to take: the row says how many it holds and which rune brings them back, and
-equipping that rune returns them. A card he has already taken from an earlier offer is not shown again
-either. <b>Declining still refuses the whole offer</b>, held cards with it, and the row says so.</li>
-<li><b>A declined card does not come back that run</b>, for <i>that hero</i>. The
-no-return ledger is <b>per hero</b>: refusing a card for the Pyromancer never hides it from
-anyone else. <b>Benching one is not declining it</b> — a benched card is kept.</li>
-<li><b>The slot cap holds per hero.</b> A hero already at the cap must name what the
-incoming card replaces before his new-ability row counts as decided. The named ability is
+<li><b>Passing is always allowed</b>, and a settled kit is a legitimate end state.</li>
+<li><b>A card already taken is not a button.</b> The cards are drawn when the reward drops and chosen later; a card its
+hero has taken since is not shown again. <b>Nothing is refused for the run</b>: a card passed on comes back to the pool.
+<b>Benching one is not passing on it</b> &mdash; a benched card is kept.</li>
+<li><b>The slot cap holds per hero.</b> When the card picked is for a hero already at the cap, the row must name what
+it replaces before it counts as decided. The named ability is
 <b>benched, not lost</b>. With both a draft's card and a zone boss's card chosen, the draft's takes a free slot
 first and the boss's then names what it replaces if none is left; a card one names is not offered to the other,
 and a card in both offers can be taken from only one.</li>
@@ -2036,8 +2033,7 @@ damage in prose. A zone boss's cards show the same. <b>The bench step from
 the same screen deliberately does NOT do this</b>: it is read in the same breath as a fight, so the
 no-arithmetic tier binds it, and it shows the description alone.</li>
 </ul>
-<p>This is <b>four times as much drafting</b> as one hero per elite. <b>Every hero
-drafts from ONE pool, his class's</b> — 42 for the Warrior, 52 for the Mage, 43 for the Cleric and
+<p><b>Every hero's cards come from ONE pool, his class's</b> — 42 for the Warrior, 52 for the Mage, 43 for the Cleric and
 42 for the Hunter. A run offers far more cards than a hero can carry, so the cap is what the draft is
 about. That is the intended shape: constant, meaningful decisions.</p>
 

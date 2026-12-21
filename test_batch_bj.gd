@@ -299,7 +299,9 @@ func _initialize() -> void:
 		"§2: the runes entry describes the flat 3 slots")
 	ok(not glossary.contains("restored by rests"),
 		"§2: res_mana no longer promises rests")
-	ok(glossary.contains("EVERY hero claim a trophy"),
+	# feat/party-picks — the per-hero trophy became two picks for the heroes; the class's trophy pool (LS: the three lineages'
+	# shelves as one) is named in its own sentence.
+	ok(glossary.contains("A class's trophies are its three lineages' shelves together"),
 		"§2: boss_trophies covers all twelve pools")
 
 	print("test_batch_bj: %d checks, %d failures" % [checks, fails])

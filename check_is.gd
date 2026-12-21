@@ -78,6 +78,7 @@ const SAVE_KEYS := {
 	"run_track": "feat/fight-modifiers: counts by name, each floored at 0; a name nothing reads is inert",
 	"debts": "feat/event-debt-taker: the open debts, an entry kept only as a dictionary with a uid; each holds a loan's label, its base price and its steps — nothing a later build can lose",
 	"debt_seq": "feat/event-debt-taker: a number, read floored at 0; it names nothing a later build can lose",
+	"shared_picks": "feat/party-picks: `_shared_picks_door` — a card renamed or dropped, a rune rebuilt or dropped, a pick left empty dropped",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",

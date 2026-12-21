@@ -545,16 +545,20 @@ func _bargain(cls: String, engs: Array) -> Dictionary:
 				(mm["runes"] as Array).append(Runes.build(String(e)))
 		for k in mm:
 			_run.party[i][k] = mm[k]
-	var who: Dictionary = _run.party[SEATS.find(cls)]
+	# feat/party-picks — THE BARGAIN'S RUNE IS A PICK OF RUNES FOR THE HEROES (`Run.party_picks`), so its offer is read
+	# there: the arm's hero's entries, and only those WITHOUT a Needs label — a row offered labelled to a hero without its
+	# engine is the designer's §2, and what this column asserts is that the row is offered as live to its holder alone.
+	var seat := SEATS.find(cls)
 	for _i in ROLLS:
 		_run.pending_reward = {"kind": "rune"}
 		_run.claim_reward()
-		for trip in who.get("rune_candidates", []):
-			for c in trip:
-				var n := String((c as Dictionary).get("id", ""))
+		for pk in _run.party_picks:
+			for e in (pk as Dictionary).get("offer", []):
+				if int((e as Dictionary).get("hero", -1)) != seat or String(_run.party_pick_needs_label(e)) != "":
+					continue
+				var n := String(((e as Dictionary).get("rune", {}) as Dictionary).get("id", ""))
 				seen[n] = int(seen.get(n, 0)) + 1
-		who["rune_candidates"] = []
-		who["rune_picks_owed"] = 0
+		_run.party_picks = []
 	return seen
 
 

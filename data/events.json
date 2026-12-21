@@ -5165,7 +5165,7 @@
                     "name": "A rune pick",
                     "kind": "rune",
                     "rank": 2,
-                    "text": "One hero chooses one of three runes.",
+                    "text": "The heroes choose one of four runes.",
                     "effects": [
                         {
                             "effect": "rune_pick"
@@ -5980,9 +5980,9 @@
                 "outcome": "The figure counts out the coins, one by one, and writes a line in its ledger."
             },
             {
-                "label": "A rune: pick one of three. Owe 200, +20 a step, at most 400",
+                "label": "A rune: pick one of four. Owe 200, +20 a step, at most 400",
                 "effects": [{"effect": "debt", "loan": "A rune", "price": 200, "effects": [{"effect": "rune_pick"}]}],
-                "outcome": "Three runes lie on the ledger's open page. The figure waits for the heroes to choose."
+                "outcome": "Four runes lie on the ledger's open page. The figure waits for the heroes to choose."
             },
             {
                 "label": "Mercy: every Lasting Wound treated. Owe 200, +20 a step, at most 400",

@@ -254,7 +254,6 @@ func _check_end() -> void:
 			Run.tally_add("elites")
 		elif node_type == "elite":
 			Run.tally_add("elites")
-			var looter: Dictionary = Run.party.pick_random()
 			var spoils_at := rows.size()
 			rows.append(["ELITE SPOILS", _drop_item_line(Run.random_loot())])
 			# BATCH BO §3 — AN ELITE ALWAYS OFFERS A DRAFT, on victory, and the
@@ -269,7 +268,7 @@ func _check_end() -> void:
 			# would slow a run; BX answers that with a SCREEN (one screen, four
 			# columns) rather than with a smaller reach. EACH DRAWS FROM THEIR
 			# OWN POOL — `award_draft_pick` rolls per member off that member's
-			# spec pool, class pool and no-return ledger — so a Pyromancer can
+			# spec pool and class pool (the ledger since retired) — so a Pyromancer can
 			# never be offered a Warden card.
 			#
 			# THIS IS A 4x INCREASE IN DRAFTING AND IT SHIPS TO BE FELT. A hero
@@ -287,14 +286,12 @@ func _check_end() -> void:
 			# consequence of the existing order, not a rule this batch had to
 			# add. A hero can only be dead here if the party won without them
 			# being restored, which that sync makes impossible.
-			var d_names := PackedStringArray()
-			for d_taker in Run.party:
-				if int(d_taker.get("hp", 0)) <= 0:
-					continue
-				if Run.award_draft_pick(d_taker):
-					d_names.append(_hero_label(d_taker))
-			if not d_names.is_empty():
-				rows.append(["THE DRAFT", _may_choose(d_names, "a new ability")])
+			#
+			# **feat/party-picks — ONE PICK FOR THE PARTY NOW** (`draft-and-builds.md` §1, the designer's): four cards from
+			# across the party's classes, one taken, on the map (`Run.award_party_draft`).
+			if Run.award_party_draft("elite"):
+				rows.append(["THE DRAFT", "the heroes may choose one new ability of %d, on the map." % \
+					(Run.party_picks.back() as Dictionary)["offer"].size()])
 			# Rune pick-of-3 (Batch X): candidates rolled NOW and stored on the
 			# member (never rerolled), chosen on the hero card.
 			#
@@ -312,14 +309,12 @@ func _check_end() -> void:
 			# the player has no way to tell a pool he has exhausted from a drop
 			# that failed. Runes-off keeps the silence — there is no rune layer
 			# to explain — which is the same split the Peddler draws.
-			var candidates: Array = Run.roll_rune_candidates(looter)
-			if not candidates.is_empty():
-				Run.queue_rune_pick(looter, candidates)
-				rows.append(["RUNE CACHE", "the %s may choose one of %d." % [_hero_label(looter), candidates.size()]])
+			# feat/party-picks — and the cache is the party's too: four runes from across its classes, one taken.
+			if Run.award_party_runes("elite"):
+				rows.append(["RUNE CACHE", "the heroes may choose one of %d, on the map." % \
+					(Run.party_picks.back() as Dictionary)["offer"].size()])
 			elif Run.runes_mode() != "off":
-				rows.append(["RUNE CACHE", "nothing in it for the %s — %s." % [
-					_hero_label(looter), Runes.empty_offer_reason(looter,
-						Run.party_rune_names(), Run.party_builds()).replace("\n", " ")]])
+				rows.append(["RUNE CACHE", "nothing in it for anyone here — no rune is left that any hero can take."])
 			# Gravelight Lantern: the spoils pile runs deeper.
 			for extra_i in int(Run.relic_add("loot_extra")):
 				rows[spoils_at][1] = "%s; %s (Gravelight Lantern)" % [rows[spoils_at][1], _drop_item_line(Run.random_loot())]
@@ -423,14 +418,14 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 			rows.append(["RELIC UNLOCKED", "%s — %s" % [relic["name"], relic["desc"]]])
 		# BATCH EG §1 — THE ABILITY SLOT, AND IT ARRIVES BEFORE THE AWARD.
 		#
-		# **THE ORDER IS THE WHOLE POINT AND IS WHY THIS IS TWO LINES ABOVE
-		# `_award_ability_picks` RATHER THAN INSIDE IT.** The brief asked
+		# **THE ORDER IS THE WHOLE POINT AND IS WHY THIS IS ABOVE THE AWARD
+		# (`Run.award_party_draft`, since feat/party-picks) RATHER THAN INSIDE IT.** The brief asked
 		# whether the slot arrives WITH the award or separately, and the answer
 		# is separately: it is granted by the boss dying, not by the award being
 		# offered, so a hero whose spec pool AND fallback pool are both empty
 		# still gains the slot. Granting it FIRST is what makes "a hero at cap
-		# can still receive both" true — `award_ability_pick` queues a pick the
-		# map screen resolves through `Run.take_draft_ability`, which reads
+		# can still receive both" true — a party pick the map screen
+		# resolves through `Run.take_party_pick`, which reads
 		# `ability_slots_full` off `ability_slot_cap()`, and that cap has
 		# already moved by the time the player clicks.
 		#
@@ -446,13 +441,12 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		if cap_now > cap_before:
 			rows.append(["THE ROAD TEACHES", "every hero carries %d abilities now, not %d." % [
 				cap_now, cap_before]])
-		var picked: Array = _award_ability_picks()
-		if not picked.is_empty():
-			# BATCH GF — "one of three" UNTIL GF, AND AN AWARD CAN BE SHORT: every
-			# tier is `slice(0, 3)` of what is left, and the Devout's boss pool
-			# holds two. The count is not written into a line that names several
-			# heroes at once, each with an offer of its own size.
-			rows.append(["NEW ABILITY", _may_choose(PackedStringArray(picked), "one")])
+		# feat/party-picks — THE ZONE BOSS GIVES TWO PARTY PICKS (`draft-and-builds.md` §1), each four cards from across the
+		# party's classes (the class boss pools beside the draft pools), one taken from each.
+		var boss_picks := int(Run.award_party_draft("boss")) + int(Run.award_party_draft("boss"))
+		if boss_picks > 0:
+			rows.append(["NEW ABILITY", "the heroes may choose %s, on the map." % (
+				"one new ability" if boss_picks == 1 else "two new abilities, one from each offer")])
 		# BATCH GF — SAVED WHETHER OR NOT A PICK WAS AWARDED. The slot ladder moved
 		# two lines up and it is run state; inside the `if` above it reached the
 		# disk only when some hero was paid. A resume from this card LEAVES IT
@@ -645,28 +639,6 @@ func _show_spoils(title: String, leads: PackedStringArray, rows: Array, buttons:
 		hint.add_theme_color_override("font_color", Color(0.7, 0.66, 0.58))
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(hint)
-
-
-# Queue one ability pick on every hero and return the names that got one,
-# for the victory card. The offer is rolled here, so "nothing left" is a fact
-# the roll knows and the card never has to guess at. (Batch AN: spec pool
-# only, and EA's fallback is spec-locked too.)
-#
-# **BATCH EA §1 — THIS LOOP NO LONGER HAS A SILENT ARM, AND THE SILENCE WAS
-# THE DEFECT.** It used to read "a hero whose SPEC pool is exhausted is
-# silently skipped", which was true and was the whole problem: the boss died,
-# `Run.award_ability_pick` returned false, and the victory card did not name
-# that hero at all. It falls back to the hero's own spec DRAFT pool now and
-# **returns true**, so the hero lands in `named` and is announced by the
-# existing line below exactly like every other award — the announcement is
-# the half that was missing, not the grant. `award_ability_pick` still returns
-# false with no spec set, which is the one arm this loop can still skip.
-func _award_ability_picks() -> Array:
-	var named: Array = []
-	for member in Run.party:
-		if Run.award_ability_pick(member):
-			named.append(_hero_label(member))
-	return named
 
 
 func _show_run_summary(snap: Dictionary) -> void:

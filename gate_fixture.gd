@@ -944,6 +944,11 @@ static func answer_hero_draft(tree: SceneTree, screen: Node, take_card: bool) ->
 		shape.append("rune")
 	_census("screens")
 	_census(" + ".join(shape) if not shape.is_empty() else "nothing to take")
+	out["party"] = await _answer_party_rows(tree, screen, take_card)
+	ov = hero_draft(screen)
+	if ov == null:
+		return out
+	dec = hero_buttons(ov, "_stage_draft_decline", idx)
 	if not dec.is_empty():
 		var cards: Array = hero_buttons(ov, "_stage_draft", idx)
 		if take_card and not cards.is_empty():
@@ -981,6 +986,51 @@ static func answer_hero_draft(tree: SceneTree, screen: Node, take_card: bool) ->
 		_census("NOT CONFIRMED")
 	await frames(tree, 3)
 	return out
+
+
+# feat/party-picks — EVERY ROW OF PICKS FOR THE HEROES ON THE SCREEN, answered through its own buttons: taking, the first
+# tile whose hero takes it without a bench step (a card for a hero with room, or a rune); else, or not taking, Pass. The
+# screen redraws on every press, so the buttons are read again after each. Returns how many rows it answered.
+static func _answer_party_rows(tree: SceneTree, screen: Node, take_card: bool) -> int:
+	var run: Node = tree.root.get_node("/root/Run")
+	var done := {}
+	for _t in 16:
+		var ov: Node = hero_draft(screen)
+		if ov == null:
+			break
+		var acted := false
+		if take_card:
+			for b in bound_buttons(ov, "_stage_party"):
+				var a: Array = bound_args(b, "_stage_party")
+				var serial := int(a[0])
+				if done.has(serial):
+					continue
+				var offer: Array = (run.party_pick(serial) as Dictionary).get("offer", [])
+				var k := int(a[1])
+				if k < 0 or k >= offer.size():
+					continue
+				var e: Dictionary = offer[k]
+				if e.has("name") and bool(run.ability_slots_full(run.party[int(e["hero"])])):
+					continue
+				(b as Button).emit_signal("pressed")
+				done[serial] = true
+				acted = true
+				break
+		if not acted:
+			for b2 in bound_buttons(ov, "_stage_party_pass"):
+				var serial2 := int(bound_args(b2, "_stage_party_pass")[0])
+				if done.has(serial2):
+					continue
+				(b2 as Button).emit_signal("pressed")
+				done[serial2] = true
+				acted = true
+				break
+		if not acted:
+			break
+		await frames(tree, 1)
+	if not done.is_empty():
+		_census("picks for the heroes answered")
+	return done.size()
 
 
 # A hero's every owed pick cleared — what a walker does with a screen it could not confirm or

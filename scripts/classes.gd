@@ -364,7 +364,7 @@ const SPEC_POOLS := {
 # so the battle spawn, the hero sheet, `Talents.ability_names`, the rune
 # eligibility filter and the upgrade pairing all pick it up with no new
 # plumbing and NO SAVE VERSION MOVES (still v10). What the draft adds beside it
-# is `member["draft_refused"]` — the names this run may never offer again.
+# was `member["draft_refused"]` — the names that run might never offer again (retired at feat/party-picks).
 #
 # **THE DRAFT IS COMPLETE AT 120 OF 120 (BATCH CI): TWELVE SPECS AT EIGHT
 # APIECE (96) PLUS FOUR CLASS POOLS OF SIX (24), AND NOTHING IS OWED.** BO
@@ -1175,8 +1175,12 @@ const SITS_OUT := {
 
 
 # The engine a card cannot be cast without, or "". THE ONE ANSWER.
+# **feat/party-picks — EVERY CARD THAT READS A CORE SITS OUT WITHOUT IT** (`draft-and-builds.md` §2): a party pick may
+# offer a card that needs a core its hero does not wear, labelled, and such a card sits out until the core is worn. So a
+# card with no `SITS_OUT` row answers its `ENGINE_READ` engine here: nothing that cannot pay is seated.
 static func sits_out_engine(card_name: String) -> String:
-	return String(SITS_OUT.get(card_name, {}).get("engine", ""))
+	var e := String(SITS_OUT.get(card_name, {}).get("engine", ""))
+	return e if e != "" else engine_read(card_name)
 
 
 # Whether a seat row is the designer's ruling rather than the derivation's
