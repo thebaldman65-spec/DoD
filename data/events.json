@@ -5460,7 +5460,7 @@
                     {
                         "label": "The Silt Crown: +6% damage per Lasting Wound, but no wound can be treated",
                         "effects": [{"effect": "relic_grant", "id": "silt_crown"}],
-                        "outcome": "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is a tithe paid to it."
+                        "outcome": "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is paid to it."
                     },
                     {
                         "label": "A rune of a class no hero belongs to: one of three",

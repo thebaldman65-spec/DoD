@@ -22,6 +22,9 @@ a treatment. It is listed for the designer's ruling.
 **Why the Crown sits outside the three slots.** It is the reward of a choice made at the bottom of a crypt; a run with three
 relics equipped (any late-game run) would otherwise turn it into 40 gold.
 
+**Why the Crown's words do not say "the Tithe of Silt".** Tithe is a crest rune's name, and one name is one thing (`check_ho`
+§5e sweeps every name the game holds). The relic is the Silt Crown; the subtitle is the designer's to rename or drop.
+
 **Why the out-of-class rune is greyed in every run.** The draft makes every party one hero of each of the four classes, so no
 class is ever absent. It is built as designed and says why it is closed; what it should become is the designer's call.
 ## The lineage ruling (Batch LS) — 2026-12-20

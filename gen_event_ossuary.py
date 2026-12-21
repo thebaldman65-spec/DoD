@@ -296,7 +296,7 @@ def hall():
     return page("THE SLEEPER'S HALL\n\nBefore the Hollow Crown's empty throne, three things wait in the silt.\nYou may take one.", [
         choice("The Silt Crown: +6% damage per Lasting Wound, but no wound can be treated",
                [{"effect": "relic_grant", "id": "silt_crown"}],
-               "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is a tithe paid to it."),
+               "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is paid to it."),
         choice("A rune of a class no hero belongs to: one of three",
                [{"effect": "rune_pick", "classes": "absent"}],
                "Three stones lie in the silt, carved in a hand none of you know.",
