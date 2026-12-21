@@ -478,7 +478,7 @@ func _s6_crown() -> void:
 	_run.add_wound(_run.party[1], "leg")
 	ok(is_equal_approx(_run.relic_add("wound_silt_dmg") * _run.party_wound_count(), 0.18),
 		"§6: three wounds do not give every hero +18%")
-	var src := FileAccess.get_file_as_string("res://scripts/battle_scene.gd")
+	var src: String = preload("res://battle_source.gd").get_file_as_string("res://scripts/battle.gd")
 	ok(src.contains('Run.relic_add("wound_silt_dmg") * Run.party_wound_count()'), "§6: the spawn does not read the Crown")
 
 

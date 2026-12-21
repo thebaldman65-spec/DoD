@@ -2,8 +2,8 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2413,
-  "source": 1534,
+  "total": 2412,
+  "source": 1533,
   "other": 449,
   "document": 430
  },
@@ -47,7 +47,7 @@
   "narrow": 51,
   "absent": 337,
   "runtime": 121,
-  "unresolved": 7,
+  "unresolved": 6,
   "comment": 52,
   "missing-file": 5,
   "alt-sibling": 3
@@ -13777,17 +13777,6 @@
    "k": "literal",
    "how": "read",
    "g": "check_lr.gd#127"
-  },
-  {
-   "s": "check_ossuary.gd",
-   "fn": "_s6_crown",
-   "h": "scripts/battle_scene.gd",
-   "n": "Run.relic_add(\"wound_silt_dmg\") * Run.party_wound_count()",
-   "p": "+",
-   "r": "unresolved",
-   "k": "literal",
-   "how": "read",
-   "g": "check_ossuary.gd#346"
   },
   {
    "s": "test_batch_ah.gd",
