@@ -4,6 +4,25 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Burn and Break shared (Batch LT) — 2026-12-21
+
+**Why Burn's builders are the conjunction census.** Burn is already a conjunction half, so `check_kv` §2 casts every card in
+the corpus to learn which lay it (clean boards, primed boards, riders struck back). A second census asking the same question
+would be a second answer that could drift; the table is held equal to the first, and `check_lt` casts each builder again.
+
+**Why Long Fuse moved and Ember Leap, Pyre Debt, Ashfall and Chain Fire did not.** Long Fuse stops every enemy's Burn
+counting down, whoever lit it: it pays off a shared Burn, as the Slaughterhouse pays off a shared Bleed. The other four ride
+the Overburn refund or a Mage card's handler, so the engine or the card is what they need.
+
+**Why Break needs no builder gate.** Every attack carries Break (the designer, 21 December), so a party with no Break builder
+cannot exist; a gate would always be open. `MECHANIC_ALWAYS` says so in one place.
+
+**Why the Breaker line is "beats three quarters of the class".** A top band by rank keeps every class's mark rare whatever its
+figures, and a tie never splits it: a class with many cards at one figure marks none of them by accident (a "top quarter,
+ties in" rule would mark eleven of the Mage's twenty-six). It reads the card's own figures, what the card shows.
+
+**Why *breaks* is not a Break word.** Five of its seven uses in card text are a shield or a hold that breaks.
+
 ## Walking on ends the Stranger's Thread — 2026-12-21
 
 **Why Walk on marks the thread.** Walk on used to do nothing, because Escape takes the choice that does nothing, so it set

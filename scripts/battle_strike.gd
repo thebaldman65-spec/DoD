@@ -127,16 +127,18 @@ func _field_enemy(kind: String, spot: Vector2, idx: int) -> BattleUnit:
 # the spawn, copied onto each such body, is the whole population rather than a
 # first instalment of it.
 #
-# **BATCH HE §1 — AND EACH STAMP ASKS ITS WEARER'S ENGINE (ruled).** Long Fuse is
-# the Pyromancer's and Deep Cold the Cryomancer's, gated on the engine that lays
-# what each reads — Overburn's Flamewave lays Burn, Permafrost's Razor Ice lays
-# Chilled (`Runes.ENGINE_READ`). A wearer without it is told the rune sits out
-# (GX), and this is what makes that true: no engine, no stamp, however much Burn
-# or Chill a drafted card lights. Read once, here, for the reason the stamp
+# **BATCH HE §1 — AND EACH STAMP ASKS ITS GATE (ruled).** Deep Cold is the
+# Cryomancer's, gated on the engine that lays what it reads — Permafrost's Razor Ice
+# lays Chilled (`Runes.ENGINE_READ`). **Long Fuse asks Burn's builders since LT**:
+# Burn is a shared mechanic, so the stamp holds while someone here builds Burn
+# (`Runes.MECHANIC_READ`, `_mech_builds`), whoever lit the fire. A wearer without
+# his gate is told the rune sits out (GX), and this is what makes that true: no
+# gate, no stamp, however much Burn or Chill a card lights. Read once, here, for the reason the stamp
 # itself is here — the wearer's slots are fixed for the fight.
 func _stamp_fk_enemy_runes() -> void:
 	var lf := _living_hero_with("rune_long_fuse")
-	if lf != null and not lf.has_engine("overburn"):
+	# BATCH LT — Long Fuse asks whether someone here builds Burn (`Runes.MECHANIC_READ`), not its wearer's engine.
+	if lf != null and not _mech_builds.has("burn"):
 		lf = null
 	var dc := _living_hero_with("rune_deep_cold")
 	if dc != null and not dc.has_engine("permafrost"):

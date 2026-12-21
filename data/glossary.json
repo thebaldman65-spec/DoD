@@ -437,8 +437,8 @@
   "id": "shared_mechanics",
   "term": "Keywords",
   "category": "combat",
-  "short": "Words drawn bold in their own colour in a card's or a rune's text; Bleed's are red.",
-  "long": "Some words in ability and rune text are keywords, drawn bold in their own colour wherever the text is shown: Bleed, its forms (bleeds, bleedout) and Blood Loss are red. A rune that feeds on Bleed is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does.",
+  "short": "Words drawn bold in their own colour in a card's or a rune's text: Bleed's are red, Burn's orange, Break's violet.",
+  "long": "Some words in ability and rune text are keywords, drawn bold in their own colour wherever the text is shown: Bleed, its forms (bleeds, bleedout) and Blood Loss are red. Burn and its forms are orange; Break, Broken and Breaking are violet. A rune that feeds on Bleed or Burn is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does. Every attack builds Break, so a rune that feeds on it is always offered. A card marked Breaker lays more Break in one cast than three quarters of its class's cards.",
   "see_also": [
    "status_bleed",
    "status_blood_loss",

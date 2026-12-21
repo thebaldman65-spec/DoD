@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2424,
-  "source": 1546,
+  "total": 2428,
+  "source": 1550,
   "other": 449,
   "document": 429
  },
  "floor": {
-  "pins": 2424
+  "pins": 2428
  },
  "falls": [
   {
@@ -49,10 +49,10 @@
   }
  ],
  "source_residency": {
-  "code": 954,
+  "code": 957,
   "narrow": 53,
   "absent": 348,
-  "runtime": 122,
+  "runtime": 123,
   "unresolved": 8,
   "comment": 53,
   "missing-file": 5,
@@ -3471,7 +3471,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#556"
+   "g": "check_gv.gd#557"
   },
   {
    "s": "check_gv.gd",
@@ -3482,7 +3482,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#549",
+   "g": "check_gv.gd#550",
    "alt": true
   },
   {
@@ -3494,7 +3494,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#560"
+   "g": "check_gv.gd#561"
   },
   {
    "s": "check_gv.gd",
@@ -3505,7 +3505,18 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#550"
+   "g": "check_gv.gd#551"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lt.gd",
+   "n": "_rune(\"%s\")",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_gv.gd#562"
   },
   {
    "s": "check_gv.gd",
@@ -3516,7 +3527,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#556"
+   "g": "check_gv.gd#557"
   },
   {
    "s": "check_gv.gd",
@@ -3527,7 +3538,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#549",
+   "g": "check_gv.gd#550",
    "alt": true
   },
   {
@@ -3539,7 +3550,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#560"
+   "g": "check_gv.gd#561"
   },
   {
    "s": "check_gv.gd",
@@ -3550,7 +3561,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#550"
+   "g": "check_gv.gd#551"
   },
   {
    "s": "check_gv.gd",
@@ -3561,7 +3572,7 @@
    "r": "code",
    "k": "literal",
    "how": "inline",
-   "g": "check_gv.gd#551"
+   "g": "check_gv.gd#552"
   },
   {
    "s": "check_gv.gd",
@@ -3572,7 +3583,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#550"
+   "g": "check_gv.gd#551"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lt.gd",
+   "n": "func _s3_long_fuse(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_gv.gd#562"
   },
   {
    "s": "check_gv.gd",
@@ -3583,7 +3605,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#549",
+   "g": "check_gv.gd#550",
    "alt": true
   },
   {
@@ -3595,7 +3617,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#549",
+   "g": "check_gv.gd#550",
    "alt": true
   },
   {
@@ -3607,7 +3629,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#560"
+   "g": "check_gv.gd#561"
   },
   {
    "s": "check_gw.gd",
@@ -13726,7 +13748,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_lq.gd#100"
+   "g": "check_lq.gd#101"
   },
   {
    "s": "check_lq.gd",
@@ -13737,7 +13759,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lq.gd",
@@ -13748,7 +13770,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lq.gd",
@@ -13759,7 +13781,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lq.gd",
@@ -13770,7 +13792,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lq.gd",
@@ -13781,7 +13803,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lq.gd",
@@ -13792,7 +13814,7 @@
    "r": "missing-file",
    "k": "loop-list",
    "how": "read",
-   "g": "check_lq.gd#310"
+   "g": "check_lq.gd#311"
   },
   {
    "s": "check_lr.gd",
@@ -13837,6 +13859,28 @@
    "k": "literal",
    "how": "read",
    "g": "check_lr.gd#127"
+  },
+  {
+   "s": "check_lt.gd",
+   "fn": "_s6_keywords",
+   "h": "scripts/unit.gd",
+   "n": "add_status(\"broken\", \"BROKEN\", \"B\", Color(0.8, 0.4, 1.0)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lt.gd#373"
+  },
+  {
+   "s": "check_lt.gd",
+   "fn": "_s7_conjunctions",
+   "h": "scripts/unit.gd",
+   "n": "add_status(\"broken\"",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lt.gd#409"
   },
   {
    "s": "check_party_picks.gd",

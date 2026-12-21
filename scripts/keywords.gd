@@ -8,7 +8,7 @@ extends RefCounted
 #
 # **A KEYWORD is a word a card's or a rune's own text already says, drawn in its family's colour and bold wherever that text is
 # shown**, so a card that makes Bleed and a rune that cashes it in carry the same red word, and nothing says they go together.
-# One family ships: BLEED — the word and its forms (*bleeds*, *bleeding*, *bleedout*, *bled*) and *Blood Loss*, the status only a
+# BLEED shipped first (LQ); BURN and BREAK joined at LT (`FAMILIES` below). BLEED — the word and its forms (*bleeds*, *bleeding*, *bleedout*, *bled*) and *Blood Loss*, the status only a
 # bleedout lays (so Pale Prey, whose text names Blood Loss and not Bleed, carries the family's red too — LQ's call). The next
 # family is the designer's to name; a family is one row of `FAMILIES`.
 #
@@ -26,6 +26,20 @@ const FAMILIES := {
 	"bleed": {
 		"color": Color(0.85, 0.3, 0.3),
 		"patterns": ["bleed(?:s|ing|outs?)?", "bled", "blood loss"],
+	},
+	# BATCH LT — BURN (design/draft-and-builds.md §4): the word and its forms, in the Burn chip's orange (`STATUS_INFO`,
+	# the colour its float text already wears). *Burn the Mage's own life* (Phoenix Rebirth) is drawn too: the one use of
+	# the word in a card's text that is not the status (`docs/reports/LT.md`).
+	"burn": {
+		"color": Color(1.0, 0.55, 0.2),
+		"patterns": ["burn(?:s|ing|ed)?"],
+	},
+	# BATCH LT — BREAK: the word, *Broken*, *Breaking* and the BREAKER mark, in the Broken chip's violet (the colour of the
+	# Break float and the meter's start). NOT *breaks*: five of its seven uses in a card's text are a shield or a hold that
+	# breaks (Divine Shield, Mantle, Shatter, Divine Presence, Last Howl), not the meter.
+	"break": {
+		"color": Color(0.8, 0.4, 1.0),
+		"patterns": ["break(?:ing|ers?)?", "broken"],
 	},
 }
 

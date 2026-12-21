@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread)</b></p>
+<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1028,13 +1028,27 @@ conjunction, and a hero's bleedout lays none.</li>
 <li><b>Keywords: the tip is the word, not a sentence.</b> Some words in ability and rune text are <b>keywords</b>,
 drawn bold in their family's colour wherever a card's or a rune's own text is shown: the picks screen's tiles and its detail
 box, the hero window's tiles and hovers, the bench step, the map's rune slot, crest door and swap chooser, the Peddler, the kit
-preview, the Blacksmith, the class choice, the hero sheet, the fight's ability box and an engine chip's hover. <b>One family so
-far: Bleed</b> &mdash; the word, its forms (bleeds, bleeding, bleedout, bled) and Blood Loss &mdash; in <b>red</b>, the colour
-Bleed's meter floats in. A card that builds Bleed and a rune that feeds on it carry the same red word, and no card or tile names who
+preview, the Blacksmith, the class choice, the hero sheet, the fight's ability box and an engine chip's hover. <b>Three families</b>: <b>Bleed</b> &mdash; the word, its
+forms (bleeds, bleeding, bleedout, bled) and Blood Loss &mdash; in <b>red</b>, the colour Bleed's meter floats in; <b>Burn</b>
+&mdash; the word and burns, burning, burned &mdash; in <b>orange</b>, the Burn chip's colour; and <b>Break</b> &mdash; the word,
+Broken, Breaking and the Breaker mark &mdash; in <b>violet</b>, the Broken chip's colour (not <i>breaks</i>, which in most cards
+is a shield or a hold breaking). Phoenix Rebirth's <i>Burn the Mage's own life</i> is drawn orange too. A card that builds Bleed and a rune that feeds on it carry the same red word, and no card or tile names who
 answers it: a build is the words its heroes' cards and runes share. The words themselves are never changed; a tile cut
 short of the word shows it in full on its hover. Three cards that build Bleed say no word of it in their own text &mdash;
 Summon Companion, Call the Wilds and Call of the Wild &mdash; and carry no red word until the designer words them. The
 glossary's <b>Keywords</b> entry says what a keyword is.</li>
+<li><b>Burn is a shared mechanic too.</b> <b>A card whose own cast lays Burn on an enemy builds it</b>: Fireball, Flamewave,
+Immolate (whoever strikes the Mage), Firestorm, Detonation (on a Perfect), Ember Debt, Stoke, Smoulder, Cinderfall, Firedraw and
+Pyre Wake (Mage), and Choking Smoke (Hunter). <b>The Rune of the Pyromancer (core) builds it</b>: its Flamewave lays Burn, and its
+Overburn refunds Mana for Burn its holder consumes, whoever lit it. <b>A card whose effect reads a Burn already on an enemy feeds
+on it</b>: Cinderfall, Firedraw, Pyre Wake, Funeral Pyre, Wildfire, Backdraft, Pyroblast, Detonation, Flamewave, Stoke, Slow
+Burn and Emberkeep (all Mage). No Warrior or Cleric card builds or feeds on Burn.</li>
+<li><b>Break is everyone's.</b> Every attack carries Break, so nothing that feeds on Break waits on a builder. <b>A card is
+marked Breaker</b> when the Break one cast lays &mdash; its card's Break figure times its hits &mdash; is more than that of at
+least three quarters of its class's cards that lay any: Execute, War Stomp, Shatterpoint and Shield Slam (Warrior); Firestorm,
+Razor Ice, Pyroblast, Detonation, Arcane Explosion and Arcane Barrage (Mage); Chastise and Breaking Darkness (Cleric); Shrapnel
+Charge, Triple Shot, Aimed Volley, Explosive Shot and Powershot (Hunter). The mark is on the picks screen's tile, at the right of
+its tag line, and on the card's block in every hover that shows the block.</li>
 <li><b>Burn:</b> 6% of the applier's Attack (snapshotted when it lands; ≈6 at 100 Atk) at
 the start of the afflicted unit's turn; ticks never crit.
 <b>Burn counts as fire damage</b> — fire resists reduce the tick and fire
@@ -1705,9 +1719,10 @@ or offered in a cache without its label. <b>A rune that still does part of its j
 engine is offered</b>: Glass Prison still freezes a second body, and the runes that read a card or
 nothing at all are offered to every hero of their class. <b>A rune that reads a status or a stance is
 the rune of the engine that lays it</b>, and is offered, and pays, only while that engine rune is
-equipped &mdash; however much of the status a drafted card lays: Long Fuse (Burn) the Rune of the
-Pyromancer's, Killing Cold and Deep Cold (Chilled) the Rune of the Cryomancer (core)'s and Mirror Guard (the Defensive
-guard) the Rune of the Swordmaster (core)'s. No class kit lays any of them.
+equipped &mdash; however much of the status a drafted card lays: Killing Cold and Deep Cold (Chilled) the Rune of the
+Cryomancer (core)'s and Mirror Guard (the Defensive guard) the Rune of the Swordmaster (core)'s. No class kit lays any of them.
+<b>Long Fuse (Burn) is not one of them</b>: Burn is a shared mechanic, so Long Fuse waits on someone here building Burn
+(&sect;4.5), not on the Rune of the Pyromancer (core).
 <b>Long Poison is not one of them</b>: Snare Trap, in every Hunter's kit, lays the Poison it reads when its
 snare springs, so every Hunter is offered it and it stops his snare's Poison from running out. <b>Bared Plate is the Rune of the
 Warden's</b> the same way: it trades Block for Break damage, and only Heavy Plating gives a Warrior Block to
@@ -1739,7 +1754,9 @@ Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunte
 <li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
 Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
 is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
-(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>The builder need not be the wearer</b>: a Cleric's Red
+(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
+clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
+rune that feeds on Break is never held back</b>, because every hero builds Break; none is in the table today. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
 a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. No tile names who here answers
 it: the red word is the tip.</li>
@@ -3306,13 +3323,14 @@ now owned, tops the triple back to three through the same <code>eligible_ids</co
 uses, and <b>writes the repair back</b> so it happens once rather than on every screen open. It
 is <b>not a reroll</b> — a triple with nothing wrong with it is returned untouched.
 <br><b>AND A RUNE THAT READS AN ENGINE IS OFFERED ONLY WHILE THAT ENGINE IS EQUIPPED (&sect;6.0).</b>
-Forty-one of the eighty-five are in that table &mdash; every Ruin, Focus and Resonance rune, the Mercy
+Forty of the eighty-five are in that table &mdash; every Ruin, Focus and Resonance rune, the Mercy
 and Faith runes and the one that adds to Divine Shield, both Heavy Plating runes and Bared Plate, both
 stance-number runes and Mirror Guard, two of the Pack Bond runes, two of the Trapper runes, both Overburn
-runes and Long Fuse, the Glacial Hold rune and the Cryomancer's Killing Cold and Deep Cold, and the Blood Frenzy rune
-&mdash; the last five because what each reads is its engine's: Burn, Chill, the Defensive guard and the Block Bared
+runes, the Glacial Hold rune and the Cryomancer's Killing Cold and Deep Cold, and the Blood Frenzy rune
+&mdash; the last four because what each reads is its engine's: Chill, the Defensive guard and the Block Bared
 Plate trades away. <b>The Berserker's Slaughterhouse is not in it</b>: a bleedout is a shared mechanic, so it waits on
-someone here building Bleed, as Red Sacrament, Seared Veins and Pale Prey do. <b>Long Poison is not in it</b>: the Poison it reads is Snare
+someone here building Bleed, as Red Sacrament, Seared Veins and Pale Prey do. <b>Long Fuse is not in it</b>: Burn is a shared
+mechanic, so it waits on someone here building Burn. <b>Long Poison is not in it</b>: the Poison it reads is Snare
 Trap's, and every Hunter holds Snare Trap. <b>The roll asks first</b>, so none of them reaches the
 Peddler's row, a cache, a bargain or an event verb for a hero who has unequipped its engine;
 <b>the answer asks again</b>, so a queued cache hands none of them over either &mdash; it keeps them

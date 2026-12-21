@@ -877,9 +877,10 @@ func _spawn_units() -> void:
 	_apply_battle_modifier()
 	# feat/fight-modifiers — what the events laid on this fight, stamped beside the bargain's.
 	_apply_fight_mods()
-	_stamp_fk_enemy_runes()
-	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`).
+	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`) —
+	# read before the stamp below since LT, because Long Fuse's stamp asks it.
 	_mech_builds = _fight_builds()
+	_stamp_fk_enemy_runes()
 	# Batch AS §0: the opening roll seeds off EFFECTIVE speed, not the raw
 	# stat. Every reschedule site in this file has always divided by
 	# effective_speed() — so Chilled, Slowed and Quick Draw have always bent

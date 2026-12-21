@@ -2629,6 +2629,9 @@ static func computed_block(ab: Ability, attack: int = 0,
 		else:
 			lines.append("Damage: %d%% of Attack%s (%s)%s" % [ab.damage,
 				hits, ab.dmg_type.capitalize(), bd])
+	# BATCH LT — THE BREAKER MARK, under the damage line whose *BD* it is about (`is_breaker`); the word is Break's keyword.
+	if is_breaker(ab.display_name):
+		lines.append(BREAKER_MARK)
 	if ab.heal > 0:
 		lines.append("Heals: %d" % ab.heal)
 	# NO COST LINE ON A FREE ABILITY rather than a "Costs nothing" line: the
@@ -2776,7 +2779,26 @@ static func conjunction_lines(ab: Ability) -> PackedStringArray:
 # **LQ (14 December, the designer's *we dont want to spell it out so plainly*) TOOK LP's WORDS OFF THE SCREENS**: no card says
 # *Builds* or *Feeds on* and no tile names who answers it; the word itself — Bleed, its forms, Blood Loss — is drawn bold and red
 # wherever a card's or a rune's own text is shown (`scripts/keywords.gd`). These tables are the gate's, not the screens'.
-const MECHANICS := {"bleed": "Bleed"}
+#
+# ══ BATCH LT — BURN AND BREAK JOIN (design/draft-and-builds.md §4, the designer's, 20 and 21 December) ══════════════════
+#
+# **BURN is the second family on the same machinery.** A card BUILDS Burn when its own cast lays Burn on an enemy that lacked
+# it — `conj_feeds(ab).has("burn")`, which `check_kv` §2's driven census of the corpus holds exact (Burn is a conjunction
+# half, so that census already casts every card for it: clean boards, primed boards, strike-backs on riders); `check_lt` §1
+# holds this table's Burn builders equal to that answer. **A card FEEDS ON Burn when what it does reads a Burn already on an
+# enemy** — its arm reads a foe's Burn before it lays any (Cinderfall, Firedraw, Pyre Wake, Funeral Pyre, Wildfire,
+# Backdraft), its strike reads one (Pyroblast's bonus, Detonation's consumption, Flamewave's and Stoke's lengthening of a Burn
+# already lit), or a status it lays reads every Burn on the board (Slow Burn holds its clock, Emberkeep doubles its arrival); `check_lt` §1 holds the arms and the two read sites. **The Pyromancer core is Burn's ENGINE**
+# (the designer: *the Mage stays Burn's engine*): its opening Flamewave lays Burn and its Overburn refunds Mana for Burn its
+# holder consumes, whoever lit it, so a hero holding it builds Burn with no card drafted (`MECHANIC_ENGINES`). The Hunter's
+# Choking Smoke is today's one builder outside the Mage; the Hunter's and the Cleric's new feeders are content, authored with
+# the designer one at a time.
+#
+# **BREAK is a family too, and the one that is never gated** (the designer, 21 December: *every attack carries pressure*):
+# `MECHANIC_ALWAYS` names it, so a rune that feeds on it is offerable whatever the party seats (`Runes.mechanic_ok`). No rune
+# feeds on it through `Runes.MECHANIC_READ` today. What marks a hero as good at it is the BREAKER mark (`is_breaker`, below).
+const MECHANICS := {"bleed": "Bleed", "burn": "Burn", "break": "Break"}
+const MECHANIC_ALWAYS := ["break"]
 const MECHANIC_CARDS := {
 	"Hack and Slash": {"builds": ["bleed"]}, "Rampage": {"builds": ["bleed"]}, "Wildstrikes": {"builds": ["bleed"]},
 	"Gut Rip": {"builds": ["bleed"], "feeds": ["bleed"]},
@@ -2784,9 +2806,89 @@ const MECHANIC_CARDS := {
 	"Summon Companion": {"builds": ["bleed"], "via": "Canis"},
 	"Call the Wilds": {"builds": ["bleed"]}, "Call of the Wild": {"builds": ["bleed"]},
 	"Battle Shout": {"feeds": ["bleed"]}, "Blood Debt": {"feeds": ["bleed"]},
+	# BATCH LT — BURN: the builders as `check_kv` §2's census finds them, the feeders as `check_lt` §1's read sites find them.
+	"Fireball": {"builds": ["burn"]}, "Immolate": {"builds": ["burn"]}, "Firestorm": {"builds": ["burn"]},
+	"Ember Debt": {"builds": ["burn"]}, "Smoulder": {"builds": ["burn"]}, "Choking Smoke": {"builds": ["burn"]},
+	"Flamewave": {"builds": ["burn"], "feeds": ["burn"]}, "Stoke": {"builds": ["burn"], "feeds": ["burn"]},
+	"Detonation": {"builds": ["burn"], "feeds": ["burn"]},
+	"Cinderfall": {"builds": ["burn"], "feeds": ["burn"]}, "Firedraw": {"builds": ["burn"], "feeds": ["burn"]},
+	"Pyre Wake": {"builds": ["burn"], "feeds": ["burn"]},
+	"Funeral Pyre": {"feeds": ["burn"]}, "Wildfire": {"feeds": ["burn"]}, "Backdraft": {"feeds": ["burn"]},
+	"Pyroblast": {"feeds": ["burn"]}, "Slow Burn": {"feeds": ["burn"]}, "Emberkeep": {"feeds": ["burn"]},
 }
-# The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`).
-const MECHANIC_ENGINES := {"volley": ["bleed"]}
+# The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`); the Pyromancer's
+# Overburn builds Burn (BATCH LT: its opening Flamewave lays it, and its refund turns what its holder consumes into Mana).
+const MECHANIC_ENGINES := {"volley": ["bleed"], "overburn": ["burn"]}
+
+
+# ══ BATCH LT — THE BREAKER MARK: WHO IS GOOD AT BREAK ═══════════════════════════════════════════════════════════════════
+#
+# **A card is a BREAKER when the Break one cast lays — its card's Break figure (`pressure`, the *BD* the card shows) times the
+# hits it strikes (`multi_hits` or `random_hits`, one when it has neither) — is MORE than that of at least three quarters of
+# its class's cards that lay any** (`BREAKER_SHARE`): the top quarter of the class, ties never splitting it, so a class with
+# many cards at one figure marks none of them by accident. A card's class is where it is authored (`card_class`). The
+# threshold is the batch's (the brief asked for one and for it to be listed: `docs/reports/LT.md`); the figure is the
+# designer's to move. **What it does not read**: a talent or rune that adds Break (Pressure Point, Broken Will), a stance's
+# split (Lunge), Overpressure — the card's own figures only, which is what the card shows.
+const BREAKER_SHARE := 0.75
+const BREAKER_MARK := "Breaker"
+
+static var _card_class := {}
+static var _breakers := {}
+
+
+# The class a card is authored for — its kit, class kit, class shelf, or a lineage's shelf, pool, enablers and opening — or "".
+static func card_class(display_name: String) -> String:
+	if _card_class.is_empty():
+		for ck in ["warrior", "mage", "cleric", "hunter"]:
+			var names: Array = draft_pool(ck) + class_kit_names(ck)
+			for sp in SPEC_IDS[ck]:
+				names += spec_pool(sp) + core_enablers(sp)
+				for a in spec_abilities(sp):
+					if a != null:
+						names.append(a.display_name)
+			for kab in kit(ck):
+				names.append(kab.display_name)
+			for nm in names:
+				if not _card_class.has(String(nm)):
+					_card_class[String(nm)] = ck
+	return String(_card_class.get(display_name, ""))
+
+
+# The Break one cast of `ab` lays, by its card's own figures.
+static func cast_break(ab: Ability) -> int:
+	if ab == null:
+		return 0
+	return ab.pressure * maxi(1, maxi(ab.multi_hits, ab.random_hits))
+
+
+# Every Breaker, by name — THE ONE ANSWER the card, its hover and `check_lt` §5 read.
+static func breakers() -> Array:
+	if _breakers.is_empty():
+		var by_class := {}
+		for ab in ability_corpus():
+			var ck := card_class(ab.display_name)
+			var b := cast_break(ab)
+			if ck == "" or b <= 0:
+				continue
+			if not by_class.has(ck):
+				by_class[ck] = []
+			(by_class[ck] as Array).append([ab.display_name, b])
+		for ck2 in by_class:
+			var rows: Array = by_class[ck2]
+			for r in rows:
+				var below := 0
+				for o in rows:
+					if int(o[1]) < int(r[1]):
+						below += 1
+				if below >= ceili(BREAKER_SHARE * rows.size()):
+					_breakers[String(r[0])] = ck2
+	return _breakers.keys()
+
+
+static func is_breaker(display_name: String) -> bool:
+	breakers()
+	return _breakers.has(display_name)
 
 
 # The mechanics card `card_name` builds / feeds on — THE ONE ANSWER each, so the party's builders and the gate cannot

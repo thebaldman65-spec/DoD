@@ -1155,7 +1155,7 @@ static func is_refused(entry: Dictionary) -> bool:
 # is the accepted cost. **HF §6 TOOK LONG POISON BACK OUT**: HC's census missed that
 # Snare Trap — every Hunter's kit card — lays the very Poison it reads when its
 # snare springs, so the row withheld a rune every Hunter could use. Six rows stood;
-# **LP §4 took Slaughterhouse to Bleed's gate** (`MECHANIC_READ`, below), and five stand.
+# **LP §4 took Slaughterhouse to Bleed's gate** (`MECHANIC_READ`, below), and **LT took Long Fuse to Burn's**; four stand.
 #
 # **AND EACH READ SITE ASKS THE SAME ENGINE, SO A ROW HERE IS TRUE AT THE SEAT AS
 # WELL AS AT THE OFFER.** A row sits out with its engine gone (`sits_out`, GX), and
@@ -1263,8 +1263,8 @@ const ENGINE_READ := {
 	"second_barb": {"engine": "trapper", "why": "a second barb on the counter-hit; the barb is the engine's"},
 	"thin_blood": {"engine": "trapper", "why": "a barb on every strike; its price (poison stops biting) reads no engine"},
 	# ── BATCH HE §1 — RULED, NOT DERIVED: the header's last three paragraphs. ──
-	"long_fuse": {"engine": "overburn", "ruled": "HE §1",
-		"why": "holds Burn's clock; Burn is the Pyromancer's, laid by his engine's Flamewave, and the stamp asks the engine"},
+	# BATCH LT — LONG FUSE's RULED ROW IS GONE (Slaughterhouse's way at LP): Burn is a shared mechanic since LT, and the rune
+	# holds the clock of every enemy's Burn whoever lit it, so it is gated on someone here building Burn (`MECHANIC_READ`).
 	"killing_cold_fk": {"engine": "permafrost", "ruled": "HE §1",
 		"why": "bills an enemy at maximum Chill; Chilled is the Cryomancer's, laid by his engine's Razor Ice, and the bill asks the engine"},
 	"deep_cold": {"engine": "permafrost", "ruled": "HE §1",
@@ -1441,6 +1441,8 @@ const MECHANIC_READ := {
 	"red_sacrament": {"mechanic": "bleed", "why": "a bleedout mends every hero"},
 	"seared_veins": {"mechanic": "bleed", "why": "the Mage's Burn reads the body's Bleed meter"},
 	"pale_prey": {"mechanic": "bleed", "why": "the crit reads Blood Loss, which only a bleedout lays"},
+	# BATCH LT — BURN's one payoff rune today: it stops every enemy's Burn counting down, whoever lit it.
+	"long_fuse": {"mechanic": "burn", "why": "holds the clock of every Burn on the enemies, whoever lit it"},
 }
 
 
@@ -1450,9 +1452,10 @@ static func mechanic_read(id: String) -> String:
 
 
 # Whether rune `id` may be offered, or pays, where `builds` is what someone here builds: a rune that feeds on nothing always.
+# BATCH LT — a mechanic in `Classes.MECHANIC_ALWAYS` (Break: every attack builds it) never withholds its rune.
 static func mechanic_ok(id: String, builds: Array) -> bool:
 	var m := mechanic_read(id)
-	return m == "" or builds.has(m)
+	return m == "" or builds.has(m) or Classes.MECHANIC_ALWAYS.has(m)
 
 
 # The mechanics core rune `id` builds — its engine's (`Classes.MECHANIC_ENGINES`: Volley's Bleed) — or [].
@@ -1479,13 +1482,20 @@ static func locked_by_mechanic(member: Dictionary, held: Array, builds: Array) -
 
 
 # The mechanics, by name, that the runes `ids` wait on — "Bleed".
+# BATCH LT — in `Classes.MECHANICS`' order (Bleed, Burn, Break), whatever order the runes come in.
 static func mechanics_waited_on(ids: Array) -> String:
-	var names: Array = []
+	var waited: Array = []
 	for id in ids:
 		var m := mechanic_read(String(id))
-		var nm := String(Classes.MECHANICS.get(m, m))
-		if m != "" and not names.has(nm):
-			names.append(nm)
+		if m != "" and not waited.has(m):
+			waited.append(m)
+	var names: Array = []
+	for m2 in Classes.MECHANICS:
+		if waited.has(m2):
+			names.append(String(Classes.MECHANICS[m2]))
+	for m3 in waited:
+		if not Classes.MECHANICS.has(m3):
+			names.append(String(m3))
 	return " or ".join(names)
 
 

@@ -136,7 +136,7 @@ const ROWS := {
 	# **BATCH HF §6 TOOK LONG POISON BACK OUT** (the designer): Snare Trap, in
 	# every Hunter's kit, lays the very Poison it reads when the snare springs, so
 	# it is `STATUS` in the groups below and its read site asks no engine.
-	"long_fuse": "overburn", "killing_cold_fk": "permafrost", "deep_cold": "permafrost",
+	"killing_cold_fk": "permafrost", "deep_cold": "permafrost",
 	"mirror_guard": "seasoned",
 	"bared_plate": "heavy_plating",
 	# BATCH LP §4 — THE SLAUGHTERHOUSE LEFT BLOOD FRENZY's ROW FOR THE `MECHANIC` GROUP (HE §1 overturned in part): it is
@@ -246,6 +246,8 @@ const GROUPS := {
 	"red_sacrament": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
 	"seared_veins": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
 	"pale_prey": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
+	# BATCH LT — LONG FUSE LEFT OVERBURN's ROW FOR THIS GROUP: Burn is a shared mechanic, and `check_lt` §3 is its arm.
+	"long_fuse": ["MECHANIC", "Burn, built by a card or a core rune someone here has equipped (Overburn's row until LT)"],
 }
 
 # The cards a drive casts beyond the one `requires_ability` names, seated drafted
@@ -937,6 +939,8 @@ func _s1_every_rune_driven() -> void:
 	var mech := 0
 	var hf_src := preload("res://battle_source.gd").get_file_as_string("res://check_hf.gd")
 	var lp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lp.gd"))
+	# BATCH LT — Burn's mechanic rune (Long Fuse) is driven by `check_lt` §3, worn with a Burn builder here and without.
+	var lt_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lt.gd"))
 	var ho_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_ho.gd"))
 	var hp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_hp.gd"))
 	for id in _ordinary():
@@ -972,8 +976,12 @@ func _s1_every_rune_driven() -> void:
 		# BATCH LP §4 — A `MECHANIC` RUNE IS GATED ON A BUILDER SOMEONE HERE HAS EQUIPPED, NOT ON ITS WEARER's ENGINE, SO THE
 		# FOUR ARMS BELOW HAVE NOTHING TO HOLD: `check_lp` §6 DRIVES IT WORN WITH A BUILDER SEATED AND WITHOUT (the group's comment).
 		if String(GROUPS.get(id, [""])[0]) == "MECHANIC":
-			ok(lp_src.contains('"%s"' % id) and lp_src.contains("const FEEDER_RUNES := [") and lp_src.contains("func _s6_runes("),
-				"§1: %s feeds on a shared mechanic and `check_lp` §6 does not drive it — a MECHANIC rune nobody drives" % id)
+			var by_lp: bool = Runes.mechanic_read(String(id)) == "bleed" and lp_src.contains('"%s"' % id) \
+				and lp_src.contains("const FEEDER_RUNES := [") and lp_src.contains("func _s6_runes(")
+			var by_lt: bool = Runes.mechanic_read(String(id)) == "burn" and lt_src.contains('_rune("%s")' % id) \
+				and lt_src.contains("func _s3_long_fuse(")
+			ok(by_lp or by_lt,
+				"§1: %s feeds on a shared mechanic and neither `check_lp` §6 nor `check_lt` §3 drives it — a MECHANIC rune nobody drives" % id)
 			mech += 1
 			continue
 		var ew: Dictionary = await _arm(id, true, true)
