@@ -150,13 +150,13 @@ const POOL := {
 	# THE OSSUARY DESCENT's first bottom-chamber reward (design: DoD/design/event-designs.md, Event 4). Never unlocked by a
 	# boss, never drafted, never drawn by an event's random grant and never shelved (`is_unique`): the Sleeper's Hall hands
 	# it over by id (`relic_grant {id}`), outside the run's three relic slots. Two hooks, both every hero's:
-	#   party_wound_dmg  battle spawn  every hero's damage dealt (+frac, via dmg_bonus), times the Lasting Wounds the party
+	#   wound_tithe_dmg  battle spawn  every hero's damage dealt (+frac, via dmg_bonus), times the Lasting Wounds the heroes
 	#                                  carries when the fight opens (`Run.party_wound_count`)
 	#   bars_treatment   the one check every wound treatment asks (`Run.treat_barred`): while a relic carrying it is held,
 	#                                  no wound can be treated, and every treatment says so, naming the relic
 	"silt_crown": {"name": "The Silt Crown", "tier": "rare", "unique": "The Ossuary Descent",
-		"desc": "The Tithe of Silt: every Lasting Wound in the party\ngives every hero +{=@hooks.party_wound_dmg*100}% damage. No wound\ncan be treated while it is held.",
-		"hooks": {"party_wound_dmg": 0.06, "bars_treatment": 1}},
+		"desc": "The Tithe of Silt: every Lasting Wound the heroes\ncarry gives every hero +{=@hooks.wound_tithe_dmg*100}% damage. No wound\ncan be treated while it is held.",
+		"hooks": {"wound_tithe_dmg": 0.06, "bars_treatment": 1}},
 }
 
 static var unlocked: Array = []

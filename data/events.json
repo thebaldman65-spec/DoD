@@ -5463,8 +5463,8 @@
                         "outcome": "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is a tithe paid to it."
                     },
                     {
-                        "label": "A rune from beyond the party's classes: one of three",
-                        "requires": {"runes_beyond_party": true},
+                        "label": "A rune of a class no hero belongs to: one of three",
+                        "requires": {"runes_beyond_heroes": true},
                         "effects": [{"effect": "rune_pick", "classes": "absent"}],
                         "outcome": "Three stones lie in the silt, carved in a hand none of you know."
                     },

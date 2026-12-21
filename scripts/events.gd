@@ -116,7 +116,7 @@
 #   rune_pick {classes: "absent"}  the pick of three drawn from the runes of the classes no hero belongs to
 #                             (`Run.absent_class_rune_ids`).
 #   target "last"             the last living hero in the line-up.
-#   Conditions: runes_beyond_party true (a rune is written for a class not in the party) · treat_barred true|false (the
+#   Conditions: runes_beyond_heroes true (a rune is written for a class not in the party) · treat_barred true|false (the
 #   one check bars treatment, or not: the Caravan's clear-ice kit says so); `wounded` greys with the one check's sentence.
 class_name Events
 
@@ -354,7 +354,7 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 	if req.has("treat_barred") and bool(req["treat_barred"]) != (String(run.treat_barred()) != ""):
 		return String(req.get("reason", "A wound can be treated." if bool(req["treat_barred"]) else String(run.treat_barred())))
 	# feat/event-ossuary — a rune written for a class no hero belongs to (the Sleeper's Hall's out-of-class pick).
-	if req.has("runes_beyond_party") and bool(req["runes_beyond_party"]) \
+	if req.has("runes_beyond_heroes") and bool(req["runes_beyond_heroes"]) \
 			and (run.absent_class_rune_ids() as Array).is_empty():
 		return String(req.get("reason", "Every class is among the heroes: no rune lies outside them."))
 	if req.has("class_present"):

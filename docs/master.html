@@ -384,7 +384,7 @@ other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as 
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
-<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_party</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>23 events</b>
+<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>23 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -420,7 +420,7 @@ one crew down, and it sits out the lot being sold; with the <b>Arbiter</b> core 
 nothing here: a bid is the heroes' own figure.</p>
 <p><b>The Ossuary Descent</b> (the Drowned Barrow only): a flooded crypt. Each descent deals <b>3 or 4 rooms</b> (even odds) from
 nine, none twice, then ends at the bottom chamber. <b>Every step down adds 3 Decay</b> (a road step adds 2); between rooms the
-party may <b>climb out</b> and keep what it found. Each room shows a clue, vague by default and sharper when the named class or core
+heroes may <b>climb out</b> and keep what they found. Each room shows a clue, vague by default and sharper when the named class or core
 rune is among the heroes. <b>The Sunken Reliquary</b>: one hero the player sends dives (20% of maximum health), or the chamber is
 drained (+3 Decay), for 90 gold or a consumable (the Cleric reads it). <b>The Weeping Font</b>: heals one lasting wound for +8 Decay,
 the cost shown only to the <b>Leech</b> core. <b>The Ossuary Wall</b>: 60 gold and a Health Potion, safely with the
@@ -433,8 +433,8 @@ on a win: <b>the Drowned Thane</b> (its hoard, 90 gold and a consumable; the Occ
 Carrion Pack, 30 gold; the <b>Pyromancer</b> core drives it off and passes free; backing away climbs out; the <b>Beastmaster</b>
 core reads it) and <b>the Still Pool</b>, which reads as treasure: wading in starts a fight against a Fen Lurker that acts first;
 the <b>Sharpshooter</b> core sees it, and the heroes may avoid it or strike first (they act first), for 90 gold. <b>The Sleeper's
-Hall</b>, at the bottom, offers one of three: <b>the Silt Crown</b> (a unique relic, &sect;3e), <b>a rune from a class not in the
-party</b>, one of three (greyed while every class is among the heroes, which every party is), or <b>every lasting wound healed and
+Hall</b>, at the bottom, offers one of three: <b>the Silt Crown</b> (a unique relic, &sect;3e), <b>a rune of a class no hero
+belongs to</b>, one of three (greyed while every class is among the heroes, which the draft always makes so), or <b>every lasting wound healed and
 the Decay pushed back 15</b>.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
@@ -567,7 +567,7 @@ new tint at each mark passed, a notch at each of its three marks with the mark's
 Each wound weakens one thing until it is treated: a <b>Deep Gash</b> the hero's maximum health, a <b>Broken Hand</b> the hero's Attack (the figure most of the hero's blows are reckoned from), a <b>Lame Leg</b> the hero's Speed (every turn comes later) and a <b>Concussion</b> the hero's own bar &mdash; a Mana hero opens a fight with less because the bar holds less, and a Warrior's Rage tops out lower; the Sharpshooter's Focus is untouched. The same wound can be drawn again and counts again: two Lame Legs are twice the cut. A hero raised inside the fight (a Revive Potion, Resurrection, Rise Again) or kept from falling (Rite of Return) is standing when it is won and takes none; a hero who falls carrying the limit already takes no more, and still gets back up at the floor (&sect;3c). Companions take none.</p>
 <p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. The Weeping Font in the Ossuary Descent heals one for +8 Decay, and a field kit in the Ice-Locked Caravan treats one. A hero's wounds ride that hero's entry in the run save.</p>
 <p><b>The Silt Crown</b> (the Tithe of Silt), from the bottom of the Ossuary Descent and nowhere else: while it is held, every lasting
-wound in the party gives every hero <b>+6% damage</b> (counted as each fight opens), and <b>no wound can be treated</b>. Every
+wound the heroes carry gives every hero <b>+6% damage</b> (counted as each fight opens), and <b>no wound can be treated</b>. Every
 treatment asks one check first: the Peddler's Treat a Wound reads <i>barred by The Silt Crown</i>; the Old Spring's, the
 Deserter's Stash's, the Cairn's and the Weeping Font's choices are drawn greyed with <i>Unavailable: The Silt Crown is held: no
 wound can be treated.</i> under them; the Caravan's field kit says it is no use; a zone boss's fall treats nothing and its card

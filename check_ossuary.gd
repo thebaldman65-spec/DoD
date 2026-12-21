@@ -245,7 +245,7 @@ func _s1_authored() -> void:
 		and is_equal_approx(float(_fx(listen["effects"], "fight_mod")["amount"]), 0.25), "§1: the Choir is not the Malice 25% full")
 	ok(int(_fx(_choice("room_%d" % LARDER, "Take the Revive Potion: +")["effects"], "decay")["amount"]) == 8, "§1: the Witch is not +8 Decay")
 	ok(int(_fx(_choice("hall", "Every Lasting Wound")["effects"], "decay")["amount"]) == -15, "§1: the Hall does not push the Decay back 15")
-	ok(is_equal_approx(float(Relics.POOL["silt_crown"]["hooks"]["party_wound_dmg"]), 0.06)
+	ok(is_equal_approx(float(Relics.POOL["silt_crown"]["hooks"]["wound_tithe_dmg"]), 0.06)
 		and Relics.desc_of("silt_crown").contains("+6% damage"), "§1: the Crown is not +6% a wound")
 
 
@@ -476,10 +476,10 @@ func _s6_crown() -> void:
 	_run.add_wound(_run.party[0], "gash")
 	_run.add_wound(_run.party[1], "hand")
 	_run.add_wound(_run.party[1], "leg")
-	ok(is_equal_approx(_run.relic_add("party_wound_dmg") * _run.party_wound_count(), 0.18),
+	ok(is_equal_approx(_run.relic_add("wound_tithe_dmg") * _run.party_wound_count(), 0.18),
 		"§6: three wounds do not give every hero +18%")
 	var src := FileAccess.get_file_as_string("res://scripts/battle_scene.gd")
-	ok(src.contains('Run.relic_add("party_wound_dmg") * Run.party_wound_count()'), "§6: the spawn does not read the Crown")
+	ok(src.contains('Run.relic_add("wound_tithe_dmg") * Run.party_wound_count()'), "§6: the spawn does not read the Crown")
 
 
 # ── §7 ───────────────────────────────────────────────────────────────────────
@@ -571,7 +571,7 @@ func _s8_out_of_class() -> void:
 	print("\n§8 — the out-of-class rune")
 	_std()
 	Events.session(_run, ID)
-	var rune := _choice("hall", "A rune from beyond")
+	var rune := _choice("hall", "A rune of a class")
 	ok(Events.failed_reason(_run, rune["requires"]) == "Every class is among the heroes: no rune lies outside them.",
 		"§8: with every class among the heroes the out-of-class rune does not grey and say why")
 	# A party with no Hunter (only possible by hand today): the pick is drawn from the Hunter's runes.

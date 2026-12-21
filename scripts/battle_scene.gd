@@ -507,7 +507,7 @@ func _spawn_units() -> void:
 		# feat/fight-modifiers — hero_damage lands here, in the field the strike loop reads, as the relics' does below.
 		cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) + _fm_spawn_damage(i, hero_keys)
 		# feat/event-ossuary — the Silt Crown: every hero's damage, by the wounds the whole line-up carries as the fight opens.
-		cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) + Run.relic_add("party_wound_dmg") * Run.party_wound_count()
+		cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) + Run.relic_add("wound_tithe_dmg") * Run.party_wound_count()
 		if not Run.hero_relics(i).is_empty():
 			cfg["dmg_bonus"] = cfg.get("dmg_bonus", 0.0) \
 				+ Run.hero_relic_add(i, "hero_attack_mult")

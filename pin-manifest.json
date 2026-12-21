@@ -13782,7 +13782,7 @@
    "s": "check_ossuary.gd",
    "fn": "_s6_crown",
    "h": "scripts/battle_scene.gd",
-   "n": "Run.relic_add(\"party_wound_dmg\") * Run.party_wound_count()",
+   "n": "Run.relic_add(\"wound_tithe_dmg\") * Run.party_wound_count()",
    "p": "+",
    "r": "unresolved",
    "k": "literal",
