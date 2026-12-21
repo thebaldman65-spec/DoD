@@ -121,6 +121,7 @@ const HERO_SIDE_FUNCS := {
 	"_psychotic_support": "ENEMY — a maddened support's pick",
 	"_conj_maker_tick": "WALK — a Rupture's, a Marrowfire's or a Foxglove's maker's turn: every body wearing one he made (JZ §1, KX, KY)",
 	"_apply_fight_mods": "WALK — feat/fight-modifiers: every unit standing at the opening, the first round a hidden hero waits out",
+	"_rw_pin_intents": "ENEMY — feat/event-ridge-watch: a scouted opening move keeps its target, or takes the weakest hero it may aim at",
 }
 
 # §6 — A BATCH NAMED AS ONE, AND WHAT THE GAME WAS. Every letter, not the letters so far: `[A-I]` went blind at JA, the first J code.
