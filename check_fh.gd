@@ -618,7 +618,9 @@ func _leave(s: Node, nm: String) -> String:
 		"Offer":
 			return _take_a_bargain(s)
 		"Event":
-			var choice := _press(s, [""])   # the first ENABLED choice
+			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
+			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
+			var choice := _press(s, ["Leave the market", ""])   # the first ENABLED choice
 			if choice == "":
 				return ""
 			_bump("event choices")

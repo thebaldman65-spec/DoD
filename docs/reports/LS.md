@@ -94,6 +94,20 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
   unsorted; sorted (a core he does not hold is passed over), `check_is` re-run green. `check_ho` 180 → 185 (§1h); `check_gq`
   and `check_lo` unmoved, re-pointed to assert the note is gone. No full run: the designer asked for the quick tier.
 
+## §6 — THE REBASE ONTO CLASS-MERGE (after fight modifiers, mini-games, the Ice-Locked Caravan, the Ash Market)
+
+- Code merged without conflict; the documents kept both sides (LS's entries newest). The new screens name heroes through
+  `Run.nameplate`, so the duel, the mini-games and the market say "Class · Core" with no change of their own.
+- The rebased tree's first full 3-lane run read 926 / 12. Four of the six reds were the machine, not the tree: other
+  sessions' batteries were running beside it, `check_iv`, `check_jg` and `check_jh` timed out and `check_iw` found a
+  Godot it had not started in a lane; in a private lane alone they read 105, 211, 229 (96 s) and 121, all clean.
+- Two were real. `check_jz` §2 counted three of GQ's accepted lines on the class-selection screen; LS's last commit
+  deleted the Attack note at the designer's word, which was the third, so it counts two. `check_gj`'s road pressed an
+  event's first button, and LS's re-rolled road now meets the Ash Market, whose first button is a bid nudge: the walk
+  pressed it until the step cap. It takes the market's walk-away as `check_gp` already did; `check_fh`, `check_gv` and
+  `check_hk` walk roads the same way and got the same line, though their roads do not meet the market today.
+- `check_gp` rose 454 → 477 (its road re-rolled again); the row moved.
+
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
 - **Every hero's name** reads "Class · Core": map cards, hero sheet, hero window, battle plates and turn strip, the log, the

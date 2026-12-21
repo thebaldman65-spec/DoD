@@ -1540,7 +1540,9 @@ func _road_leave(s: Node, nm: String) -> String:
 			(takes[0] as Button).emit_signal("pressed")
 			return "Take this bargain"
 		"Event":
-			var choice := Gate.press(s, [""])
+			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
+			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
+			var choice := Gate.press(s, ["Leave the market", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)

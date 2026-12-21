@@ -355,7 +355,9 @@ func _leave(s: Node, nm: String) -> String:
 					and not Gate.has_text(s, "The WARDEN of this zone"))
 			return _take_the_mildest(s)
 		"Event":
-			var choice := Gate.press(s, [""])
+			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
+			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
+			var choice := Gate.press(s, ["Leave the market", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)

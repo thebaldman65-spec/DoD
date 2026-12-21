@@ -270,7 +270,9 @@ func _s2_texts() -> void:
 	ok(body.contains("if sid == \"frozen\" and _is_held(t):") and body.contains("nm = \"Held\""),
 		"§2: the recast refusal does not name a Cryomancer's hold Held")
 	var sc := preload("res://battle_source.gd").get_file_as_string("res://scripts/spec_choice_screen.gd")
-	ok(not sc.contains("PROPOSED WORDS (GQ)") and sc.count("GQ's words, accepted as they read") == 3,
+	# Two since LS: the designer had the kit's Attack note deleted (no core moves Attack since the lineage
+	# ruling), and its line was the third of GQ's accepted lines; the other two remain.
+	ok(not sc.contains("PROPOSED WORDS (GQ)") and sc.count("GQ's words, accepted as they read") == 2,
 		"§2: the class-selection screen still marks GQ's three lines PROPOSED")
 	var kc: Ability = Classes.pool_ability("Kill Command")
 	var kd := String(kc.description) if kc != null else ""
