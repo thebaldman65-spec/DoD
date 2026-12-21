@@ -626,6 +626,10 @@ func _leave(s: Node, nm: String) -> String:
 			_bump("event choices")
 			await process_frame
 			await process_frame
+			# THE OSSUARY (feat/event-ossuary) — a choice with the `fight` effect swaps the event screen for a battle, so the
+			# screen pressed a moment ago is freed: the battle is the road's next step, not a Continue on this screen.
+			if not is_instance_valid(s) or current_scene != s:
+				return choice
 			var on := _press(s, ["Continue"])
 			return choice if on == "" else on
 		"Shop":

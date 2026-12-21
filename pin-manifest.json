@@ -2718,7 +2718,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#1461",
+   "g": "check_fh.gd#1463",
    "part": "battle_strike.gd"
   },
   {
@@ -2730,7 +2730,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_fh.gd#792",
+   "g": "check_fh.gd#794",
    "part": "battle_end.gd"
   },
   {
@@ -2742,7 +2742,7 @@
    "r": "unresolved",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#796"
+   "g": "check_fh.gd#798"
   },
   {
    "s": "check_fh.gd",
@@ -2753,7 +2753,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#796",
+   "g": "check_fh.gd#798",
    "part": "battle_end.gd"
   },
   {
@@ -2765,7 +2765,7 @@
    "r": "code",
    "k": "loop-list",
    "how": "derived",
-   "g": "check_fh.gd#796",
+   "g": "check_fh.gd#798",
    "part": "battle_end.gd"
   },
   {
