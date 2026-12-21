@@ -4,6 +4,26 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Ossuary Descent and the Silt Crown — 2026-12-20
+
+**Why the descent is pages and counters, not code.** The deal already draws values onto counters without repeats, so the 3–4
+rooms are two dealt counters, and the event's `when` list sends a step down to the room dealt at that depth. A generator writes
+the routing (38 entries), as the caravan's writes its crates. What data could not say became small verbs: a random wound, every
+wound treated, a relic by id, a rune pick from absent classes, the last hero in line.
+
+**Why one check in front of every treatment.** The design says the Crown bars every treatment and that each must show it,
+never hide it. Each treatment already had its own door (the events' `wounded` condition and `treat_wound` verb, the Peddler's
+refusal, the zone boss's fall), so each asks `Run.treat_barred` first, and the sentence names the relic. The bar is a relic hook
+(`bars_treatment`), so a later relic could carry it too.
+
+**Why a zone boss's fall is barred too.** The design says wounds cannot be treated while the Crown is held; the boss's fall is
+a treatment. It is listed for the designer's ruling.
+
+**Why the Crown sits outside the three slots.** It is the reward of a choice made at the bottom of a crypt; a run with three
+relics equipped (any late-game run) would otherwise turn it into 40 gold.
+
+**Why the out-of-class rune is greyed in every run.** The draft makes every party one hero of each of the four classes, so no
+class is ever absent. It is built as designed and says why it is closed; what it should become is the designer's call.
 ## The lineage ruling (Batch LS) — 2026-12-20
 
 **Why stats moved to the class.** The designer's ruling (`design/draft-and-builds.md`, *Lineage ruling*): heroes are to

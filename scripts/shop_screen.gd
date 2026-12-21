@@ -171,6 +171,9 @@ func _draw_screen() -> void:
 	treat.tooltip_text = "Treat one lasting wound: the oldest wound of the hero\ncarrying the most, the first in the line-up on a tie.%s" % [
 		("\n\n" + treat_why) if treat_why != "" else ""]
 	treat.disabled = treat_why != ""
+	# feat/event-ossuary — barred by a relic (the Silt Crown), the button says so on its face, naming it, not only in its hover.
+	if Run.treat_barred() != "":
+		treat.text = "Treat a Wound — barred by %s" % Run.treat_bar_name()
 	treat.set_meta("treat_a_wound", true)
 	treat.pressed.connect(_treat_a_wound)
 	add_child(treat)

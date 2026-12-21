@@ -106,6 +106,18 @@
 #   drawn by scripts/auction_panel.gd. Its page's `choices` are kept (the market's are the walk-away), so the sim's bot leaves.
 #   Verb: rune_pick {} — one hero is owed a pick of three runes, as the elite cache's (`Run.queue_rune_pick`).
 #   Conditions: core_worn [engine ids] (a hero wears one: a core rune) · class_present [class keys].
+# THE OSSUARY DESCENT (feat/event-ossuary; built from gen_event_ossuary.py) — what its rooms needed that the engine could not say:
+#   wound {target}            one Lasting Wound of a random kind on each hero the selector picks, through the one writer
+#                             (`Run.add_wound`); a hero at the limit takes none, and the line says so.
+#   treat_wound {all}         every wound of every hero the selector picks, not one. Every treatment asks the one check
+#                             first (`Run.treat_barred`: the Silt Crown) and treats nothing while it bars them, saying so;
+#                             {ignores_bar: true} is the one treatment past it (the Sleeper's Hall's third reward).
+#   relic_grant {id}          that relic, a unique one outside the three slots (the Silt Crown); without `id`, as before.
+#   rune_pick {classes: "absent"}  the pick of three drawn from the runes of the classes no hero belongs to
+#                             (`Run.absent_class_rune_ids`).
+#   target "last"             the last living hero in the line-up.
+#   Conditions: runes_beyond_party true (a rune is written for a class not in the party) · treat_barred true|false (the
+#   one check bars treatment, or not: the Caravan's clear-ice kit says so); `wounded` greys with the one check's sentence.
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -116,7 +128,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -320,6 +332,9 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 				else "Needs every hero standing when the last fight ended."
 	# BATCH LD — A TREATMENT GREYS UNTIL IT HAS A WOUND TO TREAT: the value is the choice's own target selector, so a
 	# choice that treats a hero who fell asks whether a hero who fell carries one.
+	# feat/event-ossuary — and through the one check first: while the Silt Crown is held the treatment greys, naming it.
+	if req.has("wounded") and String(run.treat_barred()) != "":
+		return String(run.treat_barred())
 	if req.has("wounded") and run.wound_to_treat(_targets(run, {"target": String(req["wounded"])})).is_empty():
 		return "Needs a hero carrying a wound." if String(req["wounded"]) != "fell" \
 			else "Needs a hero left down by the last fight who carries a wound."
@@ -335,6 +350,13 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 					worn = true
 		if not worn:
 			return String(req.get("reason", "Needs a hero wearing the %s core rune." % " or ".join(cores)))
+	# feat/event-ossuary — whether the one check bars treatment now (a text variant's own condition: the Caravan's kit).
+	if req.has("treat_barred") and bool(req["treat_barred"]) != (String(run.treat_barred()) != ""):
+		return String(req.get("reason", "A wound can be treated." if bool(req["treat_barred"]) else String(run.treat_barred())))
+	# feat/event-ossuary — a rune written for a class no hero belongs to (the Sleeper's Hall's out-of-class pick).
+	if req.has("runes_beyond_party") and bool(req["runes_beyond_party"]) \
+			and (run.absent_class_rune_ids() as Array).is_empty():
+		return String(req.get("reason", "Every class is among the heroes: no rune lies outside them."))
 	if req.has("class_present"):
 		var here_class := false
 		for member in run.get("party"):
@@ -794,13 +816,25 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			# Optional {"tier": "common"|"rare"} narrows the pool (Batch 39
 			# tiering exists exactly so events can promise rarity).
 			var active: Array = run.get("active_relics")
+			# feat/event-ossuary — a relic named by id (a unique one) joins whatever the slots hold.
+			var named := String(fx.get("id", ""))
+			if named != "":
+				if not Relics.POOL.has(named):
+					push_warning("Events: relic_grant names no relic '%s'" % named)
+					return ""
+				if active.has(named):
+					return ""
+				active.append(named)
+				if Relics.is_held(named):
+					return "RELIC: %s — handed to one hero on the map" % String(Relics.POOL[named].get("name", named))
+				return "RELIC: %s" % String(Relics.POOL[named].get("name", named))
 			if active.size() >= 3:
 				run.set("gold", int(run.get("gold")) + 40)
 				return "relic slots full — +40 gold instead"
 			var want_tier := String(fx.get("tier", ""))
 			# BATCH IK §6: a suspended relic is never granted (`Relics.is_suspended`).
 			var pool: Array = Relics.POOL.keys().filter(func(id): return not active.has(id) \
-				and not Relics.is_suspended(String(id)) \
+				and not Relics.is_suspended(String(id)) and not Relics.is_unique(String(id)) \
 				and (want_tier == "" or String(Relics.POOL[id].get("tier", "common")) == want_tier))
 			if pool.is_empty():
 				run.set("gold", int(run.get("gold")) + 40)
@@ -813,6 +847,18 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			return "RELIC: %s" % String(Relics.POOL[relic_id].get("name", relic_id))
 		"treat_wound":
 			# BATCH LD — one wound treated, through the one remover (`Run.treat_one`), on the hero the one rule picks.
+			# feat/event-ossuary — through the one check first (`Run.treat_barred`), unless the choice ignores it.
+			var barred := String(run.treat_barred())
+			if barred != "" and not bool(fx.get("ignores_bar", false)):
+				return "No wound is treated: %s" % barred
+			if bool(fx.get("all", false)):
+				var closed := 0
+				for m in _targets(run, fx):
+					while String(run.treat_one(m)) != "":
+						closed += 1
+				if closed == 0:
+					return ""
+				return "%d Lasting Wound%s treated" % [closed, "" if closed == 1 else "s"]
 			var patient: Dictionary = run.wound_to_treat(_targets(run, fx))
 			if patient.is_empty():
 				return ""
@@ -857,10 +903,32 @@ static func apply(run: Node, fx: Dictionary) -> String:
 		"duel":
 			MiniGames.duel_open(run, fx)
 			return ""
+		"wound":
+			# feat/event-ossuary — a Lasting Wound of a random kind, through the one writer.
+			var cut := PackedStringArray()
+			for m in _targets(run, fx):
+				var wk := String(run.WOUND_KINDS.pick_random())
+				if bool(run.add_wound(m, wk)):
+					cut.append("%s takes a %s" % [_who(m), String(run.WOUND_INFO[wk][0])])
+				else:
+					cut.append("%s carries %d wounds already and takes no more" % [_who(m), int(run.WOUND_LIMIT)])
+			return "; ".join(cut)
 		"rune_pick":
 			# THE ASH MARKET — a pick of three runes for one hero, the elite cache's: the taker is a hero something is left
 			# for (the crest's runes excluded, as the cache's triple excludes them), the triple is rolled now, and it opens
 			# on the map as every owed pick does.
+			# feat/event-ossuary — `classes: "absent"`: three drawn from the runes of the classes no hero belongs to.
+			if String(fx.get("classes", "")) == "absent":
+				var ids: Array = (run.absent_class_rune_ids() as Array).duplicate()
+				if ids.is_empty():
+					return "RUNE: nothing to hand over — every class is among the heroes."
+				ids.shuffle()
+				var outside: Array = []
+				for rid in ids.slice(0, 3):
+					outside.append(run._apply_rune_power(Runes.build(String(rid))))
+				var bearer: Dictionary = (run.get("party") as Array).pick_random()
+				run.queue_rune_pick(bearer, outside)
+				return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(bearer), outside.size()]
 			var held_names: Array = run.party_rune_names()
 			var scoped: Array = held_names + run.crest_rune_names()
 			var takers: Array = []
@@ -894,6 +962,8 @@ static func _targets(run: Node, fx: Dictionary) -> Array:
 		return living.filter(func(m): return m.get(BattleUnit.FELL_LAST_FIGHT, false))
 	if sel == "random":
 		return [living.pick_random()]
+	if sel == "last":
+		return [living.back()]
 	if sel == "lowest_hp":
 		var low: Dictionary = living[0]
 		for m in living:

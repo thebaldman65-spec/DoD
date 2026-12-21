@@ -172,6 +172,16 @@ func _draw_screen() -> void:
 			btn.pressed.connect(Music.click)
 			btn.pressed.connect(_choose.bind(choice))
 		vbox.add_child(btn)
+		# feat/event-ossuary — a treatment a relic bars (the Silt Crown, `Run.treat_barred`) is drawn greyed with the reason
+		# under it, naming the relic: never silently hidden, and not only in the hover.
+		if fail != "" and fail == Run.treat_barred():
+			var bar := Label.new()
+			bar.text = "Unavailable: %s" % fail
+			bar.add_theme_font_size_override("font_size", 13)
+			bar.add_theme_color_override("font_color", Color(0.78, 0.6, 0.66))
+			bar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			bar.set_meta("treat_barred", true)
+			vbox.add_child(bar)
 
 	var status := Label.new()
 	status.text = "Gold: %d" % Run.gold

@@ -25,6 +25,8 @@ CLEAR = {GOLD: "a purse of gold (+%d gold)" % GOLD_AMOUNT,
          BOMB: "%d Bombs" % BOMBS,
          KIT: "a field kit (treats one Lasting Wound)",
          RUNE: "a rune"}
+# feat/event-ossuary — the clear-ice kit while a relic bars treatment (`treat_barred`).
+KIT_BARRED = "a field kit (no use while the Silt Crown is held)"
 FROSTED = {GOLD: "the glint of coin",
            HEALTH: "glass vials packed in straw",
            MANA: "glass vials packed in straw",
@@ -91,6 +93,10 @@ def crate_label(i):
                 text = "Crate %d — %s: %s" % (i, word, table[c])
                 if t:
                     text += " (thin ice)"
+                if lvl == 2 and c == KIT:
+                    # feat/event-ossuary — under a relic that bars treatment (the Silt Crown), the kit says it is no use.
+                    variants.append({"requires": both(req, {"treat_barred": True}),
+                                     "text": text.replace(CLEAR[KIT], KIT_BARRED)})
                 variants.append({"requires": req, "text": text})
     return variants
 
@@ -105,6 +111,9 @@ def crate_text(i):
                 text = "Crate %d. %s: %s." % (i, LEVEL_WORDS[lvl], table[c][0].upper() + table[c][1:])
                 if t:
                     text += "\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
+                if lvl == 2 and c == KIT:
+                    variants.append({"requires": both(req, {"treat_barred": True}),
+                                     "text": text + "\nIt is no use while the Silt Crown is held: no wound can be treated."})
                 variants.append({"requires": req, "text": text})
     return variants
 

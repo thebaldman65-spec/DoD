@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling)</b></p>
+<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -363,7 +363,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 10 authored, the Ice-Locked Caravan and the Ash Market among them (below).</li>
+buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market and the Ossuary Descent among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -376,15 +376,15 @@ entry &mdash; so authoring a ninth boon does not make boons commoner.</p>
 <p>Effects speak a fixed <b>verb vocabulary</b> — gold / gold_pct / heal_pct / damage_pct
 (never kills: floors at 1 HP) / mana_pct / max_hp_pct / attack_pct (permanent for the run,
 applied at battle spawn) / item / random_item / revive_pct (the fallen
-return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full) / <b>rune_grant</b>
+return; no event uses it) / relic_grant (random inactive relic; +40 gold when slots are full; or one relic named, the Silt Crown, outside the slots) / <b>rune_grant</b>
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 mana_pct may take its share of the Mana each hero holds now rather than of the bar, and then passes over a Warrior's Rage /
 <b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
-other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as from an elite's cache, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, &sect;3e) —
-aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, class:&lt;key&gt;) and gated by
+other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as from an elite's cache, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / rune_pick may draw from the classes no hero belongs to —
+aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
-<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>22 events</b>
+<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_party</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>23 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -418,10 +418,28 @@ Scratch bids everything on it. <b>Readings</b>, each once a market: a hero weari
 crew (its exact purse left); the <b>Arcanist</b> core appraises the covered lot before the bidding; a <b>Warrior</b> stares
 one crew down, and it sits out the lot being sold; with the <b>Arbiter</b> core a tie goes to the heroes. The Decay grows
 nothing here: a bid is the heroes' own figure.</p>
+<p><b>The Ossuary Descent</b> (the Drowned Barrow only): a flooded crypt. Each descent deals <b>3 or 4 rooms</b> (even odds) from
+nine, none twice, then ends at the bottom chamber. <b>Every step down adds 3 Decay</b> (a road step adds 2); between rooms the
+party may <b>climb out</b> and keep what it found. Each room shows a clue, vague by default and sharper when the named class or core
+rune is among the heroes. <b>The Sunken Reliquary</b>: one hero the player sends dives (20% of maximum health), or the chamber is
+drained (+3 Decay), for 90 gold or a consumable (the Cleric reads it). <b>The Weeping Font</b>: heals one lasting wound for +8 Decay,
+the cost shown only to the <b>Leech</b> core. <b>The Ossuary Wall</b>: 60 gold and a Health Potion, safely with the
+<b>Survivalist</b> core, or searched blind (one hero at random, 25%). <b>The Flooded Stair</b> skips the next room for one step's
+Decay, braced safely by a Warrior or crossed unbraced (the last hero in the line-up, 20%). <b>The Bone Choir</b>: listening tells
+which rooms below hold guardians, and the next fight opens with the warband's Malice 25% full (the <b>Occultist</b> core understands
+the song and says so). <b>The Peat Witch's Larder</b>: her Revive Potion for a random lasting wound on one hero or for +8 Decay, or a
+fight against her for two consumables. Three guardians, each a fight against that Drowned Barrow enemy that comes back to the descent
+on a win: <b>the Drowned Thane</b> (its hoard, 90 gold and a consumable; the Occultist reads it), <b>the Carrion Nest</b> (the
+Carrion Pack, 30 gold; the <b>Pyromancer</b> core drives it off and passes free; backing away climbs out; the <b>Beastmaster</b>
+core reads it) and <b>the Still Pool</b>, which reads as treasure: wading in starts a fight against a Fen Lurker that acts first;
+the <b>Sharpshooter</b> core sees it, and the heroes may avoid it or strike first (they act first), for 90 gold. <b>The Sleeper's
+Hall</b>, at the bottom, offers one of three: <b>the Silt Crown</b> (a unique relic, &sect;3e), <b>a rune from a class not in the
+party</b>, one of three (greyed while every class is among the heroes, which every party is), or <b>every lasting wound healed and
+the Decay pushed back 15</b>.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>
-(the Chalice of Dawn relic's 10% stacks on top). A hero still down when the fight ends walks out at the floor instead: that base passes that hero by, unless Cairnmoss Poultice is carried, and every relic that adds to it reaches that hero all the same, so a fall costs the same whatever relics are carried. A hero raised inside the fight stands and takes it with the rest. All three zone bosses restore every hero, the third before the end boss, so the health a fall in those three fights cost does not outlast it, and the end boss is fought at full health. What a fall can leave past its fight is a lasting wound (&sect;3e), and a zone boss's fall treats one on every hero. <b>Potions are usable on the map screen</b>,
+(the Chalice of Dawn relic's 10% stacks on top). A hero still down when the fight ends walks out at the floor instead: that base passes that hero by, unless Cairnmoss Poultice is carried, and every relic that adds to it reaches that hero all the same, so a fall costs the same whatever relics are carried. A hero raised inside the fight stands and takes it with the rest. All three zone bosses restore every hero, the third before the end boss, so the health a fall in those three fights cost does not outlast it, and the end boss is fought at full health. What a fall can leave past its fight is a lasting wound (&sect;3e), and a zone boss's fall treats one on every hero (unless the Silt Crown is held). <b>Potions are usable on the map screen</b>,
 not only in battle: the inventory is interactive and targets a hero from the stat cards. Five
 items are <b>battle-only</b> — the Bomb (nothing on the road to throw it at), the Revive Potion
 (no hero lies fallen between fights), the Cleansing
@@ -547,7 +565,14 @@ new tint at each mark passed, a notch at each of its three marks with the mark's
 <h3>3e. Lasting wounds</h3>
 <p><b>A fall can outlast its fight.</b> A hero still down when a fight is won takes one lasting wound, drawn at random: Deep Gash (10% less maximum health), Broken Hand (10% less Attack), Lame Leg (10% less Speed) or Concussion (20% less maximum Mana or Rage); a hero carries at most 3, and the Peddler treats the oldest wound of the hero carrying the most for 50 gold.
 Each wound weakens one thing until it is treated: a <b>Deep Gash</b> the hero's maximum health, a <b>Broken Hand</b> the hero's Attack (the figure most of the hero's blows are reckoned from), a <b>Lame Leg</b> the hero's Speed (every turn comes later) and a <b>Concussion</b> the hero's own bar &mdash; a Mana hero opens a fight with less because the bar holds less, and a Warrior's Rage tops out lower; the Sharpshooter's Focus is untouched. The same wound can be drawn again and counts again: two Lame Legs are twice the cut. A hero raised inside the fight (a Revive Potion, Resurrection, Rise Again) or kept from falling (Rite of Return) is standing when it is won and takes none; a hero who falls carrying the limit already takes no more, and still gets back up at the floor (&sect;3c). Companions take none.</p>
-<p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. A hero's wounds ride that hero's entry in the run save.</p>
+<p><b>Three ways back, each taking the oldest wound</b>: the Peddler and the boons take it from the hero carrying the most, the first in the line-up on a tie. <b>Treat a Wound</b> at the Peddler, as often as the gold allows (&sect;8); a choice at three boons &mdash; the Old Spring, the Cairn of the Fallen (where the hero treated is one the last fight left down) and the Deserter's Stash &mdash; each greyed until a hero it can reach carries one, and each in place of what the boon otherwise gives; and a <b>zone boss's fall</b>, which treats the oldest wound of every hero, after the wounds that fight drew. The Weeping Font in the Ossuary Descent heals one for +8 Decay, and a field kit in the Ice-Locked Caravan treats one. A hero's wounds ride that hero's entry in the run save.</p>
+<p><b>The Silt Crown</b> (the Tithe of Silt), from the bottom of the Ossuary Descent and nowhere else: while it is held, every lasting
+wound in the party gives every hero <b>+6% damage</b> (counted as each fight opens), and <b>no wound can be treated</b>. Every
+treatment asks one check first: the Peddler's Treat a Wound reads <i>barred by The Silt Crown</i>; the Old Spring's, the
+Deserter's Stash's, the Cairn's and the Weeping Font's choices are drawn greyed with <i>Unavailable: The Silt Crown is held: no
+wound can be treated.</i> under them; the Caravan's field kit says it is no use; a zone boss's fall treats nothing and its card
+says the wounds stay open. The Crown is never unlocked by a boss, never drafted, never drawn by an event's random relic and
+not on the shelf; it is carried beside the three relics the draft equips, not in one of their slots.</p>
 <p><b>They show</b> as a chip on the hero in a fight, one for each kind carried (Gh, Bh, Lg, Cn), its hover naming the wound, its cut and its count; and as a mark on the map card for each wound, on the right of the held-count line, its hover listing them and the ways back. The victory card names who took which wound, and a zone boss's card who was treated.</p>
 
 <h3>3f. Fight modifiers from events, and the run&rsquo;s tracking</h3>

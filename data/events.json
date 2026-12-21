@@ -900,6 +900,15 @@
                                 "requires": {
                                     "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                                     "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
+                                    "core_worn": ["permafrost"],
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 1 — clear: a field kit (no use while the Silt Crown is held) (thin ice)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
+                                    "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                                     "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 1 — clear: a field kit (treats one Lasting Wound) (thin ice)"
@@ -1025,6 +1034,14 @@
                                 "text": "Crate 1 — clear: 2 Bombs"
                             },
                             {
+                                "requires": {
+                                    "counter_min": {"crate1_clarity": 2, "crate1_holds": 5},
+                                    "counter_max": {"crate1_clarity": 2, "crate1_holds": 5},
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 1 — clear: a field kit (no use while the Silt Crown is held)"
+                            },
+                            {
                                 "requires": {"counter_min": {"crate1_clarity": 2, "crate1_holds": 5}, "counter_max": {"crate1_clarity": 2, "crate1_holds": 5}},
                                 "text": "Crate 1 — clear: a field kit (treats one Lasting Wound)"
                             },
@@ -1125,6 +1142,15 @@
                                     "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 2 — clear: 2 Bombs (thin ice)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
+                                    "counter_max": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
+                                    "core_worn": ["permafrost"],
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 2 — clear: a field kit (no use while the Silt Crown is held) (thin ice)"
                             },
                             {
                                 "requires": {
@@ -1255,6 +1281,14 @@
                                 "text": "Crate 2 — clear: 2 Bombs"
                             },
                             {
+                                "requires": {
+                                    "counter_min": {"crate2_clarity": 2, "crate2_holds": 5},
+                                    "counter_max": {"crate2_clarity": 2, "crate2_holds": 5},
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 2 — clear: a field kit (no use while the Silt Crown is held)"
+                            },
+                            {
                                 "requires": {"counter_min": {"crate2_clarity": 2, "crate2_holds": 5}, "counter_max": {"crate2_clarity": 2, "crate2_holds": 5}},
                                 "text": "Crate 2 — clear: a field kit (treats one Lasting Wound)"
                             },
@@ -1355,6 +1389,15 @@
                                     "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 3 — clear: 2 Bombs (thin ice)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
+                                    "counter_max": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
+                                    "core_worn": ["permafrost"],
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 3 — clear: a field kit (no use while the Silt Crown is held) (thin ice)"
                             },
                             {
                                 "requires": {
@@ -1485,6 +1528,14 @@
                                 "text": "Crate 3 — clear: 2 Bombs"
                             },
                             {
+                                "requires": {
+                                    "counter_min": {"crate3_clarity": 2, "crate3_holds": 5},
+                                    "counter_max": {"crate3_clarity": 2, "crate3_holds": 5},
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 3 — clear: a field kit (no use while the Silt Crown is held)"
+                            },
+                            {
                                 "requires": {"counter_min": {"crate3_clarity": 2, "crate3_holds": 5}, "counter_max": {"crate3_clarity": 2, "crate3_holds": 5}},
                                 "text": "Crate 3 — clear: a field kit (treats one Lasting Wound)"
                             },
@@ -1585,6 +1636,15 @@
                                     "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 4 — clear: 2 Bombs (thin ice)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
+                                    "counter_max": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
+                                    "core_worn": ["permafrost"],
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 4 — clear: a field kit (no use while the Silt Crown is held) (thin ice)"
                             },
                             {
                                 "requires": {
@@ -1715,6 +1775,14 @@
                                 "text": "Crate 4 — clear: 2 Bombs"
                             },
                             {
+                                "requires": {
+                                    "counter_min": {"crate4_clarity": 2, "crate4_holds": 5},
+                                    "counter_max": {"crate4_clarity": 2, "crate4_holds": 5},
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 4 — clear: a field kit (no use while the Silt Crown is held)"
+                            },
+                            {
                                 "requires": {"counter_min": {"crate4_clarity": 2, "crate4_holds": 5}, "counter_max": {"crate4_clarity": 2, "crate4_holds": 5}},
                                 "text": "Crate 4 — clear: a field kit (treats one Lasting Wound)"
                             },
@@ -1815,6 +1883,15 @@
                                     "core_worn": ["permafrost"]
                                 },
                                 "text": "Crate 5 — clear: 2 Bombs (thin ice)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
+                                    "counter_max": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
+                                    "core_worn": ["permafrost"],
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 5 — clear: a field kit (no use while the Silt Crown is held) (thin ice)"
                             },
                             {
                                 "requires": {
@@ -1943,6 +2020,14 @@
                             {
                                 "requires": {"counter_min": {"crate5_clarity": 2, "crate5_holds": 4}, "counter_max": {"crate5_clarity": 2, "crate5_holds": 4}},
                                 "text": "Crate 5 — clear: 2 Bombs"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {"crate5_clarity": 2, "crate5_holds": 5},
+                                    "counter_max": {"crate5_clarity": 2, "crate5_holds": 5},
+                                    "treat_barred": true
+                                },
+                                "text": "Crate 5 — clear: a field kit (no use while the Silt Crown is held)"
                             },
                             {
                                 "requires": {"counter_min": {"crate5_clarity": 2, "crate5_holds": 5}, "counter_max": {"crate5_clarity": 2, "crate5_holds": 5}},
@@ -2085,6 +2170,15 @@
                         "requires": {
                             "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                             "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
+                            "core_worn": ["permafrost"],
+                            "treat_barred": true
+                        },
+                        "text": "Crate 1. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean.\nIt is no use while the Silt Crown is held: no wound can be treated."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
+                            "counter_max": {"crate1_clarity": 2, "crate1_holds": 5, "thin": 1},
                             "core_worn": ["permafrost"]
                         },
                         "text": "Crate 1. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
@@ -2208,6 +2302,14 @@
                     {
                         "requires": {"counter_min": {"crate1_clarity": 2, "crate1_holds": 4}, "counter_max": {"crate1_clarity": 2, "crate1_holds": 4}},
                         "text": "Crate 1. Through clear ice: 2 Bombs."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate1_clarity": 2, "crate1_holds": 5},
+                            "counter_max": {"crate1_clarity": 2, "crate1_holds": 5},
+                            "treat_barred": true
+                        },
+                        "text": "Crate 1. Through clear ice: A field kit (treats one Lasting Wound).\nIt is no use while the Silt Crown is held: no wound can be treated."
                     },
                     {
                         "requires": {"counter_min": {"crate1_clarity": 2, "crate1_holds": 5}, "counter_max": {"crate1_clarity": 2, "crate1_holds": 5}},
@@ -2661,6 +2763,15 @@
                         "requires": {
                             "counter_min": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
                             "counter_max": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
+                            "core_worn": ["permafrost"],
+                            "treat_barred": true
+                        },
+                        "text": "Crate 2. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean.\nIt is no use while the Silt Crown is held: no wound can be treated."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
+                            "counter_max": {"crate2_clarity": 2, "crate2_holds": 5, "thin": 2},
                             "core_worn": ["permafrost"]
                         },
                         "text": "Crate 2. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
@@ -2784,6 +2895,14 @@
                     {
                         "requires": {"counter_min": {"crate2_clarity": 2, "crate2_holds": 4}, "counter_max": {"crate2_clarity": 2, "crate2_holds": 4}},
                         "text": "Crate 2. Through clear ice: 2 Bombs."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate2_clarity": 2, "crate2_holds": 5},
+                            "counter_max": {"crate2_clarity": 2, "crate2_holds": 5},
+                            "treat_barred": true
+                        },
+                        "text": "Crate 2. Through clear ice: A field kit (treats one Lasting Wound).\nIt is no use while the Silt Crown is held: no wound can be treated."
                     },
                     {
                         "requires": {"counter_min": {"crate2_clarity": 2, "crate2_holds": 5}, "counter_max": {"crate2_clarity": 2, "crate2_holds": 5}},
@@ -3237,6 +3356,15 @@
                         "requires": {
                             "counter_min": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
                             "counter_max": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
+                            "core_worn": ["permafrost"],
+                            "treat_barred": true
+                        },
+                        "text": "Crate 3. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean.\nIt is no use while the Silt Crown is held: no wound can be treated."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
+                            "counter_max": {"crate3_clarity": 2, "crate3_holds": 5, "thin": 3},
                             "core_worn": ["permafrost"]
                         },
                         "text": "Crate 3. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
@@ -3360,6 +3488,14 @@
                     {
                         "requires": {"counter_min": {"crate3_clarity": 2, "crate3_holds": 4}, "counter_max": {"crate3_clarity": 2, "crate3_holds": 4}},
                         "text": "Crate 3. Through clear ice: 2 Bombs."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate3_clarity": 2, "crate3_holds": 5},
+                            "counter_max": {"crate3_clarity": 2, "crate3_holds": 5},
+                            "treat_barred": true
+                        },
+                        "text": "Crate 3. Through clear ice: A field kit (treats one Lasting Wound).\nIt is no use while the Silt Crown is held: no wound can be treated."
                     },
                     {
                         "requires": {"counter_min": {"crate3_clarity": 2, "crate3_holds": 5}, "counter_max": {"crate3_clarity": 2, "crate3_holds": 5}},
@@ -3813,6 +3949,15 @@
                         "requires": {
                             "counter_min": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
                             "counter_max": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
+                            "core_worn": ["permafrost"],
+                            "treat_barred": true
+                        },
+                        "text": "Crate 4. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean.\nIt is no use while the Silt Crown is held: no wound can be treated."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
+                            "counter_max": {"crate4_clarity": 2, "crate4_holds": 5, "thin": 4},
                             "core_worn": ["permafrost"]
                         },
                         "text": "Crate 4. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
@@ -3936,6 +4081,14 @@
                     {
                         "requires": {"counter_min": {"crate4_clarity": 2, "crate4_holds": 4}, "counter_max": {"crate4_clarity": 2, "crate4_holds": 4}},
                         "text": "Crate 4. Through clear ice: 2 Bombs."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate4_clarity": 2, "crate4_holds": 5},
+                            "counter_max": {"crate4_clarity": 2, "crate4_holds": 5},
+                            "treat_barred": true
+                        },
+                        "text": "Crate 4. Through clear ice: A field kit (treats one Lasting Wound).\nIt is no use while the Silt Crown is held: no wound can be treated."
                     },
                     {
                         "requires": {"counter_min": {"crate4_clarity": 2, "crate4_holds": 5}, "counter_max": {"crate4_clarity": 2, "crate4_holds": 5}},
@@ -4389,6 +4542,15 @@
                         "requires": {
                             "counter_min": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
                             "counter_max": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
+                            "core_worn": ["permafrost"],
+                            "treat_barred": true
+                        },
+                        "text": "Crate 5. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean.\nIt is no use while the Silt Crown is held: no wound can be treated."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
+                            "counter_max": {"crate5_clarity": 2, "crate5_holds": 5, "thin": 5},
                             "core_worn": ["permafrost"]
                         },
                         "text": "Crate 5. Through clear ice: A field kit (treats one Lasting Wound).\nThe Cryomancer reads the ice: it is thin here, and will shatter clean."
@@ -4512,6 +4674,14 @@
                     {
                         "requires": {"counter_min": {"crate5_clarity": 2, "crate5_holds": 4}, "counter_max": {"crate5_clarity": 2, "crate5_holds": 4}},
                         "text": "Crate 5. Through clear ice: 2 Bombs."
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {"crate5_clarity": 2, "crate5_holds": 5},
+                            "counter_max": {"crate5_clarity": 2, "crate5_holds": 5},
+                            "treat_barred": true
+                        },
+                        "text": "Crate 5. Through clear ice: A field kit (treats one Lasting Wound).\nIt is no use while the Silt Crown is held: no wound can be treated."
                     },
                     {
                         "requires": {"counter_min": {"crate5_clarity": 2, "crate5_holds": 5}, "counter_max": {"crate5_clarity": 2, "crate5_holds": 5}},
@@ -5103,5 +5273,692 @@
                 "outcome": "The heroes leave the crews to their haggling."
             }
         ]
+    },
+    "ossuary_descent": {
+        "title": "The Ossuary Descent",
+        "kind": "tradeoff",
+        "weight": 10,
+        "requires": {"zone": ["drowned_barrow"]},
+        "start": "gate",
+        "counters": {
+            "depth": {"label": "Depth", "start": 0, "min": 0},
+            "rooms": {"start": 0, "hidden": true},
+            "r1": {"start": 0, "hidden": true},
+            "r2": {"start": 0, "hidden": true},
+            "r3": {"start": 0, "hidden": true},
+            "r4": {"start": 0, "hidden": true},
+            "moving": {"start": 0, "hidden": true},
+            "heard": {"start": 0, "hidden": true}
+        },
+        "deal": [
+            {"counters": ["rooms"], "hands": [{"weight": 1, "values": [3]}, {"weight": 1, "values": [4]}]},
+            {"counters": ["r1", "r2", "r3", "r4"], "hands": [{"weight": 1, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9]}]}
+        ],
+        "when": [
+            {"requires": {"counter_min": {"moving": 1, "rooms": 3, "depth": 4}, "counter_max": {"moving": 1, "rooms": 3}}, "next": "hall"},
+            {"requires": {"counter_min": {"moving": 1, "rooms": 4, "depth": 5}, "counter_max": {"moving": 1, "rooms": 4}}, "next": "hall"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 1}, "counter_max": {"moving": 1, "depth": 1, "r1": 1}}, "next": "room_1"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 2}, "counter_max": {"moving": 1, "depth": 1, "r1": 2}}, "next": "room_2"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 3}, "counter_max": {"moving": 1, "depth": 1, "r1": 3}}, "next": "room_3"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 4}, "counter_max": {"moving": 1, "depth": 1, "r1": 4}}, "next": "room_4"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 5}, "counter_max": {"moving": 1, "depth": 1, "r1": 5}}, "next": "room_5"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 6}, "counter_max": {"moving": 1, "depth": 1, "r1": 6}}, "next": "room_6"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 7}, "counter_max": {"moving": 1, "depth": 1, "r1": 7}}, "next": "room_7"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 8}, "counter_max": {"moving": 1, "depth": 1, "r1": 8}}, "next": "room_8"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 1, "r1": 9}, "counter_max": {"moving": 1, "depth": 1, "r1": 9}}, "next": "room_9"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 1}, "counter_max": {"moving": 1, "depth": 2, "r2": 1}}, "next": "room_1"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 2}, "counter_max": {"moving": 1, "depth": 2, "r2": 2}}, "next": "room_2"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 3}, "counter_max": {"moving": 1, "depth": 2, "r2": 3}}, "next": "room_3"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 4}, "counter_max": {"moving": 1, "depth": 2, "r2": 4}}, "next": "room_4"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 5}, "counter_max": {"moving": 1, "depth": 2, "r2": 5}}, "next": "room_5"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 6}, "counter_max": {"moving": 1, "depth": 2, "r2": 6}}, "next": "room_6"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 7}, "counter_max": {"moving": 1, "depth": 2, "r2": 7}}, "next": "room_7"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 8}, "counter_max": {"moving": 1, "depth": 2, "r2": 8}}, "next": "room_8"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 2, "r2": 9}, "counter_max": {"moving": 1, "depth": 2, "r2": 9}}, "next": "room_9"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 1}, "counter_max": {"moving": 1, "depth": 3, "r3": 1}}, "next": "room_1"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 2}, "counter_max": {"moving": 1, "depth": 3, "r3": 2}}, "next": "room_2"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 3}, "counter_max": {"moving": 1, "depth": 3, "r3": 3}}, "next": "room_3"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 4}, "counter_max": {"moving": 1, "depth": 3, "r3": 4}}, "next": "room_4"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 5}, "counter_max": {"moving": 1, "depth": 3, "r3": 5}}, "next": "room_5"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 6}, "counter_max": {"moving": 1, "depth": 3, "r3": 6}}, "next": "room_6"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 7}, "counter_max": {"moving": 1, "depth": 3, "r3": 7}}, "next": "room_7"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 8}, "counter_max": {"moving": 1, "depth": 3, "r3": 8}}, "next": "room_8"},
+            {"requires": {"counter_min": {"moving": 1, "depth": 3, "r3": 9}, "counter_max": {"moving": 1, "depth": 3, "r3": 9}}, "next": "room_9"},
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 1, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 1}},
+                "next": "room_1"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 2, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 2}},
+                "next": "room_2"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 3, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 3}},
+                "next": "room_3"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 4, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 4}},
+                "next": "room_4"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 5, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 5}},
+                "next": "room_5"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 6, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 6}},
+                "next": "room_6"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 7, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 7}},
+                "next": "room_7"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 8, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 8}},
+                "next": "room_8"
+            },
+            {
+                "requires": {"counter_min": {"moving": 1, "depth": 4, "r4": 9, "rooms": 4}, "counter_max": {"moving": 1, "depth": 4, "r4": 9}},
+                "next": "room_9"
+            }
+        ],
+        "steps": {
+            "gate": {
+                "text": "A flooded crypt opens under the barrow, its stair going down into black water.\nEvery step down costs more than the road above: +3 Decay a step.\nYou may climb out at any point, and keep what you found.",
+                "choices": [
+                    {
+                        "label": "Descend (+3 Decay)",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 1},
+                            {"effect": "counter", "name": "depth", "amount": 1},
+                            {"effect": "decay", "amount": 3}
+                        ],
+                        "outcome": "You go down into the water.",
+                        "next": "hall"
+                    },
+                    {"label": "Leave the crypt sealed", "effects": [], "outcome": "Some doors are better left shut."}
+                ]
+            },
+            "landing": {
+                "text": "The stair winds on into the dark. Above, the way out.",
+                "text_if": [
+                    {
+                        "requires": {"counter_min": {"depth": 3, "rooms": 3}, "counter_max": {"depth": 3, "rooms": 3}},
+                        "text": "The stair ends below, at the bottom chamber. Above, the way out."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 1, "rooms": 3, "r2": 7}, "counter_max": {"heard": 1, "depth": 1, "rooms": 3}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir sang of the room below: a guardian waits there."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 1, "rooms": 3}, "counter_max": {"heard": 1, "depth": 1, "rooms": 3, "r2": 6}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir's song passed over the room below: no guardian."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 2, "rooms": 3, "r3": 7}, "counter_max": {"heard": 1, "depth": 2, "rooms": 3}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir sang of the room below: a guardian waits there."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 2, "rooms": 3}, "counter_max": {"heard": 1, "depth": 2, "rooms": 3, "r3": 6}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir's song passed over the room below: no guardian."
+                    },
+                    {
+                        "requires": {"counter_min": {"depth": 4, "rooms": 4}, "counter_max": {"depth": 4, "rooms": 4}},
+                        "text": "The stair ends below, at the bottom chamber. Above, the way out."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 1, "rooms": 4, "r2": 7}, "counter_max": {"heard": 1, "depth": 1, "rooms": 4}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir sang of the room below: a guardian waits there."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 1, "rooms": 4}, "counter_max": {"heard": 1, "depth": 1, "rooms": 4, "r2": 6}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir's song passed over the room below: no guardian."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 2, "rooms": 4, "r3": 7}, "counter_max": {"heard": 1, "depth": 2, "rooms": 4}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir sang of the room below: a guardian waits there."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 2, "rooms": 4}, "counter_max": {"heard": 1, "depth": 2, "rooms": 4, "r3": 6}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir's song passed over the room below: no guardian."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 3, "rooms": 4, "r4": 7}, "counter_max": {"heard": 1, "depth": 3, "rooms": 4}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir sang of the room below: a guardian waits there."
+                    },
+                    {
+                        "requires": {"counter_min": {"heard": 1, "depth": 3, "rooms": 4}, "counter_max": {"heard": 1, "depth": 3, "rooms": 4, "r4": 6}},
+                        "text": "The stair winds on into the dark. Above, the way out.\nThe choir's song passed over the room below: no guardian."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Descend deeper (+3 Decay)",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 1},
+                            {"effect": "counter", "name": "depth", "amount": 1},
+                            {"effect": "decay", "amount": 3}
+                        ],
+                        "outcome": "You go down.",
+                        "next": "hall",
+                        "label_if": [
+                            {
+                                "requires": {"counter_min": {"depth": 3, "rooms": 3}, "counter_max": {"depth": 3, "rooms": 3}},
+                                "text": "Descend to the bottom chamber (+3 Decay)"
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 4, "rooms": 4}, "counter_max": {"depth": 4, "rooms": 4}},
+                                "text": "Descend to the bottom chamber (+3 Decay)"
+                            }
+                        ]
+                    },
+                    {"label": "Climb out with what you found", "effects": [], "outcome": "You climb back to the grey light, and keep what you found."}
+                ]
+            },
+            "hall": {
+                "text": "THE SLEEPER'S HALL\n\nBefore the Hollow Crown's empty throne, three things wait in the silt.\nYou may take one.",
+                "choices": [
+                    {
+                        "label": "The Silt Crown: +6% damage per Lasting Wound, but no wound can be treated",
+                        "effects": [{"effect": "relic_grant", "id": "silt_crown"}],
+                        "outcome": "The Crown is cold, and heavier than it looks. Every hurt the heroes carry is a tithe paid to it."
+                    },
+                    {
+                        "label": "A rune from beyond the party's classes: one of three",
+                        "requires": {"runes_beyond_party": true},
+                        "effects": [{"effect": "rune_pick", "classes": "absent"}],
+                        "outcome": "Three stones lie in the silt, carved in a hand none of you know."
+                    },
+                    {
+                        "label": "Every Lasting Wound healed, and the Decay pushed back 15",
+                        "effects": [{"effect": "treat_wound", "target": "party", "all": true, "ignores_bar": true}, {"effect": "decay", "amount": -15}],
+                        "outcome": "The silt draws the hurt out of every hero, and the dark above thins."
+                    }
+                ]
+            },
+            "room_1": {
+                "text": "THE SUNKEN RELIQUARY\n\nSomething gleams under the black water.",
+                "text_if": [
+                    {
+                        "requires": {"class_present": ["cleric"]},
+                        "text": "THE SUNKEN RELIQUARY\n\nSomething gleams under the black water.\nThe Cleric reads it: Consecrated silver. No curse on it."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Dive: send the Warrior (-20% health)",
+                        "requires": {"class_present": ["warrior"]},
+                        "hide_unmet": true,
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}, {"effect": "damage_pct", "amount": 0.2, "target": "class:warrior"}],
+                        "outcome": "The Warrior goes under, and comes up gasping.",
+                        "next": "reliquary_prize"
+                    },
+                    {
+                        "label": "Dive: send the Mage (-20% health)",
+                        "requires": {"class_present": ["mage"]},
+                        "hide_unmet": true,
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}, {"effect": "damage_pct", "amount": 0.2, "target": "class:mage"}],
+                        "outcome": "The Mage goes under, and comes up gasping.",
+                        "next": "reliquary_prize"
+                    },
+                    {
+                        "label": "Dive: send the Cleric (-20% health)",
+                        "requires": {"class_present": ["cleric"]},
+                        "hide_unmet": true,
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}, {"effect": "damage_pct", "amount": 0.2, "target": "class:cleric"}],
+                        "outcome": "The Cleric goes under, and comes up gasping.",
+                        "next": "reliquary_prize"
+                    },
+                    {
+                        "label": "Dive: send the Hunter (-20% health)",
+                        "requires": {"class_present": ["hunter"]},
+                        "hide_unmet": true,
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}, {"effect": "damage_pct", "amount": 0.2, "target": "class:hunter"}],
+                        "outcome": "The Hunter goes under, and comes up gasping.",
+                        "next": "reliquary_prize"
+                    },
+                    {
+                        "label": "Drain the chamber (+3 Decay)",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}, {"effect": "decay", "amount": 3}],
+                        "outcome": "The water sinks away through the floor, and something of the barrow goes with it.",
+                        "next": "reliquary_prize"
+                    },
+                    {
+                        "label": "Leave it",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "Whatever it is, the water keeps it.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "reliquary_prize": {
+                "text": "Out of the silt: a reliquary of tarnished silver.",
+                "choices": [
+                    {
+                        "label": "Take the coins inside (+90 gold)",
+                        "effects": [{"effect": "gold", "amount": 90}],
+                        "outcome": "Old coin, still good.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Take the stoppered flask inside (a consumable)",
+                        "effects": [{"effect": "random_item", "count": 1}],
+                        "outcome": "Whatever was sealed in it has kept.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_2": {
+                "text": "THE WEEPING FONT\n\nA basin of clear water, still as glass.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["siphon"]},
+                        "text": "THE WEEPING FONT\n\nA basin of clear water, still as glass.\nThe Leech core reads it: It drinks from whoever it gives to. (+8 Decay)"
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Drink from the font (one Lasting Wound healed)",
+                        "requires": {"wounded": "party"},
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "treat_wound", "target": "party"},
+                            {"effect": "decay", "amount": 8}
+                        ],
+                        "outcome": "The water closes an old hurt. Somewhere, the barrow drinks.",
+                        "next": "landing",
+                        "label_if": [{"requires": {"core_worn": ["siphon"]}, "text": "Drink from the font (one Lasting Wound healed, +8 Decay)"}]
+                    },
+                    {
+                        "label": "Leave it",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You leave the water as still as you found it.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_3": {
+                "text": "THE OSSUARY WALL\n\nSkulls stacked floor to ceiling. Fresh scratches on the stones.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["trapper"]},
+                        "text": "THE OSSUARY WALL\n\nSkulls stacked floor to ceiling. Fresh scratches on the stones.\nThe Survivalist core reads it: Pressure plates, third row."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Search with the reading (safe)",
+                        "requires": {"core_worn": ["trapper"]},
+                        "hide_unmet": true,
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "gold", "amount": 60},
+                            {"effect": "item", "id": "health", "count": 1}
+                        ],
+                        "outcome": "Third row, stepped over. Behind a loose skull: a purse and a potion.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Search blind (one hero, at random: -25% health)",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "damage_pct", "amount": 0.25, "target": "random"},
+                            {"effect": "gold", "amount": 60},
+                            {"effect": "item", "id": "health", "count": 1}
+                        ],
+                        "outcome": "A plate gives underfoot and bone bursts from the wall. Behind it: a purse and a potion.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Bypass it",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You leave the dead their wall.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_4": {
+                "text": "THE FLOODED STAIR\n\nA rotten stair, half under water. It cuts past the next room.",
+                "choices": [
+                    {
+                        "label": "Brace it and cross safely (+3 Decay)",
+                        "requires": {"class_present": ["warrior"], "reason": "Needs a Warrior, or the Bastion core, to brace it."},
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 1},
+                            {"effect": "counter", "name": "depth", "amount": 2},
+                            {"effect": "decay", "amount": 3}
+                        ],
+                        "outcome": "The Warrior takes the stair's weight on a shoulder, and the line crosses dry."
+                    },
+                    {
+                        "label": "Cross unbraced (the last hero in line: -20% health; +3 Decay)",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 1},
+                            {"effect": "counter", "name": "depth", "amount": 2},
+                            {"effect": "decay", "amount": 3},
+                            {"effect": "damage_pct", "amount": 0.2, "target": "last"}
+                        ],
+                        "outcome": "The stair gives way under the last of you."
+                    },
+                    {
+                        "label": "Take the long way",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You keep to the old steps.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_5": {
+                "text": "THE BONE CHOIR\n\nSkulls singing in the dark.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["old_gods"]},
+                        "text": "THE BONE CHOIR\n\nSkulls singing in the dark.\nThe Occultist core reads it: They sing of what waits below,\nand whoever hears them carries the song into the next fight."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Listen to the song",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "counter_set", "name": "heard", "value": 1},
+                            {"effect": "fight_mod", "mod": "malice_start", "amount": 0.25, "scope": "next"}
+                        ],
+                        "outcome": "The song goes on long after you stop listening.",
+                        "next": "landing",
+                        "label_if": [{"requires": {"core_worn": ["old_gods"]}, "text": "Listen: learn where guardians wait (next fight: Malice 25% full)"}],
+                        "outcome_if": [
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 3}, "counter_max": {"depth": 1, "rooms": 3, "r2": 6, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 3, "r2": 7}, "counter_max": {"depth": 1, "rooms": 3, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 3, "r3": 7}, "counter_max": {"depth": 1, "rooms": 3, "r2": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 3, "r2": 7, "r3": 7}, "counter_max": {"depth": 1, "rooms": 3}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 3}, "counter_max": {"depth": 2, "rooms": 3, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 3, "r3": 7}, "counter_max": {"depth": 2, "rooms": 3}},
+                                "text": "The song counts the rooms below: the next room, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 3, "rooms": 3}, "counter_max": {"depth": 3, "rooms": 3}},
+                                "text": "The song is short: no room lies below, only the hall at the bottom."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4}, "counter_max": {"depth": 1, "rooms": 4, "r2": 6, "r3": 6, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, none; the third room down, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r2": 7}, "counter_max": {"depth": 1, "rooms": 4, "r3": 6, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, none; the third room down, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r3": 7}, "counter_max": {"depth": 1, "rooms": 4, "r2": 6, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, a guardian; the third room down, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r2": 7, "r3": 7}, "counter_max": {"depth": 1, "rooms": 4, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, a guardian; the third room down, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r4": 7}, "counter_max": {"depth": 1, "rooms": 4, "r2": 6, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, none; the third room down, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r2": 7, "r4": 7}, "counter_max": {"depth": 1, "rooms": 4, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, none; the third room down, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r3": 7, "r4": 7}, "counter_max": {"depth": 1, "rooms": 4, "r2": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, a guardian; the third room down, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 1, "rooms": 4, "r2": 7, "r3": 7, "r4": 7}, "counter_max": {"depth": 1, "rooms": 4}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, a guardian; the third room down, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 4}, "counter_max": {"depth": 2, "rooms": 4, "r3": 6, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 4, "r3": 7}, "counter_max": {"depth": 2, "rooms": 4, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 4, "r4": 7}, "counter_max": {"depth": 2, "rooms": 4, "r3": 6}},
+                                "text": "The song counts the rooms below: the next room, none; the room after it, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 2, "rooms": 4, "r3": 7, "r4": 7}, "counter_max": {"depth": 2, "rooms": 4}},
+                                "text": "The song counts the rooms below: the next room, a guardian; the room after it, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 3, "rooms": 4}, "counter_max": {"depth": 3, "rooms": 4, "r4": 6}},
+                                "text": "The song counts the rooms below: the next room, none."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 3, "rooms": 4, "r4": 7}, "counter_max": {"depth": 3, "rooms": 4}},
+                                "text": "The song counts the rooms below: the next room, a guardian."
+                            },
+                            {
+                                "requires": {"counter_min": {"depth": 4, "rooms": 4}, "counter_max": {"depth": 4, "rooms": 4}},
+                                "text": "The song is short: no room lies below, only the hall at the bottom."
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Move on",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "The singing follows you a while, then stops.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_6": {
+                "text": "THE PEAT WITCH'S LARDER\n\nA Peat Witch among shelves of jars. She offers a trade: a Revive Potion, for a price.",
+                "choices": [
+                    {
+                        "label": "Take the Revive Potion: one hero, at random, takes a Lasting Wound",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "item", "id": "revive", "count": 1},
+                            {"effect": "wound", "target": "random"}
+                        ],
+                        "outcome": "She takes her price with a thumbnail, and smiles.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Take the Revive Potion: +8 Decay",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "item", "id": "revive", "count": 1},
+                            {"effect": "decay", "amount": 8}
+                        ],
+                        "outcome": "She takes her price from the air itself.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Fight her for the larder",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {
+                                "effect": "fight",
+                                "enemies": ["peat_witch"],
+                                "win_step": "larder_won",
+                                "win_text": "The witch is still. Her larder is yours."
+                            }
+                        ],
+                        "outcome": "She shrieks, and the jars rattle on their shelves."
+                    },
+                    {
+                        "label": "Leave",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You decline. She goes back to her jars.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "larder_won": {
+                "text": "Shelves of jars, and among them a few you trust.",
+                "choices": [
+                    {
+                        "label": "Take what you trust (2 consumables)",
+                        "effects": [{"effect": "random_item", "count": 2}],
+                        "outcome": "You leave the rest to the silt.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_7": {
+                "text": "THE DROWNED THANE'S BARROW\n\nA seated figure, its crown rusted to its brow.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["old_gods"]},
+                        "text": "THE DROWNED THANE'S BARROW\n\nA seated figure, its crown rusted to its brow.\nThe Occultist core reads it: It is not dead. It is waiting."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Wake it",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {
+                                "effect": "fight",
+                                "enemies": ["drowned_thane"],
+                                "win_step": "thane_won",
+                                "win_text": "The Thane sinks back into the silt."
+                            }
+                        ],
+                        "outcome": "Its eyes open."
+                    },
+                    {
+                        "label": "Bow and pass",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You bow. It does not stir.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "thane_won": {
+                "text": "The Thane's hoard lies at the foot of its chair.",
+                "choices": [
+                    {
+                        "label": "Take the hoard (+90 gold and a consumable)",
+                        "effects": [{"effect": "gold", "amount": 90}, {"effect": "random_item", "count": 1}],
+                        "outcome": "Grave-gold, and something sealed.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_8": {
+                "text": "THE CARRION NEST\n\nScratching in the walls, many and small.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["pack"]},
+                        "text": "THE CARRION NEST\n\nScratching in the walls, many and small.\nThe Beastmaster core reads it: A whole pack, and hungry."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Fight the Carrion Pack for scraps",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "fight", "enemies": ["carrion_pack"], "win_step": "nest_won", "win_text": "The scratching stops."}
+                        ],
+                        "outcome": "They pour out of the walls."
+                    },
+                    {
+                        "label": "Drive them off with fire, and pass free",
+                        "requires": {"core_worn": ["overburn"]},
+                        "hide_unmet": true,
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "Fire, and the walls go quiet.",
+                        "next": "landing"
+                    },
+                    {
+                        "label": "Back away, and climb out",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You back up the stair the way you came, and keep what you found."
+                    }
+                ]
+            },
+            "nest_won": {
+                "text": "Among the bones of the nest: scraps worth taking.",
+                "choices": [
+                    {
+                        "label": "Take the scraps (+30 gold)",
+                        "effects": [{"effect": "gold", "amount": 30}],
+                        "outcome": "Picked clean, but coin is coin.",
+                        "next": "landing"
+                    }
+                ]
+            },
+            "room_9": {
+                "text": "THE STILL POOL\n\nCoins glint at the bottom.",
+                "text_if": [
+                    {
+                        "requires": {"core_worn": ["lethal_aim"]},
+                        "text": "THE STILL POOL\n\nCoins glint at the bottom.\nThe Sharpshooter core reads it: Ripples against the current: a Fen Lurker waits below."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Wade in for the coins",
+                        "effects": [
+                            {"effect": "counter_set", "name": "moving", "value": 0},
+                            {"effect": "fight_mod", "mod": "turn_order", "target": "enemy:kind:fen_lurker", "place": "front", "scope": "next"},
+                            {"effect": "fight", "enemies": ["fen_lurker"], "win_step": "pool_won", "win_text": "The Lurker floats still in the pool."}
+                        ],
+                        "outcome": "The water heaves: a Fen Lurker, and it strikes first.",
+                        "label_if": [{"requires": {"core_worn": ["lethal_aim"]}, "text": "Strike first at the Fen Lurker"}],
+                        "outcome_if": [{"requires": {"core_worn": ["lethal_aim"]}, "text": "You strike before it rises."}],
+                        "effects_if": [
+                            {
+                                "requires": {"core_worn": ["lethal_aim"]},
+                                "value": [
+                                    {"effect": "counter_set", "name": "moving", "value": 0},
+                                    {"effect": "fight_mod", "mod": "turn_order", "target": "party", "place": "front", "scope": "next"},
+                                    {
+                                        "effect": "fight",
+                                        "enemies": ["fen_lurker"],
+                                        "win_step": "pool_won",
+                                        "win_text": "The Lurker floats still in the pool."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Leave the pool",
+                        "effects": [{"effect": "counter_set", "name": "moving", "value": 0}],
+                        "outcome": "You leave the coins where they lie.",
+                        "next": "landing",
+                        "label_if": [{"requires": {"core_worn": ["lethal_aim"]}, "text": "Avoid it, and go on"}]
+                    }
+                ]
+            },
+            "pool_won": {
+                "text": "The coins lie where the Lurker kept them.",
+                "choices": [
+                    {
+                        "label": "Gather the coins (+90 gold)",
+                        "effects": [{"effect": "gold", "amount": 90}],
+                        "outcome": "Wet, cold, and yours.",
+                        "next": "landing"
+                    }
+                ]
+            }
+        }
     }
 }
