@@ -230,14 +230,11 @@ func _s3_loans() -> void:
 	_run.encounter = {}
 	ok(FightMods.heroes_of(_run, String(fm[0]["target"])).size() == 1, "§3: Strength's damage reaches more than its one hero")
 	_new_run()
-	var owed_before := 0
-	for m in _run.party:
-		owed_before += int(m.get("rune_picks_owed", 0))
+	# feat/party-picks — the rune loan is the heroes' rune cache: one row of four runes on the picks screen.
+	var rune_rows := func() -> int: return (_run.party_picks as Array).filter(func(p): return String((p as Dictionary).get("kind", "")) == "rune").size()
+	var owed_before: int = rune_rows.call()
 	_take(_choice("A rune"))
-	var owed := 0
-	for m in _run.party:
-		owed += int(m.get("rune_picks_owed", 0))
-	ok(owed == owed_before + 1 and Debts.price(_run.debts[0]) == 200, "§3: the rune loan did not owe a pick of three against 200")
+	ok(int(rune_rows.call()) == owed_before + 1 and Debts.price(_run.debts[0]) == 200, "§3: the rune loan did not owe the heroes a rune cache against 200")
 	_new_run()
 	ok(Events.failed_reason(_run, _choice("Mercy").get("requires", {})) != "", "§3: Mercy is open with no wound to treat")
 	_run.add_wound(_run.party[0], "gash")

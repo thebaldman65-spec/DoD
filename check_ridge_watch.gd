@@ -388,17 +388,12 @@ func _s5_raid() -> void:
 		items1 += int(_run.items[k])
 	var pending: Variant = _run.get("pending_item")
 	ok(items1 == items0 + 1 or (pending != null and not str(pending).is_empty()), "§5: the Raid paid no item (%d -> %d)" % [items0, items1])
-	var drafted := 0
-	var elite_door := true
-	for m in _run.party:
-		drafted += int(m.get("draft_picks_owed", 0))
-		for s in (m.get("pick_sources", {}) as Dictionary).values():
-			elite_door = elite_door and String(s) == "elite"
-	ok(drafted == 4 and elite_door, "§5: the Raid drafted %d heroes (elite door %s)" % [drafted, elite_door])
-	var runes := 0
-	for m in _run.party:
-		runes += int(m.get("rune_picks_owed", 0))
-	ok(runes == 1, "§5: the Raid owes %d rune picks, not the cache's one" % runes)
+	# feat/party-picks — the elite's spoils are one pick for the heroes (four cards) and one rune cache (four runes), each
+	# a row of the heroes' picks, the draft at the elite's door.
+	var drafts := _party_picks("draft")
+	var elite_door := drafts.all(func(p): return String((p as Dictionary).get("source", "")) == "elite")
+	ok(drafts.size() == 1 and elite_door, "§5: the Raid queued %d picks for the heroes (elite door %s)" % [drafts.size(), elite_door])
+	ok(_party_picks("rune").size() == 1, "§5: the Raid owes %d rune caches, not the cache's one" % _party_picks("rune").size())
 	ok(_mod_kinds(at) == ["no_reward", "malice_start", "turn_order"], "§5: the Raid laid %s" % [_mod_kinds(at)])
 	var front: Dictionary = _mods_on(at)[2] if _mods_on(at).size() > 2 else {}
 	ok(front.get("place") == "front" and front.get("target") == "enemy:chief", "§5: the elite is not put at the front: %s" % [front])
@@ -532,21 +527,31 @@ func _node_here() -> Dictionary:
 	return _run.current_node()
 
 
+
+# feat/party-picks — the heroes' picks of one kind ("draft" or "rune") queued on the run.
+func _party_picks(kind: String) -> Array:
+	return (_run.party_picks as Array).filter(func(p): return String((p as Dictionary).get("kind", "")) == kind)
+
+
+# Drafts owed: the heroes' picks of cards, and any per-hero pick an older door still owes.
+func _drafts_owed() -> int:
+	var n := _party_picks("draft").size()
+	for m in _run.party:
+		n += int(m.get("draft_picks_owed", 0))
+	return n
+
+
 # Every enemy down and the end booked: [gold paid, drafts owed]. Frees the scene.
 func _win(sc: Node) -> Array:
 	var g0 := int(_run.gold)
-	var d0 := 0
-	for m in _run.party:
-		d0 += int(m.get("draft_picks_owed", 0))
+	var d0 := _drafts_owed()
 	for e in sc.enemies:
 		e.hp = 0
 		e.dead = true
 	sc._check_end()
 	for _i in 5:
 		await process_frame
-	var d1 := 0
-	for m in _run.party:
-		d1 += int(m.get("draft_picks_owed", 0))
+	var d1 := _drafts_owed()
 	var out := [int(_run.gold) - g0, d1 - d0]
 	sc.queue_free()
 	await process_frame
