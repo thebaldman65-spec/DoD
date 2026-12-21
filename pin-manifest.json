@@ -49,11 +49,11 @@
   }
  ],
  "source_residency": {
-  "code": 959,
+  "code": 960,
   "narrow": 51,
   "absent": 337,
   "runtime": 121,
-  "unresolved": 7,
+  "unresolved": 6,
   "comment": 52,
   "missing-file": 5,
   "alt-sibling": 3
@@ -3868,12 +3868,13 @@
    "s": "check_hk.gd",
    "fn": "_s1_the_drop",
    "h": "scripts/battle.gd",
-   "n": "if node_type == \"fight\":\n\t\t\t_spoil_row(rows, _fight_drop_line())",
+   "n": "if node_type == \"fight\" and not no_spoils:\n\t\t\t_spoil_row(rows, _fight_drop_line())",
    "p": "+",
-   "r": "unresolved",
+   "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#237"
+   "g": "check_hk.gd#237",
+   "part": "battle_end.gd"
   },
   {
    "s": "check_hk.gd",

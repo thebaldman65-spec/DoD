@@ -430,7 +430,8 @@ func _s1_the_drop() -> void:
 	var ce_end := _fn_end(bat, ce)
 	var body := bat.substr(ce, ce_end - ce)
 	# BATCH LK §1 — the drop's line is a row of the card (`_spoil_row`), where it was appended to the paragraph.
-	ok(body.count("_fight_drop_line()") == 1 and body.contains("if node_type == \"fight\":\n\t\t\t_spoil_row(rows, _fight_drop_line())"),
+	# feat/event-ridge-watch — a fight under the No spoils modifier (`no_reward`) drops none: the guard joins the type's.
+	ok(body.count("_fight_drop_line()") == 1 and body.contains("if node_type == \"fight\" and not no_spoils:\n\t\t\t_spoil_row(rows, _fight_drop_line())"),
 		"§1e: `_check_end`'s victory branch does not call the drop once, under the normal fight's type")
 	var rb := bat.find("func _resolve_boss(")
 	var rb_body := bat.substr(rb, _fn_end(bat, rb) - rb)
