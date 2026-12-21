@@ -115,6 +115,18 @@ const OSSUARY_EVENT := "ossuary_descent"
 const EventAuction := preload("res://scripts/event_auction.gd")
 # THE DEBT-TAKER — the ledger, for the "Settle the debt" buttons and the debug doors (`_draw_debts`).
 const Debts := preload("res://scripts/debts.gd")
+# THE STRANGER'S THREAD — the Test a node menu's ids 34-40: each part started directly, the run set up as the earlier parts
+# would have left it (`_summon_stranger`).
+const STRANGER_EVENTS := ["stranger_meeting", "stranger_hunters", "stranger_reckoning"]
+const STRANGER_ITEMS := {
+	34: [1, 0, "The Stranger's Thread 1: the Meeting"],
+	35: [2, 1, "The Stranger's Thread 2: the Deserter's hunters"],
+	36: [2, 2, "The Stranger's Thread 2: the Heretic's hunters"],
+	37: [2, 3, "The Stranger's Thread 2: the Cutthroat's hunters"],
+	38: [3, 1, "The Stranger's Thread 3: Savior"],
+	39: [3, 2, "The Stranger's Thread 3: Sacrifice"],
+	40: [3, 3, "The Stranger's Thread 3: Traitor"],
+}
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -447,6 +459,9 @@ func _draw_header() -> void:
 		# THE DEBT-TAKER — the loan straight away; and the reckoning now, on whatever debts are open.
 		summon.add_item("The Debt-Taker", 32)
 		summon.add_item("The Debt-Taker: the reckoning now", 33)
+		# THE STRANGER'S THREAD — each part directly: Part 2 as each identity, Part 3 as each outcome.
+		for sid in STRANGER_ITEMS:
+			summon.add_item(String(STRANGER_ITEMS[sid][2]), int(sid))
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -4652,6 +4667,8 @@ func _on_burger(id: int) -> void:
 		33:
 			Debts.open_reckoning(Run)
 			_summon_event(Debts.EVENT)
+		34, 35, 36, 37, 38, 39, 40:
+			_summon_stranger(int(STRANGER_ITEMS[id][0]), int(STRANGER_ITEMS[id][1]))
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4708,6 +4725,8 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: The Debt-Taker"
 		33:
 			return "Test a node: The Debt-Taker's reckoning"
+	if STRANGER_ITEMS.has(id):
+		return "Test a node: %s" % String(STRANGER_ITEMS[id][2])
 	if id >= PICKER_ID_BASE:
 		var ids := _event_picker_ids()
 		var pick := id - PICKER_ID_BASE
@@ -4899,6 +4918,45 @@ func _summon_market(covered: int) -> void:
 	Run.pending_event = "ash_market"
 	EventAuction.state(Run, "ash_market", covered)
 	_summon_event("ash_market")
+
+
+# THE STRANGER'S THREAD — part `part` started directly, wherever the party stands. The thread's flags, modifiers and
+# scheduled parts are cleared first; then the run is set up by replaying the data's own choices — the Meeting's Rescue as
+# identity `which` (Part 3: a random identity) and the Warrior carrying them, and for Part 3 the Past's choice for outcome
+# `which` (1 Savior: pay; 2 Sacrifice: let them choose; 3 Traitor: hand them over) — taking only their flags and
+# modifiers: no gold moves and nothing is scheduled. Part 1 deals its identity as a run would.
+func _summon_stranger(part: int, which: int) -> void:
+	for fl in (Run.run_flags as Dictionary).keys():
+		if String(fl).begins_with("stranger_"):
+			(Run.run_flags as Dictionary).erase(fl)
+	for tag in ["stranger_passive", "stranger_burden", "stranger_reckoning"]:
+		FightMods.remove(Run, {"tag": tag})
+	Run.scheduled_events = (Run.scheduled_events as Array).filter(
+		func(e): return not STRANGER_EVENTS.has(String((e as Dictionary).get("event", ""))))
+	Run.events_due = (Run.events_due as Array).filter(func(e): return not STRANGER_EVENTS.has(String(e)))
+	Run.event_state = {}
+	if part >= 2:
+		var who := which if part == 2 else randi_range(1, 3)
+		Run.pending_event = STRANGER_EVENTS[0]
+		Events.session(Run, STRANGER_EVENTS[0])["counters"]["identity"] = who
+		_stranger_replay(STRANGER_EVENTS[0], "", "Rescue")
+		_stranger_replay(STRANGER_EVENTS[0], "carry", "The Warrior")
+		if part == 3:
+			_stranger_replay(STRANGER_EVENTS[1], "", ["Protect them: pay", "Let them choose", "Hand them over"][which - 1])
+		Run.event_state = {}
+	Run.pending_event = STRANGER_EVENTS[part - 1]
+	_summon_event(STRANGER_EVENTS[part - 1])
+
+
+# One choice of the Thread's data, applied as the debug set-up needs it: its flags and fight modifiers only.
+func _stranger_replay(ev: String, step: String, prefix: String) -> void:
+	for raw in Events.step_cfg(ev, step).get("choices", []):
+		var c: Dictionary = Events.reveal_choice(Run, raw)
+		if String(c.get("label", "")).begins_with(prefix):
+			for fx in c.get("effects", []):
+				if ["flag", "unflag", "fight_mod", "fight_mod_remove"].has(String(fx.get("effect", ""))):
+					Events.apply(Run, fx)
+			return
 
 
 # The hover card for a combat slot: theme, lineup, and the warband's damage

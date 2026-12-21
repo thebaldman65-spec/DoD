@@ -141,7 +141,8 @@ func _s1_legacy() -> void:
 		var cfg := Events.config(String(id))
 		# feat/event-caravan — an authored event built ON the engine (pages, counters or a deal: the Ice-Locked Caravan)
 		# is not one that must read as it did; its own gate holds it (`check_event_caravan`).
-		if cfg.has("steps") or cfg.has("counters") or cfg.has("deal"):
+		# THE STRANGER'S THREAD — and a returning event (`scheduled_only`), which reads the run's flags.
+		if cfg.has("steps") or cfg.has("counters") or cfg.has("deal") or bool(cfg.get("scheduled_only", false)):
 			engine_events += 1
 			continue
 		ok(Events.step_cfg(String(id), "") == cfg, "§1: %s's first page is not the event" % id)

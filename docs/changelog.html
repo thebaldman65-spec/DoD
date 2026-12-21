@@ -16,6 +16,25 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; The Stranger&rsquo;s Thread (feat/event-stranger)</h2>
+<p><b>Event 8 is in the game</b>: a three-part story across the run, on the event engine and the fight modifiers
+(<code>data/events.json</code>: <code>stranger_meeting</code>, <code>stranger_hunters</code>, <code>stranger_reckoning</code>).
+The Meeting is drawn only in zones 1&ndash;2, once a run; its stranger is one of three, dealt hidden and hinted in their words.
+Rescue lays the stranger&rsquo;s passive (+10% damage to elites, a 5% heal after each won fight, or +15% fight gold) and
+<i>Burdened</i> on the hero who carries them (last in every fight&rsquo;s turn order); rob pays 40; walk on does nothing. The
+hunters come on the first step into the next zone: pay 80, fight them (the zone&rsquo;s warband), let them choose, or hand them over
+for 100 (the passive ends). The Reckoning comes after the final zone&rsquo;s boss: Savior (the stranger&rsquo;s strike opens the end boss
+fight, Resolve a quarter full), Sacrifice (one killing blow absorbed) or Traitor (the best relic, or half the gold, taken;
+Malice a quarter full). Every figure is the design&rsquo;s.</p>
+<p><b>What the engine gained for it</b>: <code>schedule</code> at <code>next_zone</code> and at <code>before_end_boss</code>;
+the verb <code>relic_take</code> and the condition <code>min_relics</code>; the fight-modifier kind <code>fight_gold</code>
+(thirteen kinds now) and the optional fields <code>name</code>, <code>against: "elite"</code> (paid blow by blow in the damage
+door) and <code>fraction</code> (Resolve as a share of its cap). <b>Fixed in passing</b>: Escape on an event page took the
+choice as authored, so a choice&rsquo;s <code>effects_if</code> was skipped; it now takes it as the button does. Debug: the map&rsquo;s
+Test a node menu starts each part (seven items). New gate <code>check_event_stranger</code> (143); <code>check_parse</code>
+332 &rarr; 333, <code>check_fight_mods</code> 122 &rarr; 123 (thirteen kinds), <code>test_batch_bk</code> 131 &rarr; 133 (the
+Meeting is one tradeoff more; a <code>scheduled_only</code> event is not held to the decline rule); <code>check_event_engine</code>
+&sect;1 counts a <code>scheduled_only</code> event as built on the engine. <code>check_gp</code>'s seeded road re-rolls: the Meeting is one tradeoff more in the pool, so its seeded road re-rolled (with the old <code>events.json</code> it reads 477).</p>
 <h2>2026-12-20 &mdash; The Debt-Taker (feat/event-debt-taker), Event 7</h2>
 <p>A new tradeoff event, drawn in any zone and at most once a zone: a pale figure offers one loan &mdash; Strength (one hero of
 the player's choice deals 25% more damage until the debt is settled; price 150), Gold (+150; price 180), A rune (a pick of three;

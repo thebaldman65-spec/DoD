@@ -18,6 +18,15 @@
 #   tag     a name `fight_mod_remove {tag}` removes by; source — the event that laid it
 #
 # THE TRACKING (`Run.run_track`, `TRACK_KEYS`) is read by the `track_min` / `track_max` conditions ({key: n}).
+#
+# THE STRANGER'S THREAD added, every field optional:
+#   name      the word the screens and the battle log say for this modifier instead of its kind's (the stranger's
+#             "Burdened")
+#   against   hero_damage only: "elite" — the bonus pays on blows at an enemy of the elite role, and on no other blow
+#             (`_fm_against_mult`, battle.gd); without it the bonus is laid at the spawn on every blow, as before
+#   fraction  resolve_start only: the Resolve the heroes start with as a share of its cap (0.25 is a quarter full),
+#             rounded as malice_start rounds its share; without it `amount` is points
+#   fight_gold (a kind): `amount` more gold from the fight it binds, beside the relics' gold_find_mult (`gold_bonus`)
 class_name FightMods
 
 # The kinds, each with its default target (when it takes one) and the words the screens say.
@@ -34,6 +43,7 @@ const KINDS := {
 	"heal_after_win": {"name": "Heal after a win", "target": "party"},
 	"free_strike": {"name": "Free strike", "target": "random"},
 	"death_ward": {"name": "Killing blow absorbed", "target": ""},
+	"fight_gold": {"name": "Gold from fights", "target": ""},
 }
 const SCOPES := ["run", "next", "node"]
 const FIGHT_TYPES := ["fight", "elite", "miniboss", "boss", "endboss"]
@@ -77,6 +87,7 @@ const DEBUG_SAMPLES := [
 	{"mod": "heal_after_win", "amount": 0.1, "scope": "run"},
 	{"mod": "free_strike", "target": "random"},
 	{"mod": "death_ward", "count": 1},
+	{"mod": "fight_gold", "amount": 0.2},
 ]
 
 
@@ -88,6 +99,8 @@ static func add(run: Node, fx: Dictionary) -> String:
 	if m.is_empty():
 		return ""
 	(run.get("fight_mods") as Array).append(m)
+	if String(m.get("name", "")) != "":
+		return "%s — %s: %s" % [String(m["name"]), scope_words(m), describe(m)]
 	return "%s: %s" % [scope_words(m), describe(m)]
 
 
@@ -106,6 +119,12 @@ static func make(run: Node, fx: Dictionary) -> Dictionary:
 	for key in ["amount", "turns", "count"]:
 		if fx.has(key):
 			fm[key] = float(fx[key]) if key == "amount" else int(fx[key])
+	if fx.has("name"):
+		fm["name"] = String(fx["name"])
+	if kind == "hero_damage" and String(fx.get("against", "")) == "elite":
+		fm["against"] = "elite"
+	if kind == "resolve_start" and fx.has("fraction"):
+		fm["fraction"] = float(fx["fraction"])
 	if kind == "turn_order":
 		fm["place"] = "back" if String(fx.get("place", "front")) == "back" else "front"
 	if fx.has("tag"):
@@ -196,6 +215,22 @@ static func spend(run: Node, used: Array) -> void:
 	run.set("fight_mods", (run.get("fight_mods") as Array).filter(func(m): return not gone.has(int(m.get("uid", -1)))))
 
 
+# fight_gold: the share more gold the fight the run stands in pays, summed over the modifiers that bind it.
+static func gold_bonus(run: Node) -> float:
+	var total := 0.0
+	for m in for_fight(run):
+		if String(m.get("mod", "")) == "fight_gold":
+			total += float(m.get("amount", 0.0))
+	return total
+
+
+# The word a modifier goes by: its own `name`, else its kind's.
+static func title(m: Dictionary) -> String:
+	if String(m.get("name", "")) != "":
+		return String(m["name"])
+	return String((KINDS.get(String(m.get("mod", "")), {}) as Dictionary).get("name", m.get("mod", "")))
+
+
 # The modifiers laid on one map node, for its hover.
 static func on_node(run: Node, slot: int, node: int) -> Array:
 	return (run.get("fight_mods") as Array).filter(func(m): return String(m.get("scope", "")) == "node" \
@@ -252,6 +287,8 @@ static func describe(m: Dictionary) -> String:
 		"malice_start":
 			return "the warband's Malice starts at %d%%" % pct
 		"resolve_start":
+			if m.has("fraction"):
+				return "the heroes' Resolve starts %d%% full" % int(round(float(m["fraction"]) * 100.0))
 			return "the heroes' Resolve starts at %d" % int(m.get("amount", 0))
 		"turn_order":
 			return "%s acts %s" % [target_words(t), "last" if String(m.get("place", "front")) == "back" else "first"]
@@ -268,6 +305,8 @@ static func describe(m: Dictionary) -> String:
 				return "no enemy spends Malice in its first %d turn%s" % [turns, "" if turns == 1 else "s"]
 			return "%s spends no Malice in its first %d turn%s" % [target_words(t), turns, "" if turns == 1 else "s"]
 		"hero_damage":
+			if String(m.get("against", "")) == "elite":
+				return "%s deals %d%% more damage to elites" % [target_words(t), pct]
 			return "%s deals %d%% more damage" % [target_words(t), pct]
 		"hero_max_hp":
 			return "%s: +%d%% maximum health" % [target_words(t), pct]
@@ -279,6 +318,8 @@ static func describe(m: Dictionary) -> String:
 			var w := maxi(int(m.get("count", 1)), 1)
 			return "once a fight, a killing blow on a hero leaves the hero at 1 health" if w == 1 \
 				else "%d times a fight, a killing blow on a hero leaves the hero at 1 health" % w
+		"fight_gold":
+			return "the heroes take %d%% more gold from the fight" % pct
 	return String(m.get("mod", ""))
 
 
@@ -324,6 +365,8 @@ static func scope_words(m: Dictionary) -> String:
 # The whole line a list shows: what it binds, and what it does.
 static func line(m: Dictionary) -> String:
 	var s := "%s: %s" % [scope_words(m), describe(m)]
+	if String(m.get("name", "")) != "":
+		s = "%s — %s" % [String(m["name"]), s]
 	if String(m.get("source", "")) != "":
 		s += "  (from %s)" % String(m.get("source", ""))
 	return s

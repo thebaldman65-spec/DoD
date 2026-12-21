@@ -125,6 +125,12 @@
 #   through the one check (`Run.treat_barred`): while the Silt Crown is held Mercy is greyed and treats nothing.
 #   Event field `once_per_zone` true: the draw offers it again after it was seen, but never twice in one zone. Event field
 #   `terms`: the ledger's figures (interest a step, its cap, where payments double, the Decay's range), read by debts.gd.
+# THE STRANGER'S THREAD (feat/event-stranger): three returning events, read from run flags. What it needed:
+#   schedule {at: "next_zone", slot} (the next zone's column `slot`, its first by default) · {at: "before_end_boss"} (the
+#   final zone's boss column: the event opens after that fight, with the end boss ahead) — `Run.schedule_event`.
+#   Verb: relic_take {} — the run's most valuable relic is taken (a rare before a common; the first held of its tier), and
+#   with it the hero who held it loses it. Condition: min_relics n (the run holds at least n relics).
+#   fight_mod fields name, against: "elite", fraction, and the kind fight_gold (`FightMods`).
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -137,7 +143,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -381,6 +387,9 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 	if req.has("runes_beyond_heroes") and bool(req["runes_beyond_heroes"]) \
 			and (run.absent_class_rune_ids() as Array).is_empty():
 		return String(req.get("reason", "Every class is among the heroes: no rune lies outside them."))
+	# THE STRANGER'S THREAD — the run holds at least this many relics.
+	if req.has("min_relics") and (run.get("active_relics") as Array).size() < int(req["min_relics"]):
+		return String(req.get("reason", "Needs a relic."))
 	if req.has("class_present"):
 		var here_class := false
 		for member in run.get("party"):
@@ -937,6 +946,22 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				else:
 					cut.append("%s carries %d wounds already and takes no more" % [_who(m), int(run.WOUND_LIMIT)])
 			return "; ".join(cut)
+		"relic_take":
+			# THE STRANGER'S THREAD — the most valuable relic the run holds goes: a rare before a common, and among one tier
+			# the first the run took. Its holder (a held relic's) is cleared with it.
+			var held: Array = run.get("active_relics")
+			var taken := ""
+			for tier in ["rare", "common"]:
+				for rid in held:
+					if taken == "" and String((Relics.POOL.get(String(rid), {}) as Dictionary).get("tier", "common")) == tier:
+						taken = String(rid)
+			if taken == "" and not held.is_empty():
+				taken = String(held[0])
+			if taken == "":
+				return ""
+			held.erase(taken)
+			(run.get("relic_holders") as Dictionary).erase(taken)
+			return "RELIC LOST: %s" % String((Relics.POOL.get(taken, {}) as Dictionary).get("name", taken))
 		"rune_pick":
 			# THE ASH MARKET — a pick of three runes for one hero, the elite cache's: the taker is a hero something is left
 			# for (the crest's runes excluded, as the cache's triple excludes them), the triple is rolled now, and it opens
