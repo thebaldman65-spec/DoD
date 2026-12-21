@@ -4,6 +4,28 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Stranger's Thread — 2026-12-20
+
+**Why the identity is a hidden counter and the trust is flags.** The design wants one random thing (who the stranger is)
+and everything else decided by the player. The identity is dealt once when the Meeting opens (the caravan's `deal`), on a
+counter that is never drawn, and the Rescue turns it into a run flag, which is what the later parts read. The "trust" the
+design keeps hidden is the Past's choice itself, kept as one of three run flags; nothing on any screen shows it.
+
+**Why the Reckoning comes after the final zone's boss.** "Right before the final boss" is the end boss. The final zone's
+boss column is the last place a returning event can come due before it, and the event opens when the party is back on the
+map after that fight. The outcome's modifiers name the end boss fight only, so they wait through anything between.
+
+**Why the Traitor takes a relic before gold.** The design says half the gold *or* the most valuable relic. Gold has almost
+nothing left to buy after the final zone's boss, so a theft of gold there would cost the player little; a relic still fights
+in the end boss fight. The relic is taken when the run holds one (a rare before a common), the gold when it holds none. The
+designer may rule otherwise (the PR lists it).
+
+**Why the stranger's strike is a hero's blow.** The stranger fights no one and has no figures. The design gives the strike
+no number, so it is the existing free strike: one hero's basic attack, free, before the first turn.
+
+**Why +10% "against elites" is per blow.** A bonus for the whole elite fight would pay on the escorts too. It is paid in the
+damage door on a blow at an enemy of the elite role and on no other.
+
 ## The Debt-Taker — 2026-12-20
 
 **Why the loans are ordinary verbs inside one `debt` verb.** What a loan gives (gold, a rune pick, a wound treatment, a

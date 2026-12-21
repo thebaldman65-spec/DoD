@@ -895,6 +895,7 @@ var _fm_order: Array = []          # [unit, "front" | "back"] for the opening tu
 var _fm_heroes_fell := 0           # hero falls this fight (raised again or not), for the run's tracking
 var _fm_heal_line := ""            # what heal_after_win healed, said on the victory card
 var _fm_dmg_pick: Dictionary = {}   # hero_damage aimed at "random" / "lowest_hp": modifier uid -> the party slot picked
+var _fm_elite_dmg: Dictionary = {}  # hero_damage `against: "elite"` (the Stranger's Thread): hero -> the share more on elites
 const FM_CHIP_HIDDEN := "fm_hidden"
 const FM_CHIP_CANCEL := "fm_cancelled"
 const FM_COLOR := "#e0c070"
@@ -6305,6 +6306,15 @@ func _fm_load() -> void:
 		return
 	_fm_loaded = true
 	_fight_mods = FightMods.for_fight(Run) if Run.active else []
+
+
+# hero_damage `against: "elite"` (the Stranger's Thread): a blow from `attacker` at an enemy of the elite role pays the
+# share `_apply_fight_mods` laid on that hero; every other blow, 1.0.
+func _fm_against_mult(attacker: BattleUnit, target: BattleUnit) -> float:
+	if _fm_elite_dmg.is_empty() or attacker == null or target == null or target.is_hero \
+			or not _fm_elite_dmg.has(attacker) or not Enemies.roles(target.enemy_kind).has("elite"):
+		return 1.0
+	return 1.0 + float(_fm_elite_dmg[attacker])
 
 
 func _fm_hidden_now(h: BattleUnit) -> bool:

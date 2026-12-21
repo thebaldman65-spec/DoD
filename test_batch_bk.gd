@@ -483,6 +483,10 @@ func _section_events() -> void:
 		var cfg := Events.config(String(id2))
 		if Events.kind(String(id2)) != "tradeoff":
 			continue
+		# THE STRANGER'S THREAD — a returning event is never drawn onto blind (`scheduled_only`): the decline rule is the
+		# drawn node's, and the Thread's later parts are the consequence of a choice already made.
+		if bool(cfg.get("scheduled_only", false)):
+			continue
 		var conversions := 0
 		var decline := false
 		# feat/event-caravan — an event of pages (the Ice-Locked Caravan) offers its conversions across its pages, and its

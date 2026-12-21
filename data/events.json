@@ -6067,5 +6067,644 @@
                 "choices": []
             }
         }
+    },
+    "stranger_meeting": {
+        "title": "The Stranger's Thread",
+        "kind": "tradeoff",
+        "requires": {
+            "zone_slot": [
+                1,
+                2
+            ],
+            "not_flags": [
+                "stranger_met"
+            ]
+        },
+        "counters": {
+            "identity": {
+                "label": "Identity",
+                "start": 0,
+                "min": 0,
+                "max": 3,
+                "hidden": true
+            }
+        },
+        "deal": [
+            {
+                "counters": [
+                    "identity"
+                ],
+                "hands": [
+                    {
+                        "values": [
+                            1
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "values": [
+                            2
+                        ],
+                        "weight": 1
+                    },
+                    {
+                        "values": [
+                            3
+                        ],
+                        "weight": 1
+                    }
+                ]
+            }
+        ],
+        "text": "A wounded stranger lies by the road, too weak to stand.",
+        "text_if": [
+            {
+                "requires": {
+                    "counter_min": {
+                        "identity": 1
+                    },
+                    "counter_max": {
+                        "identity": 1
+                    }
+                },
+                "text": "A wounded stranger lies by the road, too weak to stand. They wear a warband's\ntabard with its sigil cut away. \"Don't let them find me,\" they rasp. \"I know\nhow the warband marches, and where its champions are weak.\""
+            },
+            {
+                "requires": {
+                    "counter_min": {
+                        "identity": 2
+                    },
+                    "counter_max": {
+                        "identity": 2
+                    }
+                },
+                "text": "A wounded stranger lies by the road, too weak to stand. They wear a priest's\nrobe, scorched, its holy sign scratched off. \"The faithful cast me out,\" they\nwhisper. \"But I can still mend what the road breaks.\""
+            },
+            {
+                "requires": {
+                    "counter_min": {
+                        "identity": 3
+                    },
+                    "counter_max": {
+                        "identity": 3
+                    }
+                },
+                "text": "A wounded stranger lies by the road, too weak to stand. Their fingers are\nquick and ringed, and they carry too many knives. \"Help me and I'll make it\nworth your while,\" they grin through the blood. \"I always find the coin.\""
+            }
+        ],
+        "choices": [
+            {
+                "label": "Rescue them: one hero carries them until they recover",
+                "effects": [
+                    {
+                        "effect": "flag",
+                        "name": "stranger_met"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_rescued"
+                    }
+                ],
+                "effects_if": [
+                    {
+                        "requires": {
+                            "counter_min": {
+                                "identity": 1
+                            },
+                            "counter_max": {
+                                "identity": 1
+                            }
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_met"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_rescued"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_deserter"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "hero_damage",
+                                "scope": "run",
+                                "target": "party",
+                                "amount": 0.1,
+                                "against": "elite",
+                                "tag": "stranger_passive",
+                                "name": "The stranger"
+                            }
+                        ]
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {
+                                "identity": 2
+                            },
+                            "counter_max": {
+                                "identity": 2
+                            }
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_met"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_rescued"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_heretic"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "heal_after_win",
+                                "scope": "run",
+                                "target": "party",
+                                "amount": 0.05,
+                                "tag": "stranger_passive",
+                                "name": "The stranger"
+                            }
+                        ]
+                    },
+                    {
+                        "requires": {
+                            "counter_min": {
+                                "identity": 3
+                            },
+                            "counter_max": {
+                                "identity": 3
+                            }
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_met"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_rescued"
+                            },
+                            {
+                                "effect": "flag",
+                                "name": "stranger_cutthroat"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "fight_gold",
+                                "scope": "run",
+                                "amount": 0.15,
+                                "tag": "stranger_passive",
+                                "name": "The stranger"
+                            }
+                        ]
+                    }
+                ],
+                "outcome": "The heroes lift the stranger from the road. From here on, they travel together.",
+                "next": "carry"
+            },
+            {
+                "label": "Rob them (+40 gold)",
+                "effects": [
+                    {
+                        "effect": "gold",
+                        "amount": 40
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_met"
+                    }
+                ],
+                "outcome": "The heroes take the stranger's purse and leave them where they lie."
+            },
+            {
+                "label": "Walk on",
+                "effects": [],
+                "outcome": "The heroes walk on. Behind them, the stranger stops calling out."
+            }
+        ],
+        "steps": {
+            "carry": {
+                "text": "The stranger cannot walk yet. Who carries them? That hero is Burdened until\nthe stranger recovers: last to act as every fight opens.",
+                "choices": [
+                    {
+                        "label": "The Warrior carries them",
+                        "effects": [
+                            {
+                                "effect": "fight_mod",
+                                "mod": "turn_order",
+                                "scope": "run",
+                                "target": "class:warrior",
+                                "place": "back",
+                                "tag": "stranger_burden",
+                                "name": "Burdened"
+                            },
+                            {
+                                "effect": "schedule",
+                                "event": "stranger_hunters",
+                                "at": "next_zone"
+                            }
+                        ],
+                        "outcome": "The Warrior shoulders the stranger, and the road goes on."
+                    },
+                    {
+                        "label": "The Mage carries them",
+                        "effects": [
+                            {
+                                "effect": "fight_mod",
+                                "mod": "turn_order",
+                                "scope": "run",
+                                "target": "class:mage",
+                                "place": "back",
+                                "tag": "stranger_burden",
+                                "name": "Burdened"
+                            },
+                            {
+                                "effect": "schedule",
+                                "event": "stranger_hunters",
+                                "at": "next_zone"
+                            }
+                        ],
+                        "outcome": "The Mage shoulders the stranger, and the road goes on."
+                    },
+                    {
+                        "label": "The Cleric carries them",
+                        "effects": [
+                            {
+                                "effect": "fight_mod",
+                                "mod": "turn_order",
+                                "scope": "run",
+                                "target": "class:cleric",
+                                "place": "back",
+                                "tag": "stranger_burden",
+                                "name": "Burdened"
+                            },
+                            {
+                                "effect": "schedule",
+                                "event": "stranger_hunters",
+                                "at": "next_zone"
+                            }
+                        ],
+                        "outcome": "The Cleric shoulders the stranger, and the road goes on."
+                    },
+                    {
+                        "label": "The Hunter carries them",
+                        "effects": [
+                            {
+                                "effect": "fight_mod",
+                                "mod": "turn_order",
+                                "scope": "run",
+                                "target": "class:hunter",
+                                "place": "back",
+                                "tag": "stranger_burden",
+                                "name": "Burdened"
+                            },
+                            {
+                                "effect": "schedule",
+                                "event": "stranger_hunters",
+                                "at": "next_zone"
+                            }
+                        ],
+                        "outcome": "The Hunter shoulders the stranger, and the road goes on."
+                    }
+                ]
+            }
+        }
+    },
+    "stranger_hunters": {
+        "title": "The Stranger's Thread",
+        "kind": "tradeoff",
+        "scheduled_only": true,
+        "text": "The stranger walks on their own now: no one carries them. Then riders close in\non the road. The stranger's past has caught up with them.",
+        "text_if": [
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_deserter"
+                    ]
+                },
+                "text": "The stranger walks on their own now: no one carries them. Then horns sound\nbehind the ridge. Warband trackers, come to drag their deserter back."
+            },
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_heretic"
+                    ]
+                },
+                "text": "The stranger walks on their own now: no one carries them. Then torches crest\nthe hill. Zealots in white, come to burn their heretic."
+            },
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_cutthroat"
+                    ]
+                },
+                "text": "The stranger walks on their own now: no one carries them. Then men with\ncudgels block the road. A debt gang, come to collect what their thief owes."
+            }
+        ],
+        "choices": [
+            {
+                "label": "Protect them: pay the hunters 80 gold",
+                "requires": {
+                    "min_gold": 80
+                },
+                "effects": [
+                    {
+                        "effect": "gold",
+                        "amount": -80
+                    },
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "stranger_burden"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_savior"
+                    },
+                    {
+                        "effect": "schedule",
+                        "event": "stranger_reckoning",
+                        "at": "before_end_boss"
+                    }
+                ],
+                "outcome": "The hunters count the coin and ride away. The stranger watches the heroes for\na long time."
+            },
+            {
+                "label": "Protect them: fight the hunters",
+                "effects": [
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "stranger_burden"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_savior"
+                    },
+                    {
+                        "effect": "schedule",
+                        "event": "stranger_reckoning",
+                        "at": "before_end_boss"
+                    },
+                    {
+                        "effect": "fight",
+                        "group": "fight",
+                        "win_step": "fought",
+                        "win_text": "The hunters lie scattered on the road."
+                    }
+                ],
+                "outcome": "The heroes stand between the stranger and the hunters."
+            },
+            {
+                "label": "Let them choose: look away while they deal with it",
+                "effects": [
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "stranger_burden"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_sacrifice"
+                    },
+                    {
+                        "effect": "schedule",
+                        "event": "stranger_reckoning",
+                        "at": "before_end_boss"
+                    }
+                ],
+                "outcome": "The heroes look away. When they look back the hunters are gone, and the\nstranger is quieter than before."
+            },
+            {
+                "label": "Hand them over (+100 gold)",
+                "effects": [
+                    {
+                        "effect": "gold",
+                        "amount": 100
+                    },
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "stranger_burden"
+                    },
+                    {
+                        "effect": "fight_mod_remove",
+                        "tag": "stranger_passive"
+                    },
+                    {
+                        "effect": "flag",
+                        "name": "stranger_traitor"
+                    },
+                    {
+                        "effect": "schedule",
+                        "event": "stranger_reckoning",
+                        "at": "before_end_boss"
+                    }
+                ],
+                "outcome": "The hunters pay, and bind the stranger's hands. That night the stranger slips\nthe ropes and is gone. They know the heroes' road."
+            }
+        ],
+        "steps": {
+            "fought": {
+                "text": "The stranger looks at the heroes as if seeing them for the first time. \"No one\nhas ever stood for me,\" they say.",
+                "choices": [
+                    {
+                        "label": "Walk on together",
+                        "effects": [],
+                        "outcome": "The stranger keeps pace with the heroes, closer than before."
+                    }
+                ]
+            }
+        }
+    },
+    "stranger_reckoning": {
+        "title": "The Stranger's Thread",
+        "kind": "tradeoff",
+        "scheduled_only": true,
+        "text": "The last road lies ahead.",
+        "text_if": [
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_savior"
+                    ]
+                },
+                "text": "The stranger is waiting at the start of the last road, armed. \"You stood for\nme,\" they say. \"Now I stand with you.\""
+            },
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_sacrifice"
+                    ]
+                },
+                "text": "The stranger walks beside the heroes toward the last fight, saying little.\n\"Whatever comes,\" they say, \"I will not run this time.\""
+            },
+            {
+                "requires": {
+                    "flags": [
+                        "stranger_traitor"
+                    ]
+                },
+                "text": "The camp has been ransacked. Boot-prints lead toward the enemy's lines: the\nstranger came back, took what they could, and went to warn the foe."
+            }
+        ],
+        "choices": [
+            {
+                "label": "Go on to the final battle",
+                "effects": [
+                    {
+                        "effect": "flag",
+                        "name": "stranger_reckoned"
+                    }
+                ],
+                "effects_if": [
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_traitor"
+                            ],
+                            "min_relics": 1
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_reckoned"
+                            },
+                            {
+                                "effect": "relic_take"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "malice_start",
+                                "name": "The stranger's warning",
+                                "amount": 0.25,
+                                "scope": "next",
+                                "types": [
+                                    "endboss"
+                                ],
+                                "tag": "stranger_reckoning"
+                            }
+                        ]
+                    },
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_traitor"
+                            ]
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_reckoned"
+                            },
+                            {
+                                "effect": "gold_pct",
+                                "amount": -0.5
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "malice_start",
+                                "name": "The stranger's warning",
+                                "amount": 0.25,
+                                "scope": "next",
+                                "types": [
+                                    "endboss"
+                                ],
+                                "tag": "stranger_reckoning"
+                            }
+                        ]
+                    },
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_savior"
+                            ]
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_reckoned"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "free_strike",
+                                "name": "The stranger's strike",
+                                "target": "random",
+                                "scope": "next",
+                                "types": [
+                                    "endboss"
+                                ],
+                                "tag": "stranger_reckoning"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "resolve_start",
+                                "name": "The stranger at your side",
+                                "fraction": 0.25,
+                                "scope": "next",
+                                "types": [
+                                    "endboss"
+                                ],
+                                "tag": "stranger_reckoning"
+                            }
+                        ]
+                    },
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_sacrifice"
+                            ]
+                        },
+                        "value": [
+                            {
+                                "effect": "flag",
+                                "name": "stranger_reckoned"
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "mod": "death_ward",
+                                "name": "The stranger's sacrifice",
+                                "count": 1,
+                                "scope": "next",
+                                "types": [
+                                    "endboss"
+                                ],
+                                "tag": "stranger_reckoning"
+                            }
+                        ]
+                    }
+                ],
+                "outcome": "The heroes go on.",
+                "outcome_if": [
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_traitor"
+                            ]
+                        },
+                        "text": "The enemy knows the heroes are coming."
+                    },
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_savior"
+                            ]
+                        },
+                        "text": "The stranger will open the final battle beside the heroes."
+                    },
+                    {
+                        "requires": {
+                            "flags": [
+                                "stranger_sacrifice"
+                            ]
+                        },
+                        "text": "The stranger will be there when it matters most."
+                    }
+                ]
+            }
+        ]
     }
 }

@@ -1239,6 +1239,17 @@ func schedule_event(fx: Dictionary) -> void:
 			# The NEXT boss: this zone's while the party is short of its last column, the next zone's from there on.
 			var z := zone_idx if slot_idx < BOSS_SLOT - 1 else zone_idx + 1
 			scheduled_events.append({"event": ev, "zone": z, "slot": BOSS_SLOT - 1})
+		# THE STRANGER'S THREAD — the next zone, on its column `slot` (its first by default); and the run's final boss: the
+		# final zone's boss column, so the event opens when the party is back on the map after that fight, with the end
+		# boss still ahead. With no next zone, `next_zone` falls back to the next step.
+		"next_zone":
+			if has_next_zone():
+				scheduled_events.append({"event": ev, "zone": zone_idx + 1,
+					"slot": clampi(int(fx.get("slot", 0)), 0, BOSS_SLOT - 1)})
+			else:
+				scheduled_events.append({"event": ev, "steps": 1})
+		"before_end_boss":
+			scheduled_events.append({"event": ev, "zone": SLOT_COUNT - 1, "slot": BOSS_SLOT})
 		"choose":
 			var options := upcoming_nodes(int(fx.get("within", Events.CHOOSE_WITHIN)))
 			if options.is_empty():
@@ -5667,7 +5678,8 @@ func award_gold(node_type: String) -> int:
 			# Nothing follows it, so the gold is a flourish rather than a
 			# budget — the relic is the reward (Batch BM §6).
 			amount = randi_range(150, 180)
-	amount = int(round(amount * (1.0 + relic_add("gold_find_mult"))))
+	# THE STRANGER'S THREAD — an event's `fight_gold` modifier joins the relics' share (`FightMods.gold_bonus`).
+	amount = int(round(amount * (1.0 + relic_add("gold_find_mult") + FightMods.gold_bonus(self))))
 	gold += amount
 	tally_add("gold_earned", amount)
 	return amount

@@ -1106,6 +1106,8 @@ func _blow_guard(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, r
 		# ownerless read of the mark on the target, called from
 		# `_companion_hit` too, so a beast's blow is paid as a hero's is.
 		raw *= _quarry_mult(strike_target)
+		# THE STRANGER'S THREAD — an event's damage against elites (`_fm_against_mult`, battle.gd).
+		raw *= _fm_against_mult(attacker, strike_target)
 	# BATCH FT — CHANNEL'S PAYOUT SITS IN THIS SUM AND NOWHERE ELSE.
 	# `dmg_bonus` is the ONE general damage multiplier in the game and
 	# this is its one read site, so a class core paying "spell damage"

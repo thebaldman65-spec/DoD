@@ -3566,6 +3566,9 @@ func _fm_spawn_damage(i: int, hero_keys: Array) -> float:
 	_fm_load()
 	var total := 0.0
 	for m in _fm_of("hero_damage"):
+		# THE STRANGER'S THREAD — a bonus against elites pays per blow (`_fm_against_mult`), never at the spawn.
+		if String(m.get("against", "")) != "":
+			continue
 		var target := String(m.get("target", ""))
 		var hit := true
 		if target.begins_with("class:"):
@@ -3632,7 +3635,7 @@ func _fm_units(target: String) -> Array:
 
 
 func _fm_say(m: Dictionary) -> void:
-	_log("[b]%s[/b] — %s" % [String(FightMods.KINDS[String(m["mod"])]["name"]).to_upper(), FightMods.describe(m)], FM_COLOR)
+	_log("[b]%s[/b] — %s" % [FightMods.title(m).to_upper(), FightMods.describe(m)], FM_COLOR)
 
 
 func _apply_fight_mods() -> void:
@@ -3647,6 +3650,8 @@ func _apply_fight_mods() -> void:
 					_refresh_malice_strip()
 			"resolve_start":
 				resolve = clampi(int(m.get("amount", 0)), 0, RESOLVE_CAP)
+				if m.has("fraction"):
+					resolve = clampi(int(round(RESOLVE_CAP * float(m["fraction"]))), 0, RESOLVE_CAP)
 				if not sim:
 					_refresh_resolve_strip()
 			"turn_order":
@@ -3664,7 +3669,11 @@ func _apply_fight_mods() -> void:
 				for e in _fm_enemies(target):
 					_fm_spend_lock[e] = maxi(int(_fm_spend_lock.get(e, 0)), maxi(int(m.get("turns", 1)), 1))
 			"hero_damage":
-				pass  # laid at the spawn, in the hero's `dmg_bonus` beside the relics' (`_fm_spawn_damage`)
+				# laid at the spawn, in the hero's `dmg_bonus` beside the relics' (`_fm_spawn_damage`) — unless it is against
+				# elites (the Stranger's Thread), which is laid here on its heroes and paid blow by blow (`_fm_against_mult`)
+				if String(m.get("against", "")) == "elite":
+					for h in _fm_heroes(target):
+						_fm_elite_dmg[h] = float(_fm_elite_dmg.get(h, 0.0)) + float(m.get("amount", 0.0))
 			"hero_max_hp":
 				for h in _fm_heroes(target):
 					var gain := maxi(int(round(h.max_hp * float(m.get("amount", 0.0)))), 0)
@@ -3677,8 +3686,8 @@ func _apply_fight_mods() -> void:
 					_fm_strikers.append(h)
 			"death_ward":
 				_fm_wards += maxi(int(m.get("count", 1)), 1)
-			"remove_escort", "heal_after_win":
-				pass  # read at the warband's fielding and at the victory
+			"remove_escort", "heal_after_win", "fight_gold":
+				pass  # read at the warband's fielding, at the victory, and in the gold the fight pays (`Run.award_gold`)
 		_fm_say(m)
 	# A ward spent before a quit stays spent: the encounter carries the count, saved as each ward lands (`_fm_ward`).
 	if _fm_wards > 0 and Run.active:

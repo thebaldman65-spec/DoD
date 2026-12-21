@@ -496,13 +496,15 @@ func _walk_away() -> Dictionary:
 	for c in choices:
 		if (c as Dictionary).get("effects", []).is_empty() and String((c as Dictionary).get("next", "")) == "" \
 				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":
-			return c
+			return Events.reveal_choice(Run, c)
 	for c in choices:
 		if (c as Dictionary).get("effects", []).is_empty() \
 				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":
-			return c
+			return Events.reveal_choice(Run, c)
 	if choices.size() == 1 and Events.failed_reason(Run, Events.choice_now(Run, choices[0]).get("requires", {})) == "":
-		return choices[0]
+		# THE STRANGER'S THREAD — as the button would take it: revealed, so a choice's `effects_if` is the one applied (the
+		# Reckoning's one choice does all its work there).
+		return Events.reveal_choice(Run, choices[0])
 	return {}
 
 

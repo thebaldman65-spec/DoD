@@ -118,7 +118,7 @@ func _s1_kinds() -> void:
 	print("\n§1 the kinds and the words")
 	_new_run()
 	ok(Events.VERBS.has("fight_mod") and Events.VERBS.has("fight_mod_remove"), "§1: both verbs are in Events.VERBS")
-	ok(FightMods.KINDS.size() == 12, "§1: twelve kinds (got %d)" % FightMods.KINDS.size())
+	ok(FightMods.KINDS.size() == 13, "§1: thirteen kinds — the Stranger's Thread added fight_gold (got %d)" % FightMods.KINDS.size())
 	var armed := {}
 	for sample in FightMods.DEBUG_SAMPLES:
 		armed[String(sample["mod"])] = true
