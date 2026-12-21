@@ -87,7 +87,8 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
   `check_fe` (FOUND 7, 8); `check_kl` (FOUND 4, a code fix); `check_gq` (FOUND 5); `check_gp` (its seeded road re-rolled).
   Baseline rows moved for `check_gp`, `check_gq`, `check_fe` with HEAD's copy run on HEAD's tree beside each (452, 5038, 79);
   the changelog and each row's note say why. A subset re-run of every red on the repaired tree was green.
-- **The final full run, three lanes, on the committed tree**: see the line below.
+- **The final full run, three lanes, on the committed tree (ad12052)**: `check_de` 910 / 0, no notices; 223 targets, each
+  once, as many logs as names. Clean.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
