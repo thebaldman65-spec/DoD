@@ -8,7 +8,7 @@
   "document": 430
  },
  "floor": {
-  "pins": 2413
+  "pins": 2412
  },
  "falls": [
   {
@@ -40,6 +40,12 @@
    "came_from": 2414,
    "went_to": 2412,
    "reason": "check_fr reads git through a worktree's .git pointer, so its two literal res://.git ref paths are gone"
+  },
+  {
+   "batch": "feat/event-ossuary",
+   "came_from": 2413,
+   "went_to": 2412,
+   "reason": "a mid-batch build pinned the Silt Crown hook under a name later renamed and raised the floor to 2413; the tree's count is class-merge's 2412, so no pin was lost"
   }
  ],
  "source_residency": {
