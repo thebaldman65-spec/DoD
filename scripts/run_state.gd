@@ -3086,6 +3086,29 @@ func roll_rune_candidates(member: Dictionary) -> Array:
 # at its roll (`roll_rune_candidates`), at its answer (`rune_choice`) and where the
 # bargain asks who it can pay. Read off the scope, so a crest rune authored later is
 # left out by doing nothing.
+# feat/event-ossuary — THE SLEEPER's HALL's OUT-OF-CLASS RUNE: the ids of every rune written for a class no hero in the
+# party belongs to (design: "drawn from the classes not in the party"). Ordinary runes only, as the event grant prefers: not
+# retired, not refused, no core rune (it would bring its class's card) and none that needs a card of its class's kit. Empty
+# while every class is among the heroes, which the draft makes every party today (`docs/reports` for this branch).
+func absent_class_rune_ids() -> Array:
+	var present: Array = []
+	for m in party:
+		present.append(String(m.get("key", "")))
+	var out: Array = []
+	for id in Runes.ids():
+		var e: Dictionary = Runes.config(String(id))
+		var scope := String(e.get("scope", ""))
+		if not scope.begins_with("class:") or present.has(scope.trim_prefix("class:")):
+			continue
+		if String(e.get("retired", "")) != "" or Runes.is_refused(e) or Runes.is_engine_rune(String(id)) \
+				or String(e.get("requires_ability", "")) != "":
+			continue
+		if party_rune_names().has(Runes.display_name(e)):
+			continue
+		out.append(String(id))
+	return out
+
+
 func crest_rune_names() -> Array:
 	var out: Array = []
 	for id in Runes.ids():
@@ -3705,6 +3728,10 @@ func note_zone_boss_cleared() -> void:
 	# rule), here and nowhere else: the game and the sim call this once a zone boss, and a resume from the boss card re-enters
 	# `leave_zone_boss`, never this, so a quit and a resume cannot pay it twice.
 	zone_boss_treated = []
+	# feat/event-ossuary — through the one check: while the Silt Crown is held the fall treats nothing, and its card says so
+	# (`wound_treated_line`).
+	if treat_barred() != "":
+		return
 	for zi in party.size():
 		var zkind := treat_one(party[zi])
 		if zkind != "":
@@ -6473,6 +6500,34 @@ const WOUND_LIMIT := 3
 const WOUND_TREAT_PRICE := 50
 
 
+# ══ feat/event-ossuary — CAN A WOUND BE TREATED NOW: THE ONE CHECK ════════════════════════════════════════════════════
+# Every treatment asks this before it treats: the events' `wounded` condition and `treat_wound` verb (the Old Spring, the
+# Deserter's Stash, the Cairn of the Fallen, the Weeping Font, the Caravan's field kit), the Peddler (`treat_refusal`) and a
+# zone boss's fall (`note_zone_boss_cleared`). "" when a wound can be treated; otherwise the sentence every treatment shows,
+# naming the relic that bars it (a relic carrying the `bars_treatment` hook: the Silt Crown). The one way past it is a
+# treatment that says it ignores it (`treat_wound {all, ignores_bar}`: the Sleeper's Hall's third reward, which the
+# Crown is the alternative to).
+func treat_barred() -> String:
+	var by := treat_bar_name()
+	return "" if by == "" else "%s is held: no wound can be treated." % by
+
+
+# The name of the relic that bars treatment ("The Silt Crown"), or "" — for a surface too narrow for the sentence.
+func treat_bar_name() -> String:
+	for id in active_relics:
+		if float((Relics.POOL.get(String(id), {}).get("hooks", {}) as Dictionary).get("bars_treatment", 0)) > 0.0:
+			return String(Relics.POOL[String(id)].get("name", id))
+	return ""
+
+
+# Every Lasting Wound the line-up carries (the Silt Crown's count, read at the fight's spawn).
+func party_wound_count() -> int:
+	var n := 0
+	for m in party:
+		n += wounds_of(m).size()
+	return n
+
+
 # The kinds a member carries, oldest first; a kind this build lacks (a later build's save) is dropped at this door.
 func wounds_of(member: Dictionary) -> Array:
 	var out: Array = []
@@ -6625,6 +6680,9 @@ func wound_line(drawn: Array) -> String:
 
 # The boss card's line for what its fall treated (`zone_boss_treated`), or "".
 func wound_treated_line(pairs: Array) -> String:
+	# feat/event-ossuary — a fall that treated nothing because a relic bars treatment says so, naming it.
+	if pairs.is_empty() and treat_barred() != "" and party_wound_count() > 0:
+		return "THE WOUNDS STAY OPEN: %s" % treat_barred()
 	var said := PackedStringArray()
 	for p in pairs:
 		said.append("%s's %s" % [nameplate(party[int(p[0])]), String(WOUND_INFO[String(p[1])][0])])
@@ -6640,6 +6698,8 @@ func wound_treat_price() -> int:
 
 # Why the Peddler cannot treat a wound now, or "" when he can.
 func treat_refusal() -> String:
+	if treat_barred() != "":
+		return treat_barred()
 	if wound_to_treat(party).is_empty():
 		return "No hero carries a wound."
 	if gold < wound_treat_price():

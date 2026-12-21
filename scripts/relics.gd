@@ -146,6 +146,17 @@ const POOL := {
 	"tollbell": {"name": "Tollkeeper's Bell", "tier": "rare",
 		"desc": "+{=@hooks.victory_gold} gold after every victory.",
 		"hooks": {"victory_gold": 20}},
+	# ---------- unique: found in one place only (feat/event-ossuary) ----------
+	# THE OSSUARY DESCENT's first bottom-chamber reward (design: DoD/design/event-designs.md, Event 4). Never unlocked by a
+	# boss, never drafted, never drawn by an event's random grant and never shelved (`is_unique`): the Sleeper's Hall hands
+	# it over by id (`relic_grant {id}`), outside the run's three relic slots. Two hooks, both every hero's:
+	#   wound_silt_dmg  battle spawn  every hero's damage dealt (+frac, via dmg_bonus), times the Lasting Wounds the heroes
+	#                                  carries when the fight opens (`Run.party_wound_count`)
+	#   bars_treatment   the one check every wound treatment asks (`Run.treat_barred`): while a relic carrying it is held,
+	#                                  no wound can be treated, and every treatment says so, naming the relic
+	"silt_crown": {"name": "The Silt Crown", "tier": "rare", "unique": "The Ossuary Descent",
+		"desc": "Every Lasting Wound the heroes carry gives\nevery hero +{=@hooks.wound_silt_dmg*100}% damage. No wound\ncan be treated while it is held.",
+		"hooks": {"wound_silt_dmg": 0.06, "bars_treatment": 1}},
 }
 
 static var unlocked: Array = []
@@ -200,12 +211,18 @@ static func is_suspended(id: String) -> bool:
 	return String(POOL.get(id, {}).get("suspended", "")) != ""
 
 
+# feat/event-ossuary — A UNIQUE RELIC IS FOUND IN ONE PLACE ONLY, named by its `unique` string: like a suspended one, no
+# draw reaches it (the boss's unlock, an event's random grant) and the shelf does not show it; the place hands it over by id.
+static func is_unique(id: String) -> bool:
+	return String(POOL.get(id, {}).get("unique", "")) != ""
+
+
 # Unlocks one random still-locked relic; returns its info, or {} if all owned.
 static func unlock_random() -> Dictionary:
 	load_data()
 	var locked: Array = []
 	for id in POOL:
-		if not unlocked.has(id) and not is_suspended(String(id)):
+		if not unlocked.has(id) and not is_suspended(String(id)) and not is_unique(String(id)):
 			locked.append(id)
 	if locked.is_empty():
 		return {}

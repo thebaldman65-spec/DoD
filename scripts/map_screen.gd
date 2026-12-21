@@ -109,6 +109,8 @@ const PICKER_ID_BASE := 100
 const FIGHT_MODS_PANEL := preload("res://scripts/fight_mods_panel.gd")
 # feat/event-caravan — the event the Test a node menu starts directly (id 27).
 const CARAVAN_EVENT := "ice_locked_caravan"
+# feat/event-ossuary — the Ossuary Descent, straight away, wherever the party stands.
+const OSSUARY_EVENT := "ossuary_descent"
 # THE ASH MARKET — the market's rules, for the debug door that deals it (`_summon_market`).
 const EventAuction := preload("res://scripts/event_auction.gd")
 
@@ -436,6 +438,10 @@ func _draw_header() -> void:
 		# THE ASH MARKET — straight into the market, with the covered lot dealt or rolled as a run rolls it.
 		summon.add_item("The Ash Market", 28)
 		summon.add_item("The Ash Market (covered lot)", 29)
+		# feat/event-ossuary — the Ossuary Descent dealt fresh; and the Silt Crown with a wound on every hero, to see every
+		# treatment greyed and naming it.
+		summon.add_item("The Ossuary Descent", 30)
+		summon.add_item("The Silt Crown, and a wound on every hero", 31)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -4594,6 +4600,11 @@ func _on_burger(id: int) -> void:
 			_summon_market(-1)
 		29:
 			_summon_market(1)
+		30:
+			Run.event_state = {}
+			_summon_event(OSSUARY_EVENT)
+		31:
+			_debug_silt_crown()
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4642,6 +4653,10 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: The Ash Market"
 		29:
 			return "Test a node: The Ash Market (covered lot)"
+		30:
+			return "Test a node: event %s" % String(Events.config(OSSUARY_EVENT).get("title", OSSUARY_EVENT))
+		31:
+			return "Test a node: the Silt Crown, and a wound on every hero"
 	if id >= PICKER_ID_BASE:
 		var ids := _event_picker_ids()
 		var pick := id - PICKER_ID_BASE
@@ -4805,6 +4820,16 @@ func _open_event_picker() -> void:
 	close.pressed.connect(Music.click)
 	close.pressed.connect(overlay.queue_free)
 	vbox.add_child(close)
+
+
+# feat/event-ossuary — the Silt Crown handed over as the Sleeper's Hall hands it (`relic_grant {id}`), and one wound of a
+# random kind on every hero (`wound`), so the Peddler, the events and a zone boss can be seen barred by it.
+func _debug_silt_crown() -> void:
+	Events.apply(Run, {"effect": "relic_grant", "id": "silt_crown"})
+	Events.apply(Run, {"effect": "wound", "target": "party"})
+	Run.save_run()
+	_toast("The Silt Crown is held, and every hero carries a wound.")
+	_draw_screen()
 
 
 # A summoned event runs through the normal event screen so its own guards

@@ -55,6 +55,9 @@ func _ready() -> void:
 		# game can produce is worse than none (GG's ruling for the glossary, applied to the shelf).
 		if Relics.is_suspended(String(id)):
 			continue
+		# feat/event-ossuary: nor a unique relic — it is found in one place, never unlocked into the collection.
+		if Relics.is_unique(String(id)):
+			continue
 		var owned: bool = Relics.unlocked.has(id)
 		var panel := PanelContainer.new()
 		panel.custom_minimum_size = Vector2(384, 128)
