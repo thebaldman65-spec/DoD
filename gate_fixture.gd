@@ -119,6 +119,11 @@ static func spawn(tree: SceneTree, specs: Array, opts: Dictionary = {}) -> Node:
 		run.encounter = opts["encounter"]
 	for fm in opts.get("fight_mods", []):
 		FightMods.add(run, fm)
+	# feat/event-ridge-watch — a caller may set the run's place on the map (a scouted node, modifiers laid on it) in the same
+	# window, through a callable handed the run. Additive: a caller that passes none gets the fight above.
+	var before: Variant = opts.get("before_spawn")
+	if before is Callable:
+		(before as Callable).call(run)
 	OS.set_environment("DOD_AUTOPLAY", "")
 	OS.set_environment("DOD_ENEMIES_OFF", "1")
 	var scene: Node = load("res://scenes/battle.tscn").instantiate()

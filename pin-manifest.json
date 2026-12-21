@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2412,
-  "source": 1533,
+  "total": 2414,
+  "source": 1535,
   "other": 449,
   "document": 430
  },
  "floor": {
-  "pins": 2412
+  "pins": 2414
  },
  "falls": [
   {
@@ -49,7 +49,7 @@
   }
  ],
  "source_residency": {
-  "code": 958,
+  "code": 960,
   "narrow": 51,
   "absent": 337,
   "runtime": 121,
@@ -3868,7 +3868,7 @@
    "s": "check_hk.gd",
    "fn": "_s1_the_drop",
    "h": "scripts/battle.gd",
-   "n": "if node_type == \"fight\":\n\t\t\t_spoil_row(rows, _fight_drop_line())",
+   "n": "if node_type == \"fight\" and not no_spoils:\n\t\t\t_spoil_row(rows, _fight_drop_line())",
    "p": "+",
    "r": "code",
    "k": "literal",
@@ -13783,6 +13783,28 @@
    "k": "literal",
    "how": "read",
    "g": "check_lr.gd#127"
+  },
+  {
+   "s": "check_ridge_watch.gd",
+   "fn": "_s7_screen",
+   "h": "scripts/map_screen.gd",
+   "n": "_summon_event(RIDGE_WATCH_EVENT)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ridge_watch.gd#399"
+  },
+  {
+   "s": "check_ridge_watch.gd",
+   "fn": "_s7_screen",
+   "h": "scripts/map_screen.gd",
+   "n": "summon.add_item(\"Ridge Watch\", 41)",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_ridge_watch.gd#399"
   },
   {
    "s": "test_batch_ah.gd",

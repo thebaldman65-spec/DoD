@@ -15,6 +15,9 @@
 # choices on a wider panel; the market's last sale ends the event through `_go_on`, as a choice with no `next` does.
 # THE DEBT-TAKER (feat/event-debt-taker): a page with `ledger` draws the debts to pay (`scripts/debt_panel.gd`) above its
 # choices on the same wider panel; the last debt paid ends the event through `_go_on`.
+# RIDGE WATCH (feat/event-ridge-watch): a page marked `scout` draws the watch (scripts/ridge_watch.gd) left of the page — the
+# scouted elite's warband, each body's first move and the opening order — and a page's choices are read through
+# `Events.page_choices`, so one made per escort is drawn and taken like any other.
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
@@ -25,6 +28,7 @@ const DuelScreen := preload("res://scripts/duel_screen.gd")
 const EventAuction := preload("res://scripts/event_auction.gd")
 const AuctionPanel := preload("res://scripts/auction_panel.gd")
 const DebtPanel := preload("res://scripts/debt_panel.gd")
+const RidgeWatch := preload("res://scripts/ridge_watch.gd")
 
 var _resolved := false
 var _outcome_shown := false
@@ -94,6 +98,10 @@ func _draw_screen() -> void:
 	if market or ledger:
 		panel.position = Vector2(168, 150)
 		panel.custom_minimum_size = Vector2(1200, 0)
+	# RIDGE WATCH — a scouting page stands right of the watch's column, wider, so its sabotages read whole on one line.
+	elif bool(page.get("scout", false)):
+		panel.position = SCOUT_PAGE_POS
+		panel.custom_minimum_size = Vector2(SCOUT_PAGE_WIDTH, 0)
 	add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 18)
@@ -121,6 +129,9 @@ func _draw_screen() -> void:
 	text.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75))
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(text)
+	# RIDGE WATCH — the camp below, as the heroes see it, in its own column left of the page.
+	if bool(page.get("scout", false)):
+		_draw_watch()
 	# THE EVENT ENGINE — the event's own counters, every one not marked hidden.
 	var counted := Events.counters_line(Run)
 	if counted != "":
@@ -163,7 +174,7 @@ func _draw_screen() -> void:
 		vbox.add_child(debts.call("setup", Run.pending_event))
 		debts.connect("changed", _redraw)
 		debts.connect("finished", func(outcome: String, lines: Array): _go_on("", outcome, PackedStringArray(lines)))
-	for raw in ([] if playing else page.get("choices", [])):
+	for raw in ([] if playing else Events.page_choices(Run, page)):
 		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)
 		var btn := Button.new()
@@ -377,6 +388,41 @@ func _on_duel_finished(result: Dictionary) -> void:
 	_go_on(String(out["next"]), said, out["lines"])
 
 
+# RIDGE WATCH — the watch: the camp's name and distance, then each body with its first move, then the opening order. Left
+# of the page panel, which a scouting page moves right and widens (48 px margins either side of the 1536 x 864 frame).
+const WATCH_POS := Vector2(48, 168)
+const WATCH_WIDTH := 360
+const SCOUT_PAGE_POS := Vector2(432, 168)
+const SCOUT_PAGE_WIDTH := 1056
+
+
+func _draw_watch() -> void:
+	var lines := RidgeWatch.watch_lines(Run)
+	var box := PanelContainer.new()
+	box.position = WATCH_POS
+	box.custom_minimum_size = Vector2(WATCH_WIDTH, 0)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.05, 0.08, 0.85)
+	sb.border_color = Color(0.55, 0.45, 0.3)
+	sb.set_border_width_all(1)
+	sb.set_content_margin_all(12)
+	box.add_theme_stylebox_override("panel", sb)
+	box.set_meta("ridge_watch", true)
+	add_child(box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	box.add_child(col)
+	for i in lines.size():
+		var ln := Label.new()
+		ln.text = lines[i]
+		ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ln.custom_minimum_size = Vector2(WATCH_WIDTH - 24, 0)
+		ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if i == 0 else HORIZONTAL_ALIGNMENT_LEFT
+		ln.add_theme_font_size_override("font_size", 16 if i == 0 else 15)
+		ln.add_theme_color_override("font_color", Color(0.95, 0.82, 0.55) if i == 0 else Color(0.82, 0.8, 0.74))
+		col.add_child(ln)
+
+
 # The nodes ahead a `schedule {at: "choose"}` offers, one button each: the event comes due on the one taken.
 func _draw_node_pick(vbox: VBoxContainer, pick: Dictionary) -> void:
 	var ask := Label.new()
@@ -490,7 +536,7 @@ func _walk_away() -> Dictionary:
 	var st := Events.session(Run, Run.pending_event)
 	if st.has("choose"):
 		return {}
-	var choices: Array = Events.step_cfg(Run.pending_event, String(st.get("step", ""))).get("choices", [])
+	var choices: Array = Events.page_choices(Run, Events.step_cfg(Run.pending_event, String(st.get("step", ""))))
 	# THE ICE-LOCKED CARAVAN — a choice that does nothing and ENDS the event is the walk-away first; a page whose
 	# do-nothing choices only turn pages (the caravan's crates) is left by its own leave, not by its first crate.
 	for c in choices:

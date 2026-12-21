@@ -9,6 +9,7 @@ signal _skill_done(grade)
 # BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): the ability box's words draw Bleed bold and red.
 const Keywords := preload("res://scripts/keywords.gd")
 const Look := preload("res://scripts/look.gd")  # ART PREVIEW — the pixel-art skin the fight's theme wears (`_fight_theme`)
+const RidgeWatch := preload("res://scripts/ridge_watch.gd")  # feat/event-ridge-watch — the opening a scouted elite fight was seen to have
 
 # BATCH CY §1 — ONE BASELINE, AND IT LIVES ON THE ABILITY. The delay is an
 # ability's property, and `Ability` is where the pure-buff cap has to be written

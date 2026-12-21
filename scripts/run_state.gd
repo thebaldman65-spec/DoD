@@ -3,6 +3,8 @@
 extends Node
 # THE DEBT-TAKER (feat/event-debt-taker) — the ledger of the run's debts, reached by preload.
 const Debts := preload("res://scripts/debts.gd")
+# RIDGE WATCH (feat/event-ridge-watch) — a raided elite's hunt, moved at each step (`advance`), reached by preload.
+const RidgeWatch := preload("res://scripts/ridge_watch.gd")
 
 # BATCH BK: A RUN IS A BRANCHING MAP AGAIN — 3 zones x 16 slots + 1 = 49
 # encounters, the slot after the third zone's boss being the end boss. (§1 says 49; 3 x 16
@@ -1193,6 +1195,9 @@ func advance(node: int) -> void:
 	add_decay(DECAY_PER_STEP)
 	# THE EVENT ENGINE — every step counts the returning events down, the one place a step is taken.
 	_tick_scheduled_events()
+	# RIDGE WATCH — a raided elite that hunts the heroes meets them on the node they just stepped onto. Before
+	# `drop_passed`, so the raid's terms laid on its camp move with it even when the camp stood in this column.
+	RidgeWatch.hunt_step(self)
 	# feat/fight-modifiers — and a modifier laid on a node the party has passed goes with it.
 	FightMods.drop_passed(self)
 	# THE DEBT-TAKER — and every open debt's interest grows by a step.

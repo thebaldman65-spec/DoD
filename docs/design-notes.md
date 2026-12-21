@@ -4,6 +4,29 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Ridge Watch (feat/event-ridge-watch) — 2026-12-20
+
+**Why the scout pins the fight.** The design says the party sees the fight in full: its first-round intents and its opening
+turn order. Both are rolled when a fight opens, so a preview drawn any other way would be a guess the fight could
+contradict. The watch rolls them once, when the event first opens, and stores them on the elite's map node; the fight on
+that node lays its opening clocks out in that order and declares each body's pinned move when the body can pay for it. The
+spacing of the clocks is still the fight's own roll, so only who goes when is fixed, not how far apart.
+
+**Why everything else is a fight modifier.** The fight-modifier system already held a kind for each sabotage (turn order,
+first move cancelled, Malice held, escort removed, hidden, Malice primed), so the event is data: each choice lays its
+modifier on the nearest elite ahead. Two things were missing and were added as small pieces of code: which escort stays
+away (the player's pick, one choice made per escort kind on the page) and a fight that pays no spoils (the Raid).
+
+**Why a raided elite comes for the heroes.** The map is a lattice, so a raided camp could be walked around: the heroes kept
+the spoils and never fought the angry elite. The designer ruled (21 Dec) that the elite hunts them instead. Its fight is
+fought at their next step, whatever lies there, and its camp is left holding an ordinary fight, so the map keeps a fight in
+that column. The raid's terms and the scout's pin move with it. The mark is a key on the camp's map node, so a quit and
+resume keeps it.
+
+**Why the Raid's spoils are the existing verbs.** The elite's spoils are its purse, an item, a draft for every hero and a
+rune cache. Each already had an event verb, so the Raid lists them; only the purse (paid through the battle's own door,
+`Run.award_gold`) and the Gravelight Lantern's extra item needed a field on an existing verb.
+
 ## The Stranger's Thread — 2026-12-20
 
 **Why the identity is a hidden counter and the trust is flags.** The design wants one random thing (who the stranger is)

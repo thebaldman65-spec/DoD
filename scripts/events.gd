@@ -131,19 +131,30 @@
 #   Verb: relic_take {} — the run's most valuable relic is taken (a rare before a common; the first held of its tier), and
 #   with it the hero who held it loses it. Condition: min_relics n (the run holds at least n relics).
 #   fight_mod fields name, against: "elite", fraction, and the kind fight_gold (`FightMods`).
+# RIDGE WATCH (feat/event-ridge-watch): `scout` true on the event pins the elite fight nearest ahead as the event opens
+#   (scripts/ridge_watch.gd: its warband, first moves and opening order, read again by that fight); `scout` true on a page
+#   draws the watch above its text. page.for_each_escort {choice} — one choice per escort kind of the scouted warband,
+#   "{escort}" its name and "{escort_kind}" its id (`page_choices`). Condition: node_ahead {type, within} — a node of that
+#   type lies ahead on the path. Verb fields: gold {purse: node type} pays that fight's purse (`Run.award_gold`) ·
+#   random_item {relic_extra: hook} adds the relics' extra rolls · ability_draft {source} names the pick's door.
+#   Verb: elite_hunts {} — the Raid: the scouted elite comes for the heroes (the designer's ruling on PR #22). Its fight is
+#   fought at the next node they step onto, whichever path they take, and replaces what stood there; its camp becomes an
+#   ordinary fight (`RidgeWatch.mark_hunt`, then `RidgeWatch.hunt_step` from `Run.advance`).
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
 const MiniGames := preload("res://scripts/minigames.gd")
 # THE DEBT-TAKER's ledger, reached by preload.
 const Debts := preload("res://scripts/debts.gd")
+# RIDGE WATCH's scout, reached by preload.
+const RidgeWatch := preload("res://scripts/ridge_watch.gd")
 
 const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take", "elite_hunts"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -429,6 +440,18 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 			if have > int(req["track_max"][tk]):
 				return String(req.get("reason", "Needs %s at %d or less (it is %d)." % [
 					String(FightMods.TRACK_WORDS.get(String(tk), tk)), int(req["track_max"][tk]), have]))
+	# RIDGE WATCH — a node of a type ahead on the path, within `within` columns (the rest of the zone by default).
+	if req.has("node_ahead"):
+		var na: Dictionary = req["node_ahead"]
+		var want := String(na.get("type", ""))
+		var found_node := false
+		for opt in run.upcoming_nodes(int(na.get("within", RidgeWatch.WITHIN))):
+			if String((opt as Dictionary).get("type", "")) == want:
+				found_node = true
+				break
+		if not found_node:
+			return String(req.get("reason", "Needs a %s ahead on the heroes' path." % String(
+				FightMods.TYPE_WORDS.get(want, want))))
 	if req.has("counter_max"):
 		for cn in req["counter_max"]:
 			var have := counter_value(run, String(cn))
@@ -454,7 +477,20 @@ static func session(run: Node, id: String) -> Dictionary:
 			counters[String(cn)] = int((defs[cn] as Dictionary).get("start", 0))
 		st["counters"] = counters
 		_deal(config(id).get("deal", []), counters)
+		# RIDGE WATCH — the elite ahead is scouted, and its opening pinned, as the event opens.
+		if bool(config(id).get("scout", false)):
+			RidgeWatch.scout(run)
 	return st
+
+
+# A page's choices: its `choices`, after one for each escort of the scouted warband when it carries `for_each_escort`.
+# The event screen, its Escape and the sim's bot read a page's choices here.
+static func page_choices(run: Node, page: Dictionary) -> Array:
+	var out: Array = []
+	if page.get("for_each_escort") is Dictionary:
+		out.append_array(RidgeWatch.expand_escorts(run, page["for_each_escort"]))
+	out.append_array(page.get("choices", []))
+	return out
 
 
 # THE ICE-LOCKED CARAVAN — the event's `deal`, onto its counters, once, as the event opens (see the header).
@@ -646,6 +682,9 @@ static func apply(run: Node, fx: Dictionary) -> String:
 	var amount := float(fx.get("amount", 0.0))
 	match String(fx.get("effect", "")):
 		"gold":
+			# RIDGE WATCH — `purse`: the purse that fight pays, through the battle's own door (relics read as there).
+			if fx.has("purse"):
+				return "%+d gold" % int(run.award_gold(String(fx["purse"])))
 			run.set("gold", maxi(int(run.get("gold")) + int(amount), 0))
 			return "%+d gold" % int(amount)
 		"gold_pct":
@@ -721,7 +760,11 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			return "%+d %s" % [landed, run.ITEM_INFO[id][0]]
 		"random_item":
 			var got := PackedStringArray()
-			for i in int(fx.get("count", 1)):
+			# RIDGE WATCH — `relic_extra`: the relics' extra rolls on that hook (the Gravelight Lantern's at an elite's spoils).
+			var rolls := int(fx.get("count", 1))
+			if fx.has("relic_extra"):
+				rolls += int(run.relic_add(String(fx["relic_extra"])))
+			for i in rolls:
 				var id: String = run.random_loot()
 				if run.offer_item(id):
 					got.append("%s (no room — choose on the map)" % run.ITEM_INFO[id][0])
@@ -840,7 +883,7 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			# reachable today and not a theoretical guard.
 			var drafted := PackedStringArray()
 			for m in _targets(run, fx):
-				if run.award_draft_pick(m, "event"):
+				if run.award_draft_pick(m, String(fx.get("source", "event"))):
 					drafted.append(_who(m))
 			if drafted.is_empty():
 				return ""
@@ -992,6 +1035,10 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				return "RUNE: nothing left to hand over — %s." % Runes.empty_offer_reason(looter, held_names, run.party_builds())
 			run.queue_rune_pick(looter, candidates)
 			return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(looter), candidates.size()]
+		"elite_hunts":
+			# RIDGE WATCH — the raided elite comes for the heroes at their next step (`RidgeWatch.mark_hunt`).
+			RidgeWatch.mark_hunt(run)
+			return ""
 		"debt":
 			# THE DEBT-TAKER — a loan: the debt opened and the loan's own effects applied (`Debts.take`).
 			return "\n".join(PackedStringArray(Debts.take(run, fx)))

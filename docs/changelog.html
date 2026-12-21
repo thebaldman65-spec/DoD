@@ -16,6 +16,23 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; Ridge Watch (feat/event-ridge-watch)</h2>
+<p><b>A new event, Event 3 of the event designs.</b> It appears in any zone, but only when an elite fight lies ahead on the
+heroes' path. The heroes scout that elite's camp and see its warband, each body's first move and the opening turn order, and
+the fight then opens as they saw it. They can <b>sabotage</b> it (Cut their sleep, Foul their opening, Steal the war-horn, Lay an
+ambush, each +3 Decay; Thin the escort, +6 Decay, the escort of their choice; two safe, a third gets them spotted and the fight
+starts with Malice 25% full), <b>raid</b> it (the elite's spoils now; the fight pays nothing and starts with Malice 25% full and
+the elite at the front), or leave. Everything it does to the fight is a fight modifier on the elite's node.</p>
+<ul>
+<li><b>The raided elite comes for the heroes</b> (the designer's ruling, 21 Dec): its fight is fought at the next node they
+step onto, whichever path they take, in place of whatever stood there; the camp it left holds an ordinary fight. New verb
+<code>elite_hunts</code>.</li>
+<li>New fight-modifier kind <b>No spoils</b>; <b>Escort removed</b> can name the kind that stays away.</li>
+<li>New condition <code>node_ahead</code>; <code>gold</code> can pay a fight's purse, <code>random_item</code> can add the relics' extra
+rolls, <code>ability_draft</code> can name its door.</li>
+<li>Map &#9776; DEBUG &rsaquo; Test a node &rsaquo; <b>Ridge Watch</b> starts it on the nearest elite ahead.</li>
+</ul>
+
 <h2>2026-12-20 &mdash; The Stranger&rsquo;s Thread (feat/event-stranger)</h2>
 <p><b>Event 8 is in the game</b>: a three-part story across the run, on the event engine and the fight modifiers
 (<code>data/events.json</code>: <code>stranger_meeting</code>, <code>stranger_hunters</code>, <code>stranger_reckoning</code>).

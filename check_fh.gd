@@ -344,7 +344,7 @@ func _s1_the_whole_run() -> void:
 	# BATCH JX §1 — A WIPE BEFORE THE FIRST ZONE BOSS IS THE DESIGNER's COIN, NOT THIS GATE's QUESTION (the comment below: what is
 	# asserted is the drive, not the balance). Since JX the draw deals any zone at the first stage, and the seeded road met an
 	# elite-heavy one the bot did not survive (recon 1: a wipe at the fifteenth encounter, four elites behind it). So the drive is
-	# redrawn — a new seed, a fresh run — only when an attempt wipes before its first zone boss, at most DRIVE_TRIES times; every
+	# redrawn — a new seed, a fresh run — only when an attempt wipes before its first zone boss (or, since feat/event-ridge-watch, its first elite), at most DRIVE_TRIES times; every
 	# attempt is printed, and the arms below read the last. A bound that runs out still reds (`the drive walked only …`).
 	var total_slots := -1
 	var t0 := 0
@@ -352,7 +352,7 @@ func _s1_the_whole_run() -> void:
 	var stalled := ""
 	for attempt in DRIVE_TRIES:
 		if attempt > 0:
-			print("    REDRAWN — attempt %d of %d: the road before wiped after %d encounters, before its first zone boss" % [
+			print("    REDRAWN — attempt %d of %d: the road before wiped after %d encounters, before its first zone boss or its first elite" % [
 				attempt + 1, DRIVE_TRIES, _visited.size()])
 			seed(20260907 + 1000 * attempt)
 			_seen.clear()
@@ -411,7 +411,12 @@ func _s1_the_whole_run() -> void:
 			if _end_boss_beaten or _wipe:
 				break
 		Engine.time_scale = 1.0
-		if not (_wipe and int(_seen.get("type:boss", 0)) == 0):
+		# feat/event-ridge-watch — A WIPE BEFORE THE FIRST ELITE IS THE SAME COIN. The seeded road's first-reachable route
+		# holds no elite in zone 1, and zone 2's road is not the same road from one run of a tree to the next: on 9534c51 the
+		# full 3-lane run's second attempt wiped at the twenty-fourth encounter with no elite walked, so the elite arm below
+		# had nothing to read, and the same tree run alone walked four (31 encounters). A road that wipes before it meets an
+		# elite is redrawn as one that wipes before its zone boss is; a road that LIVES and meets no elite still reds below.
+		if not (_wipe and (int(_seen.get("type:boss", 0)) == 0 or int(_seen.get("type:elite", 0)) == 0)):
 			break
 	ok(total_slots == 49,
 		"§1: the run is %d slots, not the 49 the framing card promises"
