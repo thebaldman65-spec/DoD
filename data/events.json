@@ -7416,5 +7416,407 @@
                 "choices": [{"label": "Leave the cairn", "outcome": "The heroes leave the cairn to its vigil."}]
             }
         }
+    },
+    "oath_stone": {
+        "title": "The Oath-Stone",
+        "kind": "tradeoff",
+        "weight": 10,
+        "requires": {"zone_slot": [1, 2], "not_flags": ["oath_sworn"]},
+        "text": "A weathered stone stands at the roadside, its face scored with the marks of soldiers\nwho swore oaths here before battle. Swear one for the rest of the run, or none.\n\nTier I (when sworn): Every fight starts with 30 Resolve.\nTier II (first zone boss killed under oath): Every hero +10% max health.\nTier III (second zone boss killed under oath): Every hero heals 15% of max health after each won fight.\nEvery zone boss killed under the oath raises it one tier; the bonuses stack.\nBreak the oath and every tier bonus ends: the stone curses the oath-breaker, +10 Decay per tier reached.",
+        "counters": {
+            "offer1": {"label": "Offer 1", "start": 0, "hidden": true},
+            "offer2": {"label": "Offer 2", "start": 0, "hidden": true},
+            "offer3": {"label": "Offer 3", "start": 0, "hidden": true}
+        },
+        "deal": [{"counters": ["offer1", "offer2", "offer3"], "hands": [{"weight": 1, "values": [1, 2, 3, 4, 5, 6, 7, 8]}]}],
+        "oath": {
+            "oaths": {
+                "swift": {
+                    "name": "Oath of the Swift",
+                    "promise": "win every fight within 12 turns",
+                    "watch": {"track": "fight_turns_last", "measure": "value", "max": 12}
+                },
+                "unbroken": {
+                    "name": "Oath of the Unbroken",
+                    "promise": "no hero falls in any fight",
+                    "watch": {"track": "hero_fell_last_fight", "measure": "value", "max": 0}
+                },
+                "denial": {
+                    "name": "Oath of Denial",
+                    "promise": "cancel or deny at least one enemy intent every fight",
+                    "watch": {"track": "intents_cancelled", "measure": "fight", "min": 1}
+                },
+                "true_hand": {
+                    "name": "Oath of the True Hand",
+                    "promise": "never get the worst grade on a press",
+                    "watch": {"track": "sloppy_presses", "measure": "sworn", "max": 0}
+                },
+                "blood": {
+                    "name": "Oath of Blood",
+                    "promise": "every fight ends with at least one enemy bled out",
+                    "watch": {"track": "enemies_bled_out", "measure": "fight", "min": 1}
+                },
+                "iron": {
+                    "name": "Oath of Iron",
+                    "promise": "use no consumables in fights",
+                    "watch": {"track": "consumables_used", "measure": "fight", "max": 0}
+                },
+                "poverty": {
+                    "name": "Oath of Poverty",
+                    "promise": "never buy from the Peddler",
+                    "watch": {"track": "peddler_purchases", "measure": "sworn", "max": 0}
+                },
+                "scarred": {
+                    "name": "Oath of the Scarred",
+                    "promise": "never treat a Lasting Wound",
+                    "watch": {"track": "wounds_treated", "measure": "sworn", "max": 0}
+                }
+            },
+            "tiers": [
+                {
+                    "name": "I",
+                    "reached": "When sworn",
+                    "bonus": "every fight starts with 30 Resolve",
+                    "effects": [{"effect": "fight_mod", "mod": "resolve_start", "scope": "run", "amount": 30}]
+                },
+                {
+                    "name": "II",
+                    "reached": "First zone boss killed under oath",
+                    "bonus": "every hero +10% max health",
+                    "effects": [{"effect": "fight_mod", "mod": "hero_max_hp", "scope": "run", "target": "party", "amount": 0.1}]
+                },
+                {
+                    "name": "III",
+                    "reached": "Second zone boss killed under oath",
+                    "bonus": "every hero heals 15% of max health after each won fight",
+                    "effects": [{"effect": "fight_mod", "mod": "heal_after_win", "scope": "run", "target": "party", "amount": 0.15}]
+                }
+            ],
+            "break_decay_per_tier": 10
+        },
+        "choices": [
+            {
+                "label": "Swear an oath",
+                "effects": [{"effect": "flag", "name": "oath_sworn"}],
+                "label_if": [
+                    {
+                        "requires": {"counter_min": {"offer1": 1}, "counter_max": {"offer1": 1}},
+                        "text": "Swear the Oath of the Swift: win every fight within 12 turns"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 2}, "counter_max": {"offer1": 2}},
+                        "text": "Swear the Oath of the Unbroken: no hero falls in any fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 3}, "counter_max": {"offer1": 3}},
+                        "text": "Swear the Oath of Denial: cancel or deny at least one enemy intent every fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 4}, "counter_max": {"offer1": 4}},
+                        "text": "Swear the Oath of the True Hand: never get the worst grade on a press"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 5}, "counter_max": {"offer1": 5}},
+                        "text": "Swear the Oath of Blood: every fight ends with at least one enemy bled out"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 6}, "counter_max": {"offer1": 6}},
+                        "text": "Swear the Oath of Iron: use no consumables in fights"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 7}, "counter_max": {"offer1": 7}},
+                        "text": "Swear the Oath of Poverty: never buy from the Peddler"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 8}, "counter_max": {"offer1": 8}},
+                        "text": "Swear the Oath of the Scarred: never treat a Lasting Wound"
+                    }
+                ],
+                "effects_if": [
+                    {
+                        "requires": {"counter_min": {"offer1": 1}, "counter_max": {"offer1": 1}},
+                        "value": [{"effect": "oath", "oath": "swift", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 2}, "counter_max": {"offer1": 2}},
+                        "value": [{"effect": "oath", "oath": "unbroken", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 3}, "counter_max": {"offer1": 3}},
+                        "value": [{"effect": "oath", "oath": "denial", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 4}, "counter_max": {"offer1": 4}},
+                        "value": [{"effect": "oath", "oath": "true_hand", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 5}, "counter_max": {"offer1": 5}},
+                        "value": [{"effect": "oath", "oath": "blood", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 6}, "counter_max": {"offer1": 6}},
+                        "value": [{"effect": "oath", "oath": "iron", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 7}, "counter_max": {"offer1": 7}},
+                        "value": [{"effect": "oath", "oath": "poverty", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 8}, "counter_max": {"offer1": 8}},
+                        "value": [{"effect": "oath", "oath": "scarred", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    }
+                ],
+                "outcome": "The stone takes the oath.",
+                "outcome_if": [
+                    {
+                        "requires": {"counter_min": {"offer1": 1}, "counter_max": {"offer1": 1}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Swift. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 2}, "counter_max": {"offer1": 2}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Unbroken. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 3}, "counter_max": {"offer1": 3}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Denial. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 4}, "counter_max": {"offer1": 4}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the True Hand. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 5}, "counter_max": {"offer1": 5}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Blood. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 6}, "counter_max": {"offer1": 6}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Iron. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 7}, "counter_max": {"offer1": 7}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Poverty. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer1": 8}, "counter_max": {"offer1": 8}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Scarred. The stone remembers."
+                    }
+                ]
+            },
+            {
+                "label": "Swear an oath",
+                "effects": [{"effect": "flag", "name": "oath_sworn"}],
+                "label_if": [
+                    {
+                        "requires": {"counter_min": {"offer2": 1}, "counter_max": {"offer2": 1}},
+                        "text": "Swear the Oath of the Swift: win every fight within 12 turns"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 2}, "counter_max": {"offer2": 2}},
+                        "text": "Swear the Oath of the Unbroken: no hero falls in any fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 3}, "counter_max": {"offer2": 3}},
+                        "text": "Swear the Oath of Denial: cancel or deny at least one enemy intent every fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 4}, "counter_max": {"offer2": 4}},
+                        "text": "Swear the Oath of the True Hand: never get the worst grade on a press"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 5}, "counter_max": {"offer2": 5}},
+                        "text": "Swear the Oath of Blood: every fight ends with at least one enemy bled out"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 6}, "counter_max": {"offer2": 6}},
+                        "text": "Swear the Oath of Iron: use no consumables in fights"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 7}, "counter_max": {"offer2": 7}},
+                        "text": "Swear the Oath of Poverty: never buy from the Peddler"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 8}, "counter_max": {"offer2": 8}},
+                        "text": "Swear the Oath of the Scarred: never treat a Lasting Wound"
+                    }
+                ],
+                "effects_if": [
+                    {
+                        "requires": {"counter_min": {"offer2": 1}, "counter_max": {"offer2": 1}},
+                        "value": [{"effect": "oath", "oath": "swift", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 2}, "counter_max": {"offer2": 2}},
+                        "value": [{"effect": "oath", "oath": "unbroken", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 3}, "counter_max": {"offer2": 3}},
+                        "value": [{"effect": "oath", "oath": "denial", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 4}, "counter_max": {"offer2": 4}},
+                        "value": [{"effect": "oath", "oath": "true_hand", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 5}, "counter_max": {"offer2": 5}},
+                        "value": [{"effect": "oath", "oath": "blood", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 6}, "counter_max": {"offer2": 6}},
+                        "value": [{"effect": "oath", "oath": "iron", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 7}, "counter_max": {"offer2": 7}},
+                        "value": [{"effect": "oath", "oath": "poverty", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 8}, "counter_max": {"offer2": 8}},
+                        "value": [{"effect": "oath", "oath": "scarred", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    }
+                ],
+                "outcome": "The stone takes the oath.",
+                "outcome_if": [
+                    {
+                        "requires": {"counter_min": {"offer2": 1}, "counter_max": {"offer2": 1}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Swift. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 2}, "counter_max": {"offer2": 2}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Unbroken. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 3}, "counter_max": {"offer2": 3}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Denial. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 4}, "counter_max": {"offer2": 4}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the True Hand. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 5}, "counter_max": {"offer2": 5}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Blood. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 6}, "counter_max": {"offer2": 6}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Iron. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 7}, "counter_max": {"offer2": 7}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Poverty. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer2": 8}, "counter_max": {"offer2": 8}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Scarred. The stone remembers."
+                    }
+                ]
+            },
+            {
+                "label": "Swear an oath",
+                "effects": [{"effect": "flag", "name": "oath_sworn"}],
+                "label_if": [
+                    {
+                        "requires": {"counter_min": {"offer3": 1}, "counter_max": {"offer3": 1}},
+                        "text": "Swear the Oath of the Swift: win every fight within 12 turns"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 2}, "counter_max": {"offer3": 2}},
+                        "text": "Swear the Oath of the Unbroken: no hero falls in any fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 3}, "counter_max": {"offer3": 3}},
+                        "text": "Swear the Oath of Denial: cancel or deny at least one enemy intent every fight"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 4}, "counter_max": {"offer3": 4}},
+                        "text": "Swear the Oath of the True Hand: never get the worst grade on a press"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 5}, "counter_max": {"offer3": 5}},
+                        "text": "Swear the Oath of Blood: every fight ends with at least one enemy bled out"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 6}, "counter_max": {"offer3": 6}},
+                        "text": "Swear the Oath of Iron: use no consumables in fights"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 7}, "counter_max": {"offer3": 7}},
+                        "text": "Swear the Oath of Poverty: never buy from the Peddler"
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 8}, "counter_max": {"offer3": 8}},
+                        "text": "Swear the Oath of the Scarred: never treat a Lasting Wound"
+                    }
+                ],
+                "effects_if": [
+                    {
+                        "requires": {"counter_min": {"offer3": 1}, "counter_max": {"offer3": 1}},
+                        "value": [{"effect": "oath", "oath": "swift", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 2}, "counter_max": {"offer3": 2}},
+                        "value": [{"effect": "oath", "oath": "unbroken", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 3}, "counter_max": {"offer3": 3}},
+                        "value": [{"effect": "oath", "oath": "denial", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 4}, "counter_max": {"offer3": 4}},
+                        "value": [{"effect": "oath", "oath": "true_hand", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 5}, "counter_max": {"offer3": 5}},
+                        "value": [{"effect": "oath", "oath": "blood", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 6}, "counter_max": {"offer3": 6}},
+                        "value": [{"effect": "oath", "oath": "iron", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 7}, "counter_max": {"offer3": 7}},
+                        "value": [{"effect": "oath", "oath": "poverty", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 8}, "counter_max": {"offer3": 8}},
+                        "value": [{"effect": "oath", "oath": "scarred", "from": "oath_stone"}, {"effect": "flag", "name": "oath_sworn"}]
+                    }
+                ],
+                "outcome": "The stone takes the oath.",
+                "outcome_if": [
+                    {
+                        "requires": {"counter_min": {"offer3": 1}, "counter_max": {"offer3": 1}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Swift. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 2}, "counter_max": {"offer3": 2}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Unbroken. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 3}, "counter_max": {"offer3": 3}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Denial. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 4}, "counter_max": {"offer3": 4}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the True Hand. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 5}, "counter_max": {"offer3": 5}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Blood. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 6}, "counter_max": {"offer3": 6}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Iron. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 7}, "counter_max": {"offer3": 7}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of Poverty. The stone remembers."
+                    },
+                    {
+                        "requires": {"counter_min": {"offer3": 8}, "counter_max": {"offer3": 8}},
+                        "text": "Your heroes lay their hands on the stone and swear the Oath of the Scarred. The stone remembers."
+                    }
+                ]
+            },
+            {"label": "Swear nothing", "outcome": "You leave the stone unsworn."}
+        ]
     }
 }

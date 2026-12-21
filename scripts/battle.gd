@@ -8,6 +8,7 @@ signal _skill_done(grade)
 
 # BATCH LQ — THE KEYWORD DOOR (`scripts/keywords.gd`): the ability box's words draw Bleed bold and red.
 const Keywords := preload("res://scripts/keywords.gd")
+const Oaths := preload("res://scripts/oaths.gd")  # feat/event-oath-stone — the oath's watch opens and closes with the fight
 const Look := preload("res://scripts/look.gd")  # ART PREVIEW — the pixel-art skin the fight's theme wears (`_fight_theme`)
 const RidgeWatch := preload("res://scripts/ridge_watch.gd")  # feat/event-ridge-watch — the opening a scouted elite fight was seen to have
 
@@ -895,6 +896,7 @@ var _fm_strikers: Array = []       # heroes who strike once, free, as the fight 
 var _fm_order: Array = []          # [unit, "front" | "back"] for the opening turn order
 var _fm_heroes_fell := 0           # hero falls this fight (raised again or not), for the run's tracking
 var _fm_heal_line := ""            # what heal_after_win healed, said on the victory card
+var _oath_line := ""               # feat/event-oath-stone — the oath raised a tier, or broken, said on the victory card
 var _fm_dmg_pick: Dictionary = {}   # hero_damage aimed at "random" / "lowest_hp": modifier uid -> the party slot picked
 var _fm_elite_dmg: Dictionary = {}  # hero_damage `against: "elite"` (the Stranger's Thread): hero -> the share more on elites
 const FM_CHIP_HIDDEN := "fm_hidden"
@@ -6307,6 +6309,9 @@ func _fm_load() -> void:
 		return
 	_fm_loaded = true
 	_fight_mods = FightMods.for_fight(Run) if Run.active else []
+	# feat/event-oath-stone — the oath's watch takes the counts as the fight begins (a resumed fight keeps its own).
+	if Run.active:
+		Oaths.fight_open(Run)
 
 
 # hero_damage `against: "elite"` (the Stranger's Thread): a blow from `attacker` at an enemy of the elite role pays the

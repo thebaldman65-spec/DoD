@@ -29,6 +29,7 @@ const EventAuction := preload("res://scripts/event_auction.gd")
 const AuctionPanel := preload("res://scripts/auction_panel.gd")
 const DebtPanel := preload("res://scripts/debt_panel.gd")
 const RidgeWatch := preload("res://scripts/ridge_watch.gd")
+const Oaths := preload("res://scripts/oaths.gd")  # feat/event-oath-stone
 
 var _resolved := false
 var _outcome_shown := false
@@ -232,6 +233,10 @@ func _choose(choice: Dictionary) -> void:
 		var line := Events.apply(Run, fx)
 		if line != "":
 			lines.append(line)
+	# feat/event-oath-stone — an oath the choice broke (a wound treated under the Oath of the Scarred) says so here.
+	var os_news := Oaths.take_news(Run)
+	if os_news != "":
+		lines.append(os_news)
 	_go_on(Events.next_step(Run, Run.pending_event, choice), String(choice.get("outcome", "")), lines)
 
 

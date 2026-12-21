@@ -11,7 +11,7 @@
 #       its types allow and is spent by it, a node modifier binds only its node's fight and goes when the party passes it.
 #   §3  THE EVENT VERBS AND CONDITIONS: `fight_mod` lays and names its event, `fight_mod_remove` lifts by tag and by kind,
 #       `track_min` / `track_max` grey a choice with their sentence; the test event lays its stones.
-#   §4  THE SAVE: written at `Run.SAVE_VERSION` (20 or later: the Debt-Taker's v21, the party picks' v22) with the modifiers, their numbering and the tracking, and read back
+#   §4  THE SAVE: written at `Run.SAVE_VERSION` (20 or later: the Debt-Taker's v21, the party picks' v22, the Oath-Stone's v23) with the modifiers, their numbering and the tracking, and read back
 #       whole; a v19 save loads with none; a modifier of a kind this build does not hold is dropped.
 #   §5  IN A FIGHT: Malice and Resolve open primed; damage and maximum health raised for the fight alone (the victory's sync
 #       writes the member's own maximum); the ward catches one killing blow and stays spent through a quit and a resume; the spend lock refuses the first N turns; a
@@ -243,7 +243,7 @@ func _s3_events() -> void:
 
 func _s4_save() -> void:
 	print("\n§4 the save")
-	# feat/event-debt-taker moved the version to 21 (the debts), feat/party-picks to 22; the modifiers ride every save from 20 on.
+	# feat/event-debt-taker moved the version to 21 (the debts), feat/party-picks to 22, feat/event-oath-stone to 23; the modifiers ride every save from 20 on.
 	ok(int(_run.SAVE_VERSION) >= 20, "§4: the save version is below 20")
 	_new_run()
 	FightMods.add(_run, {"mod": "malice_start", "amount": 0.4, "scope": "run", "tag": "keep"})
@@ -275,7 +275,7 @@ func _s4_save() -> void:
 	ok(_run.load_run() and _run.fight_mods.is_empty() and int(_run.fight_mod_seq) == 0 and _run.run_track.is_empty(),
 		"§4: a v19 save loads with no modifier and every count at 0")
 	# A kind this build does not hold.
-	data["version"] = 20
+	data["version"] = int(_run.SAVE_VERSION)
 	data["fight_mods"] = [{"uid": 1, "mod": "gone_kind", "scope": "run"}, {"uid": 2, "mod": "death_ward", "scope": "run"}]
 	data["run_track"] = {"fights": -4}
 	_write(data)

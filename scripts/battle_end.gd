@@ -15,6 +15,9 @@ func _check_end() -> void:
 	battle_over = true
 	# feat/fight-modifiers — the run's tracking and the spent modifiers, booked once whoever ends the fight.
 	_fm_close()
+	# feat/event-oath-stone — the oath read at the fight's end: kept, raised by a zone boss's fall, or broken.
+	if Run.active:
+		_oath_line = Oaths.fight_close(Run, victory, String(Run.encounter.get("type", "")))
 	if _readout != null:
 		_readout.finish(victory, stalemate)
 	if sim:
@@ -207,7 +210,12 @@ func _check_end() -> void:
 		# BATCH JD §2, JE §1: and a hero still down at the end of this fight takes the relics and not the base.
 		Run.clearing_heal()
 		# feat/fight-modifiers — an event's heal after a won fight, after the clearing heal.
-		_fm_heal_line = FightMods.heal_after_win(Run, _fight_mods)
+		# feat/event-oath-stone — a run modifier lifted since the spawn (an oath broken at this fight's end) heals nobody.
+		var fm_live := {}
+		for fm_m in Run.fight_mods:
+			fm_live[int(fm_m.get("uid", -1))] = true
+		_fm_heal_line = FightMods.heal_after_win(Run, _fight_mods.filter(func(fm_m): return String(fm_m.get("scope", "")) != "run" \
+			or fm_live.has(int(fm_m.get("uid", -1)))))
 		var v_mana := Run.relic_add("victory_mana_pct")
 		if v_mana > 0.0:
 			Run.restore_mana(v_mana)
@@ -240,6 +248,7 @@ func _check_end() -> void:
 		_spoil_row(rows, _fm_heal_line)
 		if no_spoils:
 			rows.append(["NO SPOILS", "the war chest was emptied before the fight."])
+		_spoil_row(rows, _oath_line)  # feat/event-oath-stone
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
@@ -395,6 +404,7 @@ func _resolve_boss(gold_gain: int, is_end: bool) -> void:
 		_spoil_row(rows, _decay_line)
 		_spoil_row(rows, _wound_line)
 		_spoil_row(rows, _fm_heal_line)
+		_spoil_row(rows, _oath_line)  # feat/event-oath-stone
 		Run.bank_zone_boss_points()
 		# BATCH GF — "EACH SPEC" UNTIL GF, AND NO SPEC HAS BANKED ANYTHING SINCE FX:
 		# the purse keys to the class, and `award_zone_boss_points` pays a class

@@ -18,6 +18,7 @@ const Look := preload("res://scripts/look.gd")
 # BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
 # `Keywords.give_tip` (`scripts/keywords.gd`).
 const Keywords := preload("res://scripts/keywords.gd")
+const Oaths := preload("res://scripts/oaths.gd")  # feat/event-oath-stone — the oath a purchase or a treatment can break
 
 # BATCH GT §1 — the rune column's bounds. It starts where it always did (x 620,
 # clear of the Sell buttons that end at 604), runs to the screen's right margin,
@@ -54,6 +55,8 @@ var _sell_pending := ""
 # BATCH HK §3 — which bag rune's Sell is armed, by the rune's name, or "". Its own
 # state beside the pouch's, because arming one must not arm the other.
 var _rune_sell_pending := ""
+# feat/event-oath-stone — the line the oath's break said here, kept on the screen until the party leaves.
+var _oath_news := ""
 
 
 func _ready() -> void:
@@ -134,6 +137,24 @@ func _draw_screen() -> void:
 	gold_label.size = Vector2(1536, 24)
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(gold_label)
+	# feat/event-oath-stone — an oath this counter can break says so under the gold; once broken, the break says so.
+	var os_news := Oaths.take_news(Run)
+	if os_news != "":
+		_oath_news = os_news
+	var os_text := _oath_news if _oath_news != "" else Oaths.warning(Run, ["peddler_purchases", "wounds_treated"])
+	if os_text != "":
+		var os_label := Label.new()
+		os_label.text = os_text
+		os_label.add_theme_font_size_override("font_size", 13)
+		os_label.add_theme_color_override("font_color", Color(0.95, 0.55, 0.45) if _oath_news != "" else Look.TITLE_GOLD)
+		os_label.position = Vector2(TREAT_POS.x + TREAT_W + 8, 122)
+		os_label.size = Vector2(WARD_POS.x - 8 - (TREAT_POS.x + TREAT_W + 8), 22)
+		os_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		os_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		os_label.tooltip_text = os_text
+		os_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		os_label.set_meta("oath_line", true)
+		add_child(os_label)
 	# LN §2 — a one-pixel rule under the top band, as under the hero window's header. It takes no clicks.
 	var rule := ColorRect.new()
 	rule.position = Vector2(24, RULE_Y)

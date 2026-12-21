@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick)</b></p>
+<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -362,7 +362,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker, the Stranger&rsquo;s Thread, Ridge Watch, the Forge-Bell and the Duel at the Cairn among them (below).</li>
+buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker, the Stranger&rsquo;s Thread, Ridge Watch, the Forge-Bell, the Duel at the Cairn and the Oath-Stone among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -379,12 +379,12 @@ return; no event uses it) / relic_grant (random inactive relic; +40 gold when sl
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 mana_pct may take its share of the Mana each hero holds now rather than of the bar, and then passes over a Warrior's Rage /
 <b>ability_draft</b> (one pick for the heroes, four cards from across the heroes' classes, answered on the picks screen like any
-other owed pick) / <b>rune_pick</b> (a rune cache for the heroes, four runes, as from an elite, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / <b>debt</b> (opens a debt and lends what the loan gives, the Debt-Taker below) / rune_pick may draw from the classes no hero belongs to (one hero's pick of three) —
+other owed pick) / <b>rune_pick</b> (a rune cache for the heroes, four runes, as from an elite, opened on the map) / <b>oath</b> (the heroes swear an oath for the rest of the run, &sect;3f) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / <b>debt</b> (opens a debt and lends what the loan gives, the Debt-Taker below) / rune_pick may draw from the classes no hero belongs to (one hero's pick of three) —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
 <code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>, <code>node_ahead</code> (a node of a kind
-lies ahead on the heroes' path)). <code>gold</code> can pay the purse a kind of fight pays, and <code>random_item</code> can add the relics' extra rolls. Adding an event is a JSON edit; adding a verb is one handler. <b>30 events</b>
+lies ahead on the heroes' path)). <code>gold</code> can pay the purse a kind of fight pays, and <code>random_item</code> can add the relics' extra rolls. Adding an event is a JSON edit; adding a verb is one handler. <b>31 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -521,6 +521,20 @@ quitting the game once a hero is sent. The three champions are the same in every
 counts toward nothing a cast counts toward). Each roll is a separate 5% chance per eligible action. A hero keeps each
 champion's Essence once (winning the same one again adds nothing); Essences of different champions are all kept. A hero's
 Essences are named on the hover of their card on the map.</p>
+<p><b>The Oath-Stone</b> (zones 1&ndash;2 of the run, in any zone; once a run): a weathered stone where soldiers swore before battle.
+Each visit offers <b>three oaths drawn at random</b> from eight; the heroes swear one for the rest of the run, or none. The oaths:
+<b>the Swift</b> (win every fight within 12 turns), <b>the Unbroken</b> (no hero falls in any fight), <b>Denial</b> (cancel or deny
+at least one enemy intent every fight), <b>the True Hand</b> (never get the worst grade on a press), <b>Blood</b> (every fight ends
+with at least one enemy bled out), <b>Iron</b> (use no consumables in fights), <b>Poverty</b> (never buy from the Peddler) and
+<b>the Scarred</b> (never treat a Lasting Wound). The run&rsquo;s tracking (&sect;3f) watches the oath: a fight&rsquo;s oaths are read
+as each fight ends (event fights included), and Poverty and the Scarred the moment a purchase or a treatment happens. <b>Tiers</b>
+stack: tier I, when sworn &mdash; every fight starts with <b>30 Resolve</b>; tier II, when the first zone boss is killed under
+the oath &mdash; every hero <b>+10% maximum health</b>; tier III, at the second &mdash; every hero <b>heals 15% of maximum health
+after each won fight</b>. Each tier is a run modifier (&sect;3f) from the stone. <b>Breaking the oath</b> is allowed: every tier
+bonus ends at once and the stone curses the heroes, <b>+10 Decay for every tier reached</b>; a broken oath rises no more and the
+stone is not offered again. The map shows the oath and its tier under the Decay&rsquo;s gauge (its promise, tiers and curse on the
+hover); the Peddler warns under an oath it can break; a break or a new tier is said on the victory card, the Peddler&rsquo;s screen,
+the event page or the map.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>
@@ -686,8 +700,8 @@ and on no other. <b>Resolve primed</b> may name a share of the cap instead of a 
 <p><b>The run&rsquo;s tracking</b> counts what an event can ask about (<code>track_min</code> / <code>track_max</code> conditions): fights
 fought; the last fight&rsquo;s length in turns, the longest and the total; whether a hero fell in the last fight, in how many fights one
 fell and how many falls; consumables used (in a fight or on the map); enemy moves cancelled; Sloppy presses; enemy bleedouts; Peddler
-purchases (an item, a rune, Ward the Road, Treat a Wound); and wounds treated. Modifiers and counts ride the run save (v20). The
-Stranger&rsquo;s Thread lays them (&sect;3b), and Ridge Watch lays its sabotages and its raid as modifiers on the elite's node; the test event <i>TEST &mdash; The Omen Stones</i> (the map&rsquo;s debug event picker) lays them, and the
+purchases (an item, a rune, Ward the Road, Treat a Wound); and wounds treated. Modifiers and counts ride the run save (v20), and the
+oath the heroes swore at the Oath-Stone (&sect;3b) with them (v23). The Stranger&rsquo;s Thread lays them (&sect;3b), Ridge Watch lays its sabotages and its raid as modifiers on the elite's node, and the Oath-Stone's tiers are run modifiers; the test event <i>TEST &mdash; The Omen Stones</i> (the map&rsquo;s debug event picker) lays them, and the
 map&rsquo;s debug menu opens <b>Fight Modifiers and Tracking</b>, which lists every modifier laid and every count and can lay each kind
 on the next fight at a test figure.</p>
 
