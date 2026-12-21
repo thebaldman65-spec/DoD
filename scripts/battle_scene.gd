@@ -891,6 +891,8 @@ func _spawn_units() -> void:
 	for u in heroes:
 		if u.hero_key == "hunter":
 			u.next_time = -0.01
+	# feat/event-ridge-watch — the opening order Ridge Watch showed, laid out before any modifier moves a unit.
+	_rw_pin_order()
 	# feat/fight-modifiers — a unit an event put at the front or the back of the opening order.
 	_fm_turn_order()
 	# BATCH GH — THE PARTY'S LOSSES, LAID ON THE OPENING. Everything above is the
@@ -1271,6 +1273,8 @@ func _run_battle() -> void:
 	# opening-oath and Faith hooks above because those move hero state the
 	# selection policy reads.
 	_declare_all_intents()
+	# feat/event-ridge-watch — and each body the watch saw declares the first move it was seen to ready.
+	_rw_pin_intents()
 	# feat/fight-modifiers — a move an event cancelled is thrown away now, and a free strike lands before the first turn.
 	_fm_open_intents()
 	await _fm_free_strikes()
@@ -3548,10 +3552,13 @@ func _fm_drop_escorts(composition: Array) -> Array:
 		if not out.any(func(k): return _fm_is_chief_kind(String(k))):
 			_log("No escort stands beside a chief here, so none stays away", FM_COLOR)
 			continue
+		# feat/event-ridge-watch — a target naming a kind keeps that kind away (the player's pick); none, the last-listed.
+		var want_kind := String(m.get("target", "")).trim_prefix("enemy:kind:") \
+			if String(m.get("target", "")).begins_with("enemy:kind:") else ""
 		for _i in maxi(int(m.get("count", 1)), 1):
 			var at := -1
 			for i in range(out.size() - 1, -1, -1):
-				if not _fm_is_chief_kind(String(out[i])):
+				if not _fm_is_chief_kind(String(out[i])) and (want_kind == "" or String(out[i]) == want_kind):
 					at = i
 					break
 			if at < 0:
@@ -3686,7 +3693,7 @@ func _apply_fight_mods() -> void:
 					_fm_strikers.append(h)
 			"death_ward":
 				_fm_wards += maxi(int(m.get("count", 1)), 1)
-			"remove_escort", "heal_after_win", "fight_gold":
+			"remove_escort", "heal_after_win", "fight_gold", "no_reward":
 				pass  # read at the warband's fielding, at the victory, and in the gold the fight pays (`Run.award_gold`)
 		_fm_say(m)
 	# A ward spent before a quit stays spent: the encounter carries the count, saved as each ward lands (`_fm_ward`).
@@ -3704,6 +3711,70 @@ func _apply_fight_mods() -> void:
 		for u in _hero_side() + enemies:
 			if not u.dead:
 				_fm_round_left[u] = true
+
+
+# ══ feat/event-ridge-watch — THE OPENING THE WATCH SAW (scripts/ridge_watch.gd) ═══════════════════════════════════════
+# A fight on a node Ridge Watch scouted opens as the party saw it. Each body's token: a hero by party slot, an enemy by its
+# kind and its count among that kind in the warband as fielded (an escort kept away is passed over).
+func _rw_tokens() -> Dictionary:
+	var out := {}
+	for i in heroes.size():
+		if not heroes[i].is_companion:
+			out["h:%d" % i] = heroes[i]
+	var toks: Array = RidgeWatch.tokens(enemies.map(func(e): return e.enemy_kind))
+	for j in enemies.size():
+		out[toks[j]] = enemies[j]
+	return out
+
+
+# The opening clocks the battle rolled, dealt back out in the pinned order: the order is the watch's, the spacing the roll's.
+func _rw_pin_order() -> void:
+	var pin := RidgeWatch.pin_for_fight(Run)
+	if pin.is_empty():
+		return
+	var by_tok := _rw_tokens()
+	var units: Array = []
+	for tok in pin.get("order", []):
+		var u: Variant = by_tok.get(String(tok))
+		if u != null and not (u as BattleUnit).dead and (u as BattleUnit).next_time < INF:
+			units.append(u)
+	var clocks: Array = units.map(func(u): return float(u.next_time))
+	clocks.sort()
+	for i in units.size():
+		units[i].next_time = float(clocks[i])
+
+
+# The first move the watch saw each body ready, declared in place of the one chosen when the body can make it (a blow it
+# can pay for and is ready to throw); the target stays the one the warband's rule chose.
+func _rw_pin_intents() -> void:
+	var pin := RidgeWatch.pin_for_fight(Run)
+	if pin.is_empty():
+		return
+	var intents: Dictionary = pin.get("intents", {})
+	var by_tok := _rw_tokens()
+	for tok in intents:
+		var u: Variant = by_tok.get(String(tok))
+		if u == null or (u as BattleUnit).dead or (u as BattleUnit).intent.is_empty():
+			continue
+		var e: BattleUnit = u
+		var ab := _find_ability(e, String(intents[tok]))
+		if ab == null or ab.damage <= 0 or _eff_cost(e, ab) > e.resource or not _enemy_ready(e, ab) or e.silenced(ab):
+			continue
+		var held: Variant = e.intent.get("ability")
+		if held is Ability and (held as Ability) == ab:
+			continue
+		var tgt: Variant = e.intent.get("target")
+		if tgt == null or not is_instance_valid(tgt) or (tgt as BattleUnit).is_hero == false:
+			var pool := _fm_aimable(_hero_side())
+			if pool.is_empty():
+				continue
+			tgt = _lowest_hp(pool)
+		e.intent["ability"] = ab
+		e.intent["target"] = tgt
+		e.intent["support"] = false
+		e.intent["malice"] = 0
+		e.intent["category"] = _intent_category(e, ab)
+		_refresh_intent_plate(e)
 
 
 # turn_order, once the opening clocks are seeded: FRONT is ahead of every opening roll and behind only the Tracker's

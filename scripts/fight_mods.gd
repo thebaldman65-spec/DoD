@@ -12,6 +12,7 @@
 #                    `within` columns; with none ahead it is the next fight of that type instead. Passed by, it is gone.
 #   amount  a fraction for a percentage (0.25 is 25%), a number of points for Resolve
 #   turns   the turns a spend lock lasts; count — escorts removed, killing blows absorbed (default 1)
+#           remove_escort's target may name the kind that stays away ("enemy:kind:<id>"); none: the last-listed escorts
 #   target  heroes: "party" | "random" | "lowest_hp" | "class:<warrior|mage|cleric|hunter>";
 #           enemies: "enemy:all" | "enemy:chief" | "enemy:first" | "enemy:random" | "enemy:kind:<id>"
 #   place   "front" | "back" (turn_order)
@@ -44,6 +45,9 @@ const KINDS := {
 	"free_strike": {"name": "Free strike", "target": "random"},
 	"death_ward": {"name": "Killing blow absorbed", "target": ""},
 	"fight_gold": {"name": "Gold from fights", "target": ""},
+	# feat/event-ridge-watch — the Raid took the war chest: the fight pays none of its own spoils (its gold and what its
+	# kind drops); a bargain taken at its node still pays its own reward.
+	"no_reward": {"name": "No spoils", "target": ""},
 }
 const SCOPES := ["run", "next", "node"]
 const FIGHT_TYPES := ["fight", "elite", "miniboss", "boss", "endboss"]
@@ -88,6 +92,7 @@ const DEBUG_SAMPLES := [
 	{"mod": "free_strike", "target": "random"},
 	{"mod": "death_ward", "count": 1},
 	{"mod": "fight_gold", "amount": 0.2},
+	{"mod": "no_reward"},
 ]
 
 
@@ -296,6 +301,10 @@ static func describe(m: Dictionary) -> String:
 			return "%s loses its first move" % target_words(t)
 		"remove_escort":
 			var n := maxi(int(m.get("count", 1)), 1)
+			if t.begins_with("enemy:kind:"):
+				var kname := String((Enemies._load().get(t.trim_prefix("enemy:kind:"), {}) as Dictionary).get("unit_name",
+					t.trim_prefix("enemy:kind:")))
+				return "one %s stays away" % kname if n == 1 else "%d of the %s escort stay away" % [n, kname]
 			return "one escort stays away" if n == 1 else "%d escorts stay away" % n
 		"hidden_hero":
 			return "%s is hidden for the first round: no enemy can aim at that hero" % target_words(t)
@@ -320,6 +329,8 @@ static func describe(m: Dictionary) -> String:
 				else "%d times a fight, a killing blow on a hero leaves the hero at 1 health" % w
 		"fight_gold":
 			return "the heroes take %d%% more gold from the fight" % pct
+		"no_reward":
+			return "the fight pays no spoils"
 	return String(m.get("mod", ""))
 
 

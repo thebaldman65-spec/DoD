@@ -197,7 +197,10 @@ func _check_end() -> void:
 		# elites and mini-bosses pay gold and their own spoils; a ZONE BOSS
 		# banks a meta point to Profile in _resolve_boss; the END BOSS pays a
 		# relic and no points at all.
-		var gold_gain := Run.award_gold(node_type)
+		# feat/event-ridge-watch — a fight whose war chest was raided (`no_reward`) pays none of its own spoils: no purse, and
+		# nothing its kind drops. The clearing heal, the Decay and a bargain's reward are not its spoils, and stand.
+		var no_spoils: bool = _fight_mods.any(func(m): return String(m.get("mod", "")) == "no_reward")
+		var gold_gain := 0 if no_spoils else Run.award_gold(node_type)
 		# §6: clearing ANY slot heals the party. This is the whole of the
 		# rest-node replacement, and it rides the SAME relic hook the Chalice of
 		# Dawn already used, so the relic\'s 10% stacks on top of the base 15%.
@@ -235,17 +238,21 @@ func _check_end() -> void:
 		_spoil_row(rows, _decay_line)
 		_spoil_row(rows, _wound_line)
 		_spoil_row(rows, _fm_heal_line)
+		if no_spoils:
+			rows.append(["NO SPOILS", "the war chest was emptied before the fight."])
 		# BATCH HK §1 — A NORMAL FIGHT DROPS ONE RUNE, RANDOM (ruled) — onto the hero
 		# whose class it is, or into the bag for a crest rune, since HR §1.
 		# The `fight` node only: an elite pays its cache below, a mini-boss its
 		# upgrade pick, a boss its relic, pick and slot — and the ruling names normal
 		# fights, so none of those three drops one too. The roll is `Run`'s one door
 		# (`drop_after_fight`), and a full holding keeps the rune for the picks screen's no-room row.
-		if node_type == "fight":
+		if node_type == "fight" and not no_spoils:
 			_spoil_row(rows, _fight_drop_line())
 		# Elite spoils: a rune for a random hero + a consumable on top of the
 		# bigger gold purse — the snowball reward for hunting elites.
-		if node_type == "elite":
+		if node_type == "elite" and no_spoils:
+			Run.tally_add("elites")
+		elif node_type == "elite":
 			Run.tally_add("elites")
 			var looter: Dictionary = Run.party.pick_random()
 			var spoils_at := rows.size()
@@ -321,7 +328,7 @@ func _check_end() -> void:
 		if node_type == "miniboss":
 			Run.tally_add("elites")
 			var mb_names := PackedStringArray()
-			for member in Run.party:
+			for member in ([] if no_spoils else Run.party):
 				if Run.award_upgrade_pick(member):
 					mb_names.append(_hero_label(member))
 			# APPEND, never assign. A mini-boss carries a bargain (AO §2 put the

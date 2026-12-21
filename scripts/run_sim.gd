@@ -820,7 +820,7 @@ static func _resolve_event(run: Node, id: String = "", page: Dictionary = {}) ->
 	# price). Past a mark, an open choice that lowers the Decay first (a POLICY, DV43); otherwise the first open choice.
 	# THE EVENT ENGINE — each read as the party reads it first (`Events.reveal_choice`), as the screen draws it.
 	var choices: Array = []
-	for raw in page.get("choices", []):
+	for raw in Events.page_choices(run, page):  # RIDGE WATCH — a choice made per escort is a choice too
 		var c: Dictionary = Events.reveal_choice(run, raw)
 		choices.append(Events.choice_now(run, c))
 	if run.decay_mark() > 0:

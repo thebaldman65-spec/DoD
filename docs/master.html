@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread)</b></p>
+<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -363,7 +363,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker and the Stranger&rsquo;s Thread among them (below).</li>
+buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker, the Stranger&rsquo;s Thread and Ridge Watch among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -384,7 +384,8 @@ other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as 
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
-<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>27 events</b>
+<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>, <code>node_ahead</code> (a node of a kind
+lies ahead on the heroes' path)). <code>gold</code> can pay the purse a kind of fight pays, and <code>random_item</code> can add the relics' extra rolls. Adding an event is a JSON edit; adding a verb is one handler. <b>28 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -472,6 +473,22 @@ heroes are back on the map after the final zone&rsquo;s boss, with the end boss 
 </ul>
 <p>The Decay grows the 80 gold and the gold the Traitor takes, as it grows every event&rsquo;s gold cost. The map&rsquo;s debug menu
 starts each part directly (Test a node: <i>The Stranger&rsquo;s Thread 1</i>, <i>2</i> as each identity, <i>3</i> as each outcome).</p>
+<p><b>Ridge Watch</b> (any zone, any stage, but only when an <b>elite fight lies ahead on the heroes' path</b>): the heroes look down
+on the camp of the nearest elite fight ahead and see it in full, in a column beside the page &mdash; the elite and its escort,
+each body's first move, and the opening turn order. What they see is what they meet: that fight opens in that order, and each
+body declares the move it was seen to ready when it can pay for it. Whatever the heroes do here binds <b>that elite fight</b>,
+however many steps later it comes (its map hover names it). They choose one plan, or leave:</p>
+<ul>
+<li><b>Sabotage</b> (an easier fight), each sabotage once and each paid in Decay: <b>Cut their sleep</b>, the elite starts at
+the back of the turn order (+3); <b>Foul their opening</b>, the elite's first intent is cancelled (+3); <b>Steal the
+war-horn</b>, the elite cannot spend Malice for its first 3 turns (+3); <b>Thin the escort</b>, one escort enemy of the
+player's choice does not show up (+6); <b>Lay an ambush</b>, one hero, drawn at random, starts hidden and cannot be aimed at in
+the first round (+3). Two are safe. <b>A third is allowed but always gets the heroes spotted</b>: the fight then starts with the
+warband's Malice 25% full. Three is the most.</li>
+<li><b>Raid the camp</b> (better tools, a harder fight): the heroes take the elite fight's spoils now &mdash; its purse, its
+item, a draft for every hero and its rune cache &mdash; and that fight pays none of its own spoils. It starts with the
+warband's Malice 25% full and the elite at the front of the turn order.</li>
+</ul>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>
@@ -620,12 +637,13 @@ by default), whose hover then says what it carries; passed by, it is gone &mdash
 <li><b>Malice primed</b>: the warband&rsquo;s Malice opens at a share of its cap. <b>Resolve primed</b>: the heroes&rsquo; Resolve opens at a number.</li>
 <li><b>Turn order</b>: a hero or an enemy opens at the front of the turn order (behind only the Tracker) or at the back.</li>
 <li><b>First move cancelled</b>: an enemy (the warband&rsquo;s chief by default) has its first declared move thrown away and loses its first turn, as a stun takes one; a chip says so until then.</li>
-<li><b>Escort removed</b>: beside a chief (an elite or a boss), the last-listed escort is not fielded. A warband with no chief keeps every body.</li>
+<li><b>Escort removed</b>: beside a chief (an elite or a boss), the last-listed escort is not fielded, or one of the kind the event names. A warband with no chief keeps every body.</li>
 <li><b>Hidden</b>: one hero cannot be aimed at by the warband during the first round, which ends when every unit present at the start of the fight has had its turn (a lost turn counts; a unit that falls or is held first is not waited on); a chip says so. A hero standing alone cannot hide.</li>
 <li><b>Malice held</b>: an enemy cannot spend Malice on its first N turns.</li>
 <li><b>Damage</b> and <b>Maximum health</b>: heroes deal a share more damage, or carry a share more maximum health, for the fight alone.</li>
 <li><b>Heal after a win</b>: after each won fight, heroes heal a share of maximum health (said on the victory card).</li>
 <li><b>Free strike</b>: one hero&rsquo;s basic attack lands on a random enemy before the first turn, costing no turn.</li>
+<li><b>No spoils</b>: the fight pays none of its own spoils (its purse and what its kind drops); the clearing heal, the Decay and a bargain's reward stand.</li>
 <li><b>Killing blow absorbed</b>: once a fight, a blow that would fell a hero leaves the hero at 1 health instead, after every save of the hero&rsquo;s own. A spent ward stays spent if the fight is quit and resumed.</li>
 <li><b>Gold from fights</b>: a won fight pays a share more gold, added to the gold-find relics&rsquo; share.</li>
 </ul>
@@ -636,7 +654,7 @@ and on no other. <b>Resolve primed</b> may name a share of the cap instead of a 
 fought; the last fight&rsquo;s length in turns, the longest and the total; whether a hero fell in the last fight, in how many fights one
 fell and how many falls; consumables used (in a fight or on the map); enemy moves cancelled; Sloppy presses; enemy bleedouts; Peddler
 purchases (an item, a rune, Ward the Road, Treat a Wound); and wounds treated. Modifiers and counts ride the run save (v20). The
-Stranger&rsquo;s Thread lays them (&sect;3b); the test event <i>TEST &mdash; The Omen Stones</i> (the map&rsquo;s debug event picker) lays them, and the
+Stranger&rsquo;s Thread lays them (&sect;3b), and Ridge Watch lays its sabotages and its raid as modifiers on the elite's node; the test event <i>TEST &mdash; The Omen Stones</i> (the map&rsquo;s debug event picker) lays them, and the
 map&rsquo;s debug menu opens <b>Fight Modifiers and Tracking</b>, which lists every modifier laid and every count and can lay each kind
 on the next fight at a test figure.</p>
 

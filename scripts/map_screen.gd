@@ -127,6 +127,9 @@ const STRANGER_ITEMS := {
 	39: [3, 2, "The Stranger's Thread 3: Sacrifice"],
 	40: [3, 3, "The Stranger's Thread 3: Traitor"],
 }
+# feat/event-ridge-watch — the event the Test a node menu starts directly (id 41), on the nearest elite ahead.
+const RIDGE_WATCH_EVENT := "ridge_watch"
+const RidgeWatch := preload("res://scripts/ridge_watch.gd")
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -462,6 +465,8 @@ func _draw_header() -> void:
 		# THE STRANGER'S THREAD — each part directly: Part 2 as each identity, Part 3 as each outcome.
 		for sid in STRANGER_ITEMS:
 			summon.add_item(String(STRANGER_ITEMS[sid][2]), int(sid))
+		# feat/event-ridge-watch — Ridge Watch on the nearest elite fight ahead (it needs one on the path).
+		summon.add_item("Ridge Watch", 41)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -4669,6 +4674,11 @@ func _on_burger(id: int) -> void:
 			_summon_event(Debts.EVENT)
 		34, 35, 36, 37, 38, 39, 40:
 			_summon_stranger(int(STRANGER_ITEMS[id][0]), int(STRANGER_ITEMS[id][1]))
+		41:
+			if RidgeWatch.elite_ahead(Run).is_empty():
+				_toast("DEBUG: Ridge Watch needs an elite fight ahead on the heroes' path — none lies ahead")
+				return
+			_summon_event(RIDGE_WATCH_EVENT)
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4725,6 +4735,8 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: The Debt-Taker"
 		33:
 			return "Test a node: The Debt-Taker's reckoning"
+		41:
+			return "Test a node: event %s" % String(Events.config(RIDGE_WATCH_EVENT).get("title", RIDGE_WATCH_EVENT))
 	if STRANGER_ITEMS.has(id):
 		return "Test a node: %s" % String(STRANGER_ITEMS[id][2])
 	if id >= PICKER_ID_BASE:

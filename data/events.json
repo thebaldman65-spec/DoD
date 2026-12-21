@@ -6706,5 +6706,394 @@
                 ]
             }
         ]
+    },
+    "ridge_watch": {
+        "title": "Ridge Watch",
+        "kind": "tradeoff",
+        "weight": 10,
+        "requires": {"node_ahead": {"type": "elite", "within": 16}, "reason": "Only when an elite fight lies ahead on the heroes' path."},
+        "scout": true,
+        "start": "ridge",
+        "counters": {
+            "sabotages": {"label": "Sabotages", "start": 0, "min": 0, "max": 3},
+            "cut_sleep": {"start": 0, "min": 0, "max": 1, "hidden": true},
+            "foul_opening": {"start": 0, "min": 0, "max": 1, "hidden": true},
+            "war_horn": {"start": 0, "min": 0, "max": 1, "hidden": true},
+            "thin_escort": {"start": 0, "min": 0, "max": 1, "hidden": true},
+            "ambush": {"start": 0, "min": 0, "max": 1, "hidden": true}
+        },
+        "steps": {
+            "ridge": {
+                "scout": true,
+                "text": "From a ridge above the road the heroes look down on a warband's camp: the elite fight that waits\nfor them ahead. Its fires burn low, and nobody below has seen them yet.",
+                "choices": [
+                    {
+                        "label": "Sabotage the camp: an easier fight, paid for in Decay",
+                        "next": "sabotage",
+                        "outcome": "The heroes settle in to wait for the fires to die."
+                    },
+                    {
+                        "label": "Raid the camp: the elite's spoils now, and a harder fight that pays nothing",
+                        "effects": [
+                            {"effect": "gold", "purse": "elite"},
+                            {"effect": "random_item", "count": 1, "relic_extra": "loot_extra"},
+                            {"effect": "ability_draft", "target": "party", "source": "elite"},
+                            {"effect": "rune_pick"},
+                            {"effect": "fight_mod", "scope": "node", "node_type": "elite", "within": 16, "tag": "ridge_watch", "mod": "no_reward"},
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "malice_start",
+                                "amount": 0.25
+                            },
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "turn_order",
+                                "target": "enemy:chief",
+                                "place": "front"
+                            }
+                        ],
+                        "outcome": "The heroes empty the war chest while the warband is out. It will know who did it:\nthe fight starts with its Malice 25% full and the elite at the front of the turn order."
+                    },
+                    {"label": "Leave them be", "outcome": "The heroes slip back down the far side of the ridge."}
+                ]
+            },
+            "sabotage": {
+                "scout": true,
+                "text": "Choose the sabotages; each one costs Decay, the time it takes. Two are safe. A third is allowed,\nbut it always gets the heroes spotted: the fight then starts with the warband's Malice 25% full.",
+                "text_if": [
+                    {
+                        "requires": {"counter_min": {"sabotages": 2}, "counter_max": {"sabotages": 2}},
+                        "text": "Two sabotages are laid, and both are safe. A third is allowed, but it gets the heroes\nspotted: the fight will start with the warband's Malice 25% full."
+                    },
+                    {
+                        "requires": {"counter_min": {"sabotages": 3}},
+                        "text": "Three sabotages are laid, and the heroes were seen laying the last: the fight will\nstart with the warband's Malice 25% full."
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "Cut their sleep: the elite starts at the back of the turn order (+3 Decay)",
+                        "label_if": [{"requires": {"counter_min": {"cut_sleep": 1}}, "text": "Cut their sleep — done"}],
+                        "requires": {"counter_max": {"cut_sleep": 0, "sabotages": 2}},
+                        "requires_if": [
+                            {"requires": {"counter_min": {"cut_sleep": 1}}, "value": {"counter_max": {"cut_sleep": 0}, "reason": "Done already."}},
+                            {
+                                "requires": {"counter_min": {"sabotages": 3}},
+                                "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                            }
+                        ],
+                        "effects": [
+                            {"effect": "counter", "name": "sabotages", "amount": 1},
+                            {"effect": "counter", "name": "cut_sleep", "amount": 1},
+                            {"effect": "decay", "amount": 3},
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "turn_order",
+                                "target": "enemy:chief",
+                                "place": "back"
+                            }
+                        ],
+                        "effects_if": [
+                            {
+                                "requires": {"counter_min": {"sabotages": 2}},
+                                "value": [
+                                    {"effect": "counter", "name": "sabotages", "amount": 1},
+                                    {"effect": "counter", "name": "cut_sleep", "amount": 1},
+                                    {"effect": "decay", "amount": 3},
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "turn_order",
+                                        "target": "enemy:chief",
+                                        "place": "back"
+                                    },
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "malice_start",
+                                        "amount": 0.25
+                                    }
+                                ]
+                            }
+                        ],
+                        "outcome": "The heroes keep the camp awake all night. The elite will be slow to rise.",
+                        "next": "sabotage"
+                    },
+                    {
+                        "label": "Foul their opening: the elite's first intent is cancelled (+3 Decay)",
+                        "label_if": [{"requires": {"counter_min": {"foul_opening": 1}}, "text": "Foul their opening — done"}],
+                        "requires": {"counter_max": {"foul_opening": 0, "sabotages": 2}},
+                        "requires_if": [
+                            {
+                                "requires": {"counter_min": {"foul_opening": 1}},
+                                "value": {"counter_max": {"foul_opening": 0}, "reason": "Done already."}
+                            },
+                            {
+                                "requires": {"counter_min": {"sabotages": 3}},
+                                "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                            }
+                        ],
+                        "effects": [
+                            {"effect": "counter", "name": "sabotages", "amount": 1},
+                            {"effect": "counter", "name": "foul_opening", "amount": 1},
+                            {"effect": "decay", "amount": 3},
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "cancel_intent",
+                                "target": "enemy:chief"
+                            }
+                        ],
+                        "effects_if": [
+                            {
+                                "requires": {"counter_min": {"sabotages": 2}},
+                                "value": [
+                                    {"effect": "counter", "name": "sabotages", "amount": 1},
+                                    {"effect": "counter", "name": "foul_opening", "amount": 1},
+                                    {"effect": "decay", "amount": 3},
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "cancel_intent",
+                                        "target": "enemy:chief"
+                                    },
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "malice_start",
+                                        "amount": 0.25
+                                    }
+                                ]
+                            }
+                        ],
+                        "outcome": "The heroes foul the elite's gear. Its first move will come to nothing.",
+                        "next": "sabotage"
+                    },
+                    {
+                        "label": "Steal the war-horn: the elite can't use its Malice spend for the first 3 turns (+3 Decay)",
+                        "label_if": [{"requires": {"counter_min": {"war_horn": 1}}, "text": "Steal the war-horn — done"}],
+                        "requires": {"counter_max": {"war_horn": 0, "sabotages": 2}},
+                        "requires_if": [
+                            {"requires": {"counter_min": {"war_horn": 1}}, "value": {"counter_max": {"war_horn": 0}, "reason": "Done already."}},
+                            {
+                                "requires": {"counter_min": {"sabotages": 3}},
+                                "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                            }
+                        ],
+                        "effects": [
+                            {"effect": "counter", "name": "sabotages", "amount": 1},
+                            {"effect": "counter", "name": "war_horn", "amount": 1},
+                            {"effect": "decay", "amount": 3},
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "spend_lock",
+                                "target": "enemy:chief",
+                                "turns": 3
+                            }
+                        ],
+                        "effects_if": [
+                            {
+                                "requires": {"counter_min": {"sabotages": 2}},
+                                "value": [
+                                    {"effect": "counter", "name": "sabotages", "amount": 1},
+                                    {"effect": "counter", "name": "war_horn", "amount": 1},
+                                    {"effect": "decay", "amount": 3},
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "spend_lock",
+                                        "target": "enemy:chief",
+                                        "turns": 3
+                                    },
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "malice_start",
+                                        "amount": 0.25
+                                    }
+                                ]
+                            }
+                        ],
+                        "outcome": "The war-horn is gone. The elite will have to fight without it for a while.",
+                        "next": "sabotage"
+                    },
+                    {
+                        "label": "Thin the escort: one escort enemy of your choice doesn't show up (+6 Decay)",
+                        "label_if": [{"requires": {"counter_min": {"thin_escort": 1}}, "text": "Thin the escort — done"}],
+                        "requires": {"counter_max": {"thin_escort": 0, "sabotages": 2}},
+                        "requires_if": [
+                            {"requires": {"counter_min": {"thin_escort": 1}}, "value": {"counter_max": {"thin_escort": 0}, "reason": "Done already."}},
+                            {
+                                "requires": {"counter_min": {"sabotages": 3}},
+                                "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                            }
+                        ],
+                        "next": "thin",
+                        "outcome": "The heroes watch the escort's fires."
+                    },
+                    {
+                        "label": "Lay an ambush: one hero starts hidden, untargetable in the first round (+3 Decay)",
+                        "label_if": [{"requires": {"counter_min": {"ambush": 1}}, "text": "Lay an ambush — done"}],
+                        "requires": {"counter_max": {"ambush": 0, "sabotages": 2}},
+                        "requires_if": [
+                            {"requires": {"counter_min": {"ambush": 1}}, "value": {"counter_max": {"ambush": 0}, "reason": "Done already."}},
+                            {
+                                "requires": {"counter_min": {"sabotages": 3}},
+                                "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                            }
+                        ],
+                        "effects": [
+                            {"effect": "counter", "name": "sabotages", "amount": 1},
+                            {"effect": "counter", "name": "ambush", "amount": 1},
+                            {"effect": "decay", "amount": 3},
+                            {
+                                "effect": "fight_mod",
+                                "scope": "node",
+                                "node_type": "elite",
+                                "within": 16,
+                                "tag": "ridge_watch",
+                                "mod": "hidden_hero",
+                                "target": "random"
+                            }
+                        ],
+                        "effects_if": [
+                            {
+                                "requires": {"counter_min": {"sabotages": 2}},
+                                "value": [
+                                    {"effect": "counter", "name": "sabotages", "amount": 1},
+                                    {"effect": "counter", "name": "ambush", "amount": 1},
+                                    {"effect": "decay", "amount": 3},
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "hidden_hero",
+                                        "target": "random"
+                                    },
+                                    {
+                                        "effect": "fight_mod",
+                                        "scope": "node",
+                                        "node_type": "elite",
+                                        "within": 16,
+                                        "tag": "ridge_watch",
+                                        "mod": "malice_start",
+                                        "amount": 0.25
+                                    }
+                                ]
+                            }
+                        ],
+                        "outcome": "The heroes lay an ambush on the road to the camp. One of them will start the fight hidden.",
+                        "next": "sabotage"
+                    },
+                    {"label": "Back to the ridge", "requires": {"counter_max": {"sabotages": 0}}, "hide_unmet": true, "next": "ridge", "outcome": ""},
+                    {
+                        "label": "Slip away before dawn",
+                        "outcome": "The heroes slip away before dawn. What they did tonight waits for them at the camp."
+                    }
+                ]
+            },
+            "thin": {
+                "scout": true,
+                "text": "Which of the escort is kept from the fight?",
+                "for_each_escort": {
+                    "label": "{escort}: stays away from the fight (+6 Decay)",
+                    "label_if": [{"requires": {"counter_min": {"thin_escort": 1}}, "text": "{escort} — done"}],
+                    "requires": {"counter_max": {"thin_escort": 0, "sabotages": 2}},
+                    "requires_if": [
+                        {"requires": {"counter_min": {"thin_escort": 1}}, "value": {"counter_max": {"thin_escort": 0}, "reason": "Done already."}},
+                        {
+                            "requires": {"counter_min": {"sabotages": 3}},
+                            "value": {"counter_max": {"sabotages": 2}, "reason": "Three sabotages are all the night allows."}
+                        }
+                    ],
+                    "effects": [
+                        {"effect": "counter", "name": "sabotages", "amount": 1},
+                        {"effect": "counter", "name": "thin_escort", "amount": 1},
+                        {"effect": "decay", "amount": 6},
+                        {
+                            "effect": "fight_mod",
+                            "scope": "node",
+                            "node_type": "elite",
+                            "within": 16,
+                            "tag": "ridge_watch",
+                            "mod": "remove_escort",
+                            "target": "enemy:kind:{escort_kind}",
+                            "count": 1
+                        }
+                    ],
+                    "effects_if": [
+                        {
+                            "requires": {"counter_min": {"sabotages": 2}},
+                            "value": [
+                                {"effect": "counter", "name": "sabotages", "amount": 1},
+                                {"effect": "counter", "name": "thin_escort", "amount": 1},
+                                {"effect": "decay", "amount": 6},
+                                {
+                                    "effect": "fight_mod",
+                                    "scope": "node",
+                                    "node_type": "elite",
+                                    "within": 16,
+                                    "tag": "ridge_watch",
+                                    "mod": "remove_escort",
+                                    "target": "enemy:kind:{escort_kind}",
+                                    "count": 1
+                                },
+                                {
+                                    "effect": "fight_mod",
+                                    "scope": "node",
+                                    "node_type": "elite",
+                                    "within": 16,
+                                    "tag": "ridge_watch",
+                                    "mod": "malice_start",
+                                    "amount": 0.25
+                                }
+                            ]
+                        }
+                    ],
+                    "outcome": "Before dawn, one of the escort wanders from the fire and does not come back.",
+                    "next": "sabotage"
+                },
+                "choices": [{"label": "None of them — back to the camp", "next": "sabotage", "outcome": ""}]
+            }
+        }
     }
 }
