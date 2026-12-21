@@ -35,7 +35,9 @@ const WANT_HOLDER_HOOKS := ["hero_attack_mult", "dmg_type_mult", "hero_max_hp_mu
 	"hero_speed_add", "hero_crit_add", "hero_con_add", "hero_resist_add"]
 # JY's ruling 12's four, and the six CX recorded as party-wide by nature: every hero's, never a holder's.
 const EVERY_HERO_HOOKS := ["victory_heal_pct", "victory_mana_pct", "fallen_recover", "resource_floor_pct",
-	"start_items", "start_gold", "gold_find_mult", "shop_discount", "loot_extra", "victory_gold"]
+	"start_items", "start_gold", "gold_find_mult", "shop_discount", "loot_extra", "victory_gold",
+	# feat/event-ossuary — the Silt Crown's two: every hero's damage by the heroes' wounds, and the bar on every treatment.
+	"wound_silt_dmg", "bars_treatment"]
 # HEAD's figures before KD, when each paid every hero (`scripts/relics.gd` at 090687d). The ruling is the relation —
 # twice what it paid every hero — so the table is the before, and §2 asserts the after against it.
 const BEFORE_KD := {

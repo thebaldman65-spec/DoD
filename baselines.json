@@ -2656,8 +2656,8 @@
   "check_kd": {
    "kind": "gate",
    "checks": [
-    241,
-    241
+    250,
+    250
    ],
    "checks_obs": 1,
    "fails": [
@@ -2665,7 +2665,7 @@
     0
    ],
    "fails_obs": 1,
-   "note": "**BATCH KD: NEW.** A relic belongs to one hero (CX's ruling; JY's ruling 12, answered at JZ): §1 the eight spawn stat hooks pay only a relic's holder, and a relic is held exactly when it carries one, none mixing; §2 every held relic's figure twice HEAD's (the designer's ruling at KD); §3 a held relic's words name its holder, none says All heroes; §4 `Run.hand_relic` is the one door and refuses what it should, and the party-wide readers refuse a holder hook; §5 the spawn pays the holder alone, driven; §6 the holders ride the save (v17) and a v16 save loads them owed; §7 the map hands an owed relic first on arrival and after the framing card, driven; §8 the bot's hand-out policy; §9 the player's files."
+   "note": "**feat/event-ossuary: 241 → 250.** The Silt Crown joins the pool its loops walk (seven checks: its hooks classified, its words, its tokens resolved, not held), and its two hooks, `wound_silt_dmg` and `bars_treatment`, join `EVERY_HERO_HOOKS` (two checks: neither is a holder hook). Read 250 / 0 in a lane.  |  **BATCH KD: NEW.** A relic belongs to one hero (CX's ruling; JY's ruling 12, answered at JZ): §1 the eight spawn stat hooks pay only a relic's holder, and a relic is held exactly when it carries one, none mixing; §2 every held relic's figure twice HEAD's (the designer's ruling at KD); §3 a held relic's words name its holder, none says All heroes; §4 `Run.hand_relic` is the one door and refuses what it should, and the party-wide readers refuse a holder hook; §5 the spawn pays the holder alone, driven; §6 the holders ride the save (v17) and a v16 save loads them owed; §7 the map hands an owed relic first on arrival and after the framing card, driven; §8 the bot's hand-out policy; §9 the player's files."
   },
   "check_ke": {
    "kind": "gate",
