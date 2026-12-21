@@ -92,6 +92,7 @@ const MEMBER_KEYS := {
 	"companions_standing": "read at its door: a kind `COMPANION_STATS` lacks is not returned (GH)",
 	"fell_last_fight": "a flag",
 	"wounds": "LD: read at its door: a kind `WOUND_KINDS` lacks is dropped (`Run.wounds_of`)",
+	"essences": "feat/event-duel: read at its door: an entry of a kind no battle door asks for is inert (`BattleUnit.essence_of`)",
 	"bm_abilities": "CARDS", "bm_equipped": "CARDS", "draft_refused": "CARDS", "draft_candidates": "CARDS",
 	"bm_candidates": "CARDS", "upgrades": "CARDS", "up_candidates": "CARDS",
 	"runes": "RUNES", "engines": "RUNES", "rune_candidates": "RUNES", "engine_offer": "RUNES",

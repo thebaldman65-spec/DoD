@@ -891,18 +891,8 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# BATCH KJ — FLANK's RECORD: a body of the warband that reaches a hero is booked on it until the hero's next turn.
 		if not attacker.is_hero and strike_target.is_hero:
 			_kj_note_struck(strike_target, attacker)
-		# feat/event-duel — THE OAKBOUND KNIGHT's ESSENCE: an enemy's blow on the hero who holds it is negated whole on its
-		# roll — damage, Break damage and on-hit effects, as a Block takes them — asked above the Block roll, so a blow it
-		# negates spends no Interpose charge. A retaliation is no attack; a blow already missed never reaches here.
-		if not is_counter and strike_target.is_hero and not attacker.is_hero and not strike_target.dead \
-				and _essence_roll(strike_target, "negate_attack"):
-			_volley_arrow(attacker, strike_target, false)
-			_stat("attacks")
-			strike_target.float_text("NEGATED", Color(0.62, 0.85, 0.55))
-			_log("%s's Essence of the Oakbound Knight negates %s's %s" % [strike_target.unit_name,
-				attacker.unit_name, ab.display_name], "#9fd48c")
-			await _wait(0.45)
-			_dmg_frame(attacker, ab.display_name)
+		# feat/event-duel — the Oakbound Knight's Essence stops the blow whole, as a Block does (`_essence_negate`).
+		if await _essence_negate(attacker, strike_target, ab, is_counter):
 			if attacker.dead:
 				break
 			continue
@@ -4308,6 +4298,24 @@ func _essence_roll(u: BattleUnit, kind: String) -> bool:
 		return false
 	var e := u.essence_of(kind)
 	return not e.is_empty() and randf() < float(e.get("chance", 0.0))
+
+
+# THE OAKBOUND KNIGHT's ESSENCE: an enemy's blow on the hero who holds it is negated whole on its roll — damage, Break
+# damage and on-hit effects, as a Block takes them. Asked in the strike loop just above the Block roll (below the blow-met
+# door, so a negated blow is met, as a blocked one is), so a blow it negates spends no Interpose charge. A retaliation is
+# no attack; a blow already missed never reaches it. True when the blow was negated.
+func _essence_negate(attacker: BattleUnit, strike_target: BattleUnit, ab: Ability, is_counter: bool) -> bool:
+	if is_counter or not strike_target.is_hero or attacker.is_hero or strike_target.dead \
+			or not _essence_roll(strike_target, "negate_attack"):
+		return false
+	_volley_arrow(attacker, strike_target, false)
+	_stat("attacks")
+	strike_target.float_text("NEGATED", Color(0.62, 0.85, 0.55))
+	_log("%s's Essence of the Oakbound Knight negates %s's %s" % [strike_target.unit_name,
+		attacker.unit_name, ab.display_name], "#9fd48c")
+	await _wait(0.45)
+	_dmg_frame(attacker, ab.display_name)
+	return true
 
 
 # The action of `ab` again, by the hero who just made it, when an Essence says so.

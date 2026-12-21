@@ -4,6 +4,30 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Duel at the Cairn — 2026-12-20
+
+**Why the Essences are data on the duel, not on the champions.** The brief put the event's data in `data/events.json`, and
+the figure (5%) is the event's reward, not part of the duel's rules: the duel demo uses the same champions and gives nothing.
+So the duel effect carries `essences` (name, kind, chance, words) and the battle reads the chance off the hero's copy. Code
+holds only the three kinds, which are what data cannot say: where in a fight each one acts.
+
+**Why "magic" means "not physical" and the basic attack is no ability.** The game has no magic tag; an ability's school
+(`dmg_type`) is physical or one of six others, so a magic ability is one whose school is not physical. That takes in heals
+(the Cleric's Heal is holy). The basic attack is already "no ability" for the Royal Edict, so the Sage's Essence skips it;
+the Worgen's Essence speaks of a physical *attack*, so it takes the basic attack in. Both are listed for a ruling.
+
+**Why the second action is a reaction.** Rampage and Implosion already make a free second strike as a reaction (`is_counter`):
+it is not a cast, so Echo, the Edict and the Essences themselves do not count it, and one Essence cannot chain into another.
+The copy keeps every field of the ability (unlike `_free_copy`, which keeps only a strike), so a heal or an area spell repeats
+whole.
+
+**Why the negate sits above the Block roll.** The design says "negate an attack". Block is the game's whole-blow stop, so
+the Essence stops what a Block stops (damage, Break, what the blow lays), and it is asked first so it spends no Interpose
+charge.
+
+**Why the dice are thrown only for a holder.** A run with no Essence draws exactly the numbers it drew before, so seeded
+gates and sims move only where an Essence is actually held.
+
 ## The Forge-Bell — 2026-12-20
 
 **Why the hero is picked by a button per hero.** The design has the player choose the hero, and the event engine had no hero

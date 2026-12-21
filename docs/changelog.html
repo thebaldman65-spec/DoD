@@ -16,6 +16,22 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; The Duel at the Cairn (feat/event-duel)</h2>
+<ul>
+<li><b>A new event in the Forest of Old, the Duel at the Cairn</b> (Event 2 of the event designs): one of the three champion
+ghosts rises, shown with its whole pattern and its Essence before a hero is sent; one hero duels it at their current health
+with the shared five-move kit. A win keeps the champion's Essence for the rest of the run; a loss leaves the hero at 1 health
+with a Lasting Wound; walking away costs nothing. It uses the duel and the three champions <code>feat/minigames</code> drafted,
+unchanged.</li>
+<li><b>Three Essences</b>, each a 5% chance per eligible action: the Oakbound Knight's negates an enemy's attack on the hero;
+the Bloodied Worgen's makes a physical attack (the basic attack included) strike twice; the Astral Sage's duplicates a magic
+ability (any ability whose school is not physical; not the basic attack). The second action is free and is not a cast.
+The Essences ride the party member in the save (the save version does not move) and are named on the hero card's hover.</li>
+<li>Event data: a duel effect may carry <code>essences</code> (each champion's name, kind, chance and words); the battle reads
+the chance from there.</li>
+<li>Debug: the map's <i>Test a node</i> menu opens <i>The Duel at the Cairn</i> directly.</li>
+<li>A new gate, <code>check_event_duel</code>, holds it: the design's data, the zone lock, the grant, each Essence in battle
+at a chance of 1 and of 0, the 5% rate over 40000 rolls, the screen through the debug door, the save.</li>
 <h2>2026-12-20 &mdash; The Forge-Bell (feat/event-forge-bell)</h2>
 <ul>
 <li><b>A new event, the Forge-Bell</b> (Event 1 of the event designs), in any zone: a wandering smith tempers one hero's
