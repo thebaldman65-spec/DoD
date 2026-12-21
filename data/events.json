@@ -6285,7 +6285,13 @@
             },
             {
                 "label": "Walk on",
-                "effects": [],
+                "walk_away": true,
+                "effects": [
+                    {
+                        "effect": "flag",
+                        "name": "stranger_met"
+                    }
+                ],
                 "outcome": "The heroes walk on. Behind them, the stranger stops calling out."
             }
         ],

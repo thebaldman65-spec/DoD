@@ -12,7 +12,7 @@
 #   §2  THE IDENTITY: dealt hidden, once a Meeting, each of the three over 300 Meetings; each reads its own hint.
 #   §3  THE MEETING ON THE SCREEN: Rescue sets the identity's flag and lays its passive, then asks who carries the stranger
 #       and lays Burdened on that hero alone, for every fight, and schedules the hunters into the next zone's first
-#       column; Rob pays 40 and ends the thread; Walk on does nothing and is what Escape takes.
+#       column; Rob pays 40 and ends the thread; Walk on ends the thread too, does nothing else, and is what Escape takes.
 #   §4  THE TIMING: the hunters come due on the first step into the next zone; the Reckoning on the final zone's boss
 #       column, and the map arms it.
 #   §5  THE PAST CATCHES UP: each of the four choices ends Burdened, sets its outcome and schedules the Reckoning; paying
@@ -327,13 +327,20 @@ func _s3_meeting() -> void:
 	ok(_press("Rob them") and int(_run.gold) == gold + 40 and _flag("stranger_met") and _run.scheduled_events.is_empty()
 		and _run.fight_mods.is_empty(), "§3: robbing does not pay 40 and end the thread")
 	await _turn()
-	# Walk on: nothing, and it is Escape's.
+	# Walk on: it ends the thread as robbing does (the designer, 21 Dec: PR #20's call 7), nothing more, and it is Escape's.
 	_std()
 	gold = int(_run.gold)
 	await _open(MEET)
 	ok(String(current_scene._walk_away().get("label", "")) == "Walk on", "§3: Escape does not walk on")
-	ok(_press("Walk on") and int(_run.gold) == gold and _run.run_flags.is_empty() and _run.scheduled_events.is_empty(),
-		"§3: walking on does something")
+	ok(_press("Walk on") and int(_run.gold) == gold and _run.run_flags.keys() == ["stranger_met"]
+		and _run.scheduled_events.is_empty() and _run.fight_mods.is_empty(),
+		"§3: walking on does not end the thread alone (flags %s)" % str(_run.run_flags.keys()))
+	# Once walked past, the Meeting is never drawn again, in either of its zones, even with the pool run dry (nothing seen).
+	var again := false
+	for z in [0, 1]:
+		_run.zone_idx = z
+		again = again or Events._eligible(_run, []).has(MEET)
+	ok(not again, "§3: the Meeting can be drawn again after walking on")
 	await _turn()
 
 

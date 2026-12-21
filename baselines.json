@@ -3288,8 +3288,8 @@
   "check_event_stranger": {
    "kind": "gate",
    "checks": [
-    143,
-    143
+    144,
+    144
    ],
    "checks_obs": 1,
    "fails": [
@@ -3302,7 +3302,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**feat/event-stranger: 143.** The Stranger's Thread (Event 8): §1 the three events as authored and the design's figures; §2 the identity dealt hidden, each of three over 300 Meetings, each with its own hint; §3 the Meeting on the screen (Rescue lays the passive and asks who carries, Burdened on that hero; Rob; Walk on is Escape's); §4 the hunters due on the next zone's first step, the Reckoning on the final zone's boss column; §5 the Past's four choices, paying greyed below 80, the hunters' fight and the win reopening the event; §6 Savior, Sacrifice, Traitor with and without a relic, Escape applying the outcome; §7 in a fight (Burdened last, the Deserter on elites only and the damage door asking for it, the Heretic's heal, the Cutthroat's gold, Resolve and Malice a quarter full at the final boss); §8 the bot; §9 the seven debug items; §10 the frame; §11 the player's files. Read 143 / 0 in the work lane; five injections each bite."
+   "note": "**fix/stranger-walk-on: 143 → 144.** The designer's ruling on PR #20's call 7 (21 Dec): the Meeting's Walk on sets `stranger_met`, as Rob does. §3's Walk on check now asserts that flag and nothing else (gold, schedule and fight modifiers untouched), and one check more asserts the Meeting is not drawn again in zone 1 or 2 with nothing seen (the pool run dry). Escape still takes Walk on, now through the choice's `walk_away` mark. Read 144 / 0 in a lane; controls: the flag removed reds both §3 Walk on checks, the mark removed reds Escape, HEAD's gate reds on the flag.  |  **feat/event-stranger: 143.** The Stranger's Thread (Event 8): §1 the three events as authored and the design's figures; §2 the identity dealt hidden, each of three over 300 Meetings, each with its own hint; §3 the Meeting on the screen (Rescue lays the passive and asks who carries, Burdened on that hero; Rob; Walk on is Escape's); §4 the hunters due on the next zone's first step, the Reckoning on the final zone's boss column; §5 the Past's four choices, paying greyed below 80, the hunters' fight and the win reopening the event; §6 Savior, Sacrifice, Traitor with and without a relic, Escape applying the outcome; §7 in a fight (Burdened last, the Deserter on elites only and the damage door asking for it, the Heretic's heal, the Cutthroat's gold, Resolve and Malice a quarter full at the final boss); §8 the bot; §9 the seven debug items; §10 the frame; §11 the player's files. Read 143 / 0 in the work lane; five injections each bite."
   },
   "check_ridge_watch": {
    "kind": "gate",
