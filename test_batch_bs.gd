@@ -659,8 +659,10 @@ func _live_ashen_skin() -> void:
 		return
 	ok(py.ashen_skin == 25 and py.ashen_skin_heal == 10,
 		"Ashen Skin loads both magnitudes (%d / %d)" % [py.ashen_skin, py.ashen_skin_heal])
-	ok(is_equal_approx(float(py.resists.get("fire", 0.0)), 0.55),
-		"...+25%% fire resistance on top of the spec block's 30%% (got %s)" % \
+	# LS: the Mage's class block carries the fire figure now (`CLASS_STATS`), read, not typed.
+	var mage_fire := float((Classes.CLASS_STATS["mage"]["resists"] as Dictionary).get("fire", 0.0))
+	ok(is_equal_approx(float(py.resists.get("fire", 0.0)), mage_fire + 0.25),
+		"...+25%% fire resistance on top of the class block's fire figure (got %s)" % \
 			str(py.resists.get("fire", 0.0)))
 	# THE HEAL, AND THE CONTROL THAT MAKES IT MEAN SOMETHING. Two burning
 	# enemies: one lit by HIM, one lit by somebody else. He must be paid for

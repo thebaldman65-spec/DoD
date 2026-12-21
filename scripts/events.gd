@@ -909,7 +909,4 @@ static func _targets(run: Node, fx: Dictionary) -> Array:
 
 
 static func _who(member: Dictionary) -> String:
-	var spec := String(member.get("spec", ""))
-	if spec != "" and Classes.SPEC_INFO.has(spec):
-		return Classes.SPEC_INFO[spec]["name"]
-	return String(member["key"]).capitalize()
+	return Classes.member_title(member)

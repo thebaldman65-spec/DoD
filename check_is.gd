@@ -80,6 +80,7 @@ const SAVE_KEYS := {
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",
 	"spec": "IQ §4: a lineage this build lacks is read again off the engines",
+	"class_core": "LS: read at its door: a core he does not hold is passed over (`Classes.hero_title`), so one this build lacks names nothing",
 	"talents": "FX: `_migrate_trees` swaps in the live tree", "tree": "FX: `_migrate_trees` swaps in the live tree",
 	"hp": "a number", "max_hp": "a number", "mana": "a number", "max_mana": "a number", "awakened": "a flag",
 	"bm_picks_owed": "a number", "draft_picks_owed": "a number", "rune_picks_owed": "a number", "up_picks_owed": "a number",

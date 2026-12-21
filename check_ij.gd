@@ -434,7 +434,7 @@ const REPAIRS := [
 	["glossary:skill_check:long", "whole Rage bar.", "live Blood Frenzy bonus."],
 	["glossary:miss:short", "most single-target attacks", "any single-target attack"],
 	["glossary:miss:long", "base - all but a counter and the few strikes an ability deals by its own rule (Shield Slam, Feint, Precision Strike), which never roll one.", "at base. Being"],
-	["glossary:parry:long", "base, the Swordmaster 12%", "at base (enemies"],
+	["glossary:parry:long", "base, a Warrior holding Seasoned Fighter 12%", "at base (enemies"],
 	["glossary:stance:long", "The stances are the Swordmaster's: only his Seasoned Fighter pays their terms, though a drafted guard card reads and flips any Warrior's. He", "Only the Swordmaster has stances, and he"],
 	["glossary:hero_vs_ally:long", "(each pays the OTHER heroes and not the caster, and a", "RESOURCE clause (a companion has"],
 	# BATCH IR §1b — RE-POINTED: IJ's repair said a hand-aimed support card CAN take a companion, Rally excepted, and IR

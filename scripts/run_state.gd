@@ -581,8 +581,8 @@ func tally_add(key: String, amount := 1) -> void:
 	tally[key] = int(tally.get(key, 0)) + amount
 
 
-# Per-hero damage across the whole run, keyed by battle unit_name (the
-# spec display name once awakened) — the same naming space the sim
+# Per-hero damage across the whole run, keyed by battle unit_name ("Class ·
+# Core" since the lineage ruling) — the same naming space the sim
 # reports use, banked once per battle from the battle scene.
 func tally_damage(hero_name: String, amount: float) -> void:
 	if debug_summon:
@@ -663,11 +663,13 @@ func tally_bank_final(dealt: Dictionary, taken: Dictionary,
 		"taken_total": taken_total.duplicate(true), "kills": kills.duplicate(true)}
 
 
+# A member's opening bar. His health is NOT here: it is his class's stat block
+# (`Classes.CLASS_STATS`, LS), read by `new_run`, so the run and the fight agree.
 const HERO_BASE := {
-	"warrior": {"hp": 154, "mana": 0},
-	"mage": {"hp": 99, "mana": 100},
-	"cleric": {"hp": 121, "mana": 100},
-	"hunter": {"hp": 110, "mana": 100},
+	"warrior": {"mana": 0},
+	"mage": {"mana": 100},
+	"cleric": {"mana": 100},
+	"hunter": {"mana": 100},
 }
 
 
@@ -779,7 +781,8 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 		# BATCH BM: no in-run talent purse. `talents` is the EQUIPPED loadout,
 		# copied off Profile the moment a spec is confirmed and locked for the
 		# rest of the run (equip_spec_talents).
-		party.append({"key": key, "hp": base["hp"], "max_hp": base["hp"],
+		var class_hp := int(Classes.CLASS_STATS[key]["max_hp"])
+		party.append({"key": key, "hp": class_hp, "max_hp": class_hp,
 			"mana": base["mana"], "max_mana": 100, "spec": "",
 			"talents": {}, "runes": [], "engines": []})
 	# ZONE FIRST, THEN THE POUCH. `add_item` reads `item_slots()`, which reads
@@ -2128,23 +2131,19 @@ func clearing_heal_note() -> String:
 	return ""
 
 
-# Awakening HP sync (Batch T): spec stat blocks raise max HP, but the
-# member snapshot keeps the class base until the first victory sync — the
-# party entered its first specced fight at ~75% health. Raise current HP
-# by the same amount as the max (never to full: matching the raise
-# preserves any damage already taken). Both awakening paths call this —
-# the spec-choice screen and the run sim's direct assignment.
+# Awakening HP sync (Batch T). A lineage's stat block used to raise max HP at awakening;
+# since the lineage ruling the class carries the one block, so a member made from his class
+# config already has it. Kept as the one door that lifts a member whose snapshot is below
+# his class's health (a save written before the ruling): it raises max and current HP by the
+# same amount, never to full, so any damage already taken is kept.
 func sync_spec_hp(idx: int) -> void:
 	var member: Dictionary = party[idx]
-	var spec := String(member.get("spec", ""))
-	if spec == "" or not Classes.SPEC_INFO.has(spec):
+	if String(member.get("spec", "")) == "" and not bool(member.get("awakened", false)):
 		return
-	var info: Dictionary = Classes.SPEC_INFO[spec]
-	if not info.has("max_hp"):
-		return
-	var delta := int(info["max_hp"]) - int(member["max_hp"])
+	var class_hp := int(Classes.CLASS_STATS.get(String(member.get("key", "")), {}).get("max_hp", 0))
+	var delta := class_hp - int(member["max_hp"])
 	if delta > 0 and int(member["hp"]) > 0:
-		member["max_hp"] = int(info["max_hp"])
+		member["max_hp"] = class_hp
 		member["hp"] = int(member["hp"]) + delta
 
 
@@ -2289,6 +2288,8 @@ func awaken(idx: int, rune_id: String) -> void:
 	rune["equipped"] = true
 	member["engines"] = [rune]
 	member["spec"] = Classes.engine_spec(String(rune["engine"]))
+	# LS — the core taken here names the hero while he holds it (`Classes.member_title`).
+	member["class_core"] = String(rune["engine"])
 	member["tree"] = Talents.tree()
 	member["awakened"] = true
 	member.erase("engine_offer")
@@ -2838,7 +2839,7 @@ func buy_refusal(rune: Dictionary, member: Dictionary = {}) -> String:
 			if bag_full() else ""
 	if holding_full(holder):
 		return "%s holds %d unworn runes, the most he\ncan. Sell one (on the left) to make room." % [
-			String(holder.get("key", "")).capitalize(), HERO_HOLD_CAP]
+			nameplate(holder), HERO_HOLD_CAP]
 	return ""
 
 
@@ -3166,13 +3167,10 @@ func rune_for_label(rune: Dictionary) -> String:
 
 
 # BATCH HR §2 — THE NAME ON A HERO'S NAMEPLATE, which the drop's toast names so the
-# player looks at the card the marker is on: his lineage where he has one, his class
-# otherwise (the map card's own reading).
+# player looks at the card the marker is on: "Class · Core" since the lineage ruling
+# (`Classes.member_title`), the class alone with no core.
 func nameplate(member: Dictionary) -> String:
-	var spec := String(member.get("spec", ""))
-	if Classes.SPEC_INFO.has(spec):
-		return String(Classes.SPEC_INFO[spec]["name"])
-	return String(member.get("key", "")).capitalize()
+	return Classes.member_title(member)
 
 
 # ══ BATCH LP §3–§4 — WHO HERE BUILDS A SHARED MECHANIC, AND WHO FEEDS ON IT ══════════════════════════════════════════════
@@ -3879,14 +3877,10 @@ func hero_live_config(member: Dictionary, extra_seated: Array = []) -> Dictionar
 	var engines: Array = Runes.held_engines(member)
 	cfg["engines"] = engines
 	cfg["abilities"] = Classes.opening_kit(key, spec, engines)
-	if spec != "":
-		Classes.apply_passive(cfg, spec)
-		# Specced heroes use their spec's stat block — the SAME helper the
-		# battle spawn calls, so sheet and nameplate can never drift.
-		Classes.apply_spec_stats(cfg, spec)
-		# Spec blocks may override max_hp (Berserker 175): re-read the
-		# scaling baseline after the block, mirroring the battle spawn.
-		base_hp = cfg["max_hp"]
+	# LINEAGE RULING — the class carries the stat block; a held core adds its Block or parry,
+	# through the SAME helper the battle spawn calls, so sheet and nameplate cannot drift.
+	cfg["unit_name"] = Classes.member_title(member)
+	Classes.apply_core_stats(cfg, engines)
 	if awake:
 		# Earned abilities (Batch AH) — BEFORE the tree, exactly as the battle
 		# spawn orders them, so a talent that modifies a pool-bought ability shows
@@ -7508,12 +7502,16 @@ func buy_blacksmith(pairing: Dictionary) -> bool:
 # Divine Plea, which always had one; Stabilize and Primal Surge, which GT's seat
 # derivation had and this table never swept until the boss asked it; and Mark of
 # the Hunt, ruled Pack Bond's at HE §2 (`docs/reports/HE.md` §3).
+#
+# **LINEAGE RULING (the designer, 20 Dec) — THE POOL IS THE CLASS'S, NOT THE LINEAGE'S**
+# (`Classes.boss_pool`): every boss card of his class, whichever core he took or holds, so a
+# hero who took a spine at class selection is paid from it too. `offerable` still asks the
+# engines he holds.
 func roll_spec_ability_offer(member: Dictionary) -> Array:
-	var spec := String(member.get("spec", ""))
-	if spec == "":
+	if String(member.get("spec", "")) == "" and not bool(member.get("awakened", false)):
 		return []
 	var owned: Array = owned_ability_names(member)
-	var left: Array = Classes.offerable(Classes.spec_pool(spec).filter(
+	var left: Array = Classes.offerable(Classes.boss_pool(String(member.get("key", ""))).filter(
 		func(n): return not owned.has(n)), held_engines(member))
 	left.shuffle()
 	return left.slice(0, 3)

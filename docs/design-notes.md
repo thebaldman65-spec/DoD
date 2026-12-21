@@ -4,6 +4,30 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The lineage ruling (Batch LS) — 2026-12-20
+
+**Why stats moved to the class.** The designer's ruling (`design/draft-and-builds.md`, *Lineage ruling*): heroes are to
+blend cores within a hero and across the party, and a stat block chosen by the first core made that first pick a
+permanent stat decision no later core could touch. One block a class makes every core a build choice and nothing else.
+The figures are the middle value of the three old blocks because the designer asked for that placeholder, not because
+it is balanced; per resistance it was taken school by school, which leaves the Warrior and the Mage with none (their
+three lineages pulled in opposite directions).
+
+**Why block and parry went to the core and not the class.** They were the Warden's and the Swordmaster's identity, and
+the ruling folds each into the passive that already reads it (Heavy Plating's Block roll, Seasoned Fighter's stances), so
+they travel with the core. A Warrior holding both carries both.
+
+**Why the boss pool is the class's three shelves.** "Zone-only, no longer shaped by the party's cores" was read as: the
+pool belongs to the zone-boss award alone and does not depend on which core a hero took. There are no per-zone card lists
+to draw from, so the class's three boss shelves became one pool; a pool per zone would be new content for the designer.
+
+**Why the title names the core taken at class selection.** The designer's ruling on LS's first reading (which took
+the first core held): the core chosen at class selection is the one the hero was built on, so it names him for as long
+as he holds it, wherever it sits in his slots; only when he drops it does the first core he holds stand in.
+
+**Why the class-selection note went.** It existed to warn that a dealt core changed the kit's figures by setting
+another Attack. Attack is the class's now, so no core can, and a note that can never show is code nobody re-reads.
+
 ## One pair of core-rune and class conditions — 2026-12-20
 
 **Why the Ash Market's pair was kept.** Both events built the same two conditions. The Ash Market's names a core rune by its

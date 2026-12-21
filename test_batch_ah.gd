@@ -317,51 +317,37 @@ func _test_offers(RunState) -> void:
 	var run = RunState.new()
 	for class_key in Classes.SPEC_IDS:
 		for spec in Classes.SPEC_IDS[class_key]:
-			var spec_pool: Array = Classes.spec_pool(spec)
-			# BATCH AN §4 RE-POINTED THIS IN PLACE. AH offered 1 spec + 2
-			# class; abilities are SPEC-LOCKED now, so every entry must come
-			# from the spec pool and the class pool is not consulted at all.
-			# **DY §3 DELETED THE CLASS POOL OUTRIGHT**, so the unused local
-			# that held it is gone too — a variable read by nothing is the dead
-			# symbol `test_batch_cd`'s own sweep exists to catch.
-			# The question the check asks is unchanged — "is the offer drawn
-			# from the pool the design says it is" — so it rides the
-			# mechanism that is load-bearing today rather than being deleted.
-			# The size assertion loosened with it: spec pools are 2-5 deep,
-			# and an offer of three is impossible out of a pool of two.
-			# **BATCH HE §3 — THE SEAT CARRIES ITS LINEAGE'S ENGINE, as GK's rule
-			# says a hand-built seat must.** The zone boss asks the card gate's
-			# engine half since HE, so a lineage seated with NO engine rune is not
-			# offered its own engine's boss cards — Shatter, Overcharge, Stabilize,
-			# Divine Plea — and this arm read `min(3, pool)` short for three
-			# lineages (120 red on HEAD's copy against HE's code). The question is
-			# still what the pool the design says it is offers; the hero it is asked
-			# of is now the one class selection hands a player who took the rune.
-			# What the boss withholds from a hero whose engine is out is `check_he`
-			# §4's, both ways.
+			# **LS — THE LINEAGE RULING (the designer, 20 Dec) RE-POINTED THIS AT THE CLASS.**
+			# The boss pool was the lineage's shelf (AN §4 spec-locked it, DY §3 and HE §3
+			# kept the question); it is the CLASS's three shelves now (`Classes.boss_pool`),
+			# whichever core the hero took. The question is unchanged — "is the offer drawn
+			# from the pool the design says it is" — and the pool it names moved. The seat
+			# still carries its lineage's engine (HE §3, GK's rule for a hand-built seat), and
+			# what `offerable` withholds from it is why the size reads off the offerable part.
+			var spec_pool: Array = Classes.boss_pool(class_key)
+			var seat_engines: Array = [Classes.engine_of_spec(spec)]
+			var can_offer: int = Classes.offerable(spec_pool, seat_engines).size()
 			for trial in 40:
 				var m := {"key": class_key, "spec": spec, "bm_abilities": [],
 					"tree": [], "talents": {}, "awakened": true,
 					"engines": Runes.engine_pouch_for_spec(spec)}
 				var offer: Array = run.roll_spec_ability_offer(m)
 				ok(not offer.is_empty(), "%s is offered something" % spec)
-				ok(offer.size() == mini(3, spec_pool.size()),
+				ok(offer.size() == mini(3, can_offer),
 					"%s is offered min(3, pool) = %d (got %d)" % [
-						spec, mini(3, spec_pool.size()), offer.size()])
+						spec, mini(3, can_offer), offer.size()])
 				for n in offer:
 					ok(spec_pool.has(n),
-						"%s draws only from its SPEC pool (got %s)" % [spec, n])
-					# DY §3: this read `class_pool`, a local off the deleted
-					# `CLASS_POOLS`. The claim — an offer never carries a name
-					# only a SIBLING can reach — is derived off the siblings'
-					# own pools now, which is what it always meant.
-					var sib_only := false
-					for sib in Classes.SPEC_IDS[class_key]:
-						if String(sib) != spec and not spec_pool.has(n) \
-								and Classes.spec_pool(String(sib)).has(n):
-							sib_only = true
-					ok(not sib_only,
-						"%s: nothing arrives from a sibling spec alone" % spec)
+						"%s draws only from its CLASS boss pool (got %s)" % [spec, n])
+					# The claim AN made of a sibling SPEC holds of a sibling CLASS now:
+					# nothing arrives from another class's boss pool alone.
+					var other_only := false
+					for other in Classes.SPEC_IDS:
+						if String(other) != class_key and not spec_pool.has(n) \
+								and Classes.boss_pool(String(other)).has(n):
+							other_only = true
+					ok(not other_only,
+						"%s: nothing arrives from another class's boss pool" % spec)
 				ok(offer.size() == _unique(offer).size(),
 					"%s offer holds no duplicate" % spec)
 			# Batch AN: TWO awards over a run, not six — the mini-boss pays
@@ -405,9 +391,9 @@ func _test_offers(RunState) -> void:
 	# now, so it PAYS and the hero is named. **The refusal arm is kept rather
 	# than deleted** — it moved to the one condition that still reaches it.
 	var mm := {"key": "warrior", "spec": "berserker", "tree": [], "talents": {},
-		"bm_abilities": Classes.spec_pool("berserker").duplicate()}
+		"bm_abilities": Classes.boss_pool("warrior").duplicate()}
 	var cross: Array = run.roll_spec_ability_offer(mm)
-	ok(cross.is_empty(), "an exhausted spec pool offers nothing (got %s)" % [cross])
+	ok(cross.is_empty(), "an exhausted class boss pool offers nothing (got %s)" % [cross])
 	# BATCH GP — `roll_spec_fallback_offer` reads the whole CLASS pool now and is
 	# named for it; the pool merge dissolved the lineage shelves into one, so a
 	# fallback keyed through the lineage would pay a spine-taker nothing.

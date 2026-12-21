@@ -937,8 +937,10 @@ func _live_debug_grant() -> void:
 		if h == null:
 			continue
 		var names: Array = h.abilities.map(func(a): return a.display_name)
-		# Every ability of their OWN spec: the tree's grants and the spec pool.
-		for entry in Classes.spec_pool(spec):
+		# Every ability of their OWN class's boss pool (LS, the lineage ruling: the pool is
+		# the class's three shelves, `Classes.boss_pool`) and their tree's grants.
+		var ck := Classes.class_of_spec(spec)
+		for entry in Classes.boss_pool(ck):
 			ok(names.has(entry),
 				"%s holds their own pool entry %s" % [spec, entry])
 		for node in Talents.generate_tree(spec, h.hero_key):
@@ -946,45 +948,32 @@ func _live_debug_grant() -> void:
 			if granted != "":
 				ok(names.has(granted),
 					"%s holds their own tree grant %s" % [spec, granted])
-		# ...and NOTHING a SIBLING SPEC owns. **DY §3 deleted `CLASS_POOLS`,
-		# which is the list this walked**; the siblings' own boss and draft
-		# pools are where those names live, and they are what the complaint
-		# (testing the Arcanist put Pyromancer abilities in his hands) was
-		# always about.
-		# **BATCH HI — RE-POINTED UNDER ONE POOL A CLASS.** The set took the
-		# siblings' draft SHELVES as theirs, and GP made a class's shelves one
-		# pool: a card on a sibling's shelf is a card of this hero's own pool, which
-		# he drafts like any other, so counting it foreign claims the merge away.
-		# **What a sibling still owns is its BOSS pool**, which stays lineage-keyed
-		# (GP), less anything the hero's class pool also holds. The debug grant is
-		# his CLASS pool and his lineage's own boss pool since HJ §3 (`battle.gd`,
-		# ruled; it was the lineage's boss pool and shelf from AU §5 and BO); what
-		# it must never hand him is a card only a sibling can reach.
-		var own_class_pool: Array = Classes.draft_pool(Classes.class_of_spec(spec))
+		# ...and NOTHING ANOTHER CLASS OWNS. AU §5's complaint (testing the Arcanist put
+		# Pyromancer cards in his hands) was answered by scoping the grant to the lineage,
+		# HJ §3 widened it to the class pool and LS to the class's boss pool, so what the
+		# grant must never hand him now is a boss card only another class can reach.
+		var own_class_pool: Array = Classes.draft_pool(ck) + Classes.boss_pool(ck)
 		var sibling_names: Array = []
-		for sib in Classes.SPEC_IDS.get(Classes.class_of_spec(spec), []):
-			if String(sib) == spec:
+		for other in Classes.SPEC_IDS:
+			if String(other) == ck:
 				continue
-			for sn in Classes.spec_pool(String(sib)):
+			for sn in Classes.boss_pool(String(other)):
 				if not own_class_pool.has(sn) and not sibling_names.has(sn):
 					sibling_names.append(sn)
 		sib_walked += sibling_names.size()
 		for entry2 in sibling_names:
-			if Classes.spec_pool(spec).has(entry2):
-				continue
 			if Classes.spec_abilities(spec).any(func(a): return a.display_name == entry2):
 				continue
-			# BATCH FX: the spec's OWN tree is the one `generate_tree` deals it.
 			if Talents.granted_ability(entry2) != null \
 					and Talents.generate_tree(spec, h.hero_key).any(func(n):
 						return Talents.granted_name(n.get("payload", {})) == entry2):
 				continue
 			ok(not names.has(entry2),
-				"%s does NOT hold %s, a sibling's boss card no hero of the class can draft" % [spec, entry2])
+				"%s does NOT hold %s, another class's boss card" % [spec, entry2])
 	# AND THE SET IS NOT EMPTY, so the walk above asked its question of something:
 	# a sibling-only set that read nothing at every seat would pass in silence.
 	ok(sib_walked > 0,
-		"the four seats' sibling-only boss cards number %d — the arm above asked its question of nothing" % sib_walked)
+		"the four seats' other-class boss cards number %d — the arm above asked its question of nothing" % sib_walked)
 	# The named complaint, stated as its own check: the Arcanist and the
 	# Pyromancer's signature abilities.
 	# **BATCH HJ §3 — IT FOLLOWS THE RULING, AND IS NOT REPAIRED TO THE OLD

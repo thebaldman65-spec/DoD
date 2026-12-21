@@ -848,10 +848,10 @@ func _s3_the_peddler() -> void:
 		if String((b as Button).text).begins_with("Buy — ") and not (b as Button).disabled:
 			enabled += 1
 	ok(w_buy == null and w_buy_any != null and w_buy_any.disabled
-			and String(w_buy_any.tooltip_text).begins_with("Warrior holds %d unworn runes" % int(_run.HERO_HOLD_CAP)),
+			and String(w_buy_any.tooltip_text).begins_with("%s holds %d unworn runes" % [_run.nameplate(_run.party[0]), int(_run.HERO_HOLD_CAP)]),
 		"§3c: on the Warrior's full holding his Buy is live, or its tooltip does not say why")
 	ok(enabled == offers.size() - 1, "§3c: %d of the %d other Buys are live — a full holding is one hero's wall" % [enabled, offers.size() - 1])
-	ok(Gate.has_text(shop, "Warrior holds %d unworn runes, the most he can." % int(_run.HERO_HOLD_CAP)),
+	ok(Gate.has_text(shop, "%s holds %d unworn runes, the most he can." % [_run.nameplate(_run.party[0]), int(_run.HERO_HOLD_CAP)]),
 		"§3c: the Warrior's row does not say his holding is full")
 	var sale_val: int = _run.rune_sell_value(_run.held_rows(_run.party[0])[0]["rune"])
 	Gate.press(shop, ["Sell +%dg" % sale_val])
@@ -1540,7 +1540,9 @@ func _road_leave(s: Node, nm: String) -> String:
 			(takes[0] as Button).emit_signal("pressed")
 			return "Take this bargain"
 		"Event":
-			var choice := Gate.press(s, [""])
+			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
+			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
+			var choice := Gate.press(s, ["Leave the market", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)

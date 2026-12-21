@@ -142,6 +142,7 @@ func _initialize() -> void:
 	_s1e_the_event()
 	await _s1f_the_crest_button()
 	_s1g_the_sims_counter()
+	_s1h_the_title()
 	await _s2a_the_draft()
 	await _s2b_the_fallen_rise()
 	await _s2c_what_the_three_would_pay()
@@ -530,7 +531,7 @@ func _s1c_the_peddler() -> void:
 	var named_a_hero := false
 	for k in SEATS:
 		for n in [1, 2, 3, 4]:
-			if Gate.has_text(shop, "(for %s %d)" % [String(k).capitalize(), n]):
+			if Gate.has_text(shop, "(for %s" % String(k).capitalize()):
 				named_a_hero = true
 	ok(not named_a_hero, "§1c: a crest rune's row names a hero — the row says it is his")
 	var first := String(((offers[0] as Dictionary)["rune"] as Dictionary).get("name", "")) if not offers.is_empty() else ""
@@ -548,10 +549,47 @@ func _s1c_the_peddler() -> void:
 	for o3 in shop2.get("offers"):
 		rows += 1
 		var mi := int((o3 as Dictionary)["member_idx"])
+		# LS: a hero's row names him as every surface does, "Class · Core" (`Run.nameplate`).
 		if Gate.has_text(shop2, "%s  (for %s %d)" % [String(((o3 as Dictionary)["rune"] as Dictionary)["name"]),
-				String(_run.party[mi]["key"]).capitalize(), mi + 1]):
+				_run.nameplate(_run.party[mi]), mi + 1]):
 			rows_named += 1
 	ok(rows > 0 and rows_named == rows, "§1c: %d of %d class-rune rows name their hero — the crest's word replaced the hero's" % [rows_named, rows])
+	_unpark()
+
+
+# ── §1h — THE NAME FOLLOWS THE CORE TAKEN AT CLASS SELECTION ────────────────
+# LS, the designer, 20 Dec: a hero is "Class · Core", the core being the one taken at class
+# selection while he holds it; dropped, the first core he holds; none, the class alone.
+func _s1h_the_title() -> void:
+	print("\n§1h — the name follows the core taken at class selection")
+	var ber := Classes.engine_of_spec("berserker")
+	var war := Classes.engine_of_spec("warden")
+	_new_run(["warrior", "mage", "cleric", "hunter"], [ber, "", "", ""])
+	var m: Dictionary = _run.party[0]
+	ok(String(m.get("class_core", "")) == ber, "§1h: awaken did not record the core taken (%s)" % str(m.get("class_core", "")))
+	var b_t := Classes.engine_title(ber)
+	var w_t := Classes.engine_title(war)
+	# The Warden slotted FIRST, the Berserker second: the class-selection core still names him.
+	var wr: Dictionary = Runes.build(Runes.engine_rune_id(war))
+	wr["equipped"] = true
+	m["engines"] = [wr] + (m["engines"] as Array)
+	ok(_run.nameplate(m) == "Warrior · %s" % b_t,
+		"§1h: with the Warden slotted before it, the hero reads %s, not the core he took (%s)" % [_run.nameplate(m), b_t])
+	# The Berserker unslotted: the first core he holds names him.
+	for e in m["engines"]:
+		if String((e as Dictionary).get("engine", "")) == ber:
+			(e as Dictionary)["equipped"] = false
+	ok(_run.nameplate(m) == "Warrior · %s" % w_t,
+		"§1h: with the core he took dropped, the hero reads %s, not his first held core (%s)" % [_run.nameplate(m), w_t])
+	# No core held: the class alone.
+	m["engines"] = []
+	ok(_run.nameplate(m) == "Warrior", "§1h: with no core, the hero reads %s, not the class alone" % _run.nameplate(m))
+	# A save from before LS carries no `class_core`: his lineage's core stands in.
+	var old := {"key": "warrior", "spec": "berserker", "engines": [wr.duplicate(), Runes.build(Runes.engine_rune_id(ber))]}
+	(old["engines"][1] as Dictionary)["equipped"] = true
+	ok(Classes.member_title(old) == "Warrior · %s" % b_t,
+		"§1h: a hero saved before LS reads %s, not his lineage's core (%s)" % [Classes.member_title(old), b_t])
+	print("    taken first and held: Warrior · %s; dropped: Warrior · %s; none: Warrior" % [b_t, w_t])
 	_unpark()
 
 
@@ -1017,7 +1055,8 @@ func _s4_the_trap() -> void:
 			and is_equal_approx(float(mage_cfg.get("parry_chance", -99.0)), BattleUnit.HERO_PARRY_CHANCE),
 		"§4: the parry sentinel is carried as %s, not the hero's baseline" % mage_cfg.get("parry_chance"))
 	# THE POSITIVE ARM OF "A CLASS'S OWN FIGURE WINS": the Warrior's armor is his.
-	ok(is_equal_approx(float(Classes.hero_config("warrior")["armor"]), 0.25),
+	# LS: the class's figure is its `CLASS_STATS` block's (the lineage ruling), read there, never typed.
+	ok(is_equal_approx(float(Classes.hero_config("warrior")["armor"]), float(Classes.CLASS_STATS["warrior"]["armor"])),
 		"§4: the defaults overwrote a class's own figure")
 	# THE DOOR: a payload adds into the config, from what the config carries.
 	var cfg2: Dictionary = Classes.hero_config("warrior")

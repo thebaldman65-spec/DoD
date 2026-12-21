@@ -79,10 +79,8 @@ func _on_back() -> void:
 func _draw_hero_switcher() -> void:
 	for i in Run.party.size():
 		var member: Dictionary = Run.party[i]
-		var spec := String(member.get("spec", ""))
 		var btn := Button.new()
-		btn.text = Classes.SPEC_INFO[spec]["name"] if spec != "" \
-			else String(member["key"]).capitalize()
+		btn.text = Run.nameplate(member)
 		btn.custom_minimum_size = Vector2(150, 28)
 		# Under the title, not beside it: a centred title and a centred row of
 		# four buttons collide in the middle of the screen.
@@ -174,11 +172,9 @@ func _draw_detail() -> void:
 	var awake: bool = live["awake"]
 	var engines: Array = live["engines"]
 	var base_attack: int = live["base_attack"]
-	var spec_label: String = Classes.SPEC_INFO[spec]["name"] if spec != "" \
-		else (String(cfg["unit_name"]) if awake else "Unawakened")
-	# Awakened heroes are titled by spec; the class name only shows pre-spec —
-	# and, since GK, on a hero whose engine carried no spec.
-	_title(spec_label if awake else "%s — Unawakened" % cfg["unit_name"], 6, 30)
+	# LINEAGE RULING — titled "Class · Core" (`Classes.hero_title`, in the config's name); the
+	# class alone with no core, and marked before the hero awakens.
+	_title(String(cfg["unit_name"]) if awake else "%s — Unawakened" % cfg["unit_name"], 6, 30)
 
 	# Left column: class blurb, stats, the passive block (IH §3: nothing he wears).
 	var blurb := Label.new()

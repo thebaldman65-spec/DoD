@@ -115,7 +115,9 @@ func _done(scene: Node) -> void:
 
 func _hero(scene: Node, spec_name: String) -> BattleUnit:
 	for h in scene.get("heroes"):
-		if String((h as BattleUnit).unit_name).to_lower() == spec_name.to_lower():
+		# LS: a hero is "Class · Core" now; the lineage's core is the name's last part.
+		var un := String((h as BattleUnit).unit_name).to_lower()
+		if un == spec_name.to_lower() or un.ends_with(" · " + spec_name.to_lower()):
 			return h
 	return null
 

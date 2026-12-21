@@ -75,8 +75,8 @@ drives a kill or an overkill both ways.
 | Block: no counter, no Broken body (and no companion, the line below it) | `scripts/battle.gd` | `_resolve` | `if not is_counter and not strike_target.broken and not strike_target.dead \` |
 | the base Block is the first source | `scripts/battle.gd` | `_resolve` | `if not bared and block_roll < strike_target.block_chance:` |
 | a hero's Block, unless his spec sets one | `scripts/unit.gd` | `—` | `var block_chance := 0.0` |
-| the one spec that sets it | `scripts/classes.gd` | `—` | `"max_hp": 200, "armor": 0.32, "block_chance": 0.10,` |
-| the spec's figure reaches the body | `scripts/classes.gd` | `—` | `cfg["block_chance"] = float(info["block_chance"])` |
+| the one core that sets it (LS: Heavy Plating's, it was the Warden lineage's) | `scripts/classes.gd` | `—` | `"heavy_plating": {"block_chance": 0.10},` |
+| the core's figure reaches the body | `scripts/classes.gd` | `—` | `cfg["block_chance"] = maxf(float(cfg.get("block_chance", 0.0)),` |
 | the Block a Covering Guard lends, and Heavy Plating's slice | `scripts/battle.gd` | `_live_block_chance` | `var bc := u.block_chance + _plating_slice(u)` |
 | the slice: Heavy Plating's, widened by Shieldwall and by a Split Shield's Bulwark Line | `scripts/battle.gd` | `_plating_slice` | `if u.has_status("bulwark_line"):` |
 | the hit lays its hex: no roll but the move's chance | `scripts/battle.gd` | `_resolve` | `and randf() <= status_chance:` |

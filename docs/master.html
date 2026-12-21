@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-19 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market)</b></p>
+<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -96,10 +96,7 @@ rune's name, its engine's text, and &mdash; for a rune whose engine has enablers
 opens with beyond the class kit, by name (&ldquo;Also opens with:&rdquo;).
 What is true of all three is shown <b>once, below the cards</b>: the class's basic attack and class
 kit (&sect;5.2), each with its damage at the class's own Attack, which is a hero's holding no engine.
-A dealt rune whose lineage sets another Attack and so moves one of those figures is named in a line
-under them &mdash; the Rune of the Warden (core) on a Warrior's screen, and the Rune of the Occultist (core) on a
-Cleric's. The rune can be dropped or swapped
-later; the spec it carried is the hero's lineage for the whole run.</li>
+The rune can be dropped or swapped later; the spec it carried is the hero's lineage for the whole run.</li>
 <li><b>Victory rewards:</b> gold for every fight, <b>a rune for every normal fight won</b> &mdash;
 dropped at random to the hero whose class it is, who holds it unworn until he equips it, or into the
 Crest's bag for a crest rune (§8, Runes) &mdash; and <b>winning any fight heals every hero
@@ -740,8 +737,7 @@ target modifiers × (1 − resist) × (1 − effective armor), minimum 1.</p>
 <ul>
 <li><b>Attack (stat) &amp; node scaling:</b> every unit has an Attack stat, and every
 ability's damage is a PERCENT of the user's current Attack (a "45%" ability at 100 Attack
-hits for ~45). Base Attack comes from the spec's role — <b>Damage 100, Tank 75,
-Support 50</b> (per-spec stat blocks are being filled in class by class). All scaling is
+hits for ~45). Base Attack is the class's (&sect;5): <b>100, and the Cleric 50</b>. All scaling is
 LINEAR on the base value: <b>heroes gain +2% of base Attack and +2% of base max HP per
 combat node won</b> (fight/elite/boss); <b>enemy scaling is the stage's</b> — each stage
 replays its own tier ladder at <b>+2% of base Attack and +2.5% of base HP per tier (1–16)</b>,
@@ -767,9 +763,9 @@ strikes.</li>
 <li><b>Parry:</b> <b>only MELEE attacks can be parried</b> — ranged attackers (Hunter and
 Mage among heroes; Orc Archers and Shamans among enemies) sail past the blade, <b>unless the defender holds the talent tree's Deflection</b>, which lets that hero parry a ranged attack as it would a melee one. Baseline is
 split by side — <b>heroes parry at 5%, enemies at 2.5%</b> — plus parry bonuses (talents,
-Parry Up). A spec's stat block can replace the hero baseline outright: <b>the Swordmaster
-parries at 12%</b>, the game's only parry-STAT character, exactly as the Warden is its only
-Block-stat one. A parried hit still lands but with <b>75% less damage AND 75% less Break
+Parry Up). A core can replace the hero baseline outright: <b>a hero holding Seasoned Fighter
+parries at 12%</b>, the game's only parry stat, exactly as Heavy Plating carries its only base
+Block (10%). A parried hit still lands but with <b>75% less damage AND 75% less Break
 damage</b> (on-hit statuses can still apply); the log names the parry's source — reflexes,
 Parry More (the talent tree's node), or Parry Up — e.g. "(parried -75% — Parry More)". Parrying does not
 trigger an automatic counter. AoE cannot be parried; Broken units cannot parry; multi-hit
@@ -874,7 +870,7 @@ the bar. Logged BD is the applied (post-Constitution) value, so the number alway
 meter; crits deal ×1.5 BD, which is why the same ability moves different meters by different
 amounts. Resistance comes from <b>Constitution</b>: incoming BD is scaled by
 100/Constitution (100 = neutral; a 160-Constitution boss takes ~38% less Break damage; an
-85-Constitution mage takes ~18% more). Constitution is set per specialization role (see §6),
+85-Constitution mage takes ~18% more). Constitution is the class's (see §5),
 raised by relics. When the meter fills, the unit
 <b>BREAKS</b>: it loses its next
 turn, armor ×0.7, +25% crit chance against it, and enemies actively exploit Broken heroes with
@@ -1384,13 +1380,18 @@ at the template (his hurt, death, and extra attack clips are also pending; the g
 back gracefully meanwhile). The Pyromancer's density is the template standard for all
 character art (see §12).</p>
 <table border="1" cellpadding="4">
-<tr><th>Class</th><th>HP</th><th>Armor</th><th>Speed</th><th>Constitution</th><th>Resource(s)</th></tr>
-<tr><td>Warrior</td><td>154</td><td>25%</td><td>95</td><td>110</td><td>Rage 0–100</td></tr>
-<tr><td>Mage</td><td>99</td><td>10%</td><td>110</td><td>85</td><td>Mana 100 (+ Resonance,
+<p><b>The class carries the hero's one stat block</b>, whatever cores he holds; Block and parry
+belong to the core that grants them (Heavy Plating, Seasoned Fighter). A hero is named <b>"Class &middot; Core"</b>
+on every screen and in the fight &mdash; his class and the core he took at class selection, e.g. <i>Warrior &middot; Berserker</i>;
+if he drops it, the first core he holds; with no core, the class alone.</p>
+<table border="1" cellpadding="4">
+<tr><th>Class</th><th>HP</th><th>Armor</th><th>Attack</th><th>Speed</th><th>Constitution</th><th>Resistances</th><th>Resource(s)</th></tr>
+<tr><td>Warrior</td><td>175</td><td>22%</td><td>100</td><td>95</td><td>120</td><td>none</td><td>Rage 0–100</td></tr>
+<tr><td>Mage</td><td>135</td><td>8%</td><td>100</td><td>110</td><td>85</td><td>none</td><td>Mana 100 (+ Resonance,
 UNCAPPED, holding Runaway Resonance)</td></tr>
-<tr><td>Cleric</td><td>121</td><td>15%</td><td>85</td><td>100</td><td>Mana 100 (+ Mercy 0–5
+<tr><td>Cleric</td><td>155</td><td>10%</td><td>50</td><td>85</td><td>100</td><td>Holy 15%, Shadow &minus;10%</td><td>Mana 100 (+ Mercy 0–5
 holding Mercy)</td></tr>
-<tr><td>Hunter</td><td>110</td><td>12%</td><td>105</td><td>95</td><td>Mana 100 (+ Focus,
+<tr><td>Hunter</td><td>160</td><td>15%</td><td>100</td><td>105</td><td>100</td><td>Nature 20%</td><td>Mana 100 (+ Focus,
 UNCAPPED, holding Lethal Aim)</td></tr>
 </table>
 <h3>5.0 Class passives</h3>
@@ -1498,8 +1499,8 @@ does.</li>
 support class: he attacks with Smite and drafts damage if he wants it.</p>
 
 <h2>6. Archetypes &amp; Specializations</h2>
-<p>Archetypes are the design north star for every spec's kit. <b>No screen shows them</b>: an
-archetype's role sets the base Attack of the lineage that carries it (below).</p>
+<p>Archetypes are the design north star for every spec's kit. <b>No screen shows them</b>, and
+nothing in the game reads them: Attack is the class's (&sect;5).</p>
 <table border="1" cellpadding="4">
 <tr><th>Role</th><th>Archetype</th><th>Definition</th></tr>
 <tr><td rowspan="6">Damage (100 Atk)</td><td>Ramp</td><td>Starts weak, snowballs as the battle progresses.</td></tr>
@@ -1512,18 +1513,11 @@ archetype's role sets the base Attack of the lineage that carries it (below).</p
 <tr><td>Warder</td><td>Damage mitigation and protective buffs.</td></tr>
 <tr><td>Tank (75 Atk)</td><td>Tank</td><td>Absorbs and redirects damage; buffs the line.</td></tr>
 </table>
-<p><b>Role sets base Attack</b> (Damage 100 / Tank 75 / Support 50) until per-spec stat
-blocks land. Bruiser counts as a DAMAGE archetype — the Swordmaster
-attacks at 100.</p>
+
 <p>Every spec's passive is an <b>engine rune</b> (§6.0), and the spec whose rune a hero takes at
 class selection is his <b>lineage</b>, which does not change during the run. Of its cards, only
 its engine's enablers open with him, while he holds its rune (§6.0); the rest sit on its shelf of
-his class's draft pool (§6b) and in its own zone-boss pool (§6a). When the lineage's stat block raises max HP above the class base,
-<b>current HP rises by the same amount at the awakening</b> — the hero keeps any damage
-already taken, never walks into the next fight pre-wounded by their own promotion. <b>Constitution by spec</b> (role-based Break resistance; class base
-in §5 applies before awakening): Warden 130 (the hardest hero to Break), Swordmaster 120,
-Berserker 110, Devout 110, Holy 100, Beastmaster 100, Survivalist 100, Occultist 95,
-Arcanist 90, Sharpshooter 90, Pyromancer 85, Cryomancer 85.</p>
+his class's draft pool (§6b) and in his class's zone-boss pool (§6a). His stats are his class's (&sect;5).</p>
 
 <h3>6.0 Engine runes</h3>
 <p><b>A hero is a CLASS, and what makes each specialization what it is is an ENGINE RUNE</b> &mdash;
@@ -1626,9 +1620,9 @@ makes the bond grow &mdash; Loyalty, its conversion at 8 and the boon. An enable
 pool. <b>No engine replaces the class basic</b>: every Mage opens on Magic Bolt and every Cleric on
 Smite, and <b>nothing else of a lineage opens with the rune</b> &mdash; its other cards are drafted
 from its shelf of the class draft pool (§6b) or earned from its zone-boss pool (§6a).</li>
-<li><b>The lineage.</b> The rune taken at class selection also decides, for the whole run, the
-hero's name, his stat block and the zone-boss pool he draws from — all of them the spec's it carried.
-<b>It does not decide his runes</b>: every rune he wears is his class's, and the engines he holds decide which of
+<li><b>The lineage.</b> The rune taken at class selection decides nothing about his stats, his
+name or his zone-boss pool: his stats and his boss pool are his class's, and his name is his class and
+the core he took there, while he holds it. <b>It does not decide his runes</b>: every rune he wears is his class's, and the engines he holds decide which of
 them he is offered (&sect;8, Runes). A hero who takes a class engine or a
 rule engine has no lineage, and opens with his class's basic attack and his class kit (&sect;5.2)
 &mdash; four abilities.</li>
@@ -1724,11 +1718,10 @@ abilities to ten, one rung per zone boss, and past the cap an incoming card is t
 BENCHING a carried one rather than by losing it. Both are §6b's, and the boss pick obeys the
 same cap the draft does.</p>
 <p><b>Each award offers up to 3 abilities the hero does not already own, and it reads two
-pools in order: his SPEC boss pool, then his CLASS DRAFT POOL.</b> Abilities are spec-locked at
-the boss tier and class-locked at the fallback: nothing here
-reaches a sibling CLASS. The fallback reads all 42
-to 52 cards of the hero's class. Spec boss pools are 2&ndash;5 deep, so an offer shows what exists
-rather than padding &mdash; a hero deep into its pool may be offered two. The pick is resolved on that hero's map card, and the triple is rolled the
+pools in order: his CLASS boss pool, then his CLASS DRAFT POOL.</b> The boss pool is every boss
+card of his class, whichever cores he took or holds, and nothing here reaches a sibling CLASS.
+The fallback reads all 42 to 52 cards of the hero's class. Class boss pools are 8&ndash;15 deep, so
+an offer shows what exists rather than padding &mdash; a hero deep into its pool may be offered two. The pick is resolved on that hero's map card, and the triple is rolled the
 moment the award drops — re-opening the card never rerolls it. <b>A hero holding the Rune of the
 Sharpshooter is never offered a card that needs a companion from his boss pool</b> (Bestial Wrath,
 Spirit Bond, Primal Surge, Mark of the Hunt), because that rune dismisses the pet; a triple rolled before he equipped it
@@ -1736,8 +1729,7 @@ holds those cards back while it is equipped, says so on the card, and offers the
 unequips it. <b>And a card that reads an engine he has not equipped is not offered from his boss pool
 either</b> &mdash; Lunge (the Rune of the Swordmaster (core)), Shatter (the Rune of the Cryomancer (core)), Overcharge and
 Stabilize (the Rune of the Arcanist (core)), Divine Plea (the Rune of the Holy (core)), Primal Surge (the Rune of the Beastmaster (core)) and Venom
-Coating (the Rune of the Survivalist (core)). The boss pool is his lineage's, and the lineage stays with him after he
-unequips the engine it was chosen with, so the offer asks what he holds at the offer; a triple rolled while
+Coating (the Rune of the Survivalist (core)). The offer asks what he holds at the offer; a triple rolled while
 the engine was equipped holds the card back, names the rune that brings it back, and offers it again once
 that rune is equipped.</p>
 <p><b>The mini-boss award is different in kind:</b> a <b>generic ability upgrade</b>, chosen
@@ -1784,7 +1776,7 @@ lists them one per line, and the Blacksmith's counter marks each upgrade it sell
 The <b>&#9670;</b> marks only a pick still to make, and nothing else in the game draws it; <b>&#9675;</b> marks only
 a thing a hero wears that is paying nothing &mdash; on his card's Loadout button and on a rune slot. A run awards three
 upgrades to every hero, twelve across the four.</p>
-<p><b>The SPEC pool</b> is what the lineage's zone bosses offer; sixteen cards across the twelve pools are also on a shelf of their class's draft pool. The
+<p><b>The SPEC pool</b> column is the shelf each boss card was written on; a zone boss offers <b>the class's three shelves as one pool</b>, whichever cores the hero took or holds. Sixteen cards across the twelve shelves are also on a shelf of their class's draft pool. The
 "Opens with" column is what the spec's engine rune brings beyond the class basic and class kit
 every hero holds (&sect;6.0); the lineage's other cards are drafted from its shelf of the class
 draft pool (&sect;6b).</p>
@@ -1803,16 +1795,14 @@ draft pool (&sect;6b).</p>
 <tr><td><b>Sharpshooter</b></td><td>—</td><td>Quick Draw, Triple Shot, Coup de Grâce, Pinning Shot, Called Shot</td></tr>
 <tr><td><b>Survivalist</b></td><td>—</td><td>Explosive Shot, Venom Coating, Hamstring, Deadfall, Harvest</td></tr>
 </table>
-<p><b>THE ZONE-BOSS DRAW OPENS ON THE SPEC POOL.</b> <b>A curation rule governs each class's CLASS-WIDE shelf</b> in
+<p><b>THE ZONE-BOSS DRAW OPENS ON THE CLASS BOSS POOL.</b> <b>A curation rule governs each class's CLASS-WIDE shelf</b> in
 §6b: an ability authored there has to FUNCTION for a sibling, so anything
 costing a spec-exclusive resource (Mercy, Faith), reading a passive the taker will not have (Burn,
 Resonance, Loyalty, a living companion, the Swordmaster's stance), or carrying a spec's signature
 identity (Kill Command, Hex of Ruin) stays off it.</p>
-<p><b>A ZONE-BOSS AWARD ALWAYS PAYS.</b> A boss offer is the hero's spec pool minus what they already hold, and
+<p><b>A ZONE-BOSS AWARD ALWAYS PAYS.</b> A boss offer is the hero's class boss pool minus what they already hold, and
 <b>both channels write the same earned list</b> — so a card taken in the draft
-removes itself from the boss offer. Eight of the twelve specs can be emptied
-that way, and <b>the Devout is the sharp case</b>: his boss pool is two cards
-and both are also draftable, so all three of his awards could find it empty.
+removes itself from the boss offer, and a pool can still run empty.
 When one does, the award falls back to a
 card from <b>his class's one draft pool (§6b) that he does not already hold and can be offered</b>,
 offered three at a time and announced exactly like any other award. It stays
@@ -1857,7 +1847,7 @@ are <b>route-dependent</b>: a greedy route drafts far more than a cautious one.<
 <tr><td><b>Event</b></td><td>Some events trade for one — the Ancient Training Grounds sells a
 new form for 200 gold, and the Echo of the Warden teaches one for a hero's health.</td></tr>
 <tr><td><b>Zone bosses</b></td><td>The §6a pick: same timing and same overlay. Its draw is
-the two-tier chain — the lineage's zone-boss pool, then the class's one draft pool — and the
+the two-tier chain — the class's zone-boss pool, then the class's one draft pool — and the
 second is the pool on this page.</td></tr>
 </table>
 <p><b>Every offer is 3 cards</b>, and if the pool cannot fill three it <b>fills short rather
@@ -2330,9 +2320,7 @@ and names BREAK and OFFENSE separately.</p>
 <h3>6.1 Warrior</h3>
 <p>Every Warrior holds the class kit &mdash; <b>Crushing Blow, Pommel Strike and Mocking Blow</b> (&sect;5.2) &mdash; whatever engine he holds. The Warden's Mocking Blow and Crushing Blow and the Swordmaster's Pommel Strike below are those same cards; the Berserker's Bloodlust travels with the Rune of the Berserker (core) (&sect;6.0).</p>
 <ul>
-<li><b>Berserker (Ramp)</b> — <b>Stat block:</b> 175 HP / 15% armor / +10% shadow &amp;
-nature resist, −15% frost (the glass brawler: a bigger visible pool over mitigation —
-more Frenzy runway, more Rage from being hit).<br>
+<li><b>Berserker (Ramp)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Blood Frenzy</i>: <b>TWO TERMS INTO ONE BAND</b> — +2% damage for every 5% of
 health missing, <b>and +2% for every 5 Rage he has SPENT this battle</b> (stepped).
 <b>Five Rage is 5% of a full Rage bar, so
@@ -2368,12 +2356,8 @@ gains +8% damage, plus 1% for every 20 points of blood buildup on the warband, f
 in its own sentence. There is no Perfect. Rampage — 40 Rage, 3 × 20 physical +
 3 × 10 bloodloss / 3 × 10 BD, 4.0, 4cd; if the target dies, Rampage immediately recasts
 (free) on another enemy, once a turn.</li>
-<li><b>Warden (Tank)</b> — <b>Stat block:</b> 200 HP / 32% armor / <b>10% base Block</b>
-(the only Block-stat character) / Constitution 130 / +15% fire &amp; frost resist, −20%
-arcane (the wall: roughly double the Berserker's effective durability against physical and
-the hardest hero of the four to Break; plate turns aside fire and frost, but raw arcane
-goes straight through it — enemy casters have a real line on him).<br>
-Passive <i>Heavy Plating</i>: <b>+15% Block chance</b>, and every attack that hits the Warden
+<li><b>Warden (Tank)</b> — stats are the class\'s (&sect;5).<br>
+Passive <i>Heavy Plating</i>: a <b>base 10% Block chance</b> (the game's only base Block, on whoever holds the core) and <b>+15% more</b>, and every attack that hits the Warden
 and is NOT Blocked raises his Block chance by <b>+8% for the rest of the battle (cap
 +40%)</b>, unless it is a counter or he is Broken; any Block resets the bonus. Bad-luck protection, not choice: Blocks arrive on a
 dependable cadence — roughly every third attack — instead of whenever the dice allow, so
@@ -2401,9 +2385,8 @@ where Harvest's union deliberately does not, because Harvest asks who <i>opened<
 takes 50% less Break damage for 2 turns, cannot die for 2 turns, and
 it refunds 5 Rage; self-cast, no target selection.<br>
 <b>Talents:</b> the one tree, bought with the Warrior's points — see §7.</li>
-<li><b>Swordmaster (Bruiser)</b> — <b>Stat block:</b> 165 HP / 22% armor / <b>12%
-parry</b> (the technician; the only parry-stat character — see §4.3).<br>
-Passive <i>Seasoned Fighter</i>: fights in one of <b>two stances the PLAYER controls</b> —
+<li><b>Swordmaster (Bruiser)</b> — stats are the class\'s (&sect;5).<br>
+Passive <i>Seasoned Fighter</i>: <b>parries 12% of melee blows</b> (the game's only parry stat, on whoever holds the core; see §4.3), and fights in one of <b>two stances the PLAYER controls</b> —
 AGGRESSIVE (+30% damage dealt, +10% damage taken) or DEFENSIVE (15% less damage taken,
 −10% damage dealt). Every battle opens Aggressive and <b>Guard Change swaps</b> — his only
 <i>unconditional</i> stance swap, which the Rune of the Swordmaster (core) brings with it; Precision
@@ -2446,9 +2429,7 @@ talent grants either</b>.</li>
 <h3>6.2 Mage</h3>
 <p>Every Mage holds the class kit &mdash; <b>Magic Burst, Nexus Ward and Magic Missiles</b> (&sect;5.2) &mdash; whatever engine he holds, and his basic attack is Magic Bolt.</p>
 <ul>
-<li><b>Pyromancer (Nuker)</b> — <b>Stat block:</b> 135 HP / 8% armor / +30% fire
-resist, &minus;20% frost (the burning glass: armoured in his own element, soft to its
-opposite — the Cryomancer's deliberate mirror image).<br>
+<li><b>Pyromancer (Nuker)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Overburn</i>, TWO clauses and one mechanic. <b>Bonus:</b> +2% damage for every
 TURN of Burn standing on the enemy team, capped at +40% — one enemy burning for six turns
 feeds him exactly as hard as six burning for one. <b>Refund:</b> every turn of Burn he
@@ -2490,10 +2471,7 @@ bolt applying 2 turns of Burn — twelve to sixteen burn-turns on the board in o
 bolts spread evenly across the living instead of falling at random). Phoenix Rebirth — free,
 2.0, 4cd: sacrifice 15% of current health and Mana returns to FULL.<br>
 <b>Talents:</b> the one tree, bought with the Mage's points — see §7.</li>
-<li><b>Cryomancer (Control)</b> — <b>Stat block:</b> 135 HP / 8% armor / +30% frost
-resist, −20% fire (the Pyromancer's reflection — each mage is armoured in his own
-element and soft to his opposite, so a fire warband and a frost warband ask genuinely
-different questions of the same roster).<br>
+<li><b>Cryomancer (Control)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Glacial Hold</i>, one mechanic in three clauses. <b>Permafrost</b> — Chilled
 stacks applied by the Cryomancer never expire. <b>The hold</b> — a Frozen enemy stays Frozen
 <b>indefinitely</b>: it leaves the initiative bar entirely and is released only when the
@@ -2527,12 +2505,7 @@ Shatter — 30 Mana, 4.0, 5cd: release EVERY hold at once, each held enemy takin
 10% of Attack for every turn it was held (at most twelve); only castable while he holds something
 (Perfect: cooldown becomes 4).<br>
 <b>Talents:</b> the one tree, bought with the Mage's points — see §7.</li>
-<li><b>Arcanist (Ramp)</b> — <b>Stat block:</b> 155 HP / 6% armor / +20% arcane &amp;
-+10% shadow resist, −15% physical (the most health and the least armour in the class:
-Resonance bills him a COMPOUNDING damage-taken penalty and Arcane Cannon recoils 15% of
-its damage, so his health bar is a resource he spends rather than a buffer — and he is raw
-energy in robes, so anything that closes the distance hurts far more than a spell
-would).<br>
+<li><b>Arcanist (Ramp)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Runaway Resonance</i> (the stack mechanic itself; see
 §5.1).<br>
 <i>Drafted (§6b):</i> <b>Arcane Explosion</b> — free, 10% Atk arcane
@@ -2567,10 +2540,7 @@ costs 3.5 initiative instead).<br>
 <h3>6.3 Cleric</h3>
 <p>Every Cleric holds the class kit &mdash; <b>Heal, Unburden and Consecration</b> (&sect;5.2) &mdash; whatever engine he holds, and his basic attack is Smite.</p>
 <ul>
-<li><b>Holy (Healer)</b> — <b>Stat block:</b> 150 HP / 10% armor / +20% holy resist,
-−15% shadow (cloth and light: light armour and the smallest pool of the three —
-her Greater Heal and Renewal are percentages of her own maximum, so her health bar IS their throughput;
-light turns aside light, and shadow finds her).<br>
+<li><b>Holy (Healer)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Mercy</i> (the stack mechanic itself; see §5.1).<br>
 <i>Drafted (§6b):</i> Greater Heal — 20 Mana, 3.0, 1cd; heal an ally for 40% of the Cleric's max health. Empower
 (1 Mercy): also cleanses all harmful effects from the recipient (Perfect: the Cleric
@@ -2596,10 +2566,7 @@ the next lethal blow or tick against ANY hero is refused: they survive at 1 heal
 Cleric loses 1 Mercy. <b>It runs no skill check, so it has no Perfect</b>. The
 Mercy is paid ON TRIGGER, not on cast, so a Cleric holding none arms nothing.<br>
 <b>Talents:</b> the one tree, bought with the Cleric's points — see §7.</li>
-<li><b>Devout (Warder)</b> — <b>Stat block:</b> 175 HP / 18% armor / +15% holy &amp;
-+10% fire resist, −10% shadow (the armoured priest, and the tallest health pool of the
-three BY DESIGN — Divine Shield pays
-out a percentage of HIS maximum: his own bulk is what he lends out).<br>
+<li><b>Devout (Warder)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Conviction</i>: heroes build <b>Faith</b> whenever
 <b>Divine Shield absorbs damage for them</b> (2 per absorbed hit) and whenever they begin
 a turn standing on <b>Consecrated Ground</b> (1 per hero per turn) — max 8 stacks; doubled
@@ -2637,10 +2604,7 @@ skill check, so it has no Perfect</b>. Bulwark of Fortitude — 30 Mana,
 and heals 10% of max health each turn, <b>and the cast itself heals every hero 5% at
 once</b> — unconditionally.<br>
 <b>Talents:</b> the one tree, bought with the Cleric's points — see §7.</li>
-<li><b>Occultist (Pressure)</b> — <b>Stat block:</b> 155 HP / 8% armor / +25% shadow &amp;
-+10% nature resist, −20% fire (the least armour of the three — robes and appetite — but a
-real pool to spend from, because Dark Pact pays in his blood and his heals key off his
-maximum; deep shadow affinity, and cleansing flame finds the corrupt).<br>
+<li><b>Occultist (Pressure)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Wrath of the Old Gods</i>: every debuff the
 Occultist applies marks its victim with <b>2 Ruin</b>. <b>Ruin has NO MAXIMUM and it
 does not wear off</b>, so the chip counts a number that climbs all fight unless one of a few
@@ -2686,9 +2650,7 @@ Break. That is not a hole in his kit, it is a two-step plan: Break the boss, the
 <h3>6.4 Hunter</h3>
 <p>Every Hunter holds the class kit &mdash; <b>Powershot, Snare Trap and Summon Companion</b> (&sect;5.2) &mdash; whatever engine he holds, <b>except that the Sharpshooter's Lethal Aim dismisses the pet</b>: a Hunter holding it opens without Summon Companion, and its slot is his for a drafted card. The Sharpshooter's Powershot and the Survivalist's Snare Trap below are those same cards, and <b>Tripwire is drafted from the Survivalist's shelf</b> (&sect;6b). <b>Every Hunter but the Sharpshooter has a companion</b>, and every companion fights beside its Hunter whatever engine he holds; <b>Pack Bond is what makes the bond matter</b> &mdash; without it a companion fights at 0 Loyalty and grants no boon.</p>
 <ul>
-<li><b>Beastmaster (Ramp)</b> — <b>Stat block:</b> 160 HP / 15% armor / +20% nature resist,
-+5% physical (the armor is a multiplier across up to three bodies — companions inherit it
-at summon — so it sits below the Survivalist's despite similar Constitution).<br>
+<li><b>Beastmaster (Ramp)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Pack Bond</i>: the active companion grants its boon —
 <b>Ursus, Savage Presence:</b> enemies are 15% more likely to attack the bear, and the hunter
 takes 10% less damage; <b>Canis:</b> the hunter deals +15% damage for EVERY enemy under 35%
@@ -2779,9 +2741,7 @@ hunter's own +25% and the Mana his strikes restore need the Rune of the Beastmas
 to every Hunter who fields a companion, and sits out of every fight while he holds the Rune of the
 Sharpshooter, where neither half can pay.<br>
 <b>Talents:</b> the one tree, bought with the Hunter's points — see §7.</li>
-<li><b>Sharpshooter (Nuker)</b> — <b>Stat block:</b> 140 HP / 10% armor / Constitution 90 /
-+10% nature resist, −10% physical (the lightest of the three: a marksman who wants to be at
-range and pays for being reached).<br>
+<li><b>Sharpshooter (Nuker)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Lethal Aim</i>: critical hits deal ×2.5 damage
 instead of ×1.5, and the marksman runs on <b>FOCUS (NO CEILING, green second bar)</b>: +20
 whenever they attack the enemy they attacked last turn, CLEARED on
@@ -2831,10 +2791,7 @@ Called Shot — 25 Mana, 3.0, 3cd, 25% Atk: pick the spot before loosing — Sun
 armor, 2 turns), +30 Break damage, or Exposed (3 turns). A picker opens on cast (the bot
 picks armor against armored targets).<br>
 <b>Talents:</b> the one tree, bought with the Hunter's points — see §7.</li>
-<li><b>Survivalist (Pressure)</b> — <b>Stat block:</b> 170 HP / 18% armor / +25% nature
-resist, +10% shadow, −15% arcane (the toughest Hunter by design — his passive rewards being
-struck and Tripwire wants him in the fray; deep nature affinity from a life spent in it,
-while raw arcane is the thing the woods teach nothing about).<br>
+<li><b>Survivalist (Pressure)</b> — stats are the class\'s (&sect;5).<br>
 Passive <i>Trapper</i>: enemies that strike the Hunter
 have a 25% chance to be Poisoned (5 turns), and the Survivalist's abilities deal <b>+8%
 damage per DIFFERENT status effect</b> afflicting the target (the curated debuff list only)
@@ -3734,14 +3691,13 @@ dedicated impact clips.</li>
 <ul>
 <li><b>Hero sheet</b> (opened by clicking a card on the map — there is no list view, because
 the map's four cards are the hero list): a row of four buttons flips between heroes without
-returning to the map. <b>Awakened heroes are titled by their SPEC name</b> ("Berserker", not "Warrior"); the class name only shows while
-unawakened, or when the rune taken at class selection carried no spec — the same rule applies to battle nameplates, the initiative bar, and the combat
-log. Detail page per hero: stats — <b>the largest text on the page after the title, a row a line</b>, and <b>each stat is its own hover tooltip explaining just
+returning to the map. <b>Heroes are titled "Class &middot; Core"</b> ("Warrior &middot; Berserker"): the class and the core taken at class selection while he holds it (else the first core he holds), the class alone with no core, and marked <i>Unawakened</i> before class selection — the same name on battle nameplates, the initiative bar, the combat
+log and every other screen that names him. Detail page per hero: stats — <b>the largest text on the page after the title, a row a line</b>, and <b>each stat is its own hover tooltip explaining just
 that stat</b> (talent points are NOT listed here; each tier of the talent tree says how many of its nine he wears;
-pure tanks additionally show their <b>Block %</b>; the <b>Attack</b> row explains node
+a hero holding Heavy Plating additionally shows his <b>Block %</b>; the <b>Attack</b> row explains node
 scaling and hovering <b>Resistances</b> lists all seven schools, physical included).
 Stats mirror the battle
-spawn math: Constitution uses the spec's value and Attack/HP include node
+spawn math: Constitution is the class's and Attack/HP include node
 scaling — the class passive and his lineage's own engine while its core rune is slotted (a hero on his class's
 own engine shows the class passive alone), and the class's talent tree:
 three tiers of nine, READ-ONLY, with every node the hero wears lit and each node's text on its
@@ -4010,7 +3966,7 @@ heal, walk to the boss slot, advance to the next zone (never past the last), <b>
 begins again there, on a new map, and a later stage that held it takes the zone it replaced), <b>Reroll Specs</b> (clears all specs
 and reopens the awakening screen), and an <b>All Class Abilities Unlocked</b> toggle
 (while checked, each hero spawns in battle holding every card of his class's draft pool and
-of his lineage's zone-boss pool —
+of his class's zone-boss pool —
 session-scoped, never saved, default OFF so normal play and sims measure real gated
 progression; headless runs arm it with DOD_SIM_GRANT_ALL=1).</li>
 <li><b>Reaching any node on demand.</b> Two tools sit in the same DEBUG section.

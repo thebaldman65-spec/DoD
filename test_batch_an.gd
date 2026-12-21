@@ -859,37 +859,27 @@ func _test_rewards(RunState) -> void:
 		% short_offer.size())
 	hero["upgrades"] = [{"id": "up_damage", "ability": "Overpower"},
 		{"id": "up_free", "ability": "Overpower"}]
-	# ZONE BOSSES: the ability pick is SPEC-POOL ONLY now.
-	var spec_pool: Array = Classes.spec_pool("berserker")
-	# **DY §3 DELETED `CLASS_POOLS`, AND AN's OWN CHECK IS WHAT SURVIVES IT.**
-	# AN §4 re-pointed the award at the spec pool and deleted `roll_ability_offer`;
-	# this loop then proved the roller never returns a name only a SIBLING can
-	# reach. The spec-foreign set is derived from the siblings' own pools now,
-	# which is what "spec-foreign" always meant — the class pool was only ever
-	# the list that happened to hold them.
-	# **BATCH HI — RE-POINTED UNDER ONE POOL A CLASS.** The set took the siblings'
-	# boss pools AND their draft SHELVES, and GP made a class's shelves one pool:
-	# a card on the Warden's shelf is a card every Warrior draws, so it is not a
-	# name "only a sibling can reach" and calling it foreign claims the hero's own
-	# pool is someone else's. **What only a sibling reaches now is a card in a
-	# sibling's BOSS pool** — boss pools stay lineage-keyed (GP) — that is in
-	# neither the hero's own boss pool nor his class's one pool.
-	var warrior_pool: Array = Classes.draft_pool("warrior")
-	var class_only: Array = []
-	for sib in ["warden", "swordmaster"]:
+	# ZONE BOSSES: the ability pick reads the CLASS's boss pool (LS, the lineage ruling;
+	# AN §4 made it the spec pool, and DY §3 / HI kept AN's question of a sibling).
+	# **The sibling question retires with the lineage boss pool**: a Warden's and a
+	# Swordmaster's boss cards are every Warrior's now, so what AN's check still asks is
+	# that the roller reads the pool the design names and nothing from another class.
+	# This section seats every hero with the Berserker's lineage whatever his class, which is
+	# the point now: the pool follows the hero's CLASS (`key`), never the lineage.
+	var ck := String(run.party[1]["key"])
+	var spec_pool: Array = Classes.boss_pool(ck)
+	for sib in Classes.SPEC_IDS[ck]:
 		for n in Classes.spec_pool(String(sib)):
-			if not spec_pool.has(n) and not warrior_pool.has(n) and not class_only.has(n):
-				class_only.append(n)
-	ok(not class_only.is_empty(),
-		"the Warrior siblings hold boss cards only a sibling can reach (%s)" % str(class_only))
+			ok(spec_pool.has(n), "the %s's boss pool holds %s's %s (LS)" % [ck, sib, n])
+	var other_pools: Array = []
+	for other in Classes.SPEC_IDS:
+		if String(other) != ck:
+			other_pools += Classes.boss_pool(String(other))
 	for trial2 in 300:
 		var ab_offer: Array = run.roll_spec_ability_offer(run.party[1])
 		for n in ab_offer:
-			ok(spec_pool.has(n), "%s is in the spec pool" % n)
-			# BATCH HI — against the set above: a sibling's boss card no Warrior can
-			# otherwise reach, which is what "arrives from a sibling spec" means once
-			# the shelves are one pool.
-			ok(not class_only.has(n), "%s never arrives from a sibling's boss pool" % n)
+			ok(spec_pool.has(n), "%s is in the class boss pool" % n)
+			ok(not other_pools.has(n) or spec_pool.has(n), "%s never arrives from another class's boss pool" % n)
 	run.free()
 
 

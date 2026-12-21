@@ -42,6 +42,10 @@ var _g := Gate.new()
 var _rows: Array = []
 
 
+# LS: how many classes can empty their boss pool by drafting. Measured at LS: one, the Mage
+# (2 cards no draft can take, against 3 awards); Warrior 6, Cleric 3, Hunter 15.
+const EMPTIABLE_CLASSES := 1
+
 func ok(cond: bool, what: String) -> void:
 	_g.ok(cond, what)
 
@@ -324,7 +328,7 @@ func _s1_depth() -> void:
 			if floor_n < 1:
 				for lin2 in lineages:
 					var safe := 0
-					for b in Classes.spec_pool(String(lin2)):
+					for b in Classes.boss_pool(ck):  # LS: the class's boss pool
 						if not pool.has(b) and not Classes.offerable([b], held).is_empty():
 							safe += 1
 					lost_after += awards - mini(awards, safe)
@@ -400,18 +404,21 @@ func _s1_depth() -> void:
 	# boss offer the moment it is DRAFTED, and since GP it is drafted off any
 	# shelf of the class: a boss card on a sibling's shelf is draftable too. It
 	# read the lineage's own shelf until HJ (the eight happened to agree).
+	# **LS — PER CLASS NOW (the lineage ruling: `Classes.boss_pool`).** A class's boss pool
+	# empties out of the offer as its cards are drafted; what drafting cannot take is the
+	# part of it on no shelf of the class.
 	var emptiable := 0
 	for cls4 in Classes.SPEC_IDS:
 		var pool4: Array = Classes.draft_pool(String(cls4))
-		for spec4 in Classes.SPEC_IDS[cls4]:
-			var safe4 := 0
-			for b4 in Classes.spec_pool(String(spec4)):
-				if not pool4.has(b4):
-					safe4 += 1
-			if safe4 < awards:
-				emptiable += 1
-	ok(emptiable == 8,
-		"§1: %d lineages can empty a boss pool, not the 8 on record — DZ §1's population has moved" % emptiable)
+		var safe4 := 0
+		for b4 in Classes.boss_pool(String(cls4)):
+			if not pool4.has(b4):
+				safe4 += 1
+		print("    LS: the %s's boss pool holds %d cards no draft can take (awards %d)" % [cls4, safe4, awards])
+		if safe4 < awards:
+			emptiable += 1
+	ok(emptiable == EMPTIABLE_CLASSES,
+		"§1: %d classes can empty a boss pool, not the %d on record — the population has moved" % [emptiable, EMPTIABLE_CLASSES])
 	print("  awards=%d  seats=%d  emptiable boss pools=%d  lost awards after the fallback=%d  thinnest fallback=%s(%d)" % [
 		awards, seats, emptiable, lost_after, thinnest_seat, thinnest])
 	# **BATCH HJ — AND THE SEATS THEMSELVES, ASSERTED.** The short set and the
@@ -460,7 +467,7 @@ func _s2_announcement() -> void:
 		["berserker", "pyromancer", "inquisitor", "beastmaster"])
 	ok(Gate.flags_are_inert(scene), "§2: the fixture's headless premise still holds")
 	for m in run.party:
-		m["bm_abilities"] = Classes.spec_pool(String(m["spec"])).duplicate()
+		m["bm_abilities"] = Classes.boss_pool(String(m["key"])).duplicate()  # LS: the class's
 	for m in run.party:
 		ok((run.roll_spec_ability_offer(m) as Array).is_empty(),
 			"§2A: %s's boss pool is exhausted, as the arm requires" % m["spec"])
@@ -491,7 +498,7 @@ func _s2_announcement() -> void:
 	for m2 in run.party:
 		var sp := String(m2["spec"])
 		# BATCH GP — the chain is the boss pool and the CLASS pool now.
-		m2["bm_abilities"] = Classes.spec_pool(sp).duplicate() \
+		m2["bm_abilities"] = Classes.boss_pool(Classes.class_of_spec(sp)).duplicate() \
 			+ Classes.draft_pool(Classes.class_of_spec(sp)).duplicate()
 	# THE ARM'S OWN PREMISE, ASSERTED BEFORE IT IS DRIVEN. An arm that proves
 	# an absence has to show the absence is the award's — a hero whose chain

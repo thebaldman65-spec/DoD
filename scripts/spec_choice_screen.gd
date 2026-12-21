@@ -185,7 +185,7 @@ func _draw_screen() -> void:
 		choose.pressed.connect(_choose.bind(idx, rune_id))
 		vbox.add_child(choose)
 	# (choose buttons play the click inside _choose)
-	_draw_kit(column, key, shared, base_atk, dealt)
+	_draw_kit(column, key, shared, base_atk)
 
 
 # What a rune opens with that the kit below does not, by name and in the order
@@ -231,12 +231,9 @@ static func _ability_text(ab: Ability, atk: int) -> String:
 
 
 # THE KIT, ONCE, BELOW THE CARDS — true of all three, so drawn where it is true.
-# Its figures are a hero's with NO engine (the brief's basis). A dealt rune whose
-# lineage sets another Attack moves them, and then the screen says so: the note
-# is DERIVED by printing every kit card that rune's hero still holds at both
-# Attacks, so a rune that moves nothing shown is never named.
-func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int,
-		dealt: Array) -> void:
+# Its figures are the class's Attack, which no core moves since LS (the lineage ruling), so
+# the note that named a rune setting another Attack is gone with the case it covered.
+func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int) -> void:
 	var head := Label.new()
 	# GQ's words, accepted as they read (JY's ruling 4, at JZ); "or leaves out" is HB's,
 	# for the Sharpshooter's rune, which opens without the pet.
@@ -246,30 +243,6 @@ func _draw_kit(column: VBoxContainer, key: String, shared: Array, base_atk: int,
 	head.custom_minimum_size = Vector2(ROW_W, 0)
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(head)
-	var movers := PackedStringArray()
-	for rid in dealt:
-		var pid := String(Runes.config(String(rid)).get("engine", ""))
-		var lineage := Classes.engine_spec(pid)
-		if lineage == "" or Classes.spec_attack(lineage) == base_atk:
-			continue
-		var atk := Classes.spec_attack(lineage)
-		var held: Array = Classes.opening_kit(key, lineage, [pid]).map(
-			func(a): return a.display_name)
-		for ab in shared:
-			if held.has(ab.display_name) and _ability_text(ab, atk) != _ability_text(ab, base_atk):
-				movers.append("the %s sets Attack to %d" % [
-					Runes.display_name(Runes.config(String(rid))), atk])
-				break
-	if not movers.is_empty():
-		var note := Label.new()
-		# GQ's words, accepted as they read (JY's ruling 4, at JZ).
-		note.text = "Figures are for the %s with no core rune: %s, and they move with it." % [
-			key.capitalize(), " and ".join(movers)]
-		note.add_theme_font_size_override("font_size", 12)
-		note.add_theme_color_override("font_color", Look.QUIET)
-		note.custom_minimum_size = Vector2(ROW_W, 0)
-		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		column.add_child(note)
 	var kit_row := HBoxContainer.new()
 	kit_row.add_theme_constant_override("separation", 20)
 	column.add_child(kit_row)

@@ -618,7 +618,9 @@ func _leave(s: Node, nm: String) -> String:
 		"Offer":
 			return _take_a_bargain(s)
 		"Event":
-			var choice := _press(s, [""])   # the first ENABLED choice
+			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
+			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
+			var choice := _press(s, ["Leave the market", ""])   # the first ENABLED choice
 			if choice == "":
 				return ""
 			_bump("event choices")
@@ -1643,12 +1645,12 @@ func _s6_the_exhausted_pool() -> void:
 	# manipulating.
 	var spec := String(hero.get("spec", ""))
 	var everything: Array = []
-	for n in Classes.spec_pool(spec):
+	for n in Classes.boss_pool(String(hero.get("key", ""))):  # LS: the class's boss pool
 		everything.append(String(n))
 	hero["bm_abilities"] = everything.duplicate()
 	hero["bm_equipped"] = []
 	ok(_run.roll_spec_ability_offer(hero).is_empty(),
-		"§6: the spec BOSS pool is not empty with every one of its names held")
+		"§6: the class BOSS pool is not empty with every one of its names held")
 	# AND THE POSITIVE ARM BESIDE IT: the fallback is not empty, so what pays
 	# below is the fallback paying rather than the boss pool quietly refilling.
 	ok(not _run.roll_draft_fallback_offer(hero).is_empty(),

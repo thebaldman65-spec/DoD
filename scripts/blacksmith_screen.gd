@@ -106,9 +106,7 @@ func _draw_screen() -> void:
 func _draw_pairing(i: int, price: int) -> void:
 	var pairing: Dictionary = offer[i]
 	var member: Dictionary = Run.party[int(pairing["member_idx"])]
-	var spec := String(member.get("spec", ""))
-	var who: String = String(Classes.SPEC_INFO.get(spec, {}).get("name",
-		String(member["key"]).capitalize()))
+	var who: String = Run.nameplate(member)
 
 	var panel := PanelContainer.new()
 	panel.position = Vector2(124 + i * 462, 228)

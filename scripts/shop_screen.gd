@@ -334,7 +334,7 @@ func _draw_screen() -> void:
 		# and the row named that hero — the one false word on the route. It says
 		# whom the rune is for, the word the Sell rows beside it already use
 		# (`Run.rune_for_label`).
-		var for_whom: String = "%s %d" % [member["key"].capitalize(), offer["member_idx"] + 1]
+		var for_whom: String = "%s %d" % [Run.nameplate(member), offer["member_idx"] + 1]
 		var lands := "held by him; equip it on the map"
 		if Runes.is_party_rune(rune):
 			for_whom = Run.rune_for_label(rune)
@@ -428,15 +428,12 @@ func _draw_screen() -> void:
 	add_child(leave)
 
 
-# BATCH FM §2 — the hero as the player reads them on the map: the awakening's
-# own name where the spec is chosen, the class otherwise, and always the party
+# BATCH FM §2 — the hero as the player reads them on the map:
+# "Class · Core" (`Run.nameplate`, the lineage ruling), and always the party
 # slot, because two Hunters in one party is an ordinary opening.
 func _hero_label(idx: int) -> String:
 	var member: Dictionary = Run.party[idx]
-	var spec := String(member.get("spec", ""))
-	var shown: String = String(Classes.SPEC_INFO.get(spec, {}).get(
-		"name", String(member["key"]).capitalize()))
-	return "%s %d" % [shown, idx + 1]
+	return "%s %d" % [Run.nameplate(member), idx + 1]
 
 
 # Peddler's Lodestone and kin: every listed price honors the discount.
