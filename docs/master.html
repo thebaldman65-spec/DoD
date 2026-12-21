@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown)</b></p>
+<p align="right"><b>Last updated: 2026-12-20 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -363,7 +363,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market and the Ossuary Descent among them (below).</li>
+buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent and the Debt-Taker among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -380,11 +380,11 @@ return; no event uses it) / relic_grant (random inactive relic; +40 gold when sl
 (a rune through the same door the elite cache uses, worn when a slot is free and otherwise held unworn by the hero it is for, or in the bag for a crest rune) /
 mana_pct may take its share of the Mana each hero holds now rather than of the bar, and then passes over a Warrior's Rage /
 <b>ability_draft</b> (the three-card offer itself, answered on the hero's own draft screen like any
-other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as from an elite's cache, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / rune_pick may draw from the classes no hero belongs to —
+other owed pick) / <b>rune_pick</b> (one hero is owed a pick of three runes, as from an elite's cache, opened on the map) / <b>decay</b> (moves the Decay, &sect;3d) / <b>treat_wound</b> (treats one lasting wound, or every wound, &sect;3e) / <b>wound</b> (a random lasting wound) / <b>debt</b> (opens a debt and lends what the loan gives, the Debt-Taker below) / rune_pick may draw from the classes no hero belongs to —
 aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, last (the last in the line-up), class:&lt;key&gt;) and gated by
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
-<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>23 events</b>
+<code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>). Adding an event is a JSON edit; adding a verb is one handler. <b>24 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -436,6 +436,21 @@ the <b>Sharpshooter</b> core sees it, and the heroes may avoid it or strike firs
 Hall</b>, at the bottom, offers one of three: <b>the Silt Crown</b> (a unique relic, &sect;3e), <b>a rune of a class no hero
 belongs to</b>, one of three (greyed while every class is among the heroes, which the draft always makes so), or <b>every lasting wound healed and
 the Decay pushed back 15</b>.</p>
+<p><b>The Debt-Taker</b> (any zone, at most once a zone, so a run may hold several debts): a pale figure with a ledger offers
+<b>one loan</b>; declining ends the event with nothing lost. No class or core rune changes it. The loans:
+<b>Strength</b> &mdash; one hero of the player's choice deals <b>25% more damage</b> in every fight until this debt is settled
+(price 150); <b>Gold</b> &mdash; +150 gold (price 180); <b>A rune</b> &mdash; one hero chooses one of three runes, as from an
+elite's cache (price 200); <b>Mercy</b> &mdash; every Lasting Wound treated, offered only while a hero carries one, and greyed while the Silt Crown is held (&sect;3e) (price 200).
+<b>Interest:</b> each debt's price rises by <b>10% of its base price every map step</b>, to at most <b>double</b>; each debt
+keeps its own ledger. <b>Settling:</b> from the loan on, the map shows <b>Settle the debt</b> for each open debt (under the
+Decay's road, beside the crest and bag), at every node. <b>Paying</b>, chosen per debt: <b>gold</b> (the price now); <b>a held
+rune</b> of the player's choice &mdash; a hero's rune worn or held, the crest's or one in the bag, never a core rune &mdash;
+<b>two</b> once the interest has reached +50%; <b>a Lasting Wound</b> on a hero of the player's choice, <b>two</b> once the
+interest has reached +50%, never on a hero already carrying three; or <b>the Decay</b>, +10 at the base price rising with the
+interest to +20 at the cap. The Decay can always be paid. Settling Strength takes its damage back. <b>The reckoning:</b> every
+debt still open is collected on the map <b>just before the run's final boss</b> (after the final zone's boss), all at once,
+each paid by one of the same four ways. The Decay grows nothing here: a debt's price is the ledger's. Debts ride the run save
+(v21).</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>
