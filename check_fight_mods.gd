@@ -11,7 +11,7 @@
 #       its types allow and is spent by it, a node modifier binds only its node's fight and goes when the party passes it.
 #   §3  THE EVENT VERBS AND CONDITIONS: `fight_mod` lays and names its event, `fight_mod_remove` lifts by tag and by kind,
 #       `track_min` / `track_max` grey a choice with their sentence; the test event lays its stones.
-#   §4  THE SAVE: written at `Run.SAVE_VERSION` (20) with the modifiers, their numbering and the tracking, and read back
+#   §4  THE SAVE: written at `Run.SAVE_VERSION` (20 or later) with the modifiers, their numbering and the tracking, and read back
 #       whole; a v19 save loads with none; a modifier of a kind this build does not hold is dropped.
 #   §5  IN A FIGHT: Malice and Resolve open primed; damage and maximum health raised for the fight alone (the victory's sync
 #       writes the member's own maximum); the ward catches one killing blow and stays spent through a quit and a resume; the spend lock refuses the first N turns; a
@@ -243,7 +243,8 @@ func _s3_events() -> void:
 
 func _s4_save() -> void:
 	print("\n§4 the save")
-	ok(int(_run.SAVE_VERSION) == 20, "§4: the save version is 20")
+	# feat/event-debt-taker moved the version to 21 (the debts); the modifiers ride every save from 20 on.
+	ok(int(_run.SAVE_VERSION) >= 20, "§4: the save version is below 20")
 	_new_run()
 	FightMods.add(_run, {"mod": "malice_start", "amount": 0.4, "scope": "run", "tag": "keep"})
 	FightMods.add(_run, {"mod": "spend_lock", "turns": 3})
@@ -255,8 +256,8 @@ func _s4_save() -> void:
 	var f := FileAccess.open(_run.save_path, FileAccess.READ)
 	var data: Dictionary = f.get_var(true)
 	f.close()
-	ok(int(data.get("version", 0)) == 20 and data.has("fight_mods") and data.has("fight_mod_seq") and data.has("run_track"),
-		"§4: the save is written at 20 with the three keys")
+	ok(int(data.get("version", 0)) == int(_run.SAVE_VERSION) and data.has("fight_mods") and data.has("fight_mod_seq") and data.has("run_track"),
+		"§4: the save is written at Run.SAVE_VERSION with the three keys")
 	_run.fight_mods = []
 	_run.fight_mod_seq = 0
 	_run.run_track = {}

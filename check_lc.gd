@@ -895,6 +895,11 @@ func _s8_bot() -> void:
 		_run.gold = 200
 		_run.decay = int(c[0])
 		_run.seen_events = ids.filter(func(i): return String(i) != shrine)
+		# feat/event-debt-taker — an event drawn once a zone (`once_per_zone`) is not held out by being seen; it is booked
+		# against the zone instead, so the shrine is the one event left here too.
+		for oz in ids:
+			if String(oz) != shrine and bool(Events.config(String(oz)).get("once_per_zone", false)):
+				_run.run_flags[Events.zone_seen_flag(_run, String(oz))] = true
 		var mult: float = _run.decay_event_mult()
 		RunSim._resolve_event(_run)
 		var took := String((_run.seen_events as Array).back()) if not (_run.seen_events as Array).is_empty() else ""

@@ -1,6 +1,8 @@
 # Run-level state (autoload "Run"): the party, shared inventory, and the
 # run's generated zone map. Persists across scene switches within one run.
 extends Node
+# THE DEBT-TAKER (feat/event-debt-taker) — the ledger of the run's debts, reached by preload.
+const Debts := preload("res://scripts/debts.gd")
 
 # BATCH BK: A RUN IS A BRANCHING MAP AGAIN — 3 zones x 16 slots + 1 = 49
 # encounters, the slot after the third zone's boss being the end boss. (§1 says 49; 3 x 16
@@ -530,6 +532,11 @@ var event_fight := {}
 var fight_mods: Array = []
 var fight_mod_seq := 0
 var run_track := {}
+# ══ THE DEBT-TAKER (feat/event-debt-taker) — THE RUN's OPEN DEBTS ═══════════════════════════════════════════════════
+# `debts`: each loan not yet settled, {uid, loan, base, steps, now, zone} (`scripts/debts.gd` holds the ledger's rules);
+# `debt_seq` numbers them. Both ride the save (v21).
+var debts: Array = []
+var debt_seq := 0
 # RunSim harness (Batch S): simulated runs live entirely in memory — while
 # set, save_run/clear_save are no-ops so a sim can never touch (or delete)
 # the player's real save file.
@@ -849,6 +856,8 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	fight_mods = []
 	fight_mod_seq = 0
 	run_track = {}
+	debts = []
+	debt_seq = 0
 	pending_modifier = ""
 	pending_reward = {}
 	pending_item_offers = []
@@ -1186,6 +1195,8 @@ func advance(node: int) -> void:
 	_tick_scheduled_events()
 	# feat/fight-modifiers — and a modifier laid on a node the party has passed goes with it.
 	FightMods.drop_passed(self)
+	# THE DEBT-TAKER — and every open debt's interest grows by a step.
+	Debts.tick(self)
 
 
 # Each scheduled event, one step on: a count of steps falls by one and comes due at zero; a column comes due when the
@@ -1328,6 +1339,10 @@ func arm_due_event() -> bool:
 			event_state = {"id": back, "step": String(f["step"]), "counters": f.get("counters", {}),
 				"prev": f.get("prev", {})}
 			return true
+	# THE DEBT-TAKER — just before the run's final boss, every debt still open is collected (`Debts.reckoning_due`).
+	if Debts.reckoning_due(self) and not encounter_pending():
+		Debts.open_reckoning(self)
+		return true
 	while not events_due.is_empty():
 		var id := String(events_due.pop_front())
 		if not Events.exists(id) or not Events.requires_met(self, Events.config(id).get("requires", {})):
@@ -4799,6 +4814,7 @@ func save_run() -> void:
 		"run_flags": run_flags, "scheduled_events": scheduled_events,
 		"events_due": events_due, "event_state": event_state, "event_fight": event_fight,
 		"fight_mods": fight_mods, "fight_mod_seq": fight_mod_seq, "run_track": run_track,
+		"debts": debts, "debt_seq": debt_seq,
 	}, true)
 
 
@@ -4839,7 +4855,9 @@ func has_save() -> bool:
 # **feat/fight-modifiers — v20: THE FIGHT MODIFIERS EVENTS LAY AND THE RUN's TRACKING** (`fight_mods`, `fight_mod_seq`,
 # `run_track`). A v19 build would write all three away on its next save — a key an older build drops (IB §0.2). A v19 save
 # loads here with none: no modifier laid, every count at 0. The floor does not move.
-const SAVE_VERSION := 20
+# **feat/event-debt-taker — v21: THE RUN's OPEN DEBTS** (`debts`, `debt_seq`). A v20 build would write them away on its next
+# save — a key an older build drops (IB §0.2). A v20 save loads here with no debt open. The floor does not move.
+const SAVE_VERSION := 21
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -4998,6 +5016,9 @@ func load_run() -> bool:
 	fight_mod_seq = maxi(int(data.get("fight_mod_seq", 0)), 0)
 	var fm_track: Variant = data.get("run_track", {})
 	run_track = fm_track if fm_track is Dictionary else {}
+	# THE DEBT-TAKER — read with defaults: a v20 save carries no debts.
+	debts = _array_or_empty(data.get("debts", [])).filter(func(d): return d is Dictionary and (d as Dictionary).has("uid"))
+	debt_seq = maxi(int(data.get("debt_seq", 0)), 0)
 	var saved_reward: Variant = data.get("pending_reward", {})
 	pending_reward = saved_reward if saved_reward is Dictionary else {}
 	var saved_encounter: Variant = data.get("encounter", {})

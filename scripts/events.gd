@@ -118,17 +118,26 @@
 #   target "last"             the last living hero in the line-up.
 #   Conditions: runes_beyond_heroes true (a rune is written for a class not in the party) · treat_barred true|false (the
 #   one check bars treatment, or not: the Caravan's clear-ice kit says so); `wounded` greys with the one check's sentence.
+# THE DEBT-TAKER (feat/event-debt-taker): verb `debt` {loan, price, effects} — opens a debt at `price` and applies the loan's
+#   own `effects` (a fight modifier among them is tagged to the debt and lifted when it is settled); the ledger, the map's
+#   settling and the reckoning before the final boss are `scripts/debts.gd`'s. A page with `ledger` ("settle" | "reckoning")
+#   draws the debts to pay (`scripts/debt_panel.gd`). `treat_wound {all: true}` (the Ossuary's) treats Mercy's wounds,
+#   through the one check (`Run.treat_barred`): while the Silt Crown is held Mercy is greyed and treats nothing.
+#   Event field `once_per_zone` true: the draw offers it again after it was seen, but never twice in one zone. Event field
+#   `terms`: the ledger's figures (interest a step, its cap, where payments double, the Decay's range), read by debts.gd.
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
 const MiniGames := preload("res://scripts/minigames.gd")
+# THE DEBT-TAKER's ledger, reached by preload.
+const Debts := preload("res://scripts/debts.gd")
 
 const DATA_PATH := "res://data/events.json"
 
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -217,7 +226,16 @@ static func pick(run: Node) -> String:
 	var want := _draw_kind()
 	var of_kind: Array = fresh.filter(
 		func(id): return String(config(String(id)).get("kind", "boon")) == want)
-	return _weighted(of_kind if not of_kind.is_empty() else fresh)
+	var drawn := _weighted(of_kind if not of_kind.is_empty() else fresh)
+	# THE DEBT-TAKER — an event drawn once a zone is booked against the zone it was drawn in.
+	if drawn != "" and bool(config(drawn).get("once_per_zone", false)):
+		(run.get("run_flags") as Dictionary)[zone_seen_flag(run, drawn)] = true
+	return drawn
+
+
+# The run flag that books a `once_per_zone` event against the zone the party stands in.
+static func zone_seen_flag(run: Node, id: String) -> String:
+	return "drawn_in_zone:%s:%d" % [id, int(run.get("zone_idx"))]
 
 
 static func _draw_kind() -> String:
@@ -256,7 +274,13 @@ static func _eligible(run: Node, seen: Array) -> Array:
 		var cfg := config(id)
 		if bool(cfg.get("test", false)) or bool(cfg.get("scheduled_only", false)):
 			continue
-		if not seen.has(id) and requires_met(run, cfg.get("requires", {})):
+		# THE DEBT-TAKER — a `once_per_zone` event is offered again in a later zone, never twice in one.
+		if bool(cfg.get("once_per_zone", false)):
+			if run_flag(run, zone_seen_flag(run, String(id))):
+				continue
+		elif seen.has(id):
+			continue
+		if requires_met(run, cfg.get("requires", {})):
 			out.append(id)
 	return out
 
@@ -943,6 +967,9 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				return "RUNE: nothing left to hand over — %s." % Runes.empty_offer_reason(looter, held_names, run.party_builds())
 			run.queue_rune_pick(looter, candidates)
 			return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(looter), candidates.size()]
+		"debt":
+			# THE DEBT-TAKER — a loan: the debt opened and the loan's own effects applied (`Debts.take`).
+			return "\n".join(PackedStringArray(Debts.take(run, fx)))
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 

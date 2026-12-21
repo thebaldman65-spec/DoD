@@ -13,6 +13,8 @@
 # the page. Each goes on to the page its result names (`scripts/minigames.gd`).
 # THE ASH MARKET (feat/event-ash-market): an event with an `auction` block draws its market (`scripts/auction_panel.gd`) above its
 # choices on a wider panel; the market's last sale ends the event through `_go_on`, as a choice with no `next` does.
+# THE DEBT-TAKER (feat/event-debt-taker): a page with `ledger` draws the debts to pay (`scripts/debt_panel.gd`) above its
+# choices on the same wider panel; the last debt paid ends the event through `_go_on`.
 extends Node2D
 
 const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
@@ -22,6 +24,7 @@ const PressBar := preload("res://scripts/press_bar.gd")
 const DuelScreen := preload("res://scripts/duel_screen.gd")
 const EventAuction := preload("res://scripts/event_auction.gd")
 const AuctionPanel := preload("res://scripts/auction_panel.gd")
+const DebtPanel := preload("res://scripts/debt_panel.gd")
 
 var _resolved := false
 var _outcome_shown := false
@@ -84,10 +87,11 @@ func _draw_screen() -> void:
 	add_child(title)
 
 	var market: bool = EventAuction.is_auction(Run.pending_event) and not st.has("choose")
+	var ledger: bool = page.has("ledger")
 	var panel := PanelContainer.new()
 	panel.position = Vector2(408, 168)
 	panel.custom_minimum_size = Vector2(720, 0)
-	if market:
+	if market or ledger:
 		panel.position = Vector2(168, 150)
 		panel.custom_minimum_size = Vector2(1200, 0)
 	add_child(panel)
@@ -131,7 +135,8 @@ func _draw_screen() -> void:
 	# makes it (`Events.choice_now`), its figure, its requirement and its greyed reason the grown ones.
 	var mult: float = Run.decay_event_mult()
 	# THE ASH MARKET — a bid is the heroes' own figure, paid exactly as bid (the design), so the Decay grows nothing here.
-	if mult > 1.0 and not market:
+	# THE DEBT-TAKER — a debt's price is the ledger's (the design's figures), so the Decay grows nothing on its pages either.
+	if mult > 1.0 and not market and not ledger:
 		var dk := Label.new()
 		dk.text = "The Decay presses on this road (mark %d): every gold cost and all damage here is %d%% greater." % [
 			Run.decay_mark(), int(round((mult - 1.0) * 100.0))]
@@ -153,6 +158,11 @@ func _draw_screen() -> void:
 		vbox.add_child(auction.call("setup", Run.pending_event))
 		auction.connect("changed", _redraw)
 		auction.connect("finished", func(outcome: String, lines: Array): _go_on("", outcome, PackedStringArray(lines)))
+	if ledger:
+		var debts: VBoxContainer = DebtPanel.new()
+		vbox.add_child(debts.call("setup", Run.pending_event))
+		debts.connect("changed", _redraw)
+		debts.connect("finished", func(outcome: String, lines: Array): _go_on("", outcome, PackedStringArray(lines)))
 	for raw in ([] if playing else page.get("choices", [])):
 		var choice: Dictionary = Events.reveal_choice(Run, raw)
 		var now: Dictionary = Events.choice_now(Run, choice)

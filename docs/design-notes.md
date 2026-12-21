@@ -4,6 +4,34 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Debt-Taker — 2026-12-20
+
+**Why the loans are ordinary verbs inside one `debt` verb.** What a loan gives (gold, a rune pick, a wound treatment, a
+fight modifier) is already in the vocabulary; only the debt itself is new. So `debt {loan, price, effects}` opens the debt and
+applies the loan's own effects, and a fight modifier among them is tagged to that debt, which is how Strength lasts exactly
+until its debt is settled. The interest, the cap and the payment thresholds sit in the event's `terms`; `scripts/debts.gd`
+holds only the ledger's arithmetic and the four ways to pay.
+
+**Why the hero for Strength is chosen by class.** The party is one hero per class, so four data choices (one a class, each
+hidden when that class is absent) name one hero each, and the modifier's `class:` target reaches that hero alone. No new
+hero picker was needed.
+
+**Why the reckoning comes after the final zone's boss.** The run's final boss is the end boss, a slot of its own after the
+third zone's boss. The map's arrival after that zone boss is the last stop before it, so the reckoning is armed there
+(`Run.arm_due_event`), the same door returning events use, and the sim meets it at the same place.
+
+**Why a core rune cannot pay.** A core rune carries a hero's cards; taking one as payment would unseat cards mid-run, which
+nothing else in the game does. Every other rune the party holds can pay.
+
+**Why the Decay does not grow a debt.** The design gives each debt its price and its interest; the Decay grows the costs an
+event's choices set, and a debt is paid outside any choice, at a price the ledger states.
+
+**Why the event can repeat in later zones.** The draw keeps every seen event out until the pool runs dry; the design wants a
+debt possible in each zone, so `once_per_zone` exempts it from that rule and books each draw against its zone instead.
+
+**Why Mercy asks the Ossuary's treatment check.** Mercy is a treatment like any other, so it asks `Run.treat_barred`
+through its `wounded` condition and the `treat_wound` verb: the Silt Crown greys it with the Crown's sentence.
+
 ## The Ossuary Descent and the Silt Crown — 2026-12-20
 
 **Why the descent is pages and counters, not code.** The deal already draws values onto counters without repeats, so the 3–4

@@ -16,6 +16,23 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; The Debt-Taker (feat/event-debt-taker), Event 7</h2>
+<p>A new tradeoff event, drawn in any zone and at most once a zone: a pale figure offers one loan &mdash; Strength (one hero of
+the player's choice deals 25% more damage until the debt is settled; price 150), Gold (+150; price 180), A rune (a pick of three;
+price 200) or Mercy (every Lasting Wound treated; price 200) &mdash; or the heroes decline. Each debt's price grows by 10% of its
+base a map step, to double. The map shows <b>Settle the debt</b> for each open debt at every node; a debt is paid in gold, a
+held rune (two from +50%), a Lasting Wound on a chosen hero (two from +50%) or the Decay (+10 rising to +20). Every debt still
+open is collected just before the run's final boss. Every figure is the design's (<code>data/events.json</code>, the event's
+<code>terms</code>). New: the event verb <code>debt</code>, <code>treat_wound {all}</code>, the event field
+<code>once_per_zone</code>; <code>scripts/debts.gd</code> (the ledger) and <code>scripts/debt_panel.gd</code> (the ledger on the
+event screen); the run save moves to v21 (the debts). Debug: <i>Test a node &gt; The Debt-Taker</i> and <i>The Debt-Taker: the
+reckoning now</i>. The sim's bot pays every debt at the reckoning, gold while it lasts, else the Decay. Gate
+<code>check_debt_taker</code> (84). Instruments: <code>check_is</code> knows the two new save keys, <code>check_fight_mods</code>
+reads the save at <code>Run.SAVE_VERSION</code> (20 or later), <code>check_lc</code> &sect;8 books the zone flag a once-a-zone
+event needs to stay out of the draw, and <code>check_gp</code>'s seeded road is a different road with the Debt-Taker in every pool.
+Mercy goes through the Ossuary's one treatment check (<code>Run.treat_barred</code>): while the Silt Crown is held it is
+greyed and treats nothing.</p>
+
 <h2>2026-12-20 &mdash; The Ossuary Descent and the Silt Crown (feat/event-ossuary)</h2>
 <p><b>The Drowned Barrow's zone event (Event 4 of the event designs).</b> A flooded crypt of 3 or 4 rooms dealt from nine, +3
 Decay a step down, climb out at any landing, and the Sleeper's Hall at the bottom with three rewards: the Silt Crown, a rune from
