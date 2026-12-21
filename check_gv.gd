@@ -1875,6 +1875,19 @@ func _leave(s: Node, nm: String) -> String:
 					return "bargain"
 			return Gate.press(s, ["Walk on", "Leave", "Onward"])
 		"Event":
+			# feat/event-duel — A DUEL OPEN OVER THE PAGE IS DECLINED: the road reads rune doors, not duels, so it takes the
+			# duel screen's own "Walk away" and goes on by the event's declined page. Its words are a label over an empty
+			# button (`duel_screen._button`), so the button is found by its `duel_walk` mark, not by its text.
+			var duel: Node = s.get("_duel")
+			if duel != null and is_instance_valid(duel) and not duel.is_queued_for_deletion():
+				var dbtns: Array = []
+				Gate.buttons(duel, dbtns)
+				for b in dbtns:
+					if (b as Button).has_meta("duel_walk") and not (b as Button).disabled:
+						(b as Button).emit_signal("pressed")
+						await Gate.frames(self, 3)
+						return "Walk away"
+				return ""
 			# BATCH HO §1 — THE GRANT IS READ AS WHAT THE PARTY HOLDS, NOT AS A HERO'S
 			# LIST. `hold_rune` puts a crest rune in the crest or the bag, and a class
 			# rune in the bag when its hero's slots are full (since HK), so the new

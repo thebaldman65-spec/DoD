@@ -4349,16 +4349,15 @@ func _essence_repeat(attacker: BattleUnit, ab: Ability, target: BattleUnit, grad
 	_dmg_frame(attacker, ab.display_name)
 
 
-# The whole ability, every field, at no price and with no cooldown (`_free_copy` keeps an attack's strike alone).
+# The whole ability, every field but its price and cooldown, which keep a new Ability's none (`_free_copy` keeps an
+# attack's strike alone). The price is never written here: the copy has none, so `_eff_cost` charges nothing.
+const ESSENCE_UNCOPIED := ["cost", "faith_cost", "cooldown"]
 func _essence_copy(ab: Ability) -> Ability:
 	var c := Ability.new()
 	for p in ab.get_property_list():
-		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and not ESSENCE_UNCOPIED.has(String(p["name"])):
 			var v: Variant = ab.get(p["name"])
 			c.set(p["name"], v.duplicate(true) if (v is Dictionary or v is Array) else v)
-	c.cost = 0
-	c.faith_cost = 0
-	c.cooldown = 0
 	return c
 
 
