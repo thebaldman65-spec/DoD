@@ -1014,7 +1014,8 @@ func _leave(s: Node, nm: String) -> String:
 			# it forever held the road in the market; the road takes the market's walk-away, as the sim's bot does.
 			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time; the road
 			# takes the page's stop button.
-			var choice := Gate.press(s, ["Leave the market", "Stop", ""])
+			# THE DUEL AT THE CAIRN (feat/event-duel) — the road reads no duel: it takes the event page's own walk-away.
+			var choice := Gate.press(s, ["Leave the market", "Walk away", "Stop", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)

@@ -627,7 +627,8 @@ func _leave(s: Node, nm: String) -> String:
 			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
 			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time; the road takes the
 			# page's stop button, as check_gp and check_gv do.
-			var choice := _press(s, ["Leave the market", "Stop", ""])   # else the first ENABLED choice
+			# THE DUEL AT THE CAIRN (feat/event-duel) — the road reads no duel: it takes the event page's own walk-away.
+			var choice := _press(s, ["Leave the market", "Walk away", "Stop", ""])   # else the first ENABLED choice
 			if choice == "":
 				return ""
 			_bump("event choices")

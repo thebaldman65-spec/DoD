@@ -1875,19 +1875,6 @@ func _leave(s: Node, nm: String) -> String:
 					return "bargain"
 			return Gate.press(s, ["Walk on", "Leave", "Onward"])
 		"Event":
-			# feat/event-duel — A DUEL OPEN OVER THE PAGE IS DECLINED: the road reads rune doors, not duels, so it takes the
-			# duel screen's own "Walk away" and goes on by the event's declined page. Its words are a label over an empty
-			# button (`duel_screen._button`), so the button is found by its `duel_walk` mark, not by its text.
-			var duel: Node = s.get("_duel")
-			if duel != null and is_instance_valid(duel) and not duel.is_queued_for_deletion():
-				var dbtns: Array = []
-				Gate.buttons(duel, dbtns)
-				for b in dbtns:
-					if (b as Button).has_meta("duel_walk") and not (b as Button).disabled:
-						(b as Button).emit_signal("pressed")
-						await Gate.frames(self, 3)
-						return "Walk away"
-				return ""
 			# BATCH HO §1 — THE GRANT IS READ AS WHAT THE PARTY HOLDS, NOT AS A HERO'S
 			# LIST. `hold_rune` puts a crest rune in the crest or the bag, and a class
 			# rune in the bag when its hero's slots are full (since HK), so the new
@@ -1900,7 +1887,8 @@ func _leave(s: Node, nm: String) -> String:
 			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
 			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time, and its first button
 			# starts the bar; the road takes the page's stop button, so the event pays its Quality-0 blade and goes on.
-			var choice := Gate.press(s, ["Leave the market", "Stop", ""])
+			# THE DUEL AT THE CAIRN (feat/event-duel) — the road reads no duel: it takes the event page's own walk-away.
+			var choice := Gate.press(s, ["Leave the market", "Walk away", "Stop", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)
