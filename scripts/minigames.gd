@@ -17,13 +17,14 @@
 # `next`. The page draws the grades so far under the bar.
 #
 # ── duel ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-#   {effect: "duel", champion: <id in data/duel.json> | "random", win_step, lose_step, decline_step}
+#   {effect: "duel", champion: <id in data/duel.json> | "random", win_step, lose_step, decline_step, essences}
 # The duel screen opens over the event: the champion and its whole pattern first, then the player sends one living
 # hero (or walks away), then the duel. A win leaves the hero on the health they finished with; a loss leaves them at 1
 # health with a Lasting Wound (`Run.add_wound`, a kind drawn as a fallen hero's is); a walk-away changes nothing. The
 # event goes to `win_step`, `lose_step` or `decline_step` ("" or absent ends it), and the result is kept in the event's
 # state under `duel_result` ({outcome, champion, hero}). A random champion is drawn once, when the duel opens, and kept.
 # A duel quit before it ends is not saved: it opens again from the hero pick, as a quit fight restarts.
+# `essences` (feat/event-duel, optional): the Essence each champion gives its winner for the run — the section below.
 # Reached by `preload`, not a global class name: a game launched without the editor reads a class list cached
 # before this script existed.
 
@@ -170,6 +171,9 @@ static func duel_finish(run: Node, id: String, result: Dictionary) -> Dictionary
 		if outcome == "won":
 			m["hp"] = clampi(int(ceil(float(result.get("hp", m["hp"])))), 1, int(m["max_hp"]))
 			lines.append("%s wins the duel (%d / %d health)" % [who, int(m["hp"]), int(m["max_hp"])])
+			var got := essence_grant(m, String(cfg.get("champion", "")), cfg.get("essences", {}))
+			if got != "":
+				lines.append("%s takes %s" % [who, got])
 		else:
 			outcome = "lost"
 			m["hp"] = 1
@@ -187,6 +191,50 @@ static func duel_finish(run: Node, id: String, result: Dictionary) -> Dictionary
 	st.erase("duel")
 	var step := String(cfg.get({"won": "win_step", "lost": "lose_step"}.get(outcome, "decline_step"), ""))
 	return {"next": Events.next_step(run, id, {"next": step}), "lines": lines}
+
+
+# ── the Essences (feat/event-duel) ───────────────────────────────────────────────────────────────────────────────────
+# A duel effect may carry `essences` {champion id: {name, kind, chance, words}}: the winner of a duel against that champion
+# keeps its Essence for the rest of the run, on the party member (`essences`, a list, which rides the save as the member
+# does). The battle reads `kind` and `chance` (`BattleUnit.essence_of`); `words` follows the percentage: "5% chance to negate an attack".
+# One Essence a champion: a hero who wins the same champion's Essence again holds it once.
+
+# The Essence's words: "the Essence of the Oakbound Knight (5% chance to negate an attack)".
+static func essence_words(e: Dictionary) -> String:
+	return "the %s (%s)" % [String(e.get("name", "Essence")), essence_effect_words(e)]
+
+
+static func essence_effect_words(e: Dictionary) -> String:
+	return "%s%% %s" % [_pct(float(e.get("chance", 0.0))), String(e.get("words", ""))]
+
+
+static func _pct(f: float) -> String:
+	var p := f * 100.0
+	return str(int(round(p))) if is_equal_approx(p, round(p)) else str(snappedf(p, 0.1))
+
+
+# Gives member `m` the Essence of `champion` from `table`; its words, or "" when the table has none for it.
+static func essence_grant(m: Dictionary, champion: String, table: Variant) -> String:
+	if not (table is Dictionary) or not (table as Dictionary).has(champion):
+		return ""
+	var e: Dictionary = ((table as Dictionary)[champion] as Dictionary).duplicate(true)
+	e["champion"] = champion
+	var held: Array = m.get("essences", [])
+	for h in held:
+		if h is Dictionary and String(h.get("champion", "")) == champion:
+			return essence_words(e) + ", which they already hold"
+	held.append(e)
+	m["essences"] = held
+	return essence_words(e)
+
+
+# The member's Essences in a line each, for a hover; "" with none.
+static func essences_lines(m: Dictionary) -> String:
+	var out := PackedStringArray()
+	for e in m.get("essences", []):
+		if e is Dictionary:
+			out.append("%s: %s" % [String(e.get("name", "Essence")), essence_effect_words(e)])
+	return "\n".join(out)
 
 
 # ── the bot (the sim, and the gate's own player) ─────────────────────────────────────────────────────────────────────

@@ -713,6 +713,9 @@ var ashes_used := false       # the phoenix rises once per battle
 # `tenacity_hp_gained` is; and the killing-blow ward (`death_ward`), the battle's, asked below every death refusal.
 var mod_hp_gained := 0
 var fight_ward_cb := Callable()
+# feat/event-duel — THE ESSENCES a hero won at the Duel at the Cairn, copied from the party member at spawn: one entry a
+# champion, {champion, name, kind, chance, words}. Read only through `essence_of` (the battle's three doors roll it, `_essence_roll`).
+var essences: Array = []
 var scorched_ranks := 0       # no node: Scorched Earth
 var living_flame_ranks := 0   # no node: Living Flame
 var implosion_ranks := 0      # no node: Implosion
@@ -2177,6 +2180,17 @@ var sanctity_active := false
 
 func has_engine(pid: String) -> bool:
 	return engines.has(pid)
+
+
+# feat/event-duel — the chance this hero's Essences give an action of `kind` ("negate_attack", "physical_twice",
+# "magic_twice"), and the Essence that gives it. Two Essences of one kind do not add: the larger is read. {} when none.
+func essence_of(kind: String) -> Dictionary:
+	var best := {}
+	for e in essences:
+		if e is Dictionary and String(e.get("kind", "")) == kind \
+				and float(e.get("chance", 0.0)) > float(best.get("chance", 0.0)):
+			best = e
+	return best
 
 
 # The chip an engine's live text lives on. The first engine keeps the id the one

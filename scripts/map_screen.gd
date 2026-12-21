@@ -132,6 +132,9 @@ const STRANGER_ITEMS := {
 # feat/event-ridge-watch — the event the Test a node menu starts directly (id 41), on the nearest elite ahead.
 const RIDGE_WATCH_EVENT := "ridge_watch"
 const RidgeWatch := preload("res://scripts/ridge_watch.gd")
+# feat/event-duel — the event the Test a node menu starts directly (id 46), and the Essences' words for the hero card.
+const DUEL_EVENT := "duel_at_the_cairn"
+const MiniGames := preload("res://scripts/minigames.gd")
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -471,6 +474,8 @@ func _draw_header() -> void:
 		summon.add_item("Ridge Watch", 41)
 		# THE FORGE-BELL — straight to the smith, wherever the party stands.
 		summon.add_item("The Forge-Bell", 45)
+		# feat/event-duel — the Duel at the Cairn straight away, wherever the party stands.
+		summon.add_item("The Duel at the Cairn", 46)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -937,6 +942,10 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 	for rid in Run.hero_relics(idx):
 		open.tooltip_text += "\n\nRelic held: %s\n%s" % [String(Relics.POOL.get(String(rid), {}).get("name", rid)),
 			Relics.desc_of(String(rid))]
+	# feat/event-duel — and the Essences won at the Duel at the Cairn, each with its chance.
+	var ess_lines := MiniGames.essences_lines(member) if idx < Run.party.size() else ""
+	if ess_lines != "":
+		open.tooltip_text += "\n\n" + ess_lines
 	open.pressed.connect(Music.click)
 	open.pressed.connect(_open_hero.bind(idx))
 	add_child(open)
@@ -4688,6 +4697,8 @@ func _on_burger(id: int) -> void:
 			_summon_event(RIDGE_WATCH_EVENT)
 		45:
 			_summon_event(FORGE_BELL_EVENT)
+		46:
+			_summon_event(DUEL_EVENT)
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4748,6 +4759,8 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: event %s" % String(Events.config(RIDGE_WATCH_EVENT).get("title", RIDGE_WATCH_EVENT))
 		45:
 			return "Test a node: event %s" % String(Events.config(FORGE_BELL_EVENT).get("title", FORGE_BELL_EVENT))
+		46:
+			return "Test a node: event %s" % String(Events.config(DUEL_EVENT).get("title", DUEL_EVENT))
 	if STRANGER_ITEMS.has(id):
 		return "Test a node: %s" % String(STRANGER_ITEMS[id][2])
 	if id >= PICKER_ID_BASE:
