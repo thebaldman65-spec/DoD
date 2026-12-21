@@ -4,6 +4,22 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Forge-Bell — 2026-12-20
+
+**Why the hero is picked by a button per hero.** The design has the player choose the hero, and the event engine had no hero
+pick. A choice marked `each_hero` is drawn once for each standing hero and remembers whom it was drawn for, so the pick is
+the event's first page, the sim's bot and Escape read it through the same door as any page, and the rest of the event aims
+at "the hero picked" with the verbs it already had.
+
+**Why the shatter is an Attack shift until the zone ends, not a fight modifier.** The design says Attack, and the fight
+modifiers have a damage kind and no zone-long scope. The run-long Quality reward was already Attack (`attack_pct`), so the
+shatter is the same verb, stored with the zone that laid it and read only while the run stands in that zone: nothing has to
+clear it, and a save carries it.
+
+**Why the heat is the forge demo's sweep.** The design says strike 1 is gentle and strike 5 is hard and gives no number. The
+mini-games' Forge demo (1.0 s, then 0.8 of the strike before: 1.0, 0.8, 0.64, 0.51, 0.41) was built for this event and
+strike 1 matches the fight's own bar, so it is used as it stands until the designer tunes it in play.
+
 ## Ridge Watch (feat/event-ridge-watch) — 2026-12-20
 
 **Why the scout pins the fight.** The design says the party sees the fight in full: its first-round intents and its opening

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch)</b></p>
+<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -363,7 +363,7 @@ with extra steps, not a gamble.</p>
 <li><b>Tradeoff &mdash; 60%.</b> Two or three options, each <b>converting one resource into
 another</b> at a rate the player accepts or declines. Health for a rune, maximum health for
 gold, gold or health for a new ability, gold for a relic. <b>Declining is always one of the
-buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker, the Stranger&rsquo;s Thread and Ridge Watch among them (below).</li>
+buttons.</b> 11 authored, the Ice-Locked Caravan, the Ash Market, the Ossuary Descent, the Debt-Taker, the Stranger&rsquo;s Thread, Ridge Watch and the Forge-Bell among them (below).</li>
 <li><b>Boon &mdash; 25%.</b> A straight benefit, no cost. 8 authored. One, the Cairn of the Fallen, can stand only after a fight that left a hero down, and makes whole each hero it left down. It and two others, the Old Spring and the Deserter's Stash, also offer to treat a lasting wound in place of what they give (&sect;3e).</li>
 <li><b>Bane &mdash; 15%.</b> A straight detriment, one button, no decline. <b>Banes are
 mild, and no bane may kill a hero or reduce anyone below 1 HP</b> &mdash; a bane the player
@@ -385,7 +385,7 @@ aimed by <b>target selectors</b> (<code>party</code>, random, lowest_hp, fell, l
 <b>requirement conditions</b> (min_gold, max_gold, zone_slot, zone, has_item, <code>spec_in_party</code>,
 fallen_hero (no event uses it), fell_last_fight, <b>wounded</b> (a hero the named selector reaches carries a lasting wound, &sect;3e),
 <code>core_worn</code> (a hero wears one of the named core runes), <code>class_present</code>, <code>runes_beyond_heroes</code>, <code>treat_barred</code>, <code>node_ahead</code> (a node of a kind
-lies ahead on the heroes' path)). <code>gold</code> can pay the purse a kind of fight pays, and <code>random_item</code> can add the relics' extra rolls. Adding an event is a JSON edit; adding a verb is one handler. <b>28 events</b>
+lies ahead on the heroes' path)). <code>gold</code> can pay the purse a kind of fight pays, and <code>random_item</code> can add the relics' extra rolls. Adding an event is a JSON edit; adding a verb is one handler. <b>29 events</b>
 ship now. <b>The figures above are each event's own</b>: past a mark of the Decay an event's gold costs and harms grow, and the choice shows the grown figure (&sect;3d). Seen events persist in the save and never repeat within a run until the pool
 exhausts.</p>
 <p><b>An event can be several pages.</b> It may hold named pages, counters drawn under its text, flags that last the run,
@@ -491,6 +491,14 @@ warband's Malice 25% full and the elite at the front of the turn order. <b>The r
 fight is fought at the next node they step onto, whichever path they take, in place of whatever stood there, and the camp it
 left holds an ordinary fight. Hovering the camp before that step says so.</li>
 </ul>
+<p><b>The Forge-Bell</b> (any zone, any stage): a wandering smith tempers <b>one hero's weapon</b>, free; the player picks the
+hero (one button per standing hero) or walks on. The hammer is the player's: up to <b>five strikes</b>, each a press on the
+fight's own timing bar (Perfect / Good / Fail, the same windows), and the bar sweeps faster every strike (1 second for strike
+1, then 0.8&times; the strike before). A <b>Perfect</b> adds one <b>Quality</b>; a <b>Good</b> does nothing; a <b>Fail</b> is a
+<b>crack</b>. The player may stop between strikes and keep the Quality earned. Each Quality gives that hero <b>+3% Attack for
+the rest of the run</b> (up to +15% at five). <b>Two cracks shatter the blade</b>: its Quality is lost and that hero fights at
+<b>&minus;5% Attack until the end of the zone</b>. A <b>Warrior</b> knows the steel: the first crack on a Warrior's weapon is
+ignored.</p>
 
 <h3>3c. Attrition, the pouch and its slots</h3>
 <p><b>There is no resting.</b> Winning any fight heals every hero <b>15% of max HP</b>

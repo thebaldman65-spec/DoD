@@ -493,10 +493,14 @@ func _section_events() -> void:
 		# decline is a free, open choice on the page it opens on that ends the event.
 		var opening: Dictionary = Events.step_cfg(String(id2), String(cfg.get("start", "")))
 		var pages: Array = [cfg] if not cfg.has("steps") else (cfg["steps"] as Dictionary).values()
+		# THE FORGE-BELL (feat/event-forge-bell) — the page "" of an event with steps holds choices too (the forge's opens on
+		# it), and a choice drawn for each hero (`each_hero`) is one offer a seat: one weapon a hero, of a four-hero line-up.
+		if cfg.has("steps") and String(cfg.get("start", "")) == "":
+			pages.append(cfg)
 		for page in pages:
 			for choice in page.get("choices", []):
 				if not choice.get("effects", []).is_empty():
-					conversions += 1
+					conversions += 4 if bool(choice.get("each_hero", false)) else 1
 		for choice in opening.get("choices", []):
 			if choice.get("effects", []).is_empty() and String(choice.get("next", "")) == "":
 				# A free option with no requirement: that is the decline.
