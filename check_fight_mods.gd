@@ -256,8 +256,8 @@ func _s4_save() -> void:
 	var f := FileAccess.open(_run.save_path, FileAccess.READ)
 	var data: Dictionary = f.get_var(true)
 	f.close()
-	ok(int(data.get("version", 0)) == 20 and data.has("fight_mods") and data.has("fight_mod_seq") and data.has("run_track"),
-		"§4: the save is written at 20 with the three keys")
+	ok(int(data.get("version", 0)) == int(_run.SAVE_VERSION) and data.has("fight_mods") and data.has("fight_mod_seq") and data.has("run_track"),
+		"§4: the save is written at Run.SAVE_VERSION with the three keys")
 	_run.fight_mods = []
 	_run.fight_mod_seq = 0
 	_run.run_track = {}

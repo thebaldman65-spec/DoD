@@ -27,8 +27,12 @@ open is collected just before the run's final boss. Every figure is the design's
 <code>once_per_zone</code>; <code>scripts/debts.gd</code> (the ledger) and <code>scripts/debt_panel.gd</code> (the ledger on the
 event screen); the run save moves to v21 (the debts). Debug: <i>Test a node &gt; The Debt-Taker</i> and <i>The Debt-Taker: the
 reckoning now</i>. The sim's bot pays every debt at the reckoning, gold while it lasts, else the Decay. Gate
-<code>check_debt_taker</code> (84). Mercy goes through the Ossuary's one treatment check
-(<code>Run.treat_barred</code>): while the Silt Crown is held it is greyed and treats nothing.</p>
+<code>check_debt_taker</code> (84). Instruments: <code>check_is</code> knows the two new save keys, <code>check_fight_mods</code>
+reads the save at <code>Run.SAVE_VERSION</code> (20 or later), <code>check_lc</code> &sect;8 books the zone flag a once-a-zone
+event needs to stay out of the draw, and <code>check_gp</code>'s seeded road is a different road with the Debt-Taker in every pool.
+Mercy goes through the Ossuary's one treatment check (<code>Run.treat_barred</code>): while the Silt Crown is held it is
+greyed and treats nothing.</p>
+
 <h2>2026-12-20 &mdash; The Ossuary Descent and the Silt Crown (feat/event-ossuary)</h2>
 <p><b>The Drowned Barrow's zone event (Event 4 of the event designs).</b> A flooded crypt of 3 or 4 rooms dealt from nine, +3
 Decay a step down, climb out at any landing, and the Sleeper's Hall at the bottom with three rewards: the Silt Crown, a rune from
