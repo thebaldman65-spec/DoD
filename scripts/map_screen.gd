@@ -113,6 +113,8 @@ const CARAVAN_EVENT := "ice_locked_caravan"
 const OSSUARY_EVENT := "ossuary_descent"
 # THE ASH MARKET — the market's rules, for the debug door that deals it (`_summon_market`).
 const EventAuction := preload("res://scripts/event_auction.gd")
+# THE DEBT-TAKER — the ledger, for the "Settle the debt" buttons and the debug doors (`_draw_debts`).
+const Debts := preload("res://scripts/debts.gd")
 
 # Which hero's pouch is open on the rune overlay, or -1.
 # (Since LJ §2: whose hero window is up on its Runes tab.)
@@ -442,6 +444,9 @@ func _draw_header() -> void:
 		# treatment greyed and naming it.
 		summon.add_item("The Ossuary Descent", 30)
 		summon.add_item("The Silt Crown, and a wound on every hero", 31)
+		# THE DEBT-TAKER — the loan straight away; and the reckoning now, on whatever debts are open.
+		summon.add_item("The Debt-Taker", 32)
+		summon.add_item("The Debt-Taker: the reckoning now", 33)
 		# "Rest" is gone with the rest nodes (Batch AN §6) — there is no
 		# longer a thing for it to summon.
 		summon.id_pressed.connect(_on_burger)
@@ -3842,6 +3847,42 @@ func _draw_footer() -> void:
 		empty.size = Vector2(POUCH_BTN_W, 32)
 		add_child(empty)
 	_draw_bag_row()
+	_draw_debts()
+
+
+# ══ THE DEBT-TAKER (feat/event-debt-taker) — "SETTLE THE DEBT", AT EVERY NODE, FOR EACH OPEN DEBT ═══════════════════════
+# One button a debt, beside the bag row on the footer's right, its price now on it and its ledger line on the hover. A
+# press opens the Debt-Taker on its settle page for that debt (`Debts.open_settle`); "Not now" there comes back here.
+const DEBT_ROW_X := 1046.0
+const DEBT_ROW_W := 470.0
+const DEBT_ROW_H := 26.0
+const DEBT_ROW_PITCH := 28.0
+
+
+func _draw_debts() -> void:
+	var open: Array = Debts.open_debts(Run)
+	for i in open.size():
+		var d: Dictionary = open[i]
+		var b := Button.new()
+		b.text = "Settle the debt: %s (%d owed)" % [String(d.get("loan", "")), Debts.price(d)]
+		b.custom_minimum_size = Vector2(DEBT_ROW_W, DEBT_ROW_H)
+		b.size = Vector2(DEBT_ROW_W, DEBT_ROW_H)
+		b.position = Vector2(DEBT_ROW_X, BAG_ROW_Y + i * DEBT_ROW_PITCH)
+		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62))
+		b.tooltip_text = Debts.describe(d)
+		b.set_meta("settle_debt", int(d["uid"]))
+		b.pressed.connect(Music.click)
+		b.pressed.connect(_settle_debt.bind(int(d["uid"])))
+		add_child(b)
+
+
+func _settle_debt(uid: int) -> void:
+	if Run.pending_event != "":
+		return
+	Debts.open_settle(Run, uid)
+	Run.save_run()
+	get_tree().change_scene_to_file("res://scenes/event.tscn")
 
 
 # ══ BATCH HK §2/§4 — THE BAG AND THE PARTY SLOT, ON THE MAP ═══════════════════
@@ -4605,6 +4646,12 @@ func _on_burger(id: int) -> void:
 			_summon_event(OSSUARY_EVENT)
 		31:
 			_debug_silt_crown()
+		32:
+			Run.event_state = {}
+			_summon_event(Debts.EVENT)
+		33:
+			Debts.open_reckoning(Run)
+			_summon_event(Debts.EVENT)
 		_:
 			if id >= PICKER_ID_BASE:
 				var ids := _event_picker_ids()
@@ -4657,6 +4704,10 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: event %s" % String(Events.config(OSSUARY_EVENT).get("title", OSSUARY_EVENT))
 		31:
 			return "Test a node: the Silt Crown, and a wound on every hero"
+		32:
+			return "Test a node: The Debt-Taker"
+		33:
+			return "Test a node: The Debt-Taker's reckoning"
 	if id >= PICKER_ID_BASE:
 		var ids := _event_picker_ids()
 		var pick := id - PICKER_ID_BASE

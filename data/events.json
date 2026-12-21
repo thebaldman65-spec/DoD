@@ -5960,5 +5960,112 @@
                 ]
             }
         }
+    },
+    "debt_taker": {
+        "title": "The Debt-Taker",
+        "kind": "tradeoff",
+        "weight": 10,
+        "once_per_zone": true,
+        "text": "A pale figure sits by the road with a ledger open on its knees.\nIt offers one loan. Every step the heroes take adds to what they owe, up to double,\nand whatever is still owed is collected before the road's final boss.",
+        "terms": {"interest_per_step": 0.1, "cap": 2.0, "double_at": 0.5, "decay_at_base": 10, "decay_at_cap": 20},
+        "choices": [
+            {
+                "label": "Strength: one hero deals 25% more damage until this debt is settled. Owe 150, +15 a step, at most 300",
+                "effects": [],
+                "next": "strength"
+            },
+            {
+                "label": "Gold: +150 gold. Owe 180, +18 a step, at most 360",
+                "effects": [{"effect": "debt", "loan": "Gold", "price": 180, "effects": [{"effect": "gold", "amount": 150}]}],
+                "outcome": "The figure counts out the coins, one by one, and writes a line in its ledger."
+            },
+            {
+                "label": "A rune: pick one of three. Owe 200, +20 a step, at most 400",
+                "effects": [{"effect": "debt", "loan": "A rune", "price": 200, "effects": [{"effect": "rune_pick"}]}],
+                "outcome": "Three runes lie on the ledger's open page. The figure waits for the heroes to choose."
+            },
+            {
+                "label": "Mercy: every Lasting Wound treated. Owe 200, +20 a step, at most 400",
+                "requires": {"wounded": "party"},
+                "effects": [{"effect": "debt", "loan": "Mercy", "price": 200, "effects": [{"effect": "treat_wound", "target": "party", "all": true}]}],
+                "outcome": "Cold fingers pass over every scar, and every scar closes. The figure writes a line in its ledger."
+            },
+            {"label": "Decline", "effects": [], "outcome": "The figure closes its ledger, and when the heroes look again the road is empty."}
+        ],
+        "steps": {
+            "strength": {
+                "text": "\"Strength, then. Whose arm shall carry it?\"",
+                "choices": [
+                    {
+                        "label": "The Warrior takes the strength",
+                        "requires": {"class_present": ["warrior"]},
+                        "hide_unmet": true,
+                        "effects": [
+                            {
+                                "effect": "debt",
+                                "loan": "Strength",
+                                "price": 150,
+                                "effects": [{"effect": "fight_mod", "mod": "hero_damage", "scope": "run", "amount": 0.25, "target": "class:warrior"}]
+                            }
+                        ],
+                        "outcome": "The Warrior's arms burn with borrowed strength. The figure writes a line in its ledger."
+                    },
+                    {
+                        "label": "The Mage takes the strength",
+                        "requires": {"class_present": ["mage"]},
+                        "hide_unmet": true,
+                        "effects": [
+                            {
+                                "effect": "debt",
+                                "loan": "Strength",
+                                "price": 150,
+                                "effects": [{"effect": "fight_mod", "mod": "hero_damage", "scope": "run", "amount": 0.25, "target": "class:mage"}]
+                            }
+                        ],
+                        "outcome": "The Mage's arms burn with borrowed strength. The figure writes a line in its ledger."
+                    },
+                    {
+                        "label": "The Cleric takes the strength",
+                        "requires": {"class_present": ["cleric"]},
+                        "hide_unmet": true,
+                        "effects": [
+                            {
+                                "effect": "debt",
+                                "loan": "Strength",
+                                "price": 150,
+                                "effects": [{"effect": "fight_mod", "mod": "hero_damage", "scope": "run", "amount": 0.25, "target": "class:cleric"}]
+                            }
+                        ],
+                        "outcome": "The Cleric's arms burn with borrowed strength. The figure writes a line in its ledger."
+                    },
+                    {
+                        "label": "The Hunter takes the strength",
+                        "requires": {"class_present": ["hunter"]},
+                        "hide_unmet": true,
+                        "effects": [
+                            {
+                                "effect": "debt",
+                                "loan": "Strength",
+                                "price": 150,
+                                "effects": [{"effect": "fight_mod", "mod": "hero_damage", "scope": "run", "amount": 0.25, "target": "class:hunter"}]
+                            }
+                        ],
+                        "outcome": "The Hunter's arms burn with borrowed strength. The figure writes a line in its ledger."
+                    }
+                ]
+            },
+            "settle": {
+                "text": "The pale figure opens its ledger at the heroes' page.",
+                "ledger": "settle",
+                "end_text": "The figure strikes a line through the debt.",
+                "choices": [{"label": "Not now", "effects": [], "outcome": "The figure closes its ledger. The debt still stands, and still grows."}]
+            },
+            "reckoning": {
+                "text": "The road's final boss is near, and the pale figure is waiting.\nEvery debt still open is collected now, at what it has grown to.",
+                "ledger": "reckoning",
+                "end_text": "The figure closes its ledger for good and is gone.",
+                "choices": []
+            }
+        }
     }
 }

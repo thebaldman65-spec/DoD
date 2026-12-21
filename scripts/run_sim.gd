@@ -851,6 +851,11 @@ static func _play_event(run: Node, id: String) -> bool:
 		run.event_state = {}
 	for _page in 32:
 		var st: Dictionary = Events.session(run, id)
+		# THE DEBT-TAKER — a ledger page: at the reckoning the bot pays every debt (gold while it lasts, else the Decay), and
+		# it never opens a settle page (the map's).
+		if Events.step_cfg(id, String(st.get("step", ""))).has("ledger"):
+			load("res://scripts/debts.gd").bot_pay_all(run)
+			break
 		var choice := _resolve_event(run, id, Events.step_cfg(id, String(st.get("step", ""))))
 		if choice.is_empty():
 			break
