@@ -85,6 +85,8 @@
 #   on_good, on_fail, end_if} — up to N presses of the timing bar, each grade's effects applied as it lands, the player
 #   free to stop between presses · duel {champion, win_step, lose_step, decline_step} — one hero against a champion of
 #   `data/duel.json`. Both hold the event until they end, then go on to a page; `scripts/minigames.gd` has the rules.
+#   feat/event-duel: a duel's `essences` {champion: {name, kind, chance, words}} gives the winner that champion's Essence
+#   for the run (`MiniGames.essence_grant`); the battle rolls it (`_essence_roll`, scripts/battle_cast.gd).
 # MORE CONDITIONS: flags [names] (all set) · not_flags [names] (none set) · counter_min {name: n} ·
 #   counter_max {name: n} · reason "text" (the greyed sentence for any of these four).
 # ══ feat/fight-modifiers ══

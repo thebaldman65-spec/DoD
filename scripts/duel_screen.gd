@@ -141,7 +141,10 @@ func _step_size_words(step: String) -> String:
 # ── the pick ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 func _draw_pick() -> void:
-	_label("Essence (the winner keeps it for the run): %s" % String(champ.get("essence", "")),
+	# feat/event-duel — the event's own Essence, when it gives one, is the one named: its figure is the event's data.
+	var ess: Dictionary = (MiniGames.duel(run).get("essences", {}) as Dictionary).get(champ_id, {})
+	var ess_words := String(champ.get("essence", "")) if ess.is_empty() else MiniGames.essence_effect_words(ess) + "."
+	_label("Essence (the winner keeps it for the run): %s" % ess_words,
 		Vector2(268, 250), Vector2(1000, 24), 17, GOLD)
 	_label("Send one hero. They duel at their current health; a loss leaves them at 1 health with a Lasting Wound. " +
 		"Every hero duels with the same five moves.", Vector2(268, 286), Vector2(1000, 50), 16, TEXT)

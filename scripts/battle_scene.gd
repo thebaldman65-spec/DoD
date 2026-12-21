@@ -586,6 +586,9 @@ func _spawn_units() -> void:
 		# as the sentinel at the roll and hand the baseline back.
 		u.parry_chance = maxf(float(cfg.get("parry_chance", PARRY_CHANCE)), 0.0)
 		u.below_half_cb = _on_hero_below_half
+		# feat/event-duel — the Essences the hero won at the Duel at the Cairn ride the member for the run.
+		if Run.active and i < Run.party.size():
+			u.essences = (Run.party[i].get("essences", []) as Array).duplicate(true)
 		# BATCH FK — the two FK crossings, wired beside the Mercy one because
 		# they are the same split: the unit owns WHEN a line is crossed, the
 		# battle owns what happens.

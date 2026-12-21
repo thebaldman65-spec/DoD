@@ -508,6 +508,14 @@ func _section_events() -> void:
 		# THE ASH MARKET (feat/event-ash-market) — a market's conversions are its lots, each gold for goods at a sealed bid;
 		# its one choice is the walk-away.
 		conversions += (cfg.get("auction", {}).get("lots", []) as Array).size()
+		# THE DUEL AT THE CAIRN (feat/event-duel) — a duel's conversions are the heroes it can take: each is one hero's health
+		# and a Lasting Wound risked for the champion's Essence, and the walk-away stands beside them on its pick. A party of
+		# four offers four. Read on every page, the opening one included.
+		for page in pages + [cfg]:
+			for choice in page.get("choices", []):
+				for fx in choice.get("effects", []):
+					if String(fx.get("effect", "")) == "duel":
+						conversions += 4
 		ok(conversions >= 2, "§4: %s offers 2-3 conversions (%d)" % [id2, conversions])
 		ok(decline, "§4: %s can always be declined" % id2)
 

@@ -68,6 +68,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	await _resolve_approach(ctx)
 	await _resolve_blow(ctx)
 	await _resolve_close(ctx)
+	# feat/event-duel — the Bloodied Worgen's and the Astral Sage's Essences: the action made again.
+	await _essence_repeat(attacker, ab, target, grade, is_counter)
 
 
 # REFACTOR battle-resolve — `_resolve`'s STAGE 1 OF 11, in the order the cast runs: the blow's aim: the pick door's
@@ -889,6 +891,11 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# BATCH KJ — FLANK's RECORD: a body of the warband that reaches a hero is booked on it until the hero's next turn.
 		if not attacker.is_hero and strike_target.is_hero:
 			_kj_note_struck(strike_target, attacker)
+		# feat/event-duel — the Oakbound Knight's Essence stops the blow whole, as a Block does (`_essence_negate`).
+		if await _essence_negate(attacker, strike_target, ab, is_counter):
+			if attacker.dead:
+				break
+			continue
 		# Block: negates 100% of the hit — damage, Break damage, and on-hit
 		# effects. Sources (logged): Interpose charges (guaranteed), the
 		# base Block stat, or Heavy Plating. Broken units cannot Block.
@@ -4275,6 +4282,83 @@ func _covering_warden(u: BattleUnit) -> BattleUnit:
 # — but THE HYMN'S ORDERING IS A REAL RULE AND STAYS WHERE CE PUT IT: its
 # Empowered share (35%) is written LAST, so a cast that paid a Mercy for the
 # privilege can never be handed the smaller perfect share (25%) instead.
+
+
+# ══ feat/event-duel — THE ESSENCES (the Duel at the Cairn's rewards) ══════════════════════════════════════════════════
+# Each is a chance per eligible action, read off the hero's own Essence (`BattleUnit.essence_of`): the figure is the
+# event's data (`data/events.json`, the duel's `essences`), never a constant here. The dice are thrown only for a hero
+# who holds the kind, so a run without an Essence draws exactly the numbers it always drew.
+#   negate_attack   an enemy's blow on the hero is negated (the strike loop, above the Block roll)
+#   physical_twice  a damaging physical attack the hero makes — the basic attack included — is made again
+#   magic_twice     an ability the hero uses whose school is not physical — not the basic attack — is used again
+# The second is a copy that costs nothing and starts no cooldown, made as a reaction (`is_counter`): it is not a cast, so
+# it rolls no Essence of its own and counts toward nothing a cast counts toward (Echo, the Edict), as Rampage's is not.
+func _essence_roll(u: BattleUnit, kind: String) -> bool:
+	if u == null or u.essences.is_empty():
+		return false
+	var e := u.essence_of(kind)
+	return not e.is_empty() and randf() < float(e.get("chance", 0.0))
+
+
+# THE OAKBOUND KNIGHT's ESSENCE: an enemy's blow on the hero who holds it is negated whole on its roll — damage, Break
+# damage and on-hit effects, as a Block takes them. Asked in the strike loop just above the Block roll (below the blow-met
+# door, so a negated blow is met, as a blocked one is), so a blow it negates spends no Interpose charge. A retaliation is
+# no attack; a blow already missed never reaches it. True when the blow was negated.
+func _essence_negate(attacker: BattleUnit, strike_target: BattleUnit, ab: Ability, is_counter: bool) -> bool:
+	if is_counter or not strike_target.is_hero or attacker.is_hero or strike_target.dead \
+			or not _essence_roll(strike_target, "negate_attack"):
+		return false
+	_volley_arrow(attacker, strike_target, false)
+	_stat("attacks")
+	strike_target.float_text("NEGATED", Color(0.62, 0.85, 0.55))
+	_log("%s's Essence of the Oakbound Knight negates %s's %s" % [strike_target.unit_name,
+		attacker.unit_name, ab.display_name], "#9fd48c")
+	await _wait(0.45)
+	_dmg_frame(attacker, ab.display_name)
+	return true
+
+
+# The action of `ab` again, by the hero who just made it, when an Essence says so.
+func _essence_repeat(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, is_counter: bool) -> void:
+	if is_counter or battle_over or attacker == null or attacker.dead or not attacker.is_hero \
+			or attacker.is_companion or attacker.essences.is_empty():
+		return
+	var kind := ""
+	if ab.dmg_type == "physical":
+		if ab.target == Ability.Target.ENEMY and (ab.damage > 0 or Ability.DAMAGE_SPECIALS.has(ab.special)):
+			kind = "physical_twice"
+	elif attacker.abilities.is_empty() or ab != attacker.abilities[0]:
+		kind = "magic_twice"
+	if kind == "" or not _essence_roll(attacker, kind):
+		return
+	var again := target
+	if again != null and again.dead:
+		again = null
+		if ab.target == Ability.Target.ENEMY:
+			var foes := enemies.filter(func(e): return _pickable(e))
+			if not foes.is_empty():
+				again = foes.pick_random()
+		if again == null:
+			return
+	var ess := attacker.essence_of(kind)
+	attacker.float_text("ESSENCE", Color(0.62, 0.85, 0.55))
+	_log("%s's %s: %s %s" % [attacker.unit_name, String(ess.get("name", "Essence")), ab.display_name,
+		"strikes twice" if kind == "physical_twice" else "is cast again"], "#9fd48c")
+	await _wait(0.35)
+	await _resolve(attacker, _essence_copy(ab), again, grade, true)
+	_dmg_frame(attacker, ab.display_name)
+
+
+# The whole ability, every field but its price and cooldown, which keep a new Ability's none (`_free_copy` keeps an
+# attack's strike alone). The price is never written here: the copy has none, so `_eff_cost` charges nothing.
+func _essence_copy(ab: Ability) -> Ability:
+	var uncopied := ["cost", "faith_cost", "cooldown"]
+	var c := Ability.new()
+	for p in ab.get_property_list():
+		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and not uncopied.has(String(p["name"])):
+			var v: Variant = ab.get(p["name"])
+			c.set(p["name"], v.duplicate(true) if (v is Dictionary or v is Array) else v)
+	return c
 
 
 # A cost/cooldown-free copy of an attack for reaction casts (Opportunist,

@@ -7371,5 +7371,50 @@
                 ]
             }
         }
+    },
+    "duel_at_the_cairn": {
+        "title": "The Duel at the Cairn",
+        "kind": "tradeoff",
+        "weight": 10,
+        "requires": {"zone": ["forest"]},
+        "text": "A moss-grown cairn stands in a clearing, and an ancient champion's ghost keeps its vigil there.\nIt will duel one hero. The winner keeps its Essence for the rest of the run; the loser yields, wounded.",
+        "choices": [
+            {
+                "label": "Approach the cairn",
+                "effects": [
+                    {
+                        "effect": "duel",
+                        "champion": "random",
+                        "win_step": "won",
+                        "lose_step": "lost",
+                        "decline_step": "declined",
+                        "essences": {
+                            "oakbound_knight": {"name": "Essence of the Oakbound Knight", "kind": "negate_attack", "chance": 0.05, "words": "chance to negate an attack"},
+                            "bloodied_worgen": {"name": "Essence of the Bloodied Worgen", "kind": "physical_twice", "chance": 0.05, "words": "chance for a physical attack to strike twice"},
+                            "astral_sage": {"name": "Essence of the Astral Sage", "kind": "magic_twice", "chance": 0.05, "words": "chance to duplicate any magic ability"}
+                        }
+                    }
+                ],
+                "outcome": "A ghost rises from the stones."
+            },
+            {
+                "label": "Walk away",
+                "outcome": "The heroes leave the cairn to its vigil."
+            }
+        ],
+        "steps": {
+            "won": {
+                "text": "The ghost lowers its blade and bows. Its strength settles into the victor, and it fades into the stones.",
+                "choices": [{"label": "Leave the cairn", "outcome": "The cairn is quiet again."}]
+            },
+            "lost": {
+                "text": "The ghost stands over the yielded hero a moment, then turns back to its vigil.",
+                "choices": [{"label": "Leave the cairn", "outcome": "The heroes help their own away from the stones."}]
+            },
+            "declined": {
+                "text": "The ghost watches the heroes go and does not follow.",
+                "choices": [{"label": "Leave the cairn", "outcome": "The heroes leave the cairn to its vigil."}]
+            }
+        }
     }
 }
