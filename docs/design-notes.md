@@ -4,6 +4,25 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Oath-Stone — 2026-12-20
+
+**Why the oaths are data and the watch is code.** Each oath is a tracking count and a bound (`{track, measure, min | max}`),
+so a ninth oath on a count the run already keeps is a JSON edit. What data cannot say is *when* to read it: a fight's own
+share of a count needs the count as the fight began, kept across a quit and a resume, and a tier needs a zone boss won with
+the oath still standing. That is `scripts/oaths.gd`, and nothing else.
+
+**Why three measures.** "Every fight" oaths read what the fight added (Denial, Blood, Iron) or what the fight wrote (the
+Swift's length, the Unbroken's fall), at its end. Poverty, the Scarred and the True Hand promise *never*, so they read what
+was added since the oath was sworn; out of a fight they are read the moment the count moves, so the Peddler's screen can say
+the break as it happens.
+
+**Why Iron reads the fight's share of consumables.** The run's count holds items used on the map too, and the oath forbids
+consumables *in fights*; the fight's share is exactly the in-fight uses, with no new count.
+
+**Why a lifted modifier no longer heals after the win that lifted it.** An oath broken at a fight's end is read before the
+victory's heal; the heal read the fight's list taken at the spawn, so the broken oath's tier III heal still landed. The heal now
+reads only run modifiers still laid.
+
 ## Party picks, engine labels, core runes in a pick (feat/party-picks) — 2026-12-20
 
 **Why one pick for the party.** The designer's goal: less time in menus, every pick a real decision, and builds blended

@@ -113,6 +113,9 @@ const CARAVAN_EVENT := "ice_locked_caravan"
 const OSSUARY_EVENT := "ossuary_descent"
 # feat/event-forge-bell — the smith, straight away (Test a node id 45).
 const FORGE_BELL_EVENT := "forge_bell"
+# feat/event-oath-stone — the stone the Test a node menu starts directly (id 42), and the oath's rules (43, 44; the header line).
+const OATH_EVENT := "oath_stone"
+const Oaths := preload("res://scripts/oaths.gd")
 # THE ASH MARKET — the market's rules, for the debug door that deals it (`_summon_market`).
 const EventAuction := preload("res://scripts/event_auction.gd")
 # THE DEBT-TAKER — the ledger, for the "Settle the debt" buttons and the debug doors (`_draw_debts`).
@@ -472,6 +475,10 @@ func _draw_header() -> void:
 			summon.add_item(String(STRANGER_ITEMS[sid][2]), int(sid))
 		# feat/event-ridge-watch — Ridge Watch on the nearest elite fight ahead (it needs one on the path).
 		summon.add_item("Ridge Watch", 41)
+		# feat/event-oath-stone — the stone straight away (any oath sworn before is forgotten first), and the oath's tiers.
+		summon.add_item("The Oath-Stone", 42)
+		summon.add_item("The Oath-Stone: a zone boss killed under oath (+1 tier)", 43)
+		summon.add_item("The Oath-Stone: break the oath", 44)
 		# THE FORGE-BELL — straight to the smith, wherever the party stands.
 		summon.add_item("The Forge-Bell", 45)
 		# feat/event-duel — the Duel at the Cairn straight away, wherever the party stands.
@@ -485,6 +492,35 @@ func _draw_header() -> void:
 	bpop.id_pressed.connect(_on_burger)
 	add_child(burger)
 	_draw_decay_meter()
+	_draw_oath_line()
+
+
+# ══ feat/event-oath-stone — THE OATH UNDER THE DECAY's GAUGE ═════════════════════════════════════════════════════════════
+# The oath sworn and its tier (or that it was broken), its promise, tiers and curse on the hover; and a break that happened
+# off this screen said once, as a toast.
+const OATH_LINE_POS := Vector2(1196.0, 76.0)
+const OATH_LINE_SIZE := Vector2(320.0, 20.0)
+
+
+func _draw_oath_line() -> void:
+	var news := Oaths.take_news(Run)
+	if news != "":
+		_toast.call_deferred(news)
+	var line := Oaths.status_line(Run)
+	if line == "":
+		return
+	var lab := Label.new()
+	lab.text = "Oath: " + line
+	lab.add_theme_font_size_override("font_size", 14)
+	lab.add_theme_color_override("font_color", Color(0.85, 0.78, 0.62) if Oaths.holding(Run) else Color(0.62, 0.38, 0.32))
+	lab.position = OATH_LINE_POS
+	lab.size = OATH_LINE_SIZE
+	lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lab.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	lab.tooltip_text = Oaths.status_tip(Run)
+	lab.mouse_filter = Control.MOUSE_FILTER_PASS
+	lab.set_meta("oath_line", true)
+	add_child(lab)
 
 
 # ══ BATCH LC — THE DECAY's METER, ON THE HEADER's TOP RIGHT ══════════════════════════════════════════════════════════════
@@ -5041,6 +5077,20 @@ func _on_burger(id: int) -> void:
 				_toast("DEBUG: Ridge Watch needs an elite fight ahead on the heroes' path — none lies ahead")
 				return
 			_summon_event(RIDGE_WATCH_EVENT)
+		42:
+			var forgot := Oaths.debug_forget(Run)
+			Run.event_state = {}
+			if forgot:
+				_toast("DEBUG: the oath sworn before is forgotten")
+			_summon_event(OATH_EVENT)
+		43:
+			_toast("DEBUG: " + Oaths.debug_raise(Run))
+			Run.save_run()
+			_draw_screen()
+		44:
+			_toast("DEBUG: " + Oaths.debug_break(Run))
+			Run.save_run()
+			_draw_screen()
 		45:
 			_summon_event(FORGE_BELL_EVENT)
 		46:
@@ -5103,6 +5153,12 @@ func _debug_action_name(id: int) -> String:
 			return "Test a node: The Debt-Taker's reckoning"
 		41:
 			return "Test a node: event %s" % String(Events.config(RIDGE_WATCH_EVENT).get("title", RIDGE_WATCH_EVENT))
+		42:
+			return "Test a node: The Oath-Stone"
+		43:
+			return "Test a node: The Oath-Stone, +1 tier"
+		44:
+			return "Test a node: The Oath-Stone, break the oath"
 		45:
 			return "Test a node: event %s" % String(Events.config(FORGE_BELL_EVENT).get("title", FORGE_BELL_EVENT))
 		46:

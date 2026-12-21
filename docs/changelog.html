@@ -16,6 +16,23 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; The Oath-Stone (feat/event-oath-stone)</h2>
+<p><b>Event 9 of the event designs</b>, in zones 1&ndash;2 of the run, once a run: three of eight oaths offered at random, swear one
+for the rest of the run or none. Tier I when sworn (every fight starts with 30 Resolve), tier II at the first zone boss killed
+under the oath (every hero +10% maximum health), tier III at the second (every hero heals 15% of maximum health after each won
+fight). Breaking the oath ends every tier bonus and costs +10 Decay for each tier reached. Every figure is the design's.</p>
+<ul>
+<li>The event, its oaths, what watches each, the tiers and the curse are data in <code>data/events.json</code>
+(<code>oath_stone</code>, written by <code>gen_event_oath_stone.py</code>); the tiers are fight modifiers of the run.</li>
+<li>New verb <code>oath</code>. <code>scripts/oaths.gd</code> watches the oath through the run&rsquo;s tracking: at each fight&rsquo;s end,
+and out of a fight the moment a Peddler purchase or a wound treated happens; a zone boss won raises the tier.</li>
+<li>The oath rides the save (v23; v21 is the Debt-Taker's, v22 the heroes' picks'). A run modifier lifted at a fight&rsquo;s end (an oath broken there) no longer heals after that win.</li>
+<li>The map shows the oath and its tier under the Decay&rsquo;s gauge; the Peddler warns under Poverty or the Scarred; breaks and new
+tiers are said where they happen.</li>
+<li>Debug: map &#9776; &rarr; Test a node &rarr; <i>The Oath-Stone</i>, <i>a zone boss killed under oath (+1 tier)</i>, <i>break the oath</i>.</li>
+<li>New gate <code>check_event_oath_stone</code> (81); <code>check_fight_mods</code> reads the save version from the build.</li>
+</ul>
+
 <h2>2026-12-20 &mdash; Party picks, engine labels, core runes in a pick (feat/party-picks)</h2>
 <p>The designer's <i>Drafting and builds</i> (20 Dec), sections 1&ndash;3. <b>A draft reward is one party pick</b>: four
 cards drawn from across the party's classes, one taken for the hero of its class, the rest back in the pool. An elite gives

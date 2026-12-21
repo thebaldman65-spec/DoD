@@ -539,6 +539,11 @@ var run_track := {}
 # `debt_seq` numbers them. Both ride the save (v21).
 var debts: Array = []
 var debt_seq := 0
+# ══ feat/event-oath-stone — THE OATH THE PARTY SWORE (Event 9) ═════════════════════════════════════════════════════════
+# `oath`: {} until an oath is sworn, then {id, event, tier, broken, sworn_base, fight_base, news} (`Oaths`,
+# scripts/oaths.gd, holds the rules; the event's data holds the oaths, the tiers and the curse). Rides the save (v23).
+const Oaths := preload("res://scripts/oaths.gd")
+var oath := {}
 # RunSim harness (Batch S): simulated runs live entirely in memory — while
 # set, save_run/clear_save are no-ops so a sim can never touch (or delete)
 # the player's real save file.
@@ -860,6 +865,7 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	run_track = {}
 	debts = []
 	debt_seq = 0
+	oath = {}
 	pending_modifier = ""
 	pending_reward = {}
 	pending_item_offers = []
@@ -5086,6 +5092,7 @@ func save_run() -> void:
 		"fight_mods": fight_mods, "fight_mod_seq": fight_mod_seq, "run_track": run_track,
 		"debts": debts, "debt_seq": debt_seq,
 		"shared_picks": party_picks,
+		"oath": oath,
 	}, true)
 
 
@@ -5131,7 +5138,9 @@ func has_save() -> bool:
 # **feat/party-picks — v22: THE HEROES' PICKS** (`party_picks`, saved as `shared_picks`). A v21 build would write them away
 # on its next save — a key an older build drops (IB §0.2). An older save loads here with none queued; a per-hero pick it
 # carries is still answered on its hero's row. The floor does not move.
-const SAVE_VERSION := 22
+# **feat/event-oath-stone — v23: THE OATH** (`oath`). A v22 build would write the oath away on its next save — a key an older
+# build drops (IB §0.2). An older save loads here with no oath sworn. The floor does not move.
+const SAVE_VERSION := 23
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -5293,6 +5302,9 @@ func load_run() -> bool:
 	# THE DEBT-TAKER — read with defaults: a v20 save carries no debts.
 	debts = _array_or_empty(data.get("debts", [])).filter(func(d): return d is Dictionary and (d as Dictionary).has("uid"))
 	debt_seq = maxi(int(data.get("debt_seq", 0)), 0)
+	# feat/event-oath-stone — read with a default: a v20 or v21 save carries no oath.
+	var os_oath: Variant = data.get("oath", {})
+	oath = os_oath if os_oath is Dictionary else {}
 	var saved_reward: Variant = data.get("pending_reward", {})
 	pending_reward = saved_reward if saved_reward is Dictionary else {}
 	var saved_encounter: Variant = data.get("encounter", {})
@@ -5413,6 +5425,10 @@ func _drop_stale_save_keys() -> void:
 	fight_mods = fight_mods.filter(func(m): return m is Dictionary and FightMods.KINDS.has(String((m as Dictionary).get("mod", ""))))
 	for fm_k in run_track.keys():
 		run_track[fm_k] = maxi(int(run_track[fm_k]), 0)
+	# feat/event-oath-stone — an oath whose event or oath this build does not hold is dropped (its tagged bonuses with it).
+	if not oath.is_empty() and Oaths.def(self).is_empty():
+		oath = {}
+		FightMods.remove(self, {"tag": Oaths.TAG})
 	# BATCH LD — a member's lasting wounds: a list of this build's kinds, the oldest first, no longer than the limit.
 	for ld_m in party:
 		if not (ld_m is Dictionary) or not (ld_m as Dictionary).has(WOUNDS):
@@ -7989,6 +8005,8 @@ func track_add(key: String, amount := 1) -> void:
 	if amount <= 0:
 		return
 	run_track[key] = int(run_track.get(key, 0)) + amount
+	# feat/event-oath-stone — an oath that watches this count reads it now (out of a fight; a fight's end reads its own).
+	Oaths.on_track(self, key)
 
 
 func track(key: String) -> int:

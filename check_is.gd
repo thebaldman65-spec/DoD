@@ -79,6 +79,7 @@ const SAVE_KEYS := {
 	"debts": "feat/event-debt-taker: the open debts, an entry kept only as a dictionary with a uid; each holds a loan's label, its base price and its steps — nothing a later build can lose",
 	"debt_seq": "feat/event-debt-taker: a number, read floored at 0; it names nothing a later build can lose",
 	"shared_picks": "feat/party-picks: `_shared_picks_door` — a card renamed or dropped, a rune rebuilt or dropped, a pick left empty dropped",
+	"oath": "feat/event-oath-stone: an oath whose event or oath this build does not hold is dropped, its tagged bonuses with it (`_drop_stale_save_keys`)",
 }
 const MEMBER_KEYS := {
 	"key": "IQ §4: a class this build lacks refuses the save",

@@ -151,6 +151,8 @@
 #   Target "picked" — the hero the event picked. Condition picked_class [class keys] — the picked hero is of one.
 #   Verbs: pick_hero {index} · say {text} (a line, nothing else) · attack_pct {until: "zone"} — the shift lasts until the
 #   zone ends (`event_attack_zone` on the hero, read only while the run stands in the zone that laid it).
+# THE OATH-STONE (feat/event-oath-stone): verb oath {oath, from} — the party swears oath `oath` of event `from`'s `oath`
+#   block (its oaths, their watches, its tiers and the break's curse: scripts/oaths.gd has the rules). One oath a run.
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -159,6 +161,8 @@ const MiniGames := preload("res://scripts/minigames.gd")
 const Debts := preload("res://scripts/debts.gd")
 # RIDGE WATCH's scout, reached by preload.
 const RidgeWatch := preload("res://scripts/ridge_watch.gd")
+# THE OATH-STONE's rules (feat/event-oath-stone), reached by preload.
+const Oaths := preload("res://scripts/oaths.gd")
 
 const DATA_PATH := "res://data/events.json"
 
@@ -166,7 +170,7 @@ const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
 	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take", "elite_hunts",
-	"pick_hero", "say"]
+	"pick_hero", "say", "oath"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -997,6 +1001,9 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			if not fm.has("source"):
 				fm["source"] = String(config(String(run.get("pending_event"))).get("title", run.get("pending_event")))
 			return FightMods.add(run, fm)
+		# THE OATH-STONE — the party swears; the oath's tier I is laid with it.
+		"oath":
+			return Oaths.swear(run, String(fx.get("oath", "")), String(fx.get("from", run.get("pending_event"))))
 		"fight_mod_remove":
 			var gone := FightMods.remove(run, fx)
 			return "" if gone == 0 else "%d fight modifier%s lifted" % [gone, "" if gone == 1 else "s"]
