@@ -21323,7 +21323,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#315"
+   "g": "test_batch_bk.gd#317"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21334,7 +21334,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#316"
+   "g": "test_batch_bk.gd#318"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21345,7 +21345,7 @@
    "r": "absent",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#315"
+   "g": "test_batch_bk.gd#317"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21356,7 +21356,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#372"
+   "g": "test_batch_bk.gd#374"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21367,7 +21367,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#372"
+   "g": "test_batch_bk.gd#374"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21378,7 +21378,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#372"
+   "g": "test_batch_bk.gd#374"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21389,7 +21389,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#369"
+   "g": "test_batch_bk.gd#371"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21400,7 +21400,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#364"
+   "g": "test_batch_bk.gd#366"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21411,7 +21411,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#364"
+   "g": "test_batch_bk.gd#366"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21422,7 +21422,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#368"
+   "g": "test_batch_bk.gd#370"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21433,7 +21433,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#368"
+   "g": "test_batch_bk.gd#370"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21444,7 +21444,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#369"
+   "g": "test_batch_bk.gd#371"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21455,7 +21455,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#370"
+   "g": "test_batch_bk.gd#372"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21466,7 +21466,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21477,7 +21477,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21488,7 +21488,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21499,7 +21499,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#372"
+   "g": "test_batch_bk.gd#374"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21510,7 +21510,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#367"
+   "g": "test_batch_bk.gd#369"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21521,7 +21521,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#367"
+   "g": "test_batch_bk.gd#369"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21532,7 +21532,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21543,7 +21543,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21554,7 +21554,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#366"
+   "g": "test_batch_bk.gd#368"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21565,7 +21565,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#371"
+   "g": "test_batch_bk.gd#373"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21576,7 +21576,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#365"
+   "g": "test_batch_bk.gd#367"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21587,7 +21587,7 @@
    "r": "absent",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#365"
+   "g": "test_batch_bk.gd#367"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21598,7 +21598,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21609,7 +21609,7 @@
    "r": "code",
    "k": "literal",
    "how": "param",
-   "g": "test_batch_bk.gd#366"
+   "g": "test_batch_bk.gd#368"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21620,7 +21620,7 @@
    "r": "absent",
    "k": "loop-list",
    "how": "param",
-   "g": "test_batch_bk.gd#363"
+   "g": "test_batch_bk.gd#365"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21631,7 +21631,7 @@
    "r": "runtime",
    "k": "non-literal",
    "how": "read",
-   "g": "test_batch_bk.gd#378",
+   "g": "test_batch_bk.gd#380",
    "expr": "cdecl"
   },
   {
@@ -21643,7 +21643,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#383"
+   "g": "test_batch_bk.gd#385"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21654,7 +21654,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#379"
+   "g": "test_batch_bk.gd#381"
   },
   {
    "s": "test_batch_bk.gd",
@@ -21665,7 +21665,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "test_batch_bk.gd#382"
+   "g": "test_batch_bk.gd#384"
   },
   {
    "s": "test_batch_bk.gd",

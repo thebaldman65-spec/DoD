@@ -1885,7 +1885,9 @@ func _leave(s: Node, nm: String) -> String:
 			var before: Array = _run.party_rune_names()
 			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
 			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
-			var choice := Gate.press(s, ["Leave the market", ""])
+			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time, and its first button
+			# starts the bar; the road takes the page's stop button, so the event pays its Quality-0 blade and goes on.
+			var choice := Gate.press(s, ["Leave the market", "Stop", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)

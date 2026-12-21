@@ -7096,5 +7096,280 @@
                 "choices": [{"label": "None of them — back to the camp", "next": "sabotage", "outcome": ""}]
             }
         }
+    },
+    "forge_bell": {
+        "title": "The Forge-Bell",
+        "kind": "tradeoff",
+        "weight": 10,
+        "text": "A wandering smith has hung a great bronze bell on a cart and banked a forge inside it.\nShe will temper one hero's weapon, free, if you hold the hammer yourself.\nUp to five strikes, each hotter and faster than the last. A Perfect strike adds Quality;\na Fail cracks the blade, and two cracks shatter it. Stop after any strike and keep what you have.\nEach Quality is +3% Attack for that hero for the rest of the run.\nA shattered blade loses it all, and its hero fights at -5% Attack until the end of the zone.",
+        "counters": {
+            "quality": {
+                "label": "Quality",
+                "start": 0,
+                "min": 0,
+                "max": 5
+            },
+            "cracks": {
+                "label": "Cracks",
+                "start": 0,
+                "min": 0,
+                "max": 2
+            },
+            "known_steel": {
+                "label": "Known steel",
+                "start": 0,
+                "min": 0,
+                "max": 1,
+                "hidden": true
+            }
+        },
+        "when": [
+            {
+                "requires": {
+                    "counter_min": {
+                        "cracks": 2
+                    }
+                },
+                "next": "shattered"
+            }
+        ],
+        "choices": [
+            {
+                "each_hero": true,
+                "label": "Temper the {hero}'s weapon",
+                "effects": [
+                    {
+                        "effect": "counter_set",
+                        "name": "known_steel",
+                        "value": 1,
+                        "requires": {
+                            "picked_class": [
+                                "warrior"
+                            ]
+                        }
+                    },
+                    {
+                        "effect": "press_sequence",
+                        "presses": 5,
+                        "sweep_start": 1.0,
+                        "sweep_factor": 0.8,
+                        "on_perfect": [
+                            {
+                                "effect": "counter",
+                                "name": "quality",
+                                "amount": 1
+                            }
+                        ],
+                        "on_fail": [
+                            {
+                                "effect": "say",
+                                "text": "The Warrior knows the steel: the first crack is ignored.",
+                                "requires": {
+                                    "counter_min": {
+                                        "known_steel": 1
+                                    }
+                                }
+                            },
+                            {
+                                "effect": "counter",
+                                "name": "cracks",
+                                "amount": 1,
+                                "requires": {
+                                    "counter_max": {
+                                        "known_steel": 0
+                                    }
+                                }
+                            },
+                            {
+                                "effect": "counter_set",
+                                "name": "known_steel",
+                                "value": 0
+                            },
+                            {
+                                "effect": "counter_set",
+                                "name": "quality",
+                                "value": 0,
+                                "requires": {
+                                    "counter_min": {
+                                        "cracks": 2
+                                    }
+                                }
+                            },
+                            {
+                                "effect": "attack_pct",
+                                "amount": -0.05,
+                                "until": "zone",
+                                "target": "picked",
+                                "requires": {
+                                    "counter_min": {
+                                        "cracks": 2
+                                    }
+                                }
+                            }
+                        ],
+                        "end_if": {
+                            "counter_min": {
+                                "cracks": 2
+                            }
+                        },
+                        "press_label": "Strike",
+                        "stop_label": "Stop and keep the Quality"
+                    }
+                ],
+                "outcome": "The smith hands the {hero} the hammer. The bell-forge roars.",
+                "next": "cooled"
+            },
+            {
+                "label": "Walk on",
+                "effects": [],
+                "outcome": "The bell's hum follows you a long way down the road."
+            }
+        ],
+        "steps": {
+            "cooled": {
+                "text": "The blade hisses in the quench trough and comes out true.",
+                "choices": [
+                    {
+                        "label": "Take up the blade",
+                        "label_if": [
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 5
+                                    }
+                                },
+                                "text": "Take up the blade (+15% Attack for the run)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 4
+                                    }
+                                },
+                                "text": "Take up the blade (+12% Attack for the run)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 3
+                                    }
+                                },
+                                "text": "Take up the blade (+9% Attack for the run)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 2
+                                    }
+                                },
+                                "text": "Take up the blade (+6% Attack for the run)"
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 1
+                                    }
+                                },
+                                "text": "Take up the blade (+3% Attack for the run)"
+                            }
+                        ],
+                        "effects": [],
+                        "effects_if": [
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 5
+                                    }
+                                },
+                                "value": [
+                                    {
+                                        "effect": "attack_pct",
+                                        "amount": 0.15,
+                                        "target": "picked"
+                                    }
+                                ]
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 4
+                                    }
+                                },
+                                "value": [
+                                    {
+                                        "effect": "attack_pct",
+                                        "amount": 0.12,
+                                        "target": "picked"
+                                    }
+                                ]
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 3
+                                    }
+                                },
+                                "value": [
+                                    {
+                                        "effect": "attack_pct",
+                                        "amount": 0.09,
+                                        "target": "picked"
+                                    }
+                                ]
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 2
+                                    }
+                                },
+                                "value": [
+                                    {
+                                        "effect": "attack_pct",
+                                        "amount": 0.06,
+                                        "target": "picked"
+                                    }
+                                ]
+                            },
+                            {
+                                "requires": {
+                                    "counter_min": {
+                                        "quality": 1
+                                    }
+                                },
+                                "value": [
+                                    {
+                                        "effect": "attack_pct",
+                                        "amount": 0.03,
+                                        "target": "picked"
+                                    }
+                                ]
+                            }
+                        ],
+                        "outcome": "The smith rings the bell once, for luck, and is gone by morning.",
+                        "outcome_if": [
+                            {
+                                "requires": {
+                                    "counter_max": {
+                                        "quality": 0
+                                    }
+                                },
+                                "text": "The steel is no better and no worse. The smith shrugs and banks her fire."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "shattered": {
+                "text": "The second crack runs the length of the blade, and it flies apart on the anvil.\nThe smith presses a crude spare into the hero's hand: it will have to do until the zone is behind you.",
+                "choices": [
+                    {
+                        "label": "Take the makeshift blade",
+                        "effects": [],
+                        "outcome": "The bell is silent as you leave."
+                    }
+                ]
+            }
+        }
     }
 }

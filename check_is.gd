@@ -88,6 +88,7 @@ const MEMBER_KEYS := {
 	"bm_picks_owed": "a number", "draft_picks_owed": "a number", "rune_picks_owed": "a number", "up_picks_owed": "a number",
 	"pick_serials": "bookkeeping keyed by pick kind", "pick_sources": "bookkeeping keyed by serial",
 	"fk_mercy_carry": "a number", "fk_resonance_carry": "a number", "event_attack_pct": "a number",
+	"event_attack_zone": "the Forge-Bell: a zone number and a share, read only while the run stands in that zone (`Events.zone_attack_pct`) — it names nothing a later build can lose",
 	"companions_standing": "read at its door: a kind `COMPANION_STATS` lacks is not returned (GH)",
 	"fell_last_fight": "a flag",
 	"wounds": "LD: read at its door: a kind `WOUND_KINDS` lacks is dropped (`Run.wounds_of`)",

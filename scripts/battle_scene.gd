@@ -561,7 +561,8 @@ func _spawn_units() -> void:
 		# Event boons/curses: attack_pct effects bank a permanent-for-run
 		# multiplier on the party member (Events "attack_pct" verb).
 		if Run.active and i < Run.party.size():
-			var ev_atk: float = Run.party[i].get("event_attack_pct", 0.0)
+			# THE FORGE-BELL — and the shift that lasts only until the zone ends (`Events.zone_attack_pct`).
+			var ev_atk: float = float(Run.party[i].get("event_attack_pct", 0.0)) + Events.zone_attack_pct(Run, Run.party[i])
 			if ev_atk != 0.0:
 				cfg["attack"] = int(round(int(cfg["attack"]) * (1.0 + ev_atk)))
 			# BATCH LD — LASTING WOUNDS: each wound the hero carries takes its share off the figure it weakens, after

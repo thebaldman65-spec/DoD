@@ -140,6 +140,15 @@
 #   Verb: elite_hunts {} — the Raid: the scouted elite comes for the heroes (the designer's ruling on PR #22). Its fight is
 #   fought at the next node they step onto, whichever path they take, and replaces what stood there; its camp becomes an
 #   ordinary fight (`RidgeWatch.mark_hunt`, then `RidgeWatch.hunt_step` from `Run.advance`).
+# THE FORGE-BELL (feat/event-forge-bell) — what tempering one hero's weapon needed that the engine could not say:
+#   choice.each_hero true                     the choice is drawn once per living hero (`page_choices`), `{hero}` in its
+#                                             label and outcome read as that hero's name, and choosing it picks the hero
+#                                             (verb pick_hero, put first): the event holds the pick in `event_state.hero`.
+#   effect.requires {requires}                any effect, in a choice or a press grade, is applied only while its
+#                                             requirement holds, read when it is applied (a Warrior's first crack).
+#   Target "picked" — the hero the event picked. Condition picked_class [class keys] — the picked hero is of one.
+#   Verbs: pick_hero {index} · say {text} (a line, nothing else) · attack_pct {until: "zone"} — the shift lasts until the
+#   zone ends (`event_attack_zone` on the hero, read only while the run stands in the zone that laid it).
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -154,7 +163,8 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take", "elite_hunts"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take", "elite_hunts",
+	"pick_hero", "say"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -452,6 +462,14 @@ static func failed_reason(run: Node, req: Dictionary) -> String:
 		if not found_node:
 			return String(req.get("reason", "Needs a %s ahead on the heroes' path." % String(
 				FightMods.TYPE_WORDS.get(want, want))))
+	# THE FORGE-BELL — the class of the hero the event picked (`event_state.hero`); none picked meets nothing.
+	if req.has("picked_class"):
+		var picked := picked_hero(run)
+		if picked.is_empty() or not (req["picked_class"] as Array).has(String(picked.get("key", ""))):
+			var pcs := PackedStringArray()
+			for ck in req["picked_class"]:
+				pcs.append(String(ck).capitalize())
+			return String(req.get("reason", "Needs the hero chosen here to be a %s." % " or ".join(pcs)))
 	if req.has("counter_max"):
 		for cn in req["counter_max"]:
 			var have := counter_value(run, String(cn))
@@ -489,7 +507,7 @@ static func page_choices(run: Node, page: Dictionary) -> Array:
 	var out: Array = []
 	if page.get("for_each_escort") is Dictionary:
 		out.append_array(RidgeWatch.expand_escorts(run, page["for_each_escort"]))
-	out.append_array(page.get("choices", []))
+	out.append_array(_each_hero_choices(run, page.get("choices", [])))
 	return out
 
 
@@ -679,6 +697,9 @@ static func choice_now(run: Node, choice: Dictionary) -> Dictionary:
 # Applies one effect to the run; returns the human summary line the
 # event screen prints ("" = silent no-op).
 static func apply(run: Node, fx: Dictionary) -> String:
+	# THE FORGE-BELL — an effect with its own requirement is skipped, silently, while the requirement fails.
+	if fx.has("requires") and failed_reason(run, fx["requires"]) != "":
+		return ""
 	var amount := float(fx.get("amount", 0.0))
 	match String(fx.get("effect", "")):
 		"gold":
@@ -726,11 +747,16 @@ static func apply(run: Node, fx: Dictionary) -> String:
 			return "%+d%% max health" % int(round(amount * 100))
 		"attack_pct":
 			var blessed := PackedStringArray()
+			# THE FORGE-BELL — `until: "zone"`: the shift lasts until this zone ends, then reads as nothing (`zone_attack_pct`).
+			var zone_only := String(fx.get("until", "")) == "zone"
 			for m in _targets(run, fx):
-				m["event_attack_pct"] = float(m.get("event_attack_pct", 0.0)) + amount
+				if zone_only:
+					m["event_attack_zone"] = {"zone": int(run.get("zone_idx")), "pct": zone_attack_pct(run, m) + amount}
+				else:
+					m["event_attack_pct"] = float(m.get("event_attack_pct", 0.0)) + amount
 				blessed.append(_who(m))
-			return "%s: %+d%% Attack for the run" % [", ".join(blessed),
-				int(round(amount * 100))]
+			return "%s: %+d%% Attack %s" % [", ".join(blessed),
+				int(round(amount * 100)), "until the end of the zone" if zone_only else "for the run"]
 		"item":
 			# BATCH CT §7 — BOTH ITEM VERBS GO THROUGH `Run` NOW. They wrote
 			# `items[id]` directly before this batch, which meant an event grant
@@ -1042,6 +1068,12 @@ static func apply(run: Node, fx: Dictionary) -> String:
 		"debt":
 			# THE DEBT-TAKER — a loan: the debt opened and the loan's own effects applied (`Debts.take`).
 			return "\n".join(PackedStringArray(Debts.take(run, fx)))
+		# THE FORGE-BELL — the hero a choice drawn for each hero picked (put first by `page_choices`), and a plain line.
+		"pick_hero":
+			(run.get("event_state") as Dictionary)["hero"] = int(fx.get("index", -1))
+			return ""
+		"say":
+			return String(fx.get("text", ""))
 	push_warning("Events: unknown effect verb '%s'" % fx.get("effect", ""))
 	return ""
 
@@ -1073,9 +1105,64 @@ static func _targets(run: Node, fx: Dictionary) -> Array:
 	if sel.begins_with("class:"):
 		var key := sel.get_slice(":", 1)
 		return living.filter(func(m): return String(m["key"]) == key)
+	if sel == "picked":
+		var picked := picked_hero(run)
+		return [] if picked.is_empty() or int(picked["hp"]) <= 0 else [picked]
 	push_warning("Events: unknown target selector '%s'" % sel)
 	return living
 
 
 static func _who(member: Dictionary) -> String:
 	return Classes.member_title(member)
+
+
+# ══ THE FORGE-BELL (feat/event-forge-bell) ═══════════════════════════════════════════════════════════════════════════
+
+# The hero the event picked (`pick_hero`), or {} when none is.
+static func picked_hero(run: Node) -> Dictionary:
+	var st: Variant = run.get("event_state")
+	if not (st is Dictionary) or not (st as Dictionary).has("hero"):
+		return {}
+	var party: Array = run.get("party")
+	var i := int((st as Dictionary)["hero"])
+	return party[i] if i >= 0 and i < party.size() else {}
+
+
+# A page's authored choices as the heroes see them: a choice marked `each_hero` drawn once for each living hero, by line-up
+# order, `{hero}` in its label and outcome that hero's name, its effects opened by the pick; any other choice as authored.
+# `page_choices` (Ridge Watch's door, the one the screen, its Escape and the sim's bot read a page through) calls it.
+static func _each_hero_choices(run: Node, raw: Array) -> Array:
+	var out: Array = []
+	for c in raw:
+		if not (c is Dictionary) or not bool((c as Dictionary).get("each_hero", false)):
+			out.append(c)
+			continue
+		var party: Array = run.get("party")
+		for i in party.size():
+			if int(party[i]["hp"]) <= 0:
+				continue
+			var one: Dictionary = (c as Dictionary).duplicate(true)
+			one.erase("each_hero")
+			var who := String(run.nameplate(party[i]))
+			for field in ["label", "outcome"]:
+				if one.has(field):
+					one[field] = String(one[field]).replace("{hero}", who)
+			var fx: Array = [{"effect": "pick_hero", "index": i}]
+			fx.append_array(one.get("effects", []))
+			one["effects"] = fx
+			# A variant of the effects (`effects_if`) opens with the pick too.
+			for v in one.get("effects_if", []):
+				var vfx: Array = [{"effect": "pick_hero", "index": i}]
+				vfx.append_array((v as Dictionary).get("value", []))
+				v["value"] = vfx
+			out.append(one)
+	return out
+
+
+# The zone-long Attack shift on a hero (`attack_pct {until: "zone"}`): its share while the run stands in the zone that laid
+# it, nothing after. The battle's spawn reads it beside `event_attack_pct`.
+static func zone_attack_pct(run: Node, member: Dictionary) -> float:
+	var z: Variant = member.get("event_attack_zone", {})
+	if not (z is Dictionary) or int((z as Dictionary).get("zone", -1)) != int(run.get("zone_idx")):
+		return 0.0
+	return float((z as Dictionary).get("pct", 0.0))

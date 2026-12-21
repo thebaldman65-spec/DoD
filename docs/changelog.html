@@ -16,6 +16,22 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-20 &mdash; The Forge-Bell (feat/event-forge-bell)</h2>
+<ul>
+<li><b>A new event, the Forge-Bell</b> (Event 1 of the event designs), in any zone: a wandering smith tempers one hero's
+weapon, free. The player picks the hero, then strikes up to five times on the fight's timing bar, each strike faster than
+the last. A Perfect adds a Quality, a Good does nothing, a Fail cracks the blade; stop after any strike and keep the Quality.
+Each Quality is +3% Attack for that hero for the rest of the run. Two cracks shatter the blade: the Quality is lost and the
+hero fights at &minus;5% Attack until the end of the zone. A Warrior's first crack is ignored.</li>
+<li>Event data can now draw a choice once for each standing hero (<code>each_hero</code>, with <code>{hero}</code> in its
+words), aim at the hero picked (<code>picked</code>), ask the picked hero's class (<code>picked_class</code>), give any
+effect its own requirement, say a line (<code>say</code>), and lay an Attack shift that lasts to the end of the zone
+(<code>attack_pct {until: "zone"}</code>).</li>
+<li>Debug: the map's <i>Test a node</i> menu opens <i>The Forge-Bell</i> directly.</li>
+<li>A new gate, <code>check_forge_bell</code>, holds it: the design's numbers, the hero pick, the rules (a Warrior's crack
+included), the shifts in a spawned fight, the screen through the debug door, the save mid-sequence and the bot.</li>
+</ul>
+
 <h2>2026-12-20 &mdash; Ridge Watch (feat/event-ridge-watch)</h2>
 <p><b>A new event, Event 3 of the event designs.</b> It appears in any zone, but only when an elite fight lies ahead on the
 heroes' path. The heroes scout that elite's camp and see its warband, each body's first move and the opening turn order, and
