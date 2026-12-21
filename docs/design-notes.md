@@ -21,8 +21,12 @@ they travel with the core. A Warrior holding both carries both.
 pool belongs to the zone-boss award alone and does not depend on which core a hero took. There are no per-zone card lists
 to draw from, so the class's three boss shelves became one pool; a pool per zone would be new content for the designer.
 
-**Why the title names the first core held.** A hero may hold three cores; the first slot is the one class selection
-fills, so for most of a run it is the core he was built on, and it changes when the player changes it.
+**Why the title names the core taken at class selection.** The designer's ruling on LS's first reading (which took
+the first core held): the core chosen at class selection is the one the hero was built on, so it names him for as long
+as he holds it, wherever it sits in his slots; only when he drops it does the first core he holds stand in.
+
+**Why the class-selection note went.** It existed to warn that a dealt core changed the kit's figures by setting
+another Attack. Attack is the class's now, so no core can, and a note that can never show is code nobody re-reads.
 
 ## One pair of core-rune and class conditions — 2026-12-20
 

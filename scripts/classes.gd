@@ -144,17 +144,31 @@ static func apply_core_stats(cfg: Dictionary, engines: Array) -> void:
 # LINEAGE RULING — A HERO IS SHOWN AS "CLASS · CORE": his class, then the first core he holds
 # (slot order; a core's player-facing name, `engine_title`); with no core, the class alone.
 # Every surface that names a hero reads it here, so they cannot disagree.
-static func hero_title(class_key: String, engines: Array) -> String:
+# A hero is shown as "Class · Core" [LS, designer 20 Dec]: the core taken at class selection
+# (`chosen`) while he holds it; dropped, the first core he holds, in slot order; none, the class.
+static func hero_title(class_key: String, engines: Array, chosen: String = "") -> String:
 	var cls := class_key.capitalize()
-	for pid in engines:
+	var order: Array = engines
+	if chosen != "" and engines.has(chosen):
+		order = [chosen] + engines
+	for pid in order:
 		var t := engine_title(String(pid))
 		if t != "":
 			return "%s · %s" % [cls, t]
 	return cls
 
 
+# The core a hero took at class selection: `class_core`, written by `Run.awaken`. A save from
+# before LS has none, and reads his lineage's core (what `awaken` slotted for a lineage).
+static func class_core(member: Dictionary) -> String:
+	var c := String(member.get("class_core", ""))
+	if c != "":
+		return c
+	return engine_of_spec(String(member.get("spec", "")))
+
+
 static func member_title(member: Dictionary) -> String:
-	return hero_title(String(member.get("key", "")), Runes.held_engines(member))
+	return hero_title(String(member.get("key", "")), Runes.held_engines(member), class_core(member))
 
 
 static func kit(key: String) -> Array:

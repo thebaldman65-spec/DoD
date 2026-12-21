@@ -4656,6 +4656,7 @@ func _debug_action_name(id: int) -> String:
 func _debug_reroll_specs() -> void:
 	for member in Run.party:
 		member["spec"] = ""
+		member.erase("class_core")
 		member["talents"] = {}
 		member["tree"] = []
 		# BATCH GK — the engines were the choice, so they are what a reroll undoes.

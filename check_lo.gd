@@ -342,10 +342,9 @@ func _s2_the_core_rune_draft() -> void:
 		ok(passive != null and _same_colour(passive.get_theme_color("font_color"), Look.HEAD_AMBER), "%s: the class passive line is not in the window's amber" % w)
 		var head := _label_starting(s, "With no core rune, the %s" % who)
 		ok(head != null and _same_colour(head.get_theme_color("font_color"), Look.HEAD_AMBER), "%s: the kit's head is not in the window's amber" % w)
-		# The kit's note stands only when a dealt rune moves the kit's figures, which the deal decides: one check either way, so
-		# the count never moves with the dice.
+		# LS: the kit's note is deleted (no core moves Attack since the lineage ruling); it stands on no screen.
 		var note := _label_starting(s, "Figures are for the %s" % who)
-		ok(note == null or _same_colour(note.get_theme_color("font_color"), Look.QUIET), "%s: the kit's note is not quiet" % w)
+		ok(note == null, "%s: the kit's note stands, though it was deleted at LS" % w)
 		notes += 1 if note != null else 0
 		var all: Array = []
 		_controls(s, all)
@@ -391,7 +390,7 @@ func _s2_the_core_rune_draft() -> void:
 			ok(walk_ok, "%s: a card's Walk this path is not inside its card" % w)
 			cards_seen += 1
 		_inside(s, w)
-	print("    §2: CHECKED %d rune cards across %d heroes; the kit's note stood for %d of them (the deal decides)" % [cards_seen, SEATS.size(), notes])
+	print("    §2: CHECKED %d rune cards across %d heroes; the kit's note stood for %d of them (none since LS)" % [cards_seen, SEATS.size(), notes])
 
 
 # ── §3 — THE SOURCE ──────────────────────────────────────────────────────────

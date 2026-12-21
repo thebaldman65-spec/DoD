@@ -2288,6 +2288,8 @@ func awaken(idx: int, rune_id: String) -> void:
 	rune["equipped"] = true
 	member["engines"] = [rune]
 	member["spec"] = Classes.engine_spec(String(rune["engine"]))
+	# LS — the core taken here names the hero while he holds it (`Classes.member_title`).
+	member["class_core"] = String(rune["engine"])
 	member["tree"] = Talents.tree()
 	member["awakened"] = true
 	member.erase("engine_offer")
@@ -3877,7 +3879,7 @@ func hero_live_config(member: Dictionary, extra_seated: Array = []) -> Dictionar
 	cfg["abilities"] = Classes.opening_kit(key, spec, engines)
 	# LINEAGE RULING — the class carries the stat block; a held core adds its Block or parry,
 	# through the SAME helper the battle spawn calls, so sheet and nameplate cannot drift.
-	cfg["unit_name"] = Classes.hero_title(key, engines)
+	cfg["unit_name"] = Classes.member_title(member)
 	Classes.apply_core_stats(cfg, engines)
 	if awake:
 		# Earned abilities (Batch AH) — BEFORE the tree, exactly as the battle

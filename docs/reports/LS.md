@@ -45,7 +45,7 @@ were Support at 50).
 ## §2 — THE CODE
 
 - `scripts/classes.gd`: `CLASS_STATS` read into `_class_config`; `CORE_STATS` and `apply_core_stats(cfg, engines)`;
-  `hero_title(class, engines)` and `member_title(member)`; `boss_pool(class)`. `SPEC_INFO` carries no stat field now.
+  `hero_title(class, engines, chosen)`, `class_core(member)` and `member_title(member)`; `boss_pool(class)`. `SPEC_INFO` carries no stat field now.
   `spec_attack` / `spec_resists` answer the class's figures for a spec id (two readers keep them). **Deleted**:
   `apply_spec_stats`, `apply_passive` (empty since Batch G). The Heavy Plating and Seasoned Fighter texts open with their
   figure, built from `CORE_STATS` (CL §1's rule: no typed number).
@@ -89,6 +89,10 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
   the changelog and each row's note say why. A subset re-run of every red on the repaired tree was green.
 - **The final full run, three lanes, on the committed tree (ad12052)**: `check_de` 910 / 0, no notices; 223 targets, each
   once, as many logs as names. Clean.
+- **After the PR opened, the designer's two changes** (the name follows the class-selection core; the dead note deleted):
+  the quick tier on the edited tree read `check_de` 363 / 1 — `check_is` §2, which found the new saved key `class_core`
+  unsorted; sorted (a core he does not hold is passed over), `check_is` re-run green. `check_ho` 180 → 185 (§1h); `check_gq`
+  and `check_lo` unmoved, re-pointed to assert the note is gone. No full run: the designer asked for the quick tier.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -111,8 +115,9 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
    opened every hero below the class's maximum, and the first fight lifted them. Found by `check_kl` in the full run; fixed —
    `new_run` reads `Classes.CLASS_STATS`, and `HERO_BASE` keeps only mana.
 5. **The class-selection note can no longer show.** It named a dealt core that set a different Attack (*"Figures are for the
-   Cleric with no core rune: … sets Attack to 100"*); no core sets Attack now, so `spec_choice_screen.gd`'s note code is
-   unreachable. Left in place (its words are the designer's, JZ); `check_gq` §3 now asserts it shows on no screen.
+   Cleric with no core rune: … sets Attack to 100"*); no core sets Attack now. **Deleted on the designer's instruction**
+   (20 Dec, after the PR opened): `spec_choice_screen.gd` draws the kit with no note; `check_gq` §3 and `check_lo` §2
+   assert no note stands.
 6. **The Mage's boss pool is the one a draft can empty**: 2 of its 8 cards no draft can take, against 3 awards (Warrior 6,
    Cleric 3, Hunter 15). The draft fallback answers that case, as it did for the short lineage pools before; `check_ea` pins
    the count at one class.
@@ -127,8 +132,9 @@ twelve lineage stat lines, the boss award and debug grant, the sheet's title), `
 1. **The boss pool read as the class's three shelves** (§2). "Zone-only, no longer shaped by the party's cores" was read as:
    the pool belongs to the zone-boss award and does not depend on the core. **Else**: a pool per zone, which is new content
    (no zone-keyed card lists exist). Cost of reversing: one function (`Classes.boss_pool`) and the three suites of §3.
-2. **The title's core is the first held, in slot order.** **Else**: the core taken at class selection, even after it is
-   dropped. One function (`Classes.hero_title`).
+2. **RULED (the designer, 20 Dec): the title's core is the one taken at class selection while it is held**, else the first
+   held in slot order. Built: `Run.awaken` records `class_core`; `Classes.member_title` reads it (a save without it reads the
+   lineage's core); `check_ho` §1h asserts all four cases. LS had first read it as the first core held.
 3. **The two core texts' new opening clauses** are LS's words: *"the Warrior has a base 10% Block chance, and +15% more"* and
    *"the Warrior parries 12% of melee blows, and fights in one of two stances"*. Rune and engine text is the designer's.
 4. **Every class figure is a placeholder** (the designer's own instruction): options when the designer tunes — (a) keep the
@@ -149,4 +155,5 @@ question each asked of a sibling lineage is asked of another class.
    moving the suites to `tests/` (once named LS).
 3. **What this was written from** — the designer's brief in the session of 20 Dec and `design/draft-and-builds.md`'s *Lineage
    ruling*; `origin/class-merge` at `ce8cc59`.
-4. **The open questions** — LS's NEEDS A RULING items 1–4; the class figures to tune in play.
+4. **The open questions** — LS's NEEDS A RULING items 1, 3 and 4 (item 2 ruled and built on 20 Dec, with the class-selection
+   note deleted the same day); the class figures to tune in play.

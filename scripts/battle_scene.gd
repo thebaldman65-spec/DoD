@@ -221,7 +221,8 @@ func _spawn_units() -> void:
 			cfg["second_max"] = 5
 		# LINEAGE RULING — the hero goes by "Class · Core" (`Classes.hero_title`); his stat block
 		# is his class's, already in the config, and a held core adds its Block or parry.
-		cfg["unit_name"] = Classes.hero_title(hero_keys[i], engines)
+		cfg["unit_name"] = Classes.member_title(Run.party[i]) if Run.active and i < Run.party.size() \
+			else Classes.hero_title(hero_keys[i], engines)
 		Classes.apply_core_stats(cfg, engines)
 		if spec != "":
 			# Specs with their own battle art override the shared Soldier sheet.

@@ -350,9 +350,11 @@ func _s1_every_deal() -> void:
 				ok(String(r["kit"]) == kit_seen,
 					"§2: the %s's kit reads the same on every deal (%s)" % [key, str(deal)])
 	ok(screens == 80, "§1: every deal of every class was drawn (%d of 80)" % screens)
-	# **LS — THE NOTE IS OWED ON NO DEAL NOW.** It named a dealt rune whose LINEAGE set another
-	# Attack; since the lineage ruling Attack is the class's (`Classes.CLASS_STATS`), so no rune
-	# moves it and the note must stand on no screen. (Until LS both arms were populated.)
+	# **LS — THE NOTE IS DELETED, AND NO DEAL WOULD OWE IT.** It named a dealt rune whose LINEAGE
+	# set another Attack; since the lineage ruling Attack is the class's (`Classes.CLASS_STATS`),
+	# so no rune moves it, and the designer had the note's code taken out (20 Dec). Both halves
+	# stay asserted: no line stands under the kit's head, and no core moves a figure the kit shows
+	# (if one did, the kit's figures would be wrong again with nothing on screen to say so).
 	ok(notes_owed == 0 and notes_shown == 0 and raised_no_note == 0,
 		"§3: the note is owed on %d of %d deals and shown on %d — no core sets Attack since LS" % [notes_owed, screens, notes_shown])
 	print("  §3: the note shown on %d of %d screens, owed on %d; on %d more a dealt rune moves the hero's Attack and no figure the kit shows"
@@ -545,8 +547,8 @@ func _read_screen(scene: Node, seat: int, key: String, deal: Array) -> Dictionar
 	# ── §3 — THE NOTE ──
 	var movers: Array = _movers(key, deal)
 	var notes: Array = others.slice(1)
-	ok(notes.size() == (1 if not movers.is_empty() else 0),
-		"§3: %s — the note stands exactly when a dealt rune moves a figure the kit shows (%s; %d shown)"
+	ok(notes.size() == 0 and movers.is_empty(),
+		"§3: %s — no line stands under the kit's head and no dealt rune moves a figure the kit shows (the note went at LS) (%s; %d shown)"
 			% [tag, str(movers), notes.size()])
 	for nl in notes:
 		var nt := _tx(nl)
