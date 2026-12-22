@@ -715,6 +715,10 @@ func _answer_the_draft(s: Node, overlay: Node) -> void:
 	_bump("draft screens")
 	var i := int(overlay.get_meta("hero_draft"))
 	var m: Dictionary = _run.party[i]
+	# feat/party-picks — THE HEROES' PICKS FIRST, as `Gate.answer_hero_draft` answers them: rows left unanswered pile up
+	# across a run (18 by zone 2 on the Oath-Stone's road) and page this hero's own sections off the screen the drive reads.
+	if await Gate._answer_party_rows(self, s, true) > 0:
+		_bump("picks for the heroes answered")
 	var cap: int = int(_run.ability_slot_cap())
 	if int(m.get("draft_picks_owed", 0)) > 0:
 		# THE OFFER IS READ THE WAY THE SECTION READS IT — `draft_candidates` is a
