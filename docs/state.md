@@ -7,9 +7,9 @@ What is true about the game today, and what is still open. Rewritten each batch;
 ## Where the project is
 
 - Last batch: LS, Lane B, the lineage ruling on `feat/lineage-ruling` (stats to the class, block/parry to their cores, the class boss pool, "Class · Core" names); merged into `class-merge` (PR #14). Before it: LR, Lane A, then refactor/battle-resolve (PR #1), the event engine, 1080p and its polish.
-- Since LS: `feat/party-picks` (the designer's *Drafting and builds* §1–§3: four cards for the heroes, engine labels, core runes in a pick; `docs/reports/party-picks.md`), open as a pull request into `class-merge`. On it: `feat/shared-burn-break` (LT, Burn and Break shared) and `feat/shared-mechanics` (LU, the eight shared mechanics, class access, Break escalation; `docs/reports/LU.md`).
+- Since LS: `feat/party-picks` (the designer's *Drafting and builds* §1–§3: four cards for the heroes, engine labels, core runes in a pick; `docs/reports/party-picks.md`), merged into `class-merge` (PR #19), then the Oath-Stone (PR #16). On them: `feat/shared-burn-break` (LT, Burn and Break shared) and `feat/shared-mechanics` (LU, the eight shared mechanics, class access, Break escalation; `docs/reports/LU.md`), open as PR #24 into `class-merge`.
 - Branch `class-merge`, not merged to `main`; tag `b722cc4` before merging if the pre-merge game should stay one checkout away (nothing tags it).
-- Do not open a `class-merge` save (v21 since feat/party-picks) in a build older than HL; HL's ceiling refuses newer saves, `main` carries none.
+- Do not open a `class-merge` save (v23 since the Oath-Stone) in a build older than HL; HL's ceiling refuses newer saves, `main` carries none.
 - Next named: moving the suites to `tests/` (not done: no `tests/` folder yet). Of `design/draft-and-builds.md`, sections 1–3 are built (feat/party-picks) and §4's machinery (LT, LU); §4's content (the gaps in `docs/reports/LU.md` §5) is the designer's, one card or rune at a time.
 - Every recorded sim figure predates KJ's warband and none was re-taken (KQ's game-as-played aside); balance waits on the designer saying the core systems are in.
 

@@ -1,7 +1,7 @@
 # Batch LU — The Eight Shared Mechanics, Class Access, Break's Escalation
 
 Branch `feat/shared-mechanics`, cut from `feat/shared-burn-break` (LT, `f5e3122`) and rebased onto `feat/party-picks`, which
-rewrites the offer system. The brief: the designer's rulings on LT (items 1–6 accepted as built; item 7 declined — Break stays
+rewrites the offer system; once party picks merged (PR #19, then the Oath-Stone, PR #16), rebased onto `class-merge` (`d57e5d8`). The brief: the designer's rulings on LT (items 1–6 accepted as built; item 7 declined — Break stays
 out of the conjunctions, as neither an ingredient nor a trigger); widen LT's machinery to all eight mechanics of
 `design/draft-and-builds.md` §4; enforce class access; make each repeat Break of the same enemy cost 50% more pressure; take
 Broken's +25% crit away; write the structure as a standing rule; machinery only, with a table of what exists against the
@@ -308,5 +308,5 @@ None.
    scope at LU**: every new card, rune, core and conjunction (content, with the designer one at a time), every figure but the
    ruled 50%, and the gaps in §5.
 3. **What this was written from** — the designer's brief of 21 Dec and `design/draft-and-builds.md` §4; LT
-   (`feat/shared-burn-break`, `f5e3122`) on local `feat/party-picks` (`0e7a2af`).
+   (`feat/shared-burn-break`, `f5e3122`) on local `feat/party-picks` (`0e7a2af`), then rebased onto `class-merge` (`d57e5d8`).
 4. **The open questions** — LU's NEEDS A RULING items 1–7; the gaps in §5 as content.
