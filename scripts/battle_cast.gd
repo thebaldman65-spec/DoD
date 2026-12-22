@@ -1463,8 +1463,8 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 							"#7cc8f0")
 						_swordmaster_switch(strike_target)
 		# Pommel Strike carries its own keen crit base (`POMMEL_STRIKE_CRIT`).
-		var crit_chance := (POMMEL_STRIKE_CRIT if ab.display_name == "Pommel Strike" else CRIT_CHANCE) \
-			+ (0.25 if strike_target.broken else 0.0)
+		# BATCH LT — no crit chance for a Broken target any more (the designer, 21 Dec).
+		var crit_chance := POMMEL_STRIKE_CRIT if ab.display_name == "Pommel Strike" else CRIT_CHANCE
 		# RUNAWAY RESONANCE, CLAUSE 3: +1% crit per stack, LINEAR and
 		# deliberately so — one stable term a player can hold in their head
 		# beside two that compound. The Rune of the Wide Current is the only
@@ -1606,7 +1606,7 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 			# AS FORCE. `crit_chance` is the whole total: the base, Resonance,
 			# `crit_bonus`, Aguila's party boon, Precision Strikes, Seasoned
 			# Fighter, Killing Edge, Super Nova, Brittle Ice, the Sweeping
-			# Strikes rider, a Broken target's 25% and Lethal Aim's own
+			# Strikes rider and Lethal Aim's own (a Broken target's 25% went at LT)
 			# sub-split Focus. **IT IS READ AFTER ASSEMBLY AND IT IS THE SAME
 			# VALUE THE ROLL SPENT** — one variable, so the two can never
 			# disagree. The five forced-crit riders above (Ice Lance into

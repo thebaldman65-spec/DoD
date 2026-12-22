@@ -40,7 +40,7 @@
   "term": "Pressure & Break",
   "category": "combat",
   "short": "Attacks fill a Break meter; a full meter costs the victim a turn.",
-  "long": "Alongside HP damage, most attacks carry Pressure - Break damage (BD) - which fills the target's Break meter (0-100). High Constitution shrinks incoming BD proportionally; crits deal 1.5x BD. The meter never drains on its own: it keeps climbing until it fills and the unit BREAKS - losing its next turn, dropping 30% of its armor, and taking +25% crit chance against it. When the Broken turn passes, the unit recovers and its meter empties back to zero. Breaking a boss also strips its immunity to stuns and mind magic for the duration.",
+  "long": "Alongside HP damage, most attacks carry Pressure - Break damage (BD) - which fills the target's Break meter (0-100). High Constitution shrinks incoming BD proportionally; crits deal 1.5x BD. The meter never drains on its own: it keeps climbing until it fills and the unit BREAKS - losing its next turn and dropping 30% of its armor. When the Broken turn passes, the unit recovers and its meter empties back to zero. Each time an enemy is Broken, its meter needs half its starting size more to Break again for the rest of the fight (100, then 150, then 200); its bar shows the step. Breaking a boss also strips its immunity to stuns and mind magic for the duration.",
   "see_also": [
    "status_broken",
    "skill_check"
@@ -51,7 +51,7 @@
   "term": "Critical Hits",
   "category": "combat",
   "short": "{=Battle.CRIT_CHANCE*100}% base chance: 1.5x damage and 1.5x Break damage. Chance past 100% becomes multiplier.",
-  "long": "Attacks have a {=Battle.CRIT_CHANCE*100}% base chance to crit for 1.5x damage and 1.5x Break damage. A Broken target takes +25% crit chance from everyone. Many talents and spec mechanics push the roll further - the Sharpshooter's Focus adds +{=Unit.FOCUS_STEP*100}% per point up to its conversion point (past which it buys critical MULTIPLIER instead) and every attack he lands without a critical adds +{=Unit.PITY_CRIT_STEP*100}% more until his next one, Resonance stacks add a flat +1% each for the Arcanist, and Aguila's bond shares +10% with every hero. Only a few effects raise the 1.5x multiplier itself. AND CHANCE PAST A CERTAINTY IS NOT WASTED: a total above 100% cannot make a hit more certain, so every point of surplus is paid as critical damage instead, +{=Battle.CRIT_EXCESS_STEP} of multiplier for 1.0 of surplus chance. It is the assembled total that converts and not any single source, so it is a deep-build reward rather than any one talent's - and it is separate from the Sharpshooter's own conversion, which reads a depth in one meter. Both can pay on the same blow.",
+  "long": "Attacks have a {=Battle.CRIT_CHANCE*100}% base chance to crit for 1.5x damage and 1.5x Break damage. Many talents and spec mechanics push the roll further - the Sharpshooter's Focus adds +{=Unit.FOCUS_STEP*100}% per point up to its conversion point (past which it buys critical MULTIPLIER instead) and every attack he lands without a critical adds +{=Unit.PITY_CRIT_STEP*100}% more until his next one, Resonance stacks add a flat +1% each for the Arcanist, and Aguila's bond shares +10% with every hero. Only a few effects raise the 1.5x multiplier itself. AND CHANCE PAST A CERTAINTY IS NOT WASTED: a total above 100% cannot make a hit more certain, so every point of surplus is paid as critical damage instead, +{=Battle.CRIT_EXCESS_STEP} of multiplier for 1.0 of surplus chance. It is the assembled total that converts and not any single source, so it is a deep-build reward rather than any one talent's - and it is separate from the Sharpshooter's own conversion, which reads a depth in one meter. Both can pay on the same blow.",
   "see_also": [
    "status_broken",
    "res_focus"
@@ -177,8 +177,8 @@
   "id": "status_broken",
   "term": "Broken",
   "category": "statuses",
-  "short": "Loses next turn. -30% armor, +25% crit chance against this unit.",
-  "long": "The Break meter filled: this unit loses its next turn, its armor drops by 30%, everyone crits it +25% more often, and it can neither Block nor parry. A Broken boss also loses its immunity to stuns and mind magic. When the lost turn passes the unit recovers and its Break meter resets to zero - the window is short, so spend it hard.",
+  "short": "Loses next turn. -30% armor.",
+  "long": "The Break meter filled: this unit loses its next turn, its armor drops by 30%, and it can neither Block nor parry. A Broken boss also loses its immunity to stuns and mind magic. When the lost turn passes the unit recovers and its Break meter resets to zero; an enemy's meter then needs half its starting size more to Break again, each time - the window is short, so spend it hard.",
   "see_also": [
    "pressure_break"
   ]
@@ -437,8 +437,8 @@
   "id": "shared_mechanics",
   "term": "Keywords",
   "category": "combat",
-  "short": "Words drawn bold in their own colour in a card's or a rune's text; Bleed's are red.",
-  "long": "Some words in ability and rune text are keywords, drawn bold in their own colour wherever the text is shown: Bleed, its forms (bleeds, bleedout) and Blood Loss are red. A rune that feeds on Bleed is offered only while someone here has a card or core rune equipped that builds it, and sits out of every fight while nobody does.",
+  "short": "Words drawn bold in their own colour in a card's or a rune's text: each of the eight shared mechanics has one, and Break has its own.",
+  "long": "Some words in ability and rune text are keywords, drawn bold in their own colour wherever the text is shown. Eight are shared mechanics, which one hero builds and another can cash in. Afflictions laid on enemies: Bleed (red; bleeds, bleedout, Blood Loss), Burn (orange) and Poison (green). Boons laid on heroes: Retaliation (pink; striking back, thorns), Ward (cyan; shields, barriers, absorbing) and Renewal (sea green; healing over time). Actions, read from what a card does: Crit (gold) and Multi-hit (blue; a card that strikes ×2 or more). Break, Broken and Breaking are violet. Each class leans into two of the eight, dips into two and is never offered cards or runes for the other four. A payoff card that builds nothing, or a payoff rune that reads a mechanic whoever laid it, is offered while nobody here builds that mechanic labelled Needs: a Burn builder (or whichever it is), and sits out of every fight until someone has a card or core rune equipped that builds it. Every attack builds Break, so what feeds on it is always offered. A card marked Breaker lays more Break in one cast than three quarters of its class's cards.",
   "see_also": [
    "status_bleed",
    "status_blood_loss",

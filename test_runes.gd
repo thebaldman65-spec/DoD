@@ -362,6 +362,9 @@ func _eligibility(data: Dictionary) -> void:
 		var eng := Runes.engine_read(String(id))
 		var needs := String(e.get("requires_ability", ""))
 		var retired := Runes.is_retired(String(id))
+		# BATCH LT — a rune for a shared mechanic its class has no access to (the designer's grid) is never offered to it:
+		# Seared Veins (the Mage has no Bleed), Red Sacrament (the Cleric has none). It must not roll, as a retired one must not.
+		var closed := not Runes.offer_ok_for_class(ckey, String(id))
 		# (2) HIS OWN LINEAGE: holding the rune's engine, or his lineage's, and the
 		# cards his lineage opened with until GS, drafted (the fixtures' seat).
 		# BATCH EZ's third arm is kept: a rune naming a card this member has not
@@ -372,6 +375,8 @@ func _eligibility(data: Dictionary) -> void:
 		var owns: bool = needs == "" or Runes.kit_names(mine).has(needs)
 		if retired:
 			ok(not rolls, "%s: is RETIRED and must not roll for the lineage it was written for" % id)
+		elif closed:
+			ok(not rolls, "%s: is closed to the %s by the access grid and rolled anyway (LT)" % [id, ckey])
 		elif owns:
 			ok(rolls, "%s: does not roll for a %s hero of the lineage it was written for" % [id, ckey])
 		else:
@@ -386,6 +391,8 @@ func _eligibility(data: Dictionary) -> void:
 			var who := String(other) if String(other) != "" else "no-lineage"
 			if retired:
 				ok(not r2, "%s: is RETIRED and rolls for a %s %s" % [id, who, ckey])
+			elif closed:
+				ok(not r2, "%s: is closed to the %s by the access grid and rolls for a %s one (LT)" % [id, ckey, who])
 			else:
 				ok(r2, "%s: does not reach a %s %s — the scope stops short of the class (HC §1)" % [id, who, ckey])
 		# (4) NO HERO OF ANOTHER CLASS.

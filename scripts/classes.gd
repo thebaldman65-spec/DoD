@@ -999,8 +999,12 @@ static func engine_read(card_name: String) -> String:
 # **AND SINCE HB A CARD THAT NEEDS A COMPANION IS NOT OFFERED TO A HERO WHO HAS
 # DISMISSED THE PET** (`COMPANION_READ`, `dismisses_pet`): the negative of the
 # engine test, asked beside it rather than folded into it.
+# BATCH LT — AND A CARD FOR A SHARED MECHANIC ITS OWN CLASS HAS NO ACCESS TO IS NEVER OFFERED (`offer_ok_for_class`, the
+# designer's grid): every door that offers cards filters through here, so the access rule is asked once.
 static func offerable(names: Array, engines: Array) -> Array:
 	return names.filter(func(n):
+		if not offer_ok_for_class(card_class(String(n)), String(n)):
+			return false
 		var e := engine_read(String(n))
 		if e != "" and not engines.has(e):
 			return false
@@ -2629,6 +2633,9 @@ static func computed_block(ab: Ability, attack: int = 0,
 		else:
 			lines.append("Damage: %d%% of Attack%s (%s)%s" % [ab.damage,
 				hits, ab.dmg_type.capitalize(), bd])
+	# BATCH LT — THE BREAKER MARK, under the damage line whose *BD* it is about (`is_breaker`); the word is Break's keyword.
+	if is_breaker(ab.display_name):
+		lines.append(BREAKER_MARK)
 	if ab.heal > 0:
 		lines.append("Heals: %d" % ab.heal)
 	# NO COST LINE ON A FREE ABILITY rather than a "Costs nothing" line: the
@@ -2776,17 +2783,226 @@ static func conjunction_lines(ab: Ability) -> PackedStringArray:
 # **LQ (14 December, the designer's *we dont want to spell it out so plainly*) TOOK LP's WORDS OFF THE SCREENS**: no card says
 # *Builds* or *Feeds on* and no tile names who answers it; the word itself — Bleed, its forms, Blood Loss — is drawn bold and red
 # wherever a card's or a rune's own text is shown (`scripts/keywords.gd`). These tables are the gate's, not the screens'.
-const MECHANICS := {"bleed": "Bleed"}
+#
+# ══ BATCH LT — BURN AND BREAK JOIN (design/draft-and-builds.md §4, the designer's, 20 and 21 December) ══════════════════
+#
+# **BURN is the second family on the same machinery.** A card BUILDS Burn when its own cast lays Burn on an enemy that lacked
+# it — `conj_feeds(ab).has("burn")`, which `check_kv` §2's driven census of the corpus holds exact (Burn is a conjunction
+# half, so that census already casts every card for it: clean boards, primed boards, strike-backs on riders); `check_lt` §1
+# holds this table's Burn builders equal to that answer. **A card FEEDS ON Burn when what it does reads a Burn already on an
+# enemy** — its arm reads a foe's Burn before it lays any (Cinderfall, Firedraw, Pyre Wake, Funeral Pyre, Wildfire,
+# Backdraft), its strike reads one (Pyroblast's bonus, Detonation's consumption, Flamewave's and Stoke's lengthening of a Burn
+# already lit), or a status it lays reads every Burn on the board (Slow Burn holds its clock, Emberkeep doubles its arrival); `check_lt` §1 holds the arms and the two read sites. **The Pyromancer core is Burn's ENGINE**
+# (the designer: *the Mage stays Burn's engine*): its opening Flamewave lays Burn and its Overburn refunds Mana for Burn its
+# holder consumes, whoever lit it, so a hero holding it builds Burn with no card drafted (`MECHANIC_ENGINES`). The Hunter's
+# Choking Smoke is today's one builder outside the Mage; the Hunter's and the Cleric's new feeders are content, authored with
+# the designer one at a time.
+#
+# **BREAK is a family too, and the one that is never gated** (the designer, 21 December: *every attack carries pressure*):
+# `MECHANIC_ALWAYS` names it, so a rune that feeds on it is offerable whatever the party seats (`Runes.mechanic_ok`). No rune
+# feeds on it through `Runes.MECHANIC_READ` today. What marks a hero as good at it is the BREAKER mark (`is_breaker`, below).
+#
+# ══ BATCH LT, WIDENED — THE EIGHT (design/draft-and-builds.md §4, the designer's, 21 December) ═════════════════════════
+#
+# **EIGHT SHARED MECHANICS, THREE KINDS** (`docs/design-rules.md`, *The build structure*): afflictions laid on enemies (Bleed,
+# Burn, Poison), boons laid on the heroes (Retaliation, Ward, Renewal) and actions, read from what a card does rather than a
+# status (Crit, Multi-hit). Each has one leaning class and one dipping class (`MECHANIC_ACCESS`); the other two classes have
+# no access, which the offer enforces (`offer_ok_for_class`). Break stays outside the eight, everyone's (`MECHANIC_ALWAYS`).
+# **HOW EACH IS MEASURED** (`check_lt` §1 holds every row): Bleed by `check_lp` §1's census; Burn and Poison by `check_kv`
+# §2's (`conj_feeds`), plus Venom Coating, whose coat lays Poison on the attacks that follow it; Multi-hit by what a card
+# strikes (`multi_hits` or `random_hits` of two or more, not an area), cast and counted; Retaliation, Ward and Renewal by
+# casting every card and reading what the heroes wear after it (a foe struck back on its next blow; a barrier, a Mana Shield
+# or Vespers stands; a status that heals at the turn's start stands: Renewal, Bulwark, Spirit Bond, Salve), each rider that
+# needs a later trigger (Mantle, Alms, Resurrection) at its read site; Crit at the crit roll (a card that raises its own
+# chance or forces a crit outside a Perfect press: a Perfect's crit is a class tool). A card FEEDS ON one when its own arm reads
+# it already standing (Aegis Reversal spends a Divine Shield).
+const MECHANICS := {"bleed": "Bleed", "burn": "Burn", "poison": "Poison", "crit": "Crit", "multihit": "Multi-hit",
+	"retaliation": "Retaliation", "ward": "Ward", "renewal": "Renewal", "break": "Break"}
+const MECHANIC_KIND := {"bleed": "affliction", "burn": "affliction", "poison": "affliction", "crit": "action",
+	"multihit": "action", "retaliation": "boon", "ward": "boon", "renewal": "boon"}
+# The grid (the designer's table): each class leans into two and dips into two; the other four are closed to it.
+const MECHANIC_ACCESS := {
+	"warrior": {"lean": ["bleed", "retaliation"], "dip": ["multihit", "renewal"]},
+	"mage": {"lean": ["burn", "multihit"], "dip": ["crit", "ward"]},
+	"hunter": {"lean": ["poison", "crit"], "dip": ["bleed", "burn"]},
+	"cleric": {"lean": ["ward", "renewal"], "dip": ["poison", "retaliation"]},
+}
+const MECHANIC_ALWAYS := ["break"]
 const MECHANIC_CARDS := {
-	"Hack and Slash": {"builds": ["bleed"]}, "Rampage": {"builds": ["bleed"]}, "Wildstrikes": {"builds": ["bleed"]},
-	"Gut Rip": {"builds": ["bleed"], "feeds": ["bleed"]},
+	# BLEED (LP)
+	"Hack and Slash": {"builds": ["bleed", "multihit"]}, "Rampage": {"builds": ["bleed", "multihit"]},
+	"Wildstrikes": {"builds": ["bleed"]}, "Gut Rip": {"builds": ["bleed"], "feeds": ["bleed"]},
 	"Summon Canis": {"builds": ["bleed"]}, "Kill Command": {"builds": ["bleed"]}, "Savage Sweep": {"builds": ["bleed"]},
 	"Summon Companion": {"builds": ["bleed"], "via": "Canis"},
 	"Call the Wilds": {"builds": ["bleed"]}, "Call of the Wild": {"builds": ["bleed"]},
 	"Battle Shout": {"feeds": ["bleed"]}, "Blood Debt": {"feeds": ["bleed"]},
+	# BURN (LT): the builders as `check_kv` §2's census finds them, the feeders as `check_lt` §1's read sites find them.
+	"Fireball": {"builds": ["burn"]}, "Immolate": {"builds": ["burn"]}, "Firestorm": {"builds": ["burn", "multihit"]},
+	"Ember Debt": {"builds": ["burn"]}, "Smoulder": {"builds": ["burn"]}, "Choking Smoke": {"builds": ["burn"]},
+	"Flamewave": {"builds": ["burn"], "feeds": ["burn"]}, "Stoke": {"builds": ["burn"], "feeds": ["burn"]},
+	"Detonation": {"builds": ["burn"], "feeds": ["burn"]},
+	"Cinderfall": {"builds": ["burn"], "feeds": ["burn"]}, "Firedraw": {"builds": ["burn"], "feeds": ["burn"]},
+	"Pyre Wake": {"builds": ["burn"], "feeds": ["burn"]},
+	"Funeral Pyre": {"builds": ["ward"], "feeds": ["burn"]}, "Wildfire": {"feeds": ["burn"]}, "Backdraft": {"feeds": ["burn"]},
+	"Pyroblast": {"feeds": ["burn"]}, "Slow Burn": {"feeds": ["burn"]}, "Emberkeep": {"feeds": ["burn"]},
+	# POISON: `check_kv` §2's census, and Venom Coating's coat.
+	"Explosive Shot": {"builds": ["poison"]}, "Stalking Horse": {"builds": ["poison"]},
+	"Shrapnel Charge": {"builds": ["poison"]}, "Loaded Shot": {"builds": ["poison"]}, "Snare Trap": {"builds": ["poison"]},
+	"Venom Coating": {"builds": ["poison"]},
+	# CRIT: a crit chance of its own (Pommel Strike), a crit forced on a held body (Ice Lance), the next attack's (Hold Breath).
+	"Pommel Strike": {"builds": ["crit"]}, "Ice Lance": {"builds": ["crit"]}, "Hold Breath": {"builds": ["crit"]},
+	# MULTI-HIT: two or more strikes, one target or several at random (Hack and Slash, Rampage, Firestorm above).
+	"Sweeping Strikes": {"builds": ["multihit"]}, "War Stomp": {"builds": ["multihit"]},
+	"Arcane Barrage": {"builds": ["multihit"]}, "Arcane Explosion": {"builds": ["multihit"]},
+	"Magic Missiles": {"builds": ["multihit"]}, "Razor Ice": {"builds": ["multihit"]},
+	"Aimed Volley": {"builds": ["multihit"]}, "Drumfire": {"builds": ["multihit"]}, "Triple Shot": {"builds": ["multihit"]},
+	# RETALIATION: a hero who strikes back, or reflects, when struck.
+	"Retaliation": {"builds": ["retaliation"]}, "Feigned Guard": {"builds": ["retaliation"]},
+	"Consecrated Ground": {"builds": ["retaliation"]}, "Tripwire": {"builds": ["retaliation"]},
+	# WARD: a barrier, a Mana Shield or Vespers on a hero (Funeral Pyre above); Aegis Reversal spends a Divine Shield.
+	"Divine Shield": {"builds": ["ward"]}, "Vespers": {"builds": ["ward"]}, "Mantle": {"builds": ["ward"]},
+	"Alms": {"builds": ["ward"]}, "Mana Shield": {"builds": ["ward"]}, "Nexus Ward": {"builds": ["ward"]},
+	"Aegis Reversal": {"feeds": ["ward"]},
+	# RENEWAL: a status that heals its hero at the start of each turn.
+	"Renewal": {"builds": ["renewal"]}, "Dark Pact": {"builds": ["renewal"]}, "Bulwark of Fortitude": {"builds": ["renewal"]},
+	"Resurrection": {"builds": ["renewal"]}, "Salve": {"builds": ["renewal"]}, "Spirit Bond": {"builds": ["renewal"]},
 }
-# The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`).
-const MECHANIC_ENGINES := {"volley": ["bleed"]}
+# The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`); the Pyromancer's
+# Overburn builds Burn (BATCH LT: its opening Flamewave lays it, and its refund turns what its holder consumes into Mana). LT,
+# widened — a core builds one when its holder's basic attack does (Volley) or its opening card does (`engine_enablers`):
+# Permafrost's Razor Ice strikes three times, Conviction's Divine Shield wards; or when the engine itself is read at the
+# mechanic's door: Trapper's barb poisons whoever strikes the Survivalist, Lethal Aim's Focus is crit chance. No core builds
+# Retaliation or Renewal today (`docs/reports/LT.md`, the gaps).
+const MECHANIC_ENGINES := {"volley": ["bleed"], "overburn": ["burn"], "trapper": ["poison"], "lethal_aim": ["crit"],
+	"permafrost": ["multihit"], "conviction": ["ward"]}
+
+
+# BATCH LT — a class's access to mechanic `m`: "lean", "dip", "none", or "all" (Break: everyone's).
+static func mechanic_access(class_key: String, m: String) -> String:
+	if MECHANIC_ALWAYS.has(m):
+		return "all"
+	var row: Dictionary = MECHANIC_ACCESS.get(class_key, {})
+	if (row.get("lean", []) as Array).has(m):
+		return "lean"
+	if (row.get("dip", []) as Array).has(m):
+		return "dip"
+	return "none"
+
+
+# The shared mechanics card `card_name` builds or feeds on, in `MECHANICS`' order.
+static func card_mechanics(card_name: String) -> Array:
+	var out: Array = []
+	for m in MECHANICS:
+		if mechanic_builds(card_name).has(m) or mechanic_feeds(card_name).has(m):
+			out.append(m)
+	return out
+
+
+# Which of `mechs` class `class_key` has no access to.
+static func mechanics_closed_to(class_key: String, mechs: Array) -> Array:
+	return mechs.filter(func(m): return mechanic_access(class_key, String(m)) == "none")
+
+
+# BATCH LT — NO ACCESS IS ENFORCED AT THE OFFER: a class is never offered a card that builds or feeds on a mechanic it has no
+# access to. A kit card, an opening card and a card already held are not offers, so this asks nothing of them.
+static func offer_ok_for_class(class_key: String, card_name: String) -> bool:
+	return mechanics_closed_to(class_key, card_mechanics(card_name)).is_empty()
+
+
+# BATCH LT — A PAYOFF CARD: one that feeds on a shared mechanic and builds none. It waits on a builder: offered labelled and
+# sitting out of every fight while nobody here builds any mechanic it feeds on (`Run.seated_ability_names`). Returns the
+# mechanics it waits on (all it feeds on, when none is built), or [] when it works. A card that builds something is never one.
+static func card_waits_on_mechanic(card_name: String, builds: Array) -> Array:
+	if not mechanic_builds(card_name).is_empty():
+		return []
+	var fed: Array = mechanic_feeds(card_name).filter(func(m): return not MECHANIC_ALWAYS.has(String(m)))
+	if fed.is_empty():
+		return []
+	for m in fed:
+		if builds.has(m):
+			return []
+	return fed
+
+
+# The label a payoff that waits on a builder carries: *Needs: a Burn builder* (one mechanic), *Needs: a Bleed or Burn builder*.
+static func mechanic_needs_label(mechs: Array) -> String:
+	if mechs.is_empty():
+		return ""
+	var names: Array = []
+	for m in MECHANICS:
+		if mechs.has(m):
+			names.append(String(MECHANICS[m]))
+	return "Needs: a %s builder" % " or ".join(names)
+
+
+# ══ BATCH LT — THE BREAKER MARK: WHO IS GOOD AT BREAK ═══════════════════════════════════════════════════════════════════
+#
+# **A card is a BREAKER when the Break one cast lays — its card's Break figure (`pressure`, the *BD* the card shows) times the
+# hits it strikes (`multi_hits` or `random_hits`, one when it has neither) — is MORE than that of at least three quarters of
+# its class's cards that lay any** (`BREAKER_SHARE`): the top quarter of the class, ties never splitting it, so a class with
+# many cards at one figure marks none of them by accident. A card's class is where it is authored (`card_class`). The
+# threshold is the batch's (the brief asked for one and for it to be listed: `docs/reports/LT.md`); the figure is the
+# designer's to move. **What it does not read**: a talent or rune that adds Break (Pressure Point, Broken Will), a stance's
+# split (Lunge), Overpressure — the card's own figures only, which is what the card shows.
+const BREAKER_SHARE := 0.75
+const BREAKER_MARK := "Breaker"
+
+static var _card_class := {}
+static var _breakers := {}
+
+
+# The class a card is authored for — its kit, class kit, class shelf, or a lineage's shelf, pool, enablers and opening — or "".
+static func card_class(display_name: String) -> String:
+	if _card_class.is_empty():
+		for ck in ["warrior", "mage", "cleric", "hunter"]:
+			var names: Array = draft_pool(ck) + class_kit_names(ck)
+			for sp in SPEC_IDS[ck]:
+				names += spec_pool(sp) + core_enablers(sp)
+				for a in spec_abilities(sp):
+					if a != null:
+						names.append(a.display_name)
+			for kab in kit(ck):
+				names.append(kab.display_name)
+			for nm in names:
+				if not _card_class.has(String(nm)):
+					_card_class[String(nm)] = ck
+	return String(_card_class.get(display_name, ""))
+
+
+# The Break one cast of `ab` lays, by its card's own figures.
+static func cast_break(ab: Ability) -> int:
+	if ab == null:
+		return 0
+	return ab.pressure * maxi(1, maxi(ab.multi_hits, ab.random_hits))
+
+
+# Every Breaker, by name — THE ONE ANSWER the card, its hover and `check_lt` §5 read.
+static func breakers() -> Array:
+	if _breakers.is_empty():
+		var by_class := {}
+		for ab in ability_corpus():
+			var ck := card_class(ab.display_name)
+			var b := cast_break(ab)
+			if ck == "" or b <= 0:
+				continue
+			if not by_class.has(ck):
+				by_class[ck] = []
+			(by_class[ck] as Array).append([ab.display_name, b])
+		for ck2 in by_class:
+			var rows: Array = by_class[ck2]
+			for r in rows:
+				var below := 0
+				for o in rows:
+					if int(o[1]) < int(r[1]):
+						below += 1
+				if below >= ceili(BREAKER_SHARE * rows.size()):
+					_breakers[String(r[0])] = ck2
+	return _breakers.keys()
+
+
+static func is_breaker(display_name: String) -> bool:
+	breakers()
+	return _breakers.has(display_name)
 
 
 # The mechanics card `card_name` builds / feeds on — THE ONE ANSWER each, so the party's builders and the gate cannot
@@ -3772,7 +3988,7 @@ static func draft_ability(display_name: String) -> Ability:
 		# RECKLESS ABANDON is the other whole-bar card — a window rather than a
 		# blow — and the two compete for one bar. Anything that Breaks the target
 		# first (SHIELD SLAM, a Swordmaster's SUNDER GUARD) lands it into the
-		# Broken crit window.
+		# Broken window (its armor down; the crit term went at LT).
 		"Boil Over":
 			return Ability.make({"display_name": "Boil Over", "cost": 0,
 				"damage": int(round(BOIL_OVER_DMG_PER_RAGE * 100.0)), "pressure": 15,

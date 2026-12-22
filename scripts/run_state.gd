@@ -3254,7 +3254,7 @@ func party_builds() -> Array:
 # builds (`check_es` §4 holds the two halves to it).
 func _fight_card_names(member: Dictionary) -> Array:
 	var out: Array = opening_kit_names(member)
-	for n in seated_ability_names(member):
+	for n in _engine_seated_names(member):
 		if not out.has(n):
 			out.append(n)
 	return out
@@ -3859,7 +3859,17 @@ func benched_ability_names(member: Dictionary) -> Array:
 # engine's own `equipped` flag in `member["engines"]`, which the pouch's door
 # writes. Re-slot the engine and the card is seated at the next fight, because
 # nothing was ever taken away.
+# BATCH LT — AND A PAYOFF CARD SITS OUT WHILE NOBODY HERE BUILDS A MECHANIC IT FEEDS ON (`Classes.card_waits_on_mechanic`).
+# What is built is read off the cards the engines seat (`_engine_seated_names`), so this never asks itself: a payoff card
+# builds nothing, so seating it or not moves nothing it reads.
 func seated_ability_names(member: Dictionary) -> Array:
+	var builds: Array = party_builds()
+	return _engine_seated_names(member).filter(
+		func(n): return Classes.card_waits_on_mechanic(String(n), builds).is_empty())
+
+
+# The cards a hero's worn cores (and his pet) seat, before the mechanic gate: what `party_builds` reads.
+func _engine_seated_names(member: Dictionary) -> Array:
 	var held: Array = held_engines(member)
 	return equipped_ability_names(member).filter(
 		func(n): return not Classes.sits_out(String(n), held))
@@ -3867,9 +3877,8 @@ func seated_ability_names(member: Dictionary) -> Array:
 
 # The carried cards the next fight will NOT seat, for the screens that say why.
 func sitting_out_names(member: Dictionary) -> Array:
-	var held: Array = held_engines(member)
-	return equipped_ability_names(member).filter(
-		func(n): return Classes.sits_out(String(n), held))
+	var seated: Array = seated_ability_names(member)
+	return equipped_ability_names(member).filter(func(n): return not seated.has(n))
 
 
 # **THE ONE SENTENCE, BECAUSE SEVERAL SCREENS SAY IT** (the map's Kit panel, on the
@@ -3893,6 +3902,11 @@ func sitting_out_names(member: Dictionary) -> Array:
 # names the chain; the opening clause and the two closing lines are GT's.
 func sits_out_note(card_name: String, engines: Array = []) -> String:
 	var eng := Classes.sits_out_engine(card_name)
+	# BATCH LT — A PAYOFF WAITING ON A BUILDER (its core, if it reads one, is worn): the mechanic's sentence.
+	if eng == "" or engines.has(eng):
+		var waits: Array = Classes.card_waits_on_mechanic(card_name, party_builds())
+		if not waits.is_empty():
+			return "Sits out of every fight while nobody\nhere has a %s card or core rune\nequipped.\nStill carried: the slot stays counted.\nBenching the card frees the slot." % Classes.mechanic_needs_label(waits).trim_prefix("Needs: a ").trim_suffix(" builder")
 	# BATCH HF §7 — `companion_seat`: Mark of the Hunt sits out beside a dismisser
 	# though its door opens, and takes the pet's sentence (without Pack Bond its
 	# working half IS the companion's; with Pack Bond, Pack Bond sits out there).
@@ -4359,8 +4373,19 @@ func party_draft_cards(i: int, boss := false) -> Dictionary:
 		if not owned.has(String(n)) and not pool.has(String(n)):
 			pool.append(String(n))
 	var held: Array = held_engines(m)
+	# BATCH LT — a card for a mechanic his class has no access to is never offered, labelled or not.
+	var ck := String(m.get("key", ""))
+	pool = pool.filter(func(n): return Classes.offer_ok_for_class(ck, String(n)))
 	var ready: Array = Classes.offerable(pool, held)
 	var needs: Array = pool.filter(func(n): return not ready.has(n) and card_waits_on(String(n), held) != "")
+	# BATCH LT — A PAYOFF CARD NOBODY HERE BUILDS FOR waits, labelled (*Needs: a Burn builder*), like a core he does not wear.
+	var builds: Array = party_builds()
+	for n2 in ready.duplicate():
+		if not Classes.card_waits_on_mechanic(String(n2), builds).is_empty():
+			ready.erase(n2)
+			needs.append(n2)
+	needs = needs.filter(func(n3): return card_waits_on(String(n3), held) == "" \
+		or Classes.card_waits_on_mechanic(String(n3), builds).is_empty())
 	return {"ready": ready, "needs": needs}
 
 
@@ -4530,10 +4555,22 @@ func party_pick_needs(entry: Dictionary) -> String:
 	return eng if eng != "" and not held.has(eng) else ""
 
 
-# The label the screen draws on such an entry: `Needs: Berserker core`.
+# The shared mechanics entry `entry` waits on a builder for now — [] when it waits on none. Read live (BATCH LT).
+func party_pick_mechanic_needs(entry: Dictionary) -> Array:
+	if bool(entry.get("core", false)):
+		return []
+	if entry.has("name"):
+		return Classes.card_waits_on_mechanic(String(entry["name"]), party_builds())
+	var id := String((entry.get("rune", {}) as Dictionary).get("id", ""))
+	return [] if Runes.mechanic_ok(id, party_builds()) else [Runes.mechanic_read(id)]
+
+
+# The label the screen draws on such an entry: `Needs: Berserker core`, or (BATCH LT) `Needs: a Burn builder`.
 func party_pick_needs_label(entry: Dictionary) -> String:
 	var eng := party_pick_needs(entry)
-	return "" if eng == "" else "Needs: %s core" % Runes.core_name(eng)
+	if eng != "":
+		return "Needs: %s core" % Runes.core_name(eng)
+	return Classes.mechanic_needs_label(party_pick_mechanic_needs(entry))
 
 
 # Take entry `k` of pick `serial`. A card at the cap benches `bench` (an earned card, kept in the pool). A rune is worn when

@@ -334,21 +334,22 @@ A batch may build machinery, re-scope, retire or repair. It never authors, re-au
 ### No rune rarity tiers; an offer is flat across the run [ES §1, designer]
 No tiers, no rarity odds, no zone progression in rune quality; proposing a quality grade overturns a ruling. The offer is flat at every zone slot (`check_es` §1 measures three slots). The generated stat family is out of every offer path [FM §1]. `Runes.is_cost` never read rarity. `Runes.generate`'s `_zone_slot` parameter is deliberately unread (asserted by `check_es` §1). Price: see the 150g block.
 
-### A rune is scoped to its class; gates decide what a hero can use [HC §1/§2, designer; HE §1/§4; HK §4; LP §4; HF §6]
+### A rune is scoped to its class; gates decide what a hero can use [HC §1/§2, designer; HE §1/§4; HK §4; LP §4; HF §6; LT]
 Every rune declares `class:<key>` (no spec scope) and reaches every hero of its class. At every roll (`Runes.eligible_ids`) the gates are an AND: its ENGINE slotted (`Runes.ENGINE_READ`), its CARD held (`requires_ability`), its PET present (`Runes.COMPANION_READ`), and for a rune feeding on a shared mechanic, a BUILDER equipped by someone here (`Runes.MECHANIC_READ`).
 - Mapping is by code key, never display name (`spec:inquisitor` → Cleric, `spec:mystic` → Hunter). `written_for` records the lineage a rune was written for; the game never reads it (`test_runes` asserts; `Runes.build` does not copy it).
 - `_scope_ok` resolves `class:` and `universal` and refuses `spec:`; a third scope `party` (the Crest's) passes for every hero [HK §4].
 - No surface shows a scope band [HE §4, designer]: one tint, `Runes.RUNE_TINT`; `scope_band` exists only for the sim and instruments; a new rune surface shows no band (`check_he` §6).
 - Every reader of a scope is re-pointed in the batch that moves one. Event verb `Run.grant_rune` and the sim bot's cache pick prefer an ORDINARY rune; the empty-offer sentence says *that class*.
 - A queued cache's answer (`Run.rune_choice` → `_engine_seated` → `Runes.offerable`, plus `Runes.mechanic_ok`) re-asks engine, pet and mechanic, never the requirement — except a rune whose required card only an engine brings, which is an `ENGINE_READ` row (Layered Aegis).
-- A rune reading a status or stance is gated on the engine that authored it [HE §1, designer]: Long Fuse (Overburn), Killing Cold and Deep Cold (Permafrost), Mirror Guard (the Stances), Bared Plate (Heavy Plating). A hero drafting an applier without the engine cannot use them (accepted cost). Where no engine lays the thing read, the rune's lineage names the engine. A ruled row's READ SITE also asks its engine (no engine, no payout, no price) [GW §3]; Bared Plate pays through `rune_bared_plate_bd`. A new rune of that shape is gated in the batch that authors it (`check_he` §0-§2, `check_gv` §1).
+- A rune reading a status or stance is gated on the engine that authored it [HE §1, designer]: Killing Cold and Deep Cold (Permafrost), Mirror Guard (the Stances), Bared Plate (Heavy Plating). A hero drafting an applier without the engine cannot use them (accepted cost). Where no engine lays the thing read, the rune's lineage names the engine. A ruled row's READ SITE also asks its engine (no engine, no payout, no price) [GW §3]; Bared Plate pays through `rune_bared_plate_bd`. A new rune of that shape is gated in the batch that authors it (`check_he` §0-§2, `check_gv` §1).
 - Exception, a shared mechanic (Bleed first) [LP §4, designer]: its payoffs are gated on a builder (`Runes.MECHANIC_READ`; Slaughterhouse is such a row). `Classes.MECHANICS` names each mechanic, `MECHANIC_CARDS` its builder/feeder cards, `MECHANIC_ENGINES` its building core runes. The builder list is MEASURED by casting the whole corpus (`check_lp` §1), never read off a field. A feeder's gate is `Run.party_builds()` (seated cards and equipped core runes of every hero here); every door that rolls, answers or seats a rune passes it (`check_lp` §4). A run modifier is not a builder. A second mechanic = a row in each table and a census in the gate, one mechanic per batch.
+- Burn is the second (Long Fuse its payoff row, the Pyromancer core its engine), Break the third [LT; design/draft-and-builds.md §4, designer]: Burn's builders are `check_kv` §2's census of the cards that lay it (`Classes.conj_feeds`), held equal by `check_lt` §1, its feeders the cards whose effect reads a Burn already on an enemy, each at a named read site. Break is in `Classes.MECHANIC_ALWAYS`: every attack builds it, so `Runes.mechanic_ok` never withholds a Break row. Its Breaker mark (`Classes.is_breaker`): a card whose one-cast Break (`pressure` × hits) beats at least three quarters of its class's cards that lay any (`BREAKER_SHARE`); shown on the picks tile and as a line of `computed_block` (`check_lt` §5).
 - Before gating a status rune on "no kit card lays it", find every kit card that lays it, including delayed payloads (traps, springs, later-strike marks) [HF §6]: Long Poison is ungated because Snare Trap lays Poison on spring.
 - What a hero can be offered is measured (`check_gv` §3 prints it). Its no-engine half is a per-class FLOOR (`RUNE_FLOOR`) [HD §3], never an equality; a class at zero is OWED and must instead assert some slottable engine opens a rune. Since HF §1 no class reads zero; a batch thinning a class's no-engine offer moves its row and says why.
 - `check_hc` keeps the doors (§1 `_scope_ok`, §2 Layered Aegis at a cache answer, §3 event verb preference, §4-§6), each negative with its positive.
 
 ### Keywords are drawn at the screen, never written into the text [LQ, designer]
-No card or tile spells out a shared mechanic; the word is the tip. `scripts/keywords.gd` (preloaded, no `class_name`) holds each family's words and colour (Bleed: its forms and Blood Loss, in its meter's red, bold). Every surface showing a card's or rune's own text renders through it (`Keywords.rich`, `set_words`; hovers `Keywords.give_tip`); a new such surface joins `check_lq` §7's lists. A width cut measures `Keywords.slack` narrower. A second family is a row of `FAMILIES`, the designer's to name.
+No card or tile spells out a shared mechanic; the word is the tip. `scripts/keywords.gd` (preloaded, no `class_name`) holds each family's words and colour, bold: Bleed (its forms and Blood Loss, its meter's red), Burn (its forms, the Burn chip's orange), Break (Break, Broken, Breaking, Breaker; not *breaks*, the Broken chip's violet) [LT]. Every surface showing a card's or rune's own text renders through it (`Keywords.rich`, `set_words`; hovers `Keywords.give_tip`); a new such surface joins `check_lq` §7's lists. A width cut measures `Keywords.slack` narrower. A second family is a row of `FAMILIES`, the designer's to name.
 
 ### A no-engine rune reads only what every hero of its class has [HF §0, designer; KB]
 It may read only its class's three kit cards and basic, its class resource, statuses its own kit lays (Mage: Elemental Weakness; Warrior: taunt, Sunder, Stun; Hunter: stun, Poison), and healing/damage in general — never an engine's meter, state or status. Seventeen exist (HF's fifteen + KB's Common Foe and Pounce; Common Foe reads the mark it lays itself): each class-scoped, flat price, no `written_for`, on no `ENGINE_READ` row (`check_hf` §0; §1 drives each on a hero with no engine). Confirm at the read site, never from the name.
@@ -612,6 +613,46 @@ No card carries BREAK as its PRIMARY; former BREAK-primary cards read `["OFFENSE
   holds a card, never alone; never at the Peddler.
 - Player text never says *party* (DL §2): the screens call it the heroes' pick (*The heroes*, *The heroes' pick — n waiting* — no ◆, which is the card's Choose alone (LJ §3) —, *the
   heroes may choose*); the save key is `shared_picks`.
+
+### The build structure: eight shared mechanics [LT; design/draft-and-builds.md §4, designer 21 Dec]
+- **Three kinds.** An *affliction* is laid on enemies (Bleed, Burn, Poison); a *boon* on the heroes (Retaliation: counters,
+  ripostes, thorns; Ward: shields and barriers that absorb; Renewal: healing over time); an *action* is how a hero plays, read
+  from what the abilities do, not from a status (Crit: crit chance and crit effects; Multi-hit: one attack striking several times).
+- **The grid** (`Classes.MECHANIC_ACCESS`). Each mechanic has exactly one leaning class and one dipping class:
+
+  | Mechanic | Kind | Leans | Dips |
+  |---|---|---|---|
+  | Bleed | affliction | Warrior | Hunter |
+  | Burn | affliction | Mage | Hunter |
+  | Poison | affliction | Hunter | Cleric |
+  | Crit | action | Hunter | Mage |
+  | Multi-hit | action | Mage | Warrior |
+  | Retaliation | boon | Warrior | Cleric |
+  | Ward | boon | Cleric | Mage |
+  | Renewal | boon | Cleric | Warrior |
+
+  So each class leans into two, dips into two and has no access to four (Warrior: leans Bleed and Retaliation, dips
+  Multi-hit and Renewal; Mage: Burn and Multi-hit, dips Crit and Ward; Hunter: Poison and Crit, dips Bleed and Burn; Cleric:
+  Ward and Renewal, dips Poison and Retaliation). Every party seats all four classes, so every run can reach all eight.
+- **What the three words mean** (targets for content, not a gate): *lean*, at least one core rune built on it, 4–6 abilities
+  that build or feed on it, 2–3 runes for it; *dip*, no core, 1–2 abilities, 1 rune; *no access*, none of any. Crest runes:
+  1–2 per mechanic, party-wide. About 15–20 pieces per mechanic in all.
+- **No access is enforced at the offer**: a class is never offered a card or rune that builds or feeds on a mechanic it has
+  no access to (`Classes.offer_ok_for_class` inside `Classes.offerable`, `Runes.offer_ok_for_class` inside `Runes.eligible_ids`: every door
+  that rolls an offer goes through one of the two). Its kit and opening cards are not offers.
+- **Every mechanic has Bleed's machinery**: a keyword colour and tip; builders and feeders measured by casting the corpus
+  (`check_lt`); core runes that build it as its engines (`Classes.MECHANIC_ENGINES`); its payoffs (a rune that feeds on it,
+  `Runes.MECHANIC_READ`, or a card that feeds on it and builds nothing) labelled *Needs: a <mechanic> builder* while nobody
+  here builds it, and sitting out until someone does (the engine label's rule, §2 of the design).
+- **Outside the eight.** *Break* is everyone's: every attack builds it, its payoffs are always offerable
+  (`Classes.MECHANIC_ALWAYS`), its high-pressure cards are marked Breakers, it has its keyword, and it stays out of
+  conjunctions entirely: never a half (a meter state) and never a trigger (declined 21 Dec). An enemy's Break escalates and
+  Broken gives no crit (`docs/combat-rules.md`). The *class tools* (Chill, Sunder, Ruin, Cripple, Mocked, Stun, Blinded, Suffering, Tarred, the
+  companion, Perfect presses, Execute, Haste and tempo) stay in their kits with no shared payoff pool and still feed
+  conjunctions. A Perfect press's crit is a class tool, not Crit.
+- **Hybrid titles.** Two core runes together earn a hybrid title (Berserker + Warden: *Warrior · Bloodwarden*), 15 pairs a
+  class, written with the designer once blended builds exist in play; until then a hero's name shows the core taken at class
+  selection. RULED, NOT BUILT.
 
 ### The twelve protected cores [BO; GK; GS §1; HB; HL §1]
 `Classes.PROTECTED_CORES`, authored with a `why` per row (read the table in `classes.gd`). A lineage's protected core IS its enablers (one card for six engines, none for the other six); `lineage_slots` is zero for every lineage. Every named enabler is in its spec's opening kit and in NO pool (`test_batch_bo`): an enabler becoming draftable silently breaks its spine. Enablers travel with the engine rune: `Classes.engine_enablers`, `Classes.opening_kit` hands them to any class hero holding that engine, outside the slot count.

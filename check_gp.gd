@@ -558,7 +558,12 @@ func _s2_the_engine_gate() -> void:
 		reach.append("%s %d of %d" % [cls, bare.size(), pool.size()])
 		for card in pool:
 			var eng := Classes.engine_read(String(card))
-			if eng == "":
+			# BATCH LT — a card for a shared mechanic its class has no access to is never offered (`offer_ok_for_class`):
+			# it is the access rule's, not the engine gate's, so it is held to that answer here.
+			if eng == "" and not Classes.offer_ok_for_class(cls, String(card)):
+				ok(not bare.has(String(card)),
+					"§2b: %s builds or feeds on a mechanic closed to the %s and is offered" % [card, cls])
+			elif eng == "":
 				ok(bare.has(String(card)),
 					"§2b: %s reads no engine and is not offered to a %s holding none" % [card, cls])
 			else:

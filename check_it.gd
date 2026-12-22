@@ -108,7 +108,7 @@ func _s0_the_rulings() -> void:
 # their literals; the 181st is a second figure one of those needles stated.
 const FIGURES := [
 	["card:Crushing Blow:perfect", "+5 bonus Break damage", "5", "Battle.CRUSHING_BLOW_PERFECT_BD", "scripts/battle.gd", "_resolve", "pr += CRUSHING_BLOW_PERFECT_BD"],
-	["card:Pommel Strike:desc", "keen 25%", "25%", "Battle.POMMEL_STRIKE_CRIT*100", "scripts/battle.gd", "_resolve", "var crit_chance := (POMMEL_STRIKE_CRIT if ab.display_name == \"Pommel Strike\" else CRIT_CHANCE) \\"],
+	["card:Pommel Strike:desc", "keen 25%", "25%", "Battle.POMMEL_STRIKE_CRIT*100", "scripts/battle.gd", "_resolve", "var crit_chance := POMMEL_STRIKE_CRIT if ab.display_name == \"Pommel Strike\" else CRIT_CHANCE"],
 	["card:Mocking Blow:desc", "for 4 turns", "4", "Battle.MOCKING_BLOW_TURNS", "scripts/battle.gd", "_resolve", "var taunt_turns := MOCKING_BLOW_PERFECT_TURNS if is_perfect else MOCKING_BLOW_TURNS"],
 	["card:Mocking Blow:perfect", "lasts 5 turns", "5", "Battle.MOCKING_BLOW_PERFECT_TURNS", "scripts/battle.gd", "_resolve", "var taunt_turns := MOCKING_BLOW_PERFECT_TURNS if is_perfect else MOCKING_BLOW_TURNS"],
 	["card:Battle Trance:desc", "for 4 turns", "4", "Battle.BATTLE_TRANCE_TURNS", "scripts/battle.gd", "_resolve_special", "var bt_turns := BATTLE_TRANCE_TURNS"],

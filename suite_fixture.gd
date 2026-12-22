@@ -263,11 +263,14 @@ static func kill(tree: SceneTree, scene: Node) -> void:
 # `CLAUDE.md` says it is — the reading, never below it.
 # **BATCH JQ RAISED THE WARRIOR's AND THE CLERIC's TO THE READING**: Read the Tell joined the Warrior's class shelf and Forsake
 # the Cleric's, neither reading an engine, so each pool grew by one in both halves.
+# **BATCH LT LOWERED THE HUNTER's BARE FLOOR 35 → 31 TO THE READING**: the designer's access grid (21 Dec) closes Multi-hit,
+# Retaliation and Renewal to him, so Aimed Volley, Drumfire, Tripwire and Salve are never offered (`Classes.offerable` asks
+# `offer_ok_for_class`); they stay in his pool, so the whole floor does not move.
 const CLASS_POOL_FLOOR := {
 	"warrior": {"whole": 43, "bare": 39},
 	"mage": {"whole": 52, "bare": 39},
 	"cleric": {"whole": 44, "bare": 30},
-	"hunter": {"whole": 42, "bare": 35},
+	"hunter": {"whole": 42, "bare": 31},
 }
 
 

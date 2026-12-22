@@ -90,6 +90,15 @@ NOT BE WRITTEN**; an ability obeys this rule by not passing `force`.
   not.** *A Seize's lost turn (KU) is a Stun this door lays as the Seize forms, with no `force`, so an unbroken boss
   resists it here.*
 
+## STANDING RULE — AN ENEMY's BREAK ESCALATES; BROKEN GIVES NO CRIT (Batch LT; the designer, 21 Dec)
+
+- Each time an enemy is Broken, its Break meter needs `BattleUnit.BREAK_ESCALATION` (half) of its starting size more to
+  Break again, cumulative, for the rest of the fight: 100, then 150, 200, 250 (`break_escalated_size`). The meter is raised
+  as the enemy recovers (`recover_from_break`), so the size it rises to is the one the next blow is struck against. Heroes
+  do not escalate. The bar's text names the step (*Break 0/150 (+50%)*).
+- Broken costs the lost turn and 30% armor; a boss loses its stun and mind immunity; the heroes gain Resolve. It gives no
+  crit chance (the `+0.25` that the strike loop, `_ghost_hit` and `_companion_hit` added is gone).
+
 ## STANDING REFERENCE — ENEMY INTENT: ONE DECLARED-ACTION STORE, THREE RE-VALIDATION BRANCHES (Batch BL §1)
 **DECLARE ON SCHEDULE, RESOLVE ON TURN.** `_choose_enemy_action` is the SELECTION half lifted out
 of `_enemy_turn` **byte-for-byte** — only *when* it runs moved, and a diff touching the rules
@@ -370,14 +379,14 @@ A new damage source goes through one of the two functions; a new direct cost cal
 **THIS IS NOT FOCUS'S CONVERSION AND MUST NOT BE FOLDED INTO IT.** Focus converts at a DEPTH IN ONE
 METER (`unit.focus_convert`, still 100, still `FOCUS_STEP`); this converts a TOTAL assembled over
 thirteen statements, carrying fourteen terms, since HB added the pity meter. **A hero at 80 Focus is below his own split point, is still contributing +40% crit
-chance, and can be past 100% TOTAL once a Broken target and a talent are added — both conversions
+chance, and can be past 100% TOTAL once a talent or two are added — both conversions
 fire on that blow and nothing is counted twice**, because the sub-split Focus is inside
 `crit_chance` and was never paid as multiplier.
 
 - **THE ROLL HAPPENS AT FOUR SITES AND THE BRIEF ASSUMED ONE. THIS IS THE THING TO KNOW BEFORE
   TOUCHING CRIT.** `_resolve`'s strike loop is the only one that assembles more than three terms;
-  `_ghost_hit` and `_companion_hit` each assemble the base rate, `crit_bonus` and a Broken
-  target's 25%, `_heal_crit_mult` the first two of those, and all three **wear none of the strike loop's other terms** — measured over
+  `_ghost_hit` and `_companion_hit` each assemble the base rate and `crit_bonus` (a Broken
+  target's 25% was a third term until LT removed it), `_heal_crit_mult` the same two, and all three **wear none of the strike loop's other terms** — measured over
   202,000 crit rolls at three loadouts, the deepest any of the three reached was **0.37**. **So the
   RULE has one body and the four rolls spend it.** A fifth roll that forgets the call is the defect
   `check_ew` §0 exists for, and it is derived rather than listed: a crit roll is a `randf() <`

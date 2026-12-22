@@ -2388,8 +2388,8 @@ const CRIT_CHANCE := 0.10
 # **1.0 IS FOCUS'S EXCHANGE RATE, AND FOCUS IS ONE METER, ONE SPEC, ONE
 # TARGET.** `FOCUS_STEP` buys 0.005 of chance below the conversion point and
 # 0.005 of multiplier above it, so Focus trades one for one — but this
-# constant prices a total assembled over TWELVE statements (thirteen terms;
-# the first carries the base and a Broken target's 25%) and fed by the whole
+# constant prices a total assembled over TWELVE statements (thirteen terms
+# at the time; the first carried the base and, until LT, a Broken target's 25%) and fed by the whole
 # party, and nothing has ever tested that those two answers should be the
 # same number. It is still deliberately NOT written as
 # `FOCUS_STEP / FOCUS_STEP`: a derivation would assert they must stay equal,

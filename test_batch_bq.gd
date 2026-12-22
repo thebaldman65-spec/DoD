@@ -450,7 +450,8 @@ func _draft_flow() -> void:
 	# two sides until the pool merge and returns one list now; the question these
 	# three asked — is the class-wide half really reachable — is asked of the one
 	# pool, by counting how many of a hero's class-wide shelf are still in it.
-	for pair in [[mage, "mage", 3], [cleric, "cleric", 3], [hunter, "hunter", 6]]:
+	# BATCH LT — the Hunter's 6 → 5: Aimed Volley, a class-wide Multi-hit card, is closed to him by the access grid.
+	for pair in [[mage, "mage", 3], [cleric, "cleric", 3], [hunter, "hunter", 5]]:
 		var mem: Dictionary = pair[0]
 		var ck := String(pair[1])
 		mem["awakened"] = true

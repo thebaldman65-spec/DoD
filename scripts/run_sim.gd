@@ -1266,7 +1266,7 @@ static func _answer_party_picks(run: Node) -> void:
 					break
 		if pick.is_empty():
 			for e in live:
-				if run.party_pick_needs(e) == "" and not bool((e as Dictionary).get("core", false)) \
+				if run.party_pick_needs_label(e) == "" and not bool((e as Dictionary).get("core", false)) \
 						and String(((e as Dictionary).get("rune", {}) as Dictionary).get("engine", "")) == "":
 					pick = e
 					break

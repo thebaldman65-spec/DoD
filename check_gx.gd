@@ -434,10 +434,13 @@ func _s1_the_predicate() -> void:
 	# It moved to Bleed's gate (`Runes.MECHANIC_READ`) with Red Sacrament, Seared Veins and Pale Prey: each sits out while no one
 	# here has a card or a core rune equipped that builds Bleed, which `sits_out` asks only when it is passed what is built
 	# (`check_lp` §4 drives it at every door). Asked with no builders, as below, none of the four sits out for any engine set.
-	ok(_gated.size() == 41, "§1: %d gated runes — the table holds 41 (GV's 35, HC's Layered Aegis and HE's seven less Long Poison and the Slaughterhouse)" % _gated.size())
+	# **BATCH LT — 40 AND 45: LONG FUSE LEFT THE TABLE TOO.** It moved from Overburn's row to Burn's builder gate
+	# (`Runes.MECHANIC_READ`, `check_lt` §3), so it is ungated here for the same reason as LP's four: asked with no
+	# builders, it sits out for no engine set.
+	ok(_gated.size() == 40, "§1: %d gated runes — the table holds 40 (GV's 35, HC's Layered Aegis and HE's seven less Long Poison, the Slaughterhouse and Long Fuse)" % _gated.size())
 	# **BATCH JG §3 — 42 AND 38: COMMUNION.** Worn by the crest, so it sits out for no hero's engine: 17 + 1 + 15 + 5.
 	# **BATCH KB — 40: COMMON FOE AND POUNCE**, ordinary since KB and reading no engine: 17 + 1 + 15 + 2 + 5.
-	ok(_ungated.size() == 44, "§1: %d ungated live ordinary runes — 44 since LP (HE's 17, Long Poison, HF's fifteen, KB's two, the crest's five and LP's four that feed on Bleed)" % _ungated.size())
+	ok(_ungated.size() == 45, "§1: %d ungated live ordinary runes — 45 since LT (HE's 17, Long Poison, HF's fifteen, KB's two, the crest's five, LP's four that feed on Bleed and Long Fuse on Burn)" % _ungated.size())
 	# THE GATED FORTY-THREE: out without the engine, in with it. Both arms.
 	var out_without := 0
 	var in_with := 0

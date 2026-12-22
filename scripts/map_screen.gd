@@ -2252,15 +2252,29 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 	nm.size = Vector2(w - 16, 19)
 	b.set_meta("tile_name", nm)
 	var y := 25.0
+	# BATCH LT — THE BREAKER MARK (`Classes.is_breaker`), on the tag's row at its right edge, drawn as Break's keyword; the tag
+	# is cut to the room it leaves. The hover carries it too, as the block's line (`Classes.computed_block`).
+	var mark_w := 0.0
+	if Classes.is_breaker(name_text):
+		var mk := Keywords.rich(10, null, false)
+		b.add_child(mk)
+		mark_w = font.get_string_size(Classes.BREAKER_MARK, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + Keywords.slack(Classes.BREAKER_MARK, 10)
+		mk.custom_minimum_size = Vector2(mark_w, 0)
+		mk.size = Vector2(mark_w, 14)
+		mk.position = Vector2(w - 8 - mark_w, y)
+		Keywords.set_words(mk, Classes.BREAKER_MARK)
+		mk.set_meta("breaker_mark", name_text)
+		mark_w += 6.0
 	if tag != "":
 		var t := Label.new()
-		t.text = _pk_clip(font, tag, w - 16, 10, 1)
+		t.text = _pk_clip(font, tag, w - 16 - mark_w, 10, 1)
 		t.position = Vector2(8, y)
-		t.size = Vector2(w - 16, 14)
+		t.size = Vector2(w - 16 - mark_w, 14)
 		t.add_theme_font_size_override("font_size", 10)
 		t.add_theme_color_override("font_color", Color(0.75, 0.62, 0.9) if chosen else Color(0.62, 0.55, 0.72))
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(t)
+	if tag != "" or mark_w > 0.0:
 		y += 15.0
 	var d := Keywords.rich(11, Color(0.82, 0.78, 0.68) if chosen else Color(0.66, 0.64, 0.6))
 	b.add_child(d)
@@ -2270,7 +2284,7 @@ func _pk_tile(parent: Control, at: Vector2, name_text: String, tag: String, desc
 	d.size = Vector2(w - 16, 0)
 	# The cut measures plain words and the keywords draw bold, a little wider: it measures `Keywords.slack` narrower, so a bold
 	# word never wraps onto a line the cut did not count.
-	Keywords.set_words(d, _pk_clip(font, desc, w - 16 - Keywords.slack(desc, 11), 11, PK_DESC_LINES - (0 if tag == "" else 1)))
+	Keywords.set_words(d, _pk_clip(font, desc, w - 16 - Keywords.slack(desc, 11), 11, PK_DESC_LINES - (0 if tag == "" and mark_w == 0.0 else 1)))
 	var f := Label.new()
 	f.text = taken if taken != "" else _pk_clip(font, foot, w - 16, 10, 1)
 	f.position = Vector2(8, PK_TILE_H - 19)
@@ -2809,9 +2823,12 @@ func _pk_party_row(overlay: Control, row: Dictionary, y: float) -> void:
 		var who := Run.nameplate(member)
 		var needs := Run.party_pick_needs_label(e)
 		var needs_line := ""
-		if needs != "":
+		if needs != "" and Run.party_pick_needs(e) != "":
 			needs_line = "%s: taken now, it sits out of every fight until the %s core is equipped." % [
 				needs, Runes.core_name(Run.party_pick_needs(e))]
+		elif needs != "":
+			# BATCH LT — a payoff waiting on a builder: the mechanic's words, drawn as its keyword where it is shown.
+			needs_line = "%s: taken now, it sits out of every fight until someone here has a card or core rune equipped that builds it." % needs
 		var name_text := _pp_entry_name(e)
 		var tag := ""
 		var desc := ""

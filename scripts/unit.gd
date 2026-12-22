@@ -189,6 +189,12 @@ var attack := 100          # ability damage = ability % × this (scales per node
 var armor := 0.15          # fraction of damage blocked (0.25 = 25%)
 var speed := 100.0         # 100 = average; higher acts more often
 var stability := 100       # Break meter size (universal 0-100 scale)
+# BATCH LT — BREAK ESCALATION (`design/draft-and-builds.md` §4, the designer, 21 Dec): each time an ENEMY is Broken, its meter
+# needs `BREAK_ESCALATION` of its starting size more to Break again, cumulative, for the rest of the fight. Raised as it recovers
+# (`recover_from_break`), so the meter it rises to is the one it is struck against next; the bar names the step.
+const BREAK_ESCALATION := 0.5
+var stability_start := 0       # the meter's size before its first Break this fight (0 until then)
+var breaks_this_fight := 0     # times this enemy has been Broken this fight
 var constitution := 100    # resistance to Break: incoming Pressure × 100/constitution
 var pressure := 0
 var resource_name := ""    # "Rage" or "Mana" (heroes only)
@@ -238,7 +244,7 @@ var mana_regen_bonus := 0        # class passive: Mage Evocation
 var healing_received_mult := 1.0 # class passive: Cleric Holy Conduit
 var mana_gain_cut := 0.0         # class: the Cleric's Mana gain cut (JN §0.1), armed at spawn once the bar is settled
 
-var broken := false         # Broken: defenses down, crit vulnerable
+var broken := false         # Broken: defenses down (its crit term went at LT)
 var broken_pending := false # will lose its next turn
 var broken_extra_turns := 0 # Overpower holds the Broken window open longer
 var dead := false
@@ -3530,6 +3536,9 @@ func refresh_bars() -> void:
 	var pressure_ratio := clampf(pressure / float(stability), 0.0, 1.0)
 	_pressure_fill.size.x = PLATE_BAR_W * pressure_ratio
 	_pressure_text.text = "Break %d/%d" % [pressure, stability]
+	# BATCH LT — the escalation, on the bar: how much more than its starting size this enemy's meter now needs.
+	if breaks_this_fight > 0 and stability_start > 0 and stability > stability_start:
+		_pressure_text.text += " (+%d%%)" % int(round(100.0 * (stability - stability_start) / float(stability_start)))
 	_fit_bar_text(_pressure_text)
 	# Shifts toward hot pink as the unit gets close to Breaking.
 	_pressure_fill.color = Color(0.80, 0.35, 1.0).lerp(Color(1.0, 0.25, 0.55), pressure_ratio)
@@ -5545,8 +5554,13 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 			pressure = stability
 			just_broke = true
 			modulate = Color(0.85, 0.6, 1.0)
+			# BATCH LT — the +25% crit chance against a Broken body is gone (the designer, 21 Dec).
 			add_status("broken", "BROKEN", "B", Color(0.8, 0.4, 1.0), 1,
-				"Loses next turn. -30% armor, +25% crit chance against this unit.")
+				"Loses next turn. -30% armor.")
+			if not is_hero:
+				if breaks_this_fight == 0:
+					stability_start = stability
+				breaks_this_fight += 1
 			# BATCH KJ — a Break ends a guard (the designer's pick: Breaking the guard is how it is played around).
 			if has_status("guarding"):
 				remove_status("guarding", "a Break")
@@ -5814,10 +5828,20 @@ func revive(pct: float) -> void:
 # turn and this line empties it. Held under `stability`, as Ironclad holds it, so the body stands un-Broken until Break damage
 # lands: a meter left AT `stability` would be read as a Break by `take_hit` on a blow carrying none. A body nobody strikes recovers
 # its turn, so a board of Broken bodies still plays out.
+# BATCH LT — the meter's size after this fight's Breaks: its starting size, plus `BREAK_ESCALATION` of it for each Break.
+func break_escalated_size() -> int:
+	if breaks_this_fight <= 0 or stability_start <= 0:
+		return stability
+	return stability_start + int(round(stability_start * BREAK_ESCALATION * breaks_this_fight))
+
+
 func recover_from_break() -> void:
 	broken = false
 	broken_extra_turns = 0
 	pressure = 0
+	# BATCH LT — the escalated meter, from the starting size: 100, then 150, 200, 250 (`break_escalated_size`).
+	if breaks_this_fight > 0:
+		stability = break_escalated_size()
 	if mod_break_recovery < 1.0:
 		pressure = mini(int(round(stability * (1.0 - mod_break_recovery))), stability - 1)
 	modulate = Color.WHITE

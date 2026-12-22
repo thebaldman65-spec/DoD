@@ -38,7 +38,12 @@ const TRY := ["Hack and Slash", "Rampage", "Wildstrikes", "Gut Rip"]
 # The cards and runes LP's tables name (`Classes.MECHANIC_CARDS`, `Runes.MECHANIC_READ`) whose own words say no family word, so
 # they carry no red word: the designer's to word, never this batch's (rune text is the designer's; a card's words saying Bleed
 # would be the spelling-out the designer turned down).
-const NO_WORD := ["Call of the Wild", "Call the Wilds", "Summon Companion"]
+# BATCH LT, WIDENED: every row of the eight now, each read for a word of its OWN mechanics' families (a Multi-hit card's count is
+# drawn in its block, *×3*, not in its words). The list is the designer's to word, as LQ's three were (`docs/reports/LT.md`).
+const NO_WORD := ["Aimed Volley", "Arcane Barrage", "Arcane Explosion", "Bulwark of Fortitude", "Call of the Wild",
+	"Call the Wilds", "Consecrated Ground", "Dark Pact", "Drumfire", "Feigned Guard", "Magic Missiles", "Mana Shield",
+	"Razor Ice", "Retaliation", "Salve", "Spirit Bond", "Summon Companion", "Sweeping Strikes", "Triple Shot", "War Stomp",
+	"mirror_guard", "pyre_debt", "second_barb", "seeking_missiles"]
 # The functions that read a rune's, a core rune's or an ability's text and put it on a screen (the surface census,
 # `report/surfaces.md`), by the reader each calls — and the readers that are not a screen (a door the others go through).
 const READERS := {
@@ -82,6 +87,9 @@ var _g := Gate.new()
 var _run: Node = null
 var _player := {}
 var _tag := ""
+# BATCH LT — Burn and Break joined Bleed in `Keywords.FAMILIES`: a drawn keyword of ANY family opens with this, so the counts
+# below (every keyword a text shows is drawn) read every family; §1's forms still read Bleed's own red (`_tag`).
+const _ANY_TAG := "[b][color=#"
 var _bleed_cards: Array = []
 
 
@@ -181,12 +189,12 @@ func _rich_under(n: Node) -> Array:
 
 
 func _draws(r: RichTextLabel) -> bool:
-	return r != null and r.bbcode_enabled and String(r.text).contains(_tag)
+	return r != null and r.bbcode_enabled and String(r.text).contains(_ANY_TAG)
 
 
 # A rich label draws every keyword its words show, and only those: a tile cut short of the word has none to draw.
 func _whole(r: RichTextLabel) -> bool:
-	return r != null and r.bbcode_enabled and Keywords.found(r.get_parsed_text()).size() == String(r.text).count(_tag)
+	return r != null and r.bbcode_enabled and Keywords.found(r.get_parsed_text()).size() == String(r.text).count(_ANY_TAG)
 
 
 # ── §1 — THE DOOR ────────────────────────────────────────────────────────────
@@ -315,7 +323,7 @@ func _s2_corpus() -> void:
 			carriers += 1
 			if not _bleed_cards.has((ab as Ability).display_name):
 				_bleed_cards.append((ab as Ability).display_name)
-			if Keywords.bbcode(w).count(_tag) != n:
+			if Keywords.bbcode(w).count(_ANY_TAG) != n:
 				bad.append((ab as Ability).display_name)
 	var rcarriers := 0
 	for id in Runes._load():
@@ -325,23 +333,37 @@ func _s2_corpus() -> void:
 		if rn == 0:
 			continue
 		rcarriers += 1
-		if Keywords.bbcode(rw).count(_tag) != rn:
+		if Keywords.bbcode(rw).count(_ANY_TAG) != rn:
 			bad.append(String(id))
 	print("    CHECKED %d texts: %d card texts and %d runes say a family word (%d cards)" % [texts, carriers, rcarriers,
 		_bleed_cards.size()])
 	ok(carriers >= 12 and rcarriers >= 8 and bad.is_empty(), "§2: a text's keywords are not all drawn: %s" % [bad])
+	# BATCH LT, WIDENED — EVERY ROW OF THE EIGHT: a card or rune the tables name that says no word of ITS OWN mechanics'
+	# families (`Classes.card_mechanics`, `Runes.rune_mechanics`; Break left aside, everyone's) is on the designer's list.
 	var none: Array = []
 	for nm in Classes.MECHANIC_CARDS:
 		var ab2: Ability = Classes.pool_ability(String(nm))
 		var words := "" if ab2 == null else ab2.description + " " + ab2.perfect_text
-		if ab2 == null or Keywords.found(words).is_empty():
+		if ab2 == null or not _says_own(words, Classes.card_mechanics(String(nm))):
 			none.append(String(nm))
-	for rid in Runes.MECHANIC_READ:
-		if Keywords.found(Runes.shown_desc(Runes.build(String(rid)))).is_empty():
+	var rids: Array = Runes.MECHANIC_READ.keys()
+	for rid0 in Runes.RUNE_MECHANICS:
+		if not rids.has(rid0):
+			rids.append(rid0)
+	for rid in rids:
+		if not _says_own(Runes.shown_desc(Runes.build(String(rid))), Runes.rune_mechanics(String(rid))):
 			none.append(String(rid))
 	none.sort()
-	print("    the table's cards and runes that say no family word: %s" % [none])
-	ok(none == NO_WORD, "§2: the cards and runes LP's tables name with no red word are %s — the report names %s" % [none, NO_WORD])
+	print("    the tables' cards and runes that say no word of their own mechanics: %s" % [none])
+	ok(none == NO_WORD, "§2: the cards and runes the tables name with no word of their own are %s — the report names %s" % [none, NO_WORD])
+
+
+func _says_own(words: String, mechs: Array) -> bool:
+	var fams: Array = Keywords.found(words).map(func(x): return String(x[0]))
+	for m in mechs:
+		if String(m) != "break" and fams.has(String(m)):
+			return true
+	return mechs.all(func(m): return String(m) == "break") and fams.has("break")
 
 
 # ── §3 — THE PICKS SCREEN ────────────────────────────────────────────────────
