@@ -198,3 +198,57 @@ static func expand_escorts(run: Node, template: Dictionary) -> Array:
 		if filled is Dictionary:
 			out.append(filled)
 	return out
+
+
+# ══ THE RAID's HUNT (the designer's ruling on PR #22, 21 Dec) ═══════════════════════════════════════════════════════════
+#
+# A raided elite cannot be dodged: it comes for the heroes. Its fight is fought at the NEXT node they step onto, whichever
+# path they take, and replaces whatever stood there (a shop, the forge, an event, a fight, a mini-boss); the camp it left
+# (the scouted node) becomes an ordinary fight, composed for its column like any fight node. The raid's terms travel with
+# it: every node modifier laid on the camp, and the scout's pin, move to the node the fight is fought on. Stepping onto
+# the camp itself changes nothing. The mark is a key on the camp's map node, so it is saved with the map.
+const HUNT_KEY := "hunt"
+
+
+# The verb `elite_hunts`: marks the scouted elite ahead as hunting the heroes. False with no elite ahead.
+static func mark_hunt(run: Node) -> bool:
+	var node := _node(run, elite_ahead(run))
+	if node.is_empty():
+		return false
+	node[HUNT_KEY] = true
+	return true
+
+
+# Each step (`Run.advance`, before `FightMods.drop_passed`): a hunting elite meets the heroes on the node they stand on.
+static func hunt_step(run: Node) -> void:
+	var map: Array = run.get("map")
+	var s := int(run.get("slot_idx"))
+	var n := int(run.get("node_idx"))
+	if s < 0 or s >= map.size() or n < 0 or n >= (map[s] as Array).size():
+		return
+	for cs in map.size():
+		for cn in (map[cs] as Array).size():
+			var camp: Dictionary = map[cs][cn]
+			if not bool(camp.get(HUNT_KEY, false)):
+				continue
+			camp.erase(HUNT_KEY)
+			if cs == s and cn == n:
+				continue
+			var here: Dictionary = map[s][n]
+			here["type"] = NODE_TYPE
+			here["enemies"] = (camp.get("enemies", []) as Array).duplicate()
+			here["theme"] = String(camp.get("theme", "Warband"))
+			if camp.get("scout") is Dictionary:
+				var pin: Dictionary = (camp["scout"] as Dictionary).duplicate(true)
+				pin["slot"] = s
+				pin["node"] = n
+				here["scout"] = pin
+			camp.erase("scout")
+			camp["type"] = "fight"
+			camp["enemies"] = run.compose("fight", cs + 1)
+			camp["theme"] = String(run.get("last_theme"))
+			for fm in run.get("fight_mods"):
+				if String(fm.get("scope", "")) == "node" and int(fm.get("zone", -1)) == int(run.get("zone_idx")) \
+						and int(fm.get("slot", -1)) == cs and int(fm.get("node", -1)) == cn:
+					fm["slot"] = s
+					fm["node"] = n

@@ -16,7 +16,9 @@
 #       greys as done; a third lays the spotted Malice; a fourth greys; Thin the escort offers one choice per escort kind and
 #       keeps the chosen kind away; Back to the ridge only before the first sabotage; Leave lays nothing.
 #   §5  THE RAID: the elite purse, an item, a draft for every hero (the elite's door) and a rune pick, all now; the three
-#       modifiers on the elite's node.
+#       modifiers on the elite's node. THE HUNT (the designer's ruling on PR #22): the raided camp is marked; the next step,
+#       onto any other node, makes that node the elite fight (its warband, its pin, the three modifiers, which the fight
+#       there reads) and the camp an ordinary fight with a warband of its own; a step onto the camp itself changes nothing.
 #   §6  IN THE FIGHT: on the scouted node the opening order is the pinned one; a body declares its pinned move when it can
 #       pay for it and keeps its own when it cannot; the chosen escort kind stays away and the elite stays; the Raid's fight
 #       opens with Malice 25% full, the elite in front, and pays no purse and no elite spoils; a control fight on the same
@@ -400,6 +402,54 @@ func _s5_raid() -> void:
 	ok(_mod_kinds(at) == ["no_reward", "malice_start", "turn_order"], "§5: the Raid laid %s" % [_mod_kinds(at)])
 	var front: Dictionary = _mods_on(at)[2] if _mods_on(at).size() > 2 else {}
 	ok(front.get("place") == "front" and front.get("target") == "enemy:chief", "§5: the elite is not put at the front: %s" % [front])
+	_s5_hunt()
+
+
+# THE HUNT: the raided elite comes for the heroes at their next step, whichever path they take.
+func _s5_hunt() -> void:
+	# A step onto another node: from the run's start, any node of the first column but the camp.
+	_new_run()
+	var at := _set_warband(_run)
+	Events.session(_run, EV)
+	_take(_choice("ridge", "Raid the camp"))
+	var camp := _node_at(at)
+	ok(bool(camp.get(RidgeWatch.HUNT_KEY, false)), "§5: the raided camp is not marked as hunting the heroes")
+	var pinned: Dictionary = camp.get("scout", {})
+	var step := -1
+	for j in (_run.map[0] as Array).size():
+		if not (int(at["slot"]) == 0 and j == int(at["node"])):
+			step = j
+			break
+	ok(step >= 0, "§5: the first column holds no node but the camp, so the hunt went unchecked")
+	if step < 0:
+		return
+	_run.advance(step)
+	var here: Dictionary = _run.current_node()
+	ok(String(here.get("type", "")) == "elite" and Array(here.get("enemies", [])) == WARBAND,
+		"§5: the hunt did not meet the heroes at their next step: %s %s" % [here.get("type"), here.get("enemies")])
+	var pin: Dictionary = here.get("scout", {})
+	ok(not pinned.is_empty() and pin.get("order") == pinned.get("order") and int(pin.get("slot", -1)) == 0 \
+		and int(pin.get("node", -1)) == step, "§5: the scout's pin did not travel with the hunt: %s" % [pin])
+	ok(_mod_kinds({"slot": 0, "node": step}) == ["no_reward", "malice_start", "turn_order"] and _mod_kinds(at).is_empty(),
+		"§5: the raid's terms did not travel with the hunt: here %s, the camp %s" % [_mod_kinds({"slot": 0, "node": step}), _mod_kinds(at)])
+	_run.encounter = {"type": "elite", "enemies": WARBAND.duplicate(), "theme": "Warband"}
+	ok(FightMods.for_fight(_run).map(func(m): return String(m["mod"])) == ["no_reward", "malice_start", "turn_order"] \
+		and not RidgeWatch.pin_for_fight(_run).is_empty(), "§5: the fight at the next step does not read the raid's terms and pin")
+	ok(String(camp.get("type", "")) == "fight" and not Array(camp.get("enemies", [])).is_empty() and not camp.has("scout") \
+		and not camp.has(RidgeWatch.HUNT_KEY), "§5: the camp is not an ordinary fight once its elite left: %s" % [camp])
+	print("    the raided elite met the heroes at column 1, node %d; its camp (column %d) holds an ordinary fight: %s" % [
+		step + 1, int(at["slot"]) + 1, camp.get("enemies")])
+	# A step onto the camp itself: nothing moves.
+	_new_run()
+	at = _set_warband(_run)
+	Events.session(_run, EV)
+	_take(_choice("ridge", "Raid the camp"))
+	_run.slot_idx = int(at["slot"]) - 1
+	_run.advance(int(at["node"]))
+	camp = _node_at(at)
+	ok(String(camp.get("type", "")) == "elite" and Array(camp.get("enemies", [])) == WARBAND \
+		and not camp.has(RidgeWatch.HUNT_KEY) and _mod_kinds(at).size() == 3,
+		"§5: a step onto the camp itself moved the hunt: %s, terms %s" % [camp, _mod_kinds(at)])
 
 
 # ── §6 ───────────────────────────────────────────────────────────────────────
@@ -513,7 +563,7 @@ func _inside(c: Control) -> bool:
 func _s7_screen() -> void:
 	print("\n§7 — the screen")
 	var src := FileAccess.get_file_as_string("res://scripts/map_screen.gd")
-	ok(src.contains("summon.add_item(\"Ridge Watch\", 30)") and src.contains("_summon_event(RIDGE_WATCH_EVENT)"),
+	ok(src.contains("summon.add_item(\"Ridge Watch\", 41)") and src.contains("_summon_event(RIDGE_WATCH_EVENT)"),
 		"§7: the map's Test a node menu has no Ridge Watch")
 	_new_run()
 	_set_warband(_run)

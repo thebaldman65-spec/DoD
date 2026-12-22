@@ -13793,18 +13793,18 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ridge_watch.gd#364"
+   "g": "check_ridge_watch.gd#399"
   },
   {
    "s": "check_ridge_watch.gd",
    "fn": "_s7_screen",
    "h": "scripts/map_screen.gd",
-   "n": "summon.add_item(\"Ridge Watch\", 30)",
+   "n": "summon.add_item(\"Ridge Watch\", 41)",
    "p": "+",
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ridge_watch.gd#364"
+   "g": "check_ridge_watch.gd#399"
   },
   {
    "s": "test_batch_ah.gd",

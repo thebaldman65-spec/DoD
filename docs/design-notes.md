@@ -17,6 +17,12 @@ first move cancelled, Malice held, escort removed, hidden, Malice primed), so th
 modifier on the nearest elite ahead. Two things were missing and were added as small pieces of code: which escort stays
 away (the player's pick, one choice made per escort kind on the page) and a fight that pays no spoils (the Raid).
 
+**Why a raided elite comes for the heroes.** The map is a lattice, so a raided camp could be walked around: the heroes kept
+the spoils and never fought the angry elite. The designer ruled (21 Dec) that the elite hunts them instead. Its fight is
+fought at their next step, whatever lies there, and its camp is left holding an ordinary fight, so the map keeps a fight in
+that column. The raid's terms and the scout's pin move with it. The mark is a key on the camp's map node, so a quit and
+resume keeps it.
+
 **Why the Raid's spoils are the existing verbs.** The elite's spoils are its purse, an item, a draft for every hero and a
 rune cache. Each already had an event verb, so the Raid lists them; only the purse (paid through the battle's own door,
 `Run.award_gold`) and the Gravelight Lantern's extra item needed a field on an existing verb.

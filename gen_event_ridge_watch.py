@@ -4,7 +4,9 @@
 Usage: python3 gen_event_ridge_watch.py . (from the repo root). Writes the event, or replaces it in place; touches no other event.
 Every figure is the design's: each sabotage +3 Decay (Thin the escort +6); two sabotages safe, a third allowed and spotted
 (Malice 25% full); Steal the war-horn holds the elite's Malice spend for its first 3 turns; the Raid pays the elite fight's
-spoils now, and that fight starts with Malice 25% full, the elite at the front, and pays nothing.
+spoils now, and that fight starts with Malice 25% full, the elite at the front, and pays nothing. The raided elite comes
+for the heroes (the designer's ruling on PR #22): its fight is fought at their next step, whichever path they take
+(`elite_hunts`, scripts/ridge_watch.gd).
 Everything the event does to the fight is a fight modifier laid on the elite's node (scope "node", the nearest elite ahead).
 """
 import json, sys
@@ -69,6 +71,7 @@ def event():
         mod(mod="no_reward"),
         mod(mod="malice_start", amount=RAID_MALICE),
         mod(mod="turn_order", target="enemy:chief", place="front"),
+        {"effect": "elite_hunts"},
     ]
     steps = {
         "ridge": {
@@ -80,8 +83,9 @@ def event():
                  "outcome": "The heroes settle in to wait for the fires to die."},
                 {"label": "Raid the camp: the elite's spoils now, and a harder fight that pays nothing",
                  "effects": raid,
-                 "outcome": "The heroes empty the war chest while the warband is out. It will know who did it:\n"
-                            "the fight starts with its Malice %d%% full and the elite at the front of the turn order."
+                 "outcome": "The heroes empty the war chest while the warband is out. It will know who did it,\n"
+                            "and it comes for them: the fight finds them at their next step, whichever way they go,\n"
+                            "with its Malice %d%% full and the elite at the front of the turn order."
                             % round(RAID_MALICE * 100)},
                 {"label": "Leave them be", "outcome": "The heroes slip back down the far side of the ridge."},
             ],

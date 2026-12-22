@@ -137,6 +137,9 @@
 #   "{escort}" its name and "{escort_kind}" its id (`page_choices`). Condition: node_ahead {type, within} — a node of that
 #   type lies ahead on the path. Verb fields: gold {purse: node type} pays that fight's purse (`Run.award_gold`) ·
 #   random_item {relic_extra: hook} adds the relics' extra rolls · ability_draft {source} names the pick's door.
+#   Verb: elite_hunts {} — the Raid: the scouted elite comes for the heroes (the designer's ruling on PR #22). Its fight is
+#   fought at the next node they step onto, whichever path they take, and replaces what stood there; its camp becomes an
+#   ordinary fight (`RidgeWatch.mark_hunt`, then `RidgeWatch.hunt_step` from `Run.advance`).
 class_name Events
 
 # THE MINI-GAMES' glue (feat/minigames), reached by preload.
@@ -151,7 +154,7 @@ const DATA_PATH := "res://data/events.json"
 const VERBS := ["gold", "gold_pct", "heal_pct", "damage_pct", "mana_pct",
 	"max_hp_pct", "attack_pct", "item", "random_item",
 	"revive_pct", "relic_grant", "rune_grant", "ability_draft", "decay", "treat_wound",
-	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take"]
+	"counter", "counter_set", "flag", "unflag", "schedule", "fight", "fight_mod", "fight_mod_remove", "press_sequence", "duel", "rune_pick", "wound", "debt", "relic_take", "elite_hunts"]
 
 # The test events: their own file, so `ids()` — the draw, the chronicle's count and every gate that walks the authored
 # events — never holds one. `config` reads both files.
@@ -1032,6 +1035,10 @@ static func apply(run: Node, fx: Dictionary) -> String:
 				return "RUNE: nothing left to hand over — %s." % Runes.empty_offer_reason(looter, held_names, run.party_builds())
 			run.queue_rune_pick(looter, candidates)
 			return "RUNE: the %s may choose one of %d, on the map." % [run.nameplate(looter), candidates.size()]
+		"elite_hunts":
+			# RIDGE WATCH — the raided elite comes for the heroes at their next step (`RidgeWatch.mark_hunt`).
+			RidgeWatch.mark_hunt(run)
+			return ""
 		"debt":
 			# THE DEBT-TAKER — a loan: the debt opened and the loan's own effects applied (`Debts.take`).
 			return "\n".join(PackedStringArray(Debts.take(run, fx)))

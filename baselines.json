@@ -3307,8 +3307,8 @@
   "check_ridge_watch": {
    "kind": "gate",
    "checks": [
-    107,
-    107
+    115,
+    115
    ],
    "checks_obs": 1,
    "fails": [
@@ -3321,7 +3321,7 @@
     0
    ],
    "throws_obs": 1,
-   "note": "**feat/event-ridge-watch: 107.** Ridge Watch (Event 3): §1 the data is the design's (five sabotages, their Decay and their modifiers on the elite's node, the third spotted, at most three, the Raid's spoils and fight); §2 it appears only with an elite ahead; §3 the scout pins the elite's opening once; §4 the sabotages through the screen's doors, Thin the escort's pick; §5 the Raid pays the elite's spoils now; §6 in the fight: the pinned order and move, the escort kept away, the raided fight paying nothing against a control; §7 the screen inside the 1536 x 864 frame; §8 the bot; §9 the player's files."
+   "note": "**The designer's ruling on the raided-elite dodge (21 Dec): 107 → 115.** §5 reads the hunt: the camp marked, the next step's node made the elite fight (warband, pin, the raid's three terms, read by the fight there), the camp an ordinary fight, and a step onto the camp itself moving nothing. Control: with the step's hook removed the same gate reads 115 / 6.  |  **feat/event-ridge-watch: 107.** Ridge Watch (Event 3): §1 the data is the design's (five sabotages, their Decay and their modifiers on the elite's node, the third spotted, at most three, the Raid's spoils and fight); §2 it appears only with an elite ahead; §3 the scout pins the elite's opening once; §4 the sabotages through the screen's doors, Thin the escort's pick; §5 the Raid pays the elite's spoils now; §6 in the fight: the pinned order and move, the escort kept away, the raided fight paying nothing against a control; §7 the screen inside the 1536 x 864 frame; §8 the bot; §9 the player's files."
   }
  }
 }

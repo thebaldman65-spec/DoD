@@ -819,6 +819,9 @@ func _node_tooltip(node: Dictionary, s: int, reachable_still: bool) -> String:
 	if ty == "elite":
 		head += " — ELITE"
 		bargain = "\n\nA bargain is offered before this fight."
+		# RIDGE WATCH — a raided camp's warband hunts the heroes (`RidgeWatch.hunt_step`): it meets them at their next step.
+		if bool(node.get(RidgeWatch.HUNT_KEY, false)):
+			bargain += "\n\nThe heroes raided this camp. Its warband is hunting them,\nand meets them wherever they step next."
 	# BATCH HK §1 — a normal fight won drops a rune, and the node says so. HR §1 —
 	# for the hero whose class it is, or the bag for a crest rune.
 	elif ty == "fight":

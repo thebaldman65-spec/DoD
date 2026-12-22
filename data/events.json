@@ -6758,9 +6758,10 @@
                                 "mod": "turn_order",
                                 "target": "enemy:chief",
                                 "place": "front"
-                            }
+                            },
+                            {"effect": "elite_hunts"}
                         ],
-                        "outcome": "The heroes empty the war chest while the warband is out. It will know who did it:\nthe fight starts with its Malice 25% full and the elite at the front of the turn order."
+                        "outcome": "The heroes empty the war chest while the warband is out. It will know who did it,\nand it comes for them: the fight finds them at their next step, whichever way they go,\nwith its Malice 25% full and the elite at the front of the turn order."
                     },
                     {"label": "Leave them be", "outcome": "The heroes slip back down the far side of the ridge."}
                 ]
