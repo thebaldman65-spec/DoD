@@ -386,6 +386,9 @@ Broken target (it still loses 30% armor and its turn).
 
   The four, rerun in a lane with `check_ed`, `check_ea`, `check_gw`, `check_ek` and `check_parse`, are green. Every other target
   matched its baseline. The repairs touched only those four gates and one baseline row, so no second full run was taken.
+- **Rebased once more** onto `class-merge` at `9b969e9`, after the Stranger walk-on fix (PR #25), which touched no file LT
+  reads. Only the docs conflicted (stamp, changelog and design-notes entries, kept on both sides). Quick tier: 367 checks, 0
+  failures.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -482,13 +485,14 @@ gate owns; `check_lt` §2 asks the Burn half.
 ## WHAT THE NEXT DECISION RECORD OWES
 
 1. **The lane, declared** — a code branch with the designer's verification: the quick tier during the work, one full run in
-   three lanes at the end, on the tree rebased onto `class-merge` after party picks (PR #19) and the Oath-Stone (PR #16); one new
+   three lanes at the end, on the tree rebased onto `class-merge` after party picks (PR #19), the Oath-Stone (PR #16) and the
+   Stranger walk-on fix (PR #25); one new
    gate, `check_lt`; four older gates repaired after the full run (§14).
 2. **What was decided, and what is out of scope** — `design/draft-and-builds.md` §4 (the eight, decided 21 Dec), built as
    machinery (§1–§13). **Out of scope at LT**: every new card, rune, core and conjunction for any of the eight (content, with
    the designer, one at a time — §10 lists where each class is short), every figure, hybrid titles (`RULED, NOT BUILT`), and
    the rest of `design/draft-and-builds.md`.
 3. **What this was written from** — the designer's two briefs in the session of 21 Dec and `design/draft-and-builds.md` §4;
-   `origin/class-merge` at `821a32a`, then `feat/party-picks` at `e2698f7`, then `class-merge` at `d57e5d8`.
+   `origin/class-merge` at `821a32a`, then `feat/party-picks` at `e2698f7`, then `class-merge` at `d57e5d8` and `9b969e9`.
 4. **The open questions** — LT's NEEDS A RULING items 1–6 and 8–15; the gaps of §10 as content; the playtest note (count Breaks
    a fight, and whether an enemy is Broken twice before it acts).
