@@ -499,10 +499,12 @@ func _section_events() -> void:
 			pages.append(cfg)
 		for page in pages:
 			for choice in page.get("choices", []):
-				if not choice.get("effects", []).is_empty():
+				# THE STRANGER'S THREAD (fix/stranger-walk-on) — a choice marked `walk_away` is the decline though it marks the
+				# run (the Meeting's Walk on ends the thread): it converts nothing.
+				if not choice.get("effects", []).is_empty() and not bool(choice.get("walk_away", false)):
 					conversions += 4 if bool(choice.get("each_hero", false)) else 1
 		for choice in opening.get("choices", []):
-			if choice.get("effects", []).is_empty() and String(choice.get("next", "")) == "":
+			if (choice.get("effects", []).is_empty() or bool(choice.get("walk_away", false))) and String(choice.get("next", "")) == "":
 				# A free option with no requirement: that is the decline.
 				decline = decline or not choice.has("requires")
 		# THE ASH MARKET (feat/event-ash-market) — a market's conversions are its lots, each gold for goods at a sealed bid;
