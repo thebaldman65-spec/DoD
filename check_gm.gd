@@ -372,9 +372,13 @@ func _s2_bound_cards() -> void:
 	# exception is reported, not built", and GS §1 built it: the card is drafted
 	# now, the offer gates it on no engine because the door above opens without
 	# one, and (b) casts it drafted beside an earned Call the Wilds.
+	# feat/shared-mechanics (LU): Kill Command builds Multi-hit, outside the Hunter's access, so no Hunter is offered it — with
+	# an engine or without. The exception GS built stands at the engine door (no `ENGINE_READ` row); the access door is the
+	# one that withholds it now, and says why (`Classes.out_of_access`).
 	ok(Classes.engine_read("Kill Command") == ""
-			and Classes.offerable(["Kill Command"], []) == ["Kill Command"],
-		"§2: ...and Kill Command is not a row of `ENGINE_READ`: a Hunter holding no engine is offered it — the exception is built, not reported")
+			and Classes.offerable(["Kill Command"], []).is_empty()
+			and Classes.out_of_access("hunter", Classes.card_mechanics("Kill Command")) == ["multihit"],
+		"§2: ...and Kill Command is not a row of `ENGINE_READ`, and only the access door (Multi-hit, outside the Hunter's) withholds it")
 	await _clear(s2)
 
 	# (d) THE SLOT A BOUND CARD LEFT STAYS COUNTED — no magnitude moved.

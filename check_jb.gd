@@ -465,6 +465,9 @@ func _s2c_fractured() -> void:
 			bad.append("%s did not Break" % body.unit_name)
 			continue
 		body.recover_from_break()
+		# feat/shared-mechanics (LU): an enemy's meter grows by half its starting size at each recovery (`BREAK_ESCALATION`),
+		# so what Fractured leaves is read against the meter the recovery leaves, a hero's unchanged.
+		want_meter = mini(int(round(int(body.stability) * (1.0 - float(share)))), int(body.stability) - 1)
 		if body.broken or body.pressure != want_meter:
 			bad.append("%s stands broken=%s at %d, want %d" % [body.unit_name, str(body.broken), body.pressure, want_meter])
 		if body.pressure <= 0:

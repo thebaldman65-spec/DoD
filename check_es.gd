@@ -431,6 +431,12 @@ func _s2_scope_is_the_axis() -> void:
 						String((Runes.ENGINE_READ.get(String(id4), {}) as Dictionary).get("why", "")) != ""
 						or Runes.COMPANION_READ.has(String(id4))):
 					continue
+				# feat/shared-mechanics (LU) — AND A RUNE OUTSIDE ITS CLASS's ACCESS IS WITHHELD FOR A REASON WRITTEN DOWN:
+				# `Classes.CLASS_ACCESS` (the design's table) against the mechanics the rune builds or feeds
+				# (`Runes.rune_mechanics`), asked by `Runes.access_ok` inside `eligible_ids`.
+				if not Runes.access_ok(String(id4), String(ckey3)) \
+						and not Classes.out_of_access(String(ckey3), Runes.rune_mechanics(String(id4))).is_empty():
+					continue
 				if not ids3.has(String(id4)) and not Runes.is_retired(String(id4)):
 					silent.append("%s/%s" % [spec3, id4])
 	ok(silent.is_empty(),

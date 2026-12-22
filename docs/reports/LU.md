@@ -225,7 +225,15 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
 - **Baselines moved, traced**: `check_gv` 1083 → 1088 (HEAD's copy 1083 / 0); `check_gp` 337 → 402 (HEAD reads 402 / 0 on its
   own tree: not LU's movement, FOUND 10); `test_runes` 7984 → 7957 (nine grants fewer, printed per lineage in HEAD's copy and
   LU's); `check_parse` 345 → 346; `check_lu` new at 238.
-- **The full run, three lanes**: recorded in the pull request once it has run on this commit.
+- **The full run, three lanes** (on `e48c2c6`, 17:47–18:18): 236 targets, 11 red. **Six were LU's**, each repaired and
+  re-read green by name: `check_es` §2 (a rune outside access is withheld for a written reason), `check_gm` §2 and `check_gs`
+  §2 (Kill Command and Tripwire are withheld from the Hunter by access), `check_hc` §5 (the pet triple's Spirit Bond, Renewal),
+  `check_jb` §2c (Fractured's leftover is read against the meter the recovery leaves, which escalation grows), `check_fh`
+  (access re-rolled its seeded road onto the Forge-Bell, whose stop button it never took — check_gp's and check_gv's did since
+  9334834 — and onto an event choice that leaves the page). **Five are not LU's** — HEAD's copies on HEAD's tree read the same:
+  `check_gx` (LT's Long Fuse, FOUND 11, repaired), and `check_ridge_watch` §7, `check_event_oath_stone` §6 and
+  `check_forge_bell` §5 (the debug menu's ids and the save version on local party picks' merge of the seven events, FOUND 12,
+  left to the merge chain). Rows moved on HEAD controls: `check_gx` 1461 → 1432, `check_fight_mods` 123 → 124.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -264,6 +272,12 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
 9. **`check_hf` §0 was red on LT's tree**: LT took Long Fuse off the engine rows and left `check_hf`'s list of ruled rows
    naming it (HEAD's copy reads 342 / 1 on HEAD's tree). Repaired here.
 10. **`check_gp`'s row was stale on party picks' tree**: recorded 337, HEAD reads 402 / 0. Moved here on that control.
+11. **`check_gx` §1 was red on LT's tree** (HEAD 1432 / 2): Long Fuse left the engine table and its literals did not move.
+    Repaired; and `check_fight_mods`' row was stale (HEAD 124 / 0).
+12. **Three event gates are red on local party picks' tree, not LU's**: `check_ridge_watch` §7 (no Ridge Watch in *Test a
+    node*), `check_event_oath_stone` §6 (the save version is not 22), `check_forge_bell` §5 (debug item 30 is not the
+    Forge-Bell). HEAD's copies read the same reds on HEAD's tree: the debug ids and save versions the merge chain sets as each
+    event lands. Left to the chain; this branch is rebased onto class-merge once party picks merges, and re-run then.
 
 ## NEEDS A RULING — LU's OWN CALLS
 
