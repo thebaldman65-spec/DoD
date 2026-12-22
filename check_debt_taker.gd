@@ -454,7 +454,7 @@ func _button(n: Node, text: String) -> Button:
 
 func _s8_save() -> void:
 	print("\n§8 — the save")
-	ok(int(_run.SAVE_VERSION) == 21, "§8: the save version is %d, not 21" % int(_run.SAVE_VERSION))
+	ok(int(_run.SAVE_VERSION) >= 21, "§8: the save version is %d, below 21 (the debts ride v21 on)" % int(_run.SAVE_VERSION))
 	_new_run()
 	_take(_choice("The Cleric", "strength"))
 	_debt("Gold", 4)
