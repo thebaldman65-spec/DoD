@@ -443,7 +443,11 @@ func _s5_the_boss_offer() -> void:
 	var h := {"key": "hunter", "spec": "beastmaster", "runes": [], "bm_abilities": [],
 		"engines": [_eng("pack"), _eng("lethal_aim", false)], "awakened": true,
 		"bm_candidates": [PET_TRIPLE.duplicate()], "bm_picks_owed": 1}
-	ok(_run.ability_choice(h) == PET_TRIPLE,
+	# BATCH LT — THE ANSWER IS THE TRIPLE LESS WHAT ACCESS CLOSES TO THE HUNTER (Spirit
+	# Bond is Renewal, closed to him): a stored triple is answered through the offer's door.
+	var pet_open: Array = PET_TRIPLE.filter(func(n): return Classes.offer_ok_for_class("hunter", String(n)))
+	ok(pet_open.size() == 2, "§5: access closes %d of the pet triple to the Hunter — LT closed Spirit Bond alone" % (PET_TRIPLE.size() - pet_open.size()))
+	ok(_run.ability_choice(h) == pet_open,
 		"§5: with the pet present the stored triple answers %s" % [_run.ability_choice(h)])
 	(h["engines"][1] as Dictionary)["equipped"] = true
 	ok((_run.ability_choice(h) as Array).is_empty() and _run.ability_choice_withheld(h) == PET_TRIPLE,
@@ -452,7 +456,7 @@ func _s5_the_boss_offer() -> void:
 	ok((h["bm_candidates"] as Array)[0] == PET_TRIPLE,
 		"§5: ...and the stored triple was changed (%s)" % [(h["bm_candidates"] as Array)[0]])
 	(h["engines"][1] as Dictionary)["equipped"] = false
-	ok(_run.ability_choice(h) == PET_TRIPLE,
+	ok(_run.ability_choice(h) == pet_open,
 		"§5: Lethal Aim out of the slots again, the three are not handed back (%s)" % [_run.ability_choice(h)])
 
 

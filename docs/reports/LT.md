@@ -365,8 +365,27 @@ Broken target (it still loses 30% armor and its turn).
   recounted exactly. It found four wrong claims, all corrected: master.html's three remaining Broken-crit lines, the
   Hunter's lost-card count, the summary's *any feeder rune is labelled* (only `MECHANIC_READ`'s five are), and *the Peddler
   offers cards* (it sells runes).
-- **Not yet run**: the full run in three lanes. It runs on the final tree, after party picks merges and this branch is
-  rebased onto `class-merge`.
+- **The rebase onto `class-merge`** (after party picks, PR #19, and the Oath-Stone, PR #16; base `d57e5d8`): LT's three
+  commits were squashed into one and replayed. The game code merged with no conflict. The conflicts were the docs (stamp, state
+  line, changelog and design-notes entries, each kept on both sides, LT's newest), `run_battery.sh`'s gate list, `baselines.json`
+  (`check_parse` 344 → 345, `check_lt.gd` itself) and the pin manifest (rebuilt). The quick tier on the rebased tree found one red,
+  `test_batch_bx` §4b: master.html's new line said *nobody in the party*, and that word is retired from player text. It now
+  says *no hero*.
+- **The full run in three lanes** on the rebased tree (235 targets, 31 min, shared with another session's battery): four
+  gates red, each a reader of what the widening changed, and each repaired to the access rule or the escalation:
+  - `check_es` §2: the Mage's three Seared Veins and the Cleric's three Red Sacrament were *in scope, not offered, and say
+    nothing about why*. A rune closed by access is withheld for a written reason, as a retired one is.
+  - `check_gs` §2: *a Hunter holding no engine is not offered Tripwire*. Tripwire is Retaliation, closed to him, so the door is
+    held to offer it to nobody.
+  - `check_hc` §5: the Beastmaster's stored pet triple (Bestial Wrath, Spirit Bond, Primal Surge) is answered through the offer's
+    door, which now drops Spirit Bond (Renewal). The answer is read against the triple minus it. A new check says access closes
+    exactly that one card: **83 → 84**.
+  - `check_jb` §2c: Fractured beside escalation. An enemy Broken once stands up to a 150 meter, and Fractured leaves it one
+    short of that (149), not of the old 100. The gate read its want before the recovery; it now reads the meter the body
+    stands up to (NEEDS A RULING 15).
+
+  The four, rerun in a lane with `check_ed`, `check_ea`, `check_gw`, `check_ek` and `check_parse`, are green. Every other target
+  matched its baseline. The repairs touched only those four gates and one baseline row, so no second full run was taken.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -450,6 +469,10 @@ Broken target (it still loses 30% armor and its turn).
    Veins counts as feeding Bleed too, which closes it to the Mage.
 14. **What counts as building Crit**: a card's own crit chance or a forced crit (Pommel Strike, Ice Lance on a Frozen body, Hold
    Breath). A Perfect press's crit and talents are class tools. Pack's Aguila (+10% party crit) is not recorded.
+15. **Fractured beside escalation**: an enemy under Fractured (*its meter does not empty; any Break damage Breaks it again*)
+   stands up from its first Break to the escalated meter (150) at 149, one short of it, so the card's words still hold. The
+   alternative is to keep its old 99 against the bigger meter, which needs 51 more Break and contradicts the card's text.
+   Reversing it is a line in `recover_from_break`.
 
 ## THE CHECKS THIS REPORT NAMES FOR RETIREMENT
 
@@ -459,12 +482,13 @@ gate owns; `check_lt` §2 asks the Burn half.
 ## WHAT THE NEXT DECISION RECORD OWES
 
 1. **The lane, declared** — a code branch with the designer's verification: the quick tier during the work, one full run in
-   three lanes at the end, on the tree rebased onto `class-merge` after party picks merges; one new gate, `check_lt`.
+   three lanes at the end, on the tree rebased onto `class-merge` after party picks (PR #19) and the Oath-Stone (PR #16); one new
+   gate, `check_lt`; four older gates repaired after the full run (§14).
 2. **What was decided, and what is out of scope** — `design/draft-and-builds.md` §4 (the eight, decided 21 Dec), built as
    machinery (§1–§13). **Out of scope at LT**: every new card, rune, core and conjunction for any of the eight (content, with
    the designer, one at a time — §10 lists where each class is short), every figure, hybrid titles (`RULED, NOT BUILT`), and
    the rest of `design/draft-and-builds.md`.
 3. **What this was written from** — the designer's two briefs in the session of 21 Dec and `design/draft-and-builds.md` §4;
-   `origin/class-merge` at `821a32a`, then `feat/party-picks` at `e2698f7`.
-4. **The open questions** — LT's NEEDS A RULING items 1–6 and 8–14; the gaps of §10 as content; the playtest note (count Breaks
+   `origin/class-merge` at `821a32a`, then `feat/party-picks` at `e2698f7`, then `class-merge` at `d57e5d8`.
+4. **The open questions** — LT's NEEDS A RULING items 1–6 and 8–15; the gaps of §10 as content; the playtest note (count Breaks
    a fight, and whether an enemy is Broken twice before it acts).

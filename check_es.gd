@@ -431,6 +431,11 @@ func _s2_scope_is_the_axis() -> void:
 						String((Runes.ENGINE_READ.get(String(id4), {}) as Dictionary).get("why", "")) != ""
 						or Runes.COMPANION_READ.has(String(id4))):
 					continue
+				# BATCH LT — A RUNE OF A MECHANIC CLOSED TO THE CLASS is withheld by
+				# the access grid (`Classes.MECHANIC_ACCESS`, `Runes.RUNE_MECHANICS`),
+				# a reason written down; it is not silence.
+				if not Runes.offer_ok_for_class(String(ckey3), String(id4)):
+					continue
 				if not ids3.has(String(id4)) and not Runes.is_retired(String(id4)):
 					silent.append("%s/%s" % [spec3, id4])
 	ok(silent.is_empty(),

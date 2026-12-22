@@ -458,13 +458,16 @@ func _s2c_fractured() -> void:
 		scene.call("_stamp_modifier", u, "fractured")
 		var body := u as BattleUnit
 		var top := int(body.stability)
-		var want_meter := mini(int(round(top * (1.0 - float(share)))), top - 1)
 		# Twice the meter: a body's Constitution takes a share off whatever lands.
 		body.take_hit(0, top * 2)
 		if not body.broken:
 			bad.append("%s did not Break" % body.unit_name)
 			continue
 		body.recover_from_break()
+		# BATCH LT — THE SHARE IS OF THE METER THE BODY STANDS UP TO: an enemy's grows after a Break
+		# (Break escalation, 100 then 150), so the want is read after the recovery, not before.
+		var size_now := int(body.stability)
+		var want_meter := mini(int(round(size_now * (1.0 - float(share)))), size_now - 1)
 		if body.broken or body.pressure != want_meter:
 			bad.append("%s stands broken=%s at %d, want %d" % [body.unit_name, str(body.broken), body.pressure, want_meter])
 		if body.pressure <= 0:
