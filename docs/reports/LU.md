@@ -238,6 +238,9 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
   The full run in three lanes on `8093898` (21:27–21:57): 236 targets, one red — `check_hk` §7, whose road, re-rolled by access
   onto the Forge-Bell, had no stop button (FOUND 13, repaired: 132 / 0). The three event gates and `check_fh` read green on
   class-merge's tree. `check_gp` 401 → 402 (class-merge's tree read 401 / 0 on its own full run; the re-rolled road).
+- **Rebased again onto `9b969e9`** (PR #25, walking on ends the Stranger's Thread, merged meanwhile; only documents conflicted):
+  the quick tier green, and the road gates and #25's own read by name — `check_gp` 402, `check_hk` 132, `check_fh` 169,
+  `check_gv` 1088, `check_event_stranger` 144, `check_gx`, `check_fight_mods` — all with no failure.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
