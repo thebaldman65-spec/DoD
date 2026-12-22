@@ -558,7 +558,12 @@ func _s2_the_engine_gate() -> void:
 		reach.append("%s %d of %d" % [cls, bare.size(), pool.size()])
 		for card in pool:
 			var eng := Classes.engine_read(String(card))
-			if eng == "":
+			# feat/shared-mechanics (LU): a card whose mechanic lies outside its class's access is offered to nobody of the
+			# class, engine or none (`Classes.access_ok` in `offerable`) — asserted withheld, and the door says why.
+			if not Classes.access_ok(String(card)):
+				ok(not bare.has(String(card)),
+					"§2b: %s lies outside the %s's access (%s) and is offered to one holding no engine" % [card, cls, Classes.out_of_access(cls, Classes.card_mechanics(String(card)))])
+			elif eng == "":
 				ok(bare.has(String(card)),
 					"§2b: %s reads no engine and is not offered to a %s holding none" % [card, cls])
 			else:

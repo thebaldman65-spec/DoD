@@ -334,13 +334,19 @@ func _s2_corpus() -> void:
 		_bleed_cards.size()])
 	ok(carriers >= 12 and rcarriers >= 8 and bad.is_empty(), "§2: a text's keywords are not all drawn: %s" % [bad])
 	var none: Array = []
+	# LP's tables are Bleed's rows: feat/shared-mechanics put seven more mechanics in the same tables, so the walk reads the
+	# rows that build or feed Bleed, and asks for Bleed's own (red) word.
 	for nm in Classes.MECHANIC_CARDS:
+		if not Classes.card_mechanics(String(nm)).has("bleed"):
+			continue
 		var ab2: Ability = Classes.pool_ability(String(nm))
 		var words := "" if ab2 == null else ab2.description + " " + ab2.perfect_text
-		if ab2 == null or Keywords.found(words).is_empty():
+		if ab2 == null or not Keywords.found(words).any(func(f): return String(f[0]) == "bleed"):
 			none.append(String(nm))
 	for rid in Runes.MECHANIC_READ:
-		if Keywords.found(Runes.shown_desc(Runes.build(String(rid)))).is_empty():
+		if Runes.mechanic_read(String(rid)) != "bleed":
+			continue
+		if not Keywords.found(Runes.shown_desc(Runes.build(String(rid)))).any(func(f): return String(f[0]) == "bleed"):
 			none.append(String(rid))
 	none.sort()
 	print("    the table's cards and runes that say no family word: %s" % [none])

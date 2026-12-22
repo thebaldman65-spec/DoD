@@ -4,6 +4,22 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The eight shared mechanics, class access, Break escalation (Batch LU) — 2026-12-21
+
+**Why the builders are measured, not listed.** The brief said Crit and Multi-hit are read from what the abilities do, and the
+same holds for every mechanic: a list written by reading descriptions drifts from the code. `check_lu` casts the corpus and
+holds each table to what the casts did (or, for Crit, to the names the crit block reads, since no figure carries it).
+
+**Why access sits inside `offerable` and `eligible_ids`.** Every card offer and every rune roll already goes through those two
+doors (FD's rule), so one line each covers the draft, the boss pick, the heroes' pick, caches, the Peddler and events; the
+heroes' pick re-asks at the answer because its offer is stored.
+
+**Why a kit card is not withheld.** Access governs offers; a kit is the class's own, never offered. Pommel Strike's Crit is a
+content question for the designer, not a door's.
+
+**Why heroes' meters do not escalate.** The ruling names *the same enemy*; a hero is Broken by the warband, and growing his
+meter would turn a punishment for the player into a shield.
+
 ## Burn and Break shared (Batch LT) — 2026-12-21
 
 **Why Burn's builders are the conjunction census.** Burn is already a conjunction half, so `check_kv` §2 casts every card in

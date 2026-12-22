@@ -2999,10 +2999,9 @@ func _ghost_hit(hunter: BattleUnit, kind: String, victim: BattleUnit,
 			* hunter.kinds_summoned.size()
 	# BATCH EW: named so the roll and the surplus read ONE value. A bodiless
 	# blow carries the hunter's own crit chance and NOT the party boon, so this
-	# total is three terms and reaches 1.0 nowhere in the live tree (EW §0) —
+	# total is two terms since feat/shared-mechanics (a Broken target's 25% is gone) and reaches 1.0 nowhere (EW §0) —
 	# the call is here so the rule holds if a later term changes that.
-	var gh_chance := CRIT_CHANCE + hunter.crit_bonus \
-		+ (0.25 if victim.broken else 0.0)
+	var gh_chance := CRIT_CHANCE + hunter.crit_bonus
 	var is_crit := randf() < gh_chance
 	if is_crit:
 		raw *= 1.5 + _crit_excess_mult(gh_chance)
@@ -3184,8 +3183,8 @@ func _companion_hit(comp: BattleUnit, victim: BattleUnit, dmg: float, pr: int,
 	var raw := (dmg + comp.companion_power) * randf_range(_volley_floor(comp.pack_master, victim), 1.1)
 	# BATCH EW: named so the roll and the surplus read ONE value. The companion
 	# inherits `crit_bonus` from its hunter (`_spawn_companion`) and wears none of
-	# the strike loop's other terms, so this total is three terms as well.
-	var ch_chance := CRIT_CHANCE + comp.crit_bonus + (0.25 if victim.broken else 0.0)
+	# the strike loop's other terms, so this total is two terms as well (feat/shared-mechanics took the Broken 25%).
+	var ch_chance := CRIT_CHANCE + comp.crit_bonus
 	var is_crit := randf() < ch_chance
 	if is_crit:
 		raw *= 1.5 + _crit_excess_mult(ch_chance)

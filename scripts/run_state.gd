@@ -4501,9 +4501,14 @@ func party_pick_choice(serial: int) -> Array:
 		if entry.has("name"):
 			if owned_ability_names(m).has(String(entry["name"])):
 				continue
+			# feat/shared-mechanics — the access gate at the answer as at the roll (FD §1): a pick an older build rolled is re-asked.
+			if not Classes.access_ok(String(entry["name"])):
+				continue
 		else:
 			var rune: Dictionary = entry.get("rune", {})
 			if rune.is_empty() or Runes.is_retired(String(rune.get("id", ""))):
+				continue
+			if not Runes.access_ok(String(rune.get("id", "")), String(m.get("key", ""))):
 				continue
 			var nm := String(rune.get("name", ""))
 			if Runes.owned_names(m, held_names).has(nm):

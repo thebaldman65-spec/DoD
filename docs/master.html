@@ -932,7 +932,7 @@ positive one, as the game's debuff list names them; a hero's plate frames each, 
 lays on him that the list does not name and no cleanse lifts &mdash; is framed red as a debuff is and named apart. The talent that counts debuffs (the tree's Iron Will)
 uses this classification &mdash; and <b>Broken</b>, the Break meter's state rather than an affliction
 anyone lays, is not one of the debuffs it counts, as it is not one any breadth count reads.</li>
-<li><b>Crit:</b> 10% base + 25% vs Broken targets + 1% per Arcanist Resonance stack + talent/spec
+<li><b>Crit:</b> 10% base + 1% per Arcanist Resonance stack + talent/spec
 bonuses (+10% with Aguila summoned, scaled by its Loyalty tier; +5% for every attack a Sharpshooter
 has landed without a critical since his last one, below). Guaranteed: Ice Lance vs Frozen;
 a perfect Execute. Resonance builds
@@ -1003,10 +1003,10 @@ amounts. Resistance comes from <b>Constitution</b>: incoming BD is scaled by
 85-Constitution mage takes ~18% more). Constitution is the class's (see §5),
 raised by relics. When the meter fills, the unit
 <b>BREAKS</b>: it loses its next
-turn, armor ×0.7, +25% crit chance against it, and enemies actively exploit Broken heroes with
+turn, armor ×0.7, no Block or parry, and enemies actively exploit Broken heroes with
 their hardest affordable attack that is not cooling. <b>Bosses cannot be Stunned unless Broken</b> (stuns fizzle
 with an IMMUNE flag). Breaking triggers hitstop, a purple fracture flash, and a camera punch.
-After the lost turn, the Break meter resets to 0. Ward halves incoming BD; the talent tree's
+After the lost turn, the Break meter resets to 0. <b>Escalation:</b> each time the same enemy Breaks in a fight, its meter grows by 50% of its starting size (100, then 150, then 200), shown on its bar; a hero's does not. Ward halves incoming BD; the talent tree's
 We Do Not Break node cuts it 20% for every hero; Bulwark of Fortitude negates it entirely. An enemy whose declared move
 overheats it &mdash; the Ash-Wrought Tyrant's Verdict &mdash; is <b>Overheated</b> until that move's turn and takes 50% more Break damage.</p>
 <h3>4.5 Bleed &amp; damage over time</h3>
@@ -1028,11 +1028,15 @@ conjunction, and a hero's bleedout lays none.</li>
 <li><b>Keywords: the tip is the word, not a sentence.</b> Some words in ability and rune text are <b>keywords</b>,
 drawn bold in their family's colour wherever a card's or a rune's own text is shown: the picks screen's tiles and its detail
 box, the hero window's tiles and hovers, the bench step, the map's rune slot, crest door and swap chooser, the Peddler, the kit
-preview, the Blacksmith, the class choice, the hero sheet, the fight's ability box and an engine chip's hover. <b>Three families</b>: <b>Bleed</b> &mdash; the word, its
+preview, the Blacksmith, the class choice, the hero sheet, the fight's ability box and an engine chip's hover. <b>Nine families</b>, one for each shared mechanic and Break: <b>Bleed</b> &mdash; the word, its
 forms (bleeds, bleeding, bleedout, bled) and Blood Loss &mdash; in <b>red</b>, the colour Bleed's meter floats in; <b>Burn</b>
 &mdash; the word and burns, burning, burned &mdash; in <b>orange</b>, the Burn chip's colour; and <b>Break</b> &mdash; the word,
 Broken, Breaking and the Breaker mark &mdash; in <b>violet</b>, the Broken chip's colour (not <i>breaks</i>, which in most cards
-is a shield or a hold breaking). Phoenix Rebirth's <i>Burn the Mage's own life</i> is drawn orange too. A card that builds Bleed and a rune that feeds on it carry the same red word, and no card or tile names who
+is a shield or a hold breaking). Phoenix Rebirth's <i>Burn the Mage's own life</i> is drawn orange too. <b>Poison</b> (poisoned, poisoning) in the Poison chip's <b>green</b>; <b>Crit</b> (crits, critical, critically) in <b>gold</b>;
+<b>Multi-hit</b> &mdash; the word, a count of strikes, bolts, arrows, shots or blows (<i>Three brutal strikes</i>, <i>6-8 bolts</i>) and
+<i>strikes twice</i> &mdash; in <b>pink</b>; <b>Retaliation</b> (retaliate, reflects) in <b>copper</b>; <b>Ward</b> (ward, barrier,
+absorb, Divine Shield, shield charge) in the Barrier chip's <b>blue</b>; and <b>Renewal</b> (regenerate) in <b>mint</b>. Shield Slam,
+Mana Shield, Shieldwall and <i>counter</i> are not drawn. A card that builds Bleed and a rune that feeds on it carry the same red word, and no card or tile names who
 answers it: a build is the words its heroes' cards and runes share. The words themselves are never changed; a tile cut
 short of the word shows it in full on its hover. Three cards that build Bleed say no word of it in their own text &mdash;
 Summon Companion, Call the Wilds and Call of the Wild &mdash; and carry no red word until the designer words them. The
@@ -1049,6 +1053,25 @@ least three quarters of its class's cards that lay any: Execute, War Stomp, Shat
 Razor Ice, Pyroblast, Detonation, Arcane Explosion and Arcane Barrage (Mage); Chastise and Breaking Darkness (Cleric); Shrapnel
 Charge, Triple Shot, Aimed Volley, Explosive Shot and Powershot (Hunter). The mark is on the picks screen's tile, at the right of
 its tag line, and on the card's block in every hover that shows the block.</li>
+<li><b>Eight shared mechanics.</b> Bleed, Burn, <b>Poison</b>, <b>Crit</b>, <b>Multi-hit</b>, <b>Retaliation</b>, <b>Ward</b> and
+<b>Renewal</b> each have builders (cards and core runes that put it on the board), feeders (cards and runes that do more when it
+is there) and payoff runes that wait on a builder. <b>Poison</b> is built by Snare Trap, Shrapnel Charge, Explosive Shot, Loaded
+Shot, Stalking Horse and Venom Coating, and by the Rune of the Trapper (core). <b>Crit</b> by the cards that raise their own crit
+chance &mdash; Pommel Strike, Ice Lance, Hold Breath, Summon Aguila &mdash; and the Lethal Aim and Resonance cores; Crossfire feeds
+it. <b>Multi-hit</b> by the cards that strike twice or more &mdash; Hack and Slash, Rampage, War Stomp, Sweeping Strikes, Precision
+Strike, Berserk, Firestorm, Arcane Barrage, Arcane Explosion, Magic Missiles, Razor Ice, Aimed Volley, Drumfire, Triple Shot, Kill
+Command, Arcane Arrows &mdash; and the Cast Echo and Ambusher cores; Arcane Echo and Anointing feed it. <b>Retaliation</b> by the
+cards after which a blow on the caster hurts its striker: Retaliation, Feint, Turn the Blade, Consecrated Ground, Penance,
+Tripwire. <b>Ward</b> by the cards that lay a hero a Barrier, Interpose's charges or Vespers: Divine Shield, Mantle, Nexus Ward,
+Interpose, Vespers, Funeral Pyre; Aegis Reversal and the Rune of Conviction (core) feed it. <b>Renewal</b> by the cards that lay a
+heal at the turn's start: Renewal, Dark Pact, Consecration, Battle Trance, Bulwark of Fortitude, Salve, Spirit Bond, Resurrection.</li>
+<li><b>Each class leans into two mechanics and dips into two.</b> Warrior: Bleed and Retaliation, dipping Multi-hit and Renewal.
+Mage: Burn and Multi-hit, dipping Crit and Ward. Cleric: Ward and Renewal, dipping Poison and Retaliation. Hunter: Poison and Crit,
+dipping Bleed and Burn. <b>A hero is never offered a card or rune that builds or feeds a mechanic outside the class's four</b>
+&mdash; at the draft, the zone boss's pick, the heroes' pick and every rune roll. So a Hunter is never offered Kill Command,
+Drumfire, Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit Bond, Tripwire or the Rune of the Ambusher; a Warrior never
+Interpose; a Cleric never Anointing or Red Sacrament; a Mage never Seared Veins. A card already in a kit stays (Pommel Strike).
+Break is everyone's and never held back.</li>
 <li><b>Burn:</b> 6% of the applier's Attack (snapshotted when it lands; ≈6 at 100 Atk) at
 the start of the afflicted unit's turn; ticks never crit.
 <b>Burn counts as fire damage</b> — fire resists reduce the tick and fire
@@ -1320,7 +1343,7 @@ it is Stunned 1 turn and Poisoned (bosses resist the stun unless Broken).</td></
 (nothing in the game applies it at present).</td></tr>
 <tr><td>Venom Coating</td><td>Coated arrows: every attack applies Poison and refreshes
 its timer (4 turns, on the Survivalist).</td></tr>
-<tr><td>Broken</td><td>Loses next turn; −30% armor; +25% crit taken.</td></tr>
+<tr><td>Broken</td><td>Loses next turn; −30% armor; no Block or parry.</td></tr>
 </table>
 <p>Statuses tick down at the start of the affected unit's turn; negative durations last the
 whole battle.</p>
@@ -1753,8 +1776,8 @@ on its hover), the Peddler's kit preview and the roll call. The pairing is allow
 Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunter's half it pays, sits out there too.</li>
 <li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
 Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
-is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
-(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
+(the two outside their class's access are never offered, above) is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
+(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
 clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
 rune that feeds on Break is never held back</b>, because every hero builds Break; none is in the table today. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as

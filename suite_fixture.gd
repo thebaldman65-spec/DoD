@@ -263,11 +263,15 @@ static func kill(tree: SceneTree, scene: Node) -> void:
 # `CLAUDE.md` says it is — the reading, never below it.
 # **BATCH JQ RAISED THE WARRIOR's AND THE CLERIC's TO THE READING**: Read the Tell joined the Warrior's class shelf and Forsake
 # the Cleric's, neither reading an engine, so each pool grew by one in both halves.
+# **feat/shared-mechanics (LU) LOWERED THE CLERIC's AND THE HUNTER's BARE FLOORS TO THE READING**: class access (the designer's
+# table, design/draft-and-builds.md §4) withholds a card whose mechanic lies outside its class's four, at `Classes.offerable`.
+# Cleric 30 → 29 (Anointing, Multi-hit); Hunter 35 → 29 (Drumfire, Aimed Volley, Triple Shot, Arcane Arrows, Salve, Tripwire —
+# Kill Command and Spirit Bond were already withheld with no engine). The whole pools did not move: access is an offer's door.
 const CLASS_POOL_FLOOR := {
 	"warrior": {"whole": 43, "bare": 39},
 	"mage": {"whole": 52, "bare": 39},
-	"cleric": {"whole": 44, "bare": 30},
-	"hunter": {"whole": 42, "bare": 35},
+	"cleric": {"whole": 44, "bare": 29},
+	"hunter": {"whole": 42, "bare": 29},
 }
 
 

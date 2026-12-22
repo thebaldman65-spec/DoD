@@ -406,8 +406,9 @@ func _s0_the_data() -> void:
 			ruled_r.append(String(rid))
 	ruled_r.sort()
 	# BATCH LP §4 — AND LESS THE SLAUGHTERHOUSE, gated on a builder of Bleed someone here has equipped since LP (`Runes.MECHANIC_READ`).
-	ok(ruled_r == ["bared_plate", "deep_cold", "killing_cold_fk", "long_fuse", "mirror_guard"],
-		"§0: the ruled rune rows are %s — HE's seven less Long Poison and the Slaughterhouse" % str(ruled_r))
+	# BATCH LT — AND LESS LONG FUSE, gated on a builder of Burn since LT (the designer kept it, 21 Dec; found unrepaired at LU).
+	ok(ruled_r == ["bared_plate", "deep_cold", "killing_cold_fk", "mirror_guard"],
+		"§0: the ruled rune rows are %s — HE's seven less Long Poison, the Slaughterhouse and Long Fuse" % str(ruled_r))
 	# MARK OF THE HUNT (HF §7): no Pack Bond row at the offer or the seat; the pet
 	# gate's row, whose door opens, with a ruled seat beside a dismisser.
 	ok(Classes.engine_read(MOTH) == "" and not Classes.ENGINE_READ.has(MOTH),

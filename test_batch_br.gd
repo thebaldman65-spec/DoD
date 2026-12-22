@@ -668,7 +668,9 @@ func _draft_flow() -> void:
 		# RE-POINTED BY BATCH JQ, AND THE QUESTION IS UNCHANGED: is his whole class-wide shelf reachable? The Warrior's grew to
 		# seven (Read the Tell), so the literal six went red on an answer that was right; the shelf's size is test_batch_cd's
 		# to pin (`PER_CLASS_DEPTH`), and this reads against it.
-		var shelf := Classes.class_draft_pool(ck).size()
+		# feat/shared-mechanics (LU): the shelf's cards outside the class's access are never offered (the Hunter's Aimed Volley
+		# and Arcane Arrows, Multi-hit), so the shelf read is the cards that pass the door.
+		var shelf := Classes.class_draft_pool(ck).filter(func(c): return Classes.access_ok(String(c))).size()
 		ok(shelf > 0 and wide == shelf,
 			"§4: a %s can reach %d of his %d class-wide cards" % [ck, wide, shelf])
 	# The no-return ledger covers a class card exactly as it covers a spec one.

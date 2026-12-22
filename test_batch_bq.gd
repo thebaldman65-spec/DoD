@@ -459,9 +459,12 @@ func _draft_flow() -> void:
 		for n in Classes.class_draft_pool(ck):
 			if left.has(String(n)):
 				wide += 1
-		ok(wide >= int(pair[2]),
+		# feat/shared-mechanics (LU): a class-wide card whose mechanic lies outside the class's access is never offered (the
+		# Hunter's Aimed Volley and Arcane Arrows, Multi-hit), so the expected count is the shelf's cards that pass the door.
+		var want := mini(int(pair[2]), Classes.class_draft_pool(ck).filter(func(c): return Classes.access_ok(String(c))).size())
+		ok(wide >= want,
 			"§1: a %s can reach %d of his class-wide cards, below the %d expected" % [
-				ck, wide, int(pair[2])])
+				ck, wide, want])
 	# The no-return ledger covers a class card exactly as it covers a spec one.
 	# BATCH GN — THE CARD IS ONE STILL IN THE POOL. Magic Barrier left it for the
 	# class kit, and a refusal of a card the pool no longer holds passes without

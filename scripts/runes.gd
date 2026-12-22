@@ -1443,7 +1443,63 @@ const MECHANIC_READ := {
 	"pale_prey": {"mechanic": "bleed", "why": "the crit reads Blood Loss, which only a bleedout lays"},
 	# BATCH LT — BURN's one payoff rune today: it stops every enemy's Burn counting down, whoever lit it.
 	"long_fuse": {"mechanic": "burn", "why": "holds the clock of every Burn on the enemies, whoever lit it"},
+	# feat/shared-mechanics — the payoff runes of the other six that no engine already gates.
+	"long_poison": {"mechanic": "poison", "why": "the Hunter's Poison never runs out"},
+	"detonating_ward": {"mechanic": "ward", "why": "Nexus Ward's absorb is dealt back when it ends"},
+	"burning_ground": {"mechanic": "renewal", "why": "Consecration's ground also burns the enemies"},
 }
+
+# ══ feat/shared-mechanics — EVERY RUNE's MECHANICS, FOR THE ACCESS GATE AND THE REPORT ═══════════════════════════════
+#
+# What each live rune builds or feeds on among the eight, read off its words and its read site (`docs/reports/LU.md` §2):
+# `MECHANIC_READ` above is the payoff half that the builder gate asks; this is the whole, which the ACCESS gate asks
+# (`access_ok`): a hero is never offered a rune for a mechanic his class has no access to (the design's *no access*). A core
+# rune's mechanics are its engine's (`Classes.MECHANIC_ENGINES`, `MECHANIC_ENGINE_FEEDS`), read in `rune_mechanics`.
+const MECHANIC_RUNES := {
+	"slaughterhouse_rune": {"feeds": ["bleed"]}, "red_sacrament": {"feeds": ["bleed"]},
+	"seared_veins": {"feeds": ["bleed", "burn"]}, "pale_prey": {"builds": ["crit"], "feeds": ["bleed"]},
+	"butchers_bill": {"builds": ["multihit"], "feeds": ["bleed"]},
+	"long_fuse": {"feeds": ["burn"]}, "ember_leap": {"feeds": ["burn"]}, "pyre_debt": {"feeds": ["burn"]},
+	"chain_fire": {"feeds": ["burn"]}, "ashfall": {"builds": ["ward"], "feeds": ["burn"]},
+	"long_poison": {"feeds": ["poison"]}, "thin_blood": {"builds": ["poison"]}, "second_barb": {"builds": ["poison"]},
+	"heavy_bolts": {"feeds": ["crit"]}, "overflow": {"feeds": ["crit"]},
+	"seeking_missiles": {"builds": ["multihit"]},
+	"mirror_guard": {"builds": ["retaliation"]},
+	"abundance": {"builds": ["ward"]}, "layered_aegis": {"builds": ["ward"]}, "detonating_ward": {"feeds": ["ward"]},
+	"deep_absorb": {"feeds": ["ward"]}, "bare_altar": {"feeds": ["ward"]},
+	"grace": {"builds": ["renewal"]}, "burning_ground": {"feeds": ["renewal"]},
+}
+
+
+# The mechanics among the eight rune `id` builds or feeds on: its row, its payoff row, and a core rune's engine's.
+static func rune_mechanics(id: String) -> Array:
+	var row: Dictionary = MECHANIC_RUNES.get(id, {})
+	var got: Array = (row.get("builds", []) as Array) + (row.get("feeds", []) as Array)
+	var m0 := mechanic_read(id)
+	if m0 != "":
+		got.append(m0)
+	var eng := String(_load().get(id, {}).get("engine", ""))
+	if eng != "":
+		got += Classes.engine_builds(eng) + (Classes.MECHANIC_ENGINE_FEEDS.get(eng, []) as Array)
+	var out: Array = []
+	for m in Classes.MECHANICS:
+		if got.has(m) and Classes.MECHANIC_KINDS.has(m):
+			out.append(m)
+	return out
+
+
+# The class a rune is for: its `class:` scope, else the hero's who would take it.
+static func access_class(id: String, member_key := "") -> String:
+	var scope := String(_load().get(id, {}).get("scope", "universal"))
+	return scope.trim_prefix("class:") if scope.begins_with("class:") else member_key
+
+
+# **THE ACCESS GATE FOR A RUNE**: whether `id` may be offered to a hero of class `member_key` — no mechanic it builds or feeds
+# on lies outside that class's access (a party rune is the party's, and every party holds all four classes).
+static func access_ok(id: String, member_key: String) -> bool:
+	if is_party_scope(String(_load().get(id, {}).get("scope", "universal"))):
+		return true
+	return Classes.out_of_access(access_class(id, member_key), rune_mechanics(id)).is_empty()
 
 
 # The shared mechanic rune `id` feeds on, or "" — THE ONE ANSWER.
@@ -1546,6 +1602,9 @@ static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant
 			continue
 		# BATCH LP §4 — A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS IS NOT ROLLED.
 		if builds != null and not mechanic_ok(String(id), builds):
+			continue
+		# feat/shared-mechanics — A RUNE FOR A MECHANIC HIS CLASS HAS NO ACCESS TO IS NEVER ROLLED, whoever asks.
+		if not access_ok(String(id), String(member.get("key", ""))):
 			continue
 		if owned_names.has(display_name(e)):
 			continue
