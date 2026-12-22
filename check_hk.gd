@@ -1547,10 +1547,16 @@ func _road_leave(s: Node, nm: String) -> String:
 			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
 			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
 			# THE DUEL AT THE CAIRN (feat/event-duel) — the road reads no duel: it takes the event page's own walk-away.
-			var choice := Gate.press(s, ["Leave the market", "Walk away", ""])
+			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time; the road takes the
+			# page's stop button, as check_gp's, check_gv's and check_fh's do (found at feat/shared-mechanics, whose class
+			# access re-rolled this road onto the Forge-Bell).
+			var choice := Gate.press(s, ["Leave the market", "Walk away", "Stop", ""])
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)
+			# A choice that opens a fight frees the page: the battle is the road's next step.
+			if not is_instance_valid(s):
+				return choice
 			var on := Gate.press(s, ["Continue"])
 			return choice if on == "" else on
 		"Shop":
