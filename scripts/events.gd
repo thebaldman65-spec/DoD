@@ -101,6 +101,8 @@
 #   choice.effects_if / choice.requires_if  [{requires, value}]   the first variant whose requirement holds replaces the
 #                                             choice's `effects` or `requires`, so what a choice does can read the deal.
 #   choice.hide_unmet true                    a choice whose requirement fails is not drawn at all (a core rune's own way).
+#   choice.walk_away true                     Escape takes this choice though it does something (the Stranger's Walk on,
+#                                             which ends the thread); unmarked, Escape takes the first that does nothing.
 # MORE CONDITIONS: the caravan reads the Ash Market's core_worn and class_present (below).
 #   mana_pct {of: "current"} takes its share of the Mana each hero has now, and passes over a Warrior's Rage.
 # THE ASH MARKET (feat/event-ash-market): `auction` {rivals, lots, covered, readings, end_text} makes the event's page a

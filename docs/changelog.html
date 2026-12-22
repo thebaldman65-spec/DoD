@@ -16,6 +16,17 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-21 &mdash; Walking on ends the Stranger&rsquo;s Thread (fix/stranger-walk-on)</h2>
+<p><b>The designer&rsquo;s ruling on PR #20&rsquo;s call 7.</b> In the Meeting, <b>Walk on</b> now marks the thread as ended
+(<code>stranger_met</code>), as <b>Rob</b> does, so the Meeting is never drawn again in that run, even when the event pool runs
+dry. Calls 1&ndash;6, 8 and 9 stay as built. No figure and no player text changed.</p>
+<ul>
+<li>Escape on the Meeting still takes Walk on: a choice may carry <code>walk_away: true</code>, which Escape takes first though
+it does something (<code>scripts/event_screen.gd</code> <code>_walk_away</code>); unmarked, Escape takes the first choice that does
+nothing, as before.</li>
+<li><code>check_event_stranger</code> 143 &rarr; 144: Walk on sets that flag and nothing else, and the Meeting is not drawn after it.</li>
+</ul>
+
 <h2>2026-12-20 &mdash; The Oath-Stone (feat/event-oath-stone)</h2>
 <p><b>Event 9 of the event designs</b>, in zones 1&ndash;2 of the run, once a run: three of eight oaths offered at random, swear one
 for the rest of the run or none. Tier I when sworn (every fight starts with 30 Resolve), tier II at the first zone boss killed

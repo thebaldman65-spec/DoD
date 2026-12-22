@@ -536,13 +536,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		_leave()
 
 
-# The choice Escape takes on the choice page: the first that does nothing and is open, or the only one.
+# The choice Escape takes on the choice page: the first open one marked `walk_away`, else the first that does nothing and is
+# open, or the only one.
 func _walk_away() -> Dictionary:
 	# THE EVENT ENGINE — the page the event stands on; a node pick has no walk-away.
 	var st := Events.session(Run, Run.pending_event)
 	if st.has("choose"):
 		return {}
 	var choices: Array = Events.page_choices(Run, Events.step_cfg(Run.pending_event, String(st.get("step", ""))))
+	# THE STRANGER'S THREAD — a choice marked `walk_away` is the walk-away though it does something: the Meeting's Walk on
+	# ends the thread (the designer, 21 Dec) and is still the way past the stranger.
+	for c in choices:
+		if bool((c as Dictionary).get("walk_away", false)) \
+				and Events.failed_reason(Run, Events.choice_now(Run, c).get("requires", {})) == "":
+			return Events.reveal_choice(Run, c)
 	# THE ICE-LOCKED CARAVAN — a choice that does nothing and ENDS the event is the walk-away first; a page whose
 	# do-nothing choices only turn pages (the caravan's crates) is left by its own leave, not by its first crate.
 	for c in choices:

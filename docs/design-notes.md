@@ -4,6 +4,16 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Walking on ends the Stranger's Thread — 2026-12-21
+
+**Why Walk on marks the thread.** Walk on used to do nothing, because Escape takes the choice that does nothing, so it set
+no flag; if a run burned through the event pool, the Meeting could come back in zone 1 or 2. The designer ruled (PR #20,
+call 7) that walking on ends the thread as robbing does: passing the stranger by is a choice the run remembers.
+
+**Why a `walk_away` mark rather than a looser Escape rule.** With a flag on it, Walk on no longer "does nothing", so Escape
+would have found no walk-away on the Meeting. Marking the one choice keeps every other event's Escape exactly as it was;
+reading "only flags" as "nothing" would have changed which choice Escape takes elsewhere.
+
 ## The Oath-Stone — 2026-12-20
 
 **Why the oaths are data and the watch is code.** Each oath is a tracking count and a bound (`{track, measure, min | max}`),
