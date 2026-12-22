@@ -234,6 +234,10 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
   `check_gx` (LT's Long Fuse, FOUND 11, repaired), and `check_ridge_watch` §7, `check_event_oath_stone` §6 and
   `check_forge_bell` §5 (the debug menu's ids and the save version on local party picks' merge of the seven events, FOUND 12,
   left to the merge chain). Rows moved on HEAD controls: `check_gx` 1461 → 1432, `check_fight_mods` 123 → 124.
+- **After the rebase onto class-merge** (`d57e5d8`, party picks and the Oath-Stone merged): the quick tier, 87 targets, green.
+  The full run in three lanes on `8093898` (21:27–21:57): 236 targets, one red — `check_hk` §7, whose road, re-rolled by access
+  onto the Forge-Bell, had no stop button (FOUND 13, repaired: 132 / 0). The three event gates and `check_fh` read green on
+  class-merge's tree. `check_gp` 401 → 402 (class-merge's tree read 401 / 0 on its own full run; the re-rolled road).
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
@@ -277,7 +281,9 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
 12. **Three event gates are red on local party picks' tree, not LU's**: `check_ridge_watch` §7 (no Ridge Watch in *Test a
     node*), `check_event_oath_stone` §6 (the save version is not 22), `check_forge_bell` §5 (debug item 30 is not the
     Forge-Bell). HEAD's copies read the same reds on HEAD's tree: the debug ids and save versions the merge chain sets as each
-    event lands. Left to the chain; this branch is rebased onto class-merge once party picks merges, and re-run then.
+    event lands. Left to the chain; green after the rebase onto class-merge.
+13. **`check_hk` §7's road had no Forge-Bell stop button** (9334834 gave it to `check_gp` and `check_gv`, class-merge to
+    `check_fh`): on class-merge, access re-rolled its road onto the Forge-Bell's strike page. Repaired the same way.
 
 ## NEEDS A RULING — LU's OWN CALLS
 
