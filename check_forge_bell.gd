@@ -374,8 +374,8 @@ func _s5_screen() -> void:
 	ok(s != null and s.has_method("_on_burger"), "§5: the map did not open")
 	if s == null or not s.has_method("_on_burger"):
 		return
-	ok(s.call("_debug_action_name", 30) == "Test a node: event The Forge-Bell", "§5: the debug menu's item 30 is not the Forge-Bell")
-	s.call("_on_burger", 30)
+	ok(s.call("_debug_action_name", 45) == "Test a node: event The Forge-Bell", "§5: the debug menu's item 45 is not the Forge-Bell")
+	s.call("_on_burger", 45)
 	s = await _settled()
 	ok(_run.pending_event == FORGE and Gate.scene_name(self) == "Event", "§5: Test a node > The Forge-Bell did not open the event")
 	var who := String(_run.nameplate(_run.party[2]))

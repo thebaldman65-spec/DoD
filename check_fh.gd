@@ -625,7 +625,9 @@ func _leave(s: Node, nm: String) -> String:
 		"Event":
 			# THE ASH MARKET (feat/event-ash-market; found by LS's re-rolled road) — a market's first live button is a bid
 			# nudge, not a choice, and pressing it forever holds the road in the market; take its walk-away, as check_gp does.
-			var choice := _press(s, ["Leave the market", ""])   # the first ENABLED choice
+			# THE FORGE-BELL (feat/event-forge-bell) — its strike page waits on a bar a road cannot time; the road takes the
+			# page's stop button, as check_gp and check_gv do.
+			var choice := _press(s, ["Leave the market", "Stop", ""])   # else the first ENABLED choice
 			if choice == "":
 				return ""
 			_bump("event choices")
