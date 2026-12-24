@@ -362,9 +362,9 @@ func _eligibility(data: Dictionary) -> void:
 		var eng := Runes.engine_read(String(id))
 		var needs := String(e.get("requires_ability", ""))
 		var retired := Runes.is_retired(String(id))
-		# feat/shared-mechanics (LU): a rune that builds or feeds a mechanic outside its class's access is never offered to
-		# that class (Red Sacrament and Seared Veins feed Bleed, which neither the Cleric nor the Mage has) — its arms are
-		# inverted, as a retired rune's are, and say why.
+		# feat/shared-mechanics (LU): a rune that pays off a mechanic outside its class's access is never offered to that class
+		# (Red Sacrament and Seared Veins feed Bleed, which neither the Cleric nor the Mage has; no access means no payoffs, the
+		# designer, 23 Dec) — its arms are inverted, as a retired rune's are, and say why.
 		var no_access := not Runes.access_ok(String(id), ckey)
 		# (2) HIS OWN LINEAGE: holding the rune's engine, or his lineage's, and the
 		# cards his lineage opened with until GS, drafted (the fixtures' seat).
@@ -377,7 +377,7 @@ func _eligibility(data: Dictionary) -> void:
 		if retired:
 			ok(not rolls, "%s: is RETIRED and must not roll for the lineage it was written for" % id)
 		elif no_access:
-			ok(not rolls, "%s: lies outside the %s's access (%s) and rolls for the lineage it was written for" % [id, ckey, Runes.rune_mechanics(String(id))])
+			ok(not rolls, "%s: pays off a mechanic outside the %s's access (%s) and rolls for the lineage it was written for" % [id, ckey, Runes.rune_feeds(String(id))])
 		elif owns:
 			ok(rolls, "%s: does not roll for a %s hero of the lineage it was written for" % [id, ckey])
 		else:

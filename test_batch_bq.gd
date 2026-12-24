@@ -459,8 +459,8 @@ func _draft_flow() -> void:
 		for n in Classes.class_draft_pool(ck):
 			if left.has(String(n)):
 				wide += 1
-		# feat/shared-mechanics (LU): a class-wide card whose mechanic lies outside the class's access is never offered (the
-		# Hunter's Aimed Volley and Arcane Arrows, Multi-hit), so the expected count is the shelf's cards that pass the door.
+		# feat/shared-mechanics (LU): a class-wide card that pays off a mechanic outside the class's access is never offered (none
+		# today: no access means no payoffs, the designer, 23 Dec), so the expected count is the shelf's cards that pass the door.
 		var want := mini(int(pair[2]), Classes.class_draft_pool(ck).filter(func(c): return Classes.access_ok(String(c))).size())
 		ok(wide >= want,
 			"§1: a %s can reach %d of his class-wide cards, below the %d expected" % [

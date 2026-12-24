@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-21 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics)</b></p>
+<p align="right"><b>Last updated: 2026-12-23 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1060,18 +1060,19 @@ Shot, Stalking Horse and Venom Coating, and by the Rune of the Trapper (core). <
 chance &mdash; Pommel Strike, Ice Lance, Hold Breath, Summon Aguila &mdash; and the Lethal Aim and Resonance cores; Crossfire feeds
 it. <b>Multi-hit</b> by the cards that strike twice or more &mdash; Hack and Slash, Rampage, War Stomp, Sweeping Strikes, Precision
 Strike, Berserk, Firestorm, Arcane Barrage, Arcane Explosion, Magic Missiles, Razor Ice, Aimed Volley, Drumfire, Triple Shot, Kill
-Command, Arcane Arrows &mdash; and the Cast Echo and Ambusher cores; Arcane Echo and Anointing feed it. <b>Retaliation</b> by the
+Command, Arcane Arrows &mdash; and the Cast Echo and Ambusher cores; Arcane Echo feeds it. <b>Retaliation</b> by the
 cards after which a blow on the caster hurts its striker: Retaliation, Feint, Turn the Blade, Consecrated Ground, Penance,
 Tripwire. <b>Ward</b> by the cards that lay a hero a Barrier, Interpose's charges or Vespers: Divine Shield, Mantle, Nexus Ward,
 Interpose, Vespers, Funeral Pyre; Aegis Reversal and the Rune of Conviction (core) feed it. <b>Renewal</b> by the cards that lay a
 heal at the turn's start: Renewal, Dark Pact, Consecration, Battle Trance, Bulwark of Fortitude, Salve, Spirit Bond, Resurrection.</li>
 <li><b>Each class leans into two mechanics and dips into two.</b> Warrior: Bleed and Retaliation, dipping Multi-hit and Renewal.
 Mage: Burn and Multi-hit, dipping Crit and Ward. Cleric: Ward and Renewal, dipping Poison and Retaliation. Hunter: Poison and Crit,
-dipping Bleed and Burn. <b>A hero is never offered a card or rune that builds or feeds a mechanic outside the class's four</b>
-&mdash; at the draft, the zone boss's pick, the heroes' pick and every rune roll. So a Hunter is never offered Kill Command,
-Drumfire, Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit Bond, Tripwire or the Rune of the Ambusher; a Warrior never
-Interpose; a Cleric never Anointing or Red Sacrament; a Mage never Seared Veins. A card already in a kit stays (Pommel Strike).
-Break is everyone's and never held back.</li>
+dipping Bleed and Burn. <b>No access means no payoffs: a hero is never offered a card, core rune or rune that pays off a
+mechanic outside the class's four</b> &mdash; at the draft, the zone boss's pick, the heroes' pick and every rune roll. So a Cleric
+is never offered Red Sacrament, nor a Mage Seared Veins. <b>A card or core that only strikes several times, heals over time or
+hits back stays in its class's pool and counts toward no mechanic for that class</b>: the Hunter's Kill Command, Drumfire,
+Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit Bond, Tripwire and the Rune of the Ambusher; the Warrior's Interpose and
+Pommel Strike. Anointing counts hits to lay Ruin and pays off nothing. Break is everyone's and never held back.</li>
 <li><b>Burn:</b> 6% of the applier's Attack (snapshotted when it lands; ≈6 at 100 Atk) at
 the start of the afflicted unit's turn; ticks never crit.
 <b>Burn counts as fire damage</b> — fire resists reduce the tick and fire
@@ -1781,7 +1782,9 @@ Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins
 clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
 rune that feeds on Break is never held back</b>, because every hero builds Break; none is in the table today. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
-a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. No tile names who here answers
+a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. <b>In the heroes' pick such a
+rune is offered even with nobody here building for it, labelled <i>Needs: a Bleed builder</i></b> (its mechanic named), and it is the
+one entry of the four that may wait, as a card or rune needing a missing core is; every other door holds it back. No tile names who here answers
 it: the red word is the tip.</li>
 <li><b>The enabler travels.</b> An engine's enablers — the abilities it cannot work without, the
 "needs" column of the table in §6b — come with the rune to any hero of the class who holds it, in

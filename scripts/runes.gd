@@ -1494,12 +1494,26 @@ static func access_class(id: String, member_key := "") -> String:
 	return scope.trim_prefix("class:") if scope.begins_with("class:") else member_key
 
 
-# **THE ACCESS GATE FOR A RUNE**: whether `id` may be offered to a hero of class `member_key` — no mechanic it builds or feeds
-# on lies outside that class's access (a party rune is the party's, and every party holds all four classes).
+# **THE ACCESS GATE FOR A RUNE**: whether `id` may be offered to a hero of class `member_key` — no mechanic it FEEDS ON lies
+# outside that class's access (no access means no payoffs, the designer, 23 Dec: Red Sacrament and Seared Veins stay held back;
+# the Rune of the Ambusher, which only builds Multi-hit, is offered and counts toward nothing). A party rune is the party's, and
+# every party holds all four classes.
 static func access_ok(id: String, member_key: String) -> bool:
 	if is_party_scope(String(_load().get(id, {}).get("scope", "universal"))):
 		return true
-	return Classes.out_of_access(access_class(id, member_key), rune_mechanics(id)).is_empty()
+	return Classes.out_of_access(access_class(id, member_key), rune_feeds(id)).is_empty()
+
+
+# The mechanics among the eight rune `id` feeds on: its row's feeds, its payoff row, and a core rune's engine's feeds.
+static func rune_feeds(id: String) -> Array:
+	var got: Array = ((MECHANIC_RUNES.get(id, {}) as Dictionary).get("feeds", []) as Array).duplicate()
+	var m0 := mechanic_read(id)
+	if m0 != "":
+		got.append(m0)
+	var eng := String(_load().get(id, {}).get("engine", ""))
+	if eng != "":
+		got += (Classes.MECHANIC_ENGINE_FEEDS.get(eng, []) as Array)
+	return Classes.MECHANICS.keys().filter(func(m): return got.has(m) and Classes.MECHANIC_KINDS.has(m))
 
 
 # The shared mechanic rune `id` feeds on, or "" — THE ONE ANSWER.
@@ -1566,7 +1580,8 @@ static func mechanics_waited_on(ids: Array) -> String:
 # callers — `generate`, `grant_rune`, `_start_rune_pool` and this file's own
 # fallback — all passed "".
 # **feat/party-picks — `waiting`**: true returns instead the runes the offer gate holds back ONLY for a core the hero does
-# not wear (every other door passes), which a party pick may offer under a `Needs: <core> core` label.
+# not wear, or (feat/shared-mechanics, the designer, 23 Dec) only for a builder nobody here seats (every other door passes),
+# which a party pick may offer labelled: `Needs: <core> core`, `Needs: a <mechanic> builder`.
 static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant = null, waiting := false) -> Array:
 	var kit := kit_names(member)
 	var out: Array = []
@@ -1594,14 +1609,18 @@ static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant
 		if req != "" and not kit.has(req):
 			continue
 		# BATCH GV — A RUNE THAT READS AN ENGINE HE HAS NOT EQUIPPED IS NOT ROLLED.
-		if waiting:
-			if offerable(String(id), equipped) or not _engine_withheld(String(id), equipped) \
-					or (reads_companion(String(id)) and Classes.dismisses_pet(equipped)):
-				continue
-		elif not offerable(String(id), equipped):
-			continue
 		# BATCH LP §4 — A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS IS NOT ROLLED.
-		if builds != null and not mechanic_ok(String(id), builds):
+		# feat/shared-mechanics (the designer, 23 Dec) — `waiting` takes both: the runes held back only for a core he does not
+		# wear, or only for a builder nobody here seats, which a party pick offers labelled (`Run.party_pick_waits_label`).
+		var eng_ok := offerable(String(id), equipped)
+		var mech_ok := builds == null or mechanic_ok(String(id), builds)
+		if waiting:
+			if eng_ok and mech_ok:
+				continue
+			if not eng_ok and (not _engine_withheld(String(id), equipped) \
+					or (reads_companion(String(id)) and Classes.dismisses_pet(equipped))):
+				continue
+		elif not eng_ok or not mech_ok:
 			continue
 		# feat/shared-mechanics — A RUNE FOR A MECHANIC HIS CLASS HAS NO ACCESS TO IS NEVER ROLLED, whoever asks.
 		if not access_ok(String(id), String(member.get("key", ""))):

@@ -4312,7 +4312,8 @@ func award_draft_pick(member: Dictionary, source := "elite") -> bool:
 # classes, one taken (the elite's cache, the bargain's rune, the Ash Market's pick).
 # - **A card or rune that needs a core rune its hero does not wear may be offered, labelled** (`party_pick_needs`, the
 #   screen's `Needs: <core> core`); taken, it sits out until that core is worn (`Classes.sits_out`). **At most one of the
-#   four needs a missing core**, at the roll.
+#   four needs a missing core**, at the roll. (feat/shared-mechanics, the designer, 23 Dec: a payoff rune nobody here builds
+#   for is offered the same way, `Needs: a <mechanic> builder`, and is that one; `party_pick_waits_label`.)
 # - **A draft's party pick may sometimes offer a core rune** (`core`): one of the hero's class's cores he does not hold,
 #   only while he has a free core slot; taken, it is slotted. The Peddler still never sells one (`peddler_rune`).
 # - A zone boss's pick reads each hero's class boss pool (`Classes.boss_pool`, LS) beside his draft pool, so no card the zone boss awarded is lost.
@@ -4539,6 +4540,24 @@ func party_pick_needs(entry: Dictionary) -> String:
 func party_pick_needs_label(entry: Dictionary) -> String:
 	var eng := party_pick_needs(entry)
 	return "" if eng == "" else "Needs: %s core" % Runes.core_name(eng)
+
+
+# feat/shared-mechanics (the designer, 23 Dec: *label payoffs instead of hiding them*) — the shared mechanic a payoff rune entry
+# waits on: one nobody here builds (`party_builds`), or "". Read live, so seating a builder clears it.
+func party_pick_waits_on_mechanic(entry: Dictionary) -> String:
+	if entry.has("name") or bool(entry.get("core", false)):
+		return ""
+	var id := String((entry.get("rune", {}) as Dictionary).get("id", ""))
+	return "" if Runes.mechanic_ok(id, party_builds()) else Runes.mechanic_read(id)
+
+
+# THE ONE LABEL a pick's entry carries: the core it waits on, else the builder — `Needs: a Bleed builder`.
+func party_pick_waits_label(entry: Dictionary) -> String:
+	var core := party_pick_needs_label(entry)
+	if core != "":
+		return core
+	var m := party_pick_waits_on_mechanic(entry)
+	return "" if m == "" else "Needs: a %s builder" % String(Classes.MECHANICS.get(m, m))
 
 
 # Take entry `k` of pick `serial`. A card at the cap benches `bench` (an earned card, kept in the pool). A rune is worn when

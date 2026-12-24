@@ -546,14 +546,14 @@ func _s2_who_is_offered() -> void:
 		var m: Dictionary = _run.party[SEATS.find(key2)]
 		var eng2 := Classes.engine_read(String(card))
 		var bare: Array = _run.draft_pool_left(m)
-		# feat/shared-mechanics (LU): a card outside its class's access is offered to nobody of the class (Kill Command and
-		# Tripwire to the Hunter), so the ungated arm asks access too.
+		# feat/shared-mechanics (LU): a card that pays off a mechanic outside its class's access is offered to nobody of the
+		# class (none today: no access means no payoffs, the designer, 23 Dec), so the ungated arm asks access too.
 		ok(bare.has(card) == (eng2 == "" and Classes.access_ok(String(card))),
 			"§2: a %s holding no engine is %s %s" % [key2, "offered" if bare.has(card) else "not offered", card])
 		if eng2 != "":
 			m["engines"] = [{"engine": eng2, "equipped": true}]
 			ok((_run.draft_pool_left(m) as Array).has(card) == Classes.access_ok(String(card)),
-				"§2: a %s holding %s is not offered %s (or is, outside his access)" % [key2, eng2, card])
+				"§2: a %s holding %s is not offered %s (or is, a payoff outside his access)" % [key2, eng2, card])
 			m["engines"] = []
 
 

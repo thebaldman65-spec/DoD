@@ -16,6 +16,23 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-23 &mdash; No access means no payoffs; payoffs labelled (Batch LU, the designer's rulings)</h2>
+<p><b>The designer's rulings on LU's calls 2&ndash;4</b> (<code>design/draft-and-builds.md</code> &sect;4). <b>No access now blocks
+payoffs only</b>: a class is never offered a card, core rune or rune that feeds on a mechanic outside its four. The cards and cores
+that only build one go back into their class's pool and count toward no mechanic for that class: the Hunter's Kill Command,
+Drumfire, Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit Bond, Tripwire and the Rune of the Ambusher; the Warrior's
+Interpose (Pommel Strike, in his kit, as before); the Cleric's Anointing, which counts hits to lay Ruin and no longer reads as
+feeding Multi-hit. Red Sacrament and Seared Veins stay held back.</p>
+<p><b>A payoff with no builder is labelled, not hidden</b>: in the heroes' pick a payoff rune nobody here builds for is offered under
+<i>Needs: a Bleed builder</i> (its mechanic named), and it is the pick's one entry of four that may wait, beside a card or rune
+that needs a missing core. Taken, it sits out until a hero seats a builder. Calls 1, 5, 6 and 7 stay as built.</p>
+<ul>
+<li><code>Classes.access_ok</code> and <code>Runes.access_ok</code> read what a card or rune feeds on; <code>Classes.builds_of</code> counts
+no build outside its class's access; <code>Runes.eligible_ids</code>' waiting list takes a payoff that waits on a builder;
+<code>Run.party_pick_waits_label</code> is the tile's label.</li>
+<li><code>check_lu</code> &sect;3 rewritten for the rule, a new &sect;12 for the label.</li>
+</ul>
+
 <h2>2026-12-21 &mdash; The eight shared mechanics, class access, Break escalation (Batch LU, feat/shared-mechanics)</h2>
 <p><b>Six more shared mechanics</b> join Bleed and Burn (design/draft-and-builds.md &sect;4): <b>Poison, Crit, Multi-hit,
 Retaliation, Ward and Renewal</b>, each with its builders, feeders, cores and payoff runes, read from what the cards do, and each

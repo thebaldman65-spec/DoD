@@ -358,6 +358,10 @@ Every rune declares `class:<key>` (no spec scope) and reaches every hero of its 
   Retaliation, Ward, Renewal (boons). Each has the same machinery: builder and feeder cards (`MECHANIC_CARDS`), building cores
   (`MECHANIC_ENGINES`; a core built on one it only feeds, `MECHANIC_ENGINE_FEEDS`), payoff runes gated on a builder here
   (`Runes.MECHANIC_READ`), every live rune's mechanics (`Runes.MECHANIC_RUNES`) and a keyword family.
+- **A payoff with no builder here is labelled, not hidden** [designer, 23 Dec]: a party pick offers a payoff rune nobody here
+  builds for under `Needs: a <mechanic> builder` (`Run.party_pick_waits_label`; `Runes.eligible_ids(…, waiting)`), and it is
+  the pick's one entry of four that may wait, beside a card or rune that needs a missing core. Taken, it sits out until a hero
+  seats a builder. Every other door (the Peddler, a single grant) still holds it back.
 - **Builders are measured, never read off a name** (`check_lu` §1): an affliction is laid on an enemy that lacked it; a boon
   lays one of its statuses on a hero (`MECHANIC_STATUSES`) or, for Retaliation, makes a strike on a hero hurt the striker
   at once (health or Break; an affliction on the striker is the affliction's); an action is read from the card's Good press
@@ -365,9 +369,13 @@ Every rune declares `class:<key>` (no spec scope) and reaches every hero of its 
   the press's. Feeders are held at their read sites (`check_lu` §2).
 - **Access** (`Classes.CLASS_ACCESS`): each class leans into two and dips into two; Warrior Bleed, Retaliation / Multi-hit,
   Renewal; Mage Burn, Multi-hit / Crit, Ward; Cleric Ward, Renewal / Poison, Retaliation; Hunter Poison, Crit / Bleed, Burn.
-  **A class is never offered a card or rune that builds or feeds a mechanic it has no access to**: `Classes.offerable`
-  (`access_ok`) for a card, `Runes.eligible_ids` (`Runes.access_ok`) for a rune, and a party pick's answer
-  (`Run.party_pick_choice`). A crest rune is the party's and is never out. Kit cards are not offers and stay.
+  **No access means no payoffs** [designer, 23 Dec]: a class is never offered a card, core rune or rune that FEEDS ON a
+  mechanic it has no access to: `Classes.offerable` (`access_ok`) for a card, `Runes.eligible_ids` (`Runes.access_ok`) for a
+  rune, and a party pick's answer (`Run.party_pick_choice`). A card or core that only BUILDS one (the Hunter's volleys, Salve,
+  Spirit Bond, Tripwire, the Rune of the Ambusher; the Warrior's Interpose and Pommel Strike) stays in its class's pool and
+  counts toward no mechanic for that class (`Classes.builds_of`, `class_mechanics`); Anointing, which counts hits to lay Ruin,
+  is ordinary. Red Sacrament and Seared Veins (Bleed payoffs) stay held back. The targets count only the classes with access.
+  A crest rune is the party's and is never out.
 - **Targets** (`Classes.ACCESS_TARGETS`, the design's): a lean has a core on it, 4–6 cards, 2–3 runes; a dip no core, 1–2 cards,
   1 rune. The batch that authors content counts it against them (`docs/reports/LU.md` §6 is the first count).
 - **Break is outside the eight**: everyone builds it, its payoffs are never gated (`MECHANIC_ALWAYS`), Breakers are marked.

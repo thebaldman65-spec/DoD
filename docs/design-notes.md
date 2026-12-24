@@ -4,6 +4,20 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## No access means no payoffs; payoffs labelled (the designer, on LU) — 2026-12-23
+
+**Why the door reads what a card feeds on, not what it builds.** The designer ruled that an ability which only happens to strike
+several times, heal over time or hit back is ordinary: a Hunter's volley is still a Hunter's card. What a class with no access
+must never be handed is the thing that rewards the mechanic, so the gate asks for feeds (and a core's feeds), and a build outside
+access counts toward nothing, so a Hunter's Drumfire unlocks no Multi-hit payoff for anyone here.
+
+**Why Anointing lost its Multi-hit row.** It counts hits because that is how it lays Ruin; it rewards no one for striking twice.
+The designer listed it among the ordinary cards, so the table reads it that way and the door needs no exception.
+
+**Why the label is a heroes' pick's alone.** Section 2's label machinery lives on the heroes' pick, with its one-in-four limit;
+the Peddler and the single grants have no label surface, so they still hold a waiting payoff back rather than sell one with no
+word on it.
+
 ## The eight shared mechanics, class access, Break escalation (Batch LU) — 2026-12-21
 
 **Why the builders are measured, not listed.** The brief said Crit and Multi-hit are read from what the abilities do, and the

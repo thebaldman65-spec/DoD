@@ -2821,11 +2821,15 @@ func _pk_party_row(overlay: Control, row: Dictionary, y: float) -> void:
 		var i := int(e["hero"])
 		var member: Dictionary = Run.party[i]
 		var who := Run.nameplate(member)
-		var needs := Run.party_pick_needs_label(e)
+		var needs := Run.party_pick_waits_label(e)
 		var needs_line := ""
-		if needs != "":
+		if Run.party_pick_needs(e) != "":
 			needs_line = "%s: taken now, it sits out of every fight until the %s core is equipped." % [
 				needs, Runes.core_name(Run.party_pick_needs(e))]
+		elif needs != "":
+			# feat/shared-mechanics (the designer, 23 Dec) — a payoff rune nobody here builds for, offered labelled.
+			needs_line = "%s: taken now, it sits out of every fight until a hero seats a card or core that builds %s." % [
+				needs, String(Classes.MECHANICS.get(Run.party_pick_waits_on_mechanic(e), ""))]
 		var name_text := _pp_entry_name(e)
 		var tag := ""
 		var desc := ""

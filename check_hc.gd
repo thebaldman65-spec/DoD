@@ -443,10 +443,7 @@ func _s5_the_boss_offer() -> void:
 	var h := {"key": "hunter", "spec": "beastmaster", "runes": [], "bm_abilities": [],
 		"engines": [_eng("pack"), _eng("lethal_aim", false)], "awakened": true,
 		"bm_candidates": [PET_TRIPLE.duplicate()], "bm_picks_owed": 1}
-	# feat/shared-mechanics (LU): Spirit Bond builds Renewal, outside the Hunter's access, so the answer hands over the triple
-	# less it (`Classes.access_ok` in `offerable`); what the pet half of the gate holds back is unchanged.
-	var pet_answer: Array = PET_TRIPLE.filter(func(c): return Classes.access_ok(String(c)))
-	ok(pet_answer == ["Bestial Wrath", "Primal Surge"] and _run.ability_choice(h) == pet_answer,
+	ok(_run.ability_choice(h) == PET_TRIPLE,
 		"§5: with the pet present the stored triple answers %s" % [_run.ability_choice(h)])
 	(h["engines"][1] as Dictionary)["equipped"] = true
 	ok((_run.ability_choice(h) as Array).is_empty() and _run.ability_choice_withheld(h) == PET_TRIPLE,
@@ -455,7 +452,7 @@ func _s5_the_boss_offer() -> void:
 	ok((h["bm_candidates"] as Array)[0] == PET_TRIPLE,
 		"§5: ...and the stored triple was changed (%s)" % [(h["bm_candidates"] as Array)[0]])
 	(h["engines"][1] as Dictionary)["equipped"] = false
-	ok(_run.ability_choice(h) == pet_answer,
+	ok(_run.ability_choice(h) == PET_TRIPLE,
 		"§5: Lethal Aim out of the slots again, the three are not handed back (%s)" % [_run.ability_choice(h)])
 
 

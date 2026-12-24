@@ -999,8 +999,8 @@ static func engine_read(card_name: String) -> String:
 # **AND SINCE HB A CARD THAT NEEDS A COMPANION IS NOT OFFERED TO A HERO WHO HAS
 # DISMISSED THE PET** (`COMPANION_READ`, `dismisses_pet`): the negative of the
 # engine test, asked beside it rather than folded into it.
-# **feat/shared-mechanics — AND A CARD BUILDING OR FEEDING A MECHANIC ITS CLASS HAS NO ACCESS TO IS NEVER OFFERED** (`access_ok`,
-# the design's *no access*), at this one door, which the roll and the answer both ask.
+# **feat/shared-mechanics — AND A CARD FEEDING ON A MECHANIC ITS CLASS HAS NO ACCESS TO IS NEVER OFFERED** (`access_ok`, the
+# design's *no access means no payoffs*), at this one door, which the roll and the answer both ask.
 static func offerable(names: Array, engines: Array) -> Array:
 	return names.filter(func(n):
 		var e := engine_read(String(n))
@@ -2827,8 +2827,11 @@ const MECHANIC_ALWAYS := ["break"]
 const MECHANIC_KINDS := {"bleed": "affliction", "burn": "affliction", "poison": "affliction", "crit": "action",
 	"multihit": "action", "retaliation": "boon", "ward": "boon", "renewal": "boon"}
 # **WHO HAS ACCESS (the design's table, *By class*)**: each class leans into two and dips into two; the other four it has no
-# access to, and is never offered a card or a rune that builds or feeds one of them (`access_ok`, asked at every offer's door:
-# `offerable` for a card, `Runes.eligible_ids` for a rune, and the party pick's answer). Break is outside the eight: everyone.
+# access to. **NO ACCESS MEANS NO PAYOFFS** (the designer, 23 Dec; `design/draft-and-builds.md` §4): a class is never offered a
+# card, core rune or rune that FEEDS ON one of them (`access_ok`, asked at every offer's door: `offerable` for a card,
+# `Runes.eligible_ids` for a rune, and the party pick's answer). A card or core that only BUILDS one of them (the Hunter's
+# volleys, Salve, Spirit Bond, Tripwire, the Ambusher; the Warrior's Interpose and Pommel Strike) is offered as ever and counts
+# toward no mechanic for its class (`builds_of`, `class_mechanics`). Break is outside the eight: everyone.
 const CLASS_ACCESS := {
 	"warrior": {"lean": ["bleed", "retaliation"], "dip": ["multihit", "renewal"]},
 	"mage": {"lean": ["burn", "multihit"], "dip": ["crit", "ward"]},
@@ -2876,14 +2879,15 @@ const MECHANIC_CARDS := {
 	# CRIT: the crit roll's own names (`CRIT_CARD_SITES`); Crossfire feeds on a crit (each one splashes).
 	"Pommel Strike": {"builds": ["crit"]}, "Ice Lance": {"builds": ["crit"]}, "Hold Breath": {"builds": ["crit"]},
 	"Summon Aguila": {"builds": ["crit"]}, "Crossfire": {"builds": [], "feeds": ["crit"]},
-	# MULTI-HIT: two strikes or more by the card's own figures, or an arm that strikes again; Arcane Echo and Anointing count hits.
+	# MULTI-HIT: two strikes or more by the card's own figures, or an arm that strikes again; Arcane Echo counts hits.
 	"Aimed Volley": {"builds": ["multihit"]}, "Drumfire": {"builds": ["multihit"]}, "Triple Shot": {"builds": ["multihit"]},
 	"Arcane Barrage": {"builds": ["multihit"]}, "Arcane Explosion": {"builds": ["multihit"]},
 	"Magic Missiles": {"builds": ["multihit"]}, "Razor Ice": {"builds": ["multihit"]}, "War Stomp": {"builds": ["multihit"]},
 	"Sweeping Strikes": {"builds": ["multihit"]}, "Precision Strike": {"builds": ["multihit"]},
 	"Berserk": {"builds": ["multihit"]}, "Kill Command": {"builds": ["bleed", "multihit"]},
 	"Arcane Arrows": {"builds": ["multihit"]},
-	"Arcane Echo": {"feeds": ["multihit"]}, "Anointing": {"feeds": ["multihit"]},
+	# THE DESIGNER, 23 DEC — Anointing is an ordinary card: it counts hits to lay Ruin, a class tool, and pays off no Multi-hit.
+	"Arcane Echo": {"feeds": ["multihit"]},
 	# RETALIATION: a strike on a hero hurts the striker after the cast; Grudge-like cards none yet.
 	"Retaliation": {"builds": ["retaliation"]}, "Feint": {"builds": ["retaliation"]}, "Tripwire": {"builds": ["retaliation"]},
 	"Consecrated Ground": {"builds": ["retaliation"]}, "Penance": {"builds": ["retaliation"]},
@@ -2992,17 +2996,18 @@ static func engine_builds(engine_id: String) -> Array:
 
 
 # The mechanics any of the cards `names` or the engines `engines` builds, in `MECHANICS`' order — what the heroes' seated
-# cards and held engines, or a fight's heroes, can make (`Run.party_builds`, `battle._mech_builds`).
+# cards and held engines, or a fight's heroes, can make (`Run.party_builds`, `battle._mech_builds`). **A build outside its
+# class's access counts toward nothing** (the designer, 23 Dec): the Hunter's Drumfire builds no Multi-hit here.
 static func builds_of(names: Array, engines: Array = []) -> Array:
 	var out: Array = []
 	for m in MECHANICS:
 		var hit := false
 		for n in names:
-			if mechanic_builds(String(n)).has(m):
+			if mechanic_builds(String(n)).has(m) and out_of_access(card_class(String(n)), [m]).is_empty():
 				hit = true
 				break
 		for e in engines:
-			if not hit and engine_builds(String(e)).has(m):
+			if not hit and engine_builds(String(e)).has(m) and out_of_access(engine_class(String(e)), [m]).is_empty():
 				hit = true
 		if hit:
 			out.append(m)
@@ -3045,10 +3050,18 @@ static func out_of_access(class_key: String, mechs: Array) -> Array:
 	return mechs.filter(func(m): return MECHANIC_KINDS.has(String(m)) and not ok_list.has(String(m)))
 
 
-# **THE ACCESS GATE FOR A CARD**: whether `card_name` may be offered to a hero of its own class — no mechanic it builds or feeds
-# lies outside that class's access. `offerable` asks it for every card; the class is where the card is authored (`card_class`).
+# **THE ACCESS GATE FOR A CARD**: whether `card_name` may be offered to a hero of its own class — no mechanic it FEEDS ON lies
+# outside that class's access (no access means no payoffs, the designer, 23 Dec). `offerable` asks it for every card; the class
+# is where the card is authored (`card_class`). No card is withheld today: what it guards is the next payoff authored.
 static func access_ok(card_name: String) -> bool:
-	return out_of_access(card_class(card_name), card_mechanics(card_name)).is_empty()
+	return out_of_access(card_class(card_name), mechanic_feeds(card_name)).is_empty()
+
+
+# The shared mechanics card `card_name` counts toward for its own class — `card_mechanics` less what lies outside the class's
+# access, which counts toward nothing (the designer, 23 Dec). What the report's table counts.
+static func class_mechanics(card_name: String) -> Array:
+	var ck := card_class(card_name)
+	return card_mechanics(card_name).filter(func(m): return out_of_access(ck, [m]).is_empty())
 
 
 # ---------- BATCH CL §1 — THE VALUE RESOLVER ----------

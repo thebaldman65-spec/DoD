@@ -556,7 +556,7 @@ func _bargain(cls: String, engs: Array) -> Dictionary:
 		_run.claim_reward()
 		for pk in _run.party_picks:
 			for e in (pk as Dictionary).get("offer", []):
-				if int((e as Dictionary).get("hero", -1)) != seat or String(_run.party_pick_needs_label(e)) != "":
+				if int((e as Dictionary).get("hero", -1)) != seat or String(_run.party_pick_waits_label(e)) != "":   # feat/shared-mechanics: a core or a builder
 					continue
 				var n := String(((e as Dictionary).get("rune", {}) as Dictionary).get("id", ""))
 				seen[n] = int(seen.get(n, 0)) + 1

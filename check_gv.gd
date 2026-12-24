@@ -1827,7 +1827,7 @@ func _answer_draft(s: Node) -> void:
 			continue
 		_pp_recorded.append(int(pk["serial"]))
 		for e in _run.party_pick_choice(int(pk["serial"])):
-			_record(int(e["hero"]), (e as Dictionary)["rune"], "cache or bargain", String(_run.party_pick_needs_label(e)) != "")
+			_record(int(e["hero"]), (e as Dictionary)["rune"], "cache or bargain", String(_run.party_pick_waits_label(e)) != "")
 	var a: Dictionary = await Gate.answer_hero_draft(self, s, true)
 	if not bool(a.get("confirmed", false)):
 		_stall = "the draft screen at %s would not confirm" % _where()

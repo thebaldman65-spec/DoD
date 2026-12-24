@@ -12,9 +12,13 @@ targets.
 - **Eight shared mechanics now have the same machinery Bleed and Burn had**: Bleed, Burn, Poison, Crit, Multi-hit,
   Retaliation, Ward and Renewal. The game knows which cards and runes **build** each (put it on the board), which **feed**
   on it (do more when it is there), and which core runes are its engine. Each has a keyword colour.
-- **Each class leans into two mechanics and dips into two** (the design's table). A class is **never offered** a card or a
-  rune for a mechanic outside its four: the Hunter's pool now holds back eight cards (five Multi-hit, two Renewal, one
-  Retaliation), the Warrior's one (Interpose), the Cleric's one (Anointing). The Mage loses nothing.
+- **Each class leans into two mechanics and dips into two** (the design's table). **No access means no payoffs** (the
+  designer, 23 Dec): a class is never offered a card, core or rune that pays off a mechanic outside its four, so a Cleric
+  never sees Red Sacrament and a Mage never Seared Veins. Cards that only strike several times, heal over time or hit back
+  stay in their pools and count toward nothing for that class: the Hunter's volleys, Salve, Spirit Bond, Tripwire and the
+  Ambusher; the Warrior's Interpose and Pommel Strike; the Cleric's Anointing. No card is held back today.
+- **A payoff with no builder is labelled, not hidden** (the designer, 23 Dec): in the heroes' pick a payoff rune nobody here
+  builds for is offered under *Needs: a Bleed builder*, and it is the one entry of four that may wait.
 - **Break gets harder each time**: an enemy's Break meter grows by half its starting size each time it Breaks in a fight
   (100 → 150 → 200 → 250), and the bar shows the grown size. Heroes' meters do not grow. A new fight starts fresh.
 - **Broken no longer gives +25% crit chance.** It still costs the turn, 30% armor, and Block and parry.
@@ -56,42 +60,43 @@ Funeral Pyre (a Burn to consume).
 leans Burn and Multi-hit, dips Crit and Ward; Cleric leans Ward and Renewal, dips Poison and Retaliation; Hunter leans Poison
 and Crit, dips Bleed and Burn. Each mechanic has one leaning class and one dipping class.
 
-**Every door asks**: a card is offered only if no mechanic it builds or feeds lies outside its class's access
+**Every door asks** (since 23 Dec, of what a card or rune FEEDS ON; at the first build, of what it built or fed): a card is
+offered only if no mechanic it feeds on lies outside its class's access
 (`Classes.access_ok`, inside `Classes.offerable`, which every draft, boss pick and party pick goes through); a rune likewise
 (`Runes.access_ok`, inside `Runes.eligible_ids`, which every rune roll goes through); and the party pick re-asks both at the
 answer (`Run.party_pick_choice`), as FD's rule asks. A party-scope rune is always the party's. Break is never out of access.
 
-**What the doors now hold back** (`check_lu` §3 prints it):
+**What the doors hold back** (`check_lu` §3 prints it): since 23 Dec no card (Warrior 0 of 54, Mage 0 of 60, Cleric 0 of 52,
+Hunter 0 of 57), and two runes: Red Sacrament (Cleric; feeds Bleed) and Seared Veins (Mage; feeds Bleed, and Burn, which the
+Mage has). At the first build the doors held back the eight Hunter cards, Interpose, Anointing and the Rune of the Ambusher
+too (§3's last column).
 
-| Class | Pool | Held back |
-|---|---|---|
-| Warrior | 54 | Interpose (Ward) |
-| Mage | 60 | — |
-| Cleric | 52 | Anointing (Multi-hit) |
-| Hunter | 57 | Kill Command, Drumfire, Aimed Volley, Arcane Arrows, Triple Shot (Multi-hit); Salve, Spirit Bond (Renewal); Tripwire (Retaliation) |
-
-Runes held back: the Rune of the Ambusher (Hunter core; Multi-hit), Red Sacrament (Cleric; feeds Bleed), Seared Veins (Mage;
-feeds Bleed — and Burn, which the Mage has).
+**The label** (since 23 Dec): `Runes.eligible_ids(…, waiting = true)` returns, beside a rune held back only for a core the hero
+does not wear, one held back only for a builder nobody here seats; a heroes' pick draws it as its one waiting entry of four
+(`Run._draw_party_offer`) and the tile reads `Run.party_pick_waits_label`: *Needs: a Bleed builder*, with the sentence
+*taken now, it sits out of every fight until a hero seats a card or core that builds Bleed*. A builder seated clears it, read
+live. Every other door (the Peddler, a single grant, the old per-hero doors) still holds it back. `check_lu` §12.
 
 ## §3 — CONTENT OUTSIDE ITS CLASS's ACCESS
 
-Everything below exists today and builds or feeds a mechanic its class has no access to. The offered ones are now held back
-(§2); the **kit** ones are still held (a kit is not offered, so no door withholds it):
+Everything below exists today and builds or feeds a mechanic its class has no access to. **Since the designer's rule of
+23 Dec** (*no access means no payoffs*, `design/draft-and-builds.md` §4) only what FEEDS ON such a mechanic is held back; what
+only builds one is offered as ever and counts toward no mechanic for its class (`Classes.builds_of`, `class_mechanics`):
 
-| Content | Class | Mechanic | Now |
-|---|---|---|---|
-| Pommel Strike | Warrior | Crit | **kit card**, still held |
-| Interpose | Warrior | Ward | held back |
-| Anointing | Cleric | Multi-hit (feeds) | held back |
-| Aimed Volley, Drumfire, Triple Shot, Arcane Arrows | Hunter | Multi-hit | held back |
-| Kill Command | Hunter | Multi-hit (and Bleed, in access) | held back |
-| Tripwire | Hunter | Retaliation | held back |
-| Salve, Spirit Bond | Hunter | Renewal | held back |
-| Rune of the Ambusher | Hunter (core) | Multi-hit | held back |
-| Red Sacrament | Cleric (rune) | Bleed | held back |
-| Seared Veins | Mage (rune) | Bleed | held back |
+| Content | Class | Mechanic | Now (23 Dec) | At LU's first build |
+|---|---|---|---|---|
+| Pommel Strike | Warrior | Crit | kit card, counts toward nothing | kit card, held |
+| Interpose | Warrior | Ward | offered, counts toward nothing | held back |
+| Anointing | Cleric | — (counts hits to lay Ruin) | offered; no mechanic row | held back (read as feeding Multi-hit) |
+| Aimed Volley, Drumfire, Triple Shot, Arcane Arrows | Hunter | Multi-hit | offered, count toward nothing | held back |
+| Kill Command | Hunter | Multi-hit (and Bleed, in access) | offered; counts toward Bleed only | held back |
+| Tripwire | Hunter | Retaliation | offered, counts toward nothing | held back |
+| Salve, Spirit Bond | Hunter | Renewal | offered, count toward nothing | held back |
+| Rune of the Ambusher | Hunter (core) | Multi-hit | offered, counts toward nothing | held back |
+| Red Sacrament | Cleric (rune) | Bleed (feeds) | **held back** | held back |
+| Seared Veins | Mage (rune) | Bleed, Burn (feeds) | **held back** | held back |
 
-**The Hunter's archery is the cost**: the Sharpshooter's volley cards are its Multi-hit. NEEDS A RULING item 3.
+No card is withheld by access today: the card door (`Classes.access_ok`, on feeds) guards the next payoff authored.
 
 ## §4 — BREAK ESCALATION, AND THE TRIM
 
@@ -112,44 +117,47 @@ blow `_ghost_hit`, the companion's `_companion_hit`). **What relied on it**, eac
 
 ## §5 — THE EIGHT × FOUR TABLE
 
-Counted from the tables (`check_lu`'s probe, `save-backups/LU-work/probes/table.gd`). A card or rune is counted once in a cell
-whether it builds or feeds; *b/f/p* is builders / feeders / payoff runes. Targets (`Classes.ACCESS_TARGETS`, the design's):
+Counted from the tables. **Recounted 23 Dec for the designer's rule** (*no access means no payoffs*; *the table's targets count
+only the classes with access*): a no-access cell counts nothing, and what sits there is listed below as *offered, counts toward
+nothing* or *held back*; a rune never offered to a class is not counted for it (Seared Veins leaves Burn × Mage). The first count
+was a probe in the session scratchpad that was not kept; this one is that table with the rule applied by hand, row by row. A card
+or rune is counted once in a cell whether it builds or feeds; *b/f/p* is builders / feeders / payoff runes. Targets (`Classes.ACCESS_TARGETS`, the design's):
 a **lean** has 1+ cores, 4–6 cards, 2–3 runes; a **dip** no core, 1–2 cards, 1 rune; no access, nothing.
 
 | Mechanic | Class | Access | Cores (target) | Cards b/f (target) | Runes b/f/p (target) | Against target |
 |---|---|---|---|---|---|---|
 | Bleed | Warrior | lean | 0 (1+) | 4/2 = 6 (4–6) | 0/2/0 = 2 (2–3) | under on cores |
-| Bleed | Mage | — | 0 (0) | 0/0 = 0 (0) | 0/1/0 = 1 (0) | over on runes |
-| Bleed | Cleric | — | 0 (0) | 0/0 = 0 (0) | 0/1/0 = 1 (0) | over on runes |
+| Bleed | Mage | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
+| Bleed | Cleric | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Bleed | Hunter | dip | 1 (0) | 6/0 = 6 (1–2) | 0/1/0 = 1 (1) | over on cores, over on cards |
 | Burn | Warrior | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
-| Burn | Mage | lean | 1 (1+) | 11/6 = 17 (4–6) | 0/6/0 = 6 (2–3) | over on cards, over on runes |
+| Burn | Mage | lean | 1 (1+) | 11/6 = 17 (4–6) | 0/5/0 = 5 (2–3) | over on cards, over on runes |
 | Burn | Cleric | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Burn | Hunter | dip | 0 (0) | 1/0 = 1 (1–2) | 0/0/0 = 0 (1) | under on runes |
 | Poison | Warrior | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Poison | Mage | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Poison | Cleric | dip | 0 (0) | 0/0 = 0 (1–2) | 0/0/0 = 0 (1) | under on cards, under on runes |
 | Poison | Hunter | lean | 1 (1+) | 6/0 = 6 (4–6) | 2/1/0 = 3 (2–3) | on target |
-| Crit | Warrior | — | 0 (0) | 1/0 = 1 (0) | 0/0/0 = 0 (0) | over on cards |
+| Crit | Warrior | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Crit | Mage | dip | 1 (0) | 1/0 = 1 (1–2) | 0/1/0 = 1 (1) | over on cores |
 | Crit | Cleric | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Crit | Hunter | lean | 1 (1+) | 2/1 = 3 (4–6) | 1/1/0 = 2 (2–3) | under on cards |
 | Multi-hit | Warrior | dip | 0 (0) | 6/0 = 6 (1–2) | 1/0/0 = 1 (1) | over on cards |
 | Multi-hit | Mage | lean | 1 (1+) | 5/1 = 6 (4–6) | 1/0/0 = 1 (2–3) | under on runes |
-| Multi-hit | Cleric | — | 0 (0) | 0/1 = 1 (0) | 0/0/0 = 0 (0) | over on cards |
-| Multi-hit | Hunter | — | 1 (0) | 5/0 = 5 (0) | 0/0/0 = 0 (0) | over on cores, over on cards |
+| Multi-hit | Cleric | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
+| Multi-hit | Hunter | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Retaliation | Warrior | lean | 0 (1+) | 3/0 = 3 (4–6) | 1/0/0 = 1 (2–3) | under on cores, cards and runes |
 | Retaliation | Mage | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Retaliation | Cleric | dip | 0 (0) | 2/0 = 2 (1–2) | 0/0/0 = 0 (1) | under on runes |
-| Retaliation | Hunter | — | 0 (0) | 1/0 = 1 (0) | 0/0/0 = 0 (0) | over on cards |
-| Ward | Warrior | — | 0 (0) | 1/0 = 1 (0) | 0/0/0 = 0 (0) | over on cards |
+| Retaliation | Hunter | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
+| Ward | Warrior | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Ward | Mage | dip | 0 (0) | 2/0 = 2 (1–2) | 1/1/0 = 2 (1) | over on runes |
 | Ward | Cleric | lean | 1 (1+) | 3/1 = 4 (4–6) | 2/2/0 = 4 (2–3) | over on runes |
 | Ward | Hunter | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Renewal | Warrior | dip | 0 (0) | 1/0 = 1 (1–2) | 0/0/0 = 0 (1) | under on runes |
 | Renewal | Mage | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 | Renewal | Cleric | lean | 0 (1+) | 5/0 = 5 (4–6) | 1/1/0 = 2 (2–3) | under on cores |
-| Renewal | Hunter | — | 0 (0) | 2/0 = 2 (0) | 0/0/0 = 0 (0) | over on cards |
+| Renewal | Hunter | — | 0 (0) | 0/0 = 0 (0) | 0/0/0 = 0 (0) | on target |
 
 Payoff runes are counted among the feeders (each feeds the mechanic it waits on): the Slaughterhouse, Red Sacrament, Seared
 Veins, Pale Prey (Bleed), Long Fuse (Burn), Long Poison (Poison), Detonating Ward (Ward), Burning Ground (Renewal).
@@ -157,26 +165,27 @@ Veins, Pale Prey (Bleed), Long Fuse (Burn), Long Poison (Poison), Detonating War
 **What is in each cell:**
 
 - **Bleed × Warrior** — builds: Hack and Slash, Rampage, Wildstrikes, Gut Rip; feeds: Battle Shout, Blood Debt; runes: the Slaughterhouse, Butcher's Bill
-- **Bleed × Mage** — rune: Seared Veins (out of access). **Bleed × Cleric** — rune: Red Sacrament (out of access)
+- **Bleed × Mage** — Seared Veins (held back). **Bleed × Cleric** — Red Sacrament (held back)
 - **Bleed × Hunter** — core: the Volley; builds: Summon Canis, Savage Sweep, Summon Companion, Call the Wilds, Call of the Wild, Kill Command; rune: Pale Prey
-- **Burn × Mage** — core: Overburn; builds: Fireball, Immolate, Firestorm, Ember Debt, Smoulder, Flamewave, Stoke, Detonation, Cinderfall, Firedraw, Pyre Wake; feeds: Funeral Pyre, Wildfire, Backdraft, Pyroblast, Slow Burn, Emberkeep; runes: Seared Veins, Long Fuse, Ember Leap, Pyre Debt, Chain Fire, Ashfall
+- **Burn × Mage** — core: Overburn; builds: Fireball, Immolate, Firestorm, Ember Debt, Smoulder, Flamewave, Stoke, Detonation, Cinderfall, Firedraw, Pyre Wake; feeds: Funeral Pyre, Wildfire, Backdraft, Pyroblast, Slow Burn, Emberkeep; runes: Long Fuse, Ember Leap, Pyre Debt, Chain Fire, Ashfall (Seared Veins is held back from the Mage)
 - **Burn × Hunter** — builds: Choking Smoke
 - **Poison × Hunter** — core: Trapper; builds: Snare Trap, Shrapnel Charge, Explosive Shot, Loaded Shot, Stalking Horse, Venom Coating; runes: Thin Blood, Second Barb (build), Long Poison (feeds)
-- **Crit × Warrior** — Pommel Strike (kit, out of access). **Crit × Mage** — core: Resonance; Ice Lance; rune: Overflow
+- **Crit × Warrior** — Pommel Strike (kit; counts toward nothing). **Crit × Mage** — core: Resonance; Ice Lance; rune: Overflow
 - **Crit × Hunter** — core: Lethal Aim; builds: Hold Breath, Summon Aguila; feeds: Crossfire; runes: Pale Prey (build), Heavy Bolts (feeds)
 - **Multi-hit × Warrior** — Hack and Slash, Rampage, War Stomp, Sweeping Strikes, Precision Strike, Berserk; rune: Butcher's Bill
 - **Multi-hit × Mage** — core: Cast Echo; builds: Firestorm, Arcane Barrage, Arcane Explosion, Magic Missiles, Razor Ice; feeds: Arcane Echo; rune: Seeking Missiles
-- **Multi-hit × Cleric** — Anointing (feeds; out of access). **Multi-hit × Hunter** — core: the Ambusher; Aimed Volley, Drumfire, Triple Shot, Kill Command, Arcane Arrows (all out of access)
-- **Retaliation × Warrior** — Retaliation, Feint, Turn the Blade; rune: Mirror Guard. **× Cleric** — Consecrated Ground, Penance. **× Hunter** — Tripwire (out of access)
-- **Ward × Warrior** — Interpose (out of access). **× Mage** — Funeral Pyre, Nexus Ward; runes: Ashfall (build), Detonating Ward (feeds)
+- **Multi-hit × Cleric** — nothing (Anointing counts hits to lay Ruin: ruled ordinary, no row). **Multi-hit × Hunter** — offered, counts toward nothing: the Rune of the Ambusher (core); Aimed Volley, Drumfire, Triple Shot, Kill Command (it counts toward Bleed), Arcane Arrows
+- **Retaliation × Warrior** — Retaliation, Feint, Turn the Blade; rune: Mirror Guard. **× Cleric** — Consecrated Ground, Penance. **× Hunter** — Tripwire (offered, counts toward nothing)
+- **Ward × Warrior** — Interpose (offered, counts toward nothing). **× Mage** — Funeral Pyre, Nexus Ward; runes: Ashfall (build), Detonating Ward (feeds)
 - **Ward × Cleric** — core feed: Conviction; builds: Divine Shield, Mantle, Vespers; feeds: Aegis Reversal; runes: Abundance, Layered Aegis (build), Deep Absorb, Bare Altar (feed)
-- **Renewal × Warrior** — Battle Trance. **× Cleric** — Renewal, Dark Pact, Consecration, Bulwark of Fortitude, Resurrection; runes: Grace (build), Burning Ground (feeds). **× Hunter** — Salve, Spirit Bond (out of access)
+- **Renewal × Warrior** — Battle Trance. **× Cleric** — Renewal, Dark Pact, Consecration, Bulwark of Fortitude, Resurrection; runes: Grace (build), Burning Ground (feeds). **× Hunter** — Salve, Spirit Bond (offered, count toward nothing)
 
 **The gaps, in short** (content, the designer's, one at a time): no Bleed core and no Retaliation core for the Warrior's leans,
 and Retaliation is under everywhere; no Renewal core for the Cleric, and Ward's only core *feeds*; the Cleric's Poison dip is
 empty; the Hunter's Crit lean has three cards; the Mage's Multi-hit lean one rune. Over: Burn's Mage lean (17 cards, 6 runes),
 the Hunter's Bleed dip (the Beastmaster's companion line), the Warrior's Multi-hit dip (6), and the Mage's Crit dip holds a
-core (Resonance) where a dip holds none.
+core (Resonance) where a dip holds none. Since the 23 Dec rule every no-access cell is on target: what sits there counts
+toward nothing, and only Red Sacrament and Seared Veins are held back.
 
 ## §6 — THE KEYWORDS
 
@@ -247,9 +256,12 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
 - **Six new keyword colours** — any card or rune text (picks screen, hero window, the fight's ability box, Peddler): a
   Hunter's Snare Trap (*Poison*, green), Ice Lance (*critical*, gold), Magic Missiles (*bolts*, pink), Retaliation (copper),
   Divine Shield (blue), Renewal (mint).
-- **The Hunter's offers** — no Kill Command, Drumfire, Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit Bond or
-  Tripwire in a Hunter's draft, boss pick or party pick; no Rune of the Ambusher. **The Warrior** no longer sees Interpose,
-  **the Cleric** Anointing; **the Mage** no Seared Veins, **the Cleric** no Red Sacrament.
+- **The offers** (since 23 Dec) — the Hunter's Kill Command, Drumfire, Aimed Volley, Arcane Arrows, Triple Shot, Salve, Spirit
+  Bond, Tripwire and the Rune of the Ambusher, the Warrior's Interpose and the Cleric's Anointing are offered as before LU;
+  **the Mage** never sees Seared Veins, **the Cleric** never Red Sacrament.
+- **The waiting payoff's label** (since 23 Dec) — in a heroes' rune pick (an elite's cache, the bargain, the Ash Market) whose
+  heroes seat no Bleed builder (a Berserker, Pyromancer, Holy and Sharpshooter seating, for one), the Slaughterhouse or Pale
+  Prey can come with *Needs: a Bleed builder* on its tile and the sentence under it.
 - **Break escalation** — Break the same enemy twice in a fight: its bar reads *Break 0/150*, then */200*.
 - **Broken** — the chip and glossary no longer promise +25% crit.
 - **The Breaker mark on the party-picks screen** — a Breaker card (Shield Slam, Execute) in the heroes' pick shows the violet
@@ -304,6 +316,42 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
    constant in `Keywords.FAMILIES`.
 7. **Class selection is not gated** — a party may still seat any class; access only governs offers.
 
+**Found in the 23 Dec work:**
+
+- **`check_gp` §4's positive arm was a coin**: *holding two engines, a hero is shown a card that reads one*, asked of one seeded
+  road that shows the heroes two picks (eight cards), where about 18% of a pick reads a held core. The returned cards re-rolled
+  the road onto 0 of 8. Re-pointed to 300 picks for the same seated heroes (137 of 1110); a control that refuses every engine
+  reader reds it. Row 402 → 401 (the road walks one check fewer).
+- **The scratchpad was cleared between sessions**: the private lane was rebuilt with `lane.sh make`, and the table's probe
+  (never kept in `save-backups`, though §5 said so) is replaced by §5's recount by hand.
+
+## THE DESIGNER's RULINGS ON LU (23 Dec), AND WHAT WAS BUILT
+
+- **Items 1, 5, 6 and 7: kept as built.**
+- **Items 3 and 4: no access blocks payoffs only** — built (§2, §3): `Classes.access_ok` and `Runes.access_ok` ask what a card or
+  rune feeds on; `Classes.builds_of` counts no build outside its class's access (`class_mechanics` for the table). The ruled list
+  returns: the Hunter's five volleys, Salve, Spirit Bond, Tripwire and the Rune of the Ambusher; Interpose; Anointing. Pommel
+  Strike stays as it is. Red Sacrament and Seared Veins stay held back. Recorded in `docs/design-rules.md`.
+- **Item 2: payoffs labelled, not hidden** — built (§2): the heroes' pick's label, counted in its one-of-four limit.
+- **The table** (§5) recounted for the rule.
+- **Verification** of the 23 Dec work: `check_lu` 472 / 0 (three controls bit: the card door on builds, 17 §3 fails; the waiting
+  list without builders, 2 §12; out-of-access builds counting, 1 §3); the quick tier green; `check_hc`, `check_gm`, `check_gs`,
+  `check_es`, `check_gp`, `check_gv`, `check_he`, `check_hf`, `check_party_picks`, `check_lp`, `check_lq`, `check_lt` by name,
+  green after `check_gp`'s repair. `check_hc`, `check_gm` and `suite_fixture` are back to class-merge's copies (their LU edits
+  asserted the withholdings the ruling undid); the gates that keep a generic access arm say *pays off* now. The full run:
+  §8's last entry.
+
+**NEEDS A RULING — the 23 Dec work's own calls** (each the designer's to reverse):
+
+1. **Anointing's row** — the census read it as feeding Multi-hit (it counts hits); the ruling lists it as ordinary, so the row is
+   dropped and the card door keeps asking feeds with no exception. *Else*: keep the row and except it at the door.
+2. **The label's words** — *Needs: a Bleed builder*, and under it *taken now, it sits out of every fight until a hero seats a
+   card or core that builds Bleed*. Player text, so yours. *Else*: any wording; one format string each.
+3. **Only the heroes' pick labels** — the Peddler and single grants (an event's one rune, the old per-hero doors) still hold a
+   payoff with no builder back, as they hold back a rune needing a missing core: they have no label surface. *Else*: label
+   there too (a screen change each).
+4. **A payoff waiting on both a core and a builder** shows the core's label alone. *Else*: show both.
+
 ## THE CHECKS THIS REPORT NAMES FOR RETIREMENT
 
 None.
@@ -313,9 +361,11 @@ None.
 1. **The lane, declared** — a code branch with the designer's verification: the quick tier during the work, one full run in
    three lanes at the end; one new gate, `check_lu`.
 2. **What was decided, and what is out of scope** — `design/draft-and-builds.md` §4's eight mechanics and access, the designer's
-   LT rulings (items 1–6 kept, item 7 declined), Break escalation at 50% and the trim, built as machinery (§1–§4). **Out of
+   LT rulings (items 1–6 kept, item 7 declined), Break escalation at 50% and the trim, built as machinery (§1–§4); the
+   designer's LU rulings of 23 Dec (no access means no payoffs; payoffs labelled), built. **Out of
    scope at LU**: every new card, rune, core and conjunction (content, with the designer one at a time), every figure but the
    ruled 50%, and the gaps in §5.
-3. **What this was written from** — the designer's brief of 21 Dec and `design/draft-and-builds.md` §4; LT
+3. **What this was written from** — the designer's brief of 21 Dec, the rulings of 23 Dec and `design/draft-and-builds.md` §4; LT
    (`feat/shared-burn-break`, `f5e3122`) on local `feat/party-picks` (`0e7a2af`), then rebased onto `class-merge` (`d57e5d8`).
-4. **The open questions** — LU's NEEDS A RULING items 1–7; the gaps in §5 as content.
+4. **The open questions** — LU's NEEDS A RULING items 1–7 are ruled (23 Dec: 1, 5, 6, 7 kept; 2–4 built as ruled); the 23 Dec
+   work's own calls 1–4; the gaps in §5 as content.

@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2437,
+  "total": 2439,
   "source": 1552,
-  "other": 456,
+  "other": 458,
   "document": 429
  },
  "floor": {
-  "pins": 2437
+  "pins": 2439
  },
  "falls": [
   {
@@ -13913,7 +13913,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#621"
+   "g": "check_lu.gd#630"
   },
   {
    "s": "check_lu.gd",
@@ -13924,7 +13924,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#620"
+   "g": "check_lu.gd#629"
   },
   {
    "s": "check_lu.gd",
@@ -13935,7 +13935,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#622"
+   "g": "check_lu.gd#631"
   },
   {
    "s": "check_lu.gd",
@@ -13946,7 +13946,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#624"
+   "g": "check_lu.gd#633"
+  },
+  {
+   "s": "check_lu.gd",
+   "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "**A payoff with no builder here is labelled, not hidden**",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lu.gd#634"
+  },
+  {
+   "s": "check_lu.gd",
+   "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "**No access means no payoffs** [designer, 23 Dec]",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_lu.gd#634"
   },
   {
    "s": "check_lu.gd",
@@ -13957,7 +13979,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#624"
+   "g": "check_lu.gd#633"
   },
   {
    "s": "check_lu.gd",
@@ -13968,7 +13990,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#624"
+   "g": "check_lu.gd#633"
   },
   {
    "s": "check_lu.gd",
@@ -13979,7 +14001,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#620"
+   "g": "check_lu.gd#629"
   },
   {
    "s": "check_party_picks.gd",

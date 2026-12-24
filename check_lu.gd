@@ -57,9 +57,15 @@ const BOON_READ := ["Resurrection", "Spirit Bond", "Funeral Pyre"]
 const FEEDER_SITES := {
 	"Crossfire": ["scripts/battle.gd", "", "attacker.has_status(\"crossfire\")"],
 	"Arcane Echo": ["scripts/battle.gd", "", "has_status(\"arcane_echo\")"],
-	"Anointing": ["scripts/battle.gd", "", "attacker.has_status(\"anointed\")"],
 	"Aegis Reversal": ["scripts/battle.gd", "_special_aegis_reversal", "get_status(\"barrier\")"],
 }
+# THE DESIGNER, 23 DEC — no access means no payoffs: the out-of-access cards and cores that only BUILD stay in their class's
+# pool and count toward no mechanic there (`draft-and-builds.md` §4). Pommel Strike is the Warrior's kit, so no offer.
+const RULED_BACK := {
+	"hunter": ["Aimed Volley", "Drumfire", "Triple Shot", "Kill Command", "Arcane Arrows", "Salve", "Spirit Bond", "Tripwire"],
+	"warrior": ["Interpose"],
+}
+# (The Cleric's Anointing, ruled back too, reads no mechanic at all since the ruling: §2 holds it.)
 const RUNE_SITES := {
 	"long_poison": ["scripts/battle.gd", "", "rune_long_poison > 0"],
 	"detonating_ward": ["scripts/battle.gd", "", "rune_detonating_ward"],
@@ -103,6 +109,7 @@ func _initialize() -> void:
 	await _s8_party_mark()
 	_s9_record()
 	await _s11_payoffs()
+	_s12_labels()
 	Engine.time_scale = 1.0
 	_s10_the_players_files()
 	print("\n    runtime %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -485,6 +492,8 @@ func _s2_feeders() -> void:
 	var sites: Array = FEEDER_SITES.keys()
 	sites.sort()
 	ok(new_feeders == sites, "§2: the new mechanics' feeders %s — the read sites name %s" % [new_feeders, sites])
+	# Anointing counts hits to lay Ruin, a class tool: ruled ordinary (the designer, 23 Dec), so it feeds on nothing.
+	ok(Classes.card_mechanics("Anointing").is_empty(), "§2: Anointing reads %s — ruled an ordinary card" % [Classes.card_mechanics("Anointing")])
 	for nm2 in FEEDER_SITES:
 		var row: Array = FEEDER_SITES[nm2]
 		var body := Gate.fn_body(String(row[0]), String(row[1]), _fn_cache) if String(row[1]) != "" else _src(String(row[0]))
@@ -533,8 +542,10 @@ func _s3_access() -> void:
 		ok(int(leans.get(m3, 0)) == 1 and int(dips.get(m3, 0)) == 1, "§3: %s has %d leaning and %d dipping classes" % [m3, leans.get(m3, 0), dips.get(m3, 0)])
 	ok(Classes.MECHANIC_KINDS.size() == 8 and not Classes.MECHANIC_KINDS.has("break") and Classes.MECHANICS.has("break"),
 		"§3: the eight are not eight, or Break is among them")
-	# THE CARD DOOR: what `offerable` withholds is exactly the out-of-access cards.
-	var withheld_n := 0
+	# THE CARD DOOR (the designer, 23 Dec — no access means no payoffs): `offerable` withholds exactly the cards that FEED ON a
+	# mechanic outside their class's access (none today: what the door guards is the next payoff authored), and offers the cards
+	# that only build one, which count toward no mechanic for their class.
+	var back_seen := 0
 	for ck2 in DESIGN:
 		var pool: Array = Classes.draft_pool(ck2) + Classes.boss_pool(ck2)
 		var held: Array = []
@@ -544,17 +555,31 @@ func _s3_access() -> void:
 				held.append(e)
 		var offered: Array = Classes.offerable(pool, held)
 		for n in pool:
-			var out: Array = Classes.out_of_access(Classes.card_class(String(n)), Classes.card_mechanics(String(n)))
-			if not out.is_empty():
-				withheld_n += 1
-				ok(not offered.has(n), "§3: %s is offered to the %s, outside its access (%s)" % [n, ck2, out])
-		print("    %s: %d of %d pool cards held back — %s" % [ck2, pool.filter(func(n): return not Classes.access_ok(String(n))).size(),
-			pool.size(), pool.filter(func(n): return not Classes.access_ok(String(n)))])
-	ok(withheld_n >= 1, "§3: no pool card lies outside its class's access — the gate holds nothing")
+			var feeds_out: Array = Classes.out_of_access(Classes.card_class(String(n)), Classes.mechanic_feeds(String(n)))
+			ok(offered.has(n) == feeds_out.is_empty() or Classes.engine_read(String(n)) != "" or Classes.pet_withholds(String(n), held),
+				"§3: %s is %s to the %s (it feeds on %s outside access)" % [n, "offered" if offered.has(n) else "withheld", ck2, feeds_out])
+		for n2 in RULED_BACK.get(ck2, []):
+			var out: Array = Classes.out_of_access(ck2, Classes.card_mechanics(String(n2)))
+			back_seen += int(pool.has(n2))
+			ok(not out.is_empty() and Classes.access_ok(String(n2)) and Classes.class_mechanics(String(n2)).filter(func(m): return out.has(m)).is_empty(),
+				"§3: %s is not a %s card outside access that is offered and counts toward nothing (out %s, counts %s)" % [
+					n2, ck2, out, Classes.class_mechanics(String(n2))])
+		print("    %s: %d of %d pool cards held back by access" % [ck2, pool.filter(func(n): return not Classes.access_ok(String(n))).size(), pool.size()])
+	print("    the ruled-back cards in their class's pools: %d of 9" % back_seen)
+	ok(back_seen >= 8, "§3: only %d of the ruled cards are in their class's pools" % back_seen)
+	ok(Classes.access_ok("Pommel Strike") and Classes.class_mechanics("Pommel Strike").is_empty(),
+		"§3: Pommel Strike is withheld, or counts toward Crit for the Warrior")
+	# THE DOOR STILL BITES: a card feeding on a mechanic its class lacks would be withheld (Gut Rip, Bleed, read as a Mage's).
+	ok(not Classes.out_of_access("mage", Classes.mechanic_feeds("Gut Rip")).is_empty(), "§3: the card door could withhold nothing")
+	# A BUILD OUTSIDE ACCESS COUNTS TOWARD NOTHING: the Hunter's Drumfire and the Ambusher build no Multi-hit; a Mage's does.
+	ok(Classes.builds_of(["Drumfire", "Salve", "Tripwire"]).is_empty() and Classes.builds_of([], ["ambusher"]).is_empty()
+		and Classes.builds_of(["Magic Missiles"]) == ["multihit"] and Classes.builds_of(["Kill Command"]) == ["bleed"],
+		"§3: a build outside access counts (Drumfire/Salve/Tripwire %s, Ambusher %s, Kill Command %s)" % [
+			Classes.builds_of(["Drumfire", "Salve", "Tripwire"]), Classes.builds_of([], ["ambusher"]), Classes.builds_of(["Kill Command"])])
 	# A Breaker is never held back for Break.
 	ok(Classes.out_of_access("warrior", ["break"]).is_empty() and Classes.out_of_access("cleric", ["break"]).is_empty(),
 		"§3: Break is out of a class's access")
-	# THE RUNE DOOR: every roll, for every class, across the doors.
+	# THE RUNE DOOR: every roll, for every class, across the doors — no rune feeding outside access.
 	_seat(["warden", "pyromancer", "holy", "sharpshooter"])
 	var leaks: Array = []
 	var checked := 0
@@ -564,14 +589,15 @@ func _s3_access() -> void:
 		ids += Runes.eligible_ids(m4, [], null)
 		for id2 in ids:
 			checked += 1
-			var out2: Array = Classes.out_of_access(String(m4["key"]), Runes.rune_mechanics(String(id2)))
+			var out2: Array = Classes.out_of_access(String(m4["key"]), Runes.rune_feeds(String(id2)))
 			if not out2.is_empty() and not Runes.is_party_scope(String(Runes.config(String(id2)).get("scope", ""))):
 				leaks.append("%s → %s (%s)" % [id2, m4["key"], out2])
 	print("    CHECKED %d rune rolls" % checked)
 	ok(checked > 40 and leaks.is_empty(), "§3: a rune roll offers outside access: %s" % [leaks])
-	for pair in [["red_sacrament", "cleric"], ["seared_veins", "mage"], ["engine_ambusher", "hunter"]]:
+	for pair in [["red_sacrament", "cleric"], ["seared_veins", "mage"]]:
 		ok(not Runes.access_ok(String(pair[0]), String(pair[1])), "§3: %s passes the access gate for the %s" % pair)
-	# THE PARTY PICK: many draws, none outside access; a planted entry is dropped at the answer.
+	ok(Runes.access_ok("engine_ambusher", "hunter"), "§3: the Rune of the Ambusher is withheld from the Hunter — ruled back")
+	# THE PARTY PICK: many draws, none feeding outside access; a planted entry is dropped at the answer.
 	var drawn := 0
 	var bad: Array = []
 	seed(11)
@@ -586,12 +612,11 @@ func _s3_access() -> void:
 				bad.append(String((ent["rune"] as Dictionary).get("id", "")))
 	print("    CHECKED %d party-pick entries" % drawn)
 	ok(drawn > 300 and bad.is_empty(), "§3: a party pick drew outside access: %s" % [bad])
-	var hunter := 3
 	_run.party_picks = []
-	_run.queue_party_pick("draft", "elite", [{"hero": hunter, "name": "Triple Shot"}, {"hero": hunter, "name": "Aimed Shot"}])
+	_run.queue_party_pick("rune", "elite", [{"hero": 2, "rune": Runes.build("red_sacrament")}, {"hero": 3, "rune": Runes.build("engine_ambusher"), "core": true}])
 	var choice: Array = _run.party_pick_choice(int(_run.party_picks[0]["serial"]))
-	ok(choice.size() == 1 and String((choice[0] as Dictionary).get("name", "")) == "Aimed Shot",
-		"§3: the answer kept an out-of-access card: %s" % [choice])
+	ok(choice.size() == 1 and String(((choice[0] as Dictionary).get("rune", {}) as Dictionary).get("id", "")) == "engine_ambusher",
+		"§3: the answer kept Red Sacrament for the Cleric, or dropped the Ambusher: %s" % [choice.map(func(c): return (c["rune"] as Dictionary).get("id", ""))])
 	_run.party_picks = []
 
 
@@ -800,6 +825,8 @@ func _s9_record() -> void:
 	ok(at >= 0 and at2 > at and at2 - at < 600, "§9: Break's conjunction rule is not beside the meter rule")
 	ok(rules.contains("### The eight shared mechanics, and Break beside them") and rules.contains("`Classes.CLASS_ACCESS`")
 		and rules.contains("BREAK_ESCALATION"), "§9: design-rules.md lacks the eight's standing rule")
+	ok(rules.contains("**No access means no payoffs** [designer, 23 Dec]") and rules.contains("**A payoff with no builder here is labelled, not hidden**"),
+		"§9: design-rules.md lacks the 23 Dec rulings (no access means no payoffs; a payoff labelled, not hidden)")
 
 
 # ── §11 — THE THREE NEW PAYOFF RUNES, DRIVEN ─────────────────────────────────
@@ -855,6 +882,59 @@ func _s11_payoffs() -> void:
 		ok(h != null and v != null and float(v) > 0.0, "§11: %s worn by the %s stamps no %s in a fight" % [id2, key, PAYOFFS[id2][2]])
 		s.queue_free()
 		await process_frame
+
+
+# ── §12 — A PAYOFF WITH NO BUILDER IS LABELLED, NOT HIDDEN ──────────────────────
+
+func _s12_labels() -> void:
+	print("\n§12 — a payoff nobody here builds for is offered labelled, as the one of four that waits")
+	# A seating whose kits build no Bleed, so the Warrior's Slaughterhouse waits on a builder.
+	var found := false
+	for a in Classes.SPEC_IDS["warrior"]:
+		for b in Classes.SPEC_IDS["mage"]:
+			for c in Classes.SPEC_IDS["cleric"]:
+				for d in Classes.SPEC_IDS["hunter"]:
+					if found:
+						continue
+					_seat([a, b, c, d])
+					found = not _run.party_builds().has("bleed")
+	ok(found, "§12: every seating builds Bleed — the label has no case to drive")
+	if not found:
+		return
+	print("    a seating with no Bleed builder: %s, builds %s" % [_run.party.map(func(m): return m["spec"]), _run.party_builds()])
+	var w: Dictionary = _run.party[0]
+	var owned: Array = Runes.owned_names(w, _run.party_rune_names())
+	var builds: Array = _run.party_builds()
+	ok(not Runes.eligible_ids(w, owned, builds).has("slaughterhouse_rune") and Runes.eligible_ids(w, owned, builds, true).has("slaughterhouse_rune"),
+		"§12: the Slaughterhouse is not held out of the ready list and into the waiting one with no Bleed builder")
+	ok(not Runes.eligible_ids(w, owned, builds, true).has("red_sacrament") and not Runes.eligible_ids(_run.party[2], [], builds, true).has("red_sacrament"),
+		"§12: an out-of-access payoff is offered as waiting")
+	var entry := {"hero": 0, "rune": Runes.build("slaughterhouse_rune")}
+	ok(_run.party_pick_needs(entry) == "" and _run.party_pick_waits_on_mechanic(entry) == "bleed"
+		and _run.party_pick_waits_label(entry) == "Needs: a Bleed builder",
+		"§12: the entry's label reads '%s'" % _run.party_pick_waits_label(entry))
+	_run.party_picks = []
+	_run.queue_party_pick("rune", "elite", [entry])
+	ok(_run.party_pick_choice(int(_run.party_picks[0]["serial"])).size() == 1, "§12: the labelled payoff cannot be taken")
+	ok(Runes.sits_out("slaughterhouse_rune", _run.held_engines(w), [], builds), "§12: taken, the payoff does not sit out")
+	_run.party_picks = []
+	# THE ROLL: across many caches, at most one entry of four waits (a core or a builder), and a builder-waiting one comes.
+	seed(5)
+	var two := 0
+	var mech_seen := 0
+	for _r in 400:
+		var waits := 0
+		for e in _run.roll_party_runes():
+			if _run.party_pick_waits_label(e) != "":
+				waits += 1
+			mech_seen += int(_run.party_pick_waits_on_mechanic(e) != "")
+		two += int(waits > 1)
+	print("    CHECKED 400 caches: %d with a builder-waiting payoff entry, %d with two waiting" % [mech_seen, two])
+	ok(two == 0 and mech_seen > 0, "§12: caches with two waiting entries %d; with a builder-waiting payoff %d of 400" % [two, mech_seen])
+	# A builder seated clears the label, read live.
+	var lab_before: String = _run.party_pick_waits_label(entry)
+	ok(lab_before != "" and _run.party_pick_waits_label({"hero": 0, "rune": Runes.build("long_poison")}) == "",
+		"§12: a payoff whose mechanic is built here is labelled")
 
 
 # ── §10 — THE PLAYER's FILES ─────────────────────────────────────────────────
