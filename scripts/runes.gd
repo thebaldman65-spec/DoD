@@ -1155,7 +1155,7 @@ static func is_refused(entry: Dictionary) -> bool:
 # is the accepted cost. **HF §6 TOOK LONG POISON BACK OUT**: HC's census missed that
 # Snare Trap — every Hunter's kit card — lays the very Poison it reads when its
 # snare springs, so the row withheld a rune every Hunter could use. Six rows stood;
-# **LP §4 took Slaughterhouse to Bleed's gate** (`MECHANIC_READ`, below), and five stand.
+# **LP §4 took Slaughterhouse to Bleed's gate** (`MECHANIC_READ`, below), and **LT took Long Fuse to Burn's**; four stand.
 #
 # **AND EACH READ SITE ASKS THE SAME ENGINE, SO A ROW HERE IS TRUE AT THE SEAT AS
 # WELL AS AT THE OFFER.** A row sits out with its engine gone (`sits_out`, GX), and
@@ -1263,8 +1263,8 @@ const ENGINE_READ := {
 	"second_barb": {"engine": "trapper", "why": "a second barb on the counter-hit; the barb is the engine's"},
 	"thin_blood": {"engine": "trapper", "why": "a barb on every strike; its price (poison stops biting) reads no engine"},
 	# ── BATCH HE §1 — RULED, NOT DERIVED: the header's last three paragraphs. ──
-	"long_fuse": {"engine": "overburn", "ruled": "HE §1",
-		"why": "holds Burn's clock; Burn is the Pyromancer's, laid by his engine's Flamewave, and the stamp asks the engine"},
+	# BATCH LT — LONG FUSE's RULED ROW IS GONE (Slaughterhouse's way at LP): Burn is a shared mechanic since LT, and the rune
+	# holds the clock of every enemy's Burn whoever lit it, so it is gated on someone here building Burn (`MECHANIC_READ`).
 	"killing_cold_fk": {"engine": "permafrost", "ruled": "HE §1",
 		"why": "bills an enemy at maximum Chill; Chilled is the Cryomancer's, laid by his engine's Razor Ice, and the bill asks the engine"},
 	"deep_cold": {"engine": "permafrost", "ruled": "HE §1",
@@ -1441,7 +1441,79 @@ const MECHANIC_READ := {
 	"red_sacrament": {"mechanic": "bleed", "why": "a bleedout mends every hero"},
 	"seared_veins": {"mechanic": "bleed", "why": "the Mage's Burn reads the body's Bleed meter"},
 	"pale_prey": {"mechanic": "bleed", "why": "the crit reads Blood Loss, which only a bleedout lays"},
+	# BATCH LT — BURN's one payoff rune today: it stops every enemy's Burn counting down, whoever lit it.
+	"long_fuse": {"mechanic": "burn", "why": "holds the clock of every Burn on the enemies, whoever lit it"},
+	# feat/shared-mechanics — the payoff runes of the other six that no engine already gates.
+	"long_poison": {"mechanic": "poison", "why": "the Hunter's Poison never runs out"},
+	"detonating_ward": {"mechanic": "ward", "why": "Nexus Ward's absorb is dealt back when it ends"},
+	"burning_ground": {"mechanic": "renewal", "why": "Consecration's ground also burns the enemies"},
 }
+
+# ══ feat/shared-mechanics — EVERY RUNE's MECHANICS, FOR THE ACCESS GATE AND THE REPORT ═══════════════════════════════
+#
+# What each live rune builds or feeds on among the eight, read off its words and its read site (`docs/reports/LU.md` §2):
+# `MECHANIC_READ` above is the payoff half that the builder gate asks; this is the whole, which the ACCESS gate asks
+# (`access_ok`): a hero is never offered a rune for a mechanic his class has no access to (the design's *no access*). A core
+# rune's mechanics are its engine's (`Classes.MECHANIC_ENGINES`, `MECHANIC_ENGINE_FEEDS`), read in `rune_mechanics`.
+const MECHANIC_RUNES := {
+	"slaughterhouse_rune": {"feeds": ["bleed"]}, "red_sacrament": {"feeds": ["bleed"]},
+	"seared_veins": {"feeds": ["bleed", "burn"]}, "pale_prey": {"builds": ["crit"], "feeds": ["bleed"]},
+	"butchers_bill": {"builds": ["multihit"], "feeds": ["bleed"]},
+	"long_fuse": {"feeds": ["burn"]}, "ember_leap": {"feeds": ["burn"]}, "pyre_debt": {"feeds": ["burn"]},
+	"chain_fire": {"feeds": ["burn"]}, "ashfall": {"builds": ["ward"], "feeds": ["burn"]},
+	"long_poison": {"feeds": ["poison"]}, "thin_blood": {"builds": ["poison"]}, "second_barb": {"builds": ["poison"]},
+	"heavy_bolts": {"feeds": ["crit"]}, "overflow": {"feeds": ["crit"]},
+	"seeking_missiles": {"builds": ["multihit"]},
+	"mirror_guard": {"builds": ["retaliation"]},
+	"abundance": {"builds": ["ward"]}, "layered_aegis": {"builds": ["ward"]}, "detonating_ward": {"feeds": ["ward"]},
+	"deep_absorb": {"feeds": ["ward"]}, "bare_altar": {"feeds": ["ward"]},
+	"grace": {"builds": ["renewal"]}, "burning_ground": {"feeds": ["renewal"]},
+}
+
+
+# The mechanics among the eight rune `id` builds or feeds on: its row, its payoff row, and a core rune's engine's.
+static func rune_mechanics(id: String) -> Array:
+	var row: Dictionary = MECHANIC_RUNES.get(id, {})
+	var got: Array = (row.get("builds", []) as Array) + (row.get("feeds", []) as Array)
+	var m0 := mechanic_read(id)
+	if m0 != "":
+		got.append(m0)
+	var eng := String(_load().get(id, {}).get("engine", ""))
+	if eng != "":
+		got += Classes.engine_builds(eng) + (Classes.MECHANIC_ENGINE_FEEDS.get(eng, []) as Array)
+	var out: Array = []
+	for m in Classes.MECHANICS:
+		if got.has(m) and Classes.MECHANIC_KINDS.has(m):
+			out.append(m)
+	return out
+
+
+# The class a rune is for: its `class:` scope, else the hero's who would take it.
+static func access_class(id: String, member_key := "") -> String:
+	var scope := String(_load().get(id, {}).get("scope", "universal"))
+	return scope.trim_prefix("class:") if scope.begins_with("class:") else member_key
+
+
+# **THE ACCESS GATE FOR A RUNE**: whether `id` may be offered to a hero of class `member_key` — no mechanic it FEEDS ON lies
+# outside that class's access (no access means no payoffs, the designer, 23 Dec: Red Sacrament and Seared Veins stay held back;
+# the Rune of the Ambusher, which only builds Multi-hit, is offered and counts toward nothing). A party rune is the party's, and
+# every party holds all four classes.
+static func access_ok(id: String, member_key: String) -> bool:
+	if is_party_scope(String(_load().get(id, {}).get("scope", "universal"))):
+		return true
+	return Classes.out_of_access(access_class(id, member_key), rune_feeds(id)).is_empty()
+
+
+# The mechanics among the eight rune `id` feeds on: its row's feeds, its payoff row, and a core rune's engine's feeds.
+static func rune_feeds(id: String) -> Array:
+	var got: Array = ((MECHANIC_RUNES.get(id, {}) as Dictionary).get("feeds", []) as Array).duplicate()
+	var m0 := mechanic_read(id)
+	if m0 != "":
+		got.append(m0)
+	var eng := String(_load().get(id, {}).get("engine", ""))
+	if eng != "":
+		got += (Classes.MECHANIC_ENGINE_FEEDS.get(eng, []) as Array)
+	return Classes.MECHANICS.keys().filter(func(m): return got.has(m) and Classes.MECHANIC_KINDS.has(m))
 
 
 # The shared mechanic rune `id` feeds on, or "" — THE ONE ANSWER.
@@ -1450,9 +1522,10 @@ static func mechanic_read(id: String) -> String:
 
 
 # Whether rune `id` may be offered, or pays, where `builds` is what someone here builds: a rune that feeds on nothing always.
+# BATCH LT — a mechanic in `Classes.MECHANIC_ALWAYS` (Break: every attack builds it) never withholds its rune.
 static func mechanic_ok(id: String, builds: Array) -> bool:
 	var m := mechanic_read(id)
-	return m == "" or builds.has(m)
+	return m == "" or builds.has(m) or Classes.MECHANIC_ALWAYS.has(m)
 
 
 # The mechanics core rune `id` builds — its engine's (`Classes.MECHANIC_ENGINES`: Volley's Bleed) — or [].
@@ -1479,13 +1552,20 @@ static func locked_by_mechanic(member: Dictionary, held: Array, builds: Array) -
 
 
 # The mechanics, by name, that the runes `ids` wait on — "Bleed".
+# BATCH LT — in `Classes.MECHANICS`' order (Bleed, Burn, Break), whatever order the runes come in.
 static func mechanics_waited_on(ids: Array) -> String:
-	var names: Array = []
+	var waited: Array = []
 	for id in ids:
 		var m := mechanic_read(String(id))
-		var nm := String(Classes.MECHANICS.get(m, m))
-		if m != "" and not names.has(nm):
-			names.append(nm)
+		if m != "" and not waited.has(m):
+			waited.append(m)
+	var names: Array = []
+	for m2 in Classes.MECHANICS:
+		if waited.has(m2):
+			names.append(String(Classes.MECHANICS[m2]))
+	for m3 in waited:
+		if not Classes.MECHANICS.has(m3):
+			names.append(String(m3))
 	return " or ".join(names)
 
 
@@ -1500,7 +1580,8 @@ static func mechanics_waited_on(ids: Array) -> String:
 # callers — `generate`, `grant_rune`, `_start_rune_pool` and this file's own
 # fallback — all passed "".
 # **feat/party-picks — `waiting`**: true returns instead the runes the offer gate holds back ONLY for a core the hero does
-# not wear (every other door passes), which a party pick may offer under a `Needs: <core> core` label.
+# not wear, or (feat/shared-mechanics, the designer, 23 Dec) only for a builder nobody here seats (every other door passes),
+# which a party pick may offer labelled: `Needs: <core> core`, `Needs: a <mechanic> builder`.
 static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant = null, waiting := false) -> Array:
 	var kit := kit_names(member)
 	var out: Array = []
@@ -1528,14 +1609,21 @@ static func eligible_ids(member: Dictionary, owned_names: Array, builds: Variant
 		if req != "" and not kit.has(req):
 			continue
 		# BATCH GV — A RUNE THAT READS AN ENGINE HE HAS NOT EQUIPPED IS NOT ROLLED.
-		if waiting:
-			if offerable(String(id), equipped) or not _engine_withheld(String(id), equipped) \
-					or (reads_companion(String(id)) and Classes.dismisses_pet(equipped)):
-				continue
-		elif not offerable(String(id), equipped):
-			continue
 		# BATCH LP §4 — A RUNE THAT FEEDS ON A MECHANIC NOBODY HERE BUILDS IS NOT ROLLED.
-		if builds != null and not mechanic_ok(String(id), builds):
+		# feat/shared-mechanics (the designer, 23 Dec) — `waiting` takes both: the runes held back only for a core he does not
+		# wear, or only for a builder nobody here seats, which a party pick offers labelled (`Run.party_pick_waits_label`).
+		var eng_ok := offerable(String(id), equipped)
+		var mech_ok := builds == null or mechanic_ok(String(id), builds)
+		if waiting:
+			if eng_ok and mech_ok:
+				continue
+			if not eng_ok and (not _engine_withheld(String(id), equipped) \
+					or (reads_companion(String(id)) and Classes.dismisses_pet(equipped))):
+				continue
+		elif not eng_ok or not mech_ok:
+			continue
+		# feat/shared-mechanics — A RUNE FOR A MECHANIC HIS CLASS HAS NO ACCESS TO IS NEVER ROLLED, whoever asks.
+		if not access_ok(String(id), String(member.get("key", ""))):
 			continue
 		if owned_names.has(display_name(e)):
 			continue

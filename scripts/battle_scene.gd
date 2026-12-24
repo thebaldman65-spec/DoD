@@ -877,9 +877,10 @@ func _spawn_units() -> void:
 	_apply_battle_modifier()
 	# feat/fight-modifiers — what the events laid on this fight, stamped beside the bargain's.
 	_apply_fight_mods()
-	_stamp_fk_enemy_runes()
-	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`).
+	# BATCH LP §4 — WHO BUILDS A SHARED MECHANIC IN THIS FIGHT, off the heroes as they stand fielded (`_fight_builds`) —
+	# read before the stamp below since LT, because Long Fuse's stamp asks it.
 	_mech_builds = _fight_builds()
+	_stamp_fk_enemy_runes()
 	# Batch AS §0: the opening roll seeds off EFFECTIVE speed, not the raw
 	# stat. Every reschedule site in this file has always divided by
 	# effective_speed() — so Chilled, Slowed and Quick Draw have always bent
@@ -1359,7 +1360,11 @@ func _run_battle() -> void:
 		_ambush_spend(u)
 		# BATCH KJ — A NEW TURN: the guards may each take one blow in it, and a healer's turn moves The Rite.
 		_kj_guard_used.clear()
-		_kj_rite_turn(u)
+		# feat/shared-mechanics — AN ENEMY WHOSE TURN THE DEBUG SWITCH SKIPS (`debug_enemies_off`, "Enemy attacks OFF") MOVES NO
+		# RITE: the switch means the enemies do nothing, and a Rite completing every few skipped turns made a Ritual unwinnable
+		# for the gates' bot, which strikes the lowest share and not the healer (`check_gj`'s road, re-rolled, never left one).
+		if not (debug_enemies_off and not u.is_hero):
+			_kj_rite_turn(u)
 		# Field-size proxy: count the enemies still standing as round 3 opens
 		# (every unit at speed 100 acts once per 100 timeline ticks).
 		if sim and not _r3_recorded and u.next_time >= 200.0:

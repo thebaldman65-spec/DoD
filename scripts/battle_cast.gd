@@ -1462,9 +1462,9 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 						_log("   → Battle Poise: the parry buys a free GUARD CHANGE — no action spent",
 							"#7cc8f0")
 						_swordmaster_switch(strike_target)
-		# Pommel Strike carries its own keen crit base (`POMMEL_STRIKE_CRIT`).
-		var crit_chance := (POMMEL_STRIKE_CRIT if ab.display_name == "Pommel Strike" else CRIT_CHANCE) \
-			+ (0.25 if strike_target.broken else 0.0)
+		# Pommel Strike carries its own keen crit base (`POMMEL_STRIKE_CRIT`). A Broken target gives no crit chance since
+		# feat/shared-mechanics (*Broken no longer gives +25% crit chance*, the designer's, 21 Dec).
+		var crit_chance := (POMMEL_STRIKE_CRIT if ab.display_name == "Pommel Strike" else CRIT_CHANCE)
 		# RUNAWAY RESONANCE, CLAUSE 3: +1% crit per stack, LINEAR and
 		# deliberately so — one stable term a player can hold in their head
 		# beside two that compound. The Rune of the Wide Current is the only

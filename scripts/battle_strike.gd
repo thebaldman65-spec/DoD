@@ -127,16 +127,18 @@ func _field_enemy(kind: String, spot: Vector2, idx: int) -> BattleUnit:
 # the spawn, copied onto each such body, is the whole population rather than a
 # first instalment of it.
 #
-# **BATCH HE §1 — AND EACH STAMP ASKS ITS WEARER'S ENGINE (ruled).** Long Fuse is
-# the Pyromancer's and Deep Cold the Cryomancer's, gated on the engine that lays
-# what each reads — Overburn's Flamewave lays Burn, Permafrost's Razor Ice lays
-# Chilled (`Runes.ENGINE_READ`). A wearer without it is told the rune sits out
-# (GX), and this is what makes that true: no engine, no stamp, however much Burn
-# or Chill a drafted card lights. Read once, here, for the reason the stamp
+# **BATCH HE §1 — AND EACH STAMP ASKS ITS GATE (ruled).** Deep Cold is the
+# Cryomancer's, gated on the engine that lays what it reads — Permafrost's Razor Ice
+# lays Chilled (`Runes.ENGINE_READ`). **Long Fuse asks Burn's builders since LT**:
+# Burn is a shared mechanic, so the stamp holds while someone here builds Burn
+# (`Runes.MECHANIC_READ`, `_mech_builds`), whoever lit the fire. A wearer without
+# his gate is told the rune sits out (GX), and this is what makes that true: no
+# gate, no stamp, however much Burn or Chill a card lights. Read once, here, for the reason the stamp
 # itself is here — the wearer's slots are fixed for the fight.
 func _stamp_fk_enemy_runes() -> void:
 	var lf := _living_hero_with("rune_long_fuse")
-	if lf != null and not lf.has_engine("overburn"):
+	# BATCH LT — Long Fuse asks whether someone here builds Burn (`Runes.MECHANIC_READ`), not its wearer's engine.
+	if lf != null and not _mech_builds.has("burn"):
 		lf = null
 	var dc := _living_hero_with("rune_deep_cold")
 	if dc != null and not dc.has_engine("permafrost"):
@@ -2997,10 +2999,9 @@ func _ghost_hit(hunter: BattleUnit, kind: String, victim: BattleUnit,
 			* hunter.kinds_summoned.size()
 	# BATCH EW: named so the roll and the surplus read ONE value. A bodiless
 	# blow carries the hunter's own crit chance and NOT the party boon, so this
-	# total is three terms and reaches 1.0 nowhere in the live tree (EW §0) —
+	# total is two terms since feat/shared-mechanics (a Broken target's 25% is gone) and reaches 1.0 nowhere (EW §0) —
 	# the call is here so the rule holds if a later term changes that.
-	var gh_chance := CRIT_CHANCE + hunter.crit_bonus \
-		+ (0.25 if victim.broken else 0.0)
+	var gh_chance := CRIT_CHANCE + hunter.crit_bonus
 	var is_crit := randf() < gh_chance
 	if is_crit:
 		raw *= 1.5 + _crit_excess_mult(gh_chance)
@@ -3182,8 +3183,8 @@ func _companion_hit(comp: BattleUnit, victim: BattleUnit, dmg: float, pr: int,
 	var raw := (dmg + comp.companion_power) * randf_range(_volley_floor(comp.pack_master, victim), 1.1)
 	# BATCH EW: named so the roll and the surplus read ONE value. The companion
 	# inherits `crit_bonus` from its hunter (`_spawn_companion`) and wears none of
-	# the strike loop's other terms, so this total is three terms as well.
-	var ch_chance := CRIT_CHANCE + comp.crit_bonus + (0.25 if victim.broken else 0.0)
+	# the strike loop's other terms, so this total is two terms as well (feat/shared-mechanics took the Broken 25%).
+	var ch_chance := CRIT_CHANCE + comp.crit_bonus
 	var is_crit := randf() < ch_chance
 	if is_crit:
 		raw *= 1.5 + _crit_excess_mult(ch_chance)

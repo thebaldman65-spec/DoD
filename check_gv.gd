@@ -136,7 +136,7 @@ const ROWS := {
 	# **BATCH HF §6 TOOK LONG POISON BACK OUT** (the designer): Snare Trap, in
 	# every Hunter's kit, lays the very Poison it reads when the snare springs, so
 	# it is `STATUS` in the groups below and its read site asks no engine.
-	"long_fuse": "overburn", "killing_cold_fk": "permafrost", "deep_cold": "permafrost",
+	"killing_cold_fk": "permafrost", "deep_cold": "permafrost",
 	"mirror_guard": "seasoned",
 	"bared_plate": "heavy_plating",
 	# BATCH LP §4 — THE SLAUGHTERHOUSE LEFT BLOOD FRENZY's ROW FOR THE `MECHANIC` GROUP (HE §1 overturned in part): it is
@@ -184,10 +184,6 @@ const GROUPS := {
 	# which GW's own pre-pass measured before this line moved (18 against 15 on
 	# BOTH arms) and which §1 below asserts.
 	"shared_hide": ["CARD", "a companion, which Call the Wilds fields with no engine"],
-	# BATCH HF §6 — the STATUS group's one member again: the Poison is Snare
-	# Trap's, a kit card every Hunter holds, and the snare springs it with the
-	# Hunter as its source (`_apply_poison`), the door the rune reads.
-	"long_poison": ["STATUS", "the Poison Snare Trap lays when it springs — every Hunter's kit card"],
 	# **BATCH HF §0-§4 — `KIT`: FIFTEEN RUNES WRITTEN TO READ NO ENGINE.** Each
 	# reads only its class's kit cards and basic, its class resource, a status
 	# its kit lays, or healing and damage in general (the designer's rule, HF §0),
@@ -199,12 +195,10 @@ const GROUPS := {
 	# reds rather than reading clean.
 	"abundance": ["KIT", "healing: the overheal of a heal he lands"],
 	"returned_burden": ["KIT", "Unburden, a Cleric kit card"],
-	"burning_ground": ["KIT", "Consecration, a Cleric kit card"],
 	"eleventh_hour": ["KIT", "Ministration, a Cleric kit card"],
 	"vow_of_silence": ["KIT", "healing, and damage in general"],
 	"unravel": ["KIT", "Magic Burst's Elemental Weakness, a Mage kit card's status"],
 	"seeking_missiles": ["KIT", "Magic Missiles, and Magic Burst's Elemental Weakness"],
-	"detonating_ward": ["KIT", "Nexus Ward, a Mage kit card"],
 	"clarity": ["KIT", "his Mana, the class resource"],
 	"profligate": ["KIT", "his Mana, the class resource"],
 	"goading_roar": ["KIT", "Mocking Blow's taunt, a Warrior kit card's status"],
@@ -246,6 +240,14 @@ const GROUPS := {
 	"red_sacrament": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
 	"seared_veins": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
 	"pale_prey": ["MECHANIC", "Bleed, built by a card or a core rune someone here has equipped"],
+	# BATCH LT — LONG FUSE LEFT OVERBURN's ROW FOR THIS GROUP: Burn is a shared mechanic, and `check_lt` §3 is its arm.
+	"long_fuse": ["MECHANIC", "Burn, built by a card or a core rune someone here has equipped (Overburn's row until LT)"],
+	# feat/shared-mechanics (LU) — THREE MORE JOINED THIS GROUP: Long Poison (from STATUS, HF §6), Detonating Ward and Burning
+	# Ground (from KIT) wait on Poison, Ward and Renewal, three of the eight shared mechanics; `check_lu` §11 is their arm (the
+	# doors with a builder and without, each worn in a fight, and the census that every lineage seating's kits build all three).
+	"long_poison": ["MECHANIC", "Poison, built by a card or a core rune someone here has equipped (STATUS until LU: Snare Trap's)"],
+	"detonating_ward": ["MECHANIC", "Ward, built by a card or a core rune someone here has equipped (KIT until LU: Nexus Ward's)"],
+	"burning_ground": ["MECHANIC", "Renewal, built by a card or a core rune someone here has equipped (KIT until LU: Consecration's)"],
 }
 
 # The cards a drive casts beyond the one `requires_ability` names, seated drafted
@@ -937,6 +939,9 @@ func _s1_every_rune_driven() -> void:
 	var mech := 0
 	var hf_src := preload("res://battle_source.gd").get_file_as_string("res://check_hf.gd")
 	var lp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lp.gd"))
+	# BATCH LT — Burn's mechanic rune (Long Fuse) is driven by `check_lt` §3, worn with a Burn builder here and without.
+	var lt_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lt.gd"))
+	var lu_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lu.gd"))
 	var ho_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_ho.gd"))
 	var hp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_hp.gd"))
 	for id in _ordinary():
@@ -972,8 +977,14 @@ func _s1_every_rune_driven() -> void:
 		# BATCH LP §4 — A `MECHANIC` RUNE IS GATED ON A BUILDER SOMEONE HERE HAS EQUIPPED, NOT ON ITS WEARER's ENGINE, SO THE
 		# FOUR ARMS BELOW HAVE NOTHING TO HOLD: `check_lp` §6 DRIVES IT WORN WITH A BUILDER SEATED AND WITHOUT (the group's comment).
 		if String(GROUPS.get(id, [""])[0]) == "MECHANIC":
-			ok(lp_src.contains('"%s"' % id) and lp_src.contains("const FEEDER_RUNES := [") and lp_src.contains("func _s6_runes("),
-				"§1: %s feeds on a shared mechanic and `check_lp` §6 does not drive it — a MECHANIC rune nobody drives" % id)
+			var by_lp: bool = Runes.mechanic_read(String(id)) == "bleed" and lp_src.contains('"%s"' % id) \
+				and lp_src.contains("const FEEDER_RUNES := [") and lp_src.contains("func _s6_runes(")
+			var by_lt: bool = Runes.mechanic_read(String(id)) == "burn" and lt_src.contains('_rune("%s")' % id) \
+				and lt_src.contains("func _s3_long_fuse(")
+			var by_lu: bool = ["poison", "ward", "renewal"].has(Runes.mechanic_read(String(id))) \
+				and lu_src.contains('"%s": [' % id) and lu_src.contains("func _s11_payoffs(")
+			ok(by_lp or by_lt or by_lu,
+				"§1: %s feeds on a shared mechanic and none of `check_lp` §6, `check_lt` §3 and `check_lu` §11 drives it — a MECHANIC rune nobody drives" % id)
 			mech += 1
 			continue
 		var ew: Dictionary = await _arm(id, true, true)
@@ -1597,8 +1608,10 @@ func _s3_what_can_be_offered() -> void:
 			func(i): return String(Runes.config(String(i)).get("scope", "")) == "class:" + cls)
 		# THE SET NO GATE WITHHOLDS FROM A HERO HOLDING NOTHING: not a row, no card
 		# to name, and — with no dismisser slotted — any rune needing a companion.
+		# feat/shared-mechanics (LU): AND NOTHING OUTSIDE THE CLASS's ACCESS (Red Sacrament, Seared Veins), which no roll offers.
 		var free: Array = mine.filter(func(i): return (not ROWS.has(String(i))
-			and String(Runes.config(String(i)).get("requires_ability", "")) == ""))
+			and String(Runes.config(String(i)).get("requires_ability", "")) == ""
+			and Runes.access_ok(String(i), cls)))
 		# BATCH HO §3 — AND THE CREST'S RUNES, WHICH EVERY HERO IS OFFERED: scoped to
 		# no class, on no row, naming no card. The class's own set is still `mine`.
 		var crest_ids: Array = _ordinary().filter(
@@ -1814,7 +1827,7 @@ func _answer_draft(s: Node) -> void:
 			continue
 		_pp_recorded.append(int(pk["serial"]))
 		for e in _run.party_pick_choice(int(pk["serial"])):
-			_record(int(e["hero"]), (e as Dictionary)["rune"], "cache or bargain", String(_run.party_pick_needs_label(e)) != "")
+			_record(int(e["hero"]), (e as Dictionary)["rune"], "cache or bargain", String(_run.party_pick_waits_label(e)) != "")
 	var a: Dictionary = await Gate.answer_hero_draft(self, s, true)
 	if not bool(a.get("confirmed", false)):
 		_stall = "the draft screen at %s would not confirm" % _where()

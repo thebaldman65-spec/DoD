@@ -8,7 +8,7 @@ extends RefCounted
 #
 # **A KEYWORD is a word a card's or a rune's own text already says, drawn in its family's colour and bold wherever that text is
 # shown**, so a card that makes Bleed and a rune that cashes it in carry the same red word, and nothing says they go together.
-# One family ships: BLEED — the word and its forms (*bleeds*, *bleeding*, *bleedout*, *bled*) and *Blood Loss*, the status only a
+# BLEED shipped first (LQ); BURN and BREAK joined at LT; the other six of the eight at feat/shared-mechanics (`FAMILIES` below). BLEED — the word and its forms (*bleeds*, *bleeding*, *bleedout*, *bled*) and *Blood Loss*, the status only a
 # bleedout lays (so Pale Prey, whose text names Blood Loss and not Bleed, carries the family's red too — LQ's call). The next
 # family is the designer's to name; a family is one row of `FAMILIES`.
 #
@@ -26,6 +26,54 @@ const FAMILIES := {
 	"bleed": {
 		"color": Color(0.85, 0.3, 0.3),
 		"patterns": ["bleed(?:s|ing|outs?)?", "bled", "blood loss"],
+	},
+	# BATCH LT — BURN (design/draft-and-builds.md §4): the word and its forms, in the Burn chip's orange (`STATUS_INFO`,
+	# the colour its float text already wears). *Burn the Mage's own life* (Phoenix Rebirth) is drawn too: the one use of
+	# the word in a card's text that is not the status (`docs/reports/LT.md`).
+	"burn": {
+		"color": Color(1.0, 0.55, 0.2),
+		"patterns": ["burn(?:s|ing|ed)?"],
+	},
+	# BATCH LT — BREAK: the word, *Broken*, *Breaking* and the BREAKER mark, in the Broken chip's violet (the colour of the
+	# Break float and the meter's start). NOT *breaks*: five of its seven uses in a card's text are a shield or a hold that
+	# breaks (Divine Shield, Mantle, Shatter, Divine Presence, Last Howl), not the meter.
+	"break": {
+		"color": Color(0.8, 0.4, 1.0),
+		"patterns": ["break(?:ing|ers?)?", "broken"],
+	},
+	# feat/shared-mechanics — THE OTHER SIX OF THE EIGHT (design/draft-and-builds.md §4). Each is the words a card or rune that
+	# builds or feeds it already says; the colours are the batch's (the chips' where a chip exists: Poison's green, Barrier's
+	# cyan for Ward, Renewal's green made paler so it is not Poison's) and the designer's to move (`docs/reports/LU.md`).
+	"poison": {
+		"color": Color(0.45, 0.8, 0.3),
+		"patterns": ["poison(?:s|ed|ing)?"],
+	},
+	# CRIT: the word and *critical* (a *critical hit*, *critical strike*, *critical multiplier*).
+	"crit": {
+		"color": Color(1.0, 0.85, 0.25),
+		"patterns": ["crit(?:s|ical(?:ly)?)?"],
+	},
+	# MULTI-HIT: no card says the word, so the family is the count of strikes the card names — *Three arrows*, *Six bolts*,
+	# *3 shockwaves*, *Three brutal strikes* (one word between) — and *strike TWICE*, *land twice*.
+	"multihit": {
+		"color": Color(0.95, 0.5, 0.75),
+		"patterns": ["multi-hits?",
+			"(?:two|three|four|five|six|[2-8](?:-[2-8])?)(?: [a-z]+)? (?:hits|strikes|bolts|arrows|shots|cuts|shards|shockwaves|bites)",
+			"(?:strikes?|lands?|hits?) twice"],
+	},
+	"retaliation": {
+		"color": Color(0.85, 0.65, 0.45),
+		"patterns": ["retaliat(?:e|es|ed|ing|ion)", "reflects?"],
+	},
+	# WARD: *ward* and its forms, a *barrier*, what an absorb does, and the two shields that are one (Divine Shield, a shield
+	# charge) — not a bare *shield* (Shield Slam, Mana Shield, Shieldwall are no Ward).
+	"ward": {
+		"color": Color(0.40, 0.85, 0.95),
+		"patterns": ["wards?", "warded", "barriers?", "absorb(?:s|ed)?", "divine shield", "shield charges?"],
+	},
+	"renewal": {
+		"color": Color(0.6, 0.95, 0.75),
+		"patterns": ["renewal", "regenerat(?:e|es|ion)"],
 	},
 }
 

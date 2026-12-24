@@ -82,6 +82,9 @@ var _g := Gate.new()
 var _run: Node = null
 var _player := {}
 var _tag := ""
+# BATCH LT — Burn and Break joined Bleed in `Keywords.FAMILIES`: a drawn keyword of ANY family opens with this, so the counts
+# below (every keyword a text shows is drawn) read every family; §1's forms still read Bleed's own red (`_tag`).
+const _ANY_TAG := "[b][color=#"
 var _bleed_cards: Array = []
 
 
@@ -181,12 +184,12 @@ func _rich_under(n: Node) -> Array:
 
 
 func _draws(r: RichTextLabel) -> bool:
-	return r != null and r.bbcode_enabled and String(r.text).contains(_tag)
+	return r != null and r.bbcode_enabled and String(r.text).contains(_ANY_TAG)
 
 
 # A rich label draws every keyword its words show, and only those: a tile cut short of the word has none to draw.
 func _whole(r: RichTextLabel) -> bool:
-	return r != null and r.bbcode_enabled and Keywords.found(r.get_parsed_text()).size() == String(r.text).count(_tag)
+	return r != null and r.bbcode_enabled and Keywords.found(r.get_parsed_text()).size() == String(r.text).count(_ANY_TAG)
 
 
 # ── §1 — THE DOOR ────────────────────────────────────────────────────────────
@@ -315,7 +318,7 @@ func _s2_corpus() -> void:
 			carriers += 1
 			if not _bleed_cards.has((ab as Ability).display_name):
 				_bleed_cards.append((ab as Ability).display_name)
-			if Keywords.bbcode(w).count(_tag) != n:
+			if Keywords.bbcode(w).count(_ANY_TAG) != n:
 				bad.append((ab as Ability).display_name)
 	var rcarriers := 0
 	for id in Runes._load():
@@ -325,19 +328,25 @@ func _s2_corpus() -> void:
 		if rn == 0:
 			continue
 		rcarriers += 1
-		if Keywords.bbcode(rw).count(_tag) != rn:
+		if Keywords.bbcode(rw).count(_ANY_TAG) != rn:
 			bad.append(String(id))
 	print("    CHECKED %d texts: %d card texts and %d runes say a family word (%d cards)" % [texts, carriers, rcarriers,
 		_bleed_cards.size()])
 	ok(carriers >= 12 and rcarriers >= 8 and bad.is_empty(), "§2: a text's keywords are not all drawn: %s" % [bad])
 	var none: Array = []
+	# LP's tables are Bleed's rows: feat/shared-mechanics put seven more mechanics in the same tables, so the walk reads the
+	# rows that build or feed Bleed, and asks for Bleed's own (red) word.
 	for nm in Classes.MECHANIC_CARDS:
+		if not Classes.card_mechanics(String(nm)).has("bleed"):
+			continue
 		var ab2: Ability = Classes.pool_ability(String(nm))
 		var words := "" if ab2 == null else ab2.description + " " + ab2.perfect_text
-		if ab2 == null or Keywords.found(words).is_empty():
+		if ab2 == null or not Keywords.found(words).any(func(f): return String(f[0]) == "bleed"):
 			none.append(String(nm))
 	for rid in Runes.MECHANIC_READ:
-		if Keywords.found(Runes.shown_desc(Runes.build(String(rid)))).is_empty():
+		if Runes.mechanic_read(String(rid)) != "bleed":
+			continue
+		if not Keywords.found(Runes.shown_desc(Runes.build(String(rid)))).any(func(f): return String(f[0]) == "bleed"):
 			none.append(String(rid))
 	none.sort()
 	print("    the table's cards and runes that say no family word: %s" % [none])

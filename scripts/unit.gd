@@ -238,7 +238,15 @@ var mana_regen_bonus := 0        # class passive: Mage Evocation
 var healing_received_mult := 1.0 # class passive: Cleric Holy Conduit
 var mana_gain_cut := 0.0         # class: the Cleric's Mana gain cut (JN §0.1), armed at spawn once the bar is settled
 
-var broken := false         # Broken: defenses down, crit vulnerable
+var broken := false         # Broken: defenses down (since feat/shared-mechanics no longer crit vulnerable)
+# feat/shared-mechanics — BREAK ESCALATION (`design/draft-and-builds.md` §4, *Break changes*, the designer's, 21 Dec): each time
+# the same ENEMY is Broken in a fight, its meter needs 50% more pressure to Break again — 50% of its STARTING size, added per
+# Break (100, then 150, then 200). `break_base` is the size it started the fight with (taken at its first Break), `times_broken`
+# how often it has Broken; the new size is written where the Break ends (`recover_from_break`), so the bar reads `Break n/150`
+# from the turn it stands up. A hero's meter does not escalate (the rule is about Break loops on an enemy).
+const BREAK_ESCALATION := 0.5
+var times_broken := 0
+var break_base := 0
 var broken_pending := false # will lose its next turn
 var broken_extra_turns := 0 # Overpower holds the Broken window open longer
 var dead := false
@@ -5546,7 +5554,12 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 			just_broke = true
 			modulate = Color(0.85, 0.6, 1.0)
 			add_status("broken", "BROKEN", "B", Color(0.8, 0.4, 1.0), 1,
-				"Loses next turn. -30% armor, +25% crit chance against this unit.")
+				"Loses next turn. -30% armor, no Block or parry.")
+			# feat/shared-mechanics — the Break counted where it is written, the size it started at kept (escalation).
+			if not is_hero:
+				if times_broken == 0:
+					break_base = stability
+				times_broken += 1
 			# BATCH KJ — a Break ends a guard (the designer's pick: Breaking the guard is how it is played around).
 			if has_status("guarding"):
 				remove_status("guarding", "a Break")
@@ -5818,11 +5831,21 @@ func recover_from_break() -> void:
 	broken = false
 	broken_extra_turns = 0
 	pressure = 0
+	# feat/shared-mechanics — BREAK ESCALATION: the next Break of this enemy needs 50% of its starting size more, per Break so far.
+	if not is_hero and times_broken > 0 and break_base > 0:
+		stability = escalated_stability()
 	if mod_break_recovery < 1.0:
 		pressure = mini(int(round(stability * (1.0 - mod_break_recovery))), stability - 1)
 	modulate = Color.WHITE
 	remove_status("broken")
 	refresh_bars()
+
+
+# The size this enemy's Break meter has after `times_broken` Breaks: its starting size, +50% of it a Break (feat/shared-mechanics).
+func escalated_stability() -> int:
+	if is_hero or break_base <= 0:
+		return stability
+	return int(round(break_base * (1.0 + BREAK_ESCALATION * times_broken)))
 
 
 # Heals respect Holy Conduit (healing_received_mult), the Rally blessing

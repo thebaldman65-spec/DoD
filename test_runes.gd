@@ -362,6 +362,10 @@ func _eligibility(data: Dictionary) -> void:
 		var eng := Runes.engine_read(String(id))
 		var needs := String(e.get("requires_ability", ""))
 		var retired := Runes.is_retired(String(id))
+		# feat/shared-mechanics (LU): a rune that pays off a mechanic outside its class's access is never offered to that class
+		# (Red Sacrament and Seared Veins feed Bleed, which neither the Cleric nor the Mage has; no access means no payoffs, the
+		# designer, 23 Dec) — its arms are inverted, as a retired rune's are, and say why.
+		var no_access := not Runes.access_ok(String(id), ckey)
 		# (2) HIS OWN LINEAGE: holding the rune's engine, or his lineage's, and the
 		# cards his lineage opened with until GS, drafted (the fixtures' seat).
 		# BATCH EZ's third arm is kept: a rune naming a card this member has not
@@ -372,6 +376,8 @@ func _eligibility(data: Dictionary) -> void:
 		var owns: bool = needs == "" or Runes.kit_names(mine).has(needs)
 		if retired:
 			ok(not rolls, "%s: is RETIRED and must not roll for the lineage it was written for" % id)
+		elif no_access:
+			ok(not rolls, "%s: pays off a mechanic outside the %s's access (%s) and rolls for the lineage it was written for" % [id, ckey, Runes.rune_feeds(String(id))])
 		elif owns:
 			ok(rolls, "%s: does not roll for a %s hero of the lineage it was written for" % [id, ckey])
 		else:
@@ -386,6 +392,8 @@ func _eligibility(data: Dictionary) -> void:
 			var who := String(other) if String(other) != "" else "no-lineage"
 			if retired:
 				ok(not r2, "%s: is RETIRED and rolls for a %s %s" % [id, who, ckey])
+			elif no_access:
+				ok(not r2, "%s: lies outside the %s's access and rolls for a %s %s" % [id, ckey, who, ckey])
 			else:
 				ok(r2, "%s: does not reach a %s %s — the scope stops short of the class (HC §1)" % [id, who, ckey])
 		# (4) NO HERO OF ANOTHER CLASS.

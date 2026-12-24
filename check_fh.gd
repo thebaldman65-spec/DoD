@@ -404,7 +404,7 @@ func _s1_the_whole_run() -> void:
 				if left == "":
 					stalled = "no way off the %s screen at slot %d — a SOFTLOCK" % [
 						nm, _run.slot_idx]
-					_dead_buttons.append("%s: %s" % [nm, _labels(s)])
+					_dead_buttons.append("%s: %s" % [nm, _labels(s) if is_instance_valid(s) else "(the screen is gone)"])
 					break
 				_bump("screen:" + nm)
 			steps += 1

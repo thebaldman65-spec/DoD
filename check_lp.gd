@@ -145,8 +145,10 @@ func _table_builders() -> Array:
 
 func _via_cards() -> Array:
 	var out: Array = []
+	# Bleed's rows only: feat/shared-mechanics put Poison's Venom Coating (via its coated attacks) in the same table.
 	for nm in Classes.MECHANIC_CARDS:
-		if String((Classes.MECHANIC_CARDS[nm] as Dictionary).get("via", "")) != "":
+		var row: Dictionary = Classes.MECHANIC_CARDS[nm]
+		if String(row.get("via", "")) != "" and (row.get("builds", []) as Array).has("bleed"):
 			out.append(String(nm))
 	return out
 
@@ -555,15 +557,16 @@ func _strike_back(s: Node, foes: Array, tgt: BattleUnit) -> void:
 func _s3_builders() -> void:
 	print("\n§3 — who here builds: nobody in a bare group, a seated card, a core rune")
 	_seat(BARE)
-	ok(_run.party_builds().is_empty(), "§3: the bare group (%s) builds %s — no card or core rune of it should" % [BARE,
+	# BATCH LT — the bare group's Pyromancer builds Burn since LT (his core is Burn's engine), so this asks after Bleed alone.
+	ok(not _run.party_builds().has("bleed"), "§3: the bare group (%s) builds %s — no card or core rune of it should build Bleed" % [BARE,
 		_run.party_builds()])
 	var card := _seat_builder()
 	ok(card != "", "§3: the Warden seats none of %s when it is drafted and carried" % [BUILDER_TRY])
-	ok(_run.party_builds() == ["bleed"], "§3: with %s carried the group builds %s" % [card, _run.party_builds()])
+	ok(_run.party_builds().has("bleed"), "§3: with %s carried the group builds %s" % [card, _run.party_builds()])
 	# A core rune builds: no card, the Volley equipped on the Hunter.
 	_seat(BARE)
 	_run.party[3]["engines"] = (_run.party[3]["engines"] as Array) + [_engine("engine_volley")]
-	ok(_run.party_builds() == ["bleed"], "§3: a Hunter with the Volley core rune equipped builds %s" % [_run.party_builds()])
+	ok(_run.party_builds().has("bleed"), "§3: a Hunter with the Volley core rune equipped builds %s" % [_run.party_builds()])
 	print("    CHECKED 3 groups")
 
 
@@ -576,9 +579,13 @@ func _s4_doors() -> void:
 	var wr: Dictionary = _run.party[0]
 	var held: Array = _run.held_engines(mg)
 	var owned: Array = Runes.owned_names(mg, _run.party_rune_names())
-	ok(not Runes.eligible_ids(mg, owned, []).has("seared_veins") and Runes.eligible_ids(mg, owned, ["bleed"]).has("seared_veins")
-		and Runes.eligible_ids(mg, owned).has("seared_veins"),
-		"§4: the roll does not withhold Seared Veins with no builder and offer it with one (and a caller passing none is not asked)")
+	# feat/shared-mechanics (LU): Seared Veins feeds Bleed, outside the Mage's access, so it rolls for no Mage at all; the roll's
+	# arm is driven on Pale Prey, the Hunter's (Bleed is his dip), and Seared Veins' absence from every Mage roll is asserted.
+	var hn: Dictionary = _run.party[3]
+	var h_owned: Array = Runes.owned_names(hn, _run.party_rune_names())
+	ok(not Runes.eligible_ids(hn, h_owned, []).has("pale_prey") and Runes.eligible_ids(hn, h_owned, ["bleed"]).has("pale_prey")
+		and Runes.eligible_ids(hn, h_owned).has("pale_prey") and not Runes.eligible_ids(mg, owned, ["bleed"]).has("seared_veins"),
+		"§4: the roll does not withhold Pale Prey with no builder and offer it with one (and a caller passing none is not asked), or offers a Mage Seared Veins")
 	var w_owned: Array = Runes.owned_names(wr, _run.party_rune_names())
 	ok(not Runes.ENGINE_READ.has("slaughterhouse_rune") and Runes.mechanic_read("slaughterhouse_rune") == "bleed"
 		and not _run.held_engines(wr).has("bloodrage")
@@ -629,7 +636,7 @@ func _s4_doors() -> void:
 		var s: Node = await Gate.spawn(self, BARE, {"deterministic": true, "party": over})
 		var fight: Array = s.get("_mech_builds")
 		var runs: Array = _run.party_builds()
-		ok(fight == runs and (fight.is_empty() == (arm == "bare")),
+		ok(fight == runs and (fight.has("bleed") != (arm == "bare")),
 			"§4: the %s fight's builders %s are not the run's %s" % [arm, fight, runs])
 		s.queue_free()
 		await process_frame

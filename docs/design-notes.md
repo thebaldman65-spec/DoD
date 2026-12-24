@@ -4,6 +4,55 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## No access means no payoffs; payoffs labelled (the designer, on LU) — 2026-12-23
+
+**Why the door reads what a card feeds on, not what it builds.** The designer ruled that an ability which only happens to strike
+several times, heal over time or hit back is ordinary: a Hunter's volley is still a Hunter's card. What a class with no access
+must never be handed is the thing that rewards the mechanic, so the gate asks for feeds (and a core's feeds), and a build outside
+access counts toward nothing, so a Hunter's Drumfire unlocks no Multi-hit payoff for anyone here.
+
+**Why Anointing lost its Multi-hit row.** It counts hits because that is how it lays Ruin; it rewards no one for striking twice.
+The designer listed it among the ordinary cards, so the table reads it that way and the door needs no exception.
+
+**Why the label is a heroes' pick's alone.** Section 2's label machinery lives on the heroes' pick, with its one-in-four limit;
+the Peddler and the single grants have no label surface, so they still hold a waiting payoff back rather than sell one with no
+word on it.
+
+## The eight shared mechanics, class access, Break escalation (Batch LU) — 2026-12-21
+
+**Why the builders are measured, not listed.** The brief said Crit and Multi-hit are read from what the abilities do, and the
+same holds for every mechanic: a list written by reading descriptions drifts from the code. `check_lu` casts the corpus and
+holds each table to what the casts did (or, for Crit, to the names the crit block reads, since no figure carries it).
+
+**Why access sits inside `offerable` and `eligible_ids`.** Every card offer and every rune roll already goes through those two
+doors (FD's rule), so one line each covers the draft, the boss pick, the heroes' pick, caches, the Peddler and events; the
+heroes' pick re-asks at the answer because its offer is stored.
+
+**Why a kit card is not withheld.** Access governs offers; a kit is the class's own, never offered. Pommel Strike's Crit is a
+content question for the designer, not a door's.
+
+**Why heroes' meters do not escalate.** The ruling names *the same enemy*; a hero is Broken by the warband, and growing his
+meter would turn a punishment for the player into a shield.
+
+## Burn and Break shared (Batch LT) — 2026-12-21
+
+**Why Burn's builders are the conjunction census.** Burn is already a conjunction half, so `check_kv` §2 casts every card in
+the corpus to learn which lay it (clean boards, primed boards, riders struck back). A second census asking the same question
+would be a second answer that could drift; the table is held equal to the first, and `check_lt` casts each builder again.
+
+**Why Long Fuse moved and Ember Leap, Pyre Debt, Ashfall and Chain Fire did not.** Long Fuse stops every enemy's Burn
+counting down, whoever lit it: it pays off a shared Burn, as the Slaughterhouse pays off a shared Bleed. The other four ride
+the Overburn refund or a Mage card's handler, so the engine or the card is what they need.
+
+**Why Break needs no builder gate.** Every attack carries Break (the designer, 21 December), so a party with no Break builder
+cannot exist; a gate would always be open. `MECHANIC_ALWAYS` says so in one place.
+
+**Why the Breaker line is "beats three quarters of the class".** A top band by rank keeps every class's mark rare whatever its
+figures, and a tie never splits it: a class with many cards at one figure marks none of them by accident (a "top quarter,
+ties in" rule would mark eleven of the Mage's twenty-six). It reads the card's own figures, what the card shows.
+
+**Why *breaks* is not a Break word.** Five of its seven uses in card text are a shield or a hold that breaks.
+
 ## Walking on ends the Stranger's Thread — 2026-12-21
 
 **Why Walk on marks the thread.** Walk on used to do nothing, because Escape takes the choice that does nothing, so it set

@@ -558,7 +558,13 @@ func _s2_the_engine_gate() -> void:
 		reach.append("%s %d of %d" % [cls, bare.size(), pool.size()])
 		for card in pool:
 			var eng := Classes.engine_read(String(card))
-			if eng == "":
+			# feat/shared-mechanics (LU): a card that pays off a mechanic outside its class's access is offered to nobody of the
+			# class, engine or none (`Classes.access_ok` in `offerable`; no access means no payoffs, the designer, 23 Dec: none
+			# today) — asserted withheld, and the door says why.
+			if not Classes.access_ok(String(card)):
+				ok(not bare.has(String(card)),
+					"§2b: %s pays off a mechanic outside the %s's access (%s) and is offered to one holding no engine" % [card, cls, Classes.out_of_access(cls, Classes.mechanic_feeds(String(card)))])
+			elif eng == "":
 				ok(bare.has(String(card)),
 					"§2b: %s reads no engine and is not offered to a %s holding none" % [card, cls])
 			else:
@@ -1083,6 +1089,27 @@ func _unslot_engines() -> int:
 
 # One arm of §4: a whole run with every hero holding `engines`, drafting at
 # every offer, and the cards each of them was SHOWN recorded by name.
+# The road's heroes, seated as `_road` seats them (each class's first `per_hero` engines, equipped), with no screen.
+func _seat_road_heroes(per_hero: int) -> void:
+	seed(ROAD_SEED)
+	_run.sim_run = false
+	_run.new_run(CLASS_SEATS, [], "wanderer")
+	for i in _run.party.size():
+		_run.party[i]["spec"] = ""
+		_run.party[i]["awakened"] = true
+		var held: Array = []
+		for pid in Classes.class_engines(CLASS_SEATS[i]).slice(0, per_hero):
+			var rid := Runes.engine_rune_id(String(pid))
+			if rid == "":
+				continue
+			var r: Dictionary = Runes.build(rid)
+			r["equipped"] = true
+			held.append(r)
+		_run.party[i]["engines"] = held
+	_run.specs_chosen = true
+	_run.active = true
+
+
 func _road(label: String, per_hero: int) -> void:
 	_maps_read = 0
 	_battles = 0
@@ -1215,8 +1242,22 @@ func _s4_the_road() -> void:
 		% [two_total, gated])
 	# THE POSITIVE ARM FOR THE WHOLE GATE: holding engines a hero IS shown the
 	# cards that read them, or the gate is simply refusing everything.
-	ok(gated > 0,
-		"§4: a party holding two engines apiece was offered NO engine-reading card in a whole run — the gate refuses everyone")
+	# feat/shared-mechanics (the designer's LU rulings, 23 Dec) — RE-POINTED FROM THE ROAD TO A CENSUS OF ITS HEROES' ROLLS: a
+	# road shows the heroes two or three picks (eight to twelve cards), and two engines a hero are read by few of the pool's
+	# cards, so "one reader among eight" was a coin the seed happened to win; the nine cards the ruling returned to the pools
+	# re-rolled the road onto the other side (8 cards, 0 readers). The claim is asked of 300 picks for the same seated heroes.
+	_seat_road_heroes(2)
+	var rolled := 0
+	var readers := 0
+	for _r in 300:
+		for e in _run.roll_party_draft(false):
+			if (e as Dictionary).has("name"):
+				rolled += 1
+				# A reader of a core he HOLDS (no Needs label): one waiting on a core he lacks proves nothing here.
+				readers += int(Classes.engine_read(String(e["name"])) != "" and _run.party_pick_needs(e) == "")
+	print("      300 picks for the same heroes: %d cards, %d of them read a core their hero holds (the road's %d of %d)" % [rolled, readers, gated, two_total])
+	ok(rolled > 600 and readers > 0,
+		"§4: a party holding two engines apiece was offered NO engine-reading card in 300 picks (%d cards) — the gate refuses everyone" % rolled)
 
 	OS.set_environment("DOD_AUTOPLAY", "")
 	OS.set_environment("DOD_ENEMIES_OFF", "")
