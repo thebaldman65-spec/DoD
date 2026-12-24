@@ -322,6 +322,12 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
   road that shows the heroes two picks (eight cards), where about 18% of a pick reads a held core. The returned cards re-rolled
   the road onto 0 of 8. Re-pointed to 300 picks for the same seated heroes (137 of 1110); a control that refuses every engine
   reader reds it. Row 402 → 401 (the road walks one check fewer).
+- **A Ritual could never end with enemy attacks off**: the full run on `88ca60a` had one red, `check_gj` §1, whose road the
+  returned cards re-rolled into a Ritual warband. The debug switch skips each enemy's turn, but a skipped healer's turn still
+  moved the Rite, which heals the warband to full every few turns, and the gates' bot strikes the lowest share, not the
+  healer: 30000 frames, no end. Repaired at the turn loop (`battle_scene.gd`): an enemy whose turn the switch skips moves no
+  Rite (the switch means the enemies do nothing). Debug path only; `check_kj`'s own Rite drives call it directly and read
+  64 / 0; `check_gj` 70 / 0.
 - **The scratchpad was cleared between sessions**: the private lane was rebuilt with `lane.sh make`, and the table's probe
   (never kept in `save-backups`, though §5 said so) is replaced by §5's recount by hand.
 
