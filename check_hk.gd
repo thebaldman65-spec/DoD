@@ -489,6 +489,11 @@ func _s1_the_drop() -> void:
 	var engine_idx := _row_where(_run.engine_rows(mage), "hero")
 	ok(_run.toggle_engine(mage, engine_idx), "§1h: the Mage's engine would not come out of its slot" + " — %s" % eng_pick)
 	var ungated := _union_offerable().filter(func(x): return not rows_for.has(String(x)))
+	# BATCH LV — AND EVERY RUNE THAT WAITS ON A MECHANIC: his engine is itself a Burn builder, so slotting it opens Long Fuse's gate
+	# and Hunt by Firelight's beside its own rows. The seeded draw landed on one of them once the pool grew; the question is the rows'.
+	for mid in Runes.MECHANIC_READ:
+		if not ungated.has(mid):
+			ungated.append(mid)
 	_hold_all(ungated)
 	ok(_run.roll_fight_drop().is_empty(),
 		"§1h: with every ungated rune held and the engine out, a drop still came — the gate did not hold" + " — %s" % eng_pick)

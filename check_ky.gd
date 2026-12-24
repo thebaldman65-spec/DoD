@@ -424,8 +424,11 @@ func _s3_the_venom_builds() -> void:
 	# THE CHIP SHOWS THE COUNT: the Poison's own counter and the Foxglove's line for it.
 	var st3 := e.status_stacks("poison")
 	var desc := String(e.composition_of("poison").get("desc", ""))
-	ok(String(e.get_status("poison").get("short", "")) == "P%d" % st3 and desc.contains("Poison x%d: %s" % [st3,
-		BattleUnit.turns_words(left)]), "§3: the chip does not show the Poison at x%d: %s" % [st3, desc])
+	# BATCH LV — the line says what the Poison does and then its turns, wrapped to the hover's width: read with its breaks closed.
+	var flat3 := " ".join(desc.split("\n")).replace("   ", " ")
+	ok(String(e.get_status("poison").get("short", "")) == "P%d" % st3
+		and flat3.contains("Poison x%d: Takes %d nature damage" % [st3, st3 * int(e.get_status("poison").get("tick", 0))])
+		and flat3.contains("refresh the timer, %s" % BattleUnit.turns_words(left)), "§3: the chip does not show the Poison at x%d: %s" % [st3, desc])
 	# EVERY STACK BITES: the bearer's next tick is the snapshot times the stacks.
 	var tick := int(e.get_status("poison").get("tick", 0))
 	var hp0 := e.hp

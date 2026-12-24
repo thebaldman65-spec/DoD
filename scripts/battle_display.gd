@@ -204,6 +204,9 @@ func _rebuild_turn_bar(preview_unit: BattleUnit = null, preview_ability: Ability
 					* 100.0 / preview_unit.effective_speed()
 				# BATCH LB — and a Press On the caller owes lands once this action has set its turn (`_resolve_press_settle`).
 				entry.t = maxf(entry.t - _resolve_press_owed, _clock)
+				# BATCH LV — and what a Breaking Tide owes him (`_tide_settle`).
+				if _tide_unit == preview_unit:
+					entry.t = _clock + maxf(entry.t - _clock, 0.0) * _tide_mult
 	for i in 14:
 		var best: Dictionary = {}
 		for entry in sim:
@@ -740,6 +743,15 @@ func _stamp_deadfall_chip(h: BattleUnit) -> void:
 		desc += "\nRESTING: it cannot spring for %d more turn(s)." % h.deadfall_dormant
 	h.set_display_chip("deadfall", "Deadfall", short, Color(0.75, 0.65, 0.30),
 		desc, h.deadfall_armed)
+
+
+# BATCH LV — a Tar Pit waiting, on the Hunter who laid it: a display chip, as the deadfall's is.
+func _stamp_tar_pit_chip(h: BattleUnit) -> void:
+	if not h.tar_pit_armed:
+		h.remove_display_chip("tar_pit")
+		return
+	h.set_display_chip("tar_pit", "Tar Pit", "TP", Color(0.52, 0.42, 0.36),
+		"A tar pit lies in the path. The next\nenemy to act springs it and is Tarred\nfor %d turns. It holds a trap slot until\nit springs." % TARRED_TURNS)
 
 
 # The initiative the turn bar adds for the copies asked, clamped by this card as the cast will clamp it.

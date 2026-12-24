@@ -54,8 +54,8 @@ A pure buff's initiative delay is capped at half the basic attack's: `Ability.BU
 ### Conjunctions: two afflictions on one body make a third [HS §2, designer]
 Two statuses `battle.CONJUNCTIONS` pairs, meeting on one body, become ONE status (one chip) carrying both. Built from one
 ability TIER 1, two TIER 2, three TIER 3, each stronger. The table is the whole vocabulary; a pair not in it does nothing.
-Five ship: Rupture (Burn + Chilled), Seize (Chilled + Cripple), Marrowfire (Sunder + Burn), Foxglove (Poison + Mocked),
-Reckoning (Ruin + Stunned).
+Six ship: Rupture (Burn + Chilled), Seize (Chilled + Cripple), Marrowfire (Sunder + Burn), Foxglove (Poison + Mocked),
+Reckoning (Ruin + Stunned), Pitchfire (Tarred + Burn) [LV].
 
 ### A conjunction is additive [HS §2; HR §4c]
 A conjunction never removes what it is made of.
@@ -80,7 +80,12 @@ The Burn in a Rupture ticks once, as the Rupture's (`_dot_pass`); the chill slow
 - Foxglove: a stack on its Poison on the same two timings, timer untouched (`TICK_GROW`, `poison_grow`); one writer of a
   Poison's words (`_poison_words`).
 - Reckoning: its Ruin primed once as it forms, whatever the count (`FORM_PRIMES`, `_conj_form_prime`), via `_prime_ruin`;
-  a standing primer is not doubled; with no Occultist standing none is laid.
+  a standing primer is not doubled; with nobody to answer for the Ruin (`_living_occultist`) none is laid.
+- Pitchfire: its Burn's tick reads a fire resistance as none and a weakness as it is (`TICK_UNRESISTED`, `_dot_pass`) [LV].
+
+### A conjunction's chip says what each ingredient is doing [LV, designer]
+One line an ingredient: its label, its effect in its own chip's words, its turns (`BattleUnit.ingredient_words`,
+`_resync_composition`). A new ingredient's own chip text is what its line will say; `check_lv` §11 holds every row to it.
 
 ### A conjunction's clock is the shorter ingredient's [HS §2; HT §1.2, §1.3]
 Each ingredient keeps its own clock; the composition's is derived (`composition_turns`, permanent = endless). When the
@@ -377,7 +382,21 @@ Every rune declares `class:<key>` (no spec scope) and reaches every hero of its 
   is ordinary. Red Sacrament and Seared Veins (Bleed payoffs) stay held back. The targets count only the classes with access.
   A crest rune is the party's and is never out.
 - **Targets** (`Classes.ACCESS_TARGETS`, the design's): a lean has a core on it, 4–6 cards, 2–3 runes; a dip no core, 1–2 cards,
-  1 rune. The batch that authors content counts it against them (`docs/reports/LU.md` §6 is the first count).
+  1 rune. The batch that authors content counts it against them (`docs/reports/LV.md` is the latest count).
+- **The first designs' rulings** [LV, designer, 24 Dec]:
+  - A Cleric with no Old Gods core answers for the Ruin her Brand of Judgment lays while no Occultist stands (`_living_occultist`).
+    The brand counts an attack that misses, not a strike back or a move that deals no damage; it is listed as Retaliation, the one
+    exception to the measure above.
+  - *Renewal* for Overflowing Grace and Bloom is the Renewal status alone, whoever laid it. Overflowing Grace shares the hero's one
+    Barrier. Bloom has no skill check.
+  - Sanctified Ward's answer is cut by holy resistance, not armor; *full value* is what the ward stood at when last laid or raised;
+    it sits out beside Vow of Silence.
+  - Initiatives: Bloom 2.0, Brand of Judgment 1.5, Tar Pit 1.0.
+  - Tar Pit holds a trap slot, and trap riders pay on it. The Hunter's Burn on a Tarred enemy is laid once an attack, for 2 turns.
+  - For Blood for Rage and Hold the Breach, the Warrior's own Breaks are his blows, Lunge's, Sundering's splash and the Long Watch's; not a ticking Break or
+    one his Block throws back.
+  - Breaking Tide cuts the wait each hero has left, and the acting hero's next turn; two Breaks cut twice.
+  - The Cleric's Ward runes (three over) and Retaliation cards (one over) stand over their targets. The Crest's bag stays at six.
 - **Break is outside the eight**: everyone builds it, its payoffs are never gated (`MECHANIC_ALWAYS`), Breakers are marked.
   **Escalation**: each time the same enemy is Broken in a fight its meter grows by 50% of its starting size
   (`BattleUnit.BREAK_ESCALATION`, written at `recover_from_break`, shown as the bar's `Break n/m`); a hero's does not.
@@ -427,7 +446,7 @@ Before removing a fallback, enumerate what its absence now reaches. A partial dr
 A rune scoped `party` is class-neutral and reaches every hero at once. It is worn in its own slot, the CREST, which takes no hero's slot: ONE slot, `Run.PARTY_RUNE_SLOTS` (1), the one constant every reader asks. "Party" is retired from player-facing text: the scope string `party` stays an identifier in code, screens say *crest*, and the slot is saved under `crest`.
 
 ### The live crest runes and their figures [HO §3; HP §0, §2, §4; HQ §1; JG §3; JH §0.1–0.2, §1, designer]
-Five are live: *Tithe* (a hero's attack that lands Break heals whoever of the four is lowest; writes the `rune_` half of `rune_blood_communion`, summed at the node's site), *Empty Pulpit* (while no Cleric stands), *Dead Air* (while no Mage stands), *Dirge* (while a hero lies fallen), *Communion* (while every hero who stands wears two or more core runes). The last four write `dmg_taken_bonus` / `dmg_bonus` (unit math, `check_em.UNIT_MATH`). Ruled magnitudes: Tithe 30; Dirge 45%; Empty Pulpit 50%; Dead Air 75% (`check_hp` §2a). Communion 37%, derived from the worth floor (`check_jh` §1d). A figure in the payload rides the save as built; a re-tune reaching saved runs is a change to five runes. *Fellowship* is RETIRED.
+Six are live: *Breaking Tide* (an enemy is Broken, by anyone: every hero's wait is cut 25%, `_breaking_tide`; the acting hero's is owed until his next turn is set, `_tide_settle`) [LV], *Tithe* (a hero's attack that lands Break heals whoever of the four is lowest; writes the `rune_` half of `rune_blood_communion`, summed at the node's site), *Empty Pulpit* (while no Cleric stands), *Dead Air* (while no Mage stands), *Dirge* (while a hero lies fallen), *Communion* (while every hero who stands wears two or more core runes). The last four write `dmg_taken_bonus` / `dmg_bonus` (unit math, `check_em.UNIT_MATH`). Ruled magnitudes: Tithe 30; Dirge 45%; Empty Pulpit 50%; Dead Air 75% (`check_hp` §2a). Communion 37%, derived from the worth floor (`check_jh` §1d). A figure in the payload rides the save as built; a re-tune reaching saved runs is a change to five runes. *Fellowship* is RETIRED.
 
 ### Tithe pays only for Break that landed [IR §1d, designer]
 Its share is of the Break the meter took; the floor of 1 on a share pays only when there is something to share. A Broken body, the Deadened bargain, and a blow its Constitution rounds away heal nobody.
@@ -654,7 +673,7 @@ No card carries BREAK as its PRIMARY; former BREAK-primary cards read `["OFFENSE
 `Classes.PROTECTED_CORES`, authored with a `why` per row (read the table in `classes.gd`). A lineage's protected core IS its enablers (one card for six engines, none for the other six); `lineage_slots` is zero for every lineage. Every named enabler is in its spec's opening kit and in NO pool (`test_batch_bo`): an enabler becoming draftable silently breaks its spine. Enablers travel with the engine rune: `Classes.engine_enablers`, `Classes.opening_kit` hands them to any class hero holding that engine, outside the slot count.
 
 ### Draft pool reference and floors [GP; GN; HB §2; HD §2–3; HL §1; IF §2; JQ]
-- Complete, nothing owed: 181 cards (159 spec + 22 class-wide); four pools of 43 / 52 / 44 / 42 since JQ. Every lineage shelf holds at least ten; class-wide shelves: Warrior 7, Hunter 6, Mage 5, Cleric 4. Do not re-record any part of the draft as owed.
+- Complete, nothing owed: 184 cards (159 spec + 25 class-wide); four pools of 43 / 52 / 46 / 43 since LV. Every lineage shelf holds at least ten; class-wide shelves: Warrior 7, Hunter 7, Mage 5, Cleric 6. Do not re-record any part of the draft as owed.
 - Authoritative depths are the summed tables `test_batch_cd.PER_SPEC_DEPTH` / `PER_CLASS_DEPTH`; never write `12 * 8` or `4 * 6`.
 - Floor is one per class in two halves: the whole pool (`Classes.draft_pool(k)`) and the no-engine offer (`Classes.offerable(draft_pool(k), [])`); one helper `suite_fixture.class_pool_floors`, values in `CLASS_POOL_FLOOR` at the measured reading, never below it; a floor of zero is refused. A batch thinning either half moves that table and says why.
 - A suite's refusal setup is written relative to the live pool size, never a hardcoded count.

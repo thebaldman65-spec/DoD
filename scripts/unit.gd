@@ -148,7 +148,9 @@ const DEBUFF_IDS := ["slow", "chilled", "frozen", "frostbite", "burn", "poison",
 	# BATCH KY — `foxglove` (Poison + Mocked), the fourth, listed for the same three.
 	"foxglove",
 	# BATCH KZ — `reckoning` (Ruin + Stunned), the fifth, listed for the same three.
-	"reckoning"]
+	"reckoning",
+	# BATCH LV — `tarred` (Tar Pit), an affliction; and `pitchfire` (Tarred + Burn), the sixth, listed for the same three.
+	"tarred", "pitchfire"]
 
 # BATCH JQ §2 — THE FOUR HEXES, AS A LIST. The data does not mark the family: each hex is a row of `DEBUFF_IDS` (JL §2)
 # beside every other affliction, the status rows of three say *(a hex the warband laid)* in their prose and Fester's says
@@ -513,6 +515,7 @@ var force_of_nature := 0     # capstone: Trapper's bonus as a percentage (20),
 # with charges left as exactly ONE occupant rather than as three traps.
 var deadfall_armed := 0      # charges left on the placed deadfall (0 = none out)
 var deadfall_dormant := 0    # turns it must rest before it can spring again (2)
+var tar_pit_armed := false   # BATCH LV — a Tar Pit is out, waiting for the next enemy to act
 # `deadfall_aims` IS DELETED, not left unreachable (the BA precedent): the
 # perfect no longer names a victim, so the array could never be non-empty and a
 # later batch could otherwise write one.
@@ -1703,6 +1706,14 @@ var rune_bleedout_action := 0  # rune-owned: the Slaughterhouse 1 (a FLAG)
 var rune_red_sacrament := 0    # rune-owned: Red Sacrament, % of maximum health every hero heals on a bleedout (LP)
 var rune_seared_veins := 0   # rune-owned: Seared Veins, % more on his Burn's tick at a body with Bleed on its meter (LP)
 var rune_pale_prey := 0   # rune-owned: Pale Prey, crit chance % against a body in Blood Loss (LP)
+var rune_hunt_by_firelight := 0   # rune-owned: Hunt by Firelight, crit chance % against a Burning body (LV)
+var rune_overflowing_grace := 0   # rune-owned: Overflowing Grace, the ward's cap in % of the bearer's maximum (LV)
+var rune_sanctified_ward := 0     # rune-owned: Sanctified Ward, % of a broken ward's full value dealt back (LV)
+var rune_blood_for_rage := 0      # rune-owned: Blood for Rage, the Rage a Break of his pays (LV)
+var rune_hold_the_breach := 0     # rune-owned: Hold the Breach 1 (a FLAG) (LV)
+var rune_breaking_tide := 0       # rune-owned: the crest Breaking Tide, % off every hero's wait on a Break (LV)
+# NOT a rune's: a Cleric whose Brand of Judgment lays Ruin answers for it when no Old Gods holder stands (`_living_occultist`).
+var ruin_keeper := false
 # **NOT RUNE FIELDS, and deliberately not**: the Last Word's re-arm latch and
 # the Slaughterhouse's per-turn bound are ENGINE STATE — battle-scoped, written
 # by the battle, read by the battle, written by no payload (`ruin_shared_in`'s
@@ -3706,7 +3717,46 @@ func compose(comp_id: String, id_a: String, id_b: String, label: String,
 # The composition's derived fields, re-read off its ingredients: the clock and the
 # chip's words. Called by `_refresh_chips`, which every status write ends in, so the
 # chip can never show a clock its ingredients have moved past.
-static func _resync_composition(entry: Dictionary) -> void:
+# BATCH LV — WHAT A STATUS IS DOING, IN ITS OWN CHIP's WORDS, ONE LINE: the chip's own text with its line breaks and its leading
+# name taken off, so a composition's chip says each ingredient's effect as that ingredient's own chip would. A Burn's own
+# words name its tick as it lands on this body (its fire resistance, or its weakness; a Pitchfire's is not resisted) — the one
+# writer for the chip standing alone too (`_refresh_chips`).
+func ingredient_words(s: Dictionary, comp_id := "") -> String:
+	var said := String(s.get("desc", ""))
+	if String(s.get("id", "")) == "burn":
+		said = burn_words(s, comp_id)
+	said = " ".join(PackedStringArray(Array(said.split("\n")).map(func(l): return String(l).strip_edges())))
+	var head := "%s: " % String(s.get("label", ""))
+	if said.begins_with(head):
+		said = said.substr(head.length())
+	return said.trim_suffix(".")
+
+
+func burn_words(s: Dictionary, comp_id := "") -> String:
+	var tick := int(s.get("tick", 0))
+	if tick <= 0:
+		return String(s.get("desc", ""))
+	var res := float(resists.get("fire", 0.0))
+	if comp_id == "pitchfire":
+		res = minf(res, 0.0)
+	return "%d fire damage at the start of each turn" % maxi(int(round(tick * (1.0 - res))), 0)
+
+
+# A chip's line, broken where it would run past the hover's width (the chips' own lines run to about forty).
+const CHIP_LINE := 42
+static func _wrap_line(text: String) -> String:
+	var out := ""
+	var line := ""
+	for w in text.split(" "):
+		if line != "" and line.length() + 1 + w.length() > CHIP_LINE:
+			out += line + "\n"
+			line = "  " + w
+		else:
+			line = w if line == "" else line + " " + w
+	return out + line
+
+
+func _resync_composition(entry: Dictionary) -> void:
 	entry["turns"] = composition_turns(entry)
 	entry["full_turns"] = entry["turns"]
 	var lines: Array = []
@@ -3722,7 +3772,12 @@ static func _resync_composition(entry: Dictionary) -> void:
 		# never promises a pull the combo refuses.
 		if String(b.id) == "mocked" and String(b.get("desc", "")) == MOCKED_UNPULLED_DESC:
 			cut_tag = ", ignored by its warband"
-		lines.append("%s%s%s: %s" % [String(b.label), cut_tag, stack_tag, span])
+		# BATCH LV — EVERY INGREDIENT's LINE SAYS WHAT IT IS DOING, in its own chip's words (the designer's); the two tagged above
+		# say it already. A chill's own words open with its label and its stacks, so the line does not say them twice.
+		var doing := "" if cut_tag != "" else ingredient_words(b, String(entry.get("id", "")))
+		doing = doing.trim_prefix("%s%s: " % [String(b.label), stack_tag if stack_tag != "" else " x1"])
+		lines.append(_wrap_line("%s%s%s: %s%s" % [String(b.label), cut_tag, stack_tag,
+			doing + ", " if doing != "" else "", span]))
 	var head := "%s, joined (%s degree)." % [" + ".join(
 		bases_of(entry).map(func(b): return String(b.label))), tier_ordinal(tier_of(entry))]
 	var out: Array = [head]
@@ -3889,6 +3944,9 @@ func add_status(id: String, label: String, short: String, color: Color, turns: i
 		else:
 			s.turns = maxi(s.turns, turns)
 			s.power = maxi(s.power, power)
+			# BATCH LV — a ward's FULL VALUE is what it stood at when last laid or raised (Sanctified Ward reads it as it breaks).
+			if id == "barrier" and power >= int(s.power):
+				s["ward_full"] = power
 			if tick > 0:
 				s["tick"] = tick
 		_note_full_turns(s, turns)
@@ -3899,6 +3957,8 @@ func add_status(id: String, label: String, short: String, color: Color, turns: i
 		"full_turns": turns}
 	if id == "poison":
 		entry["fresh"] = true  # no tick on the turn it lands
+	if id == "barrier":
+		entry["ward_full"] = power
 	if id == "fester":
 		_fester_words(entry)
 	if id == "black_rot":
@@ -4581,7 +4641,11 @@ func _refresh_chips() -> void:
 	var first_cut := engine_chips.size()
 	for i in shown:
 		var s: Dictionary = row[i]
-		var tip := "%s (%s turn%s left)\n%s" % [s.label, s.turns, "" if s.turns == 1 else "s", s.desc]
+		# BATCH LV — a Burn's chip names its tick, in the words a composition's line says it in (`burn_words`)
+		var s_desc := String(s.desc)
+		if String(s.id) == "burn" and int(s.get("tick", 0)) > 0:
+			s_desc = "Burning: %s.\nReapplying Burn extends the duration." % burn_words(s)
+		var tip := "%s (%s turn%s left)\n%s" % [s.label, s.turns, "" if s.turns == 1 else "s", s_desc]
 		if s.id == "broken" or s.turns < 0:
 			tip = "%s\n%s" % [s.label, s.desc]
 		elif BEARER_TURN_STATUSES.has(String(s.id)):

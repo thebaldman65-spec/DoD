@@ -273,11 +273,13 @@
   "term": "Burn",
   "category": "statuses",
   "short": "Fire damage at each turn start; reapplying extends it.",
-  "long": "A burning unit takes fire damage at the start of each of its turns - about {=Battle.DOT_STATUSES.burn}% of the applier's Attack, locked in when the burn lands. Burn is fire-typed: fire resists shrink the ticks and fire vulnerability feeds them. Reapplying Burn ADDS duration rather than resetting it, so a fire build can keep a target lit indefinitely. The duration otherwise counts down one turn at a time; the Pyromancer's SLOW BURN stops that countdown on every enemy for four turns without stopping the damage, so the fire burns exactly as hard and simply does not get shorter, and his STOKE doubles what is left on one target.",
+  "long": "A burning unit takes fire damage at the start of each of its turns - about {=Battle.DOT_STATUSES.burn}% of the applier's Attack, locked in when the burn lands. Burn is fire-typed: fire resists shrink the ticks and fire vulnerability feeds them. Reapplying Burn ADDS duration rather than resetting it, so a fire build can keep a target lit indefinitely. The duration otherwise counts down one turn at a time; the Pyromancer's SLOW BURN stops that countdown on every enemy for four turns without stopping the damage, so the fire burns exactly as hard and simply does not get shorter, and his STOKE doubles what is left on one target. Laid on a Tarred enemy, a Burn lasts twice as long.",
   "see_also": [
    "dmg_fire",
    "status_poison",
-   "status_marrowfire"
+   "status_marrowfire",
+   "status_tarred",
+   "status_pitchfire"
   ]
  },
  {
@@ -343,6 +345,32 @@
    "status_ruin",
    "status_stunned",
    "status_broken"
+  ]
+ },
+ {
+  "id": "status_pitchfire",
+  "term": "Pitchfire",
+  "category": "statuses",
+  "short": "Tarred and Burn, joined: its Burn ignores the body's fire resistance.",
+  "long": "Tarred and Burn JOINED into one status - a second-degree Conjunction. It forms the moment either lands on a body already carrying the other, in either order, and it shows as one chip where two stood. THE PITCH HOLDS THE FLAME: while it stands, its Burn's damage ignores the body's fire resistance; a body weak to fire still takes its extra. It takes neither ingredient away: Burn laid on the body still lasts twice as long, and the Hunter's attacks still lay it, so every card that asks whether the body is Burning or Tarred still finds both. It lasts only as long as the SHORTER of the two would have; when that one runs out, the other stands alone again with what it had left. A cleanse lifts the whole Pitchfire as one status. A Burn already joined into a Rupture or a Marrowfire does not join a Pitchfire as well.",
+  "see_also": [
+   "conjunctions",
+   "status_tarred",
+   "status_burn",
+   "resists_vulns"
+  ]
+ },
+ {
+  "id": "status_tarred",
+  "term": "Tarred",
+  "category": "statuses",
+  "short": "Burn laid on it lasts twice as long, and the Hunter's attacks on it lay Burn.",
+  "long": "Coated in pitch by a Tar Pit, for {=Battle.TARRED_TURNS} turns. ANY Burn laid on a Tarred enemy lasts TWICE as long, whoever lays it, and the Hunter's attacks on it lay {=Battle.TARRED_BURN_TURNS} turn of Burn - once an attack, however many strikes it lands, and doubled like any other. A Burn already standing keeps the turns it had, and a card that only lengthens a standing Burn is not doubled. The pit lies in the path until the next enemy acts, and it holds a trap slot until then. Tarred lets a Burn join it: together they are a Pitchfire, whose Burn ignores fire resistance. It is an affliction, so a Mage's Dispel never strips it.",
+  "see_also": [
+   "status_burn",
+   "status_pitchfire",
+   "conjunctions",
+   "status_snared"
   ]
  },
  {
@@ -549,7 +577,7 @@
   "term": "Ruin",
   "category": "statuses",
   "short": "Marked {=Battle.OLD_GODS_MARK} per debuff: +2% damage taken per stack; no cap, and it does not wear off.",
-  "long": "The Occultist's debuffs mark enemies with {=Battle.OLD_GODS_MARK} Ruin apiece, and the mark lasts: it has NO MAXIMUM, it DOES NOT WEAR OFF, and it survives its own detonation. Only a few things take it away - a hero's Harvest or Cull, the Occultist's own Requiem and Transference (which moves it to another enemy), and the Open Wound rune, which wears it down a stack a turn. Each stack is +2% damage taken, and each stack deepens the draught heroes drink when they strike it - 2% of the damage dealt per stack, capped at {=Battle.RUIN_LEECH_CAP*100}% however many stacks and talents pile up. Every TENTH stack the mark is primed and DETONATES at the start of the victim's next turn: shadow damage off the Occultist's Attack, and the heroes are mended by the Old Gods' feast. The stacks SURVIVE the blast, so the next one waits for the next multiple of ten - or for a Reckoning (Ruin joined with a Stun), which primes it as it forms, however few stacks it holds.",
+  "long": "The Occultist's debuffs mark enemies with {=Battle.OLD_GODS_MARK} Ruin apiece, and the mark lasts: it has NO MAXIMUM, it DOES NOT WEAR OFF, and it survives its own detonation. Only a few things take it away - a hero's Harvest or Cull, the Occultist's own Requiem and Transference (which moves it to another enemy), and the Open Wound rune, which wears it down a stack a turn. Each stack is +2% damage taken, and each stack deepens the draught heroes drink when they strike it - 2% of the damage dealt per stack, capped at {=Battle.RUIN_LEECH_CAP*100}% however many stacks and talents pile up. Every TENTH stack the mark is primed and DETONATES at the start of the victim's next turn: shadow damage off the Occultist's Attack, and the heroes are mended by the Old Gods' feast. The stacks SURVIVE the blast, so the next one waits for the next multiple of ten - or for a Reckoning (Ruin joined with a Stun), which primes it as it forms, however few stacks it holds. A Cleric's Brand of Judgment lays {=Battle.JUDGMENT_BRAND_RUIN} stacks on its enemy each time that enemy attacks a hero; with no Occultist standing, the Cleric who laid it answers for its Ruin, blast and feast included.",
   "see_also": [
    "res_ruin",
    "dmg_shadow",
@@ -1427,13 +1455,14 @@
   "term": "Conjunctions",
   "category": "combat",
   "short": "Two afflictions meeting on one body can join into a stronger one.",
-  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status, unless an ingredient cannot be cleansed: then it takes none of it. Casting an ingredient again follows that ingredient's own rule. FIVE ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; Marrowfire, Sunder and Burn; Foxglove, Poison and Mocked; and Reckoning, Ruin and Stunned. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes (a snare or a trap it sets that lays one as it springs, a wound it opens or a blade it anoints that lays one, and a companion that lays one at its call, count as its cast; the Ruin Wrath of the Old Gods marks beside any affliction is the engine's, not a card's): Conjunction: Rupture (Burn + Chilled).",
+  "long": "Some afflictions JOIN when they meet: the second lands on a body already carrying the first, and the two become ONE stronger status, with one chip. A status made of two is SECOND-DEGREE; one made of three would be THIRD-DEGREE, and each degree is stronger than the last. What it is made of still stands: every card that asks whether the body carries one of its ingredients finds it, and anything that counts how many DIFFERENT afflictions a body carries counts each ingredient - so joining never costs breadth. NOTHING RUNS TWICE: the ingredients' effects are not repeated, they are carried. It lasts only as long as the SHORTER of its ingredients would have, so the window to build on it closes with it; when that one runs out, the other stands alone again with what it had left. A cleanse takes it whole, as one status, unless an ingredient cannot be cleansed: then it takes none of it. Casting an ingredient again follows that ingredient's own rule. SIX ARE KNOWN SO FAR: Rupture, Burn and Chilled; Seize, Chilled and Cripple; Marrowfire, Sunder and Burn; Foxglove, Poison and Mocked; Reckoning, Ruin and Stunned; and Pitchfire, Tarred and Burn. The chip says what each ingredient is doing, in that ingredient's own words. Where one landing could make two, the one listed first forms, and an ingredient already joined stays where it is. A draft card whose cast lays an ingredient on an enemy without it names each conjunction that ingredient makes (a snare or a trap it sets that lays one as it springs, a wound it opens or a blade it anoints that lays one, and a companion that lays one at its call, count as its cast; the Ruin Wrath of the Old Gods marks beside any affliction is the engine's, not a card's): Conjunction: Rupture (Burn + Chilled).",
   "see_also": [
    "status_rupture",
    "status_seize",
    "status_marrowfire",
    "status_foxglove",
    "status_reckoning",
+   "status_pitchfire",
    "status_burn",
    "status_chilled",
    "status_cripple",
@@ -1441,7 +1470,8 @@
    "status_poison",
    "status_mocked",
    "status_ruin",
-   "status_stunned"
+   "status_stunned",
+   "status_tarred"
   ]
  }
 ]

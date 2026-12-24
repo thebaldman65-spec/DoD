@@ -645,7 +645,9 @@ func _s4_the_short_triple() -> void:
 		for spec in Classes.SPEC_IDS[ckey]:
 			# BATCH LP §4 — COUNTED THROUGH THE DOOR THE ROLL ASKS: `roll_rune_candidates` passes what someone here
 			# builds, so a rune that feeds on Bleed is in the pool only while someone builds it (`Run.party_builds`).
-			var elig: Array = Runes.eligible_ids(_member(String(ckey), String(spec)), [], _run.party_builds())
+			# BATCH LV — AND WITHOUT THE CREST'S RUNES, which a hero's own pick leaves out (`crest_rune_names`, HW §1c): Breaking Tide
+			# is the last entry of the pool, so the walk's tail now ends on one where it ended on a class rune.
+			var elig: Array = Runes.eligible_ids(_member(String(ckey), String(spec)), _run.crest_rune_names(), _run.party_builds())
 			for own in range(elig.size() + 1):
 				var m := _member(String(ckey), String(spec))
 				for i in range(own):

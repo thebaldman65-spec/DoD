@@ -277,6 +277,9 @@ const STAT_INT_KEYS := ["max_hp", "attack", "constitution", "max_resource",
 	"rune_bleedout_action",
 	# BATCH LP §6 — Bleed's three payoffs' fields, on the list for the same AA reason.
 	"rune_red_sacrament", "rune_seared_veins", "rune_pale_prey",
+	# BATCH LV — the designer's six (the crest's among them), on the list for the same reason.
+	"rune_hunt_by_firelight", "rune_overflowing_grace", "rune_sanctified_ward",
+	"rune_blood_for_rage", "rune_hold_the_breach", "rune_breaking_tide",
 	"rune_long_fuse", "rune_ashfall", "rune_chain_fire", "rune_ember_leap",
 	"rune_pyre_debt",
 	"rune_second_winter", "rune_killing_cold", "rune_glass_prison",
@@ -484,6 +487,12 @@ const RUNE_TAGS := {
 	"red_sacrament": ["DEFENSE"],              # Red Sacrament — a bleedout mends every hero
 	"seared_veins": ["OFFENSE"],             # Seared Veins — the Burn bites deeper in a wound
 	"pale_prey": ["OFFENSE"],             # Pale Prey — the bled-white body is open to a crit
+	# BATCH LV — the designer's five
+	"hunt_by_firelight": ["OFFENSE"],     # Hunt by Firelight — the burning body is open to a crit
+	"overflowing_grace": ["DEFENSE"],     # Overflowing Grace — a Renewal's overflow, worn as a ward
+	"sanctified_ward": ["OFFENSE"],       # Sanctified Ward — a broken ward, answered in holy damage
+	"blood_for_rage": ["RESOURCE", "BREAK"],  # Blood for Rage — a Break of his, paid in Rage
+	"hold_the_breach": ["DEFENSE", "BREAK"],  # Hold the Breach — a Break of his, and the blows come to him
 	# Pyromancer —
 	"long_fuse": ["DEBUFF"],                   # the Long Fuse — the clock stops
 	"ashfall": ["DEFENSE", "DEBUFF"],          # the Ashfall — a shield that costs no fire
@@ -552,6 +561,7 @@ const RUNE_TAGS := {
 	# the heal on the lowest hero is what Tithe is FOR and Break is what it is paid
 	# in (a secondary, FD §2); a cleanse is what Unburden's row already calls it.
 	"tithe": ["DEFENSE", "BREAK"],             # Tithe — the four's Break, drunk by the lowest
+	"breaking_tide": ["TEMPO", "BREAK"],       # Breaking Tide — a Break brings every hero's next turn sooner (LV)
 	"fellowship": ["DEFENSE"],                 # Fellowship — a debuff off an ally, every turn (retired at HP §3)
 	# BATCH HP §2 — THE THREE THAT READ WHO STANDS, AS THE FIGHT RUNS. What each is FOR
 	# while its condition holds: less damage taken, more damage dealt.
@@ -653,6 +663,11 @@ const RUNE_SHAPES := {
 	"red_sacrament": ["PASSIVE"],
 	"seared_veins": ["PASSIVE"],
 	"pale_prey": ["PASSIVE"],
+	"hunt_by_firelight": ["PASSIVE"],
+	"overflowing_grace": ["PASSIVE"],
+	"sanctified_ward": ["PASSIVE"],
+	"blood_for_rage": ["PASSIVE"],
+	"hold_the_breach": ["PASSIVE"],
 	"long_fuse": ["PASSIVE"],
 	"ashfall": ["ABILITY"],
 	"chain_fire": ["ABILITY"],
@@ -711,6 +726,7 @@ const RUNE_SHAPES := {
 	# passes and carries no gate: a condition on a flat-priced rune is FN's ruling,
 	# and these two read the four without one (HL §4's test).
 	"tithe": ["PASSIVE"],
+	"breaking_tide": ["PASSIVE"],
 	"fellowship": ["PASSIVE"],
 	# BATCH HP §2 — A STAT ON EVERY HERO, WHILE THE FOUR STAND AS THE CONDITION SAYS.
 	# BATCH HQ §2 — AND CONDITIONAL NAMES THE GATE: until HQ the vocabulary's gates were
@@ -1412,6 +1428,8 @@ static func sits_out(id: String, engines: Array, worn: Array = [], builds: Varia
 # designer rules is a row.
 const CANCELLED_BY := {
 	"burning_ground": "vow_of_silence",
+	# BATCH LV — and the blow is all Sanctified Ward does (`battle._sanctified_ward` refuses it too).
+	"sanctified_ward": "vow_of_silence",
 }
 
 
@@ -1447,6 +1465,10 @@ const MECHANIC_READ := {
 	"long_poison": {"mechanic": "poison", "why": "the Hunter's Poison never runs out"},
 	"detonating_ward": {"mechanic": "ward", "why": "Nexus Ward's absorb is dealt back when it ends"},
 	"burning_ground": {"mechanic": "renewal", "why": "Consecration's ground also burns the enemies"},
+	# BATCH LV
+	"hunt_by_firelight": {"mechanic": "burn", "why": "the crit reads a Burn on the enemy, whoever lit it"},
+	"overflowing_grace": {"mechanic": "renewal", "why": "a Renewal's overflow becomes a ward"},
+	"sanctified_ward": {"mechanic": "ward", "why": "a ward an enemy breaks is answered in holy damage"},
 }
 
 # ══ feat/shared-mechanics — EVERY RUNE's MECHANICS, FOR THE ACCESS GATE AND THE REPORT ═══════════════════════════════
@@ -1468,6 +1490,10 @@ const MECHANIC_RUNES := {
 	"abundance": {"builds": ["ward"]}, "layered_aegis": {"builds": ["ward"]}, "detonating_ward": {"feeds": ["ward"]},
 	"deep_absorb": {"feeds": ["ward"]}, "bare_altar": {"feeds": ["ward"]},
 	"grace": {"builds": ["renewal"]}, "burning_ground": {"feeds": ["renewal"]},
+	# BATCH LV (Blood for Rage, Hold the Breach and the crest Breaking Tide feed on Break alone, which is never gated)
+	"hunt_by_firelight": {"builds": ["crit"], "feeds": ["burn"]},
+	"overflowing_grace": {"builds": ["ward"], "feeds": ["renewal"]},
+	"sanctified_ward": {"builds": ["retaliation"], "feeds": ["ward"]},
 }
 
 

@@ -44,7 +44,8 @@ const MARK_ID := "forsaken"
 const HEXES := ["gall", "sap", "mire", "fester"]
 # THE SIX CALLS OF THE SINGLE-PICK CLEANSE, BY FUNCTION: Dispel and Field Dressing in the handlers, the Rune of the Medic, and the
 # turn-start block's three (On the Mend, Cleansing Waters, and the talent with Fellowship's kept read).
-const CLEANSE_CALLS := {"_resolve_special": 2, "_field_kit_mend": 1, "_run_battle": 3}
+# BATCH LV — the Renewal tick is its own function (`_renewal_tick`, lifted out of the turn loop whole), so its call went with it.
+const CLEANSE_CALLS := {"_resolve_special": 2, "_field_kit_mend": 1, "_run_battle": 2, "_renewal_tick": 1}
 # WHAT `Ability` CARRIES, AS JP LANDED IT: a field added here is a field a blow could carry into the strike loop (C16).
 const ABILITY_VARS_MD5 := "6c2b8438eb478db682d0e8dd4741c4df"
 # THE WARBAND's DATA AND THE DECK, AS JP LANDED THEM (C17, C19): the digests `check_jp` §3 holds, taken the same way.

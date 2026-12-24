@@ -238,7 +238,8 @@ func _s4a_the_pool() -> void:
 	ok(scope.size() >= 5, "§4a: the party scope holds %d entries" % scope.size())
 	for id in scope:
 		# BATCH JG §3 — THE TABLE IS A KEPT READ-OUT OF THE FIVE THE POOL HELD AT JF, AND A KEPT REPORT IS NOT REWRITTEN: `check_jh` §1 holds Communion since its re-key.
-		if id == "communion":
+		# BATCH LV — and `check_lv` §9 holds Breaking Tide.
+		if id == "communion" or id == "breaking_tide":
 			continue
 		ok(named.has(id), "§4a: %s has no row in the pool's table" % id)
 		if not named.has(id):

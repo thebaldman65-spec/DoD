@@ -209,6 +209,12 @@ const STATUS_INFO := {
 	# is re-built off its ingredients as they stand. `Rn`, NOT `Rk`: Black Rot wears that one, and case does not tell two tags
 	# apart (HV §1).
 	"reckoning": ["Reckoning", "Rn", Color(0.80, 0.34, 0.64), "Ruin and Stunned, joined: as it forms,\nits Ruin is primed (whatever its count),\nso the Old Gods' blast goes off as\nthis body's turn begins. It ends when\nthe shorter of the two would."],
+	# BATCH LV — THE SIXTH CONJUNCTION (Tarred + Burn). Its row is its words, as the other five's are, and its chip's tooltip is
+	# re-built off its ingredients as they stand. `Pf`: no other status wears it, case set aside (HV §1).
+	"pitchfire": ["Pitchfire", "Pf", Color(0.90, 0.38, 0.10), "Tarred and Burn, joined: its Burn\nignores this body's fire resistance,\nand a body weak to fire still takes its\nextra. It ends when the shorter of the\ntwo would."],
+	# BATCH LV — TARRED (Tar Pit): an affliction, so it is in `DEBUFF_IDS`. Its two halves are read at the status door
+	# (`_apply_status`, the doubling) and where a Hunter's blow lands (`_tar_lights`).
+	"tarred": ["Tarred", "Td", Color(0.52, 0.42, 0.36), "Tarred: Burn laid on this enemy lasts\ntwice as long, whoever lays it, and the\nHunter's attacks on it lay %d turn of\nBurn." % TARRED_BURN_TURNS],
 	# ("bleed" had a registry row here until Batch BJ §1 — never applied by any
 	# path and never displayed: the bleed chip is synthesized from bleed_buildup
 	# in unit.gd with its own label and colour. Deleted, not left unreachable.)
@@ -610,6 +616,11 @@ const STATUS_INFO := {
 	# warband's Malice nothing — read where Malice fills, `_on_unit_died` and `_malice_on_damage`. In `DISPEL_NEVER`, not in
 	# `DEBUFF_IDS`: the party's work on the enemy, as the marks above are.
 	"forsaken": ["Forsaken", "Fk", Color(0.62, 0.58, 0.72), "Forsaken: its death feeds the warband\nno Malice — not the kill, and not what\nthe killing blow spent past its last."],
+	# BATCH LV — BRAND OF JUDGMENT's mark: the marks' convention above (in `DISPEL_NEVER`, not in `DEBUFF_IDS`). Its id is not
+	# `branded`, which is Rot Brand's on a hero. Read in `_brand_judges`.
+	"judgment_brand": ["Brand of Judgment", "Jb", Color(0.93, 0.78, 0.42), "Branded by judgment: each time this\nenemy attacks one of the heroes, it\ntakes %d stacks of Ruin." % JUDGMENT_BRAND_RUIN],
+	# BATCH LV — HOLD THE BREACH (a Warrior rune): on the Warrior, until his next turn. Read in `_breach_holder`.
+	"hold_breach": ["Hold the Breach", "Ht", Color(0.85, 0.55, 0.35), "Holding the breach: until this hero's\nnext turn, every single-target enemy\nattack aimed at another hero lands on\nthis one instead."],
 }
 
 # Buff/Debuff keyword registry (DEBUFF_IDS) lives in unit.gd so chips can
@@ -687,7 +698,9 @@ const DOT_STATUSES := {"burn": 6, "poison": 3, "fester": 3}
 # "deals less".
 const BLOOD_LOSS_TURNS := 2
 const BLOOD_LOSS_CUT := 0.15
-const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"], "reckoning": ["ruin", "stunned"]}
+# **BATCH LV — PITCHFIRE, THE SIXTH ROW (Tarred + Burn; the designer's)**: placed after the five, so a Burn a Rupture or a
+# Marrowfire holds is not free to form it, and where both could form, the earlier row wins.
+const CONJUNCTIONS := {"rupture": ["burn", "chilled"], "seize": ["chilled", "cripple"], "marrowfire": ["sunder", "burn"], "foxglove": ["poison", "mocked"], "reckoning": ["ruin", "stunned"], "pitchfire": ["tarred", "burn"]}
 
 # **RUPTURE'S ONE FIGURE: THE BREAK EACH OF ITS TICKS ADDS TO THE BURN'S DAMAGE.
 # PROPOSED AT HS §3, FLAGGED AND NOT TUNED — THE DESIGNER TUNES IT FROM PLAY.** It
@@ -727,6 +740,10 @@ const TICK_DEEPEN := {"marrowfire": 1}
 # Foxglove under a battle-long Mocked end). A tuning handle, parked. Dealt on Rupture's timing (JZ §1) inside
 # `_dot_tick_rider`: on its maker's turn, or on the bearer's own pass after its Poison ticks when no hero who made it stands.
 const TICK_GROW := {"foxglove": 1}
+
+# **BATCH LV — PITCHFIRE's OWN HALF: ITS BURN's TICK IS NOT RESISTED** (`_dot_pass`): the bearer's fire resistance is read as
+# none, and a vulnerability is still read. It has no figure.
+const TICK_UNRESISTED := ["pitchfire"]
 
 # **BATCH KU — SEIZE's OWN HALF: THE BODY IT FORMS ON LOSES ITS NEXT TURN** (HS §4's design, *the
 # target loses its turn*). It is the game's one Stun, laid through the status door as the Seize
@@ -1337,6 +1354,15 @@ const RALLY_RESOURCE_PCT := 0.15              # Rally
 const WARCRY_TURNS := 4                       # Warcry
 const IRONCLAD_TURNS := 4                     # Ironclad
 const FORSAKE_TURNS := 3                      # Forsake: the turns Forsaken lasts (JQ §1)
+# BATCH LV — the designer's starting values (design/content-designs.md, 24 Dec), each in one place.
+const JUDGMENT_BRAND_TURNS := 3               # Brand of Judgment
+const JUDGMENT_BRAND_RUIN := 2                # Brand of Judgment: the stacks an attack lays on its own dealer
+const BLOOM_BONUS := 0.50                     # Bloom: over what the Renewal had left
+const BLOOM_FLAT_PCT := 0.10                  # Bloom: of the Cleric's maximum, to a hero with no Renewal
+const TARRED_TURNS := 5                       # Tar Pit
+const TARRED_BURN_MULT := 2                   # Tarred: a Burn laid on it lasts this many times as long
+const TARRED_BURN_TURNS := 1                  # Tarred: the Burn a Hunter's attack lays
+const OVERFLOWING_GRACE_TURNS := 3            # Overflowing Grace: the ward's turns (its cap is the rune's payload)
 const READ_THE_TELL_PCT := 20              # Read the Tell: % more a turn of the declared move's cooldown (JQ §3)
 const SUMMON_SWAP_COST := 10                  # Summon Companion: the swap's price, to the player
 const SUMMON_SWAP_DELAY := 1.0                # Summon Companion: the swap's initiative
@@ -1854,7 +1880,9 @@ const RECAST_GATED := ["aegis_wall", "alms", "anointing", "answering_steel",
 	"vespers", "vow_suffering", "warcry",
 	# BATCH JQ §1 — Forsake: its whole payload is Forsaken on one enemy, so a recast onto a field where every body already wears
 	# it at full turns would buy nothing; its write below reads `FORSAKE_TURNS`, as its handler does.
-	"forsake"]
+	"forsake",
+	# BATCH LV — Brand of Judgment, for the same reason (`JUDGMENT_BRAND_TURNS`).
+	"judgment_brand"]
 
 # The self-buffs whose duration and power are both authored literals. Held as
 # data because forty match arms that each return one dictionary is the same
@@ -2299,7 +2327,9 @@ const DISPEL_NEVER := ["covenant", "quarry", "snare_line", "feinted",
 	"tracked", "judged",
 	# BATCH JQ §1 — `forsaken` is the party's MARK on a body of the warband (Forsake), the marks' convention above: no
 	# affliction, so it is not in `DEBUFF_IDS` (a mender's Rite cannot take it), and here, so a Mage's Dispel cannot either.
-	"forsaken"]
+	"forsaken",
+	# BATCH LV — Brand of Judgment's mark, the same convention.
+	"judgment_brand"]
 
 
 # Dominant Presence bookkeeping: the Swordmaster's armor feeds on the
@@ -3426,6 +3456,13 @@ func _cheapest_attack(u: BattleUnit) -> Ability:
 func _living_occultist() -> BattleUnit:
 	for h in heroes:
 		if not h.dead and h.has_engine("old_gods"):
+			return h
+	# BATCH LV — AND WITH NO OLD GODS HOLDER STANDING, THE CLERIC WHOSE BRAND LAID IT ANSWERS FOR RUIN. Every rule of Ruin's —
+	# the stack landing, the damage it adds, the draught, the blast at ten — asks this function, so a Brand of Judgment from
+	# any other Cleric would have laid nothing. Set by the card alone (`_special_judgment_brand`), so a fight that casts none
+	# reads as it always did.
+	for h in heroes:
+		if not h.dead and h.ruin_keeper:
 			return h
 	return null
 
@@ -5999,6 +6036,14 @@ var resolve_calls := {"stand": 0, "press": 0, "rise": 0}
 var resolve_used := false       # the acting hero has called one this turn
 var _resolve_rose := false      # Rise Again, once a fight
 var _resolve_press_owed := 0.0  # the caller's own Press On pull, paid once its action has set its next turn
+# BATCH LV — BREAKING TIDE's cut on the hero whose turn it is: his next turn is not set yet, so it is owed and paid as the next
+# unit is chosen (`_tide_settle`). 1.0 owes nothing.
+var _tide_unit: BattleUnit = null
+var _tide_mult := 1.0
+# BATCH LV — whose blow is resolving (`_resolve`, put back as each ends, so a counter inside a blow is its own): what tells an
+# attack from a tick for Sanctified Ward. And the Tarred bodies this cast has lit already, one Burn each a cast.
+var _blow_by: BattleUnit = null
+var _tar_lit: Array = []
 
 
 func _resolve_price(move: String) -> int:
@@ -6101,6 +6146,7 @@ const SPECIAL_ARMS := {
 	"kill_command": &"_special_kill_command",
 	"snare_trap": &"_special_snare_trap",
 	"deadfall": &"_special_deadfall",
+	"tar_pit": &"_special_tar_pit",
 	"cinderfall": &"_special_cinderfall",
 	"ember_debt": &"_special_ember_debt",
 	"winters_toll": &"_special_winters_toll",
@@ -6240,6 +6286,8 @@ const SPECIAL_ARMS := {
 	"divine_plea": &"_special_divine_plea",
 	"healing_wave": &"_special_healing_wave",
 	"renewal": &"_special_renewal",
+	"judgment_brand": &"_special_judgment_brand",
+	"bloom": &"_special_bloom",
 	"recant": &"_special_recant",
 	"shared_grief": &"_special_shared_grief",
 	"reprisal": &"_special_reprisal",

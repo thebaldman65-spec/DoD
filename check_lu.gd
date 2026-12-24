@@ -58,6 +58,7 @@ const FEEDER_SITES := {
 	"Crossfire": ["scripts/battle.gd", "", "attacker.has_status(\"crossfire\")"],
 	"Arcane Echo": ["scripts/battle.gd", "", "has_status(\"arcane_echo\")"],
 	"Aegis Reversal": ["scripts/battle.gd", "_special_aegis_reversal", "get_status(\"barrier\")"],
+	"Bloom": ["scripts/battle.gd", "_special_bloom", "get_status(\"renewal\")"],  # LV
 }
 # THE DESIGNER, 23 DEC — no access means no payoffs: the out-of-access cards and cores that only BUILD stay in their class's
 # pool and count toward no mechanic there (`draft-and-builds.md` §4). Pommel Strike is the Warrior's kit, so no offer.
@@ -70,6 +71,10 @@ const RUNE_SITES := {
 	"long_poison": ["scripts/battle.gd", "", "rune_long_poison > 0"],
 	"detonating_ward": ["scripts/battle.gd", "", "rune_detonating_ward"],
 	"burning_ground": ["scripts/battle.gd", "", "rune_burning_ground"],
+	# BATCH LV
+	"hunt_by_firelight": ["scripts/battle.gd", "", "rune_hunt_by_firelight"],
+	"overflowing_grace": ["scripts/battle.gd", "_overflowing_grace", "rune_overflowing_grace"],
+	"sanctified_ward": ["scripts/battle.gd", "_sanctified_ward", "rune_sanctified_ward"],
 }
 
 var _g := Gate.new()
@@ -202,6 +207,7 @@ func _wipe(s: Node) -> void:
 	(s.get("_holds") as Array).clear()
 	for h in s.get("heroes"):
 		(h as BattleUnit).deadfall_armed = 0
+		(h as BattleUnit).tar_pit_armed = false
 		(h as BattleUnit).deadfall_dormant = 0
 
 
@@ -356,6 +362,10 @@ func _s1_builders() -> void:
 		print("    %s: the census %s" % [Classes.MECHANICS[m2], want])
 		ok(_table(m2, "builds") == want, "§1: %s's builders %s — the census reads %s" % [Classes.MECHANICS[m2], _table(m2, "builds"), want])
 	var ret: Array = (boons["retaliation"] as Array).duplicate()
+	# BATCH LV — RULED, NOT MEASURED: the designer's design names Brand of Judgment the Cleric's Retaliation dip, and what an
+	# enemy's attack brings back on it is Ruin, which the measure (health or Break at once) does not read. `check_lv` §4 drives it.
+	if not ret.has("Brand of Judgment"):
+		ret.append("Brand of Judgment")
 	ret.sort()
 	print("    Retaliation: the census %s" % [ret])
 	ok(_table("retaliation", "builds") == ret, "§1: Retaliation's builders %s — the census reads %s" % [_table("retaliation", "builds"), ret])

@@ -229,6 +229,7 @@ const GROUPS := {
 	# BATCH JH §1 — A CREST RUNE THAT READS WHAT EVERY HERO WEARS, AND NAMES NO ENGINE: no `ENGINE_READ` row, because it
 	# reads no one engine and pays every party that builds for it (JG named a core here; the re-key took the exception out).
 	"communion": ["CREST", "every hero's damage dealt, while every hero who stands wears two or more core runes"],
+	"breaking_tide": ["CREST", "every hero's wait, when an enemy is Broken"],  # LV — `check_lv` §9 is its arm
 	# **BATCH LP §4 — `MECHANIC`: FOUR RUNES GATED ON A BUILDER SOMEONE HERE HAS EQUIPPED, NOT ON AN ENGINE.** Each feeds on
 	# Bleed (`Runes.MECHANIC_READ`) and is offered, kept worn and paid only while someone here has a card or a core rune
 	# equipped that builds it; the wearer's own engine is never asked, so the four-arm drive below (engine equipped, engine
@@ -248,6 +249,14 @@ const GROUPS := {
 	"long_poison": ["MECHANIC", "Poison, built by a card or a core rune someone here has equipped (STATUS until LU: Snare Trap's)"],
 	"detonating_ward": ["MECHANIC", "Ward, built by a card or a core rune someone here has equipped (KIT until LU: Nexus Ward's)"],
 	"burning_ground": ["MECHANIC", "Renewal, built by a card or a core rune someone here has equipped (KIT until LU: Consecration's)"],
+	# BATCH LV — three more, each with its builder and without in `check_lv` (§1 the doors, §3, §5, §6 the fights).
+	"hunt_by_firelight": ["MECHANIC", "Burn, built by a card or a core rune someone here has equipped"],
+	"overflowing_grace": ["MECHANIC", "Renewal, built by a card or a core rune someone here has equipped"],
+	"sanctified_ward": ["MECHANIC", "Ward, built by a card or a core rune someone here has equipped"],
+	# **BATCH LV — `BREAK`: TWO RUNES THAT FEED ON BREAK**, which every hero builds (`Classes.MECHANIC_ALWAYS`), so no builder and no
+	# engine gates them and the four-arm drive has nothing to hold. **`check_lv` §8 IS THEIR ARM.**
+	"blood_for_rage": ["BREAK", "a Break the Warrior's own hit lands"],
+	"hold_the_breach": ["BREAK", "a Break the Warrior's own hit lands"],
 }
 
 # The cards a drive casts beyond the one `requires_ability` names, seated drafted
@@ -484,8 +493,10 @@ func _s0_the_population() -> void:
 				var is_mech: bool = String(GROUPS.get(id, [""])[0]) == "MECHANIC" \
 					and SEATS.has(String(e.get("scope", "")).trim_prefix("class:")) \
 					and String(e.get("scope", "")).begins_with("class:")
-				ok(is_kit or is_crest or is_mech,
-					"§0: the ordinary rune %s is written for no lineage and is neither a class-scoped KIT or MECHANIC rune nor a crest rune (%s)"
+				# BATCH LV — or a class-scoped `BREAK` rune.
+				var is_brk: bool = String(GROUPS.get(id, [""])[0]) == "BREAK" and String(e.get("scope", "")).begins_with("class:")
+				ok(is_kit or is_crest or is_mech or is_brk,
+					"§0: the ordinary rune %s is written for no lineage and is neither a class-scoped KIT, MECHANIC or BREAK rune nor a crest rune (%s)"
 						% [id, e.get("scope", "")])
 			else:
 				ok(String(e.get("scope", "")) == "class:" + Classes.class_of_spec(_lineage(String(id))),
@@ -942,6 +953,8 @@ func _s1_every_rune_driven() -> void:
 	# BATCH LT — Burn's mechanic rune (Long Fuse) is driven by `check_lt` §3, worn with a Burn builder here and without.
 	var lt_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lt.gd"))
 	var lu_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lu.gd"))
+	var lv_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_lv.gd"))
+	var brk := 0
 	var ho_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_ho.gd"))
 	var hp_src := Gate.strip_comments(preload("res://battle_source.gd").get_file_as_string("res://check_hp.gd"))
 	for id in _ordinary():
@@ -961,7 +974,9 @@ func _s1_every_rune_driven() -> void:
 				and hp_src.contains("func _s2c_each_through_a_fall_and_a_revive")
 			# BATCH JH §1 — OR `check_jh` §1f DOES: Communion, through a real fall and a real revive (`check_jg` §3d did until the re-key).
 			var by_jh: bool = String(id) == "communion" and preload("res://battle_source.gd").get_file_as_string("res://check_jh.gd").contains("func _s1f_the_fight")
-			ok(by_ho or by_hp or by_jh,
+			# BATCH LV — OR `check_lv` §9 DOES: Breaking Tide, worn and bare.
+			var by_lvc: bool = lv_src.contains('"%s"' % id) and String(id) == "breaking_tide" and lv_src.contains("func _s9_tide(")
+			ok(by_ho or by_hp or by_jh or by_lvc,
 				"§1: %s is worn by the crest and neither `check_ho` §5 nor `check_hp` §2 drives it — a CREST rune nobody drives" % id)
 			crest += 1
 			continue
@@ -983,9 +998,16 @@ func _s1_every_rune_driven() -> void:
 				and lt_src.contains("func _s3_long_fuse(")
 			var by_lu: bool = ["poison", "ward", "renewal"].has(Runes.mechanic_read(String(id))) \
 				and lu_src.contains('"%s": [' % id) and lu_src.contains("func _s11_payoffs(")
-			ok(by_lp or by_lt or by_lu,
-				"§1: %s feeds on a shared mechanic and none of `check_lp` §6, `check_lt` §3 and `check_lu` §11 drives it — a MECHANIC rune nobody drives" % id)
+			var by_lv: bool = lv_src.contains('_fight_unbuilt("%s"' % id)
+			ok(by_lp or by_lt or by_lu or by_lv,
+				"§1: %s feeds on a shared mechanic and none of `check_lp` §6, `check_lt` §3, `check_lu` §11 and `check_lv` drives it — a MECHANIC rune nobody drives" % id)
 			mech += 1
+			continue
+		# BATCH LV — A `BREAK` RUNE, driven by `check_lv` §8 (the group's comment).
+		if String(GROUPS.get(id, [""])[0]) == "BREAK":
+			ok(lv_src.contains('"%s"' % id) and lv_src.contains("func _s8_warrior("),
+				"§1: %s feeds on Break and `check_lv` §8 does not drive it — a BREAK rune nobody drives" % id)
+			brk += 1
 			continue
 		var ew: Dictionary = await _arm(id, true, true)
 		var en: Dictionary = await _arm(id, true, false)
@@ -1021,7 +1043,7 @@ func _s1_every_rune_driven() -> void:
 		if String(GROUPS[id6][0]) == "DEAD":
 			dead += 1
 	print("    %d of %d rows pay equipped and move nothing unequipped; %d of %d others pay unequipped (%d named DEAD); %d KIT runes driven by `check_hf` §1; %d CREST runes driven by `check_ho` §5 or `check_hp` §2; %d MECHANIC runes driven by `check_lp` §6" % [
-		rows_ok, ROWS.size(), others_ok, GROUPS.size() - dead - kit - crest - mech, dead, kit, crest, mech])
+		rows_ok, ROWS.size(), others_ok, GROUPS.size() - dead - kit - crest - mech - brk, dead, kit, crest, mech])
 	ok(rows_ok == ROWS.size(), "§1: only %d of %d rows read clean on both arms" % [rows_ok, ROWS.size()])
 	await _s1b_the_price()
 	await _s1c_the_half()

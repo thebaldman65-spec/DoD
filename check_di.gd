@@ -181,7 +181,9 @@ const SRC_FLOOR := 107
 # **fix/twin-hunt-and-dormant MOVED IT 233 -> 231, AND SAYS WHY. Net -2, two departures.** The dormant talent code went
 # (`docs/design-rules.md`, Rune seeds): the unreachable Rampage special's `rampage` buff on its caster, and Hemorrhage's `cripple` on a
 # bleedout victim. Neither passed a source, so `with_src` did not move; `SRC_FLOOR` did not move.
-const CALL_SITES := 231
+# **BATCH LV MOVED IT 231 -> 236, AND SAYS WHY. Net +5, five arrivals, all with a source.** Tar Pit's Tarred, the Burn a Hunter's
+# attack lights on it, Overflowing Grace's ward, Brand of Judgment's mark and Hold the Breach's guard.
+const CALL_SITES := 236
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-23 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics)</b></p>
+<p align="right"><b>Last updated: 2026-12-24 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1138,7 +1138,7 @@ with what it had left &mdash; a Poison with every stack the venom gave it. A cle
 it forms the moment either lands on a body carrying the other, in either order, and the two
 chips become one. <b>The bill comes due</b>: as it forms, its Ruin is <b>primed</b> however few stacks it holds, so the Old
 Gods' blast goes off the next time the body's turn begins (at once, if it forms as that turn begins: a trap's spring or Suffering's drip), and the stacks
-stay; a Ruin primed already is not primed twice, and with no Occultist standing nothing is primed &mdash; the chip says which. Its Ruin still marks and its Stun still costs the
+stay; a Ruin primed already is not primed twice, and with nobody standing to answer for the Ruin (an Occultist, or a Cleric whose Brand of Judgment laid it) nothing is primed &mdash; the chip says which. Its Ruin still marks and its Stun still costs the
 turn, and a boss takes the Stun only once it is Broken, or from a Perfect Pommel Strike. It lasts as long as the SHORTER of the
 two would have &mdash; the Stun's, since Ruin never wears off &mdash; and the Ruin then stands alone with every stack. A
 cleanse lifts it whole.</td></tr>
@@ -1194,6 +1194,20 @@ Guard, &sect;9); a Break or a Dispel ends it. Its chip is <b>Gd</b>.</td></tr>
 <tr><td>Forsaken</td><td>Its death feeds the warband no Malice &mdash; neither the kill's worth nor what the killing blow spent past
 its last: a mark the Cleric's Forsake lays on one enemy for 3 turns (&sect;9). A death clears it with every status, so a body the
 warband Raises stands up unmarked. Its chip is <b>Fk</b>.</td></tr>
+<tr><td>Brand of Judgment</td><td>Each time this enemy attacks one of the heroes it takes 2 stacks of Ruin &mdash; once an attack, however
+many heroes or strikes, and whether or not it lands; a strike back is no attack of its own. The Cleric's Brand of Judgment lays it
+for 3 turns, and casting it again refreshes it. The Cleric who lays it answers for its Ruin while no Occultist stands. Its chip is
+<b>Jb</b>.</td></tr>
+<tr><td>Tarred</td><td>Coated in pitch by the Hunter's Tar Pit for 5 turns: any Burn laid on this enemy lasts twice as long, whoever
+lays it, and the Hunter's attacks on it lay 1 turn of Burn, once an attack (doubled like any other). An affliction; a Burn standing
+already keeps its turns. Its chip is <b>Td</b>.</td></tr>
+<tr><td>Pitchfire</td><td><b>Tarred and Burn, joined</b> (a second-degree conjunction; chip <b>Pf</b>): it forms the moment either
+lands on a body carrying the other, in either order, and the two chips become one. <b>The pitch holds the flame</b>: its Burn's
+damage ignores the body's fire resistance, and a body weak to fire still takes its extra. Tarred goes on doubling the Burn laid on
+it. It lasts as long as the SHORTER of the two would have, and the other then stands alone with what it had left. A cleanse lifts
+it whole.</td></tr>
+<tr><td>Hold the Breach</td><td>On the Warrior who wears the rune, from a Break of his until his next turn: every single-target enemy
+attack aimed at another hero lands on him instead. Area attacks and strikes back are not moved. Its chip is <b>Ht</b>.</td></tr>
 <tr><td>Ruin</td><td>The Old Gods' mark (Occultist passive, NO maximum, and it does not wear
 off — only Harvest, Cull, Requiem, Transference (which moves it to another enemy) and the Open Wound rune take it
 away):
@@ -1350,7 +1364,7 @@ its timer (4 turns, on the Survivalist).</td></tr>
 whole battle.</p>
 <p><b>Some chips on a nameplate are not statuses.</b> A chip that shows a figure the hero already holds &mdash; Iron Will,
 Undying Rage's <i>UNDYING</i>, Eagle Eyes, Loyalty and Aper's Rhythm on a companion, Faith, Feint's and Berserk's banked
-charges, Deadfall, and the dormant Melt Armor, Endurance, Deathwish, Killing Edge, Bracing,
+charges, Deadfall, a waiting Tar Pit, and the dormant Melt Armor, Endurance, Deathwish, Killing Edge, Bracing,
 Waiting Guard, Enraged and Holy Capacitor &mdash; is <b>drawn</b> on the plate, after the core rune's chip and before the
 statuses: it never ticks down, no cleanse or Dispel takes it, nothing that counts statuses or debuffs counts it, and it is
 no Sanctity event. Its figure comes off the hero (his banked charges, his Faith, his companion's Loyalty), and it goes
@@ -1358,9 +1372,11 @@ when that figure does, or when the body falls. <b>A warband body's passive chips
 <p><b>CONJUNCTIONS &mdash; two afflictions meeting on one body make a third.</b> A pair the game
 knows becomes ONE status with one chip, which says what it is made of: a status built from two
 is <b>second-degree</b>, from three <b>third-degree</b>, each stronger than the last &mdash; Rupture is a
-second-degree affliction. <b>Five are in the game:
+second-degree affliction. <b>Six are in the game:
 Rupture</b> (Burn + Chilled, above), <b>Seize</b> (Chilled + Cripple, above), <b>Marrowfire</b> (Sunder + Burn, above),
-<b>Foxglove</b> (Poison + Mocked, above) <b>and Reckoning</b> (Ruin + Stunned, above). Four rules hold for every one &mdash;
+<b>Foxglove</b> (Poison + Mocked, above), <b>Reckoning</b> (Ruin + Stunned, above) <b>and Pitchfire</b> (Tarred + Burn, above). <b>The chip's hover
+gives each ingredient a line</b>: what that ingredient is doing, in the words of its own chip (<i>Burn: 6 fire damage at the start of
+each turn, 3 turns</i>), beside the joined effect. Four rules hold for every one &mdash;
 worded below for Rupture; a Seize's Chill and Cripple are found, slow and weaken the same way, a Marrowfire's Sunder and Burn are
 found, cut and burn the same way, a Foxglove's Poison and Mocked are found, tick and taunt the same way, and a Reckoning's Ruin
 and Stun are found, mark and stun the same way:</p>
@@ -1415,6 +1431,9 @@ stacks stay. It primes once, as it forms: a Ruin primed already is not primed tw
 primed, since the blast is the Occultist's. When the Stun is spent the Reckoning ends, and the Ruin stands alone with every stack. A boss
 takes a Stun only once it is Broken, or from a Perfect Pommel Strike, so only then does a Reckoning form on one. Nothing lays a
 Ruin on a hero, so only an enemy carries one.</p>
+<p><b>Pitchfire's own half is a Burn no resistance blunts</b>: while it stands its Burn ticks as if the body had no fire
+resistance, and a body weak to fire still takes its extra. It comes last of the six, so a Burn inside a Rupture or a Marrowfire is
+not free to form it, and where one Burn lands on a body both Chilled and Tarred the Rupture forms.</p>
 <p>The combat log says when a conjunction forms (what landed on what, its degree, how long it
 lasts and whose clock that is), every tick with its Burn and its Break apart (on a Broken body,
 that no Break landed), the turn a Seize costs or the boss's refusal, each step a Marrowfire's fire adds to its Sunder (and,
@@ -1778,9 +1797,9 @@ Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunte
 <li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
 Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
 (the two outside their class's access are never offered, above) is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
-(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
+(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Overflowing Grace (Cleric) waits on Renewal, Sanctified Ward (Cleric) on Ward and Hunt by Firelight (Hunter) on Burn</b> too. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
 clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
-rune that feeds on Break is never held back</b>, because every hero builds Break; none is in the table today. <b>The builder need not be the wearer</b>: a Cleric's Red
+rune that feeds on Break is never held back</b>, because every hero builds Break: Blood for Rage and Hold the Breach (Warrior) and the crest Breaking Tide. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
 a rune whose engine is unequipped, naming what it waits on, and the cache that holds one says so. <b>In the heroes' pick such a
 rune is offered even with nobody here building for it, labelled <i>Needs: a Bleed builder</i></b> (its mechanic named), and it is the
@@ -2079,7 +2098,9 @@ recipe</b> (<i>Conjunction: Rupture (Burn + Chilled)</i>, one line for each it c
 Chill, a Cripple, a Sunder, a Poison, a Mocked, a Ruin or a Stun where none stands, lays a status that lays one on whatever
 strikes its holder (Stalking Horse's Poison and its Cripple, each on one striker in six), sets a snare or a trap whose spring
 lays one (Snare Trap's Poison and its Stun, Snare Line's and
-Deadfall's Stun), opens a wound that lays one each turn or anoints the blades that lay one (Suffering's and Anointing's Ruin),
+Deadfall's Stun), opens a wound that lays one each turn or anoints the blades that lay one (Suffering's and Anointing's Ruin), brands an enemy whose
+own attacks lay one (Brand of Judgment's Ruin), lays a pit whose spring lays one (Tar Pit's
+Tarred),
 or has a companion lay one (an Ursus's Mocked: its roar as Summon Ursus or Call the Wilds fields it, its drag at Bestial Wrath;
 an Aper's Stun, its third charge, at Savage Sweep). The Ruin Wrath of the Old Gods marks beside every affliction its holder lays
 is that engine's, not a card's, and names no card. The draft screen and
@@ -2090,8 +2111,8 @@ damage in prose. A zone boss's cards show the same. <b>The bench step from
 the same screen deliberately does NOT do this</b>: it is read in the same breath as a fight, so the
 no-arithmetic tier binds it, and it shows the description alone.</li>
 </ul>
-<p><b>Every hero's cards come from ONE pool, his class's</b> — 42 for the Warrior, 52 for the Mage, 43 for the Cleric and
-42 for the Hunter. A run offers far more cards than a hero can carry, so the cap is what the draft is
+<p><b>Every hero's cards come from ONE pool, his class's</b> — 43 for the Warrior, 52 for the Mage, 46 for the Cleric and
+43 for the Hunter. A run offers far more cards than a hero can carry, so the cap is what the draft is
 about. That is the intended shape: constant, meaningful decisions.</p>
 
 <p><b>The slot cap grows on every zone boss, and the protected core.</b> A hero carries
@@ -2157,7 +2178,7 @@ rebalance is owed</b>.</p>
 
 <p><b>A CARD THAT READS AN ENGINE IS OFFERED ONLY TO A HERO WHO HOLDS IT.</b> A wide
 pool is only worth having if what it widens is playable, and offering a Ruin card to a Cleric
-without Ruin is offering a card that does nothing. <b>Thirty-seven of the 181 read one</b> — five
+without Ruin is offering a card that does nothing. <b>Thirty-seven of the 184 read one</b> — five
 of Permafrost, eight of Runaway Resonance (Death Ray among them, refused below 8 Resonance), seven of
 Mercy (Hymn of Hope and Resurrection among them, both priced in Mercy), five of Conviction, two of
 Wrath of the Old Gods, five of Pack Bond, two of Lethal Aim, two of Heavy Plating and one of Blood
@@ -2212,13 +2233,13 @@ below is part of one pool, its class's.</p>
 <tr><td><b>Survivalist</b></td><td>Choking Smoke, Snare Line, Loaded Shot, Hunt, Preparation, Stalking Horse, Downwind, Cull, <b>Thick Hide</b>, <b>Salve</b>, <b>Shrapnel Charge</b>, <b>Tripwire</b></td></tr>
 <tr><td colspan="2"><b>Class-wide shelves</b> — ordinary cards of the class pool, drawn at no special rate</td></tr>
 <tr><td><b>Mage</b> (all three specs)</td><td>Mirror Image, Mana Well, Dispel, Blink, <b>Mana Shield</b> (five)</td></tr>
-<tr><td><b>Cleric</b> (all three specs)</td><td>Chastise, Exhortation, Undying Vigil, Forsake (four)</td></tr>
-<tr><td><b>Hunter</b> (all three specs)</td><td>Field Dressing, Camouflage, Aimed Volley, Bola, Hunter's Mark, Arcane Arrows</td></tr>
+<tr><td><b>Cleric</b> (all three specs)</td><td>Chastise, Exhortation, Undying Vigil, Forsake, <b>Brand of Judgment</b>, <b>Bloom</b> (six)</td></tr>
+<tr><td><b>Hunter</b> (all three specs)</td><td>Field Dressing, Camouflage, Aimed Volley, Bola, Hunter's Mark, Arcane Arrows, <b>Tar Pit</b> (seven)</td></tr>
 <tr><td><b>Warrior</b> (all three specs)</td><td>Battle Trance, Rally, Charge, Cleave, Warcry, Ironclad, Read the Tell</td></tr>
 </table>
-<p><b>THE DRAFT IS COMPLETE.</b> <b>The draft stands at 181 of 181</b> &mdash; <b>159 spec</b>
-cards plus <b>22 class-wide</b> ones &mdash; and those are <b>four pools of 43, 52,
-44 and 42</b>; Guard
+<p><b>THE DRAFT IS COMPLETE.</b> <b>The draft stands at 184 of 184</b> &mdash; <b>159 spec</b>
+cards plus <b>25 class-wide</b> ones &mdash; and those are <b>four pools of 43, 52,
+46 and 43</b>; Guard
 Change is the Rune of the Swordmaster (core)'s rather than the Warrior's pool's. The class kits (&sect;5.2) hold twelve cards, three a class, that are guaranteed rather than drawn, and
 <b>a hero with no lineage draws the whole class pool</b>.
 <b>THE CLASS HALF IS NOT A FLAT MULTIPLE</b> — the Warrior draws seven, the Hunter six, the Mage five and the Cleric four —
@@ -2250,14 +2271,14 @@ named partner is dead most of the time.</p>
 <tr><td><b>Savage Sweep</b> (Beastmaster)</td><td>The run opens 12 Bleed on each of the three lowest-health enemies, whichever companion runs it</td><td>Feeds the <b>Berserker's</b> Battle Shout (which pays per 20 of the warband's bleed buildup) and the Survivalist's Trapper. Canis already bleeds; <b>Ursus and Aguila are the gap this closes</b></td></tr>
 <tr><td><b>Shared Grief</b> (Holy)</td><td>+1 Mercy for every other hero already below half health</td><td><b>The best coupling, and the reason is structural.</b> Mercy accrues only on the <i>crossing</i> below half, so she is starved when the heroes are healthy — and the <b>Berserker's</b> entire Blood Frenzy band lives down there on purpose. The two specs whose engines are inverted become each other's fuel</td></tr>
 </table>
-<p><b>What the eight deliberately do not do.</b> No new abilities (the pools are complete at 181
+<p><b>What the eight deliberately do not do.</b> No new abilities (the pools are complete at 184
 and a synergy card per spec would be twelve more), <b>no new statuses</b> (every coupling uses
 vocabulary already in the game), <b>no two-way pairs</b> (each clause runs one way into a hub,
 so no card is dead when its partner is absent), and <b>no magnitude on an existing effect
 moves</b> — a lone Pyromancer draws exactly what he always drew, and a Holy beside a healthy
 she gains exactly the 4 Mercy she always gained.</p>
 
-<p><b>Every hero draws from his class's one pool: forty-three cards for a Warrior, fifty-two for a Mage, forty-four for a Cleric and forty-two for a Hunter.</b>
+<p><b>Every hero draws from his class's one pool: forty-three cards for a Warrior, fifty-two for a Mage, forty-six for a Cleric and forty-three for a Hunter.</b>
 A class's pool is its three lineage shelves and its class-wide shelf together, so a shelf is where
 a card is written down rather than what a hero is offered; a card that reads an engine is offered
 only to a hero who holds that engine, so a hero holding none is offered fewer. What the depth buys
@@ -2268,10 +2289,10 @@ Mirror Image, not Frostbolt: the test is whether it would read as off-theme for 
 spec of that class. It is an ordinary card of its class's one pool, and nothing holds it weaker
 than a lineage's cards.</p>
 
-<p><b>The one hundred and twenty-five drafted abilities catalogued here.</b> Each names the
+<p><b>The one hundred and twenty-eight drafted abilities catalogued here.</b> Each names the
 axis it serves, and — from the first Mage nine onward — <b>what it builds with</b>. The one
-hundred and four spec cards come first; the twenty-one class-wide ones close the table.
-<b>The draft itself is one hundred and eighty-one</b> (the pools above): the fifty-six not
+hundred and four spec cards come first; the twenty-four class-wide ones close the table.
+<b>The draft itself is one hundred and eighty-four</b> (the pools above): the fifty-six not
 listed here are described in their spec's section in §6.1&ndash;§6.4, <b>except four &mdash;
 Arcane Surge, Divine Wrath, Mana Shield and Reality Fracture &mdash; which are named in the
 pools and described nowhere.</b></p>
@@ -2408,6 +2429,8 @@ is lengthened by 2, which the window does not double), and <b>Firestorm</b>'s 6�
 <tr><td><b>Exhortation</b></td><td>25 Mana, 1.0, 4cd, every hero</td><td><b>Every hero's next attack deals 35% more damage</b>. <b>Banked, not timed</b> — it waits for each hero's next swing rather than expiring on a turn count.</td><td>The only class-wide offensive group buff a Cleric has.</td></tr>
 <tr><td><b>Undying Vigil</b></td><td>25 Mana, 1.0, 4cd, one hero</td><td>For 4 turns, whenever that hero is healed <b>by any source</b>, a second hero on a lower share of health is healed for half as much. It offers only the heroes: the fork is wired on the four.</td><td>Making one heal into two. It is the one class ability that gets <i>better</i> the more spec-specific the build is — a deliberate inversion of the unconditional-floor role the other two play.</td></tr>
 <tr><td><b>Forsake</b></td><td>20 Mana, 1.5, 4cd, one enemy</td><td>Marks that enemy <b>Forsaken for 3 turns</b>. <b>A body that dies Forsaken feeds the warband no Malice</b> &mdash; not the kill's worth, and not what the killing blow spent past its last; the damage it took still fills the pool as any damage does. A death clears the mark, so a body the warband Raises stands up unmarked.</td><td>The heroes' say in what a kill feeds the warband: every body that falls fills the pool that pays to undo the burst, and this decides which one does not. Which body to mark is the decision.</td></tr>
+<tr><td><b>Brand of Judgment</b></td><td>25 Mana, 1.5, 3cd, one enemy</td><td>Brands that enemy for <b>3 turns</b>. <b>Each time it attacks one of the heroes, it takes 2 stacks of Ruin</b> &mdash; once an attack, however many heroes or strikes. A second cast refreshes the brand to 3 turns.</td><td>The Cleric's Retaliation dip: the enemy that hits hardest lays the most on itself. Any core's Cleric can use it: the Cleric who brands answers for the Ruin, its damage, its draught and its blast, while no Occultist stands.</td></tr>
+<tr><td><b>Bloom</b></td><td>20 Mana, 2.0, 3cd, every hero</td><td><b>Every hero's Renewal ends at once and heals that hero for all it had left, 50% more</b>. A hero with no Renewal heals <b>10% of the Cleric's maximum health</b>. It has no Perfect bonus and no skill check.</td><td>Renewal's harvest: slow healing spent now. With Overflowing Grace what it heals past full becomes a ward.</td></tr>
 <tr><td colspan="4"><b>Class-wide &mdash; HUNTER</b> (all three specs) &mdash; <i>three spines that are all conditional, in a class with one unconditional self-heal and the thinnest defensive kit in the game</i></td></tr>
 <tr><td><b>Field Dressing</b></td><td>20 Mana, 2.0, 3cd, self</td><td>Heals <b>18% of maximum health</b> (Perfect: 24%) and removes <b>one</b> harmful effect: a hex if he carries one, else the one with the most turns left (the Bleed meter's chip last).</td><td>The only <b>unconditional</b> self-heal a Hunter can get. <b>Harvest heals</b>, and it sits in the Survivalist's boss pool. <b>Salve</b> is a second. Nothing in the talent tree heals unconditionally (Breaking Heals a Hero pays only for Break dealt, and Cleanse Debuffs Each Turn <i>cleanses</i>), so this really is the only one that needs nothing set up.</td></tr>
 <tr><td><b>Camouflage</b></td><td>20 Mana, 1.0, 4cd, self</td><td>For 3 turns enemies are <b>70% less likely to aim at him</b>.</td><td>Buying time rather than absorbing damage — the defensive shape the class does not have.</td></tr>
@@ -2415,6 +2438,7 @@ is lengthened by 2, which the window does not double), and <b>Firestorm</b>'s 6�
 <tr><td><b>Bola</b></td><td>15 Mana, 1.5, 3cd, one enemy</td><td>Applies <b>Slowed and Crippled for 4 turns</b>. No damage and no Break.</td><td>Two afflictions on one card and nothing else — the price of the breadth is that it is all it does.</td></tr>
 <tr><td><b>Hunter's Mark</b></td><td>15 Mana, 1.5, 4cd, one enemy</td><td>For 6 turns <b>every ally deals 15% more damage</b> to that enemy. One mark at a time.</td><td>Focus fire made explicit. Unlike the Beastmaster's Mark of the Hunt, the mark carries no owner: every hero and every companion reads it.</td></tr>
 <tr><td><b>Arcane Arrows</b></td><td>25 Mana, 1.0, 5cd, self</td><td><b>6 charges</b>: each of his next six <b>hits</b> also strikes an additional random enemy for half that hit's damage. <b>Banked, not timed</b> — they wait until spent, and a three-shot volley spends three.</td><td>A charge bank, which the class has never had.</td></tr>
+<tr><td><b>Tar Pit</b></td><td>20 Mana, 1.0, 3cd</td><td>Lays a trap. <b>The next enemy to act springs it and is Tarred for 5 turns</b>: any Burn laid on it lasts twice as long, whoever lays it, and the Hunter's attacks on it lay 1 turn of Burn. No damage and no Stun. It holds a trap slot until it springs.</td><td>The Hunter's Burn feeder, and the Mage's amplifier. Tarred and Burn together are a Pitchfire.</td></tr>
 <tr><td colspan="4"><b>Class-wide &mdash; WARRIOR</b> (all three specs) &mdash; <i>three spines that are all melee, all Rage-driven and all reactive: none can make something happen on turn one</i></td></tr>
 <tr><td><b>Battle Trance</b></td><td>15 Rage, 1.0, 4cd, self</td><td>For 4 turns, at the start of each of his turns he heals <b>3% of maximum health plus half of all damage taken since his last turn</b>. A Stunned or Frozen turn heals nothing.</td><td>Recovery that scales with the beating. It reads damage <i>taken</i>, not missing health — and it is delayed, so it is not mitigation and cannot save him from a killing blow.</td></tr>
 <tr><td><b>Rally</b></td><td>15 Rage, 1.5, 4cd, one hero</td><td>That hero <b>acts next</b>, jumping straight to the front of the initiative order, and regains 15% of their resource. It cannot target the caster.</td><td>Giving away tempo — the only ability in the game that hands a hero a turn, and the only tempo tool a class with none can have.</td></tr>
@@ -3166,15 +3190,16 @@ onto a full holding</b> waits as a row on the map's picks screen: give up one of
 take it, or leave it behind. A full holding refuses an unequip until there is room, and a swap &mdash; one rune each way
 &mdash; always goes through, except a core-rune swap that would put Summon Companion back into a kit with no free slot.
 <br><b>THE CREST</b> is a slot of its own, beside the heroes' slots, for a rune worn by every hero at
-once: its effect reaches all four in every fight. There is one crest slot. <b>FIVE CREST RUNES EXIST.
+once: its effect reaches all four in every fight. There is one crest slot. <b>SIX CREST RUNES EXIST.
 <i>Tithe</i></b>: a hero's attack that lands Break heals the hero furthest from full, for 30% of it &mdash; the hero
 standing lowest by share of maximum health. It reads the
 Break an ordinary attack applies as it lands &mdash; an attack that lands none (into an enemy already Broken, under Deadened, or a blow its Constitution rounds away) heals nobody, and nothing for Break dealt by a
 card's own effect, a trap, a companion, a talent's proc or the Long Watch's carry &mdash; and it is added to the talent
 tree's <i>Breaking Heals a Hero</i> for a hero who wears both. <b><i>Empty Pulpit</i></b>: while no Cleric stands, every
 hero takes 50% less strike damage. <b><i>Dead Air</i></b>: while no Mage stands, every hero deals 75% more strike
-damage. <b><i>Dirge</i></b>: while a hero lies fallen, the rest deal 45% more strike damage. <b><i>Communion</i></b>: while every hero who stands wears two or more core runes, every hero deals 37% more strike damage &mdash; all four read the
-strike, as the glossary defines it, and nothing else. <b>In a fight, Communion's chip on the crest strip counts how close the
+damage. <b><i>Dirge</i></b>: while a hero lies fallen, the rest deal 45% more strike damage. <b><i>Communion</i></b>: while every hero who stands wears two or more core runes, every hero deals 37% more strike damage &mdash; those four read the
+strike, as the glossary defines it, and nothing else. <b><i>Breaking Tide</i></b>: whenever an enemy is Broken, whoever broke it, every
+hero's next turn comes 25% sooner &mdash; a quarter off the wait each has left, the hero whose turn it is included. <b>In a fight, Communion's chip on the crest strip counts how close the
 heroes are</b> &mdash; of those who stand, how many wear two or more core runes. <b>A crest rune drops and is sold as any
 other rune is, and sits in the bag while the Crest does not wear it</b>; it belongs to no class, and wears no marker on its name: the Peddler's row
 and an event's line say <i>for the crest</i> beside one. <b>It is never in a hero's own pick of three</b> &mdash; the elite's
@@ -3192,25 +3217,35 @@ Warrior, one Mage, one Cleric and one Hunter, and a hero who falls in a fight th
 so every fight opens with all four standing unless it is resumed after a quit, when a hero who fell before the quit is
 still down. A card a crest rune grants is on every hero's bar for the fight, priced in each hero's own resource, and is
 not kept after it.
-<br><b>ALL TWELVE SPECS ARE AUTHORED, SEVENTEEN CLASS RUNES READ NO ENGINE, AND THREE ARE WRITTEN TO FEED ON BLEED.
-153 ORDINARY ENTRIES: 68 RETIRED AND 85 LIVE.</b> Sixty were written for a lineage &mdash; ten
+<br><b>ALL TWELVE SPECS ARE AUTHORED, SEVENTEEN CLASS RUNES READ NO ENGINE, AND EIGHT ARE WRITTEN FOR THE SHARED MECHANICS AND BREAK.
+159 ORDINARY ENTRIES: 68 RETIRED AND 91 LIVE.</b> Sixty were written for a lineage &mdash; ten
 lineages have five, the Beastmaster six, and the Devout four &mdash; <b>seventeen were written for
-their class and read no engine</b> (below), <b>three were written for their class and feed on Bleed</b> (below), and
-<b>five are the Crest's</b> (above). <b>The Devout's fifth is OWED, not missing</b>: a rune saying
+their class and read no engine</b> (below), <b>three were written for their class and feed on Bleed</b>, <b>five for the other shared mechanics and Break</b> (below), and
+<b>six are the Crest's</b> (above). <b>The Devout's fifth is OWED, not missing</b>: a rune saying
 <i>&ldquo;Consecrated Ground grants Faith to allies standing in it, not only to its caster&rdquo;</i>
 would ship 100% inert, because that is <b>the base kit</b>.
 <b>PRICE IS 150g, FLAT, EVERY RUNE, AND THE PEDDLER BUYS BACK
 ANY RUNE NOBODY WEARS FOR A THIRD (50g)</b> &mdash; there is no rarity and price does not signal power, so the
 player pays for FIT rather than for magnitude; selling is a decision rather than free money, and the
 Peddler is where the luck of a drop is fixed. <b>SCOPE IS
-THE CLASS for eighty of them</b> &mdash; a rune reaches every hero of its class, and four gates decide which
-of them he is offered (Eligibility, below) &mdash; <b>and the Crest's five belong to no class</b> and are offered to every
+THE CLASS for eighty-five of them</b> &mdash; a rune reaches every hero of its class, and four gates decide which
+of them he is offered (Eligibility, below) &mdash; <b>and the Crest's six belong to no class</b> and are offered to every
 hero; and every hero in the game draws an authored pool rather than the generated stat family alone.
 <br><b>THE THREE WRITTEN TO FEED ON BLEED.</b> Each pays only while some hero here builds Bleed (&sect;6.0), whoever wears it
 (the Slaughterhouse, written for the Berserker, is the fourth rune that does):
 <b>Cleric:</b> <b>Red Sacrament</b> (passive) &mdash; whenever an enemy bleeds out, every hero heals 3% of maximum health;
 <b>Mage:</b> <b>Seared Veins</b> (passive) &mdash; his Burn deals 25% more to an enemy with Bleed on its meter; <b>Hunter:</b>
 <b>Pale Prey</b> (passive) &mdash; +20% crit chance against an enemy suffering Blood Loss.
+<br><b>THE FIVE WRITTEN FOR THE OTHER SHARED MECHANICS AND BREAK.</b> The first three pay only while some hero here builds what they
+feed on; the Warrior's two feed on Break, which is never held back. <b>Hunter:</b> <b>Hunt by Firelight</b> (passive) &mdash; +15%
+crit chance against a Burning enemy, whoever lit the Burn. <b>Cleric:</b> <b>Overflowing Grace</b> (passive) &mdash; what a Renewal
+heals beyond a hero's full health becomes a ward on that hero, up to 20% of that hero's maximum health, for 3 turns or until broken;
+it tops up the ward already standing to that cap and never past it, and ordinary heals never feed it; <b>Sanctified Ward</b>
+(passive) &mdash; when an enemy's attack breaks a ward on any hero, that enemy takes holy damage equal to 50% of the ward's full
+value, once for each ward an area attack breaks (any Barrier is a ward, whoever laid it; a Mana Shield is not one). It sits out
+beside Vow of Silence, as Burning Ground does. <b>Warrior:</b> <b>Blood for Rage</b> (passive) &mdash; an enemy his own hit Breaks pays him
+25 Rage; <b>Hold the Breach</b> (passive) &mdash; an enemy his own hit Breaks, and until his next turn every single-target enemy attack
+aimed at another hero lands on him instead.
 <br><b>THE SEVENTEEN THAT READ NO ENGINE.</b> Each reads only what every hero of its class already has
 &mdash; his three kit cards and his basic, his class resource, the statuses his own kit lays &mdash; and
 healing and damage in general, so a hero holding no engine can use it from the first fight. None needs a

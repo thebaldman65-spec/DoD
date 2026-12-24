@@ -632,8 +632,8 @@ const SPEC_DRAFT_POOLS := {
 # `test_batch_cd.PER_CLASS_DEPTH` — for the same reason the spec half became
 # one at DO. **DO NOT WRITE `4 * 6` AGAIN.**
 #
-# **THE DRAFT IS 181 AS OF BATCH JQ (159 spec + 22 class-wide), AND NOTHING IS
-# OWED.** JQ put Forsake on the Cleric's class shelf and Read the Tell on the
+# **THE DRAFT IS 184 AS OF BATCH LV (159 spec + 25 class-wide), AND NOTHING IS
+# OWED.** LV put Brand of Judgment and Bloom on the Cleric's class shelf and Tar Pit on the Hunter's; it was 181 at JQ. JQ put Forsake on the Cleric's class shelf and Read the Tell on the
 # Warrior's; it was 179 from IF §2 (159 + 20). IF §2 put Smoulder, the designer's card, on the Pyromancer's shelf; it
 # was 178 from HL §1, when Guard Change began travelling with the Stances again;
 # HB §2 put Tripwire on the Survivalist's shelf when Summon Companion
@@ -719,9 +719,13 @@ const CLASS_DRAFT_POOLS := {
 	# JQ the Cleric's reads four, Forsake beside them.
 	"mage": ["Mirror Image", "Mana Well", "Dispel", "Blink", "Mana Shield"],
 	# BATCH JQ §1 — and Forsake, the kill that denies (the designer's answer; the card and its class the batch's, ruled owed).
-	"cleric": ["Chastise", "Exhortation", "Undying Vigil", "Forsake"],
+	"cleric": ["Chastise", "Exhortation", "Undying Vigil", "Forsake",
+		# BATCH LV — the designer's two (design/content-designs.md): the Retaliation dip that lays Ruin, and Renewal's harvest.
+		"Brand of Judgment", "Bloom"],
 	"hunter": ["Field Dressing", "Camouflage", "Aimed Volley", "Bola",
-		"Hunter's Mark", "Arcane Arrows"],
+		"Hunter's Mark", "Arcane Arrows",
+		# BATCH LV — the designer's: the Hunter's Burn feeder.
+		"Tar Pit"],
 }
 
 # ══ BATCH GP — THE TWO DICTS ABOVE ARE SHELVES OF ONE POOL ══════════════════
@@ -759,9 +763,9 @@ const CLASS_DRAFT_POOLS := {
 # channel reads which. THE MERGE JOINED THE DRAFT'S TWO, NOT THE GAME'S THREE.
 #
 # **THE DEPTHS, DERIVED** (`check_gp` §1 derives them again every battery, and
-# no figure here is authored twice): Warrior 43, Mage 52, Cleric 44, Hunter 42
-# — 181, which is `SPEC_DRAFT_POOLS`' 159 plus `CLASS_DRAFT_POOLS`' 22 with no
-# card in both (JQ put Read the Tell on the Warrior's class shelf and Forsake on the Cleric's). **GP's merge made them 38 / 41 / 34 / 36 and GS §1 added the 29
+# no figure here is authored twice): Warrior 43, Mage 52, Cleric 46, Hunter 43
+# — 184, which is `SPEC_DRAFT_POOLS`' 159 plus `CLASS_DRAFT_POOLS`' 25 with no
+# card in both (LV put Brand of Judgment and Bloom on the Cleric's class shelf and Tar Pit on the Hunter's; JQ put Read the Tell on the Warrior's class shelf and Forsake on the Cleric's). **GP's merge made them 38 / 41 / 34 / 36 and GS §1 added the 29
 # cards that stopped travelling with an engine** — 5 / 10 / 9 / 5 — each on the
 # shelf of the lineage that opened with it; **HB §2 added Tripwire to the
 # Hunter's** when it left his class kit; HL §1 took Guard Change off the
@@ -770,7 +774,7 @@ const CLASS_DRAFT_POOLS := {
 # **AND WHAT HE CAN BE OFFERED IS NARROWER THAN THE POOL**, because of the gate
 # below: holding no engine at all he is offered 39 of the Warrior's 43 (38 of 42 until JQ; 40 of 43 until
 # HD §1 ruled Guard Change and Lunge the Stances holder's), 39 of
-# the Mage's 52, 30 of the Cleric's 44 (29 of 43 until JQ) and 35 of the Hunter's 42 — and a
+# the Mage's 52, 32 of the Cleric's 46 (30 of 44 until LV) and 36 of the Hunter's 43 (35 of 42) — and a
 # Sharpshooter, who fields no companion (HB §4), fewer again (`COMPANION_READ`).
 static func draft_pool(class_key: String) -> Array:
 	var out: Array = []
@@ -1731,6 +1735,8 @@ const CARD_TAGS := {
 	"Unburden": ["DEFENSE"],
 	"Undying Vigil": ["DEFENSE"],
 	"Forsake": ["MARK"],
+	"Brand of Judgment": ["MARK", "DEBUFF"],
+	"Bloom": ["DEFENSE"],
 	# --- class:hunter ---
 	"Aimed Volley": ["OFFENSE", "BREAK"],
 	"Arcane Arrows": ["OFFENSE", "RESOURCE"],
@@ -1738,6 +1744,7 @@ const CARD_TAGS := {
 	"Camouflage": ["DEFENSE"],
 	"Field Dressing": ["DEFENSE"],
 	"Hunter's Mark": ["MARK", "OFFENSE"],
+	"Tar Pit": ["DEBUFF"],
 	# --- class:mage ---
 	"Blink": ["TEMPO"],
 	"Dispel": ["DEFENSE", "DEBUFF"],
@@ -2711,6 +2718,9 @@ const CONJ_FEEDS := {
 	# BATCH KZ — Reckoning's halves (Ruin + Stunned), as the census found them; Pommel Strike's Stun is its field's.
 	"Counter Time": ["stunned"], "Deadfall": ["stunned"], "Snare Line": ["stunned"], "Savage Sweep": ["stunned"],
 	"Bewitch": ["ruin"], "Covenant of Ash": ["ruin"], "Suffering": ["ruin"], "Transference": ["ruin"], "Anointing": ["ruin"],
+	# BATCH LV — Tar Pit's spring lays the Tarred, as a Snare's lays its own; the Burn that joins it is another cast's (the
+	# Hunter's next attack, or anyone's), so the label names the one half. A branded enemy's attack lays Ruin on it.
+	"Tar Pit": ["tarred"], "Brand of Judgment": ["ruin"],
 }
 
 
@@ -2871,6 +2881,8 @@ const MECHANIC_CARDS := {
 	"Cinderfall": {"builds": ["burn"], "feeds": ["burn"]}, "Firedraw": {"builds": ["burn"], "feeds": ["burn"]},
 	"Pyre Wake": {"builds": ["burn"], "feeds": ["burn"]},
 	"Funeral Pyre": {"builds": ["ward"], "feeds": ["burn"]}, "Wildfire": {"feeds": ["burn"]}, "Backdraft": {"feeds": ["burn"]},
+	# BATCH LV — the Hunter's own attacks light a Tarred enemy.
+	"Tar Pit": {"builds": ["burn"], "via": "the Hunter's attacks on a Tarred enemy"},
 	"Pyroblast": {"feeds": ["burn"]}, "Slow Burn": {"feeds": ["burn"]}, "Emberkeep": {"feeds": ["burn"]},
 	# feat/shared-mechanics — POISON: `conj_feeds`' Poison (check_kv §2's census), and Venom Coating through the attacks it coats.
 	"Snare Trap": {"builds": ["poison"]}, "Shrapnel Charge": {"builds": ["poison"]}, "Explosive Shot": {"builds": ["poison"]},
@@ -2892,6 +2904,9 @@ const MECHANIC_CARDS := {
 	"Retaliation": {"builds": ["retaliation"]}, "Feint": {"builds": ["retaliation"]}, "Tripwire": {"builds": ["retaliation"]},
 	"Consecrated Ground": {"builds": ["retaliation"]}, "Penance": {"builds": ["retaliation"]},
 	"Turn the Blade": {"builds": ["retaliation"]},
+	# BATCH LV — THE DESIGNER's READING, over the measure's: the design names it the Cleric's Retaliation dip, though what an
+	# enemy's attack brings back on it is Ruin and not health or Break at once (`docs/reports/LV.md`).
+	"Brand of Judgment": {"builds": ["retaliation"], "via": "the Ruin its attacks lay on it"},
 	# WARD: an absorb on a hero (`MECHANIC_STATUSES.ward`); Aegis Reversal spends one.
 	"Divine Shield": {"builds": ["ward"]}, "Mantle": {"builds": ["ward"]}, "Nexus Ward": {"builds": ["ward"]},
 	"Interpose": {"builds": ["ward"]}, "Vespers": {"builds": ["ward"]}, "Aegis Reversal": {"feeds": ["ward"]},
@@ -2899,6 +2914,7 @@ const MECHANIC_CARDS := {
 	"Renewal": {"builds": ["renewal"]}, "Dark Pact": {"builds": ["renewal"]}, "Consecration": {"builds": ["renewal"]},
 	"Battle Trance": {"builds": ["renewal"]}, "Bulwark of Fortitude": {"builds": ["renewal"]}, "Salve": {"builds": ["renewal"]},
 	"Spirit Bond": {"builds": ["renewal"]}, "Resurrection": {"builds": ["renewal"]},
+	"Bloom": {"feeds": ["renewal"]},  # BATCH LV — it harvests every Renewal
 }
 # The engines that build a shared mechanic: Volley's arrows add Bleed on every card's strike (`VOLLEY_STEP`); the Pyromancer's
 # Overburn builds Burn (BATCH LT: its opening Flamewave lays it, and its refund turns what its holder consumes into Mana).
@@ -3482,7 +3498,10 @@ static func talent_granted_names() -> Array:
 	return out
 
 
-# -- THE DRAFTED ABILITIES — ONE HUNDRED AND EIGHTY-ONE OF A TARGET 181 (BO..JQ) --
+# -- THE DRAFTED ABILITIES — ONE HUNDRED AND EIGHTY-FOUR OF A TARGET 184 (BO..LV) --
+#
+# BATCH LV — 184: Brand of Judgment and Bloom joined the Cleric's class shelf and Tar Pit the Hunter's, the designer's
+# (`design/content-designs.md`).
 #
 # BATCH JQ — 181: Forsake joined the Cleric's class shelf and Read the Tell the Warrior's, the batch's cards for the
 # designer's answers to the warband (179 from IF §2).
@@ -4661,6 +4680,24 @@ static func draft_ability(display_name: String) -> Ability:
 				"special": "forsake",
 				"perfect_id": "", "perfect_text": "",
 				"description": "Mark one enemy FORSAKEN for {=Battle.FORSAKE_TURNS} turns.\nIf it dies Forsaken, its death feeds the\nwarband no Malice, its overkill included."})
+		# BATCH LV — AXIS: an enemy's own attacks lay the Cleric's Ruin on it. Class-wide, so it owes no engine: the Cleric who
+		# brands answers for its Ruin (`battle._living_occultist`). Forsake's shape, a mark with no bar; the figures the designer's.
+		"Brand of Judgment":
+			return Ability.make({"display_name": "Brand of Judgment",
+				"dmg_type": "holy", "cost": 25, "damage": 0, "pressure": 0,
+				"delay": 1.5, "cooldown": 3, "anim": "attack01",
+				"special": "judgment_brand",
+				"perfect_id": "", "perfect_text": "",
+				"description": "Brand one enemy for {=Battle.JUDGMENT_BRAND_TURNS} turns: each time\nit attacks one of the heroes, it takes\n{=Battle.JUDGMENT_BRAND_RUIN} stacks of Ruin. A second cast\nrefreshes the brand."})
+		# BATCH LV — AXIS: healing owed, all at once. The one card that ends a Renewal on purpose; with none standing it is a small
+		# heal for every hero, so it is never dead. No bar: its design states no Perfect (`Ability.NO_BAR_BY_DESIGN`).
+		"Bloom":
+			return Ability.make({"display_name": "Bloom",
+				"dmg_type": "holy", "cost": 20, "damage": 0, "pressure": 0,
+				"delay": 2.0, "cooldown": 3, "anim": "attack03",
+				"special": "bloom",
+				"perfect_id": "", "perfect_text": "",
+				"description": "Every hero's Renewal ends at once and\nheals that hero for all it had left, {=Battle.BLOOM_BONUS*100}%\nmore. A hero with no Renewal heals {=Battle.BLOOM_FLAT_PCT*100}%\nof the Cleric's maximum health."})
 		# ============ BATCH BR: THE HUNTER AND WARRIOR CLASS-WIDE TWELVE ======
 		#
 		# THE SEAM CLOSES HERE. BQ filled Mage and Cleric; these twelve fill the
@@ -4746,6 +4783,15 @@ static func draft_ability(display_name: String) -> Ability:
 				"anim": "attack01", "special": "bola",
 				"perfect_id": "", "perfect_text": "",
 				"description": "Whip the cord round its legs: the\ntarget is SLOWED and CRIPPLED for {=Battle.BOLA_TURNS}\nturns."})
+		# BATCH LV — AXIS: a trap that sets up fire. Snare Trap's price and cooldown, sprung by whichever enemy acts next; it lays
+		# no Stun and no damage, only Tarred, which doubles every hero's Burn on that body and lights it under the Hunter's own
+		# attacks. A pure buff by `Ability`'s criterion (a flag on the caster), so it takes the cap, as Deadfall does.
+		"Tar Pit":
+			return Ability.make({"display_name": "Tar Pit", "cost": 20,
+				"damage": 0, "pressure": 0, "delay": Ability.BUFF_DELAY_CAP, "cooldown": 3,
+				"anim": "attack01", "special": "tar_pit",
+				"perfect_id": "", "perfect_text": "",
+				"description": "Lay a trap in the path. The next enemy\nto act springs it and is TARRED for {=Battle.TARRED_TURNS}\nturns: Burn laid on it lasts twice as\nlong, whoever lays it, and the Hunter's\nattacks on it lay {=Battle.TARRED_BURN_TURNS} turn of Burn. It\nholds a trap slot until it springs."})
 		# AXIS: focus fire made explicit — the ONLY party-wide amplifier the
 		# class has. It is the enemy that is marked, so every hero and every
 		# beast on the field reads it, which is what separates it from the

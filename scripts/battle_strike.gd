@@ -1769,6 +1769,7 @@ func _blow_spill(attacker: BattleUnit, strike_target: BattleUnit, pr: int) -> vo
 				_sfx("break", -3.0)
 				_message("%s BREAKS!" % lw_t.unit_name)
 				_log("!! %s BREAKS (Long Watch)" % lw_t.unit_name, "#c070e0")
+				_warrior_broke(attacker, lw_t)
 
 
 # Blood Communion, off the Break a hero's blow dealt an enemy (the caller books `_stat_bd` and asks the sides).
@@ -1832,6 +1833,33 @@ func _blow_broke(attacker: BattleUnit, strike_target: BattleUnit) -> void:
 			Color(1.0, 0.5, 0.4))
 		_log("   → Talent: Breaking an Enemy Refuels You — the Break grants %s +%d %s" % [
 			attacker.unit_name, nq_gain, attacker.resource_name], "#b0a8e0")
+	_warrior_broke(attacker, strike_target)
+
+
+# BATCH LV — THE WARRIOR BREAKS AN ENEMY WITH HIS OWN HIT: Blood for Rage's Rage and Hold the Breach's guard, once a Break.
+# Called where a blow of his lands the Break — the one moment above, Lunge's, the Long Watch's and Sundering's splash — and
+# never from the Break's own door, which a tick of a conjunction or a Decay reaches too.
+func _warrior_broke(attacker: BattleUnit, broken: BattleUnit) -> void:
+	if attacker == null or attacker.dead or not attacker.is_hero or attacker.is_companion \
+			or attacker.hero_key != "warrior" or broken == null or broken.is_hero:
+		return
+	if attacker.rune_blood_for_rage > 0:
+		var was := attacker.resource
+		attacker.resource = mini(attacker.resource + attacker.rune_blood_for_rage, attacker.max_resource)
+		attacker.refresh_bars()
+		attacker.float_text("+%d %s" % [attacker.resource - was, attacker.resource_name], Color(1.0, 0.5, 0.4))
+		_log("   → Rune: Blood for Rage — the Break pays %s +%d %s" % [
+			attacker.unit_name, attacker.resource - was, attacker.resource_name], "#e05050")
+	if attacker.rune_hold_the_breach > 0:
+		_apply_status(attacker, "hold_breach", 1, 0, 0, attacker)
+
+
+# BATCH LV — HOLD THE BREACH: the living hero who holds it, or null.
+func _breach_holder() -> BattleUnit:
+	for h in heroes:
+		if not h.dead and not h.is_companion and h.has_status("hold_breach"):
+			return h
+	return null
 
 
 # The Old Gods' Ruin on a debuff this attacker laid — a strike's rider and the four Occultist cards that lay one.
@@ -1991,6 +2019,7 @@ func _special_landed(attacker: BattleUnit, ab: Ability, t: BattleUnit, result: D
 	if t == null:
 		return
 	_blow_spill(attacker, t, pr)
+	_tar_lights(attacker, t)  # BATCH LV — Tarred
 	# Blood Communion and Tithe (`_blow_communion`) stay the strike loop's: their read site waits on the talent's own
 	# batch (`CLAUDE.md`, JG §1.3, the designer's), so a card's own blow does not widen it.
 	if bool(result.get("broke", false)):
@@ -3809,3 +3838,4 @@ func _break_impact() -> void:
 func _on_unit_broke(u: BattleUnit) -> void:
 	if u != null and not u.is_hero:
 		_resolve_fill(RESOLVE_PER_BREAK)
+		_breaking_tide()

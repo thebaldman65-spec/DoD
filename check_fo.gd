@@ -518,8 +518,9 @@ func _s2_data() -> void:
 	# **BATCH JG MOVED THE CREST'S 4 -> 5 AND NOT THE TRADE**: Communion, written for no lineage.
 	# **BATCH KB MOVED HF's 15 -> 17**: Common Foe and Pounce, the Tracker's and the Skirmisher's rules made ordinary.
 	# **BATCH LP MOVED HF's 17 -> 20**: Red Sacrament, Seared Veins and Pale Prey, written for no lineage.
-	ok(live == 85 and hf_live == 20 and crest_live == 5 and live - hf_live - crest_live == 60,
-		"§2c: the live pool is %d (%d of them HF's, %d the crest's), not 60 + 20 + 5 — one out and one in was not the trade" % [live, hf_live, crest_live])
+	# **BATCH LV MOVED HF's 20 -> 25 AND THE CREST'S 5 -> 6**: five class runes and Breaking Tide, none written for a lineage.
+	ok(live == 91 and hf_live == 25 and crest_live == 6 and live - hf_live - crest_live == 60,
+		"§2c: the live pool is %d (%d of them HF's, %d the crest's), not 60 + 25 + 6 — one out and one in was not the trade" % [live, hf_live, crest_live])
 	ok(engines == 24 and engines_of == engines,
 		"§2c: ...and the twenty-four ENGINE runes beside it all wear `Rune of the …`, the charter's names (%d of %d)"
 			% [engines_of, engines])
