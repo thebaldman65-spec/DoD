@@ -343,9 +343,9 @@ in other words (*heals each turn*, *strikes back*); the words are the designer's
 - **Verification** of the 23 Dec work: `check_lu` 472 / 0 (three controls bit: the card door on builds, 17 §3 fails; the waiting
   list without builders, 2 §12; out-of-access builds counting, 1 §3); the quick tier green; `check_hc`, `check_gm`, `check_gs`,
   `check_es`, `check_gp`, `check_gv`, `check_he`, `check_hf`, `check_party_picks`, `check_lp`, `check_lq`, `check_lt` by name,
-  green after `check_gp`'s repair. `check_hc`, `check_gm` and `suite_fixture` are back to class-merge's copies (their LU edits
-  asserted the withholdings the ruling undid); the gates that keep a generic access arm say *pays off* now. The full run:
-  §8's last entry.
+  green after `check_gp`'s repair. The full run in three lanes on `88ca60a` (23:04–23:35): one red, `check_gj` (the Rite, found above); on
+  `9a50741` with its repair (23:43–00:14): **236 targets, `check_de` 966 checks, 0 failures, 0 notices.** `check_hc`, `check_gm` and `suite_fixture` are back to class-merge's copies (their LU edits
+  asserted the withholdings the ruling undid); the gates that keep a generic access arm say *pays off* now.
 
 **NEEDS A RULING — the 23 Dec work's own calls** (each the designer's to reverse):
 
