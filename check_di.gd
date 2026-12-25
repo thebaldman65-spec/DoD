@@ -184,7 +184,8 @@ const SRC_FLOOR := 107
 # **BATCH LV MOVED IT 231 -> 236, AND SAYS WHY. Net +5, five arrivals, all with a source.** Tar Pit's Tarred, the Burn a Hunter's
 # attack lights on it, Overflowing Grace's ward, Brand of Judgment's mark and Hold the Breach's guard.
 # **BATCH LW MOVED IT 236 -> 237, AND SAYS WHY. Net +1, one arrival, with a source.** Payback, laid by the Avenger who was struck.
-const CALL_SITES := 237
+# **BATCH LY MOVED IT 237 -> 238. Net +1, one arrival, with a source.** The Butcher's full wound takes its enemy's next turn, a Stun.
+const CALL_SITES := 238
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

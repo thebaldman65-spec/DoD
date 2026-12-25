@@ -176,8 +176,8 @@ func _s1_rarity_is_gone() -> void:
 	# **BATCH KB: 172 -> 174.** Volley's and the Ambusher's engine runes.
 	# **BATCH LP: 174 -> 177.** Red Sacrament, Seared Veins and Pale Prey, class runes that feed on Bleed.
 	# **BATCH LV: 177 -> 183.** Five class runes (Hunter one, Cleric two, Warrior two) and the crest's Breaking Tide.
-	# **BATCH LW: 183 -> 184.** The Avenger's engine rune.
-	ok(data.size() == 184, "§1: the authored pool is %d entries, expected 184" % data.size())
+	# **BATCH LW: 183 -> 184.** The Avenger's engine rune. **BATCH LY: 184 -> 185.** The Butcher's.
+	ok(data.size() == 185, "§1: the authored pool is %d entries, expected 185" % data.size())
 	ok(with_rarity.is_empty(), "§1: %s still carry a `rarity` key" % [with_rarity])
 	ok(with_scarred.is_empty(), "§1: %s still carry a `scarred` key" % [with_scarred])
 

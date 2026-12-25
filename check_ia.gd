@@ -195,7 +195,7 @@ func _to_map() -> Node:
 	return current_scene
 
 
-# A class's core runes as ids (six, the Warrior's seven since LW), in the class's own order.
+# A class's core runes as ids (six, the Warrior's eight since LY), in the class's own order.
 func _six(key: String) -> Array:
 	return Classes.class_engines(key).map(func(p): return Runes.engine_rune_id(String(p)))
 

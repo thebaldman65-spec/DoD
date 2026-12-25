@@ -332,6 +332,14 @@ func _tile_named(n: Node, nm: String) -> Control:
 	return ts[0] if not ts.is_empty() else null
 
 
+# BATCH LY — the window's button to its next page of held runes, when it has one to turn to.
+func _page_button(n: Node) -> Button:
+	for b in n.find_children("*", "Button", true, false):
+		if (b as Button).text == "▶" and not (b as Button).disabled:
+			return b
+	return null
+
+
 func _meta_button(n: Node, key: String) -> Button:
 	for b in _with_meta(n, key):
 		if b is Button:
@@ -536,6 +544,7 @@ func _s1_the_pouch() -> void:
 	var least_room := ["", 9999]
 	var worst := {"alone": ["", 0, 0], "pair": ["", 0, 0], "triple": ["", 0, 0], "set": ["", 0, 0], "six": ["", 0, 0]}
 	var want_sat := 0
+	var pages_turned := 0  # BATCH LY
 	# **BATCH HK — THE SAME RUNES TO HAND, HELD WHERE THE GAME HOLDS THEM NOW.** HEAD
 	# kept the four unslotted engines, and the ordinary rune, on the hero; since HK a
 	# rune nobody wears is in the bag, and the pouch lists the bag's runes he may wear
@@ -612,8 +621,25 @@ func _s1_the_pouch() -> void:
 			# tile inside the screen. The arm asks every rule reachable, whole on hover, where Close cannot be pushed.
 			var sat_out: Array = _run.sitting_out_rune_names(_run.party[idx])
 			var cut := 0
+			# **BATCH LY — THE WINDOW TURNS ITS PAGE.** It shows eight held runes at a time (LJ §2) and the Warrior's eight cores
+			# and an ordinary rune are nine: a rune not on this page is read on the next, turned to by the window's own button.
+			var before := 0  # the held tiles read on the pages already turned
 			for er in held + bagged:
 				var t: Control = _tile_named(ov, String(er["name"]))
+				var turn: Button = _page_button(ov) if t == null else null
+				if turn != null:
+					var left_page: Array = _with_meta(ov, "hero_tile") + _with_meta(ov, "hero_slot_empty")
+					var left_faults: Array = _layout_faults(left_page)
+					if not left_faults.is_empty():
+						scrolled.append("%s (%s)" % [label, left_faults[0]])
+					before += _with_meta(ov, "hero_tile").size() - held.size()
+					turn.emit_signal("pressed")
+					await Gate.frames(self, 3)
+					pages_turned += 1
+					ov = Gate.overlay(mp, 60)
+					close = _meta_button(ov, "hero_close")
+					ok(close != null and close.get_global_rect() == pinned, "§1: %s — turning the page moved Close, or lost it" % label)
+					t = _tile_named(ov, String(er["name"]))
 				var want_text: String = Runes.shown_desc(er)
 				var sits: bool = sat_out.has(String(er["name"])) and held.has(er)
 				if sits:
@@ -651,9 +677,9 @@ func _s1_the_pouch() -> void:
 			var tiles: Array = _with_meta(ov, "hero_tile")
 			var empties: Array = _with_meta(ov, "hero_slot_empty")
 			var want_empty: int = (cap - held.size()) + int(_run.rune_slots())
-			ok(sc == null and tiles.size() == held.size() + bagged.size() and empties.size() == want_empty,
+			ok(sc == null and before + tiles.size() == held.size() + bagged.size() and empties.size() == want_empty,
 				"§1: %s — the hero window holds a scroller (%s), or %d tiles for %d runes, or %d empty slots for %d" % [
-					label, sc != null, tiles.size(), held.size() + bagged.size(), empties.size(), want_empty])
+					label, sc != null, before + tiles.size(), held.size() + bagged.size(), empties.size(), want_empty])
 			var faults: Array = _layout_faults(tiles + empties)
 			if not faults.is_empty():
 				scrolled.append("%s (%s)" % [label, faults[0]])
@@ -667,6 +693,7 @@ func _s1_the_pouch() -> void:
 			ok(gone, "§1: %s — pressing Close did not close the hero window" % label)
 			if gone:
 				closed += 1
+	ok(pages_turned > 0, "§1: no class held more runes than a page shows, so no page was turned (BATCH LY)")
 	ok(scrolled.is_empty(), "§1: the tiles run off the screen or over each other for %d configurations, first %s — the window is not sized to its longest" % [
 		scrolled.size(), str(scrolled.slice(0, 3))])
 	print("    [record] nothing scrolls (BATCH LJ §2): %d rune tiles drawn over the walk, %d of them cut to their tile at a word and read whole on hover, Close pinned in each; the least room under a tile's words %d px — %s" % [

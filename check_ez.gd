@@ -160,16 +160,17 @@ func _s0_the_pool() -> void:
 	# their class and for no lineage, each feeding on Bleed (`Runes.MECHANIC_READ`).
 	# **BATCH LV MOVED IT 177 -> 183, THE CLASS RUNES 20 -> 25 AND THE CREST's 5 -> 6.**
 	# **BATCH LW MOVED IT 183 -> 184 AND THE ENGINES 24 -> 25**: the Avenger, the Warrior's seventh core.
-	ok(data.size() == 184, "§0: the authored pool is %d entries, expected 184 (the twenty-five engine runes, the twenty-five class runes and the crest's six live)" % data.size())
+	# **BATCH LY: 184 -> 185 and 25 -> 26**: the Butcher, his eighth.
+	ok(data.size() == 185, "§0: the authored pool is %d entries, expected 185 (the twenty-six engine runes, the twenty-five class runes and the crest's six live)" % data.size())
 	var eng := 0
 	for id0 in data:
 		if String((data[id0] as Dictionary).get("engine", "")) != "":
 			eng += 1
 	var hf := _hf_ids()
 	var crest := _crest_ids()
-	ok(eng == 25 and hf.size() == 25 and crest.size() == 6
-			and ez.size() + eng + hf.size() + crest.size() == 116,
-		"§0: ...and twenty-five of them are ENGINE runes (GK, GO, LW), %d are HF's class runes and %d are the crest's, live beside the sixty and outside this gate's population (%d engines)" % [hf.size(), crest.size(), eng])
+	ok(eng == 26 and hf.size() == 25 and crest.size() == 6
+			and ez.size() + eng + hf.size() + crest.size() == 117,
+		"§0: ...and twenty-six of them are ENGINE runes (GK, GO, LW, LY), %d are HF's class runes and %d are the crest's, live beside the sixty and outside this gate's population (%d engines)" % [hf.size(), crest.size(), eng])
 	# THE PARTITION: every live entry is one of the four kinds, so a live rune that
 	# is none of them — a scope nothing resolves, a lineage and the crest at once —
 	# is counted by nobody and reds here.

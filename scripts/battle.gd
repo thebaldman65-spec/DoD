@@ -6044,6 +6044,9 @@ var _tide_mult := 1.0
 # BATCH LV — whose blow is resolving (`_resolve`, put back as each ends, so a counter inside a blow is its own): what tells an
 # attack from a tick for Sanctified Ward. And the Tarred bodies this cast has lit already, one Burn each a cast.
 var _blow_by: BattleUnit = null
+# feat/butcher-core — the blow resolving answers an enemy's (a counter), told from a free recast of a hero's own card, which
+# `is_counter` marks too: a counter resolves inside a blow of the other side (`_blow_by`'s outer value). Put back with it.
+var _blow_answers := false
 var _tar_lit: Array = []
 
 

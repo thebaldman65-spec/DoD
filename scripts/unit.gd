@@ -236,6 +236,7 @@ var block_chance := 0.0    # Block: fully negates an incoming attack (pure tanks
 var dmg_bonus := 0.0       # global damage multiplier bonus (relics)
 var type_dmg_bonus := {}   # dmg_type -> bonus fraction (relics)
 var bleed_buildup := 0     # bleeds out at 100
+var wounds_hold := false   # feat/butcher-core — a living Butcher holds this enemy's wounds (stamped by `battle._wounds_hold`'s readers)
 var resists := {}          # dmg_type -> fraction reduced (negative = vulnerable)
 var abilities: Array = []
 var cooldowns := {}        # ability display_name -> turns until usable again
@@ -4272,6 +4273,11 @@ func has_status(id: String) -> bool:
 # out (caller applies the damage) and the meter resets. Returns true on
 # bleedout.
 func add_bleed(amount: int) -> bool:
+	# feat/butcher-core — a held wound climbs past 100 to its cap and never bursts of itself; `spend_wound` spends it.
+	if wounds_hold:
+		bleed_buildup = mini(bleed_buildup + amount, Classes.WOUND_CAP)
+		log_bleed_chip()
+		return false
 	bleed_buildup = mini(bleed_buildup + amount, 100)
 	var bled := bleed_buildup >= 100
 	if bled:
@@ -4281,6 +4287,35 @@ func add_bleed(amount: int) -> bool:
 		log_bleed_chip()
 	_refresh_chips()
 	return bled
+
+
+# feat/butcher-core — the wound opened by a hand and not by its own filling (the Butcher's basic attack, Gut Rip): the whole
+# meter is spent, whatever it holds. The caller applies the bleedout, as it does for `add_bleed`.
+func spend_wound() -> void:
+	bleed_buildup = 0
+	remove_status("bleed")
+
+
+# feat/butcher-core — THE CHIP WHILE A BUTCHER STANDS, the designer's words. A held wound shows its number on the plate, where
+# the meter's icon hides it (`_refresh_chips`), on red from 100 and on gold at the cap.
+const BLEED_COLOR := Color(0.85, 0.25, 0.25)
+const WOUND_OPEN_COLOR := Color(1.0, 0.30, 0.26)
+const WOUND_FULL_COLOR := Color(1.0, 0.84, 0.30)
+
+
+func _held_wound_chip(s: Dictionary) -> void:
+	var cap := Classes.WOUND_CAP
+	var head := "Bleed buildup: %d/%d.\n" % [bleed_buildup, cap]
+	if bleed_buildup >= cap:
+		s.color = WOUND_FULL_COLOR
+		s.desc = head + ("The Warrior's basic attack opens the\nwounds: %d%% of maximum health, and the\nenemy loses its next turn (a boss only\n"
+			+ "once Broken).") % Classes.WOUND_CAP_PCT
+	elif bleed_buildup >= 100:
+		s.color = WOUND_OPEN_COLOR
+		s.desc = head + "The Warrior's basic attack opens the\nwounds: 20% of maximum health."
+	else:
+		s.color = BLEED_COLOR
+		s.desc = head + "At 100 the wounds hold until the\nWarrior's basic attack opens them."
 
 
 # The bleed chip, rebuilt from the live meter. Its own function since BATCH
@@ -4299,10 +4334,14 @@ func log_bleed_chip() -> void:
 			found = true
 	if not found:
 		statuses.append({"id": "bleed", "label": "Bleed", "short": "Bl%d" % bleed_buildup,
-				"color": Color(0.85, 0.25, 0.25), "turns": -1,
+				"color": BLEED_COLOR, "turns": -1,
 				"desc": "Bleed buildup: %d/100.\nAt 100 the target bleeds out for\n20%% of max HP (ignores armor)." % bleed_buildup,
 				"power": 0, "stacks": 1})
 		float_text("Bleed %d" % bleed_buildup, Color(0.85, 0.3, 0.3))
+	if wounds_hold:
+		_held_wound_chip(get_status("bleed"))
+	else:
+		get_status("bleed").color = BLEED_COLOR  # a held wound's own colour goes with its Butcher
 	_refresh_chips()
 
 
@@ -4661,9 +4700,13 @@ func _refresh_chips() -> void:
 		# value contextual door into the glossary.
 		var gl_short := Glossary.status_short(String(s.id))
 		# BATCH KN — a Mocked body that nothing pulls says so in its own words, which the glossary's *must attack* would deny
-		if gl_short != "" and gl_short != String(s.desc) and String(s.desc) != MOCKED_UNPULLED_DESC:
+		# feat/butcher-core — and so does a held wound's: the glossary's *at 100 the target bleeds out* would deny it
+		if gl_short != "" and gl_short != String(s.desc) and String(s.desc) != MOCKED_UNPULLED_DESC \
+				and not (String(s.id) == "bleed" and wounds_hold):
 			tip += "\n— %s (see Glossary)" % gl_short
 		_chip_icon_id = String(s.id)
+		if _chip_icon_id == "bleed" and wounds_hold and bleed_buildup >= 100:
+			_chip_icon_id = ""  # feat/butcher-core — a held wound is read at a glance: its number, on its own colour
 		x += _draw_chip(String(s.short), s.color, tip, x, float(widths[i]), cut, i < first_cut) + 2.0
 	_chip_icon_id = ""
 	if shown < count:

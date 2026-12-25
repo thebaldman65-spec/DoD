@@ -895,8 +895,8 @@ func _s2_core_runes() -> void:
 		elif nm.contains("(core)"):
 			stray.append(nm)
 	print("    CHECKED %d core runes" % engines)
-	# BATCH LW: 24 -> 25, the Warrior's Avenger.
-	ok(engines == 25 and cored == engines, "§2a: %d of %d engine runes are named (core)" % [cored, engines])
+	# BATCH LW: 24 -> 25, the Warrior's Avenger. BATCH LY: 25 -> 26, his Butcher.
+	ok(engines == 26 and cored == engines, "§2a: %d of %d engine runes are named (core)" % [cored, engines])
 	ok(stray.is_empty(), "§2a: an ordinary rune wears (core): %s" % [stray])
 	# (b) THE RULE TEXT SHOWS WITH NO "Engine:" PREFIX — and it IS the rule, the
 	# positive arm that the door still reads the engine.
