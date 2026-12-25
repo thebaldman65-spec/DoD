@@ -96,7 +96,9 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
 - **Baselines moved** by the new content alone (loops that walk the cards, runes and statuses), each with a note: 29 rows and the new one.
 - **The quick tier on the committed tree**: 88 targets, one red (`check_iu` §2, a census row quoting `check_ht`'s old sentence about five
   conjunctions), repaired and re-read green.
-- @@FULL@@
+- **The full run, three lanes, on `87469f2`** (16:58–17:29): 237 targets, one red, `check_jt` §1, which asks this report's last block to
+  name its four sections. The block was rewritten (this file only) and the gates that open the reports folder re-read green by name. `check_de`:
+  no other failure, no notice. The three run harnesses passed.
 
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
@@ -154,9 +156,13 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
 
 ## WHAT THE NEXT DECISION RECORD OWES
 
-1. **The rulings above**, each with its one-line cost.
-2. **The gaps left in the table**: three missing cores (Warrior Bleed and Retaliation, Cleric Renewal), the Cleric's Poison dip, and
-   the thin cells named under it.
-3. **Floors that moved**: the draft 181 → 184 (Cleric 46, Hunter 43), live ordinary runes 85 → 91, statuses 168 → 172, glossary
-   entries 127 → 129, status-laying sites 231 → 236, conjunctions five → six.
-4. **Not seen on a screen**: the chips' new lines were read as text, not looked at in the running game.
+1. **The lane, declared** — a code branch with the designer's verification: the quick tier during the work, one full run in three
+   lanes at the end; one new gate, `check_lv`.
+2. **What was decided, and what is out of scope** — the eleven designs at their starting values, and the chip-hover change for
+   every conjunction. **Out of scope at LV**: tuning any figure, and the gaps still left in the eight × four table: three missing cores
+   (Warrior Bleed and Retaliation, Cleric Renewal), the Cleric's Poison dip, and the thin cells named under the table.
+3. **What this was written from** — the designer's brief of 24 Dec and `design/content-designs.md`, on `class-merge` (`6208159`).
+   Floors that moved: the draft 181 → 184 (Cleric 46, Hunter 43), live ordinary runes 85 → 91, statuses 168 → 172, glossary entries
+   127 → 129, status-laying sites 231 → 236, conjunctions five → six.
+4. **The open questions** — NEEDS A RULING items 1–15, each with its alternative. **Not seen on a screen**: the chips' new lines were
+   read as text by the gates, not looked at in the running game.
