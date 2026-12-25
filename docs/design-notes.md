@@ -4,6 +4,17 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The class sprites (Batch LX) — 2026-12-25
+
+**Why the class sprite wins over a core's older art.** A hero can hold two cores and change them during a run, so a body keyed to a
+core would change or lie. The Director's word: one body a class, and a core says itself on the name and the chips.
+
+**Why the Fireball's flash rides the body.** The old Pyromancer stood still and filled a larger frame, so a flash at a fixed spot
+beside him looked right. The new Mage lunges as he casts, and left it burning at his hem; tied to his staff head it goes with him.
+
+**Why the colours were mended at the shader.** Every body passes the outline's shader, outlined or not, and it darkened them all
+alike. Brightening the sprites or the tints would have hidden a fault that the next set of art would meet again.
+
 ## The Avenger (Batch LW) — 2026-12-25
 
 **Why the mark is laid where a blow is met.** Every blow past the miss rolls crosses one line, above the Block, the Parry and the

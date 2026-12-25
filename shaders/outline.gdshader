@@ -5,7 +5,8 @@ uniform bool outline_on = false;
 
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);
-	vec4 col = tex * COLOR;
+	// COLOR arrives as the texture times the sprite's tint: multiplying `tex` in again drew every body too dark.
+	vec4 col = COLOR;
 	if (outline_on && tex.a < 0.15) {
 		vec2 px = TEXTURE_PIXEL_SIZE;
 		float neighbor_a = texture(TEXTURE, UV + vec2(px.x, 0.0)).a

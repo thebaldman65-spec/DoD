@@ -173,6 +173,9 @@ const SHEET_FACING := {
 	"res://assets/sprites/berserker": "right",
 	"res://assets/sprites/pyromancer": "right",
 	"res://assets/sprites/test/warrior": "right",
+	"res://assets/sprites/mage": "right",
+	"res://assets/sprites/hunter": "right",
+	"res://assets/sprites/cleric": "right",
 	"res://assets/sprites/test/orc_archer": "left",
 }
 var portrait_path := ""    # dedicated portrait art (falls back to a sheet crop)
@@ -181,7 +184,7 @@ var hero_key := ""         # class id ("warrior"...) — display name may be the
 # on this hero's kit at spawn. Read by the ability tooltip alone; the upgrades
 # themselves are already baked into the Ability objects.
 var ability_upgrades := {}
-var walks_to_target := false  # real locomotion: walk to melee range and back
+var walks_to_target := false  # real locomotion: walk to melee range and back (nobody's art sets it since the class sprites)
 var counter_attacks := 0      # Counter Attack: answers a parry with a basic attack
 var unit_name := ""
 var is_hero := true
@@ -4893,8 +4896,8 @@ static func rune_chip(rc: Dictionary) -> Panel:
 # has it, otherwise a close-up crop of the idle frame (which is mostly empty
 # space around a small figure). Crop scales with frame size.
 # BATCH II §0.3 — A HERO WEARS HIS CLASS SHEET's SHARED CROP, WHATEVER HIS BATTLE ART (the designer's):
-# the Berserker's and the Pyromancer's own sheets still draw their figures on the field, and their faces
-# here are the crop the other ten lineages wear (`Classes.class_icon`, the map card's face too).
+# the class sprites draw the figures on the field (`battle.gd`'s `CLASS_ART`), and the faces here are still the
+# one crop of the shared sheet (`Classes.class_icon`, the map card's face too).
 func portrait() -> Texture2D:
 	if is_hero and not is_companion and hero_key != "":
 		return Classes.class_icon(hero_key)

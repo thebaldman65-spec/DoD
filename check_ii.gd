@@ -1,9 +1,9 @@
 # BATCH II — THE FAMILY'S REMAINDER, AND THE FACES.
 #
-#   §0.3 ONE KIND OF FACE: the Berserker and the Pyromancer — the two lineages with art of their own — wear
-#        their class sheet's shared crop on the battle plate, the turn strip and the map card, as the other ten
-#        do (the card tinted by seat); their battle sprites are still their own; the bust is kept in the repo and
-#        drawn nowhere.
+#   §0.3 ONE KIND OF FACE: every hero wears his class sheet's shared crop on the battle plate, the turn strip
+#        and the map card (the card tinted by seat); the bust is kept in the repo and drawn nowhere. ONE BODY A
+#        CLASS (Batch LX): on the field every hero wears his class's own strips, whatever core he holds, the
+#        Berserker and the Pyromancer among them — untinted, facing right, every strip whole, nobody walking.
 #   §0.5a THE +N CHIP NAMES ALL THE REST: on a full chip row, the last chip's hover lists every chip the row did
 #        not draw, each label whole, in the row's order — never a truncation of a truncation.
 #   §0.5b THE FLOOR: a bar's value shrinks one size and no further (font 7); a Resonance or a Focus still wider
@@ -46,6 +46,13 @@ const Gate = preload("res://gate_fixture.gd")
 const SCRATCH_PROFILE := "user://ii_profile.json"
 const SCRATCH_RELICS := "user://ii_relics.json"
 const SEATS := ["warrior", "mage", "cleric", "hunter"]
+const CLIPS := {"idle": "Idle", "attack01": "Attack01", "hurt": "Hurt", "death": "Death"}
+const CLIP_FRAMES := {
+	"warrior": {"idle": 4, "attack01": 10, "hurt": 6, "death": 7},
+	"mage": {"idle": 4, "attack01": 10, "hurt": 6, "death": 7},
+	"cleric": {"idle": 4, "attack01": 9, "hurt": 4, "death": 7},
+	"hunter": {"idle": 4, "attack01": 10, "hurt": 6, "death": 7},
+}
 const SEED := 20261014
 const VOW := "vow_of_silence"
 const SILENT := "SILENT"
@@ -321,13 +328,29 @@ func _s03_one_kind_of_face() -> void:
 			"§0.3 (%s): the turn strip's face is not the shared crop" % u.unit_name)
 		print("    %-12s plate %s; strip %s" % [u.unit_name, _face_name(face.texture) if face != null else "-",
 			"shared" if strip_faces.has(u.unit_name) and _same_face(strip_faces[u.unit_name], shared) else "-"])
-	# Their battle sprites stay their own.
-	var bz := _hero(s, "warrior")
-	var pz := _hero(s, "mage")
-	ok(bz != null and pz != null and bz.frame_size == 124 and pz.frame_size == 236,
-		"§0.3: the Berserker's and the Pyromancer's battle art changed (frame %s, %s) — only the face moves" % [
-			bz.frame_size if bz != null else -1, pz.frame_size if pz != null else -1])
+	# BATCH LX — THE CLASS SPRITE WINS OVER A CORE'S OLDER ART: these two cores had sheets of their own until then.
+	_class_bodies(s)
+	# A body is drawn in its art's own colours: the shader's COLOR holds the texture already, and `tex` multiplied in again
+	# darkens it. Read off the source, comments aside: a headless board draws nothing.
+	var lit := ""
+	for ln in FileAccess.get_file_as_string("res://shaders/outline.gdshader").split("\n"):
+		lit += ln.get_slice("//", 0) + "\n"
+	ok(lit.contains("vec4 col = COLOR;") and not lit.contains("tex *") and not lit.contains("* tex"),
+		"§0.3: the outline shader multiplies the texture into a colour that holds it already — every body is drawn too dark")
+	# The Mage's cast begins at his staff: the flash rides his body, on the side the target stands, and lies in front of him.
+	var mage := _hero(s, "mage")
+	s.call("_vfx_play", "fireball", mage.position, _foes(s)[0].position, mage)
+	var flash: AnimatedSprite2D = null
+	for c4 in mage.get_children():
+		if c4 is AnimatedSprite2D and c4 != mage.sprite:
+			flash = c4
+	var at: Vector2 = (s.get("VFX_CAST_POINT") as Dictionary).get("mage", Vector2.ZERO)
+	ok(flash != null and flash.position == at and at.x > 0.0 and mage.idle_body_rect().grow(16.0).has_point(at),
+		"§0.3: the Fireball's flash is not carried at the Mage's staff (%s, the point %s)" % [flash.position if flash != null else "none", at])
 	await _clear(s)
+	var s2: Node = await _board(["warden", "arcanist", "holy", "beastmaster"], {})
+	_class_bodies(s2)
+	await _clear(s2)
 	# THE MAP CARD: the shared crop, tinted by seat, for every lineage.
 	_new_run(specs)
 	var mp: Node = await _to_map()
@@ -366,6 +389,29 @@ func _s03_one_kind_of_face() -> void:
 	if mp != null:
 		mp.queue_free()
 	await Gate.frames(self, 3)
+
+
+# BATCH LX — every hero on the board wears his class's strips: the sheet by its path, each clip its own (a missing strip
+# would borrow another's frames), the frame counts the art was approved at, no tint, no flip, no walk to the target.
+func _class_bodies(s: Node) -> void:
+	for key in SEATS:
+		var u := _hero(s, key)
+		if u == null:
+			ok(false, "§0.3: the board seats no %s" % key)
+			continue
+		var art: Dictionary = (s.get("CLASS_ART") as Dictionary).get(key, {})
+		var wrong: Array = []
+		for clip in CLIPS:
+			var sf := u.sprite.sprite_frames
+			var tex: AtlasTexture = sf.get_frame_texture(clip, 0) as AtlasTexture if sf.has_animation(clip) else null
+			var want := "%s/%s_%s.png" % [art.get("sheet_dir", ""), art.get("sheet_prefix", ""), CLIPS[clip]]
+			if tex == null or tex.atlas.resource_path != want or tex.region.size != Vector2(96, 96) \
+					or sf.get_frame_count(clip) != int(CLIP_FRAMES[key][clip]):
+				wrong.append("%s (%s)" % [clip, tex.atlas.resource_path.get_file() if tex != null else "none"])
+		ok(wrong.is_empty(), "§0.3 (%s): not his class's own strip, whole: %s" % [u.unit_name, wrong])
+		ok(u.sprite.self_modulate == Color.WHITE and not u.sprite.flip_h and not u.walks_to_target,
+			"§0.3 (%s): tinted %s, flipped %s, walks %s — his own colours, facing right, the short lunge" % [
+				u.unit_name, u.sprite.self_modulate, u.sprite.flip_h, u.walks_to_target])
 
 
 # ── §0.5a — THE +N CHIP NAMES ALL THE REST ──────────────────────────────────

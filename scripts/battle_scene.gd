@@ -224,11 +224,6 @@ func _spawn_units() -> void:
 		cfg["unit_name"] = Classes.member_title(Run.party[i]) if Run.active and i < Run.party.size() \
 			else Classes.hero_title(hero_keys[i], engines)
 		Classes.apply_core_stats(cfg, engines)
-		if spec != "":
-			# Specs with their own battle art override the shared Soldier sheet.
-			if SPEC_ART.has(spec):
-				for art_key in SPEC_ART[spec]:
-					cfg[art_key] = SPEC_ART[spec][art_key]
 		# BATCH GK — EARNED CARDS AND THE CLASS TREE NO LONGER WAIT ON A SPEC. A
 		# hero who took a spine at class selection has no lineage and still
 		# carries what he drafted and wears what his class bought.
@@ -568,13 +563,10 @@ func _spawn_units() -> void:
 			# BATCH LD — LASTING WOUNDS: each wound the hero carries takes its share off the figure it weakens, after
 			# the growth and the events' shift, before the unit is made (`Run.apply_wounds`, the one reader).
 			Run.apply_wounds(cfg, Run.party[i])
-		# Heroes with their own art keep original colors — no slot tint.
+		# A class with its own art (`CLASS_ART`, all four) wears it in its own colours, whatever core he holds; one
+		# without would wear the shared Soldier sheet in his slot's tint.
 		var hero_tint: Color = Classes.HERO_TINTS[i]
-		if SPEC_ART.has(spec):
-			hero_tint = Color.WHITE
-		# ART PREVIEW — a class with its own test art (`CLASS_ART`) wears it, untinted; a lineage with art of its own
-		# (`SPEC_ART`, the Berserker's) keeps it.
-		if CLASS_ART.has(hero_keys[i]) and not SPEC_ART.has(spec):
+		if CLASS_ART.has(hero_keys[i]):
 			for art_key in CLASS_ART[hero_keys[i]]:
 				cfg[art_key] = CLASS_ART[hero_keys[i]][art_key]
 			hero_tint = Color.WHITE
@@ -3514,7 +3506,7 @@ func _play_cast_vfx(u: BattleUnit, ab: Ability, target: BattleUnit) -> void:
 		return
 	if DisplayServer.get_name() == "headless":
 		return
-	_vfx_play(vfx, u.position, target.position)
+	_vfx_play(vfx, u.position, target.position, u)
 
 
 # ══ feat/fight-modifiers — THE MODIFIERS EVENTS LAID, READ BY THE FIGHT ═══════════════════════════════════════════════
