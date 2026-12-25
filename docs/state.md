@@ -2,22 +2,24 @@
 
 What is true about the game today, and what is still open. Rewritten each batch; what a batch closes moves to `DoD-archive/state-archive.md`. Standing rules are in `docs/design-rules.md`; what the game is, in `docs/master.html`; what happened, in `docs/changelog.html`. The full state file as it stood before this rewrite is `DoD-archive/state-2026-12-18.md`.
 
-*Last rewritten: 2026-12-24 (feat/content-batch-1, Batch LV).*
+*Last rewritten: 2026-12-25 (feat/avenger-core, Batch LW).*
 
 ## Where the project is
 
 - Last batch: LS, Lane B, the lineage ruling on `feat/lineage-ruling` (stats to the class, block/parry to their cores, the class boss pool, "Class · Core" names); merged into `class-merge` (PR #14). Before it: LR, Lane A, then refactor/battle-resolve (PR #1), the event engine, 1080p and its polish.
 - Since LS: `feat/party-picks` (the designer's *Drafting and builds* §1–§3: four cards for the heroes, engine labels, core runes in a pick; `docs/reports/party-picks.md`), merged into `class-merge` (PR #19), then the Oath-Stone (PR #16). On them: `feat/shared-burn-break` (LT, Burn and Break shared) and `feat/shared-mechanics` (LU, the eight shared mechanics, class access, Break escalation; `docs/reports/LU.md`), merged into `class-merge` (PR #24, 24 Dec).
-- Last: `feat/content-batch-1` (LV, the designer's eleven designs on the shared mechanics; `docs/reports/LV.md`), its pull request open into `class-merge`.
+- Then: `feat/content-batch-1` (LV, the designer's eleven designs on the shared mechanics; `docs/reports/LV.md`), merged into `class-merge` (PR #27); all fifteen of its calls were kept by the designer (24 Dec).
+- Last: `feat/avenger-core` (LW, the Avenger, the Warrior's Retaliation core rune; `docs/reports/LW.md`), its pull request open into `class-merge`.
 - Branch `class-merge`, not merged to `main`; tag `b722cc4` before merging if the pre-merge game should stay one checkout away (nothing tags it).
 - Do not open a `class-merge` save (v23 since the Oath-Stone) in a build older than HL; HL's ceiling refuses newer saves, `main` carries none.
-- Next named: moving the suites to `tests/` (not done: no `tests/` folder yet). Of `design/draft-and-builds.md`, sections 1–3 are built (feat/party-picks) and §4's machinery (LT, LU); §4's content is the designer's, one card or rune at a time: LV built the first eleven, and the gaps left are in `docs/reports/LV.md`.
+- Next named: moving the suites to `tests/` (not done: no `tests/` folder yet). Of `design/draft-and-builds.md`, sections 1–3 are built (feat/party-picks) and §4's machinery (LT, LU); §4's content is the designer's, one card or rune at a time: LV built the first eleven and LW the Warrior's Retaliation core; the gaps left are in `docs/reports/LV.md`, less that core.
 - Every recorded sim figure predates KJ's warband and none was re-taken (KQ's game-as-played aside); balance waits on the designer saying the core systems are in.
 
 ## What is true today
 
 - **Battle script** — one chain of `extends` across `scripts/battle*.gd` (eleven files at LR; sixteen since refactor/battle-resolve: card arms split out by class into `battle_specials_*.gd`); every constant/var/signal/static is declared in `battle.gd` only; instruments read the whole chain as one text via `battle_source.gd`. [LR; refactor/battle-resolve]
 - **Balance is parked** — no balance read, figure or question goes to the designer until the designer says the core systems are in; every figure from KQ on (Overrun 90, Resolve, Decay, wounds, Blood Loss, the three Bleed runes) is provisional. [KR item 0, designer 1 Dec]
+- **The Avenger** — the Warrior's seventh core rune (`avenger`, a rule engine): an enemy whose attack hits him wears Payback until its next turn, and every hero's strikes deal 20% more to it (`Classes.PAYBACK_PCT`, `_avenger_mark`, `_payback_mult`). Listed as building Retaliation. The other classes have six cores. Gate `check_lw`. [LW]
 - **Tarred** — Tar Pit's status, 5 turns: a Burn laid on it lasts twice as long, whoever lays it; the Hunter's attacks lay 1 turn of Burn, once an attack. [LV]
 - **Ruin's keeper** — `_living_occultist` answers with the Old Gods holder, else the Cleric whose Brand of Judgment stands behind the Ruin (`ruin_keeper`). [LV]
 - **Keywords: nine families** — the eight shared mechanics and Break, drawn bold in their colour on every surface that shows a card's or rune's own text and its hover (`Keywords.FAMILIES`, `scripts/rich_tip.gd`): Bleed red, Burn orange, Poison green, Crit gold, Multi-hit pink, Retaliation copper, Ward blue, Renewal mint, Break violet (not *breaks*); glossary entry *Keywords*. Not reached: glossary, chips, log, enemy text, events, relics, talents. [LQ §1–§6; LT; LU §6]
@@ -109,7 +111,7 @@ What is true about the game today, and what is still open. Rewritten each batch;
 - **LP shared-mechanic calls** — Canis/Volley as builders; the gate on anyone's builder; Blood Loss's scope; the three runes' names and words are drafts for the designer; next shared mechanic, Bloodletting paying more, two older *blood loss* words. [LP items 2–5, 7]
 - **LO/LN/LM/LK look calls** — each screen's look calls stand for the designer to reverse; not yet done: the *[ON]*/*[*]* marks, kit preview frame, sale's two presses, turn strip/log/skill bar places, orientation cards, the hero sheet, the bargain/settings/relic shelf/main menu/talents screens. [LO 1–3, LN 1–4, LM 1–7, LK 1–6]
 - **Shared door leftovers** — every figure (incl. the squares FOUND AT LI); design review D1 and D3–D6; the companion's blow, which calls none of the door. [LI item 5]
-- **Rune/engine text** — pairs of runes that undo each other get no sentence (else a sentence each); the 24 engine runes' placeholder texts; renames (D5); figures a text could state but doesn't (Abundance, Burning Ground, Second Winter, press sequence, Savage Presence 75%, etc.); claims words alone couldn't fix (Runaway Resonance *no maximum* vs cap 99, Devout's *ally's* max health, etc.). [LH items 4–5]
+- **Rune/engine text** — pairs of runes that undo each other get no sentence (else a sentence each); the 25 engine runes' placeholder texts; renames (D5); figures a text could state but doesn't (Abundance, Burning Ground, Second Winter, press sequence, Savage Presence 75%, etc.); claims words alone couldn't fix (Runaway Resonance *no maximum* vs cap 99, Devout's *ally's* max health, etc.). [LH items 4–5]
 - **Mana Shield** — card now says the Mage regains Mana equal to half the health damage per hit; alternative: make it do what the old words said (design change). Plus review D1/D3–D6, renames, figure-dependent wording, LE's H2 and H3, status icons/glossary/master rows with old words. [LG items 2, 5]
 - **Bell's coin and gold relics** — Tithing Scales/King's Ledger text reads as covering the Bell's coin, which they don't multiply: a text question for the designer. [LF item 4]
 - **Battery audit rulings not put** — 2 (sharding), 3 (24 suites on 128 unwritten fields), 6 (133 quiet targets), 7 (one shared run walker), 8 (retirement candidates); twelve timer gates, stale watchdog bounds, `check_map_screen`'s printed claims. [LF item 5]

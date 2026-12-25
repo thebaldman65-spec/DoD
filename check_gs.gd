@@ -235,7 +235,8 @@ func _s0_the_minimum() -> void:
 	print("\n§0 — what each engine brings, and nothing else")
 	var carrying := 0
 	var engines := _all_engines()
-	ok(engines.size() == 24, "§0: the classes hold %d engines, not twenty-four" % engines.size())
+	# BATCH LW — 24 -> 25, the Warrior's Avenger; every count below reads this list.
+	ok(engines.size() == 25, "§0: the classes hold %d engines, not twenty-five" % engines.size())
 	for key in SEATS:
 		var bare: Array = _names(Classes.opening_kit(key, "", []))
 		var basic := String(Classes.kit(key)[0].display_name)
@@ -267,7 +268,7 @@ func _s0_the_minimum() -> void:
 			else:
 				ok(en == want, "§0: `engine_enablers(%s)` is %s against the table's %s" % [pid, str(en), str(want)])
 	ok(carrying == 6, "§0: %d engines bring a card — the table names six (HB took Pack Bond's summons into the class kit; HL §1 gave the Stances Guard Change)" % carrying)
-	print("    %d of 24 engines bring a card; the other %d bring nothing" % [carrying, 24 - carrying])
+	print("    %d of %d engines bring a card; the other %d bring nothing" % [carrying, engines.size(), engines.size() - carrying])
 	# NO LINEAGE TAKES A SLOT: the authored `slots` is the enablers' bar entries,
 	# so the lineage's term is zero — and the five that carry a card take one entry
 	# (six until HB, when the Beastmaster's summons became the class kit's card).
@@ -287,7 +288,7 @@ func _s0_the_minimum() -> void:
 	# EVERY HERO OPENS ON THE KIT'S THREE, and one earned card is a fourth — **AND
 	# THE SHARPSHOOTER ON TWO (HB §4)**: his engine dismisses the pet, and the slot
 	# it held is his for a drafted card. The one engine that dismisses is counted
-	# apart, so the twenty-three that do not still have to read three each.
+	# apart, so the ones that do not still have to read three each.
 	var threes := 0
 	var twos := 0
 	for key in SEATS:
@@ -307,8 +308,8 @@ func _s0_the_minimum() -> void:
 		var pool: Array = Classes.draft_pool(key)
 		none["bm_abilities"] = [pool[0]]
 		ok(int(_run.ability_slots_used(none)) == 4, "§0: one earned card is not a fourth slot for a %s" % key)
-	ok(threes == 23 and twos == 1,
-		"§0: %d of 24 engines open on three slots and %d on two — twenty-three and the Sharpshooter's one" % [threes, twos])
+	ok(threes == engines.size() - 1 and twos == 1,
+		"§0: %d of %d engines open on three slots and %d on two — all but the Sharpshooter's one" % [threes, engines.size(), twos])
 
 
 # ── §1 — NO CARD DELETED BY ACCIDENT ────────────────────────────────────────
@@ -655,8 +656,8 @@ func _s4_the_rule_everywhere() -> void:
 		var o: Dictionary = Runes.build(String(rid))
 		ok(Runes.shown_desc(o) == String(o["desc"]), "§4: the door rewrites the ordinary rune %s" % rid)
 		ordinary += 1
-	ok(door == 24 and ordinary >= 20, "§4: the door was asked of %d engine runes and %d ordinary ones" % [door, ordinary])
-	print("    the door: 24 engine runes answer their rule; %d ordinary runes their own desc" % ordinary)
+	ok(door == _all_engines().size() and ordinary >= 20, "§4: the door was asked of %d engine runes and %d ordinary ones" % [door, ordinary])
+	print("    the door: %d engine runes answer their rule; %d ordinary runes their own desc" % [door, ordinary])
 	# NO GAME SCRIPT READS A RUNE'S DESC AROUND IT. Every rune a screen shows is
 	# named `rune`, `er`, `r` or `offer["rune"]` at its render site; the positive
 	# arm is the door's own six calls.
@@ -753,7 +754,7 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	for key in SEATS:
 		var idx2 := SEATS.find(key)
 		var six: Array = Classes.class_engines(key).map(func(p): return Runes.engine_rune_id(String(p)))
-		for h in 2:
+		for h in ceili(six.size() / 3.0):  # BATCH LW — threes, and a class of seven one card more
 			var trip: Array = []
 			for rid in six.slice(h * 3, h * 3 + 3):
 				trip.append(Runes.build(String(rid)))
@@ -914,11 +915,12 @@ func _s4b_the_surfaces(ids: Array) -> void:
 		if hi8 >= 0:
 			_run.party[hi8]["engines"] = keep8
 	_run.rune_bag = []
+	var all_n := _all_engines().size()
 	for k in shown:
-		ok(int(shown[k]) == 24, "§4: %s showed the rule for %d of 24 engine runes" % [k, shown[k]])
-	print("    the rule, and no placeholder: the Peddler %d, the hero window's Runes tab %d, an offer on the picks screen %d, the kit preview's Runes tab %d, the bag's window %d, a row with no room %d, a held rune's tile on it %d, the Peddler's sale rows %d — of 24 each" % [
+		ok(int(shown[k]) == all_n, "§4: %s showed the rule for %d of %d engine runes" % [k, shown[k], all_n])
+	print("    the rule, and no placeholder: the Peddler %d, the hero window's Runes tab %d, an offer on the picks screen %d, the kit preview's Runes tab %d, the bag's window %d, a row with no room %d, a held rune's tile on it %d, the Peddler's sale rows %d — of %d each" % [
 		shown["shop"], shown["pouch"], shown["offer"], shown["preview"], shown["bag"], shown["room"], shown["held"],
-		shown["sale"]])
+		shown["sale"], all_n])
 	# THE FIT, MEASURED AND PRINTED — the brief asked for the measurement, not a repair.
 	var over_shop := 0
 	var worst_shop := ["", 0]
@@ -945,13 +947,16 @@ func _s4b_the_surfaces(ids: Array) -> void:
 	var worst_offer := 0
 	for e3 in fit["offer"]:
 		worst_offer = maxi(worst_offer, int(e3[1]))
-	print("    FIT — the Peddler: %d of 24 rune panels outgrow their 130 px row (the tallest %s, %d px, %d over)" % [
-		over_shop, worst_shop[0], worst_shop[1], int(worst_shop[1]) - 130])
-	print("    FIT — the hero window's Runes tab, one engine worn: %d of 24 tiles run past the 864-unit screen (the lowest %s, bottom %d, %d over); %d of 24 draw their words past their tile%s; %d of 24 rules cut to the tile, read whole on hover" % [
-		over_pouch, worst_pouch[0], worst_pouch[1], int(worst_pouch[1]) - 864, spill_pouch.size(),
+	print("    FIT — the Peddler: %d of %d rune panels outgrow their 130 px row (the tallest %s, %d px, %d over)" % [
+		over_shop, all_n, worst_shop[0], worst_shop[1], int(worst_shop[1]) - 130])
+	print("    FIT — the hero window's Runes tab, one engine worn: %d of %d tiles run past the 864-unit screen (the lowest %s, bottom %d, %d over); %d draw their words past their tile%s; %d rules cut to the tile, read whole on hover" % [
+		over_pouch, all_n, worst_pouch[0], worst_pouch[1], int(worst_pouch[1]) - 864, spill_pouch.size(),
 		"" if spill_pouch.is_empty() else " (%s)" % ", ".join(PackedStringArray(spill_pouch)), cut_pouch])
 	print("    FIT — an offer of three on the picks screen: the lowest card ends at %d of 864" % worst_offer)
-	ok(fit["shop"].size() == 24 and fit["pouch"].size() == 24 and fit["offer"].size() == 8,
+	var offers_n := 0
+	for ck in SEATS:
+		offers_n += ceili(Classes.class_engines(ck).size() / 3.0)
+	ok(fit["shop"].size() == all_n and fit["pouch"].size() == all_n and fit["offer"].size() == offers_n,
 		"§4: the fit was measured on %d / %d / %d surfaces" % [fit["shop"].size(), fit["pouch"].size(), fit["offer"].size()])
 
 

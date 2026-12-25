@@ -62,7 +62,9 @@ const SEED := 20260920
 # unit), so a broken seat reds the ratio arms rather than passing them; only the
 # counterfactual is hand-set, which is the one way to ask a read site whether it
 # refuses without its engine on the same body.
-const SHAPE_CEILING := 96
+# **BATCH LW RAISED IT 96 -> 97, BY THE SAME TEST.** `check_lw` §5 reads the counter's 20% against the same Warrior with the
+# core OUT: the engine is seated by the real spawn, and only the counterfactual is hand-set.
+const SHAPE_CEILING := 97
 # ...and the two that were on a body the game never writes the field to, both
 # repaired at GW. Zero is the assertion; the rest of the ceiling is the report.
 const WRONG_BODY := 0

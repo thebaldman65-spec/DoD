@@ -275,7 +275,12 @@ func _s1a_one_pick_one_card() -> void:
 					if n != card and not before.has(n):
 						extras.append("%s %s took %s: +%s" % [cls, str(es), card, n])
 	print("    CHECKED %d takes over %d engine sets" % [asked, sets])
-	ok(asked > 1000 and sets == 4 * 22, "§1a: the sweep walked %d takes over %d sets — not the population" % [asked, sets])
+	# None, each and every pair of a class's cores: twenty-two sets of six, twenty-nine of the Warrior's seven (LW).
+	var want_sets := 0
+	for wc in ["warrior", "mage", "cleric", "hunter"]:
+		var wn: int = Classes.class_engines(wc).size()
+		want_sets += 1 + wn + wn * (wn - 1) / 2
+	ok(asked > 1000 and sets == want_sets and sets >= 88, "§1a: the sweep walked %d takes over %d sets — not the population (%d)" % [asked, sets, want_sets])
 	ok(extras.is_empty(), "§1a: a pick handed over a second card: %s" % [extras.slice(0, 6)])
 	# The positive arm the sweep stands beside: an ENGINE does bring a card, so the
 	# read above can see one arrive — the Rune of the Cryomancer brings Razor Ice.
@@ -890,7 +895,8 @@ func _s2_core_runes() -> void:
 		elif nm.contains("(core)"):
 			stray.append(nm)
 	print("    CHECKED %d core runes" % engines)
-	ok(engines == 24 and cored == engines, "§2a: %d of %d engine runes are named (core)" % [cored, engines])
+	# BATCH LW: 24 -> 25, the Warrior's Avenger.
+	ok(engines == 25 and cored == engines, "§2a: %d of %d engine runes are named (core)" % [cored, engines])
 	ok(stray.is_empty(), "§2a: an ordinary rune wears (core): %s" % [stray])
 	# (b) THE RULE TEXT SHOWS WITH NO "Engine:" PREFIX — and it IS the rule, the
 	# positive arm that the door still reads the engine.

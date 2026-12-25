@@ -329,9 +329,13 @@ func _s1_every_deal() -> void:
 	var notes_shown := 0
 	var notes_owed := 0
 	var raised_no_note := 0
+	var deals := 0  # BATCH LW — C(n, 3) a class: twenty of six, thirty-five of the Warrior's seven
+	var cores := 0
 	for seat in SEATS.size():
 		var key: String = SEATS[seat]
 		var six: Array = Classes.class_engines(key).map(func(p): return _rid(String(p)))
+		deals += six.size() * (six.size() - 1) * (six.size() - 2) / 6
+		cores += six.size()
 		var kit_seen := ""
 		for deal in _triples(six):
 			for j in _run.party.size():
@@ -349,7 +353,7 @@ func _s1_every_deal() -> void:
 					kit_seen = String(r["kit"])
 				ok(String(r["kit"]) == kit_seen,
 					"§2: the %s's kit reads the same on every deal (%s)" % [key, str(deal)])
-	ok(screens == 80, "§1: every deal of every class was drawn (%d of 80)" % screens)
+	ok(screens == deals and deals >= 80, "§1: every deal of every class was drawn (%d of %d)" % [screens, deals])
 	# **LS — THE NOTE IS DELETED, AND NO DEAL WOULD OWE IT.** It named a dealt rune whose LINEAGE
 	# set another Attack; since the lineage ruling Attack is the class's (`Classes.CLASS_STATS`),
 	# so no rune moves it, and the designer had the note's code taken out (20 Dec). Both halves
@@ -367,8 +371,8 @@ func _s1_every_deal() -> void:
 		var s: Array = _scroll[rid]
 		if float(s[0]) > float(s[1]):
 			scrolling.append("%s by %dpx" % [rid, int(float(s[0]) - float(s[1]))])
-	ok(_scroll.size() == 24, "§4: every rune's card was measured (%d of 24)" % _scroll.size())
-	print("  §4: CHECKED %d of 24 runes' cards; %d scroll%s" % [_scroll.size(), scrolling.size(),
+	ok(_scroll.size() == cores, "§4: every rune's card was measured (%d of %d)" % [_scroll.size(), cores])
+	print("  §4: CHECKED %d of %d runes' cards; %d scroll%s" % [_scroll.size(), cores, scrolling.size(),
 		(": " + ", ".join(PackedStringArray(scrolling))) if not scrolling.is_empty() else ""])
 	var tallest := ""
 	var tallest_h := 0.0

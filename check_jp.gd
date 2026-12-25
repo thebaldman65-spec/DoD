@@ -38,7 +38,8 @@ const CONTENT_AT_HEAD := {"abilities": "b40ad23bc9956e7e48f579d9a98b6da4", "tale
 # BATCH KJ — and the enemy rework's seven: four hexes the warband lays on a hero, three a body of it wears.
 # BATCH LV — and the designer's eleven: three cards, four statuses and (below) six runes.
 const AUTHORED_SINCE := {"abilities": ["Forsake", "Read the Tell", "Tar Pit", "Brand of Judgment", "Bloom"],
-	"statuses": ["tarred", "pitchfire", "judgment_brand", "hold_breach", "forsaken", "black_rot", "noxious_fumes", "submerged",
+	"statuses": ["payback",  # BATCH LW — the Avenger's mark
+	"tarred", "pitchfire", "judgment_brand", "hold_breach", "forsaken", "black_rot", "noxious_fumes", "submerged",
 	"silenced", "branded", "doomed", "singled_out", "guarding", "hunkered", "fury",
 	"seize", "marrowfire", "foxglove", "reckoning",  # BATCH KU — Seize, the second conjunction, a status built after this gate landed; KX's Marrowfire, the third; KY's Foxglove, the fourth; KZ's Reckoning, the fifth
 	"stand_together",  # BATCH LB — Stand Together, a move the heroes' Resolve buys
@@ -51,7 +52,8 @@ const RETIRED_SINCE := {"statuses": ["rampage", "scent"]}
 const RENAMED_SINCE := {"Greater Heal": "Heal", "Heal": "Ministration"}
 # BATCH LP — and the three runes written to feed on Bleed (the designer's *Build it, Bleed first*), out before the digest.
 const RUNES_ADDED_SINCE := ["engine_volley", "engine_ambusher", "red_sacrament", "seared_veins", "pale_prey",
-	"hunt_by_firelight", "overflowing_grace", "sanctified_ward", "blood_for_rage", "hold_the_breach", "breaking_tide"]
+	"hunt_by_firelight", "overflowing_grace", "sanctified_ward", "blood_for_rage", "hold_the_breach", "breaking_tide",
+	"engine_avenger"]  # BATCH LW — the Warrior's seventh core
 const RUNES_MOVED_SINCE := {
 	"engine_quarry_hunt": {"name": "Rune of the Tracker (core)", "engine": "quarry_hunt", "desc": "A Hunter engine.", "payload": {}},
 	"engine_opening_strike": {"name": "Rune of the Skirmisher (core)", "engine": "opening_strike", "desc": "A Hunter engine.", "payload": {}},

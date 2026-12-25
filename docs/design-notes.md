@@ -4,6 +4,21 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Avenger (Batch LW) — 2026-12-25
+
+**Why the mark is laid where a blow is met.** Every blow past the miss rolls crosses one line, above the Block, the Parry and the
+ward, so *hits, even if Blocked, Parried or absorbed* is that line and needs no list. It also stands above every counter, so the
+Warrior's own answer is raised.
+
+**Why it is one turn on the enemy's clock.** An enemy's statuses tick as its turn starts, and a turn lost to a Stun, a freeze or a
+Break ticks them too, so *until its next turn, even a lost one* is the ordinary clock.
+
+**Why the payout does not ask for the Warrior.** Common Foe's asks whether its holder stands; the design says this mark outlives
+him, so the blow asks the mark alone.
+
+**Why it is Retaliation.** The measure reads what a striker loses at once. This one makes the striker worth hitting, and the
+designer reads that as the Warrior's Retaliation lean.
+
 ## The first eleven designs on the shared mechanics (Batch LV) — 2026-12-24
 
 **Why Tarred doubles at the status door.** The design says *whoever lays it*, and every Burn passes `_apply_status`, so the door

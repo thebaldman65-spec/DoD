@@ -450,6 +450,16 @@
   ]
  },
  {
+  "id": "status_payback",
+  "term": "Payback",
+  "category": "statuses",
+  "short": "This enemy struck the Avenger.",
+  "long": "Every hero's attacks deal {=Classes.PAYBACK_PCT}% more damage to it until its next turn.",
+  "see_also": [
+   "status_exposed"
+  ]
+ },
+ {
   "id": "status_blood_loss",
   "term": "Blood Loss",
   "category": "statuses",

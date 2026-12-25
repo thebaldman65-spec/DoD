@@ -2178,7 +2178,8 @@ static func protected_names(spec: String) -> Array:
 # a hero is dealt three of his class's engines at class selection and takes one,
 # he may hold two, and each engine's ENABLER travels with it and sits outside
 # the slot count. **TWENTY-FOUR EXIST, SIX A CLASS** — the twelve spec passives,
-# FT's three spines, and GO's nine rule engines (below).
+# FT's three spines, and GO's nine rule engines (below) — and the Avenger since feat/avenger-core, the Warrior's
+# seventh: how many a class holds is its data's (`class_engines`), never a figure written anywhere.
 #
 # **AN ENGINE'S ID IS ITS PASSIVE ID**, the string `battle.gd` and `unit.gd`
 # already branch on (`bloodrage`, `pack`, `lethal_aim` …), so nothing below is a
@@ -2251,10 +2252,12 @@ const VOLLEY_CLEAN_MULT := 2         # ruled: when every arrow at a target lands
 const VOLLEY_RIDER_FLOOR := 1.0      # ruled: from the second arrow on, the damage roll's floor (the second to land, KB's reading)
 const OVERDRAW_MAX_ARROWS := 2       # ruled: at most two copies of the arrow a cast
 const OVERDRAW_MAX_DELAY := 4.0     # ruled: no more than 4.0 initiative added in all
+const PAYBACK_PCT := 20              # feat/avenger-core, the design's starting value: every hero's attacks deal 20% more to a marked enemy
 
 const RULE_ENGINES := {
 	"savage_assault": {"class": "warrior", "name": "Reaver"},
 	"redoubt": {"class": "warrior", "name": "Bastion"},
+	"avenger": {"class": "warrior", "name": "Avenger"},  # feat/avenger-core — the Warrior's Retaliation core, his seventh
 	"cast_echo": {"class": "mage", "name": "Weaver"},
 	"siphon": {"class": "mage", "name": "Leech"},
 	"covenant_oath": {"class": "cleric", "name": "Oathkeeper"},
@@ -2286,6 +2289,11 @@ static func _rule_engine_desc(pid: String) -> String:
 				+ "banked, with no limit. Armor and other\nmitigation bank nothing, and a miss banks\n"
 				+ "nothing. The Warrior's next basic attack\nthat lands adds the whole bank to its\n"
 				+ "damage and spends it. A counter never\nspends it.") % nm
+		"avenger":
+			# feat/avenger-core — the designer's words, broken to the text standard. The mark is `payback` (`_avenger_mark`).
+			return ("%s: an enemy whose attack hits the\nWarrior, even if it is Blocked, Parried or\n"
+				+ "absorbed, is marked for Payback until its\nnext turn. Every hero's attacks deal\n"
+				+ "%d%% more damage to it.") % [nm, PAYBACK_PCT]
 		"cast_echo":
 			return ("%s: every %s cast the Mage makes\nrepeats. Once it resolves, each enemy it\n"
 				+ "damaged is struck again for %d%% of the\ndamage it took. A cast that deals no\n"
@@ -2358,7 +2366,7 @@ static func engine_class(pid: String) -> String:
 
 
 # Every engine a class can hold: spec engines in SPEC_IDS order, then its spine,
-# then its rule engines (GO) — six for every class.
+# then its rule engines (GO): six for every class, and seven for the Warrior since feat/avenger-core.
 static func class_engines(class_key: String) -> Array:
 	var out: Array = []
 	for spec in SPEC_IDS.get(class_key, []):
@@ -2921,7 +2929,10 @@ const MECHANIC_CARDS := {
 const MECHANIC_ENGINES := {"volley": ["bleed"], "overburn": ["burn"],
 	# feat/shared-mechanics: the Survivalist's barb Poisons a striker; Lethal Aim's Focus and the Arcanist's Resonance add crit
 	# chance; the Weaver's every third cast strikes again and the Ambusher adds copies of an arrow.
-	"trapper": ["poison"], "lethal_aim": ["crit"], "resonance": ["crit"], "cast_echo": ["multihit"], "ambusher": ["multihit"]}
+	"trapper": ["poison"], "lethal_aim": ["crit"], "resonance": ["crit"], "cast_echo": ["multihit"], "ambusher": ["multihit"],
+	# feat/avenger-core: THE DESIGNER's READING, as Brand of Judgment's row above: an enemy that hits the Warrior is marked, and what
+	# comes back on it is every hero's harder blows, not health or Break at once.
+	"avenger": ["retaliation"]}
 # An engine BUILT ON a mechanic that does not build it: its passive feeds on it (the Devout's Conviction pays Faith for each absorb).
 # The report's count of cores on a mechanic reads both tables; the builder gate reads `MECHANIC_ENGINES` alone.
 const MECHANIC_ENGINE_FEEDS := {"conviction": ["ward"]}

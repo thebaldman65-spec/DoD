@@ -192,8 +192,9 @@ func _s1_the_pool() -> void:
 				or int(ecfg.get("price", 0)) != 150:
 			eng_bad.append(String(eid))
 	# BATCH GO: 15 -> 24, the designer's nine rule engines — six a class.
-	ok(engines.size() == 24 and eng_bad.is_empty(),
-		"§1: ...and beside it the twenty-four ENGINE runes (GK, GO), each scoped to its engine's class at the flat 150g, HK §3 (%d; wrong: %s)"
+	# BATCH LW: 24 -> 25, the Avenger, the Warrior's seventh.
+	ok(engines.size() == 25 and eng_bad.is_empty(),
+		"§1: ...and beside it the twenty-five ENGINE runes (GK, GO, LW), each scoped to its engine's class at the flat 150g, HK §3 (%d; wrong: %s)"
 			% [engines.size(), eng_bad])
 	print("    live by spec: %s" % [by_spec])
 

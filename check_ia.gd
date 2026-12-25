@@ -195,7 +195,7 @@ func _to_map() -> Node:
 	return current_scene
 
 
-# A class's six core runes as ids, in the class's own order.
+# A class's core runes as ids (six, the Warrior's seven since LW), in the class's own order.
 func _six(key: String) -> Array:
 	return Classes.class_engines(key).map(func(p): return Runes.engine_rune_id(String(p)))
 
@@ -463,8 +463,8 @@ func _s2_the_third_slot() -> void:
 		var r: Dictionary = Runes.build(String(six[k]))
 		r["equipped"] = false
 		_run.hold_rune(w, r)
-	ok(_run.engines_worn(w) == 1 and (w.get("engines", []) as Array).size() == 6,
-		"§2a: the Warrior should hold his six core runes, one slotted (%d slotted of %d)" % [
+	ok(_run.engines_worn(w) == 1 and (w.get("engines", []) as Array).size() == six.size(),
+		"§2a: the Warrior should hold every core rune of his class, one slotted (%d slotted of %d)" % [
 			_run.engines_worn(w), (w.get("engines", []) as Array).size()])
 	var mp := await _to_map()
 	# BATCH LJ §2 — ONE CLICK: the held core rune's tile is bound to `_toggle_engine` and says it wears it.
@@ -511,8 +511,8 @@ func _s2_the_third_slot() -> void:
 	_run.party = []
 	var loaded: bool = _run.load_run()
 	var w2: Dictionary = _run.party[0] if loaded else {}
-	ok(loaded and _run.engines_worn(w2) == 2 and (w2.get("engines", []) as Array).size() == 6,
-		"§2b: the save did not open with two of six slotted (loaded %s)" % loaded)
+	ok(loaded and _run.engines_worn(w2) == 2 and (w2.get("engines", []) as Array).size() == six.size(),
+		"§2b: the save did not open with two of his core runes slotted (loaded %s)" % loaded)
 	if loaded:
 		var mp2 := await _to_map()
 		var ovs: Node = await _open_panel(mp2, 0)

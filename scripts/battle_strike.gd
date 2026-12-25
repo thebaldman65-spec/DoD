@@ -1475,6 +1475,7 @@ func _blow_guard(attacker: BattleUnit, ab: Ability, strike_target: BattleUnit, r
 func _blow_ward(attacker: BattleUnit, strike_target: BattleUnit, raw: float, def_perfect: bool) -> float:
 	if strike_target.has_status("exposed"):
 		raw *= 1.15
+	raw *= _payback_mult(attacker, strike_target)  # feat/avenger-core — beside Exposed: the same strikes, the same exceptions
 	# High Guard: hardened stance after a parry.
 	if strike_target.has_status("high_guard"):
 		var pv_was := raw
@@ -2418,6 +2419,28 @@ func _quarry_mult(victim: BattleUnit) -> float:
 	if holder == null or holder.dead or holder.rune_common_foe <= 0.0:
 		return 1.0
 	return 1.0 + 0.01 * Classes.QUARRY_PCT
+
+
+# feat/avenger-core — THE AVENGER's MARK: an enemy's attack has reached the hero who holds the core, so that enemy is marked
+# for Payback until its next turn. Asked in the strike loop on the blow-met line's ground: past the miss rolls, above the
+# Essence, the Block and the Parry, so a blow any of them or a ward stops still marks, a miss does not, and the mark stands
+# before any counter this blow draws. It asks who was HIT, so an area, a taunt and a redirect mark by reaching him. A strike
+# back (`is_counter`) is no attack, and a move that deals no damage is none either (Brand of Judgment's reading). One turn,
+# laid by the ordinary door: a second hit refreshes it, and the clock ends it as the enemy's next turn starts, lost or not.
+func _avenger_mark(attacker: BattleUnit, victim: BattleUnit, ab: Ability, is_counter: bool) -> void:
+	if is_counter or ab.damage <= 0 or attacker == null or attacker.is_hero or attacker.dead \
+			or victim == null or victim.dead or not victim.is_hero or victim.is_companion \
+			or not victim.has_engine("avenger"):
+		return
+	_apply_status(attacker, "payback", 1, 0, 0, victim)
+
+
+# What Payback adds to a hero's blow. It asks the mark alone and never its holder, so a mark stands to its end when the
+# Warrior falls (Common Foe's asks its holder; the design says this one does not).
+func _payback_mult(attacker: BattleUnit, victim: BattleUnit) -> float:
+	if attacker == null or not attacker.is_hero or victim == null or not victim.has_status("payback"):
+		return 1.0
+	return 1.0 + 0.01 * Classes.PAYBACK_PCT
 
 
 # THE DAMAGE DOOR'S FOUR READERS (`_on_damage_taken`, above its hero gate).

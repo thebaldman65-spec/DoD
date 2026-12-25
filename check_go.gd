@@ -287,8 +287,10 @@ func _s0_the_nine() -> void:
 	for ck in CLASS_SEATS:
 		var pids: Array = Classes.class_engines(ck)
 		var rule_n := pids.filter(func(p): return Classes.is_rule_engine(String(p))).size()
-		ok(pids.size() == 6 and rule_n == (3 if ck == "hunter" else 2),
-			"§0: the %s holds six engines, %d of them rules (%s)" % [ck, rule_n, str(pids)])
+		# BATCH LW — the count is the class's: seven for the Warrior since the Avenger, the Hunter's rules three, his three.
+		var want_n := 7 if ck == "warrior" else 6
+		ok(pids.size() == want_n and rule_n == (3 if ck in ["hunter", "warrior"] else 2),
+			"§0: the %s holds %d engines, %d of them rules, against %d (%s)" % [ck, pids.size(), rule_n, want_n, str(pids)])
 		for pid in pids:
 			var rid := Runes.engine_rune_id(String(pid))
 			ok(rid != "" and String(Runes.config(rid).get("scope", "")) == "class:" + ck
@@ -420,7 +422,7 @@ func _float_sweep() -> void:
 
 # ── §1 — THE DEAL, AND CLASS SELECTION ──────────────────────────────────────
 func _s1_the_deal() -> void:
-	print("--- GO §1: the deal of three, from six ---")
+	print("--- GO §1: the deal of three, from the class's engines ---")
 	# THE DEAL, DRAWN THROUGH THE ONE DOOR THE SCREEN AND THE SIM SHARE.
 	seed(GO_SEED)
 	for ck in CLASS_SEATS:
@@ -441,16 +443,16 @@ func _s1_the_deal() -> void:
 					or not dealt.all(func(r): return six.has(r)) \
 					or m.get("engine_offer", []) != dealt:
 				bad += 1
-		ok(bad == 0, "§1: every %s deal is three different engines of his six, frozen on the member (%d bad of %d)"
+		ok(bad == 0, "§1: every %s deal is three different engines of his class's, frozen on the member (%d bad of %d)"
 			% [ck, bad, n])
-		ok(seen.size() == 6, "§1: all six %s engines are dealt (%d seen)" % [ck, seen.size()])
+		ok(seen.size() == six.size(), "§1: all %d %s engines are dealt (%d seen)" % [six.size(), ck, seen.size()])
 		var rare: Array = []
 		for rid2 in six:
-			# Three of six is one deal in two; 600 deals put a fair draw within a
-			# few points of 50%, so 35% is a floor only a broken deal falls under.
-			if float(seen.get(rid2, 0)) / n < 0.35:
+			# Three of six is one deal in two, three of seven (LW) three in seven; 600 deals put a fair draw within a
+			# few points of that, so seven tenths of it (35% of six) is a floor only a broken deal falls under.
+			if float(seen.get(rid2, 0)) / n < 0.7 * 3.0 / six.size():
 				rare.append("%s %d" % [rid2, int(seen.get(rid2, 0))])
-		ok(rare.is_empty(), "§1: no %s engine is dealt in fewer than 35%% of deals (%s)" % [ck, str(rare)])
+		ok(rare.is_empty(), "§1: no %s engine is dealt far under its share of the deals (%s)" % [ck, str(rare)])
 		print("    %-8s %s" % [ck, str(six.map(func(r): return "%s %d%%" % [
 			Runes.config(String(r))["name"].trim_prefix("Rune of the "),
 			int(round(100.0 * int(seen.get(r, 0)) / n))]))])
@@ -514,7 +516,7 @@ func _screen_pass(controlled: bool) -> void:
 			if Gate.bound_button(current_scene, "_choose", [i, rid2]) != null:
 				pressable += 1
 		ok(offer2.size() == 3 and pressable == 3 and offer2.all(func(r): return six.has(r)),
-			"§1 (%s): the %s is shown three cards of his six, each with its button (%s)"
+			"§1 (%s): the %s is shown three cards of his class's, each with its button (%s)"
 				% [tag, ck2, str(offer2)])
 		var pick: String = takes[ck2] if controlled else String(offer2[0])
 		taken[i] = pick
