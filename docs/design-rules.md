@@ -383,6 +383,20 @@ Every rune declares `class:<key>` (no spec scope) and reaches every hero of its 
   A crest rune is the party's and is never out.
 - **Targets** (`Classes.ACCESS_TARGETS`, the design's): a lean has a core on it, 4–6 cards, 2–3 runes; a dip no core, 1–2 cards,
   1 rune. The batch that authors content counts it against them (`docs/reports/LV.md` is the latest count).
+- **The first designs' rulings** [LV, designer, 24 Dec]:
+  - A Cleric with no Old Gods core answers for the Ruin her Brand of Judgment lays while no Occultist stands (`_living_occultist`).
+    The brand counts an attack that misses, not a strike back or a move that deals no damage; it is listed as Retaliation, the one
+    exception to the measure above.
+  - *Renewal* for Overflowing Grace and Bloom is the Renewal status alone, whoever laid it. Overflowing Grace shares the hero's one
+    Barrier. Bloom has no skill check.
+  - Sanctified Ward's answer is cut by holy resistance, not armor; *full value* is what the ward stood at when last laid or raised;
+    it sits out beside Vow of Silence.
+  - Initiatives: Bloom 2.0, Brand of Judgment 1.5, Tar Pit 1.0.
+  - Tar Pit holds a trap slot, and trap riders pay on it. The Hunter's Burn on a Tarred enemy is laid once an attack, for 2 turns.
+  - For Blood for Rage and Hold the Breach, the Warrior's own Breaks are his blows, Lunge's, Sundering's splash and the Long Watch's; not a ticking Break or
+    one his Block throws back.
+  - Breaking Tide cuts the wait each hero has left, and the acting hero's next turn; two Breaks cut twice.
+  - The Cleric's Ward runes (three over) and Retaliation cards (one over) stand over their targets. The Crest's bag stays at six.
 - **Break is outside the eight**: everyone builds it, its payoffs are never gated (`MECHANIC_ALWAYS`), Breakers are marked.
   **Escalation**: each time the same enemy is Broken in a fight its meter grows by 50% of its starting size
   (`BattleUnit.BREAK_ESCALATION`, written at `recover_from_break`, shown as the bar's `Break n/m`); a hero's does not.

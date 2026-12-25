@@ -25,6 +25,11 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
   wording *Needs: a <mechanic> builder*; only the heroes' picks label a waiting payoff, the Peddler and single grants hold it back;
   a payoff waiting on both a core and a builder shows the core's label).
 
+- **LV calls (feat/content-batch-1), each the designer's to reverse** — a Cleric with no Old Gods core answers for the Ruin her brand lays (alternative: the brand needs the core); *Renewal* for Overflowing Grace is the Renewal status alone (Renewal, Dark Pact, Resurrection), not Consecration or the other heals over time; the ward shares the one Barrier a hero can hold, so a larger one standing takes nothing; Bloom has no skill check and costs 2.0 initiative; Sanctified Ward sits out beside Vow of Silence and is cut by holy resistance, not armor; a Tar Pit holds a trap slot; a brand is counted on a miss and not on a strike back; Brand of Judgment is listed as Retaliation although what it lays is an affliction. The Cleric's Retaliation dip is one card over its target and the Ward lean three runes over. [`docs/reports/LV.md`, NEEDS A RULING]
+
+  Closed: the designer kept all fifteen of LV's calls as built on 24 December (*Keep them all*); the full list is in
+  `docs/reports/LV.md`, the standing ones in `docs/design-rules.md`.
+
 ---
 
 ## ARCHIVED AT LR — 2026-12-17, FROM `docs/state.md` AS LQ LEFT IT (`1894a76`)

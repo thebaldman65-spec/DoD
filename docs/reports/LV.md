@@ -123,6 +123,9 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
 
 ## NEEDS A RULING — LV's OWN CALLS
 
+**ALL FIFTEEN RULED, 24 Dec (the designer: *Keep them all*).** Every call below stands as taken; the alternatives are declined and
+kept only as the record. Nothing in the game changed. The standing ones are in `docs/design-rules.md`.
+
 1. **Who answers for Ruin with no Occultist** — taken: the Cleric who cast the brand. *Else*: the brand is offered only to an Old
    Gods holder, or its Ruin adds damage and never detonates. Reversing is one clause in `_living_occultist` and one card gate.
 2. **What counts as Renewal for Overflowing Grace and Bloom** — taken: the Renewal status, whoever laid it (Renewal, Dark Pact,
@@ -164,5 +167,5 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
 3. **What this was written from** — the designer's brief of 24 Dec and `design/content-designs.md`, on `class-merge` (`6208159`).
    Floors that moved: the draft 181 → 184 (Cleric 46, Hunter 43), live ordinary runes 85 → 91, statuses 168 → 172, glossary entries
    127 → 129, status-laying sites 231 → 236, conjunctions five → six.
-4. **The open questions** — NEEDS A RULING items 1–15, each with its alternative. **Not seen on a screen**: the chips' new lines were
+4. **The open questions** — none of LV's own: items 1–15 were all kept by the designer on 24 Dec. **Not seen on a screen**: the chips' new lines were
    read as text by the gates, not looked at in the running game.
