@@ -101,10 +101,11 @@ func _s1_mark_population() -> void:
 	# list — it sits on a hero, where Dispel never reads.
 	# **MOVED AT JQ, 17 -> 18 and 12 -> 13: Forsaken**, the Cleric's mark (Forsake), laid on a body of the warband — the
 	# party's work on the enemy, so in this list and not in `DEBUFF_IDS`.
-	ok(battle_gd.DISPEL_NEVER.size() == 18,
-		"DISPEL_NEVER holds eighteen ids — thirteen marks and five that are not (%d)"
+	# **MOVED AT LV, 18 -> 19 and 13 -> 14: Brand of Judgment**, the Cleric's mark, for Forsaken's reason.
+	ok(battle_gd.DISPEL_NEVER.size() == 19,
+		"DISPEL_NEVER holds nineteen ids — fourteen marks and five that are not (%d)"
 			% battle_gd.DISPEL_NEVER.size())
-	ok(marks.size() == 13, "the game names thirteen marks (%d: %s)" % [
+	ok(marks.size() == 14, "the game names fourteen marks (%d: %s)" % [
 		marks.size(), ", ".join(marks.keys())])
 	# **BATCH GO — TWO MARKS ARE LAID BY AN ENGINE, NOT BY A CARD.** The
 	# Tracker's and the Arbiter's go on through one site that reads its status

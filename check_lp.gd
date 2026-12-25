@@ -474,6 +474,7 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	(s.get("_holds") as Array).clear()
 	for dh in s.get("heroes"):
 		(dh as BattleUnit).deadfall_armed = 0
+		(dh as BattleUnit).tar_pit_armed = false
 		(dh as BattleUnit).deadfall_dormant = 0
 	for e in s.get("enemies"):
 		(e as BattleUnit).max_hp = 999999
@@ -522,6 +523,12 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 			s._suffering_tick(sl)
 	if caster.deadfall_armed > 0 and not (foes[0] as BattleUnit).dead:
 		s._deadfall_tick(foes[0])
+	# BATCH LV — a Tar Pit springs on the first foe to stir, and a branded foe's own attack lays its Ruin: each is a write the cast
+	# leaves to come, as the anointing's is.
+	if caster.tar_pit_armed and not (foes[0] as BattleUnit).dead:
+		s._tar_pit_tick(foes[0])
+	if (foes[0] as BattleUnit).has_status("judgment_brand") and not (foes[0] as BattleUnit).dead:
+		await _strike_back(s, [foes[0]], caster)
 	var bo1 := 0
 	for th2 in s.get("heroes"):
 		bo1 = maxi(bo1, (th2 as BattleUnit).bleedouts_this_battle)

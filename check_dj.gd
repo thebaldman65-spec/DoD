@@ -352,8 +352,9 @@ func _sweep_ratchet(src: String) -> void:
 	# (`_field_kit_mend`) picks its hero off a `heroes.filter` carrying the
 	# filter — the same correct no-op: the rune is HERO by choice, and the
 	# collection cannot hold a companion anyway.
-	ok(filtered == 27,
-		"the `is_companion`-over-`heroes` population is %d, not the 27 after GO" % filtered)
+	# **BATCH LV MOVED IT 27 -> 28.** Bloom's walk of the party (`_special_bloom`) carries the filter, the same correct no-op.
+	ok(filtered == 28,
+		"the `is_companion`-over-`heroes` population is %d, not the 28 after LV" % filtered)
 	# **AND DK ASKED THE QUESTION THIS COUNT EXISTS FOR, AND THE ANSWER WAS
 	# NONE.** DK widened four ally-worded read sites to `_hero_side()`, which
 	# genuinely does hold companions — so a filter sitting on one of them would

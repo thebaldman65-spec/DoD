@@ -671,6 +671,11 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 	if id == "burn" and turns > 0 and src != null and src.is_hero \
 			and _emberkeep_holder() != null:
 		eff_turns = turns * EMBERKEEP_MULT
+	# BATCH LV — TARRED: ANY BURN LAID ON THIS BODY LASTS TWICE AS LONG, WHOEVER LAYS IT, so it asks the TARGET and never the
+	# source (Emberkeep's opposite), and doubles what the keep has doubled. Emberkeep's guard, for its reason: a negative
+	# count is a permanence flag. A card that writes a standing Burn's clock (Flamewave, Stoke) lays none, and passes no door.
+	if id == "burn" and eff_turns > 0 and target.has_status("tarred"):
+		eff_turns *= TARRED_BURN_MULT
 	# BATCH BM §2 — THE "IT STOPS EXPIRING" ROW-8 NODES, at ONE site, because
 	# they are one rule pointed at more than one status family and two copies of
 	# it would drift. -1 is the project's existing battle-long marker (the same
@@ -1044,6 +1049,9 @@ func _conjoin(target: BattleUnit, id: String, src: BattleUnit) -> void:
 # built from the constant at render time (CL §1: a figure is computed, never
 # authored). Empty for a composition that adds nothing of its own.
 func _conjunction_rider(comp_id: String) -> String:
+	# BATCH LV — Pitchfire's: its Burn is not resisted (`TICK_UNRESISTED`).
+	if TICK_UNRESISTED.has(comp_id):
+		return "Its Burn ignores this body's fire\nresistance; a body weak to fire still\ntakes its extra."
 	# BATCH KZ — Reckoning's: the Ruin it primes as it forms (`FORM_PRIMES`).
 	if FORM_PRIMES.has(comp_id):
 		return "Forming, it primes its Ruin: the Old\nGods' blast goes off as this body's\nturn begins."
@@ -2491,7 +2499,8 @@ func _detonate_ruin(target: BattleUnit) -> void:
 		var rw_got: int = h.heal_amount(rw_heal, h != occ)
 		h.float_text("+%d" % rw_got, Color(0.7, 0.4, 0.9))
 		_stat_heal(occ, rw_got, h)
-	_log("   → the heroes feast on the ruin (25% of the Occultist's health each)",
+	_log("   → the heroes feast on the ruin (25%% of %s health each)" % \
+		("the Occultist's" if occ.has_engine("old_gods") else "%s's" % occ.unit_name),
 		"#b070d0")
 	# Unraveling: the blast seeds Ruin in every OTHER enemy. One propagation
 	# per detonation BY CONSTRUCTION: a seeded enemy only gets PRIMED here —
@@ -2650,6 +2659,7 @@ func _faith_gained(u: BattleUnit, n: int, source: String) -> void:
 # riders are HIS talents read live, so there is nobody to grant the next one —
 # the same rule `_covering_warden` and Conviction itself already follow.
 func _on_barrier_broken(holder: BattleUnit, broke: Dictionary) -> void:
+	_sanctified_ward(holder, broke)
 	# BATCH HF — Detonating Ward's first door: the ward BREAKS.
 	if holder.ward_det_armed:
 		_ward_detonate(holder, "breaks")
@@ -2678,6 +2688,42 @@ func _on_barrier_broken(holder: BattleUnit, broke: Dictionary) -> void:
 	pick.float_text("MANTLE", Color(0.95, 0.88, 0.60))
 	_log("   → Mantle: the broken shield passes from %s to %s (%d pass(es) left)" % [
 		holder.unit_name, pick.unit_name, hops - 1], "#c8b880")
+
+
+# BATCH LV — SANCTIFIED WARD (Cleric): AN ENEMY's ATTACK THAT BREAKS A WARD ON A HERO IS ANSWERED WITH HALF THE WARD's FULL
+# VALUE, in holy damage. A ward is a `barrier` — Nexus Ward, a Divine Shield, a Mantle, Overflowing Grace's — whoever laid it;
+# it is asked once for each ward broken, so an area blow through several pays several times. The blow is `_resolve`'s
+# (`_blow_by`), so a tick that wears a ward out answers nobody. Its frame is the Cleric's while it lands, as Detonating
+# Ward's is the Mage's; the enemy's holy resistance is read and its armor is not (that rune's precedent).
+func _sanctified_ward(holder: BattleUnit, broke: Dictionary) -> void:
+	var foe := _blow_by
+	if foe == null or not is_instance_valid(foe) or foe.is_hero or foe.dead or not holder.is_hero \
+			or holder.is_companion or not _mech_builds.has("ward"):
+		return
+	var sw_h := _living_hero_with("rune_sanctified_ward")
+	var full := int(broke.get("ward_full", 0))
+	if sw_h == null or full <= 0 or sw_h.rune_vow_of_silence > 0.0:  # it sits out beside the vow (`Runes.CANCELLED_BY`)
+		return
+	var amt := int(round(full * 0.01 * sw_h.rune_sanctified_ward * (1.0 - float(foe.resists.get("holy", 0.0)))))
+	if amt <= 0:
+		return
+	var was_src := _dmg_src
+	var was_label := _dmg_label
+	var was_name := _dmg_src_name
+	_dmg_frame(sw_h, Runes.display_name(Runes.config("sanctified_ward")), sw_h.unit_name)
+	var land := _rootbound_precut(foe, amt)  # KE §1 — cut before this site prints and books
+	var res: Dictionary = foe.take_hit(land, 0)
+	_stat("dmg_hero_" + _contrib_name(sw_h), land)
+	foe.float_text("-%d Ward" % land, Color(0.95, 0.88, 0.60))
+	_log("   → Rune: Sanctified Ward — %s breaks %s's ward (%d) and takes %d holy damage" % [
+		foe.unit_name, holder.unit_name, full, land], "#e8d890")
+	if res["died"]:
+		_stat("enemy_deaths")
+		_sfx("death", -4.0)
+		_message("%s falls!" % foe.unit_name)
+		_log("† %s dies" % foe.unit_name, "#e05050")
+		_on_enemy_death(foe)
+	_dmg_frame(was_src, was_label, was_name)
 
 
 # BATCH HF — DETONATING WARD: WHEN THE WARD BREAKS OR ENDS, IT DEALS THE DAMAGE IT
@@ -3615,6 +3661,34 @@ func _snare_line_tick(u: BattleUnit) -> void:
 					heroes[sl_idx2])
 
 
+# BATCH LV — THE TAR PIT's SPRING, beside the snare's and the deadfall's and on their question: the next enemy to act. One pit
+# springs an enemy's turn. It lays no Stun (the design names none); what a Hunter's traps do besides still pays, through the
+# one spring (`_spring_trap`).
+func _tar_pit_tick(u: BattleUnit) -> void:
+	if u == null or u.is_hero or not _pickable(u):
+		return
+	for tp_h in heroes:
+		if tp_h.dead or not tp_h.tar_pit_armed:
+			continue
+		tp_h.tar_pit_armed = false
+		_stamp_tar_pit_chip(tp_h)
+		_message("The tar pit springs on %s!" % u.unit_name)
+		_log("%s's tar pit springs on %s" % [tp_h.unit_name, u.unit_name], "#c8a860")
+		_spring_trap(tp_h, u, 0.0, false, false)
+		_apply_status(u, "tarred", TARRED_TURNS, 0, 0, tp_h)
+		break
+
+
+# BATCH LV — TARRED's OTHER HALF: A HUNTER's ATTACK ON A TARRED BODY LAYS A TURN OF BURN — once a cast on each body, however many
+# strikes it lands (`_tar_lit`, cleared as each cast begins). A companion's blow is not the Hunter's.
+func _tar_lights(attacker: BattleUnit, t: BattleUnit) -> void:
+	if attacker == null or t == null or t.dead or t.is_hero or not attacker.is_hero or attacker.is_companion \
+			or attacker.hero_key != "hunter" or not t.has_status("tarred") or _tar_lit.has(t):
+		return
+	_tar_lit.append(t)
+	_apply_status(t, "burn", TARRED_BURN_TURNS, 0, _dot_tick("burn", attacker), attacker)
+
+
 func _deadfall_tick(u: BattleUnit) -> void:
 	if u == null or u.is_hero or not _pickable(u):
 		return
@@ -3657,7 +3731,7 @@ func _deadfall_tick(u: BattleUnit) -> void:
 
 
 func _spring_trap(placer: BattleUnit, victim: BattleUnit, dmg: float,
-		force_stun := false) -> void:
+		force_stun := false, stuns := true) -> void:
 	if victim == null or victim.dead:
 		return
 	if dmg > 0.0:
@@ -3679,7 +3753,8 @@ func _spring_trap(placer: BattleUnit, victim: BattleUnit, dmg: float,
 			_log("† %s dies" % victim.unit_name, "#e05050")
 			_on_enemy_death(victim)
 			return
-	_apply_status(victim, "stunned", TRAP_STUN_TURNS, 0, 0, placer, force_stun)
+	if stuns:
+		_apply_status(victim, "stunned", TRAP_STUN_TURNS, 0, 0, placer, force_stun)
 	if placer.quick_rigging > 0:
 		_apply_status(victim, "cripple", 3, 0, 0, placer)
 	# ADDITIVE (Batch BA): each counter IS the number its clause pays — Break
@@ -4457,6 +4532,85 @@ func _abundance_shield(owner, healed: BattleUnit) -> void:
 		"#70d878")
 
 
+# BATCH LV — THE RENEWAL's TICK, MOVED HERE FROM `_run_battle` WORD FOR WORD (KY's reason for the snare's spring: that loop
+# cannot be driven headlessly), with Overflowing Grace after it.
+func _renewal_tick(u: BattleUnit) -> void:
+	if not u.has_status("renewal"):
+		return
+	# The tick was snapshotted at cast: 15% of the caster's max HP.
+	var ren_stat := u.get_status("renewal")
+	var ren_amt := maxi(int(ren_stat.get("tick", 15)), 1)
+	# A heal refused outright leaves the last heal's spill standing, which no ward may be made of.
+	u.last_overheal = 0
+	var ren_got := u.heal_amount(ren_amt, true)
+	u.float_text("+%d" % ren_got, Color(0.45, 0.9, 0.5))
+	_log("%s regenerates %d HP (Renewal)" % [u.unit_name, ren_got], "#70d878")
+	# Batch W: ticks are the caster's healing too (src stamped at
+	# cast; pre-W the "healing" line never counted ticks at all).
+	_stat_heal(String(ren_stat.get("src_name", "")), ren_got, u)
+	_overflowing_grace(u)
+	# On the Mend (talent, snapshotted on the status): the tick can
+	# wash one harmful effect away.
+	var mend_pct := int(ren_stat.get("mend", 0))
+	if mend_pct > 0 and randf() < 0.01 * mend_pct:
+		var mended := u.dispel_one_debuff()
+		if mended != "":
+			u.float_text("Mended: %s" % mended, Color(0.5, 0.95, 0.6))
+			_log("   → Talent: On the Mend — Renewal washes the %s off %s" % [
+				mended, u.unit_name], "#b0a8e0")
+	# Blessed Vestments (snapshotted on the status, Batch AV): the
+	# tick leaves cloth-of-light behind, exactly as her casts do.
+	var ward_pct := int(ren_stat.get("ward", 0))
+	if ward_pct > 0 and ren_got > 0:
+		var wd_c := _living_hero_with("vestments_pct")
+		if wd_c != null:
+			_vestments_ward(wd_c, u, ren_got)
+
+
+# BATCH LV — OVERFLOWING GRACE (Cleric): THE HEALTH A RENEWAL HEALS PAST FULL BECOMES A WARD ON ITS BEARER, to a share of the
+# bearer's own maximum. Called by the Renewal's tick and by Bloom's harvest of one, and by nothing else, so an ordinary heal
+# never feeds it; whoever laid the Renewal. A body holds ONE `barrier`, so it tops up whatever ward stands to the cap and never
+# past it, and leaves a larger ward as it is. Abundance may have shielded this same spill already (`overheal_shielded`): one
+# spill is one ward.
+func _overflowing_grace(u: BattleUnit) -> void:
+	if u == null or u.dead or not u.is_hero or u.is_companion or u.last_overheal <= 0 or u.overheal_shielded \
+			or not _mech_builds.has("renewal"):
+		return
+	var og_h := _living_hero_with("rune_overflowing_grace")
+	if og_h == null:
+		return
+	var had := maxi(u.status_power("barrier"), 0)
+	var cap := int(round(u.max_hp * 0.01 * og_h.rune_overflowing_grace))
+	var to := mini(had + u.last_overheal, cap)
+	if to <= had:
+		return
+	u.overheal_shielded = true
+	var turns := OVERFLOWING_GRACE_TURNS
+	if u.has_status("barrier") and int(u.get_status("barrier").get("turns", 0)) < 0:
+		turns = -1
+	_apply_status(u, "barrier", turns, to, 0, og_h)
+	var st := u.get_status("barrier")
+	if not st.is_empty() and String(st.get("src", "")) == "":
+		st["src"] = og_h.unit_name
+	u.float_text("+%d ward" % (to - had), Color(0.40, 0.85, 0.95))
+	_log("   → Rune: Overflowing Grace — the Renewal's overflow wards %s (%d, of %d at most)" % [u.unit_name, to, cap],
+		"#70d878")
+
+
+# BATCH LV — BRAND OF JUDGMENT: EACH ATTACK THE BRANDED ENEMY MAKES ON A HERO LAYS RUIN ON ITSELF — once an attack, however many
+# heroes or strikes, and whether or not it lands (*every time it attacks*). Asked as `_resolve` ends, so the attack that lays it
+# is not worsened by it. A counter it makes is no attack of its own (a brace's strike back); a wind-up's blow and a Corpse
+# Explosion's plain copy are.
+func _brand_judges(attacker: BattleUnit, ab: Ability, target: BattleUnit, is_counter: bool) -> void:
+	if attacker == null or attacker.is_hero or attacker.dead or is_counter or battle_over or ab.damage <= 0 \
+			or ab.special != "" or target == null or not target.is_hero or not attacker.has_status("judgment_brand"):
+		return
+	if target.is_companion and not ab.aoe and ab.random_hits == 0:
+		return
+	_log("   → Brand of Judgment: %s attacks the heroes (+%d Ruin)" % [attacker.unit_name, JUDGMENT_BRAND_RUIN], "#a050b0")
+	_gain_ruin(attacker, JUDGMENT_BRAND_RUIN)
+
+
 # BATCH BQ — UNDYING VIGIL's fork. Fired from `heal_amount` for the WARDED ally
 # with the healing that actually LANDED, and it does two things unit.gd cannot:
 # it looks at the board, and it heals somebody else.
@@ -4590,3 +4744,36 @@ func _resolve_press_settle(u: BattleUnit) -> void:
 		return
 	u.next_time = maxf(u.next_time - owed, _clock)
 	_rebuild_turn_bar()
+
+
+# BATCH LV — BREAKING TIDE (a crest rune): AN ENEMY BREAKS AND EVERY HERO's NEXT TURN COMES SOONER, by a share of the wait he has
+# left. Asked at the one door every Break of the warband passes (`_on_unit_broke`), whoever broke it. The hero whose turn it is
+# has no next turn yet, so his is owed and paid as the next unit is chosen (`_tide_settle`).
+func _breaking_tide() -> void:
+	var bt_h := _living_hero_with("rune_breaking_tide")
+	if bt_h == null or battle_over:
+		return
+	var keep := 1.0 - 0.01 * bt_h.rune_breaking_tide
+	for h in heroes:
+		if h.dead or h.is_companion or is_inf(h.next_time):
+			continue
+		if h == active_unit:
+			if _tide_unit != h:
+				_tide_unit = h
+				_tide_mult = 1.0
+			_tide_mult *= keep
+		elif h.next_time > _clock:
+			h.next_time = _clock + (h.next_time - _clock) * keep
+	_log("   → %s — every hero's next turn comes %d%% sooner" % [
+		Runes.display_name(Runes.config("breaking_tide")), bt_h.rune_breaking_tide], "#c070e0")
+
+
+# What the tide owes the hero whose turn just ended, paid off the wait his action set, before the next unit is chosen.
+func _tide_settle() -> void:
+	var u := _tide_unit
+	var keep := _tide_mult
+	_tide_unit = null
+	_tide_mult = 1.0
+	if u == null or not is_instance_valid(u) or u.dead or is_inf(u.next_time) or u.next_time <= _clock:
+		return
+	u.next_time = _clock + (u.next_time - _clock) * keep

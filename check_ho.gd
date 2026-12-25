@@ -943,8 +943,8 @@ func _s2d_the_three_are_authored() -> void:
 	crest_ids.sort()
 	live_ids.sort()
 	ok((data as Dictionary).size() > 100, "§2d: data/runes.json read back %d entries" % (data as Dictionary).size())
-	ok(crest_ids == ["communion", "dead_air", "dirge", "empty_pulpit", "fellowship", "tithe"]
-			and live_ids == ["communion", "dead_air", "dirge", "empty_pulpit", "tithe"],
+	ok(crest_ids == ["breaking_tide", "communion", "dead_air", "dirge", "empty_pulpit", "fellowship", "tithe"]  # LV added Breaking Tide
+			and live_ids == ["breaking_tide", "communion", "dead_air", "dirge", "empty_pulpit", "tithe"],
 		"§2d: the file's crest runes are %s, %s of them live" % [crest_ids, live_ids])
 	# BATCH JG §3 — COMMUNION IS NOT ONE OF THE THREE HO SPECIFIED: `check_jh` §1 holds it since its re-key.
 	conditioned.erase("Communion")
@@ -1534,7 +1534,7 @@ func _s5e_the_names() -> void:
 	var crest_all: Array = []
 	for cr in _all_crest_runes():
 		crest_all.append(String((cr as Dictionary).get("id", "")))
-	ok(crest_all.size() == 6, "§5e: the literal sweep asks %d crest entries, not the six" % crest_all.size())
+	ok(crest_all.size() == 7, "§5e: the literal sweep asks %d crest entries, not the seven" % crest_all.size())
 	for id2 in crest_all:
 		var shipped := Runes.display_name(Runes.config(String(id2)))
 		var found: Array = []

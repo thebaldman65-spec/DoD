@@ -105,8 +105,10 @@ func _s1_rune_tags_follow_the_cards() -> void:
 	# crest's) heals the lowest hero for a share of the Break a blow deals: its read
 	# site multiplies the blow's Break, so BREAK is what it reads and DEFENSE is what
 	# it is for — second slot, never first, which is the ruling three arms up.
-	ok(brk_any.size() == 12,
-		"§1: %d rune rows carry BREAK at all, not the 12 after HO (FK's 11 and Tithe) — %s" % [
+	# **BATCH LV MOVED IT 12 -> 15, AND THE THREE ARE PAID ON A BREAK**: Blood for Rage, Hold the Breach and Breaking Tide each
+	# read one, second slot, never first.
+	ok(brk_any.size() == 15,
+		"§1: %d rune rows carry BREAK at all, not the 15 after LV (FK's 11, Tithe and LV's three) — %s" % [
 			brk_any.size(), brk_any])
 	ok(bad_size.is_empty(),
 		"§1: the two-tag ceiling is broken on a rune row — %s" % [bad_size])
@@ -154,16 +156,18 @@ func _s1_rune_tags_follow_the_cards() -> void:
 	# read site). Common Foe lays a lasting mark and is still OFFENSE-primary, so the MARK column stays at its ruled zero.
 	# **BATCH LP MOVED DEFENSE 42 -> 43 AND OFFENSE 37 -> 39, AND NOTHING ELSE**: Red Sacrament heals (DEFENSE), and Seared
 	# Veins and Pale Prey pay more damage (OFFENSE), each derived at its read site.
-	var want := {"DEBUFF": 38, "DEFENSE": 43, "BREAK": 0, "RESOURCE": 28,
-		"OFFENSE": 39, "TEMPO": 5, "MARK": 0}
+	# **BATCH LV MOVED FOUR, EACH AT ITS READ SITE**: DEFENSE 43 -> 45 (Overflowing Grace wards, Hold the Breach takes the blow),
+	# OFFENSE 39 -> 41 (Hunt by Firelight crits, Sanctified Ward answers), RESOURCE 28 -> 29 (Blood for Rage), TEMPO 5 -> 6 (Breaking Tide).
+	var want := {"DEBUFF": 38, "DEFENSE": 45, "BREAK": 0, "RESOURCE": 29,
+		"OFFENSE": 41, "TEMPO": 6, "MARK": 0}
 	var moved_col: Array = []
 	for k in want:
 		if int(spread[String(k)]) != int(want[k]):
 			moved_col.append("%s %d!=%d" % [k, int(spread[String(k)]), int(want[k])])
 	ok(moved_col.is_empty(),
 		"§1: a primary column the demotion does not touch has moved — %s" % [moved_col])
-	ok(Runes.RUNE_TAGS.size() == 153,
-		"§1: the table is %d rows, not the 153 after LP (FO's 127, HF's fifteen, KB's two and LP's three, and the crest's six, one retired)" % Runes.RUNE_TAGS.size())
+	ok(Runes.RUNE_TAGS.size() == 159,
+		"§1: the table is %d rows, not the 159 after LV (FO's 127, HF's fifteen, KB's two, LP's three and LV's five, and the crest's seven, one retired)" % Runes.RUNE_TAGS.size())
 	print("    RUNE_TAGS primaries: %s" % [spread])
 
 	# **THE CARD TABLE IS THE POSITIVE ARM.** FD's ruling is what this one

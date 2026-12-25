@@ -183,7 +183,7 @@ const PURE_BUFFS := ["aegis_wall", "alms", "anointing", "answering_steel",
 	"instinct", "intercession", "ironclad", "last_howl", "mana_shield",
 	"mana_well", "null_field", "quickdraw", "recompense", "resonant_field",
 	"retaliate", "rite_of_return", "shield_block", "spite", "stalking_horse",
-	"succession", "tripwire", "turn_the_blade", "undying_vigil", "unity",
+	"succession", "tar_pit", "tripwire", "turn_the_blade", "undying_vigil", "unity",
 	"unslaked", "venom_coat", "vow_suffering", "warcry"]
 
 
@@ -289,7 +289,7 @@ const STRIKES_FIRST := ["wheeling_cut"]
 # turn rides a status whose point is armor and Break immunity — it is a shield,
 # and §2 says shields lose theirs. Stabilize pays Mana and damage reduction and
 # healed only on a Perfect.
-const HEAL_SPECIALS := ["dark_pact", "dawnbreak", "divine_plea",
+const HEAL_SPECIALS := ["bloom", "dark_pact", "dawnbreak", "divine_plea",
 	"field_dressing", "fortified_spirit", "healing_wave", "holy_heal", "hymn",
 	"jubilee", "kit_heal", "renewal", "reliquary", "sanctuary",
 	# BATCH DS — SALVE. Its heal RIDES A STATUS IT APPLIES rather than landing
@@ -327,7 +327,11 @@ const HEAL_SPECIALS := ["dark_pact", "dawnbreak", "divine_plea",
 #     a timing bar is a design change and goes to the designer as a report.
 #     Until he answers, the exception is NAMED HERE rather than hidden in a
 #     data field, so there is still exactly one place that knows.
-const NO_BAR_BY_DESIGN := ["call_wild"]
+#
+#   · BLOOM (BATCH LV) is a heal, so the criterion gives it a bar; its design
+#     states no Perfect, and a bar with nothing to win is the one thing §2 took
+#     off. It runs none until the designer gives it one (`docs/reports/LV.md`).
+const NO_BAR_BY_DESIGN := ["bloom", "call_wild"]
 
 # A GATED ABILITY ALWAYS KEEPS ITS BAR, and this clause is the one addition §2
 # did not ask for. Batch CM's RECKLESS ABANDON has no damage and no Break damage

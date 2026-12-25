@@ -17,6 +17,16 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LV — 2026-12-24, FROM `docs/state.md` AS LU LEFT IT (`6208159`)
+
+- **LU calls (feat/shared-mechanics)** — ruled 23 Dec: calls 1, 5, 6 and 7 kept as built (Perfect-only crits are no Crit builders, an affliction on a striker is no Retaliation, Mana Shield is no Ward; heroes' meters do not escalate; the six keyword colours and words; class selection not gated); 2–4 overturned and built (payoffs labelled; access blocks payoffs only). Open from the 23 Dec work: the label's wording `Needs: a <mechanic> builder`, and the Peddler and single grants still holding a waiting payoff back (`docs/reports/LU.md`, NEEDS A RULING).
+
+  Closed: the designer accepted all four of the 23 December calls on 24 December (Anointing's Multi-hit row dropped; the label's
+  wording *Needs: a <mechanic> builder*; only the heroes' picks label a waiting payoff, the Peddler and single grants hold it back;
+  a payoff waiting on both a core and a builder shows the core's label).
+
+---
+
 ## ARCHIVED AT LR — 2026-12-17, FROM `docs/state.md` AS LQ LEFT IT (`1894a76`)
 
 *What LR closed: the `.gitignore` line FOUND AT GK asked for, committed on its own before LR's work (`1894a76`).*

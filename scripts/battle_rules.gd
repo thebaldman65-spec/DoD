@@ -22,7 +22,7 @@ func _recast_targets(u: BattleUnit, ab: Ability) -> Array:
 			return heroes.filter(func(h): return not h.dead and not h.is_companion \
 				and h != u)
 		"hysteria", "slow_burn", "choking_smoke", "rime", "umbral_sigil", \
-				"penance", "bola", "counter_time", "forsake", "glacial_prison":
+				"penance", "bola", "counter_time", "forsake", "judgment_brand", "glacial_prison":
 			return enemies.filter(func(e): return _pickable(e))
 		# BATCH IR §1b — the picker's own pool, so a recast is weighed over the bodies the picker offers.
 		"covering_guard", "undying_vigil", "vow_suffering", "rite_of_return", "vespers", \
@@ -206,6 +206,8 @@ func _recast_writes(u: BattleUnit, ab: Ability, t: BattleUnit) -> Array:
 			return [{"id": "umbral_sigil", "turns": 4, "power": 0, "door": true}]
 		"forsake":
 			return [{"id": "forsaken", "turns": FORSAKE_TURNS, "power": 0, "door": true}]
+		"judgment_brand":
+			return [{"id": "judgment_brand", "turns": JUDGMENT_BRAND_TURNS, "power": 0, "door": true}]
 		"penance":
 			return [{"id": "penance", "turns": PENANCE_TURNS,
 				"power": int(round(PENANCE_MIRROR * 100.0)), "door": true}]
@@ -563,13 +565,15 @@ func _ability_usable(u: BattleUnit, ab: Ability) -> bool:
 	# precedent): it holds the cap it installs, so this site reads the number
 	# instead of carrying a hardcoded 2 that has to be found and changed beside
 	# the node text every time the design moves.
-	if ab.special in ["snare_trap", "deadfall"]:
+	if ab.special in ["snare_trap", "deadfall", "tar_pit"]:
 		# BATCH BD — `deadfall_armed` COUNTS CHARGES NOW, NOT TRAPS. A placed
 		# deadfall is ONE occupant however many springs it has left, and it holds
 		# the slot until the last one is spent. That is the honest cost of
 		# persistence, and it is what makes Deadfall Network's three slots
 		# genuinely valuable to him rather than a stacking bonus.
 		var trap_count := 1 if u.deadfall_armed > 0 else 0
+		if u.tar_pit_armed:  # BATCH LV — a Tar Pit is one occupant until it springs
+			trap_count += 1
 		var u_idx := heroes.find(u)
 		for e in enemies:
 			if not e.dead and e.has_status("snared") \
@@ -587,7 +591,7 @@ func _ability_usable(u: BattleUnit, ab: Ability) -> bool:
 				_stat("trap_cap_refused_snare")
 				if u.deadfall_armed > 0:
 					_stat("trap_cap_refused_snare_by_deadfall")
-			else:
+			elif ab.special == "deadfall":
 				_stat("trap_cap_refused_deadfall")
 			return false
 	# Never a second beast of a kind already fielded (Loyalty keys on kind).

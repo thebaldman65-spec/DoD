@@ -189,3 +189,7 @@ singled_out	Singled Out	S!	debuff	in DEBUFF_IDS — the game's registry of debuf
 guarding	Guarding	Gd	buff	an enemy's own boon; an enemy's plate is unframed
 hunkered	Hunkered	Hk	buff	an enemy's own boon; an enemy's plate is unframed
 fury	Fury	Fy	buff	an enemy's own boon; an enemy's plate is unframed
+judgment_brand	Brand of Judgment	Jb	buff	an enemy's: the party's mark (DISPEL_NEVER); an enemy's plate is unframed
+tarred	Tarred	Td	debuff	in DEBUFF_IDS — lengthens every Burn laid on it, and the Hunter's attacks light it
+pitchfire	Pitchfire	Pf	debuff	in DEBUFF_IDS — Tarred and Burn, joined: its Burn is not resisted
+hold_breach	Hold the Breach	Ht	buff	a hero's: the Warrior takes the single blows aimed at the others until his next turn

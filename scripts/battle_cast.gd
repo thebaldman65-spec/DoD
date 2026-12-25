@@ -63,11 +63,19 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	ctx.is_counter = is_counter
 	if _resolve_target(ctx):
 		return
+	# BATCH LV — whose blow this is, and the Tarred bodies it has lit: this cast's own, the outer cast's put back after.
+	var was_blow := _blow_by
+	var was_lit := _tar_lit
+	_blow_by = attacker
+	_tar_lit = []
 	await _resolve_brace(ctx)
 	_resolve_cost(ctx)
 	await _resolve_approach(ctx)
 	await _resolve_blow(ctx)
 	await _resolve_close(ctx)
+	_blow_by = was_blow
+	_tar_lit = was_lit
+	_brand_judges(attacker, ab, ctx.target, is_counter)
 	# feat/event-duel — the Bloodied Worgen's and the Astral Sage's Essences: the action made again.
 	await _essence_repeat(attacker, ab, target, grade, is_counter)
 
@@ -99,6 +107,16 @@ func _resolve_target(ctx: ResolveCtx) -> bool:
 			_kj_guard_used[kj_guard] = true
 			_log("   → Guarding: %s takes the blow meant for %s" % [kj_guard.unit_name, target.unit_name], "#9cb8e0")
 			target = kj_guard
+	# BATCH LV — HOLD THE BREACH: a single-target attack an enemy aims at another hero lands on the Warrior who holds it, at the
+	# guard's own door and by its rule (the blow is moved before anything reads its target, and the log says so). An area, a
+	# scatter, a counter and a move that deals no damage are not moved, and a blow at a companion is not aimed at a hero.
+	if target != null and not attacker.is_hero and not is_counter and target.is_hero and not target.is_companion \
+			and not target.dead and not ab.aoe and ab.random_hits == 0 and not ab.choose_two and not ab.choose_three \
+			and ab.damage > 0:
+		var breach := _breach_holder()
+		if breach != null and breach != target:
+			_log("   → Hold the Breach: %s takes the blow meant for %s" % [breach.unit_name, target.unit_name], "#9cb8e0")
+			target = breach
 	# BATCH BL §2 — THE ATTRIBUTION FRAME, set once at the top and covering
 	# everything this cast does to anyone's health: the strike itself, its
 	# splash and echoes, the reflect and retaliation it draws, and the recoil
@@ -1476,6 +1494,9 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# BATCH LP §6 — PALE PREY (Hunter): the bled-white body is open to a crit — while someone here builds Bleed.
 		if attacker.rune_pale_prey > 0 and strike_target.has_status("blood_loss") and _mech_builds.has("bleed"):
 			crit_chance += 0.01 * attacker.rune_pale_prey
+		# BATCH LV — HUNT BY FIRELIGHT (Hunter): a burning body is open to a crit, whoever lit it.
+		if attacker.rune_hunt_by_firelight > 0 and strike_target.has_status("burn") and _mech_builds.has("burn"):
+			crit_chance += 0.01 * attacker.rune_hunt_by_firelight
 		# Pack Bond (Aguila): the eagle's eyes serve the whole party
 		# (+10% crit, scaled by the bond tier — doubled/tripled/half).
 		if attacker.is_hero and not attacker.is_companion:
@@ -2622,6 +2643,7 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 					_message("%s BREAKS!" % lg_hit.unit_name)
 					_log("!! %s BREAKS" % lg_hit.unit_name, "#c070e0")
 					await _break_impact()
+					_warrior_broke(attacker, lg_hit)
 			if not lg_marks.is_empty():
 				_log("   → Lunge from the %s guard — %s" % [
 					"Aggressive" if lunge_aggr else "Defensive",
@@ -2744,8 +2766,10 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 			if splash_bd > 0:
 				var neighbors := _adjacent_enemies(strike_target)
 				for foe in neighbors:
-					foe.take_hit(0, splash_bd)
+					var sd_res: Dictionary = foe.take_hit(0, splash_bd)
 					_stat_bd(attacker, splash_bd)
+					if bool(sd_res.get("broke", false)):
+						_warrior_broke(attacker, foe)
 					foe.float_text("+%d BD" % splash_bd, Color(0.8, 0.5, 1.0))
 				if not neighbors.is_empty():
 					_log("   → Talent: Sundering — %d BD to the %d foe%s Adjacent to %s" % [
@@ -3119,6 +3143,7 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 			await _wait(0.4)
 			await _resolve(strike_target, strike_target.abilities[0], attacker, "good", true)
 			_dmg_frame(attacker, ab.display_name)
+		_tar_lights(attacker, strike_target)  # BATCH LV — Tarred
 		if result.broke:
 			await _blow_broke(attacker, strike_target)
 		if result.died:

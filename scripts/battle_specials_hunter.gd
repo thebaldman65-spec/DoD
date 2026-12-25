@@ -155,6 +155,17 @@ func _special_deadfall(attacker: BattleUnit, ab: Ability, target: BattleUnit, gr
 		attacker.unit_name, attacker.deadfall_armed], "#c8a860")
 
 
+# BATCH LV — TAR PIT: a trap in the path, sprung by the next enemy to act (`_tar_pit_tick`). It holds a trap slot as a snare or a
+# deadfall does, so a second cast waits until it has sprung.
+func _special_tar_pit(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
+		is_perfect: bool, empowered: bool) -> void:
+	attacker.tar_pit_armed = true
+	_stamp_tar_pit_chip(attacker)
+	_sfx("click", -8.0, 0.6)
+	_message("%s lays a tar pit in the path..." % attacker.unit_name)
+	_log("%s: %s laid — the next enemy to act springs it" % [attacker.unit_name, ab.display_name], "#c8a860")
+
+
 func _special_twin_hunt(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
 		is_perfect: bool, empowered: bool) -> void:
 	# AXIS: the two bodies acting deliberately, where the rest of his

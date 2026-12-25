@@ -1105,6 +1105,9 @@ func _dot_pass(u: BattleUnit) -> void:
 				# Burn is fire damage: fire resists shrug the tick the same
 				# way nature resists shrug poison (weaknesses still count).
 				var fire_resist := float(u.resists.get("fire", 0.0))
+				# BATCH LV — a Pitchfire's Burn is not resisted; a weakness is still read.
+				if TICK_UNRESISTED.has(String(u.composition_of("burn").get("id", ""))):
+					fire_resist = minf(fire_resist, 0.0)
 				if fire_resist != 0.0:
 					dot_dmg = maxi(int(round(dot_dmg * (1.0 - fire_resist))), 0)
 					stack_tag += " (resisted)" if fire_resist > 0.0 else " (WEAK!)"
@@ -1350,6 +1353,7 @@ func _run_battle() -> void:
 		# hero dropped by a DoT, a recoil or a strike alike, which no single
 		# damage site could. Once per turn, so it pulls her forward rather
 		# than handing her the whole fight.
+		_tide_settle()  # BATCH LV — Breaking Tide's cut on the hero who just acted, before the next is chosen
 		_watchtower_check()
 		_rebuild_turn_bar()
 		var u := _next_unit()
@@ -1502,32 +1506,7 @@ func _run_battle() -> void:
 				_check_end()
 				continue
 		# Turn-start regeneration effects.
-		if u.has_status("renewal"):
-			# The tick was snapshotted at cast: 15% of the caster's max HP.
-			var ren_stat := u.get_status("renewal")
-			var ren_amt := maxi(int(ren_stat.get("tick", 15)), 1)
-			var ren_got := u.heal_amount(ren_amt, true)
-			u.float_text("+%d" % ren_got, Color(0.45, 0.9, 0.5))
-			_log("%s regenerates %d HP (Renewal)" % [u.unit_name, ren_got], "#70d878")
-			# Batch W: ticks are the caster's healing too (src stamped at
-			# cast; pre-W the "healing" line never counted ticks at all).
-			_stat_heal(String(ren_stat.get("src_name", "")), ren_got, u)
-			# On the Mend (talent, snapshotted on the status): the tick can
-			# wash one harmful effect away.
-			var mend_pct := int(ren_stat.get("mend", 0))
-			if mend_pct > 0 and randf() < 0.01 * mend_pct:
-				var mended := u.dispel_one_debuff()
-				if mended != "":
-					u.float_text("Mended: %s" % mended, Color(0.5, 0.95, 0.6))
-					_log("   → Talent: On the Mend — Renewal washes the %s off %s" % [
-						mended, u.unit_name], "#b0a8e0")
-			# Blessed Vestments (snapshotted on the status, Batch AV): the
-			# tick leaves cloth-of-light behind, exactly as her casts do.
-			var ward_pct := int(ren_stat.get("ward", 0))
-			if ward_pct > 0 and ren_got > 0:
-				var wd_c := _living_hero_with("vestments_pct")
-				if wd_c != null:
-					_vestments_ward(wd_c, u, ren_got)
+		_renewal_tick(u)
 		# Bulwark of Fortitude: the stand knits flesh every turn.
 		if u.has_status("bulwark"):
 			var bw_amt := maxi(int(round(u.max_hp * 0.10)), 1)
@@ -1784,6 +1763,7 @@ func _run_battle() -> void:
 		# stunned branch, so the stun a spring lands costs the victim the very turn
 		# it walked into the trap.
 		_deadfall_tick(u)
+		_tar_pit_tick(u)  # BATCH LV — the Tar Pit, beside them
 		if u.dead:
 			continue
 		# BATCH KZ — AND A PRIMER LAID IN THIS TURN START's OWN PASS BLASTS IN IT (`_spring_primer_blast`): a spring above makes
@@ -2374,6 +2354,8 @@ func _player_turn(u: BattleUnit) -> void:
 				"overcharge", "cons_ground", "bulwark", "dark_pact", "hysteria",
 				"instinct", "bestial", "spirit_bond", "hold_breath", "ashes",
 				"venom_coat", "deadfall", "guard_change", "interpose",
+				# BATCH LV — a Tar Pit names nobody, and Bloom takes every hero.
+				"tar_pit", "bloom",
 				"wildfire", "backdraft", "intercession",
 				# BATCH BO §5. `cinderfall` and `choking_smoke` are deliberately
 				# NOT here: both carry `aoe`, so they fall through to the aoe

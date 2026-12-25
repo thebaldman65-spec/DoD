@@ -552,9 +552,9 @@ func _s3_the_document() -> void:
 	# five — HS §4's five, every one built — and Contagion's old id is still the one no status may take.
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
-	ok(conj.keys() == ["rupture", "seize", "marrowfire", "foxglove", "reckoning"] and info.has("rupture") and info.has("seize")
+	ok(conj.keys() == ["rupture", "seize", "marrowfire", "foxglove", "reckoning", "pitchfire"] and info.has("pitchfire") and info.has("rupture") and info.has("seize")
 			and info.has("marrowfire") and info.has("foxglove") and info.has("reckoning"),
-		"§3: `CONJUNCTIONS` holds %s — the built five are Rupture, Seize, Marrowfire, Foxglove and Reckoning, and a sixth is the designer's" % [conj.keys()])
+		"§3: `CONJUNCTIONS` holds %s — the built six are Rupture, Seize, Marrowfire, Foxglove, Reckoning and (LV) Pitchfire, and a seventh is the designer's" % [conj.keys()])
 	var built: Array = []
 	# BATCH KZ — Reckoning's id is a built row now; Contagion's is the re-cut's old id, which no status may take.
 	for cid in ["contagion"]:

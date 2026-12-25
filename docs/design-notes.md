@@ -4,6 +4,26 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The first eleven designs on the shared mechanics (Batch LV) — 2026-12-24
+
+**Why Tarred doubles at the status door.** The design says *whoever lays it*, and every Burn passes `_apply_status`, so the door
+asks the target and no card needs to know about tar. A card that only lengthens a standing Burn lays none, so it is not doubled.
+
+**Why a Cleric without Old Gods answers for Ruin.** Every rule of Ruin's asks who holds Old Gods; with no such hero a stack never
+lands. The design says any core can draft the brand and it is never dead, so the Cleric who casts it stands in. Gating the card on
+the core would have been the other way, and the design rules it out.
+
+**Why Hold the Breach moves the blow where a guard does.** The Orc Shieldmaster's guard already moves a single blow before anything
+reads its target, so misses, Blocks, wards and logs all follow the new body without a second rule.
+
+**Why Breaking Tide is owed to the hero whose turn it is.** His next turn is set by the action that is still resolving; cutting the
+old value would cut nothing. It is paid the moment before the next unit is chosen, and the turn bar's preview shows it.
+
+**Why Bloom has no skill check.** The design states no Perfect, and a bar with nothing to win was taken off every card that had one.
+
+**Why the chip repeats the ingredient's own words.** The designer wants a joined chip to teach what it is made of; one writer for
+both chips means they cannot disagree.
+
 ## No access means no payoffs; payoffs labelled (the designer, on LU) — 2026-12-23
 
 **Why the door reads what a card feeds on, not what it builds.** The designer ruled that an ability which only happens to strike

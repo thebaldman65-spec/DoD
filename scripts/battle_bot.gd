@@ -219,6 +219,19 @@ func _bot_drafted_pick(u: BattleUnit) -> Array:
 			if u.has_status("tripwire") or not foes.any(func(e): return not e.is_ranged):
 				continue
 			return [ab, u]
+		# BATCH LV — the two that take no target wait until they would do something: a Bloom until a hero is hurt, and a brand
+		# goes to the hardest hitter not yet branded (Penance's reason, below).
+		if ab.special == "bloom" and not allies.any(func(h): return h.hp < h.max_hp * 0.8):
+			continue
+		if ab.special == "judgment_brand":
+			var jb_pool := foes.filter(func(e): return not e.has_status("judgment_brand"))
+			if jb_pool.is_empty():
+				continue
+			var jb_pick: BattleUnit = jb_pool[0]
+			for jb_e in jb_pool:
+				if jb_e.attack > jb_pick.attack:
+					jb_pick = jb_e
+			return [ab, jb_pick]
 		if ab.target == Ability.Target.ALLY:
 			# BATCH BP: Covering Guard is for SOMEONE ELSE, so the bot's pool is
 			# narrowed exactly as `_player_turn`'s picker is. Two sites, one

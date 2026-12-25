@@ -534,7 +534,7 @@ func _s7_the_label() -> void:
 	var fb := Array(Classes.conjunction_lines(Classes.pool_ability("Fireball")))
 	print("    Crushing Blow: %s; Fireball: %s" % [cb, fb])
 	ok(cb == [want], "§7: Crushing Blow does not read Marrowfire's recipe: %s" % [cb])
-	ok(fb == ["Conjunction: Rupture (Burn + Chilled)", want], "§7: Fireball (Burn) does not read both its recipes: %s" % [fb])
+	ok(fb == ["Conjunction: Rupture (Burn + Chilled)", want, "Conjunction: Pitchfire (Tarred + Burn)"], "§7: Fireball (Burn) does not read its three recipes (LV: Pitchfire is the third): %s" % [fb])
 	for nm in ["Called Shot", "Sever"]:
 		ok(Classes.conj_feeds(Classes.pool_ability(nm)).has("sunder"), "§7: %s, which lays a Sunder in its own cast, is not named" % nm)
 	# THE NAME, SWEPT AGAINST EVERY NAME THE GAME HOLDS (BR §1; `check_hp` §2f's populations and its reading of a near-miss, the

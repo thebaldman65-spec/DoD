@@ -583,7 +583,7 @@ func _s9_record() -> void:
 	# BATCH KY — Foxglove ships too (Contagion's re-cut), so the one still designed is Reckoning.
 	# BATCH KZ — Reckoning ships too, the fifth: none is left designed.
 	# DOCS CLEANUP — the rule moved to docs/design-rules.md; the block names the five that ship.
-	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("Five ship")
+	ok(cblk.contains("Seize (Chilled + Cripple)") and cblk.contains("Six ship")
 		and cblk.contains("Reckoning (Ruin + Stunned)"),
 		"§9: docs/design-rules.md's conjunction block does not say Seize ships and Reckoning is built")
 	var state := preload("res://battle_source.gd").get_file_as_string("res://docs/state.md")

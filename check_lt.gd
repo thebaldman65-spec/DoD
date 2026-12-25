@@ -166,7 +166,10 @@ func _s1_burn_table() -> void:
 		if Classes.conj_feeds(ab).has("burn"):
 			census.append((ab as Ability).display_name)
 	census.sort()
-	var builders := _table("burn", "builds")
+	# BATCH LV — Tar Pit builds Burn through the Hunter's later attacks on the body it tars (its row's `via`), so no cast of its
+	# own lays one: held out of this census by that field, and driven in `check_lv` §2.
+	var builders := _table("burn", "builds").filter(func(n): return n != "Tar Pit")
+	ok(String((Classes.MECHANIC_CARDS["Tar Pit"] as Dictionary).get("via", "")) != "", "§1: Tar Pit's Burn row names no `via`")
 	print("    the cards whose own cast lays Burn (check_kv §2's census): %d %s" % [census.size(), census])
 	ok(builders == census, "§1: the table's Burn builders are %s — the census's are %s" % [builders, census])
 	ok(census.size() >= 10, "§1: the census found %d Burn builders — the corpus was not read" % census.size())

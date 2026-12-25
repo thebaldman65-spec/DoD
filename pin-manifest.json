@@ -2,13 +2,13 @@
  "note": "Every literal a suite pins into a file, with the file it lives in. DERIVED by build_pin_manifest.py; ENFORCED by check_ed.gd every battery. Do not hand-edit: re-run the generator.",
  "generated_by": "build_pin_manifest.py",
  "counts": {
-  "total": 2439,
-  "source": 1552,
+  "total": 2443,
+  "source": 1556,
   "other": 458,
   "document": 429
  },
  "floor": {
-  "pins": 2439
+  "pins": 2443
  },
  "falls": [
   {
@@ -49,10 +49,10 @@
   }
  ],
  "source_residency": {
-  "code": 958,
+  "code": 960,
   "narrow": 53,
   "absent": 348,
-  "runtime": 124,
+  "runtime": 126,
   "unresolved": 8,
   "comment": 53,
   "missing-file": 5,
@@ -3471,7 +3471,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#558"
+   "g": "check_gv.gd#562"
   },
   {
    "s": "check_gv.gd",
@@ -3482,7 +3482,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#551",
+   "g": "check_gv.gd#554",
    "alt": true
   },
   {
@@ -3494,7 +3494,18 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#562"
+   "g": "check_gv.gd#566"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lv.gd",
+   "n": "\"%s\"",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_gv.gd#557"
   },
   {
    "s": "check_gv.gd",
@@ -3505,7 +3516,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#564"
+   "g": "check_gv.gd#568"
   },
   {
    "s": "check_gv.gd",
@@ -3516,7 +3527,18 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#552"
+   "g": "check_gv.gd#555"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lv.gd",
+   "n": "_fight_unbuilt(\"%s\"",
+   "p": "+",
+   "r": "runtime",
+   "k": "format",
+   "how": "read",
+   "g": "check_gv.gd#569"
   },
   {
    "s": "check_gv.gd",
@@ -3527,7 +3549,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#563"
+   "g": "check_gv.gd#567"
   },
   {
    "s": "check_gv.gd",
@@ -3538,7 +3560,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#558"
+   "g": "check_gv.gd#562"
   },
   {
    "s": "check_gv.gd",
@@ -3549,7 +3571,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#551",
+   "g": "check_gv.gd#554",
    "alt": true
   },
   {
@@ -3561,7 +3583,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#562"
+   "g": "check_gv.gd#566"
   },
   {
    "s": "check_gv.gd",
@@ -3572,7 +3594,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#552"
+   "g": "check_gv.gd#555"
   },
   {
    "s": "check_gv.gd",
@@ -3583,7 +3605,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#564"
+   "g": "check_gv.gd#568"
   },
   {
    "s": "check_gv.gd",
@@ -3594,7 +3616,7 @@
    "r": "code",
    "k": "literal",
    "how": "inline",
-   "g": "check_gv.gd#553"
+   "g": "check_gv.gd#556"
   },
   {
    "s": "check_gv.gd",
@@ -3605,7 +3627,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#552"
+   "g": "check_gv.gd#555"
   },
   {
    "s": "check_gv.gd",
@@ -3616,7 +3638,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#563"
+   "g": "check_gv.gd#567"
   },
   {
    "s": "check_gv.gd",
@@ -3627,7 +3649,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#551",
+   "g": "check_gv.gd#554",
    "alt": true
   },
   {
@@ -3639,7 +3661,7 @@
    "r": "runtime",
    "k": "format",
    "how": "read",
-   "g": "check_gv.gd#551",
+   "g": "check_gv.gd#554",
    "alt": true
   },
   {
@@ -3651,7 +3673,29 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_gv.gd#562"
+   "g": "check_gv.gd#566"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lv.gd",
+   "n": "func _s8_warrior(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_gv.gd#574"
+  },
+  {
+   "s": "check_gv.gd",
+   "fn": "_s1_every_rune_driven",
+   "h": "check_lv.gd",
+   "n": "func _s9_tide(",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_gv.gd#557"
   },
   {
    "s": "check_gw.gd",
@@ -3983,7 +4027,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#728"
+   "g": "check_hk.gd#731"
   },
   {
    "s": "check_hk.gd",
@@ -3994,7 +4038,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#727"
+   "g": "check_hk.gd#730"
   },
   {
    "s": "check_hk.gd",
@@ -4005,7 +4049,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#729"
+   "g": "check_hk.gd#732"
   },
   {
    "s": "check_hk.gd",
@@ -4016,7 +4060,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#805"
+   "g": "check_hk.gd#808"
   },
   {
    "s": "check_hk.gd",
@@ -4027,7 +4071,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#806"
+   "g": "check_hk.gd#809"
   },
   {
    "s": "check_hk.gd",
@@ -4038,7 +4082,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_hk.gd#809"
+   "g": "check_hk.gd#812"
   },
   {
    "s": "check_hk.gd",
@@ -4049,7 +4093,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#807"
+   "g": "check_hk.gd#810"
   },
   {
    "s": "check_hk.gd",
@@ -4060,7 +4104,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_hk.gd#804"
+   "g": "check_hk.gd#807"
   },
   {
    "s": "check_hl.gd",
@@ -12636,17 +12680,6 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
-   "h": "docs/design-rules.md",
-   "n": "Five ship",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "derived",
-   "g": "check_ku.gd#412"
-  },
-  {
-   "s": "check_ku.gd",
-   "fn": "_s9_record",
    "h": "docs/master.html",
    "n": "One is in the game",
    "p": "-",
@@ -12702,6 +12735,17 @@
   {
    "s": "check_ku.gd",
    "fn": "_s9_record",
+   "h": "docs/design-rules.md",
+   "n": "Six ship",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "derived",
+   "g": "check_ku.gd#412"
+  },
+  {
+   "s": "check_ku.gd",
+   "fn": "_s9_record",
    "h": "docs/master.html",
    "n": "are in the game",
    "p": "+",
@@ -12741,7 +12785,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#489"
+   "g": "check_kv.gd#494"
   },
   {
    "s": "check_kv.gd",
@@ -12752,7 +12796,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#489"
+   "g": "check_kv.gd#494"
   },
   {
    "s": "check_kv.gd",
@@ -12763,7 +12807,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#489"
+   "g": "check_kv.gd#494"
   },
   {
    "s": "check_kv.gd",
@@ -12774,7 +12818,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#513"
+   "g": "check_kv.gd#518"
   },
   {
    "s": "check_kv.gd",
@@ -12785,7 +12829,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#512"
+   "g": "check_kv.gd#517"
   },
   {
    "s": "check_kv.gd",
@@ -12796,7 +12840,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#510"
+   "g": "check_kv.gd#515"
   },
   {
    "s": "check_kv.gd",
@@ -12807,7 +12851,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_kv.gd#510"
+   "g": "check_kv.gd#515"
   },
   {
    "s": "check_kv.gd",
@@ -12818,7 +12862,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_kv.gd#514"
+   "g": "check_kv.gd#519"
   },
   {
    "s": "check_kw.gd",
@@ -13079,7 +13123,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#531"
+   "g": "check_ky.gd#532"
   },
   {
    "s": "check_ky.gd",
@@ -13090,7 +13134,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#527"
+   "g": "check_ky.gd#528"
   },
   {
    "s": "check_ky.gd",
@@ -13101,7 +13145,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#530"
+   "g": "check_ky.gd#531"
   },
   {
    "s": "check_ky.gd",
@@ -13112,7 +13156,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#526"
+   "g": "check_ky.gd#527"
   },
   {
    "s": "check_ky.gd",
@@ -13123,7 +13167,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#524"
+   "g": "check_ky.gd#525"
   },
   {
    "s": "check_ky.gd",
@@ -13134,7 +13178,7 @@
    "r": "code",
    "k": "literal",
    "how": "derived",
-   "g": "check_ky.gd#532"
+   "g": "check_ky.gd#533"
   },
   {
    "s": "check_ky.gd",
@@ -13145,7 +13189,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_ky.gd#524"
+   "g": "check_ky.gd#525"
   },
   {
    "s": "check_kz.gd",
@@ -13384,17 +13428,6 @@
   {
    "s": "check_kz.gd",
    "fn": "_s8_record",
-   "h": "docs/master.html",
-   "n": "Five are in the game",
-   "p": "+",
-   "r": "code",
-   "k": "literal",
-   "how": "read",
-   "g": "check_kz.gd#545"
-  },
-  {
-   "s": "check_kz.gd",
-   "fn": "_s8_record",
    "h": "docs/state.md",
    "n": "Reckoning (Ruin+Stunned: primes the Ruin",
    "p": "+",
@@ -13402,6 +13435,17 @@
    "k": "literal",
    "how": "derived",
    "g": "check_kz.gd#556"
+  },
+  {
+   "s": "check_kz.gd",
+   "fn": "_s8_record",
+   "h": "docs/master.html",
+   "n": "Six are in the game",
+   "p": "+",
+   "r": "code",
+   "k": "literal",
+   "how": "read",
+   "g": "check_kz.gd#545"
   },
   {
    "s": "check_la.gd",
@@ -13758,7 +13802,7 @@
    "r": "missing-file",
    "k": "non-literal",
    "how": "read",
-   "g": "check_lp.gd#492",
+   "g": "check_lp.gd#497",
    "expr": "d"
   },
   {
@@ -13891,7 +13935,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lt.gd#373"
+   "g": "check_lt.gd#374"
   },
   {
    "s": "check_lt.gd",
@@ -13902,7 +13946,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lt.gd#409"
+   "g": "check_lt.gd#410"
   },
   {
    "s": "check_lu.gd",
@@ -13913,7 +13957,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#630"
+   "g": "check_lu.gd#633"
   },
   {
    "s": "check_lu.gd",
@@ -13924,7 +13968,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#629"
+   "g": "check_lu.gd#632"
   },
   {
    "s": "check_lu.gd",
@@ -13935,7 +13979,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#631"
+   "g": "check_lu.gd#634"
   },
   {
    "s": "check_lu.gd",
@@ -13946,7 +13990,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#633"
+   "g": "check_lu.gd#636"
   },
   {
    "s": "check_lu.gd",
@@ -13957,7 +14001,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#634"
+   "g": "check_lu.gd#637"
   },
   {
    "s": "check_lu.gd",
@@ -13968,7 +14012,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#634"
+   "g": "check_lu.gd#637"
   },
   {
    "s": "check_lu.gd",
@@ -13979,7 +14023,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#633"
+   "g": "check_lu.gd#636"
   },
   {
    "s": "check_lu.gd",
@@ -13990,7 +14034,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#633"
+   "g": "check_lu.gd#636"
   },
   {
    "s": "check_lu.gd",
@@ -14001,7 +14045,7 @@
    "r": "code",
    "k": "literal",
    "how": "read",
-   "g": "check_lu.gd#629"
+   "g": "check_lu.gd#632"
   },
   {
    "s": "check_party_picks.gd",
@@ -25076,7 +25120,7 @@
    "k": "literal",
    "how": "read",
    "g": "test_batch_bs.gd#505",
-   "part": "battle_strike.gd"
+   "part": "battle_statuses.gd"
   },
   {
    "s": "test_batch_bs.gd",

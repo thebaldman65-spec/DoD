@@ -772,6 +772,14 @@ const CATALOGUE_FIGURES := [
 	["Hunter's Mark", "15% more", "15%", "Battle.PARTY_MARK_PCT"],
 	# BATCH JQ — the two cards of the party's answers: Forsake's turns, and Read the Tell's blow and its figure a turn.
 	["Forsake", "3 turns", "3", "Battle.FORSAKE_TURNS"],
+	# BATCH LV — the three class cards of the first content batch.
+	["Tar Pit", "Tarred for 5 turns", "5", "Battle.TARRED_TURNS"],
+	["Tar Pit", "lay 1 turn", "1", "Battle.TARRED_BURN_TURNS"],
+	["Brand of Judgment", "for 3 turns", "3", "Battle.JUDGMENT_BRAND_TURNS"],
+	["Brand of Judgment", "takes 2 stacks", "2", "Battle.JUDGMENT_BRAND_RUIN"],
+	["Brand of Judgment", "brand to 3 turns", "3", "Battle.JUDGMENT_BRAND_TURNS"],
+	["Bloom", "left, 50% more", "50%", "Battle.BLOOM_BONUS*100"],
+	["Bloom", "heals 10% of", "10%", "Battle.BLOOM_FLAT_PCT*100"],
 	["Read the Tell", "30% of", "30%", "ab.damage"],
 	["Read the Tell", "34.5%)", "34.5%", "ab.damage * Ability.GRADE_DMG_MULT[\"perfect\"]"],
 	["Read the Tell", "15 Break", "15", "ab.pressure"],

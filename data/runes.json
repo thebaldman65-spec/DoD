@@ -1170,5 +1170,41 @@
 		"price": 150,
 		"desc": "+{=@payload.stat.rune_pale_prey}% crit chance against an enemy suffering Blood Loss.",
 		"payload": {"stat": {"rune_pale_prey": 20}}
+	},
+	"hunt_by_firelight": {
+		"name": "Hunt by Firelight", "scope": "class:hunter",
+		"price": 150,
+		"desc": "+{=@payload.stat.rune_hunt_by_firelight}% crit chance against Burning enemies, whoever lit the Burn.",
+		"payload": {"stat": {"rune_hunt_by_firelight": 15}}
+	},
+	"overflowing_grace": {
+		"name": "Overflowing Grace", "scope": "class:cleric",
+		"price": 150,
+		"desc": "Renewal healing beyond a hero's full health becomes a ward on that hero, up to {=@payload.stat.rune_overflowing_grace}% of that hero's maximum health. It lasts {=Battle.OVERFLOWING_GRACE_TURNS} turns or until broken.",
+		"payload": {"stat": {"rune_overflowing_grace": 20}}
+	},
+	"sanctified_ward": {
+		"name": "Sanctified Ward", "scope": "class:cleric",
+		"price": 150,
+		"desc": "When an enemy's attack breaks a ward on any hero, that enemy takes holy damage equal to {=@payload.stat.rune_sanctified_ward}% of the ward's full value.",
+		"payload": {"stat": {"rune_sanctified_ward": 50}}
+	},
+	"blood_for_rage": {
+		"name": "Blood for Rage", "scope": "class:warrior",
+		"price": 150,
+		"desc": "When the Warrior Breaks an enemy, he gains {=@payload.stat.rune_blood_for_rage} Rage.",
+		"payload": {"stat": {"rune_blood_for_rage": 25}}
+	},
+	"hold_the_breach": {
+		"name": "Hold the Breach", "scope": "class:warrior",
+		"price": 150,
+		"desc": "When the Warrior Breaks an enemy, every single-target enemy attack aimed at another hero is redirected to him until his next turn.",
+		"payload": {"stat": {"rune_hold_the_breach": 1}}
+	},
+	"breaking_tide": {
+		"name": "Breaking Tide", "scope": "party",
+		"price": 150,
+		"desc": "Whenever an enemy is Broken, every hero's next turn comes {=@payload.stat.rune_breaking_tide}% sooner.",
+		"payload": {"stat": {"rune_breaking_tide": 25}}
 	}
 }

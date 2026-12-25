@@ -440,7 +440,8 @@ func _s1_the_predicate() -> void:
 	ok(_gated.size() == 40, "§1: %d gated runes — the table holds 40 (GV's 35, HC's Layered Aegis and HE's seven less Long Poison, the Slaughterhouse and Long Fuse)" % _gated.size())
 	# **BATCH JG §3 — 42 AND 38: COMMUNION.** Worn by the crest, so it sits out for no hero's engine: 17 + 1 + 15 + 5.
 	# **BATCH KB — 40: COMMON FOE AND POUNCE**, ordinary since KB and reading no engine: 17 + 1 + 15 + 2 + 5.
-	ok(_ungated.size() == 45, "§1: %d ungated live ordinary runes — 45 since LT (HE's 17, Long Poison, HF's fifteen, KB's two, the crest's five, LP's four that feed on Bleed and Long Fuse)" % _ungated.size())
+	# **BATCH LV — 51**: LV's five class runes and Breaking Tide, none of which reads an engine.
+	ok(_ungated.size() == 51, "§1: %d ungated live ordinary runes — 51 since LV (HE's 17, Long Poison, HF's fifteen, KB's two, the crest's six, LP's four that feed on Bleed, Long Fuse and LV's five)" % _ungated.size())
 	# THE GATED FORTY-THREE: out without the engine, in with it. Both arms.
 	var out_without := 0
 	var in_with := 0

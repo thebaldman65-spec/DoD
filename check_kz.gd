@@ -190,7 +190,8 @@ func _s1_data() -> void:
 	var conj: Dictionary = consts.get("CONJUNCTIONS", {})
 	var info: Dictionary = consts.get("STATUS_INFO", {})
 	print("    the table: %s" % [conj])
-	ok(conj.keys() == THE_FIVE, "§1: the table is not HS §4's five, Reckoning last: %s" % [conj.keys()])
+	# BATCH LV — Pitchfire is the sixth row, after Reckoning: the five are still first to fifth, in that order.
+	ok(conj.keys().slice(0, 5) == THE_FIVE, "§1: the table is not HS §4's five first, Reckoning fifth: %s" % [conj.keys()])
 	var rk: Array = conj.get("reckoning", [])
 	ok(rk.size() == 2 and rk.has("ruin") and rk.has("stunned"), "§1: Reckoning is not Ruin and Stunned: %s" % [rk])
 	var row: Array = info.get("reckoning", [])
@@ -232,8 +233,8 @@ func _s1_data() -> void:
 	ok(Glossary.entry("status_reckoning").size() > 0 and String(Glossary.entry("status_reckoning").get("term", "")) == "Reckoning",
 		"§1: the glossary has no Reckoning at the id its chip reads")
 	var cj := String(Glossary.entry("conjunctions").get("long", ""))
-	ok(cj.contains("FIVE ARE KNOWN SO FAR") and cj.contains("Reckoning, Ruin and Stunned"),
-		"§1: the conjunctions entry does not name five, Reckoning among them")
+	ok(cj.contains("SIX ARE KNOWN SO FAR") and cj.contains("Reckoning, Ruin and Stunned"),
+		"§1: the conjunctions entry does not name six, Reckoning among them")
 	ok(not info.has(RETIRED_ID) and not conj.has(RETIRED_ID),
 		"§1: Contagion's old id carries a row — its re-cut is built as Foxglove, so that is the re-cut built twice")
 
@@ -749,14 +750,14 @@ func _flat(t: String) -> String:
 func _s8_record() -> void:
 	print("\n§8 — the documents say Reckoning is built")
 	var master := _flat(preload("res://battle_source.gd").get_file_as_string("res://docs/master.html"))
-	ok(master.contains("<tr><td>Reckoning</td>") and master.contains("Five are in the game"),
-		"§8: master.html has no Reckoning row, or its conjunction block does not say five are in the game")
+	ok(master.contains("<tr><td>Reckoning</td>") and master.contains("Six are in the game"),
+		"§8: master.html has no Reckoning row, or its conjunction block does not say six are in the game (LV: Pitchfire is the sixth)")
 	var rules := preload("res://battle_source.gd").get_file_as_string("res://docs/design-rules.md")
 	var c_at := rules.find("### Conjunctions: two afflictions on one body make a third [")
 	var cblk := _flat(rules.substr(c_at, rules.find("\n### ", c_at + 10) - c_at)) if c_at >= 0 else ""
 	var f_at := rules.find("### What a conjunction does as it forms goes through the status door [")
 	var fblk := _flat(rules.substr(f_at, rules.find("\n### ", f_at + 10) - f_at)) if f_at >= 0 else ""
-	ok(cblk.contains("Five ship") and cblk.contains("Reckoning (Ruin + Stunned)"),
+	ok(cblk.contains("Six ship") and cblk.contains("Reckoning (Ruin + Stunned)"),
 		"§8: docs/design-rules.md's conjunction block does not say Reckoning is built, or still carries the marker")
 	ok(fblk.contains("A Reckoning's primer is the Ruin's own") and fblk.contains("A trap's Reckoning blasts as it springs"),
 		"§8: docs/design-rules.md's conjunction block does not say a Reckoning's primer is sourceless, or that a trap's Reckoning blasts as it springs")

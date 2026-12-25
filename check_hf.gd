@@ -388,7 +388,7 @@ func _s0_the_data() -> void:
 		ok(Runes.reads_companion(String(id2)) == (String(id2) == "tusk_and_bristle"),
 			"§0: %s %s a `COMPANION_READ` row" % [id2, "is" if Runes.reads_companion(String(id2)) else "is not"])
 	# THE CANCELLING PAIR (HF §5), one row.
-	ok(Runes.CANCELLED_BY == {"burning_ground": "vow_of_silence"},
+	ok(Runes.CANCELLED_BY == {"burning_ground": "vow_of_silence", "sanctified_ward": "vow_of_silence"},  # LV: the second, HF §5's rule
 		"§0: the cancelling pairs are %s — HF §5 names one" % str(Runes.CANCELLED_BY))
 	# LONG POISON, UN-GATED (HF §6): no row, and its read site asks no engine.
 	ok(Runes.engine_read("long_poison") == "" and not Runes.ENGINE_READ.has("long_poison"),

@@ -642,6 +642,52 @@ func _special_forsake(attacker: BattleUnit, ab: Ability, target: BattleUnit, gra
 			attacker.unit_name, ab.display_name, target.unit_name, _laid_words(target, fk_turns)], "#a89cc8")
 
 
+# BATCH LV — BRAND OF JUDGMENT: the mark is the whole payload; what it does is `_brand_judges`, as the branded enemy's attack
+# ends. The Cleric who lays it answers for the Ruin when no Old Gods holder stands (`_living_occultist`), so any core's does.
+func _special_judgment_brand(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
+		is_perfect: bool, empowered: bool) -> void:
+	if target != null and not target.dead:
+		attacker.ruin_keeper = true
+		_apply_status(target, "judgment_brand", JUDGMENT_BRAND_TURNS, 0, 0, attacker)
+		_sfx("crit", -8.0, 0.9)
+		_message("%s brands %s!" % [attacker.unit_name, target.unit_name])
+		_log("%s: %s — each attack %s makes on a hero lays %d Ruin on it (%s)" % [attacker.unit_name, ab.display_name,
+			target.unit_name, JUDGMENT_BRAND_RUIN, _laid_words(target, JUDGMENT_BRAND_TURNS)], "#e8c860")
+
+
+# BATCH LV — BLOOM: EVERY HERO's RENEWAL ENDS AND PAYS WHAT IT HAD LEFT AT ONCE, AND HALF AGAIN — its tick times its turns (a
+# Renewal of N turns ticks N times). The tick carries its caster's Mercy already, so it is not scaled twice; a hero with none
+# is healed off the Cleric's own maximum, which is. Hymn of Hope's riders, in its order. Only a Renewal's harvest feeds
+# Overflowing Grace.
+func _special_bloom(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
+		is_perfect: bool, empowered: bool) -> void:
+	_sfx("heal", -4.0, 1.0)
+	_message("%s calls the Bloom!" % attacker.unit_name)
+	_log("%s: %s" % [attacker.unit_name, ab.display_name], "#70d878")
+	for h in heroes.filter(func(he): return not he.dead and not he.is_companion):
+		var ren: Dictionary = h.get_status("renewal")
+		var had := not ren.is_empty()
+		var left := maxi(int(ren.get("turns", 0)), 1)
+		var amt := attacker.max_hp * BLOOM_FLAT_PCT * _healing_done_mult(attacker)
+		if had:
+			amt = maxi(int(ren.get("tick", 15)), 1) * left * (1.0 + BLOOM_BONUS)
+			h.remove_status("renewal")
+		var crit := _heal_crit_mult(attacker)
+		h.last_overheal = 0
+		var got: int = h.heal_amount(maxi(int(round(amt * crit)), 1), h != attacker)
+		h.float_text("+%d%s" % [got, "!" if crit > 1.0 else ""], Color(0.45, 0.9, 0.5), crit > 1.0)
+		_stat_heal(attacker, got, h)
+		if had:
+			_overflowing_grace(h)
+		_bank_overheal(attacker, h)
+		_overflow_spill(attacker, h)
+		_vestments_ward(attacker, h, got)
+		if crit > 1.0:
+			_radiant_cascade(attacker, got, h)
+		_log("   → %s heals %d — %s" % [h.unit_name, got,
+			"its Renewal's last %s, and half again" % BattleUnit.turns_words(left) if had else "it held no Renewal"], "#70d878")
+
+
 # ========== BATCH CE: TRANCHE 3, THE CLERIC NINE ==========
 func _special_divine_presence(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,
 		is_perfect: bool, empowered: bool) -> void:

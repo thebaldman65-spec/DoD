@@ -159,8 +159,9 @@ func _s1_lines() -> void:
 	# THE SHAPES, by name: a Chill reads Rupture's and Seize's, a Burn Rupture's and (since KX) Marrowfire's, a Cripple Seize's.
 	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Frostbolt"))) == ["Conjunction: Rupture (Burn + Chilled)", "Conjunction: Seize (Chilled + Cripple)"],
 		"§1: Frostbolt (Chilled) does not read both recipes: %s" % [Classes.conjunction_lines(Classes.pool_ability("Frostbolt"))])
-	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Fireball"))) == ["Conjunction: Rupture (Burn + Chilled)", "Conjunction: Marrowfire (Sunder + Burn)"],
-		"§1: Fireball (Burn) does not read Rupture's recipe and Marrowfire's: %s" % [Classes.conjunction_lines(Classes.pool_ability("Fireball"))])
+	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Fireball"))) == ["Conjunction: Rupture (Burn + Chilled)", "Conjunction: Marrowfire (Sunder + Burn)",
+			"Conjunction: Pitchfire (Tarred + Burn)"],  # LV — the sixth
+		"§1: Fireball (Burn) does not read Rupture's recipe, Marrowfire's and Pitchfire's: %s" % [Classes.conjunction_lines(Classes.pool_ability("Fireball"))])
 	ok(Array(Classes.conjunction_lines(Classes.pool_ability("Bola"))) == ["Conjunction: Seize (Chilled + Cripple)"],
 		"§1: Bola (Cripple) does not read Seize's recipe: %s" % [Classes.conjunction_lines(Classes.pool_ability("Bola"))])
 	ok(Classes.conjunction_lines(Classes.pool_ability("Ironclad")).is_empty(), "§1: Ironclad, feeding nothing, carries a label")
@@ -434,6 +435,7 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 	_seat_old_gods(s, caster, not hold_gods)
 	for dh in s.get("heroes"):
 		(dh as BattleUnit).deadfall_armed = 0
+		(dh as BattleUnit).tar_pit_armed = false
 		(dh as BattleUnit).deadfall_dormant = 0
 	for e in s.get("enemies"):
 		(e as BattleUnit).max_hp = 999999
@@ -502,6 +504,12 @@ func _cast(s: Node, caster: BattleUnit, ab: Ability, guard: String, grade: Strin
 			s._suffering_tick(sl)
 	if caster.deadfall_armed > 0 and not (foes[0] as BattleUnit).dead:
 		s._deadfall_tick(foes[0])
+	# BATCH LV — a Tar Pit springs on the first foe to stir, and a branded foe's own attack lays its Ruin: each is a write the cast
+	# leaves to come, as the anointing's is.
+	if caster.tar_pit_armed and not (foes[0] as BattleUnit).dead:
+		s._tar_pit_tick(foes[0])
+	if (foes[0] as BattleUnit).has_status("judgment_brand") and not (foes[0] as BattleUnit).dead:
+		await _strike_back(s, [foes[0]], caster)
 	if ab != null and not (foes[0] as BattleUnit).dead:
 		for bh in s.get("heroes"):
 			var bu: BattleUnit = bh
