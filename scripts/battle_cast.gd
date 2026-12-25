@@ -109,10 +109,11 @@ func _resolve_target(ctx: ResolveCtx) -> bool:
 			target = kj_guard
 	# BATCH LV — HOLD THE BREACH: a single-target attack an enemy aims at another hero lands on the Warrior who holds it, at the
 	# guard's own door and by its rule (the blow is moved before anything reads its target, and the log says so). An area, a
-	# scatter, a counter and a move that deals no damage are not moved, and a blow at a companion is not aimed at a hero.
+	# scatter, a counter and a move that deals no damage are not moved, and a blow at a companion is not aimed at a hero. Raising a
+	# wind-up strikes nobody, so it keeps the hero it was raised at (KJ); its blow, a turn later, is moved if he still holds.
 	if target != null and not attacker.is_hero and not is_counter and target.is_hero and not target.is_companion \
 			and not target.dead and not ab.aoe and ab.random_hits == 0 and not ab.choose_two and not ab.choose_three \
-			and ab.damage > 0:
+			and ab.damage > 0 and ab.special != "windup":
 		var breach := _breach_holder()
 		if breach != null and breach != target:
 			_log("   → Hold the Breach: %s takes the blow meant for %s" % [breach.unit_name, target.unit_name], "#9cb8e0")

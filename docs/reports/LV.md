@@ -78,12 +78,15 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
 
 ## VERIFICATION
 
-- **A new gate, `check_lv`** (177 checks, twelve sections): the tables; each ability cast; each rune worn, bare, and with nobody
+- **A new gate, `check_lv`** (178 checks, twelve sections): the tables; each ability cast; each rune worn, bare, and with nobody
   here building what it feeds on; the brand's Ruin counted over single, area and missed attacks; Break's three payoffs; Pitchfire's tick against
   resistance and weakness; and every ingredient's line in all six conjunctions.
 - **Controls**: ten rules broken at once in a scratch copy, one a piece. The gate read 26 failures, at least one in every section
   from §2 to §11 (the doubling, the crit, the counter's Ruin, the cap, Bloom's half, a ward broken by no attack, the
   redirect, the cut wait, the resisted Pitchfire, the chip's words).
+- **A reread of the code found one slip of LV's own**: a wind-up (Skullsplitter, Siege Stone) raised at another hero while the
+  Warrior held the breach was aimed at him for good, and struck him a turn later whether or not he still held. A raised wind-up now keeps its
+  target, and its blow is moved only if he holds when it lands (`check_lv` §8, red on the code before).
 - **Two reconnaissance runs, three lanes**: the quick tier (87 targets), then the 169 targets the quick tier leaves out or the first
   run reddened. 38 targets red in all. Every one was a pinned count, a list of names or a census of the source that the new content
   moves, none a fault in the game. Each was repaired and re-read green by name.
@@ -91,6 +94,8 @@ Warrior Retaliation cards or runes; a fourth Hunter Crit card; a second Multi-hi
   as the roll does; `check_hk` §1h holds the runes that wait on a mechanic before it asks for the engine's own rows; `check_lt` §1
   reads Tar Pit's Burn off its `via`, since it comes from the Hunter's later attacks; `check_ky` §3 reads the chip's longer line.
 - **Baselines moved** by the new content alone (loops that walk the cards, runes and statuses), each with a note: 29 rows and the new one.
+- **The quick tier on the committed tree**: 88 targets, one red (`check_iu` §2, a census row quoting `check_ht`'s old sentence about five
+  conjunctions), repaired and re-read green.
 - @@FULL@@
 
 

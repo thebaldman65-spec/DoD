@@ -443,6 +443,12 @@ func _s8_warrior() -> void:
 	wr.hp = wr.max_hp
 	await s._resolve(f2, f2.abilities[0], mg, "good")
 	ok(mg.hp == mg.max_hp and wr.hp < wr.max_hp, "§8: a single blow at the Mage did not land on the Warrior")
+	# Raising a wind-up strikes nobody: it keeps the hero it was raised at, and the guard is asked as the blow lands.
+	var heavy: Ability = Ability.make({"display_name": "LV Heavy", "damage": 40})
+	heavy.special = "windup"
+	await s._resolve(f2, heavy, mg, "good")
+	ok(f2.intent.get("target") == mg, "§8: a wind-up raised at the Mage was moved to the Warrior before it struck")
+	f2.remove_status("charging")
 	var sweep: Ability = f2.abilities[0]
 	sweep.aoe = true
 	await s._resolve(f2, sweep, mg, "good")
