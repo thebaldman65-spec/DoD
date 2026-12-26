@@ -54,7 +54,8 @@ runes*) at its starting value, record it in the tables, and make every count of 
   code assumed no number anywhere: two comments were all that said six.
 - **One ceiling raised**: `check_gw`, sites that hand-set a subject, 96 → 97, for the arm that reads the counter with the core taken out.
 - **Baselines moved** by the new content alone, each with a note: 15 rows and the new one.
-- @@FULL@@
+- **The full run, three lanes, on `c45760f`** (16:55–17:26): 238 targets, 76,762 checks, no failure. `check_de`: 974 checks, no failure, no
+  notice. This line is the only thing written since; the gates that read the reports were re-read by name.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
