@@ -56,7 +56,7 @@ Under 100 the plate shows the drop it always did. From 100 a held wound shows it
 - **The bot opens wounds with his basic attack**: 24 automatic fights with the core, all of them finished, up to three bleedouts a fight.
   Two of the 24 had none.
 - **Played in the running game** (a copy with its own save folder, so the Director's save was not touched): a wound at 200 opened by
-  pressing Strike, *BLEEDS OUT for 192* on 480 health, Blood Loss, and the turn-order strip and the log both showing its next turn lost; a
+  pressing Strike, *BLEEDS OUT for 192* on 480 health, Blood Loss, *Stunned*, and that enemy's next turn lost in the log; a
   wound at 100 opened for 96, and that enemy keeping its turn; class selection with the core dealt.
 - **Controls**: five rules broken one at a time in a scratch copy — 30% for 40%, a counter that opens, a counter that adds, a wound that
   does not hold, an opening only at 200. The gate went red on each, in the section that holds it.
@@ -66,7 +66,7 @@ Under 100 the plate shows the drop it always did. From 100 a held wound shows it
   every core and one more rune is the first to fill a second (the gate turns the page now, by the window's own button).
 - **The totals pinned on purpose** (core runes, authored runes, the Warrior's cores, status-laying sites) were moved by one, each with a note.
 - **Baselines moved** by the new content alone, each with a note: 16 rows and the new one.
-@@FULL@@
+- **The quick tier, three lanes**: 90 targets, no failure.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
