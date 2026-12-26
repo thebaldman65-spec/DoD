@@ -4618,9 +4618,10 @@ func _mender_lays(cleric: BattleUnit, hero: BattleUnit) -> void:
 	var had := hero.get_status("renewal")
 	if not had.is_empty():
 		var left := maxi(int(had.get("tick", 15)), 1) * int(had.turns)
-		if int(had.turns) < 0 or left > tick * turns:
-			_log("   → Rune of the Mender (core): %s's Renewal has more left to heal (%s to %d) and stays" % [hero.unit_name,
-				"the battle's" if int(had.turns) < 0 else str(left), tick * turns], "#70d878")
+		var whole := tick * turns
+		if int(had.turns) < 0 or left > whole:
+			var words := "the battle's" if int(had.turns) < 0 else str(left)
+			_log("   → Rune of the Mender (core): %s's Renewal has more left to heal (%s to %d) and stays" % [hero.unit_name, words, whole], "#70d878")
 			return
 	_apply_status(hero, "renewal", Classes.MENDER_RENEWAL_TURNS, 0, tick, cleric)
 	hero.update_status("renewal", "R+", "Renewal: restores %d HP at the start\nof each turn (%d%% of the caster's\nmax health)." % [

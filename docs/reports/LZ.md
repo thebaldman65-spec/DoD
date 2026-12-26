@@ -67,7 +67,11 @@ with the core dealt.
 - **Baselines moved** by the new content alone, each with a note: 14 rows and the new one.
 - **The quick tier, three lanes**: 91 targets, one red: `check_hx`, because the rules named this report before it was written. Re-read green
   with it in, among 30 gates run by name.
-- **The full run, three lanes**: THE-FULL-LINE
+- **The first full run, three lanes, on `50a8859`**: 240 targets, two red, neither a fault in the game; both repaired and re-read green by name.
+  `check_km` read a turn count in one of this batch's log lines, which states healing, not turns (the line was re-cut, its words unchanged).
+  `check_gj` walks a seeded road, re-rolled by one more core in the pool; it met an event whose choice opens a fight and pressed
+  *Continue* on the page the fight had replaced (the guard `check_hk` and `check_fh` already carry, put in it and in `check_gp`).
+- **The second full run, three lanes**: THE-FULL-LINE
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
