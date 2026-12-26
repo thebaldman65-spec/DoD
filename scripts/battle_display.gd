@@ -1470,15 +1470,24 @@ func _resolve_words() -> String:
 
 # ART PREVIEW — THE EFFECT PLAYER: plays `VFX_EFFECTS[vfx_name]` on the field from `from` to `to` (the field's coordinates)
 # and returns at once; the beats run on the field's own tweens and timers and every sprite frees itself. A beat whose strip
-# is missing is skipped. It reads and writes nothing of the fight.
-func _vfx_play(vfx_name: String, from: Vector2, to: Vector2) -> void:
+# is missing is skipped. It reads and writes nothing of the fight. A `caster` whose class has a cast point (`VFX_CAST_POINT`, the
+# Mage's staff) carries the flash there as he lunges, and the projectile leaves from where the point is by then.
+func _vfx_play(vfx_name: String, from: Vector2, to: Vector2, caster: BattleUnit = null) -> void:
 	if not VFX_EFFECTS.has(vfx_name):
 		return
 	var fx: Dictionary = VFX_EFFECTS[vfx_name]
 	var dir := (to - from).normalized() if to != from else Vector2.RIGHT
+	var carried := caster != null and not caster.is_companion and VFX_CAST_POINT.has(caster.hero_key)
+	var point := Vector2.ZERO
+	if carried:
+		point = VFX_CAST_POINT[caster.hero_key]
+		if dir.x < 0.0:
+			point.x = -point.x
 	var cast := _vfx_sprite(fx.get("cast", []), false)
 	if cast != null:
-		cast.position = from + dir * VFX_CAST_REACH
+		if carried:
+			cast.reparent(caster, false)
+		cast.position = point if carried else from + dir * VFX_CAST_REACH
 		cast.flip_h = dir.x < 0.0
 	var proj_beat: Array = fx.get("projectile", [])
 	var impact_beat: Array = fx.get("impact", [])
@@ -1490,8 +1499,8 @@ func _vfx_play(vfx_name: String, from: Vector2, to: Vector2) -> void:
 		if proj == null:
 			_vfx_impact(impact_beat, to)
 			return
-		proj.position = from + dir * VFX_CAST_REACH
-		proj.rotation = dir.angle()
+		proj.position = caster.position + point if carried and is_instance_valid(caster) else from + dir * VFX_CAST_REACH
+		proj.rotation = (to - proj.position).angle() if carried else dir.angle()
 		var tw := create_tween()
 		tw.tween_property(proj, "position", to, flight)
 		tw.tween_callback(func() -> void:

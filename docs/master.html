@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune)</b></p>
+<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1558,16 +1558,13 @@ the kit lists below are the values at the class/spec base Attack, before node sc
 <b>Ability shields and healing scale off the CASTER's max health</b> (Nexus Ward 25%, Divine Shield 35%, Greater Heal 40%, Heal 20%,
 Renewal 15%/turn, Hymn of Hope reads each target's own health) — a beefier healer heals
 harder.</p>
-<p>All four classes are drafted every run (one of each). Sprites currently share the Soldier
-sheet, distinguished by slot tints (white / blue / gold / green); distinct art is arriving
-spec by spec. <b>Own art in-game so far</b> (specs listed in battle.gd's SPEC_ART table,
-always shown untinted in original colors): the <b>Pyromancer</b> — a hooded torch-bearer at
-the OFFICIAL template size (236px frames, 1:1 scale; static east-facing pose until his
-animations exist) — and the <b>Berserker</b> — a fur-cloaked axeman with idle / walk /
-attack animations and a bust portrait (kept in the repo; no screen draws it), at the legacy 124px @1.25× size until re-generated
-at the template (his hurt, death, and extra attack clips are also pending; the game falls
-back gracefully meanwhile). The Pyromancer's density is the template standard for all
-character art (see §12).</p>
+<p>All four classes are drafted every run (one of each). <b>In a fight every hero wears
+his class's own sprite, whatever core rune he holds</b> (battle.gd's CLASS_ART table), in its own colours and with no
+slot tint: the <b>Warrior</b> in plate with a red-crested helm and shield, the <b>Mage</b> hooded in dark blue with a
+staff, the <b>Cleric</b> in a gold-trimmed tabard with a mace, the <b>Hunter</b> in a forest-green cloak with a bow. Each has idle,
+attack, hurt and death animations; the Cleric's attack is a gold holy cast. Portraits and the draft screen
+still use the shared Soldier sheet, in the slot tints (white / blue / gold / green). The older Berserker and
+Pyromancer sheets, and the Berserker's bust portrait, are kept in the repo and no screen draws them.</p>
 <table border="1" cellpadding="4">
 <p><b>The class carries the hero's one stat block</b>, whatever cores he holds; Block and parry
 belong to the core that grants them (Heavy Plating, Seasoned Fighter). A hero is named <b>"Class &middot; Core"</b>
@@ -3736,8 +3733,8 @@ pixel is the same size; a button's words stand clear of its end ornaments, and a
 fight's &#9776; and the log's toggle) wears the plain box instead. A status chip's 16-pixel icon is drawn at 1 screen
 pixel a pixel, the whole multiple that fits its chip.</li>
 <li><b>Layout:</b> the camera shows the whole battle scene at 1:1 (legacy sprites scaled up
-to compensate — Soldier heroes ×3.2, Chief ×3.9, zone bosses ×4.4, the end boss ×4.6, Berserker ×1.25; the
-Pyromancer's template-size art runs at true 1:1). The battlefield art (each zone's own)
+to compensate — Chief ×3.9, zone bosses ×4.4, the end boss ×4.6; the heroes' 96×96 class sprites are drawn at exactly
+2 px a pixel). The battlefield art (each zone's own)
 is zoomed out as far as the screen allows — the smallest scale that still fills the
 1536×864 view (+ shake margin), stretched where it must; any smaller would show void at the edges. Pixel-art
 backgrounds authored at 960×540 are drawn at exactly 2 px a pixel. Burger menu (☰)
@@ -3885,8 +3882,7 @@ what it carries, so a body carrying none is not offered. A pick that produces le
 offered &mdash; Hunt on a clean enemy strikes for its floor and its Break damage.</li>
 <li><b>Skill check controls: Spacebar or Left Click.</b></li>
 <li><b>Feedback:</b> floating damage text (crit pop-ups), hit flash + knockback, screen shake,
-attack movement (units with real locomotion art — the Berserker — <b>walk</b> to melee range
-and back with their walk animation, facing their direction of travel; everyone else does the
+attack movement (every unit does the
 short lunge), Break hitstop + fracture flash + camera punch, per-event SFX (bow users —
 the Hunter and Orc Archers — get dedicated attack, impact and blocked sounds; the rest is
 placeholder procedural audio), and hover highlighting (outline shader + lit nameplate)
@@ -4233,17 +4229,16 @@ flowing. The battle scene also runs standalone
 (<code>godot res://scenes/battle.tscn</code>) with a default roster and no run state.</li>
 <li><b>Sprites:</b> horizontal frame strips named Name_Idle/Walk/Attack01–03/Hurt/Death.png
 (square frames; the stock sheets are 100×100, but units accept any frame size via the
-frame_size config — the Berserker sheet is 124×124, the Pyromancer 236×236). Partial sheets
+frame_size config — the class sprites are 96×96). Partial sheets
 are fine: missing Attack02/03 replay Attack01, missing Hurt/Death hold the idle frame, and a
-single-frame Idle (the Pyromancer today) simply stands. Dedicated portraits are
+single-frame Idle simply stands. Dedicated portraits are
 Name_Portrait.png, kept for a screen that shows a portrait at size; the nameplate, the initiative bar and the map
 card show every hero the close-up of his class sheet's figure. New assets arrive
 in "imported files/" (animated GIFs get converted to strips; 8-direction rotation GIFs — the
 east-facing frame is extracted).</li>
-<li><b>Resolution template:</b> all character art matches the Pyromancer — a standing
-figure ≈110–120px tall inside a <b>236px frame, rendered at 1:1</b> (never scaled),
-original colors. The Berserker (124px @1.25×) is legacy-sized and should be re-generated
-at the template when convenient. Battle backgrounds: pixel art at 960×540, shown at exactly 2×.</li>
+<li><b>Resolution template:</b> all character art matches the Warrior's class sprite — a standing
+figure ≈85px tall inside a <b>96×96 frame, rendered at exactly 2×</b>, feet on row 92,
+original colors. Battle backgrounds: pixel art at 960×540, shown at exactly 2×.</li>
 <li><b>Combat pacing:</b> global PACE multiplier 0.85 on battle waits.</li>
 </ul>
 
@@ -4261,10 +4256,7 @@ Royal Edict at every rung, each figure left for tuning.</li>
 <b>provisional magnitudes</b>.</li>
 </ul>
 <ul>
-<li><b>Art pipeline (Aseprite + Pixel Lab):</b> re-generate the Berserker at the 236px
-template (plus his missing Hurt / Death / second-attack clips); animate the Pyromancer
-(currently a static pose); produce the remaining hero specs, portraits for everyone but the
-Berserker, real companion art for the placeholder companion spheres, and — the big lever for
+<li><b>Art pipeline (Pixel Lab):</b> second and third attack clips for the heroes, class portraits, real companion art for the placeholder companion spheres, and — the big lever for
 scenery scale — battle backgrounds authored at the template density. Own art is battle-only
 so far; draft/spec screens still show the Soldier.</li>
 <li><b>Design hook awaiting assignment:</b> Counter Attack (defined term; no talent or

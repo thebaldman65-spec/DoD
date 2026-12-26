@@ -1537,27 +1537,20 @@ const PLATE_FLOOR := 854.0      # no plate's foot passes this
 const ENEMY_PLATE_FLOOR := 810.0  # BATCH KM — no warband plate's foot passes this: the DEBUG menu's top (814 since feat/1080p) less the gap
 const ENEMY_PLATE_TOP_MIN := MALICE_HEAD_Y + MALICE_HEAD_H + 2.0  # BATCH KM — nor its top above the MALICE row's foot (176 until KM)
 
-# Specs with their own battle art (everyone else shares the Soldier sheet +
-# slot tint). Values are config overrides; own-art heroes render untinted.
-# The Pyromancer is a SIZE TEST: native 236px frame at 1:1 — intentionally
-# larger than the Berserker template so the two can be compared in-game.
-const SPEC_ART := {
-	# BATCH II §0.3 — no `portrait_path`: a hero's face is his class's shared crop (`unit.portrait`); the
-	# bust is kept in `Classes.SPEC_PORTRAITS` and drawn nowhere.
-	"berserker": {"sheet_dir": "res://assets/sprites/berserker", "frame_size": 124,
-		"sprite_scale": 1.25,
-		"walks_to_target": true},
-	"pyromancer": {"sheet_dir": "res://assets/sprites/pyromancer", "frame_size": 236,
-		"sprite_scale": 1.0},
-}
-
-# ART PREVIEW (branch art/preview) — THE NEW 96x96 STRIPS, SHOWN AT 2x. A CLASS's art dresses every hero of that class,
-# whatever lineage he took (it is applied after `SPEC_ART`); an ENEMY's art dresses every body of that kind. Display only:
+# THE NEW 96x96 STRIPS, SHOWN AT 2x. A CLASS's art dresses every hero of that class, whatever core rune he holds, and is drawn
+# untinted (the Director, 25 Dec: the class sprite wins over a core's older art, so the Berserker's and the Pyromancer's own
+# sheets are kept in `assets/sprites/` and drawn nowhere). An ENEMY's art dresses every body of that kind. Display only:
 # each key here is read by `BattleUnit._build_sprite` and nothing else. `sheet_prefix` names the strips' file prefix where
 # the folder's own name would not (`orc_archer` holds `OrcArcher_*.png`); `sprite_offset_y` lifts the frame, in its own
 # pixels, so a body's feet stand where the stock sheets' do.
 const CLASS_ART := {
 	"warrior": {"sheet_dir": "res://assets/sprites/test/warrior", "sheet_prefix": "Warrior",
+		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
+	"mage": {"sheet_dir": "res://assets/sprites/mage", "sheet_prefix": "Mage",
+		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
+	"cleric": {"sheet_dir": "res://assets/sprites/cleric", "sheet_prefix": "Cleric",
+		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
+	"hunter": {"sheet_dir": "res://assets/sprites/hunter", "sheet_prefix": "Hunter",
 		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
 }
 # ART PREVIEW — A CARD's EFFECT (its data's `"vfx"`, the Ability's `vfx` metadata), drawn on the field as it is cast by `battle_display.gd`'s `_vfx_play`: a
@@ -1575,6 +1568,9 @@ const VFX_EFFECTS := {
 const VFX_Z := 50              # an effect draws above every body on the field
 const VFX_CAST_REACH := 40.0   # the flash stands this far from the caster, toward the target
 const VFX_CAST_LEAD := 0.15    # the projectile leaves this long after the flash begins
+# WHERE A CLASS's CAST BEGINS, off its body's own place, on its drawn side: the Mage's staff head as he raises it. The flash
+# rides the body there through the lunge and the projectile leaves from it. A class not here casts from `VFX_CAST_REACH`.
+const VFX_CAST_POINT := {"mage": Vector2(48.0, -90.0)}
 const ENEMY_ART := {
 	"archer": {"sheet_dir": "res://assets/sprites/test/orc_archer", "sheet_prefix": "OrcArcher",
 		"frame_size": 96, "sprite_scale": 2.0, "sprite_offset_y": -28.0},
