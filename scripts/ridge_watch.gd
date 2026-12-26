@@ -235,6 +235,9 @@ static func hunt_step(run: Node) -> void:
 			if cs == s and cn == n:
 				continue
 			var here: Dictionary = map[s][n]
+			# BATCH MA — the camp left behind is an ordinary fight, so it carries the reward the fight here carried, or gold.
+			camp["reward"] = run.fight_reward_of(here) if String(here.get("type", "")) == "fight" else "gold"
+			here.erase("reward")
 			here["type"] = NODE_TYPE
 			here["enemies"] = (camp.get("enemies", []) as Array).duplicate()
 			here["theme"] = String(camp.get("theme", "Warband"))

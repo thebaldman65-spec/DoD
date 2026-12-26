@@ -208,7 +208,8 @@ func _spawn_units() -> void:
 		elif autoplay and spec != "":
 			engines = [Classes.engine_of_spec(spec)]
 		cfg["engines"] = engines
-		cfg["abilities"] = Classes.opening_kit(hero_keys[i], spec, engines)
+		cfg["abilities"] = Classes.opening_kit(hero_keys[i], spec, engines,
+			Run.TradeIn.given(Run.party[i]) if Run.active and i < Run.party.size() else [])  # MA: less what he traded in
 		# Arcane Resonance is the Arcanist's ENGINE and rides it (GK).
 		if engines.has("resonance"):
 			cfg["second_resource_name"] = "Resonance"
@@ -383,9 +384,10 @@ func _spawn_units() -> void:
 					var rc_worn: Array = Run.worn_rune_ids(Run.party[i])
 					# BATCH HL §2 — THE NOTE'S FIRST SENTENCE, NOT ITS FIRST TWO LINES: a
 					# core rune's name sits on a line of its own since "(core)" joined it.
-					if Runes.sits_out(rc_id, Runes.held_engines(Run.party[i]), rc_worn, Run.party_builds()):
+					if Runes.sits_out(rc_id, Runes.held_engines(Run.party[i]), rc_worn, Run.party_builds()) \
+							or Run.TradeIn.missing_card(Run.party[i], rc_id) != "":
 						rc_tail = " — %s" % Run.note_first_sentence(Run.rune_sits_out_note(rc_id,
-								Runes.held_engines(Run.party[i]), rc_worn))
+								Runes.held_engines(Run.party[i]), rc_worn, Run.party[i]))
 					# BATCH HL §6 — AND A RUNE WHOSE CONDITION DOES NOT HOLD PAYS NOTHING, SO
 					# THE LOG SAYS SO rather than naming it in a fight it is inert in (GX's
 					# rule). No worn hero rune carries a condition today.

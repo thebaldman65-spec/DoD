@@ -283,7 +283,8 @@ const TAG_SURFACE := ["CARD_TAGS", "card_tags", "card_tag_primary",
 # **BATCH IH §3 — AND THE HERO SHEET LEFT IT.** The sheet shows what the hero is, and its
 # `CARRIED BY TAG` census went with the cards to the loadout panel, which is the one display
 # now; `party_screen.gd` names no tag surface and is held in `NO_TAG_FILES` below.
-const TAG_DEFINERS := ["scripts/classes.gd", "scripts/map_screen.gd", "scripts/runes.gd"]
+# **BATCH MA — THE TRADE'S THREE JOINED IT**: an ability among them shows its tag line, as a pick's tile does.
+const TAG_DEFINERS := ["scripts/classes.gd", "scripts/map_screen.gd", "scripts/runes.gd", "scripts/trade_panel.gd"]
 
 # ── BATCH EZ — A THIRD CATEGORY, BECAUSE §3's CLAIM CHANGED AND SAYING SO IS
 # THE WHOLE JOB OF THIS SECTION ────────────────────────────────────────────

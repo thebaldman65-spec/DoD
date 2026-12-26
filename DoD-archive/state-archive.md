@@ -17,6 +17,14 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT MA — 2026-12-26, FROM `docs/state.md` AS LZ LEFT IT (`e319673`)
+
+- **LZ calls** — the calls in `docs/reports/LZ.md`, NEEDS A RULING. [LZ]
+
+  Closed in part: the designer kept the five [play] calls (1–5) as built on 26 December. The [minor] ones (6–9) stay open in the live file.
+
+---
+
 ## ARCHIVED AT LZ — 2026-12-26, FROM `docs/state.md` AS LY LEFT IT (`d063b02`)
 
 - **LY calls** — the seven [play] calls and the [minor] ones in `docs/reports/LY.md`, NEEDS A RULING. [LY]

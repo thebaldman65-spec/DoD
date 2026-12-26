@@ -1490,11 +1490,11 @@ func _live_aegis_wall() -> void:
 			paid_on_hit = true
 	ok(not paid_on_hit,
 		"AND A HIT THAT GETS THROUGH PAYS NOTHING — it reads BLOCKS, not damage")
-	raider.no_cover = 0
 	# THE LIVE MAXIMUM. Tenacity grows it +15 a block, so the heal must grow with
 	# it — a cast-time snapshot pays the old number forever. FX: the Tenacity
 	# node is deleted and `tenacity` has no live writer; the maximum is moved by
-	# hand and the LIVE read is what is asserted.
+	# hand and the LIVE read is what is asserted. BATCH MA: this blow is constructed as the last
+	# one was (`no_cover` still up): MA's map draws more dice, and the raider's miss roll left it no Block.
 	wd.block_chance = 1.0
 	wd.max_hp = 1000
 	wd.hp = 100
@@ -1504,6 +1504,7 @@ func _live_aegis_wall() -> void:
 	var before_big: int = heroes[1].hp
 	await scene.call("_resolve", raider, swing, wd, "good")
 	var big_heal: int = heroes[1].hp - before_big
+	raider.no_cover = 0
 	ok(big_heal == maxi(int(round(1000 * AEGIS_WALL_PCT_TEST)), 1),
 		"DOUBLING his maximum doubles the heal — it reads it LIVE (got %d)"
 			% big_heal)

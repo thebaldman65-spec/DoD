@@ -5,6 +5,8 @@ extends Node
 const Debts := preload("res://scripts/debts.gd")
 # RIDGE WATCH (feat/event-ridge-watch) — a raided elite's hunt, moved at each step (`advance`), reached by preload.
 const RidgeWatch := preload("res://scripts/ridge_watch.gd")
+# BATCH MA — TRADE IN: an ability or a rune given up at the Peddler for one of three (`trade_in.gd`), reached by preload.
+const TradeIn := preload("res://scripts/trade_in.gd")
 
 # BATCH BK: A RUN IS A BRANCHING MAP AGAIN — 3 zones x 16 slots + 1 = 49
 # encounters, the slot after the third zone's boss being the end boss. (§1 says 49; 3 x 16
@@ -539,6 +541,13 @@ var run_track := {}
 # `debt_seq` numbers them. Both ride the save (v21).
 var debts: Array = []
 var debt_seq := 0
+# ══ BATCH MA — TRADE IN (`scripts/trade_in.gd` holds the rules) ══════════════════════════════════════════════════════════
+# `trades_made`: the trades this run has paid for, which the price counts. `pending_trade`: a trade paid for and not yet
+# answered, {hero, kind, gave, equipped, at, offer}; {} when none waits. Both ride the save (v24).
+const TRADE_PRICE := TradeIn.PRICE            # the glossary reads the two figures here
+const TRADE_PRICE_STEP := TradeIn.PRICE_STEP
+var trades_made := 0
+var pending_trade := {}
 # ══ feat/event-oath-stone — THE OATH THE PARTY SWORE (Event 9) ═════════════════════════════════════════════════════════
 # `oath`: {} until an oath is sworn, then {id, event, tier, broken, sworn_base, fight_base, news} (`Oaths`,
 # scripts/oaths.gd, holds the rules; the event's data holds the oaths, the tiers and the curse). Rides the save (v23).
@@ -865,6 +874,8 @@ func new_run(keys := ["warrior", "mage", "cleric", "hunter"], relics: Array = []
 	run_track = {}
 	debts = []
 	debt_seq = 0
+	trades_made = 0
+	pending_trade = {}
 	oath = {}
 	pending_modifier = ""
 	pending_reward = {}
@@ -925,6 +936,7 @@ func _generate_map() -> void:
 	_build_lattice(alive, out_rows)
 	_assign_node_types()
 	_compose_warbands()
+	_assign_fight_rewards()
 
 
 # One column's edges. Every legal assignment is enumerated and ONE is drawn
@@ -1171,6 +1183,106 @@ func _compose_warbands() -> void:
 				continue
 			node["enemies"] = compose(ty, s + 1)
 			node["theme"] = last_theme
+
+
+# ══ BATCH MA — EVERY ORDINARY FIGHT CARRIES ONE REWARD, SET AT MAP BIRTH (`draft-and-builds.md` §1, the designer's, 26 Dec) ══
+#
+# `node["reward"]` is "gold", "ability" (a party pick) or "rune" (a rune cache's pick), shown on the map before the step and
+# paid at the victory. It rides the map, so it rides the save. Two rules, both held exactly and neither re-rolled:
+#   · **ordinary fights that stand side by side at one fork show different rewards**, all of them (three rewards, and a column
+#     holds at most three nodes, so this can always be met);
+#   · **the zone's counts are the nearest to `FIGHT_REWARD_MIX` that the first rule allows**, and among every deal that is
+#     equally near, one is drawn evenly. A walk column by column counts the deals behind each running total, and the draw reads
+#     that count backwards.
+const FIGHT_REWARDS := ["gold", "ability", "rune"]
+const FIGHT_REWARD_MIX := {"gold": 0.50, "ability": 0.25, "rune": 0.25}
+
+
+# The reward an ordinary fight's node carries, or "" for any other node. A map made before MA carries none, and its fights
+# pay what they always paid: gold.
+static func fight_reward_of(node: Dictionary) -> String:
+	if String(node.get("type", "")) != "fight":
+		return ""
+	var r := String(node.get("reward", "gold"))
+	return r if FIGHT_REWARDS.has(r) else "gold"
+
+
+func _assign_fight_rewards() -> void:
+	var columns: Array = []  # [slot, [node indices], [[reward per fight, as indices into FIGHT_REWARDS], ...]]
+	var total := 0
+	for s in map.size():
+		var fights: Array = range((map[s] as Array).size()).filter(func(j): return String(map[s][j]["type"]) == "fight")
+		if fights.is_empty():
+			continue
+		total += fights.size()
+		columns.append([s, fights, _reward_deals(fights, _fork_pairs(s, fights))])
+	# ways[c][Vector2i(gold, ability)] — how many deals of the first c columns hold that many of each.
+	var ways: Array = [{Vector2i.ZERO: 1.0}]
+	for col in columns:
+		var next := {}
+		for at in ways.back():
+			for deal in col[2]:
+				var to: Vector2i = at + Vector2i(deal.count(0), deal.count(1))
+				next[to] = float(next.get(to, 0.0)) + float(ways.back()[at])
+		ways.append(next)
+	var best: Array = []
+	var best_off := INF
+	for at in ways.back():
+		var off: float = pow(at.x - total * float(FIGHT_REWARD_MIX["gold"]), 2) \
+			+ pow(at.y - total * float(FIGHT_REWARD_MIX["ability"]), 2) \
+			+ pow(total - at.x - at.y - total * float(FIGHT_REWARD_MIX["rune"]), 2)
+		if off < best_off - 0.0001:
+			best_off = off
+			best = []
+		if off < best_off + 0.0001:
+			best.append(at)
+	var here: Vector2i = _weighted_key(best, ways.back())
+	for c in range(columns.size() - 1, -1, -1):
+		var col: Array = columns[c]
+		var fits: Array = col[2].filter(func(d): return ways[c].has(here - Vector2i(d.count(0), d.count(1))))
+		var weights := {}
+		for k in fits.size():
+			weights[k] = ways[c][here - Vector2i(fits[k].count(0), fits[k].count(1))]
+		var deal: Array = fits[_weighted_key(weights.keys(), weights)]
+		for k in (col[1] as Array).size():
+			map[col[0]][int(col[1][k])]["reward"] = FIGHT_REWARDS[int(deal[k])]
+		here -= Vector2i(deal.count(0), deal.count(1))
+
+
+# The pairs of `fights` in column `slot` that one step can choose between: both are ways on from one node of the column
+# before, or the column is the zone's first, whose every node is open.
+func _fork_pairs(slot: int, fights: Array) -> Array:
+	var out: Array = []
+	for a in fights.size():
+		for b in range(a + 1, fights.size()):
+			if slot == 0 or (map[slot - 1] as Array).any(func(n):
+					return n["next"].has(fights[a]) and n["next"].has(fights[b])):
+				out.append([a, b])
+	return out
+
+
+# Every way to give each of `fights` one of the three rewards with no pair of `pairs` alike.
+func _reward_deals(fights: Array, pairs: Array) -> Array:
+	var out: Array = [[]]
+	for i in fights.size():
+		var longer: Array = []
+		for deal in out:
+			for r in FIGHT_REWARDS.size():
+				longer.append(deal + [r])
+		out = longer
+	return out.filter(func(d): return not pairs.any(func(p): return d[p[0]] == d[p[1]]))
+
+
+func _weighted_key(keys: Array, weights: Dictionary) -> Variant:
+	var sum := 0.0
+	for k in keys:
+		sum += float(weights[k])
+	var roll := randf() * sum
+	for k in keys:
+		roll -= float(weights[k])
+		if roll < 0.0:
+			return k
+	return keys.back()
 
 
 # The nodes the player may enter next, as INDICES into map[slot_idx + 1].
@@ -2695,7 +2807,7 @@ func _pet_return_refusal(member: Dictionary, after: Array) -> String:
 		return ""
 	var key := String(member.get("key", ""))
 	var spec := String(member.get("spec", ""))
-	var used_after: int = Classes.lineage_slots(spec) + Classes.kit_slots(key, spec, after) \
+	var used_after: int = Classes.lineage_slots(spec) + Classes.kit_slots(key, spec, after, TradeIn.given(member)) \
 		+ equipped_ability_names(member).size()
 	if used_after <= ability_slot_cap():
 		return ""
@@ -2909,7 +3021,7 @@ func sell_held_rune(member: Dictionary, i: int) -> int:
 func opening_kit_names(member: Dictionary) -> Array:
 	var out: Array = []
 	for ab in Classes.opening_kit(String(member["key"]),
-			String(member.get("spec", "")), held_engines(member)):
+			String(member.get("spec", "")), held_engines(member), TradeIn.given(member)):
 		out.append(ab.display_name)
 	return out
 
@@ -3941,7 +4053,7 @@ func hero_live_config(member: Dictionary, extra_seated: Array = []) -> Dictionar
 	# disagree about what an enabler that travelled or left has done to the kit.
 	var engines: Array = Runes.held_engines(member)
 	cfg["engines"] = engines
-	cfg["abilities"] = Classes.opening_kit(key, spec, engines)
+	cfg["abilities"] = Classes.opening_kit(key, spec, engines, TradeIn.given(member))
 	# LINEAGE RULING — the class carries the stat block; a held core adds its Block or parry,
 	# through the SAME helper the battle spawn calls, so sheet and nameplate cannot drift.
 	cfg["unit_name"] = Classes.member_title(member)
@@ -4094,7 +4206,8 @@ func sitting_out_rune_names(member: Dictionary) -> Array:
 	for r in member.get("runes", []) + member.get("engines", []):
 		var rd: Dictionary = r
 		if bool(rd.get("equipped", false)) \
-				and Runes.sits_out(String(rd.get("id", "")), held, worn, party_builds()):
+				and (Runes.sits_out(String(rd.get("id", "")), held, worn, party_builds()) \
+					or TradeIn.missing_card(member, String(rd.get("id", ""))) != ""):
 			out.append(String(rd.get("name", "")))
 	return out
 
@@ -4127,7 +4240,12 @@ func worn_rune_ids(member: Dictionary) -> Array:
 # **BATCH HC §5 — THE ENGINE RUNE THAT NEEDS THE PET TAKES THE PET'S SENTENCE, WORD
 # FOR WORD** (`Runes.needs_companion`): an engine slot is WORN and FILLED and freed
 # by UNEQUIPPING exactly as an ordinary slot is, so no third phrasing is owed.
-func rune_sits_out_note(rune_id: String, engines: Array = [], worn: Array = []) -> String:
+#
+# **BATCH MA — A FIFTH CAUSE: the ability the rune works on was given up at the Peddler** (`member`, whose rune it is).
+func rune_sits_out_note(rune_id: String, engines: Array = [], worn: Array = [], member: Dictionary = {}) -> String:
+	var lost := TradeIn.missing_card(member, rune_id)
+	if lost != "":
+		return "Sits out of every fight without\n%s, which was traded in.\nStill worn: the slot stays filled.\nUnequipping the rune frees the slot." % lost
 	# BATCH HF §5 — A THIRD CAUSE, ON THE SAME SENTENCE: another rune he wears
 	# forbids what this one does (Vow of Silence, beside Burning Ground). GX's
 	# opening clause and closing lines are word for word; only the middle names
@@ -4180,7 +4298,7 @@ func ability_slots_used(member: Dictionary) -> int:
 	# for a drafted card (`Classes.kit_slots` counts two).
 	var spec := String(member.get("spec", ""))
 	return Classes.lineage_slots(spec) \
-		+ Classes.kit_slots(String(member.get("key", "")), spec, held_engines(member)) \
+		+ Classes.kit_slots(String(member.get("key", "")), spec, held_engines(member), TradeIn.given(member)) \
 		+ equipped_ability_names(member).size()
 
 
@@ -4264,7 +4382,8 @@ func draft_pool_left(member: Dictionary) -> Array:
 	if spec == "" and not bool(member.get("awakened", false)):
 		return []
 	var blocked: Array = owned_ability_names(member)
-	var left: Array = Classes.draft_pool(String(member.get("key", ""))).filter(
+	# BATCH MA — and an opening card he gave up at the Peddler (`TradeIn.opening_back`): what is given up goes back to the pool.
+	var left: Array = (Classes.draft_pool(String(member.get("key", ""))) + TradeIn.opening_back(member)).filter(
 		func(n): return not blocked.has(n))
 	return Classes.offerable(left, held_engines(member))
 
@@ -4350,7 +4469,7 @@ static func card_waits_on(card_name: String, held: Array) -> String:
 func party_draft_cards(i: int, boss := false) -> Dictionary:
 	var m: Dictionary = party[i]
 	var owned: Array = owned_ability_names(m)
-	var names: Array = Classes.draft_pool(String(m.get("key", "")))
+	var names: Array = Classes.draft_pool(String(m.get("key", ""))) + TradeIn.opening_back(m)  # BATCH MA
 	# LINEAGE RULING (LS) — a zone boss's pick reads his CLASS's boss pool (`Classes.boss_pool`), as the per-hero award
 	# `roll_spec_ability_offer` does, whichever core he took; and only once he has a lineage or is awakened, as there.
 	if boss and (String(m.get("spec", "")) != "" or bool(m.get("awakened", false))):
@@ -4373,14 +4492,14 @@ func party_rune_ids(i: int) -> Dictionary:
 	return {"ready": Runes.eligible_ids(m, owned, party_builds()), "needs": Runes.eligible_ids(m, owned, party_builds(), true)}
 
 
-# Four of `entries` at random, no key twice, at most one that `needs` a missing core.
-static func _draw_party_offer(entries: Array) -> Array:
+# Four of `entries` (`size`: a trade's three, MA) at random, no key twice, at most one that `needs` a missing core.
+static func _draw_party_offer(entries: Array, size := PARTY_PICK_SIZE) -> Array:
 	entries.shuffle()
 	var out: Array = []
 	var keys: Array = []
 	var needs_in := false
 	for e in entries:
-		if out.size() >= PARTY_PICK_SIZE:
+		if out.size() >= size:
 			break
 		var key := String(e.get("name", e.get("id", "")))
 		if keys.has(key):
@@ -4457,7 +4576,7 @@ func roll_party_runes() -> Array:
 	return offer
 
 
-# Queue a party pick: `kind` "draft" or "rune", `source` its door ("elite", "boss", "event", "bargain", "market").
+# Queue a party pick: `kind` "draft" or "rune", `source` its door ("elite", "boss", "event", "bargain", "market", "fight").
 # Returns false, queueing nothing, when the offer is empty.
 func queue_party_pick(kind: String, source: String, offer: Array) -> bool:
 	if offer.is_empty():
@@ -5115,6 +5234,7 @@ func save_run() -> void:
 		"events_due": events_due, "event_state": event_state, "event_fight": event_fight,
 		"fight_mods": fight_mods, "fight_mod_seq": fight_mod_seq, "run_track": run_track,
 		"debts": debts, "debt_seq": debt_seq,
+		"trades_made": trades_made, "pending_trade": pending_trade,
 		"shared_picks": party_picks,
 		"oath": oath,
 	}, true)
@@ -5164,7 +5284,10 @@ func has_save() -> bool:
 # carries is still answered on its hero's row. The floor does not move.
 # **feat/event-oath-stone — v23: THE OATH** (`oath`). A v22 build would write the oath away on its next save — a key an older
 # build drops (IB §0.2). An older save loads here with no oath sworn. The floor does not move.
-const SAVE_VERSION := 23
+# **BATCH MA — v24: TRADE IN** (`trades_made`, `pending_trade`). A v23 build would write both away on its next save — a key an
+# older build drops (IB §0.2). An older save loads here with no trade made; its map's fights carry no reward and pay gold, as
+# they did. The floor does not move.
+const SAVE_VERSION := 24
 # The floor, for the refusal's sentence. `load_run` reads it as the literal
 # `save_version < 10`, which three gates pin as it stands (`test_batch_bk`,
 # `test_batch_bm`, `check_hk`); the two are the same number and neither moved.
@@ -5326,6 +5449,10 @@ func load_run() -> bool:
 	# THE DEBT-TAKER — read with defaults: a v20 save carries no debts.
 	debts = _array_or_empty(data.get("debts", [])).filter(func(d): return d is Dictionary and (d as Dictionary).has("uid"))
 	debt_seq = maxi(int(data.get("debt_seq", 0)), 0)
+	# BATCH MA — read with defaults: a v23 save carries neither. `_pending_trade_door` reads the trade's offer once the renames can.
+	trades_made = maxi(int(data.get("trades_made", 0)), 0)
+	var ma_trade: Variant = data.get("pending_trade", {})
+	pending_trade = ma_trade if ma_trade is Dictionary else {}
 	# feat/event-oath-stone — read with a default: a v20 or v21 save carries no oath.
 	var os_oath: Variant = data.get("oath", {})
 	oath = os_oath if os_oath is Dictionary else {}
@@ -5358,6 +5485,7 @@ func load_run() -> bool:
 	_reseat_former_cores()
 	_rename_saved_cards()
 	_shared_picks_door()
+	_pending_trade_door()
 	# BATCH KD — the holders, read with a default: a v16 save carries none, so its held relics are owed and the next map
 	# arrival hands them (a load onto the map is one; a save resumed into a fight hands them after it — KD's reading 5).
 	# After `load_notes` is cleared, so a dropped entry is said.
@@ -5825,7 +5953,7 @@ func _rename_saved_cards() -> void:
 		_drop_hero = nameplate(md)
 		_dropped_here = []
 		var carried: Array = equipped_ability_names(md)
-		for key in ["bm_abilities", "bm_equipped", "draft_refused"]:
+		for key in ["bm_abilities", "bm_equipped", "draft_refused", TradeIn.GIVEN]:
 			if md.get(key) is Array:
 				md[key] = _renamed_names(md[key])
 		for key in ["draft_candidates", "bm_candidates"]:
@@ -5863,6 +5991,18 @@ func _rename_saved_cards() -> void:
 # card's name is read by `_renamed_card` (renamed, or dropped from the offer when removed — it was never the hero's, so no
 # note), a rune by `_rune_answer` (dropped from the offer when today's game defines it nowhere, else rebuilt as the bag's
 # are), and an entry naming no seat is dropped. A pick left with nothing in its offer is dropped whole.
+# BATCH MA — a trade paid for and not yet answered reads its offer through the same door: a card or rune this build no longer
+# holds is dropped from it, and a trade left with nothing to offer is over.
+func _pending_trade_door() -> void:
+	if pending_trade.is_empty():
+		return
+	var keep := party_picks
+	party_picks = [pending_trade]
+	_shared_picks_door()
+	pending_trade = party_picks[0] if not party_picks.is_empty() else {}
+	party_picks = keep
+
+
 func _shared_picks_door() -> void:
 	var kept: Array = []
 	var was_dropped: Array = _dropped_here
@@ -6008,6 +6148,18 @@ func clear_save() -> void:
 		return
 	if has_save():
 		DirAccess.remove_absolute(save_path)
+
+
+# BATCH MA — the reward the fight now being won carries: the map node's, put on `encounter` as the party stepped onto it.
+# Gold for every other fight (an elite, a boss, a fight an event started), which pays as it always has.
+func won_fight_reward() -> String:
+	return fight_reward_of(encounter)
+
+
+# Queue the pick a fight's reward promised ("ability" or "rune"), through the doors an elite's two picks go through.
+# False when nothing is left to offer: the caller pays the fight's gold instead.
+func award_fight_pick(reward: String) -> bool:
+	return award_party_draft("fight") if reward == "ability" else award_party_runes("fight")
 
 
 func award_gold(node_type: String) -> int:
@@ -7288,6 +7440,9 @@ func resume_scene() -> String:
 				and not encounter.has("bargain") and not encounter.has("from_event"):
 			return "res://scenes/offer.tscn"
 		return "res://scenes/battle.tscn"
+	# BATCH MA — a trade paid for is answered: back to the Peddler, whose screen opens on its three.
+	if not pending_trade.is_empty():
+		return "res://scenes/shop.tscn"
 	if pending_shop:
 		var shop := next_after_scene()
 		save_run()

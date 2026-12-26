@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-26 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites, then Batch LY &mdash; the Butcher, the Warrior&rsquo;s eighth core rune, then Batch LZ &mdash; the Mender, the Cleric&rsquo;s seventh core rune)</b></p>
+<p align="right"><b>Last updated: 2026-12-26 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites, then Batch LY &mdash; the Butcher, the Warrior&rsquo;s eighth core rune, then Batch LZ &mdash; the Mender, the Cleric&rsquo;s seventh core rune, then Batch MA &mdash; rewards on the map and the Peddler&rsquo;s trade)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -97,7 +97,7 @@ opens with beyond the class kit, by name (&ldquo;Also opens with:&rdquo;).
 What is true of all three is shown <b>once, below the cards</b>: the class's basic attack and class
 kit (&sect;5.2), each with its damage at the class's own Attack, which is a hero's holding no engine.
 The rune can be dropped or swapped later; the spec it carried is the hero's lineage for the whole run.</li>
-<li><b>Victory rewards:</b> gold for every fight, <b>a rune for every normal fight won</b> &mdash;
+<li><b>Victory rewards:</b> gold, or on an ordinary fight the reward the map showed (&sect;3), <b>a rune for every normal fight won</b> &mdash;
 dropped at random to the hero whose class it is, who holds it unworn until he equips it, or into the
 Crest's bag for a crest rune (§8, Runes) &mdash; and <b>winning any fight heals every hero
 15% of max HP</b>, and that 15% passes by a hero still down when it ends, whom the relics still reach — there is no resting, so this is the whole recovery curve (the
@@ -125,7 +125,7 @@ health and Mana as they stood, every item used, a hero who fell still fallen, an
 standing back at its health &mdash; one that fell is not brought back. Everything a fight builds
 opens as it does at the start of any fight: every meter, status and cooldown, and Rage. A zone boss beaten on its card descends to the next zone, or restores the heroes on the final board, and a merchant a bargain bought
 is visited. The fight itself is never saved, so nothing it pays is paid until it is won. A
-Peddler or a forge left in the middle of a visit is gone. Loading swaps each member's saved tree
+Peddler or a forge left in the middle of a visit is gone, unless a trade was paid for and not yet answered: the run opens on its three. Loading swaps each member's saved tree
 snapshot for the live definition, so balance edits reach a run in flight, and drops any node
 that no longer exists. <b>Anything else the save names that the game no longer has is dropped where the save is
 read, and nothing is rolled again</b>: a bargain the deck no longer holds leaves its offer one card short, the rest as
@@ -488,7 +488,7 @@ warband's Malice 25% full. Three is the most.</li>
 item, its pick for the heroes (four cards) and its rune cache (four runes) &mdash; and that fight pays none of its own spoils. It starts with the
 warband's Malice 25% full and the elite at the front of the turn order. <b>The raided elite comes for the heroes</b>: its
 fight is fought at the next node they step onto, whichever path they take, in place of whatever stood there, and the camp it
-left holds an ordinary fight. Hovering the camp before that step says so.</li>
+left holds an ordinary fight, with the reward the fight it replaced had, or gold. Hovering the camp before that step says so.</li>
 </ul>
 <p><b>The Forge-Bell</b> (any zone, any stage): a wandering smith tempers <b>one hero's weapon</b>, free; the player picks the
 hero (one button per standing hero) or walks on. The hammer is the player's: up to <b>five strikes</b>, each a press on the
@@ -651,6 +651,11 @@ player sees what the last step cost. Also on screen: gold, the Decay's meter on 
 (§3c), and the burger menu (Glossary / Settings / Restart Run / Exit to Main Menu / Quit to Desktop; Restart Run
 asks first).
 There is no roster button and no separate roster screen.</li>
+<li><b>Every ordinary fight shows its reward above its node</b>, before the heroes commit to it: a gold coin and <i>Gold</i>, a blue
+star and <i>Ability</i>, or a violet stone and <i>Rune</i>. Its hover says <i>Reward: gold</i>, <i>Reward: choose an ability</i> or
+<i>Reward: choose a rune</i>. The rewards are set when the zone is made: half of its ordinary fights pay gold, a quarter an ability, a
+quarter a rune, as near as whole fights allow, and <b>ordinary fights that stand side by side at one fork never show the same
+reward</b>. Elites, the mini-boss, bosses and events show none and pay what they always pay (&sect;8).</li>
 </ul>
 
 <h3>3d. The Decay &mdash; one clock for the whole run</h3>
@@ -2087,7 +2092,7 @@ heroes' classes, one taken.</p>
 <i>Needs: Berserker core</i> (the core it waits on); taken now, it sits out of every fight until that core is worn.
 <b>At most one of the four</b> needs a core the hero lacks, so an offer stays useful. <b>A pick for the heroes may sometimes
 offer a core rune</b> to a hero with a free core slot; taken, it is slotted at once. A hero holds up to three.</p>
-<p><b>THE MERCHANT DOES NOT SELL ONE.</b> <b>A draft pick is earned and never bought</b>, and the Peddler never sells a core rune.</p>
+<p><b>THE MERCHANT DOES NOT SELL ONE.</b> <b>A draft pick is earned and never bought</b>, and the Peddler never sells a core rune; he trades one ability for another (&sect;8, Trade In).</p>
 
 <p><b>The picks screen.</b> <b>Every pick for the heroes is one row</b>, and every owed pick shares one screen, which opens by itself when the
 heroes reach the map: four cards, each naming the hero it is for (<i>for the Mage &middot; OFFENSE</i>), the start of its
@@ -3163,7 +3168,7 @@ the per-debuff mitigation chip shows its current cut, and the Devotion Aura (DA)
 reduction every hero carries.</p>
 <h2>8. Economy</h2>
 <ul>
-<li><b>Gold:</b> start 60 (+80 with Gravewrought Coin). Fight 45–60, elite and mini-boss
+<li><b>Gold:</b> start 60 (+80 with Gravewrought Coin). A fight whose reward is gold 45–60, elite and mini-boss
 80–100, boss 110–130.</li>
 <li><b>The first trade node:</b> no merchant, no blacksmith and no event stands in the run's first
 three nodes (&sect;3's map constraints), and a bargain there never pays "a merchant follows the
@@ -3174,7 +3179,7 @@ holding 150 or more. From the second zone on the gold is there, and the gate doe
 (see §7): <b>1 per class per ZONE BOSS defeated</b>, banked on the profile, spent between
 runs. Fights, elites and mini-bosses award no talent point at all, and neither does the end
 boss — it awards a relic and opens a talent tier.</li>
-<li><b>Combat rewards, by node type:</b> a <b>fight</b> pays gold and drops one random rune. An <b>elite</b> pays big
+<li><b>Combat rewards, by node type:</b> a <b>fight</b> pays the one reward the map showed (&sect;3) &mdash; <b>gold</b>, or <b>a pick of four abilities</b> or <b>a pick of four runes</b> for the heroes (&sect;6a) and no gold &mdash; and drops one random rune whichever it was. An <b>elite</b> pays big
 gold, a rune cache, a consumable and a draft pick for every living hero. A <b>mini-boss</b> pays big gold and an ability-upgrade
 pick. A <b>ZONE BOSS</b> pays gold, a relic unlock, <b>one more ability slot</b>, an ability
 pick from the spec pool (falling back to his class draft pool when the spec pool is
@@ -3195,6 +3200,15 @@ locker and the slot cap stops meaning anything. A sale pays on an emptied slot t
 same: the slot is what is being sold.</li>
 <li><b>Ward the Road:</b> the Peddler lowers the Decay by 10 for 40 gold, discounts included, once a visit (&sect;3d). The button stands on the right of the top band, beside the gold count, and it is greyed, its reason on its hover, while the Decay stands at 0, while the gold is short, or once the road here is warded.</li>
 <li><b>Treat a Wound:</b> the Peddler treats one lasting wound for the price on its button, discounts included, as often as the gold allows (&sect;3e): the oldest wound of the hero carrying the most, the first in the line-up on a tie, named on the button before it is pressed. The button stands on the left of the top band, and it is greyed, its reason on its hover, while no hero carries a wound or while the gold is short.</li>
+<li><b>Trade In:</b> at the Peddler the heroes give up <b>one ability or rune a hero owns</b> and choose <b>one of three</b> in its place:
+an ability for an ability, a rune for a rune, from the same class, for the same hero. The first trade of a run costs <b>50 gold</b> and each
+one after it 25 more, discounts included, wherever the trades were made. <b>The three are shown once the gold is paid, and one must be
+taken</b>; a trade paid for is kept through a quit. What was given up goes back to the pool and is never among the three; at most one of
+the three waits on something the heroes lack, labelled as in a pick. The new one stands where the old one stood. <b>A hero's opening
+abilities can be traded</b>, a core rune's own ability included (the core stays, and a rune that works on what was given up sits out and says
+so). <b>Never given up or offered</b>: a core rune, a crest rune; and the class's basic attack and Summon Companion are kept. With
+fewer than three left he shows what there is; with none, the row is greyed and says why. A trade is a purchase, so it breaks the Oath of
+Poverty, which the screen says before it.</li>
 <li><b>Slots are a second currency.</b> With 4&ndash;6 slots the merchant asks what you will give up. <b>Cursed Visage</b> and <b>Resonating Hourglass</b> are <b>shop-only and never drop</b>, so what they
 cost is what they are worth; the <b>Cleansing Draught</b> is in the loot pool at a light weight.</li>
 <li><b>The blacksmith &mdash; the gold sink</b>. <b>A blacksmith consumes no slot.</b> It sells
@@ -3954,7 +3968,8 @@ passive line and the kit's heading in the window's amber, and each rune card a d
 and an inner margin, the rune's name in gold; the three cards span the kit below them.</li>
 <li><b>Shop (The Wandering Peddler):</b> <b>See the heroes' kits</b> beside Leave opens a
 read-only preview of the heroes' kits, on the first hero, and walks all four (Previous / Next) &mdash; the
-purse is shared by all four. Consumables column + one rune offer per hero (150g, never a
+purse is shared by all four. <b>Trade In</b>, its price on it, stands on Leave's other side and opens the trade over the screen (&sect;8): a column a hero, each
+ability and rune a button, a greyed one with its reason under it. Consumables column + one rune offer per hero (150g, never a
 core rune, held by the hero it is for &mdash; a crest rune into the bag; a Buy greyed while that holding
 is full, and its row says whose) + <b>SELL A RUNE NOBODY WEARS</b> below the supplies, one row per rune
 each hero holds unworn, named for him, and per rune in the bag, each sold for a third of its price with
@@ -4305,7 +4320,7 @@ mini-boss wounded. Measured at n=150 a route, greedy and balanced are indistingu
 the winning one is below this instrument's resolution. It wants either a larger n or a policy
 pair further apart on the elite axis than greedy and balanced turned out to be (6.47 elites a
 run against 6.00).</li>
-<li><b>A rune leaves a hero only by the player's hand</b> &mdash; sold at the Peddler or dropped
+<li><b>A rune leaves a hero only by the player's hand</b> &mdash; sold or traded in at the Peddler, or dropped
 from his holding on the map. The event vocabulary can grant a rune but not take
 one.</li>
 </ul>

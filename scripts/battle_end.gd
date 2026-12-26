@@ -203,7 +203,9 @@ func _check_end() -> void:
 		# feat/event-ridge-watch — a fight whose war chest was raided (`no_reward`) pays none of its own spoils: no purse, and
 		# nothing its kind drops. The clearing heal, the Decay and a bargain's reward are not its spoils, and stand.
 		var no_spoils: bool = _fight_mods.any(func(m): return String(m.get("mod", "")) == "no_reward")
-		var gold_gain := 0 if no_spoils else Run.award_gold(node_type)
+		# BATCH MA — an ordinary fight pays the one reward the map showed: gold, or a pick and no gold (queued with the rows below).
+		var ma_pick: bool = Run.won_fight_reward() in ["ability", "rune"]
+		var gold_gain := 0 if no_spoils or ma_pick else Run.award_gold(node_type)
 		# §6: clearing ANY slot heals the party. This is the whole of the
 		# rest-node replacement, and it rides the SAME relic hook the Chalice of
 		# Dawn already used, so the relic\'s 10% stacks on top of the base 15%.
@@ -257,6 +259,15 @@ func _check_end() -> void:
 		# (`drop_after_fight`), and a full holding keeps the rune for the picks screen's no-room row.
 		if node_type == "fight" and not no_spoils:
 			_spoil_row(rows, _fight_drop_line())
+			# BATCH MA — the pick the map promised, in the words an elite's two carry. With nothing left to offer, the fight's gold.
+			if ma_pick and Run.award_fight_pick(Run.won_fight_reward()):
+				var ma_offer: int = (Run.party_picks.back() as Dictionary)["offer"].size()
+				if Run.won_fight_reward() == "ability":
+					rows.append(["THE DRAFT", "the heroes may choose one new ability of %d, on the map." % ma_offer])
+				else:
+					rows.append(["RUNE CACHE", "the heroes may choose one of %d, on the map." % ma_offer])
+			elif ma_pick:
+				gold_gain += Run.award_gold(node_type)
 		# Elite spoils: a rune for a random hero + a consumable on top of the
 		# bigger gold purse — the snowball reward for hunting elites.
 		if node_type == "elite" and no_spoils:
@@ -351,8 +362,11 @@ func _check_end() -> void:
 		if node_type in ["boss", "endboss"]:
 			_resolve_boss(gold_gain, node_type == "endboss")
 		else:
-			leads.insert(0, "+%d gold · the heroes recover %d%%.%s" % [
-				gold_gain, int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()])
+			if ma_pick and gold_gain == 0:
+				leads.insert(0, "The heroes recover %d%%.%s" % [int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()])
+			else:
+				leads.insert(0, "+%d gold · the heroes recover %d%%.%s" % [
+					gold_gain, int(round(Run.victory_heal_pct() * 100)), Run.clearing_heal_note()])
 			# BATCH BK §3/§5: NOTHING is rolled behind a cleared fight any more.
 			# The merchant and the event are MAP NODES the player routed to, or
 			# past. The only thing that can still stand between a victory and the

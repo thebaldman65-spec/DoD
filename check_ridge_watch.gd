@@ -386,8 +386,8 @@ func _s5_raid() -> void:
 	var items1 := 0
 	for k in _run.items:
 		items1 += int(_run.items[k])
-	var pending: Variant = _run.get("pending_item")
-	ok(items1 == items0 + 1 or (pending != null and not str(pending).is_empty()), "§5: the Raid paid no item (%d -> %d)" % [items0, items1])
+	var pending: Array = _run.pending_item_offers  # an item with no slot waits here (MA: the seeded road deals one)
+	ok(items1 == items0 + 1 or pending.size() == 1, "§5: the Raid paid no item (%d -> %d)" % [items0, items1])
 	# feat/party-picks — the elite's spoils are one pick for the heroes (four cards) and one rune cache (four runes), each
 	# a row of the heroes' picks, the draft at the elite's door.
 	var drafts := _party_picks("draft")

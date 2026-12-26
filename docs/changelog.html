@@ -16,6 +16,17 @@ and backed up by GitHub now; it is kept out of the knowledge-base sync by DESELE
 connector's file picker, which is a different act from keeping it out of the repo &mdash; see the
 <b>Batch FH</b> entry, which <b>Batch GZ</b>'s cut moved into the archive.</p>
 
+<h2>2026-12-26 &mdash; Rewards on the map, and the Peddler's trade (Batch MA, feat/map-rewards-trades)</h2>
+<p><b>Every ordinary fight carries one reward, shown on the map before the heroes commit</b>: gold (half of them), a pick of four
+abilities (a quarter) or a pick of four runes (a quarter). A fight that gives a pick pays no gold. Ordinary fights side by side at one fork
+never show the same reward. The rune an ordinary fight drops, elites, bosses and events are as they were.</p>
+<ul>
+<li><b>Trade In, at the Peddler</b>: give up one ability or rune a hero owns and choose one of three of the same class in its place. 50 gold, and
+25 more for each trade the run has made. The three are shown once the gold is paid. A hero's opening abilities can be traded. Core runes and
+crest runes cannot, nor the class's basic attack, nor Summon Companion. A trade breaks the Oath of Poverty.</li>
+<li>Saves are version 24. An older save opens with no trade made, and the rest of its zone's fights pay gold. Gate <code>check_ma</code>.</li>
+</ul>
+
 <h2>2026-12-26 &mdash; The Mender, the Cleric's Renewal core rune (Batch LZ, feat/mender-core)</h2>
 <p><b>A new Cleric core rune</b>, the <b>Rune of the Mender (core)</b>, shown as <i>Cleric &middot; Mender</i>: his Heal also leaves
 Renewal on that hero for 3 turns, healing 5% of the Cleric's maximum health a turn, and an enemy's attack that takes health from a hero

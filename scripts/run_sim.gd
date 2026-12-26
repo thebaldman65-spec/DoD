@@ -440,6 +440,8 @@ static func walk_to_next_fight(run: Node) -> bool:
 			node["theme"] = run.last_theme
 		run.encounter = {"type": ty, "enemies": warband,
 			"theme": node.get("theme", "Warband")}
+		if ty == "fight":
+			run.encounter["reward"] = run.fight_reward_of(node)  # BATCH MA — the map's own
 		run.arm_fixed_modifier(ty)  # BATCH BM §5: rung 3's second twist
 		if run.arm_decay_twist(ty) != "":  # BATCH LC — the Decay's twist, the map's own door
 			decay_twists += 1
@@ -979,7 +981,10 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 		else:
 			wounds_taken += 1
 	var node_type := String(run.encounter.get("type", "fight"))
-	run.award_gold(node_type)
+	# BATCH MA — a fight whose reward is a pick pays no gold (`battle_end`'s order: the pick is queued after the rune drop).
+	var ma_reward: String = run.won_fight_reward()
+	if not ma_reward in ["ability", "rune"]:
+		run.award_gold(node_type)
 	# **BATCH IV §1a — THE PLAYER's ORDER, `battle._check_end`'s victory branch line for line.** The heal,
 	# the relics' victory hooks and the bargain's reward come before the node's own spoils, and every pick
 	# they queue is ROLLED here and ANSWERED on the map — below, after a bought merchant, as the victory
@@ -1010,6 +1015,8 @@ static func on_battle_end(run: Node, battle, victory: bool) -> void:
 	# policy stated at `rune_drops` above.
 	if node_type == "fight":
 		_sim_take_drop(run)
+		if ma_reward in ["ability", "rune"] and not run.award_fight_pick(ma_reward):
+			run.award_gold(node_type)
 	if node_type == "elite":
 		# Batch AN §6: drops honour the per-type stack cap, through the same
 		# Run.add_item every other grant uses — a sim that could stockpile

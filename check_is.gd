@@ -80,8 +80,11 @@ const SAVE_KEYS := {
 	"debt_seq": "feat/event-debt-taker: a number, read floored at 0; it names nothing a later build can lose",
 	"shared_picks": "feat/party-picks: `_shared_picks_door` — a card renamed or dropped, a rune rebuilt or dropped, a pick left empty dropped",
 	"oath": "feat/event-oath-stone: an oath whose event or oath this build does not hold is dropped, its tagged bonuses with it (`_drop_stale_save_keys`)",
+	"trades_made": "MA: a number, read floored at 0; it names nothing a later build can lose",
+	"pending_trade": "MA: `_pending_trade_door` — read through the party picks' own door; a trade left with nothing to offer is over",
 }
 const MEMBER_KEYS := {
+	"traded_in": "MA: ability names, renamed or dropped with the rest (`_rename_saved_cards`)",
 	"key": "IQ §4: a class this build lacks refuses the save",
 	"spec": "IQ §4: a lineage this build lacks is read again off the engines",
 	"class_core": "LS: read at its door: a core he does not hold is passed over (`Classes.hero_title`), so one this build lacks names nothing",

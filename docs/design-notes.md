@@ -4,6 +4,19 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## Rewards on the map, and the trade (Batch MA) — 2026-12-26
+
+**Why the rewards are dealt whole, not rolled one at a time.** A roll a fight would drift: some zones would hold no rune fight at all. Dealing
+the zone's counts at once keeps every zone at the same mix, and the fork rule then costs nothing.
+
+**Why two fights at a fork never match.** The reward is there to give a fork a reason. Two gold fights side by side are one choice drawn twice.
+
+**Why the three are hidden until the gold is paid.** Seen first, a trade is a free look at the pool, and the player would open it at every
+Peddler to browse. The trade is saved as it is paid, so a quit is no look either.
+
+**Why the basic attack and Summon Companion stay.** With no attack that is always there a hero can be left with nothing to do on his turn,
+and with no summon every companion card and rune in the kit goes dead with nothing on it to say so.
+
 ## The Mender (Batch LZ) — 2026-12-26
 
 **Why the heal comes after the whole attack.** A heal between two strikes would be health for the second one to take, and against a
