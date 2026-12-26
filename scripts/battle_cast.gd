@@ -74,6 +74,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	_resolve_cost(ctx)
 	await _resolve_approach(ctx)
 	await _resolve_blow(ctx)
+	await _mender_answers(ctx.bled_heroes)
 	await _resolve_close(ctx)
 	_blow_by = was_blow
 	_tar_lit = was_lit
@@ -2269,6 +2270,8 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# BATCH KE §1 — the blow was cut above (`rb_cut`): the door passes it once uncut.
 		strike_target.rootbound_precut = rb_cut > 0.0
 		var result: Dictionary = strike_target.take_hit(final, pr)
+		if not attacker.is_hero and not is_counter:
+			_mender_notes(ctx.bled_heroes, strike_target, int(result["lost"]))  # feat/mender-core
 		_blow_spill(attacker, strike_target, pr)
 		if attacker.is_hero and not strike_target.is_hero and pr > 0:
 			_stat_bd(attacker, pr)

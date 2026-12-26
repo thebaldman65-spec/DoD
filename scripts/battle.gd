@@ -6351,6 +6351,7 @@ class ResolveCtx extends RefCounted:
 	var opening_mult: float
 	var butchers_paid: bool
 	var hit_i: int
+	var bled_heroes: Array = []  # feat/mender-core — each hero this enemy's attack took health from, once
 
 
 # ══ feat/fight-modifiers — THE DOORS EVERY PART OF THE BATTLE SCRIPT ASKS ════════════════════════════════════════════

@@ -289,8 +289,9 @@ func _s0_the_nine() -> void:
 		var rule_n := pids.filter(func(p): return Classes.is_rule_engine(String(p))).size()
 		# BATCH LW — the count is the class's: seven for the Warrior since the Avenger, the Hunter's rules three, his three.
 		# BATCH LY — the Butcher: the Warrior's eight, four of them rules.
-		var want_n := 8 if ck == "warrior" else 6
-		ok(pids.size() == want_n and rule_n == int({"warrior": 4, "hunter": 3}.get(ck, 2)),
+		# BATCH LZ — the Mender: the Cleric's seven, three of them rules.
+		var want_n := int({"warrior": 8, "cleric": 7}.get(ck, 6))
+		ok(pids.size() == want_n and rule_n == int({"warrior": 4, "hunter": 3, "cleric": 3}.get(ck, 2)),
 			"§0: the %s holds %d engines, %d of them rules, against %d (%s)" % [ck, pids.size(), rule_n, want_n, str(pids)])
 		for pid in pids:
 			var rid := Runes.engine_rune_id(String(pid))
@@ -449,7 +450,7 @@ func _s1_the_deal() -> void:
 		ok(seen.size() == six.size(), "§1: all %d %s engines are dealt (%d seen)" % [six.size(), ck, seen.size()])
 		var rare: Array = []
 		for rid2 in six:
-			# Three of six is one deal in two, three of eight (LY) three in eight; 600 deals put a fair draw within a
+			# Three of six is one deal in two, three of eight (LY) three in eight, three of seven (LZ) three in seven; 600 deals put a fair draw within a
 			# few points of that, so seven tenths of it (35% of six) is a floor only a broken deal falls under.
 			if float(seen.get(rid2, 0)) / n < 0.7 * 3.0 / six.size():
 				rare.append("%s %d" % [rid2, int(seen.get(rid2, 0))])

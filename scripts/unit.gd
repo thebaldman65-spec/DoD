@@ -236,6 +236,7 @@ var block_chance := 0.0    # Block: fully negates an incoming attack (pure tanks
 var dmg_bonus := 0.0       # global damage multiplier bonus (relics)
 var type_dmg_bonus := {}   # dmg_type -> bonus fraction (relics)
 var bleed_buildup := 0     # bleeds out at 100
+var renewal_early := false # feat/mender-core — a living Mender stands, so this hero's Renewal answers a hit (stamped by `battle._reread_menders`)
 var wounds_hold := false   # feat/butcher-core — a living Butcher holds this enemy's wounds (stamped by `battle._wounds_hold`'s readers)
 var resists := {}          # dmg_type -> fraction reduced (negative = vulnerable)
 var abilities: Array = []
@@ -4289,6 +4290,32 @@ func add_bleed(amount: int) -> bool:
 	return bled
 
 
+# feat/mender-core — A RENEWAL'S TURN SPENT AHEAD OF THE CLOCK (its heal came early, `battle._mender_answers`): one turn off, and
+# at its last it ends as the clock ends one, with the clock's line and the clock's hook. A battle-long one spends nothing.
+const RENEWAL_EARLY_WORDS := "When an enemy's attack takes health from\nthis hero, the next heal comes at once."
+
+
+func spend_renewal_turn() -> void:
+	var s := get_status("renewal")
+	if s.is_empty() or int(s.turns) < 0:
+		return
+	s.turns = maxi(int(s.turns) - 1, 0)
+	if int(s.turns) > 0:
+		_refresh_chips()
+		return
+	_proc_log("   → %s fades from %s" % [s.label, unit_name])
+	statuses = statuses.filter(func(x): return x.id != "renewal")
+	_refresh_chips()
+	if status_expired_cb.is_valid():
+		status_expired_cb.call(self, "renewal")
+
+
+# feat/mender-core — the body lit green for a moment as its heal comes early, `hit_react`'s white turned to the heal's colour.
+func mend_react() -> void:
+	sprite.self_modulate = Color(0.9, 2.4, 1.0)
+	create_tween().tween_property(sprite, "self_modulate", _base_tint, 0.45)
+
+
 # feat/butcher-core — the wound opened by a hand and not by its own filling (the Butcher's basic attack, Gut Rip): the whole
 # meter is spent, whatever it holds. The caller applies the bleedout, as it does for `add_bleed`.
 func spend_wound() -> void:
@@ -4692,6 +4719,8 @@ func _refresh_chips() -> void:
 			tip = "%s\n%s" % [s.label, s.desc]
 		elif BEARER_TURN_STATUSES.has(String(s.id)):
 			tip = "%s (%s)\n%s" % [s.label, bearer_turn_words(int(s.turns)), s.desc]
+		if renewal_early and String(s.id) == "renewal":
+			tip += "\n" + RENEWAL_EARLY_WORDS
 		var cut := status_cut(s) if is_hero and i >= first_cut else ""
 		if cut != "":
 			tip = "%s: %s" % [PLATE_CUT_WORDS[cut], tip]
@@ -5459,7 +5488,7 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 	# the delta would count health the hero got straight back, and a refused
 	# death would be filed as a killing blow — the recap would name a hit that
 	# killed nobody as the thing that killed you.
-	_report_taken(amount, hp_before)
+	var lost := _report_taken(amount, hp_before)
 	if resource_name == "Rage":
 		resource = mini(resource + 10, max_resource)
 	# Enraged (talent): dropping below half HP grants a stacking damage buff,
@@ -5684,7 +5713,7 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 	if has_engine("bloodrage") and not dead:
 		frenzy_bonus()
 	refresh_bars()
-	return {"died": dead, "broke": just_broke, "bd": applied_bd}
+	return {"died": dead, "broke": just_broke, "bd": applied_bd, "lost": lost}
 
 
 # Damage from DoT effects (Burn). No Pressure, no hurt animation. Returns true on death.
@@ -5694,12 +5723,13 @@ func take_hit(amount: int, pressure_add: int) -> Dictionary:
 # make the taken column disagree with the health bar. `hp_before` is passed
 # through unchanged because the killing-blow line wants what the hit landed
 # against, not what survived it.
-func _report_taken(amount: int, hp_before: int) -> void:
+# feat/mender-core — and it hands back the health it reported, which `take_hit` returns as `lost`.
+func _report_taken(amount: int, hp_before: int) -> int:
 	if amount <= 0:
-		return
+		return 0
 	var lost := hp_before - hp
 	if lost <= 0:
-		return
+		return 0
 	# BATCH BO §5 — SECOND WIND's ledger rides the ONE door BL already built,
 	# so it books the health actually removed, below every death refusal, and a
 	# future damage source cannot forget to report to it. BOUNDED TO TWO KEYS:
@@ -5727,6 +5757,7 @@ func _report_taken(amount: int, hp_before: int) -> void:
 	var past_last := maxi(amount - lost, 0) if hp <= 0 else 0
 	if damage_taken_cb.is_valid():
 		damage_taken_cb.call(self, lost, hp_before, past_last)
+	return lost
 
 
 # The damage this unit has taken across the CURRENT turn and the one before

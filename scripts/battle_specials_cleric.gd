@@ -509,6 +509,7 @@ func _special_kit_heal(attacker: BattleUnit, ab: Ability, target: BattleUnit, gr
 			attacker.unit_name, ab.display_name, target.unit_name, mn_got,
 			int(round(mn_pct * 100)),
 			" [PERFECT]" if is_perfect else ""], "#70d878")
+		_mender_lays(attacker, target)
 
 
 func _special_consecration(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: String, mult: float,

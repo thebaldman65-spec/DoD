@@ -1135,6 +1135,12 @@
 		"desc": "A Cleric engine.",
 		"payload": {}
 	},
+	"engine_mender": {
+		"name": "Rune of the Mender (core)", "scope": "class:cleric",
+		"price": 150, "engine": "mender",
+		"desc": "A Cleric engine.",
+		"payload": {}
+	},
 	"engine_quarry_hunt": {
 		"name": "Common Foe", "scope": "class:hunter",
 		"price": 150,

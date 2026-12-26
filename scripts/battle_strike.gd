@@ -2528,6 +2528,7 @@ func _on_unit_died(u: BattleUnit) -> void:
 	if u.is_hero and not u.is_companion:
 		_fm_heroes_fell += 1  # feat/fight-modifiers — a fall, for the run's tracking
 		_reread_wounds()  # feat/butcher-core — with the Butcher down, his wounds stand under the ordinary rule
+		_reread_menders()  # feat/mender-core — with the Mender down, a Renewal waits for its turns
 	if not u.is_hero:
 		# BATCH KS §1 — AND A BODY THAT ENTOMBS FALLS: every hero it Entombed thaws.
 		if u.entombs:
@@ -3482,6 +3483,7 @@ func _open_live_payloads() -> void:
 
 func _on_unit_revived(u: BattleUnit) -> void:
 	_reread_wounds()  # feat/butcher-core — a Butcher risen holds them again; a Raised body's meter shows
+	_reread_menders()  # feat/mender-core — and a Mender risen calls them early again
 	# BATCH KE §1 — A BODY OF THE WARBAND STANDS BACK UP (a mender's Raise, Call the Drowned): the chip is re-read, so a
 	# Rootbound body that stood alone wears it again. Above the hero gate, which every line below it is for.
 	if u != null and not u.is_hero:

@@ -521,9 +521,9 @@ func _s2_data() -> void:
 	# **BATCH LV MOVED HF's 20 -> 25 AND THE CREST'S 5 -> 6**: five class runes and Breaking Tide, none written for a lineage.
 	ok(live == 91 and hf_live == 25 and crest_live == 6 and live - hf_live - crest_live == 60,
 		"§2c: the live pool is %d (%d of them HF's, %d the crest's), not 60 + 25 + 6 — one out and one in was not the trade" % [live, hf_live, crest_live])
-	# **BATCH LW MOVED THE ENGINES 24 -> 25**: the Rune of the Avenger (core). **BATCH LY: 25 -> 26**, the Butcher's.
-	ok(engines == 26 and engines_of == engines,
-		"§2c: ...and the twenty-six ENGINE runes beside it all wear `Rune of the …`, the charter's names (%d of %d)"
+	# **BATCH LW MOVED THE ENGINES 24 -> 25**: the Rune of the Avenger (core). **BATCH LY: 25 -> 26**, the Butcher's. **BATCH LZ: 26 -> 27**, the Mender's.
+	ok(engines == 27 and engines_of == engines,
+		"§2c: ...and the twenty-seven ENGINE runes beside it all wear `Rune of the …`, the charter's names (%d of %d)"
 			% [engines_of, engines])
 	# BATCH HC §1 — the Hunter's since the spec scope went, written for the
 	# Sharpshooter; offered only while Lethal Aim is slotted (`Runes.ENGINE_READ`).
