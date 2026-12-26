@@ -39,6 +39,8 @@ runes*) at its starting value, record it in the tables, and make every count of 
   not, each other Warrior core among them; the mark's length, refresh and end, on a turn taken and a turn lost; a hero of each
   class striking a marked, an Exposed and a bare enemy; and a Warrior with this core and the starting kit alone marking with
   Mocking Blow.
+- **Controls**: three rules broken one at a time in a scratch copy — a strike back that marks, a mark of two turns, 15% for 20%. The gate went
+  red on each, in the section that holds it.
 - **The 20%, measured** over 24 seeded blows each: Warrior 187 → 225 a blow, Mage 209 → 250, Cleric 359 → 430, Hunter 154 → 184. The
   counter to the parry that marked: 129 → 154.
 - **Looked at in the running game** (a copy of the game with its own save folder, so the designer's save was not touched): the
