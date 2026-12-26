@@ -3512,6 +3512,25 @@
    ],
    "throws_obs": 1,
    "note": "**NEW AT LZ.** The Mender, the Cleric's Renewal core: Heal leaving Renewal, the better one staying, the early heal and what does not bring it, the Cleric's fall, the chip, Bloom, and Heal and Renewal with no Mender."
+  },
+  "check_ma": {
+   "kind": "gate",
+   "checks": [
+    91,
+    91
+   ],
+   "checks_obs": 1,
+   "fails": [
+    0,
+    0
+   ],
+   "fails_obs": 1,
+   "throws": [
+    0,
+    0
+   ],
+   "throws_obs": 1,
+   "note": "**NEW AT MA.** The map's rewards (the mix, no fork of ordinary fights alike, the hover and the badge, what a fight pays live) and the Peddler's trade (price, pieces, the three, opening abilities, fewer and none left, the Oath of Poverty, the save, the screen)."
   }
  }
 }

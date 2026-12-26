@@ -13,7 +13,7 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 const RULE_TEXT := "Trade in: give up an ability or rune and choose one of three from the same class. Costs %d gold. Each trade this run costs %d more than the last."
 const MARGIN := 24.0
 const COL_GAP := 12.0
-const LIST_TOP := 176.0
+const LIST_TOP := 192.0
 const LIST_BOTTOM := 660.0
 const CARD_W := 400.0
 
