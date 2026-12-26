@@ -67,6 +67,8 @@ Under 100 the plate shows the drop it always did. From 100 a held wound shows it
 - **The totals pinned on purpose** (core runes, authored runes, the Warrior's cores, status-laying sites) were moved by one, each with a note.
 - **Baselines moved** by the new content alone, each with a note: 16 rows and the new one.
 - **The quick tier, three lanes**: 90 targets, no failure.
+- **The full run, three lanes, on `7bdeb49`** (23:19–23:49): 239 targets, 79,212 checks, no failure. `check_de`: 978 checks, no failure, no
+  notice. This line is the only thing written since; the gates that read the reports were re-read by name.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
