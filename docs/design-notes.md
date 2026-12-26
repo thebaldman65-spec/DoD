@@ -4,6 +4,20 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Mender (Batch LZ) — 2026-12-26
+
+**Why the heal comes after the whole attack.** A heal between two strikes would be health for the second one to take, and against a
+killing blow it would be a second life. Coming last, it answers the hit and never undoes it.
+
+**Why only a hit that takes health counts.** An early heal is one that is not there later. Spending it on a hero whose Block or ward
+already did the work would take the price and give nothing for it.
+
+**Why a share of another hero's blow does not count.** The player chooses who holds Renewal by reading who will be hit. A split blow
+would spend it on heroes nobody aimed at, all at once.
+
+**Why the hero lights green.** The blow and the heal come within a second of each other on the same body, and two numbers alone read
+as one. The colour says the second one is a different thing.
+
 ## The Butcher (Batch LY) — 2026-12-25
 
 **Why the wound is read before the hit.** The basic attack that opens is the one that finds the wound ready. If the same hit could

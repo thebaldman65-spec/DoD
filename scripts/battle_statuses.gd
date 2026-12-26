@@ -628,6 +628,8 @@ func _apply_status(target: BattleUnit, id: String, turns: int, power := 0,
 		_log("   → %s is Hallowed — the %s cannot take hold" % [target.unit_name,
 			String(STATUS_INFO[id][0])], "#e8c860")
 		return
+	if id == "renewal":
+		target.renewal_early = _mender_stands_for(target)  # feat/mender-core — read as it lands, for its chip
 	var info: Array = STATUS_INFO[id]
 	# Permafrost: Chilled stacks the Cryomancer applies NEVER expire (-1 =
 	# battle-long). Scoped to the src — enemy-applied chill keeps the
@@ -4601,6 +4603,74 @@ func _renewal_tick(u: BattleUnit) -> void:
 		var wd_c := _living_hero_with("vestments_pct")
 		if wd_c != null:
 			_vestments_ward(wd_c, u, ren_got)
+
+
+# ══ feat/mender-core — THE MENDER, THE CLERIC'S RENEWAL CORE ═════════════════════════════════════════════════════════
+# HIS HEAL LEAVES RENEWAL on the hero it healed, once the heal has landed: the real status, laid as the Renewal card lays it
+# (`_special_renewal`: the healer's terms at the cast, On the Mend and Blessed Vestments riding it), at the core's own share and
+# turns. It never takes a better one: what stands is kept when it has more healing left, its tick times its turns (Bloom's
+# count), and is replaced whole otherwise, so the two are never added.
+func _mender_lays(cleric: BattleUnit, hero: BattleUnit) -> void:
+	if not cleric.has_engine("mender") or not hero.is_hero or hero.is_companion or hero.dead:
+		return
+	var tick := maxi(int(round(cleric.max_hp * 0.01 * Classes.MENDER_RENEWAL_PCT * _healing_done_mult(cleric))), 1)
+	var turns := hero.laid_turns(Classes.MENDER_RENEWAL_TURNS + cleric.sanctity_turn_bonus())
+	var had := hero.get_status("renewal")
+	if not had.is_empty():
+		var left := maxi(int(had.get("tick", 15)), 1) * int(had.turns)
+		var whole := tick * turns
+		if int(had.turns) < 0 or left > whole:
+			var words := "the battle's" if int(had.turns) < 0 else str(left)
+			_log("   → Rune of the Mender (core): %s's Renewal has more left to heal (%s to %d) and stays" % [hero.unit_name, words, whole], "#70d878")
+			return
+	_apply_status(hero, "renewal", Classes.MENDER_RENEWAL_TURNS, 0, tick, cleric)
+	hero.update_status("renewal", "R+", "Renewal: restores %d HP at the start\nof each turn (%d%% of the caster's\nmax health)." % [
+		tick, Classes.MENDER_RENEWAL_PCT], -1, turns)
+	var st := hero.get_status("renewal")
+	st["mend"] = cleric.on_mend_pct
+	st["ward"] = cleric.vestments_pct
+	_log("   → Rune of the Mender (core): Heal leaves Renewal on %s — %d HP/turn for %s" % [hero.unit_name, tick,
+		BattleUnit.turns_words(turns)], "#70d878")
+
+
+# A blow of an enemy's attack took health from the hero it struck: he is noted once, however many strikes land. A share of the
+# blow another hero carried (Sacred Resolve, Steadfast, a vow) is no hit on him.
+func _mender_notes(bled: Array, victim: BattleUnit, lost: int) -> void:
+	if lost > 0 and victim.is_hero and not victim.is_companion and not bled.has(victim):
+		bled.append(victim)
+
+
+# THE EARLY HEAL, once the attack has landed on everyone and everything it drew has answered: each hero it took health from and who
+# still stands has his Renewal's next heal now, through the one tick, for one of its turns. It asks a living Mender here, after
+# the attack, so a blow that fells him answers nobody.
+func _mender_answers(bled: Array) -> void:
+	if battle_over or bled.is_empty() or _living_hero_passive("mender") == null:
+		return
+	var due: Array = bled.filter(func(h): return not h.dead and h.has_status("renewal"))
+	if due.is_empty():
+		return
+	await _wait(0.6)  # the blow's own number has risen clear by then
+	_sfx("heal", -6.0, 1.15)
+	for h in due:
+		_log("   → Rune of the Mender (core): the blow calls %s's Renewal early" % h.unit_name, "#70d878")
+		_renewal_tick(h)
+		h.spend_renewal_turn()
+		h.float_text("RENEWAL", Color(0.45, 0.9, 0.5))
+		if not sim:
+			h.mend_react()
+
+
+# Does this hero's Renewal answer a hit: while a living hero holds the core. Its chip says so, re-read as a hero falls or rises.
+func _mender_stands_for(u: BattleUnit) -> bool:
+	return u.is_hero and not u.is_companion and _living_hero_passive("mender") != null
+
+
+func _reread_menders() -> void:
+	for h in heroes:
+		var early := _mender_stands_for(h)
+		if early != h.renewal_early:
+			h.renewal_early = early
+			h._refresh_chips()
 
 
 # BATCH LV — OVERFLOWING GRACE (Cleric): THE HEALTH A RENEWAL HEALS PAST FULL BECOMES A WARD ON ITS BEARER, to a share of the

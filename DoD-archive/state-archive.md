@@ -17,6 +17,14 @@ heading stands in both files. **Since JE §3 it also takes what `CLAUDE.md` clos
 
 ---
 
+## ARCHIVED AT LZ — 2026-12-26, FROM `docs/state.md` AS LY LEFT IT (`d063b02`)
+
+- **LY calls** — the seven [play] calls and the [minor] ones in `docs/reports/LY.md`, NEEDS A RULING. [LY]
+
+  Closed in part: the designer kept the seven [play] calls (1–7) as built on 26 December. The [minor] ones (8–12) stay open in the live file.
+
+---
+
 ## ARCHIVED AT LV — 2026-12-24, FROM `docs/state.md` AS LU LEFT IT (`6208159`)
 
 - **LU calls (feat/shared-mechanics)** — ruled 23 Dec: calls 1, 5, 6 and 7 kept as built (Perfect-only crits are no Crit builders, an affliction on a striker is no Retaliation, Mana Shield is no Ward; heroes' meters do not escalate; the six keyword colours and words; class selection not gated); 2–4 overturned and built (payoffs labelled; access blocks payoffs only). Open from the 23 Dec work: the label's wording `Needs: a <mechanic> builder`, and the Peddler and single grants still holding a waiting payoff back (`docs/reports/LU.md`, NEEDS A RULING).

@@ -185,7 +185,8 @@ const SRC_FLOOR := 107
 # attack lights on it, Overflowing Grace's ward, Brand of Judgment's mark and Hold the Breach's guard.
 # **BATCH LW MOVED IT 236 -> 237, AND SAYS WHY. Net +1, one arrival, with a source.** Payback, laid by the Avenger who was struck.
 # **BATCH LY MOVED IT 237 -> 238. Net +1, one arrival, with a source.** The Butcher's full wound takes its enemy's next turn, a Stun.
-const CALL_SITES := 238
+# **BATCH LZ MOVED IT 238 -> 239. Net +1, one arrival, with a source.** The Renewal the Mender's Heal leaves.
+const CALL_SITES := 239
 
 # Four plain afflictions: all in `DEBUFF_IDS`, none sticky, none on the boss
 # immunity list, so `_harvest_yield` counts all four and `purge_debuffs` takes

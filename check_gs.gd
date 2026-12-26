@@ -236,7 +236,8 @@ func _s0_the_minimum() -> void:
 	var carrying := 0
 	var engines := _all_engines()
 	# BATCH LW — 24 -> 25, the Warrior's Avenger; every count below reads this list. BATCH LY — 25 -> 26, his Butcher.
-	ok(engines.size() == 26, "§0: the classes hold %d engines, not twenty-six" % engines.size())
+	# BATCH LZ — 26 -> 27, the Cleric's Mender.
+	ok(engines.size() == 27, "§0: the classes hold %d engines, not twenty-seven" % engines.size())
 	for key in SEATS:
 		var bare: Array = _names(Classes.opening_kit(key, "", []))
 		var basic := String(Classes.kit(key)[0].display_name)

@@ -2178,8 +2178,8 @@ static func protected_names(spec: String) -> Array:
 # a hero is dealt three of his class's engines at class selection and takes one,
 # he may hold two, and each engine's ENABLER travels with it and sits outside
 # the slot count. **TWENTY-FOUR EXIST, SIX A CLASS** — the twelve spec passives,
-# FT's three spines, and GO's nine rule engines (below) — and the Avenger and the Butcher since, the Warrior's
-# seventh and eighth: how many a class holds is its data's (`class_engines`), never a figure written anywhere.
+# FT's three spines, and GO's nine rule engines (below) — and the Avenger, the Butcher and the Mender since, the
+# Warrior's seventh and eighth and the Cleric's seventh: how many a class holds is its data's (`class_engines`), never a figure written anywhere.
 #
 # **AN ENGINE'S ID IS ITS PASSIVE ID**, the string `battle.gd` and `unit.gd`
 # already branch on (`bloodrage`, `pack`, `lethal_aim` …), so nothing below is a
@@ -2257,6 +2257,9 @@ const PAYBACK_PCT := 20              # feat/avenger-core, the design's starting 
 const BUTCHER_BLEED := 15            # Bleed each damaging hit of the Warrior's abilities adds
 const WOUND_CAP := 200               # where a held wound stops climbing, and what the full bleedout asks
 const WOUND_CAP_PCT := 40            # % of maximum health a bleedout opened at the cap deals
+# feat/mender-core — THE MENDER, the design's starting values.
+const MENDER_RENEWAL_TURNS := 3      # turns of the Renewal the Cleric's Heal leaves
+const MENDER_RENEWAL_PCT := 5        # % of the Cleric's maximum health it heals a turn
 
 const RULE_ENGINES := {
 	"savage_assault": {"class": "warrior", "name": "Reaver"},
@@ -2267,6 +2270,7 @@ const RULE_ENGINES := {
 	"siphon": {"class": "mage", "name": "Leech"},
 	"covenant_oath": {"class": "cleric", "name": "Oathkeeper"},
 	"judgment": {"class": "cleric", "name": "Arbiter"},
+	"mender": {"class": "cleric", "name": "Mender"},  # feat/mender-core — the Cleric's Renewal core, his seventh
 	"volley": {"class": "hunter", "name": "Volley"},
 	"ambusher": {"class": "hunter", "name": "Ambusher"},
 	"field_kit": {"class": "hunter", "name": "Medic"},
@@ -2324,6 +2328,11 @@ static func _rule_engine_desc(pid: String) -> String:
 				+ "Cleric stands, an ally damaging the judged\nenemy heals every ally %d%% of that damage,\n"
 				+ "and when it falls, the enemy with the most\nhealth is judged in its place.") % [
 				nm, JUDGMENT_HEAL_PCT]
+		"mender":
+			# feat/mender-core — the designer's words, broken to the text standard.
+			return ("%s: the Cleric's Heal also leaves\nRenewal on that hero for %d turns, healing\n%d%% of the Cleric's maximum health a turn.\n"
+				+ "When an enemy's attack takes health from a\nhero with Renewal, that hero's next\nRenewal heal happens at once and uses up\n"
+				+ "one of its turns, once per attack.") % [nm, MENDER_RENEWAL_TURNS, MENDER_RENEWAL_PCT]
 		"volley":
 			# BATCH KB — the designer's rule, rendered to the text standard (shown in `docs/reports/KB.md` for review).
 			return ("%s: in an attack, each arrow the Hunter\nor a fielded companion lands on an enemy —\n"
@@ -2377,7 +2386,8 @@ static func engine_class(pid: String) -> String:
 
 
 # Every engine a class can hold: spec engines in SPEC_IDS order, then its spine,
-# then its rule engines (GO): six for every class, and eight for the Warrior since feat/butcher-core.
+# then its rule engines (GO): six for the Mage and the Hunter, eight for the Warrior since feat/butcher-core, and
+# seven for the Cleric since feat/mender-core.
 static func class_engines(class_key: String) -> Array:
 	var out: Array = []
 	for spec in SPEC_IDS.get(class_key, []):
@@ -2945,7 +2955,9 @@ const MECHANIC_ENGINES := {"volley": ["bleed"], "overburn": ["burn"],
 	# comes back on it is every hero's harder blows, not health or Break at once.
 	"avenger": ["retaliation"],
 	# feat/butcher-core: each hit of the Warrior's abilities adds Bleed, and his basic attack opens what the heroes have filled.
-	"butcher": ["bleed"]}
+	"butcher": ["bleed"],
+	# feat/mender-core: the Cleric's Heal lays Renewal, and an enemy's hit brings its next heal at once.
+	"mender": ["renewal"]}
 # An engine BUILT ON a mechanic that does not build it: its passive feeds on it (the Devout's Conviction pays Faith for each absorb).
 # The report's count of cores on a mechanic reads both tables; the builder gate reads `MECHANIC_ENGINES` alone.
 const MECHANIC_ENGINE_FEEDS := {"conviction": ["ward"]}

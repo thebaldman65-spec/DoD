@@ -505,8 +505,8 @@ func _s0_the_population() -> void:
 			ok(not (e.get("payload", {}) as Dictionary).is_empty(),
 				"§0: the ordinary rune %s has no payload to trace" % id)
 	print("    %d live: %d engine runes and %d ordinary runes" % [engines + ordinary, engines, ordinary])
-	# BATCH LW — 24 -> 25: six a class, and the Warrior's seventh, the Avenger. BATCH LY — 26, his eighth, the Butcher.
-	ok(engines == 26, "§0: %d engine runes, not six a class and the Warrior's seventh and eighth" % engines)
+	# BATCH LW — 24 -> 25: six a class, and the Warrior's seventh, the Avenger. BATCH LY — 26, his eighth, the Butcher. BATCH LZ — 27, the Cleric's seventh, the Mender.
+	ok(engines == 27, "§0: %d engine runes, not six a class, the Warrior's seventh and eighth and the Cleric's seventh" % engines)
 	# THE TABLE IS THE RULED ROWS, BOTH WAYS.
 	ok(Runes.ENGINE_READ.size() == ROWS.size(),
 		"§0: `Runes.ENGINE_READ` holds %d rows against the %d ruled" % [Runes.ENGINE_READ.size(), ROWS.size()])

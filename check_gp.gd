@@ -1055,6 +1055,9 @@ func _leave(s: Node, nm: String) -> String:
 			if choice == "":
 				return ""
 			await Gate.frames(self, 3)
+			# A choice that opens a fight frees the page: the battle is the road's next step, as in check_hk (LZ's re-rolled road met it).
+			if not is_instance_valid(s):
+				return choice
 			var on := Gate.press(s, ["Continue"])
 			return choice if on == "" else on
 		"Shop":

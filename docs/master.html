@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites, then Batch LY &mdash; the Butcher, the Warrior&rsquo;s eighth core rune)</b></p>
+<p align="right"><b>Last updated: 2026-12-26 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites, then Batch LY &mdash; the Butcher, the Warrior&rsquo;s eighth core rune, then Batch LZ &mdash; the Mender, the Cleric&rsquo;s seventh core rune)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1066,7 +1066,8 @@ Command, Arcane Arrows &mdash; and the Cast Echo and Ambusher cores; Arcane Echo
 cards after which a blow on the caster hurts its striker: Retaliation, Feint, Turn the Blade, Consecrated Ground, Penance,
 Tripwire. <b>Ward</b> by the cards that lay a hero a Barrier, Interpose's charges or Vespers: Divine Shield, Mantle, Nexus Ward,
 Interpose, Vespers, Funeral Pyre; Aegis Reversal and the Rune of Conviction (core) feed it. <b>Renewal</b> by the cards that lay a
-heal at the turn's start: Renewal, Dark Pact, Consecration, Battle Trance, Bulwark of Fortitude, Salve, Spirit Bond, Resurrection.</li>
+heal at the turn's start: Renewal, Dark Pact, Consecration, Battle Trance, Bulwark of Fortitude, Salve, Spirit Bond, Resurrection &mdash; and by the Rune of the Mender (core), whose Heal
+leaves one.</li>
 <li><b>Each class leans into two mechanics and dips into two.</b> Warrior: Bleed and Retaliation, dipping Multi-hit and Renewal.
 Mage: Burn and Multi-hit, dipping Crit and Ward. Cleric: Ward and Renewal, dipping Poison and Retaliation. Hunter: Poison and Crit,
 dipping Bleed and Burn. <b>No access means no payoffs: a hero is never offered a card, core rune or rune that pays off a
@@ -1088,7 +1089,8 @@ vulnerability raises it). Stacks additively with no cap; every new application a
 AND refreshes the timer. Applied by five enemy abilities — the Orc Archer's Arrow Shot, the Spore Lobber's Spore Pod, the Rot Behemoth's
 Rotting Fist and the Withered Warden's Roots of Wrath (3 turns each) and the Hollow Crown's The Long Dark (4 turns) —
 by every Hunter's Snare Trap (4 turns), and by the Survivalist's Trapper passive (5 turns) and his cards.</li>
-<li><b>Renewal</b> (15% of the caster's max health, snapshotted at cast) and
+<li><b>Renewal</b> (15% of the caster's max health, snapshotted at cast; while a Cleric with the Rune of the Mender (core) stands, an
+enemy's attack that takes health from its bearer brings its next heal at once, &sect;6.0) and
 <b>Focus (status)</b> +10 Mana at turn start.</li>
 </ul>
 <h3>4.6 Status effects (current roster)</h3>
@@ -1290,7 +1292,8 @@ Block; a block it buys is logged as "(Split Shield)".</td></tr>
 <tr><td>Barrier</td><td>Absorbs N incoming damage, then breaks.</td></tr>
 <tr><td>Focus</td><td>+10 Mana each turn.</td></tr>
 <tr><td>Renewal</td><td>Restores HP at the start of each turn — 15% of the caster's max
-health, snapshotted (and Mercy-scaled) when cast.</td></tr>
+health, snapshotted (and Mercy-scaled) when cast. The Mender's Heal leaves one of 5% for 3 turns, and while he stands a hit that
+takes health from its bearer brings the next heal at once (&sect;6.0).</td></tr>
 <tr><td>Hallowed</td><td>Immune to new debuffs (Empowered Divine Plea, 3
 turns).</td></tr>
 <tr><td>Faith</td><td>Conviction (Devout passive): Divine Shield absorbs (2 a hit) AND
@@ -1717,7 +1720,7 @@ the board at the moment of a strike. <b>An engine rune of one class is never off
 a Warrior can never hold Burn.</p>
 <ul>
 <li><b>Class selection deals three.</b> Before the first battle each hero is dealt three of his
-class's engine runes and takes one. Every class has six and the Warrior eight, so every deal leaves three or five out.</li>
+class's engine runes and takes one. The Mage and the Hunter have six, the Cleric seven and the Warrior eight, so every deal leaves three to five out.</li>
 <li><b>Three engine slots.</b> A hero may hold three engine runes, in three slots of their own that do
 not compete with the three ordinary rune slots. The others are earned in play &mdash; a pick for the heroes sometimes
 offers one to a hero with a free core slot, a rune cache may hold one, and a drop after a normal fight can be one &mdash; only
@@ -1798,7 +1801,7 @@ Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunte
 <li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
 Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
 (the two outside their class's access are never offered, above) is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
-(&sect;4.5): a seated card, or the Rune of the Volley (core) or of the Butcher (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Overflowing Grace (Cleric) waits on Renewal, Sanctified Ward (Cleric) on Ward and Hunt by Firelight (Hunter) on Burn</b> too. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
+(&sect;4.5): a seated card, or the Rune of the Volley (core) or of the Butcher (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way (the Rune of the Mender (core) builds Renewal). <b>Overflowing Grace (Cleric) waits on Renewal, Sanctified Ward (Cleric) on Ward and Hunt by Firelight (Hunter) on Burn</b> too. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
 clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
 rune that feeds on Break is never held back</b>, because every hero builds Break: Blood for Rage and Hold the Breach (Warrior) and the crest Breaking Tide. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
@@ -1839,12 +1842,13 @@ rule engine has no lineage, and opens with his class's basic attack and his clas
 <tr><td>Rune of the Invoker (core)</td><td>Channel</td><td>—</td></tr>
 <tr><td>Rune of the Weaver (core)</td><td>Echo</td><td>—</td></tr>
 <tr><td>Rune of the Leech (core)</td><td>Siphon</td><td>—</td></tr>
-<tr><td rowspan="6">Cleric</td><td>Rune of the Holy (core)</td><td>Mercy</td><td>—</td></tr>
+<tr><td rowspan="7">Cleric</td><td>Rune of the Holy (core)</td><td>Mercy</td><td>—</td></tr>
 <tr><td>Rune of the Devout (core)</td><td>Conviction</td><td>Divine Shield</td></tr>
 <tr><td>Rune of the Occultist (core)</td><td>Wrath of the Old Gods</td><td>Hex of Ruin</td></tr>
 <tr><td>Rune of the Hierophant (core)</td><td>Sanctity</td><td>—</td></tr>
 <tr><td>Rune of the Oathkeeper (core)</td><td>Covenant</td><td>—</td></tr>
 <tr><td>Rune of the Arbiter (core)</td><td>Judgment</td><td>—</td></tr>
+<tr><td>Rune of the Mender (core)</td><td>Mender</td><td>—</td></tr>
 <tr><td rowspan="6">Hunter</td><td>Rune of the Beastmaster (core)</td><td>Pack Bond</td><td>—</td></tr>
 <tr><td>Rune of the Sharpshooter (core)</td><td>Lethal Aim</td><td>Quick Shot (every Hunter's basic)</td></tr>
 <tr><td>Rune of the Survivalist (core)</td><td>Trapper</td><td>—</td></tr>
@@ -1858,7 +1862,7 @@ adds to a Mage's non-physical damage for every 42 Mana spent in a fight; <b>Sanc
 every timed status a Cleric applies for every 13 statuses landing on a unit that lacks the status or removed from one in a fight, each status on each unit counted once a turn (a status running out does not count; a chip drawn on a nameplate
 is not a status, and counts toward none), to five steps. Each one's chip on the nameplate counts the steps built in the
 fight against its cap, and for Channel and Sanctity its hover says what the next step needs.</p>
-<p><b>The eleven rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
+<p><b>The twelve rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
 engine names in the table are internal: a player sees only the rune's name</b>, and every chip, card,
 float and log line says <i>Reaver</i>, <i>Bastion</i> and so on. Every figure below is read from
 <code>Classes</code>, and the rule text on the card is built from the same numbers.</p>
@@ -1907,6 +1911,15 @@ companions.</li>
 heals nobody. Whenever an ally damages the judged enemy afterwards, every living ally &mdash;
 companions included &mdash; heals 5% of that damage. When it falls, the enemy with the most health is
 judged in its place. A fallen Cleric judges nothing.</li>
+<li><b>Mender</b> (Cleric): the Cleric's Heal, once it has healed a hero (himself included), also leaves Renewal on that hero for 3 turns,
+healing 5% of the Cleric's maximum health a turn. Whatever raises the Renewal ability's healing raises this. It never replaces a better one:
+a Renewal with more healing left in all stays as it is, a lesser one is replaced whole, and the two are never added. Greater Heal leaves none,
+and nor does a Heal on a companion. <b>While he stands, an enemy's attack that takes health from a hero with Renewal brings that
+hero's next Renewal heal at once</b>, for one of its turns: once an attack for each hero hit, however many strikes land, after the
+whole attack has landed, so it never saves a hero from the blow that kills. It is the ordinary Renewal heal, whoever laid it and whichever card (Renewal, Dark
+Pact, Resurrection), and at its last turn the Renewal ends. A hit wholly Blocked, Parried or absorbed, a miss, damage over time, an enemy striking back and
+a share of another hero's blow (Sacred Resolve, Steadfast) do not bring it, and Consecration is no Renewal. The hero lights green as it comes, and the
+Renewal chip's hover says the rule while a Mender stands. The bot plays Heal as it always did. The Mender builds Renewal.</li>
 <li><b>Volley</b> (Hunter): in each attack, every arrow the Hunter or a companion lands on an enemy adds
 Bleed buildup to it &mdash; 4 for the first to land, 8 for the second, 12 for the third, and so on; a
 companion's blow is an arrow and never misses — a Ghostpack strike, an absent companion's strike in Call of the Wild and an Arcane Arrows splash are not arrows — and a missed or Blocked arrow adds nothing. When two or more

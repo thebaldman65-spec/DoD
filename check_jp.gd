@@ -54,7 +54,8 @@ const RENAMED_SINCE := {"Greater Heal": "Heal", "Heal": "Ministration"}
 const RUNES_ADDED_SINCE := ["engine_volley", "engine_ambusher", "red_sacrament", "seared_veins", "pale_prey",
 	"hunt_by_firelight", "overflowing_grace", "sanctified_ward", "blood_for_rage", "hold_the_breach", "breaking_tide",
 	"engine_avenger",  # BATCH LW — the Warrior's seventh core
-	"engine_butcher"]  # BATCH LY — his eighth
+	"engine_butcher",  # BATCH LY — his eighth
+	"engine_mender"]  # BATCH LZ — the Cleric's seventh
 const RUNES_MOVED_SINCE := {
 	"engine_quarry_hunt": {"name": "Rune of the Tracker (core)", "engine": "quarry_hunt", "desc": "A Hunter engine.", "payload": {}},
 	"engine_opening_strike": {"name": "Rune of the Skirmisher (core)", "engine": "opening_strike", "desc": "A Hunter engine.", "payload": {}},
