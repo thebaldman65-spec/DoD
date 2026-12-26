@@ -696,6 +696,24 @@ No card carries BREAK as its PRIMARY; former BREAK-primary cards read `["OFFENSE
 - Player text never says *party* (DL §2): the screens call it the heroes' pick (*The heroes*, *The heroes' pick — n waiting* — no ◆, which is the card's Choose alone (LJ §3) —, *the
   heroes may choose*); the save key is `shared_picks`.
 
+### Rewards on the map [MA; the designer's *Drafting and builds* §1, 26 Dec]
+- Every `fight` node carries `reward` (`gold`, `ability`, `rune`), dealt last in map birth (`Run._assign_fight_rewards`) and saved with the map:
+  `FIGHT_REWARD_MIX` 50/25/25 a zone, the nearest whole counts, and ordinary fights that share a parent (the zone's first column too) all
+  different. No re-roll. A node with none (an older save, an event's fight) reads as gold: `Run.fight_reward_of`, the one reader.
+- A pick fight pays no gold and queues the ordinary party pick (`Run.award_fight_pick`, source `fight`); the fight's rune drop stays; an empty
+  pool pays the gold. The walk copies the node's reward onto `encounter`; a new walk site does the same.
+- The map says it twice: the badge over the node (`scripts/reward_badge.gd`: a shape, a colour, a word) and the hover's *Reward:* line.
+
+### Trade in at the Peddler [MA; same]
+- Rules in `scripts/trade_in.gd`, state on the run (`trades_made`, `pending_trade`, save v24), screen in `scripts/trade_panel.gd`. 50 gold, +25 a
+  trade across the run, less the discount every listed price honours.
+- One of three (`Run._draw_party_offer`, the party pick's draw), same kind, class and hero, asked as if the piece were already gone; at most one waits,
+  labelled. Seen only after paying; one must be taken; the trade is saved as it is paid.
+- Never given or offered: core runes, crest runes. Never given: the class basic (`abilities[0]`), Summon Companion.
+- An opening ability given up is on the member's `traded_in`. **Anything that builds a hero's opening kit passes it** (`Classes.opening_kit` and
+  `kit_slots`, their last argument), or the card comes back on that surface.
+- A trade is a `peddler_purchases`, so it breaks the Oath of Poverty.
+
 ### The twelve protected cores [BO; GK; GS §1; HB; HL §1]
 `Classes.PROTECTED_CORES`, authored with a `why` per row (read the table in `classes.gd`). A lineage's protected core IS its enablers (one card for six engines, none for the other six); `lineage_slots` is zero for every lineage. Every named enabler is in its spec's opening kit and in NO pool (`test_batch_bo`): an enabler becoming draftable silently breaks its spine. Enablers travel with the engine rune: `Classes.engine_enablers`, `Classes.opening_kit` hands them to any class hero holding that engine, outside the slot count.
 
@@ -726,7 +744,7 @@ A class's three lineage shelves and class-wide shelf are ONE pool; `Classes.draf
 - The ladder is indexed by zone bosses cleared (`Run.zone_bosses_cleared`; only writer `Run.note_zone_boss_cleared()`), never by
   `zone_idx` (which stays 2 when the third zone boss dies). Reset it where `zone_idx` is reset.
 - The slot is granted in `battle._resolve_boss` by the boss dying, before the award (load-bearing: a hero at cap can receive both).
-- Pool vs loadout: `bm_abilities` is everything earned, nothing leaves it; `bm_equipped` is what he carries, and the cap binds it.
+- Pool vs loadout: `bm_abilities` is everything earned, nothing leaves it but by a trade at the Peddler [MA]; `bm_equipped` is what he carries, and the cap binds it.
   `bm_equipped` defaults to the whole pool (pre-EG saves and fixtures) — do not remove that default.
 - Three questions: CARRY → loadout (`Run.equipped_ability_names`: slot count, Kit panel, bench). SEAT next fight → loadout less
   what sits out (`Run.seated_ability_names`: battle spawn and `Run.hero_live_config` only). OWN, so not re-offered → pool
@@ -1386,7 +1404,7 @@ The pouch's swap offer and the full holding's panel are rows (`map_screen._pk_ro
 
 ### Save and profile versions [BM; FX; GH; HL §5, designer; HR; IB §0.2, designer; KB; KD; LC; LD]
 - `Profile` is v3 (ledger keyed to the class) and migrates v2 in one step; `MIN_VERSION` 2 (oldest with a migration), so v1 is refused, not zeroed. A v3 file is refused, not deleted, by a v2 build.
-- Run save is v19 (`Run.SAVE_VERSION`, the one constant `save_run` writes); a pre-v10 save is refused and cleared (`MIN_SAVE_VERSION` 10). v11–v19 (CT, EG, GF, HK, HR, KB, KD, LC, the event engine) are tolerant; do not raise the threshold to match the version.
+- Run save is v24 (`Run.SAVE_VERSION`, the one constant `save_run` writes); a pre-v10 save is refused and cleared (`MIN_SAVE_VERSION` 10). v11–v24 (CT, EG, GF, HK, HR, KB, KD, LC, the event engine, the event batches, MA) are tolerant; do not raise the threshold to match the version.
 - A save from a newer build is refused and kept (HL §5): above `SAVE_VERSION`, `load_run` refuses and `save_run`/`clear_save` are no-ops while the file is on disk (`new_run` clears through `clear_save`); main menu says so, Continue dark.
 - Bump only for a key an older build would write away, never for a value it would read generously (IB §0.2). New member keys with sane defaults (`companions_standing` GH, `wounds` LD) move no version; guard them at load.
 

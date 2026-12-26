@@ -544,6 +544,8 @@ var debt_seq := 0
 # ══ BATCH MA — TRADE IN (`scripts/trade_in.gd` holds the rules) ══════════════════════════════════════════════════════════
 # `trades_made`: the trades this run has paid for, which the price counts. `pending_trade`: a trade paid for and not yet
 # answered, {hero, kind, gave, equipped, at, offer}; {} when none waits. Both ride the save (v24).
+const TRADE_PRICE := TradeIn.PRICE            # the glossary reads the two figures here
+const TRADE_PRICE_STEP := TradeIn.PRICE_STEP
 var trades_made := 0
 var pending_trade := {}
 # ══ feat/event-oath-stone — THE OATH THE PARTY SWORE (Event 9) ═════════════════════════════════════════════════════════

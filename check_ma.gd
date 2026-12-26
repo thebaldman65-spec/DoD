@@ -343,7 +343,9 @@ func _s4_opening() -> void:
 	ok(not (_run.hero_live_config(m)["cfg"]["abilities"] as Array).any(func(a): return a.display_name == "Crushing Blow"), "§4: his sheet still carries it")
 	ok(not _offered(_run.pending_trade).has("Crushing Blow") and _run.draft_pool_left(m).has("Crushing Blow"),
 		"§4: what was given up is among the three, or is not back in the pool")
-	var took: String = TradeIn.take(_run, 0)["name"]
+	# One that waits on nothing: a card that waits on a core is carried and sits out of the fight below.
+	var ready_at := 0 if _run.party_pick_waits_label(_run.pending_trade["offer"][0]) == "" else 1
+	var took: String = TradeIn.take(_run, ready_at)["name"]
 	ok(_run.ability_slots_used(m) == used and _run.equipped_ability_names(m).has(took), "§4: its replacement does not stand in the freed slot")
 	var s := await _enter({"type": "fight", "theme": "Warband", "enemies": ["raider"]})
 	var names: Array = (s.get("heroes")[0] as BattleUnit).abilities.map(func(a): return a.display_name)
