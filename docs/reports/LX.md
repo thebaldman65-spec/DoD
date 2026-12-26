@@ -57,7 +57,9 @@ Read pixel by pixel, all twelve strips, with the Warrior's four beside them.
 - **Controls**: five faults put in one at a time in a copy — a wrong facing, a slot tint, a misplaced cast point, another class's
   sheet, the old shader. The gate went red on each.
 - **The full run before the designer's look**, on `bf20d3e`: 238 targets, 76,778 checks, no failure.
-- **The full run on the final tree**, three lanes: FULLRUN
+- **The full run on the final tree**, three lanes, on `2f5f029` (18:46–19:16): 238 targets, 76,779 checks, no
+  failure. `check_de`: 974 checks, no failure, no notice. This line is the only thing written since; the gates that read the reports
+  were re-read by name.
 
 ## THE SCREENSHOTS — `docs/reports/LX-screens/`
 
