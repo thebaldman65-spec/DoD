@@ -36,6 +36,7 @@ const NAME_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 # BATCH LQ — THE KEYWORD DOOR: a label here that shows an ability's or a rune's text is `Keywords.rich`, such a hover
 # `Keywords.give_tip` (`scripts/keywords.gd`).
 const Keywords := preload("res://scripts/keywords.gd")
+const TradeIn := preload("res://scripts/trade_in.gd")  # BATCH MA — the kit less what was traded in
 
 var hero_idx := 0
 var walk := false
@@ -180,7 +181,7 @@ func _fill() -> void:
 	# sits out below them with its reason.
 	_line("CARDS", 15, Color(0.85, 0.82, 0.75))
 	var shown: Array = []
-	var cards: Array = Classes.opening_kit(key, spec, engines)
+	var cards: Array = Classes.opening_kit(key, spec, engines, TradeIn.given(member))
 	if awake:
 		for n in Run.seated_ability_names(member):
 			var ab_n := Classes.spec_pool_ability(spec, String(n))
@@ -226,7 +227,7 @@ func _fill() -> void:
 		var why := ""
 		if on and sitting.has(String(rune.get("name", ""))):
 			state = "sits out"
-			why = Run.rune_sits_out_note(String(rune.get("id", "")), engines, Run.worn_rune_ids(member))
+			why = Run.rune_sits_out_note(String(rune.get("id", "")), engines, Run.worn_rune_ids(member), member)
 		_rich_line("   %s %s — %s" % [state.rpad(8), String(rune.get("name", "")), Runes.shown_desc(rune)], 12,
 			Color(0.45, 0.9, 0.5) if on and state != "sits out" else Color(0.62, 0.6, 0.66), why)
 	var waiting: int = Run.held_count(member)

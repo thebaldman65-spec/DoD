@@ -347,7 +347,7 @@ func _s5_tiers() -> void:
 
 func _s6_save() -> void:
 	print("\n§6 — the save")
-	ok(int(_run.SAVE_VERSION) == 23, "§6: the save version is not 23")
+	ok(int(_run.SAVE_VERSION) >= 23, "§6: the save version is below 23, the version that brought the oath")
 	_swear("poverty")
 	_fight(func(): pass, 20, 0, true, "boss")
 	var before: Dictionary = (_run.oath as Dictionary).duplicate(true)
@@ -356,7 +356,7 @@ func _s6_save() -> void:
 	var f := FileAccess.open(_run.save_path, FileAccess.READ)
 	var data: Dictionary = f.get_var(true)
 	f.close()
-	ok(int(data.get("version", 0)) == 23 and data.has("oath"), "§6: the save is not written at 23 with the oath")
+	ok(int(data.get("version", 0)) == int(_run.SAVE_VERSION) and data.has("oath"), "§6: the save is not written at its version with the oath")
 	_run.oath = {}
 	ok(_run.load_run() and _run.oath == before and _run.fight_mods == mods_before and Oaths.tier(_run) == 2,
 		"§6: the oath and its tier bonuses did not come back whole")

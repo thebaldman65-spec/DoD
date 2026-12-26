@@ -936,7 +936,7 @@ static func kit_names(member: Dictionary) -> Array:
 	# answer for what this hero holds, never the spec's alone.
 	var names: Array = []
 	for ab in Classes.opening_kit(String(member["key"]),
-			String(member.get("spec", "")), held_engines(member)):
+			String(member.get("spec", "")), held_engines(member), member.get("traded_in", [])):
 		names.append(ab.display_name)
 	for trophy in member.get("bm_abilities", []):
 		names.append(String(trophy))

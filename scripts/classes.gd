@@ -1514,14 +1514,15 @@ static func class_kit_for(class_key: String, engines: Array) -> Array:
 # is the one that does — he opens without Summon Companion and its slot is his
 # for a drafted card, so a Lethal Aim holder's kit is two slots. `engines` is
 # the SLOTTED set; left empty it is a hero holding none, who dismisses nothing.
-static func kit_slots(class_key: String, spec: String, engines: Array = []) -> int:
+# BATCH MA — and a kit card given up at the Peddler (`given`) frees its slot.
+static func kit_slots(class_key: String, spec: String, engines: Array = [], given: Array = []) -> int:
 	var counted: Array = []
 	for ab in lineage_opening(spec):
 		if not core_enablers(spec).has(ab.display_name):
 			counted.append(ab.display_name)
 	var n := 0
 	for nm in class_kit_names_for(class_key, engines):
-		if not counted.has(String(nm)):
+		if not counted.has(String(nm)) and not given.has(String(nm)):
 			n += 1
 	return n
 
@@ -2479,7 +2480,10 @@ static func lineage_opening(spec: String) -> Array:
 # the four lineages that did (Fireball, Frostbolt, Arcane Explosion, Shadowrend)
 # open on Magic Bolt and Smite like every other Mage and Cleric, and the four
 # cards are drafted by name (`basic_override_ability`).
-static func opening_kit(class_key: String, spec: String, engines: Array) -> Array:
+#
+# **BATCH MA — LESS WHAT HE GAVE UP AT THE PEDDLER** (`given`, `TradeIn.given`): an opening card traded in is gone whichever
+# route brings it. The class basic is never given up, so `abilities[0]` stays the basic.
+static func opening_kit(class_key: String, spec: String, engines: Array, given: Array = []) -> Array:
 	var cfg := {"abilities": kit(class_key)}
 	var own := engine_of_spec(spec)
 	if own != "" and engines.has(own):
@@ -2490,6 +2494,8 @@ static func opening_kit(class_key: String, spec: String, engines: Array) -> Arra
 		if es == "" or es == spec:
 			continue
 		_hold_each(cfg, lineage_opening(es))
+	if not given.is_empty():
+		cfg["abilities"] = (cfg["abilities"] as Array).filter(func(a): return not given.has(a.display_name))
 	return cfg["abilities"]
 
 

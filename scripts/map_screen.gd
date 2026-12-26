@@ -54,6 +54,11 @@ const NODE_COLORS := {
 	"endboss": Color(0.9, 0.3, 0.35),
 }
 
+# BATCH MA — what an ordinary fight pays, said on its node (`Run.fight_reward_of`): the hover's line (the designer's words), and
+# above the node a shape, a colour and a word, so the three are told apart without a hover (`scripts/reward_badge.gd`).
+const REWARD_LINES := {"gold": "Reward: gold", "ability": "Reward: choose an ability", "rune": "Reward: choose a rune"}
+const RewardBadge := preload("res://scripts/reward_badge.gd")
+
 # The lattice geometry. Column c sits at LAT_X0 + c * LAT_X_STEP inside the
 # scrolled content; row r at LAT_Y0 + r * LAT_Y_STEP. The content is wider
 # than the viewport by design — see _draw_lattice.
@@ -770,6 +775,14 @@ func _draw_node(inner: Node2D, s: int, j: int, is_next: bool, reach: Array,
 	if debug_only:
 		_add_debug_outline_at(inner, btn.position, Vector2(w, NODE_H))
 
+	# BATCH MA — the reward an ordinary fight still ahead carries, above its node; dimmed where the road there is closed.
+	if ty == "fight" and not bool(node["visited"]):
+		var badge := RewardBadge.new()
+		badge.setup(Run.fight_reward_of(node), Vector2(NODE_W, RewardBadge.H))
+		badge.position = at - Vector2(0, RewardBadge.H + 3.0)
+		badge.modulate = Color.WHITE if open_now or reachable_still else NODE_TINT_CUT
+		inner.add_child(badge)
+
 	# The column number under each node: sixteen slots and three rows want a
 	# ruler, and "which encounter is this" is the first thing a player asks.
 	var num := Label.new()
@@ -870,7 +883,7 @@ func _node_tooltip(node: Dictionary, s: int, reachable_still: bool) -> String:
 	# BATCH HK §1 — a normal fight won drops a rune, and the node says so. HR §1 —
 	# for the hero whose class it is, or the bag for a crest rune.
 	elif ty == "fight":
-		bargain = "\n\nWin it and a rune drops for one of the heroes."
+		bargain = "\n\n%s\nWin it and a rune drops for one of the heroes." % REWARD_LINES[Run.fight_reward_of(node)]
 	return "%s\n%s%s%s" % [head, _warband_tooltip(node), bargain, closed]
 
 
@@ -1116,7 +1129,7 @@ func _draw_hero_card_parts(idx: int, at: Vector2) -> void:
 				slot_btn.tooltip_text = "%s\n\n%s\n\nClick to open %s's runes." % [
 					rune["name"],
 					Run.rune_sits_out_note(String(rune.get("id", "")), Run.held_engines(member),
-						Run.worn_rune_ids(member)),
+						Run.worn_rune_ids(member), member),
 					Run.nameplate(member)]
 				slot_btn.add_theme_color_override("font_color", Color(0.85, 0.7, 0.45))
 		slot_btn.pressed.connect(Music.click)
@@ -2759,7 +2772,7 @@ func _stage_party_pass(serial: int) -> void:
 func _pp_source_words(pick: Dictionary) -> String:
 	var src := String(pick.get("source", ""))
 	var from: String = {"elite": "from the elite", "boss": "from the zone boss", "event": "from an event",
-		"bargain": "from the bargain", "market": "from the market"}.get(src, "")
+		"bargain": "from the bargain", "market": "from the market", "fight": "from the fight"}.get(src, "")
 	var what := "New ability" if String(pick.get("kind", "")) == "draft" else "Rune · from the cache"
 	if what == "New ability":
 		return "%s · %s" % [what, from] if from != "" else what
@@ -3902,7 +3915,7 @@ func _hw_rune_tile_args(idx: int, member: Dictionary, rows: Array, i: int, worn_
 	var sits_note := ""
 	if on and sitting.has(String(rune["name"])):
 		sits_note = Run.rune_sits_out_note(String(rune.get("id", "")), Run.held_engines(member),
-			Run.worn_rune_ids(member))
+			Run.worn_rune_ids(member), member)
 		a["desc"] = sits_note.replace("\n", " ")
 		a["color"] = Color(0.85, 0.7, 0.45)
 	a["tip"] = "%s\n%s" % [String(rune["name"]), Runes.shown_desc(rune)] + ("\n\n%s" % sits_note if sits_note != "" else "")
@@ -3955,6 +3968,7 @@ func _hw_abilities(overlay: Control, idx: int, ro: bool) -> void:
 		enabler_names.append_array(Classes.engine_enablers(String(pid)))
 	var kit_core: Array = []
 	var kit_enablers: Array = []
+	var traded_openers: Array = Run.TradeIn.given(member).filter(func(n): return enabler_names.has(String(n)))  # BATCH MA
 	for pname in Run.opening_kit_names(member):
 		if enabler_names.has(String(pname)):
 			kit_enablers.append(String(pname))
@@ -3987,7 +4001,8 @@ func _hw_abilities(overlay: Control, idx: int, ro: bool) -> void:
 	y = _hw_ab_section(overlay, idx, member, y, "STARTING KIT — always carried", Color(0.55, 0.62, 0.85),
 		kit_core, "kit", sitting, live, ro, "No card in the starting kit.", overlay)
 	y = _hw_ab_section(overlay, idx, member, y, "FROM CORE RUNES — carried while the rune is worn", Color(0.55, 0.62, 0.85),
-		kit_enablers, "kit", sitting, live, ro, "None: no slotted core rune brings a card.", overlay)
+		kit_enablers, "kit", sitting, live, ro, "None: no slotted core rune brings a card." if traded_openers.is_empty() \
+			else "None: %s was traded in." % " and ".join(PackedStringArray(traded_openers)), overlay)
 	y = _hw_ab_section(overlay, idx, member, y, "CARRIED — %d%s" % [on_names.size(), "" if ro else "   (click to bench)"],
 		Color(0.45, 0.9, 0.5), on_names, "on", sitting, live, ro,
 		"Nothing earned yet. A card is drafted after an elite or at an event,\nand a zone boss pays a pick of up to three."
@@ -4817,6 +4832,8 @@ func _on_node_pressed(j: int) -> void:
 		node["theme"] = Run.last_theme
 	Run.encounter = {"type": ty, "enemies": warband,
 		"theme": node.get("theme", "Warband")}
+	if ty == "fight":
+		Run.encounter["reward"] = Run.fight_reward_of(node)  # BATCH MA — what the map showed is what the victory pays
 	Run.arm_fixed_modifier(ty)  # BATCH BM §5: rung 3's second twist
 	Run.arm_decay_twist(ty)  # BATCH LC — the Decay's twist, past a mark, where no bargain is offered
 	Run.save_run()

@@ -67,6 +67,9 @@ func _ready() -> void:
 	Look.wear(self)
 	_roll_offers()
 	_draw_screen()
+	# BATCH MA — a trade paid for before the game was closed is answered first.
+	if not Run.pending_trade.is_empty():
+		_open_trade()
 
 
 # ══ BATCH FM §2 — AN EMPTY COLUMN IS RECORDED, NOT JUST SKIPPED ═════════════
@@ -94,7 +97,9 @@ func _roll_offers() -> void:
 		# offered the same one. It rides `exclude_names`, the channel a triple's
 		# own candidates already use, and it excludes nothing a class-scoped
 		# offer could have drawn.
-		var on_counter: Array = []
+		# BATCH MA — nor one a paid trade has on offer.
+		var on_counter: Array = Run.pending_trade.get("offer", []).filter(func(e): return e.has("rune")).map(
+			func(e): return String(e["rune"]["name"]))
 		for o in offers:
 			on_counter.append(String((o["rune"] as Dictionary)["name"]))
 		# BATCH HL §1 — `peddler_rune`, NOT `generate_rune`: the counter never holds
@@ -112,7 +117,8 @@ func _roll_offers() -> void:
 
 func _draw_screen() -> void:
 	for child in get_children():
-		child.queue_free()
+		if not child.has_meta("trade_panel"):  # BATCH MA — it stands over the screen while the counter under it is redrawn
+			child.queue_free()
 
 	var bg := ColorRect.new()
 	bg.size = Vector2(1536, 864)
@@ -450,6 +456,25 @@ func _draw_screen() -> void:
 	leave.add_theme_color_override("font_color", Look.GOLD)
 	leave.pressed.connect(_leave)
 	add_child(leave)
+
+	# BATCH MA — TRADE IN: one ability or rune given up for one of three (`scripts/trade_panel.gd`, LOADED: it names `Run`).
+	var trade := Button.new()
+	trade.text = "Trade In — %dg" % Run.TradeIn.price(Run)
+	trade.custom_minimum_size = Vector2(220, 48)
+	trade.position = Vector2(924, 768)
+	trade.set_meta("trade_in", true)
+	trade.pressed.connect(_open_trade)
+	add_child(trade)
+
+
+func _open_trade() -> void:
+	var tp: Control = load("res://scripts/trade_panel.gd").new()
+	tp.set_meta("trade_panel", true)
+	add_child(tp.setup(offers.map(func(o): return String((o["rune"] as Dictionary)["name"]))))
+	tp.changed.connect(func():
+		_sell_pending = ""
+		_rune_sell_pending = ""
+		_draw_screen())
 
 
 # BATCH FM §2 — the hero as the player reads them on the map:
