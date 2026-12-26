@@ -51,7 +51,8 @@ Read pixel by pixel, all twelve strips, with the Warrior's four beside them.
 - **Controls**: four faults put in one at a time in a copy — a wrong facing, a slot tint, a misplaced cast point, another class's
   sheet. The gate went red on each.
 - **Quick tier**, before the Fireball's change: 89 targets, no failure.
-- **The full run, three lanes**: FULLRUN
+- **The full run, three lanes**, on `bf20d3e` (17:58–18:28): 238 targets, 76778 checks, no failure. `check_de`: 974 checks, no failure, no
+  notice. This line is the only thing written since; the gates that read the reports were re-read by name.
 
 ## THE SCREENSHOTS — `docs/reports/LX-screens/`
 
