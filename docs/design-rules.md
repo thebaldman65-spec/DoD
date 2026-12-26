@@ -182,7 +182,7 @@ The Shared Hide ruling said the companion inherits EVERYTHING in the hero multip
 ## Runes and engines
 
 ### The engine rune charter [GK; GO; IA §2, designer]
-No specs and no core engines: a hero is a CLASS; what made a spec is an ENGINE RUNE. An engine is a rule that changes how a hero fights for the whole run — not necessarily a resource. Each class has six engine runes, scoped to its class (a Warrior can never hold Burn). At class selection, before the first battle, a hero is dealt three of his six and takes one (`Run.deal_engines`, frozen on the member; `Run.awaken` is the one door, sim included). A hero may hold THREE engine runes (`Run.ENGINE_SLOTS`, every reader asks by name; no save carries a slot count) in dedicated slots separate from the three ordinary ones. Others come from the ordinary rune pool (only his class's six). Engines can be dropped and swapped, to nothing (`Run.toggle_engine`). An engine rune costs the flat rune price (150g since HK §3). `passive_id` is deleted: a unit holds `engines`, every read is `has_engine(id)`. Whether three cores dilute the directional is watched in play (`docs/state.md`; earned-third-slot lever recorded, unbuilt).
+No specs and no core engines: a hero is a CLASS; what made a spec is an ENGINE RUNE. An engine is a rule that changes how a hero fights for the whole run — not necessarily a resource. Each class has six engine runes, the Warrior seven [LW], scoped to its class (a Warrior can never hold Burn). At class selection, before the first battle, a hero is dealt three of his class's and takes one (`Run.deal_engines`, frozen on the member; `Run.awaken` is the one door, sim included). A hero may hold THREE engine runes (`Run.ENGINE_SLOTS`, every reader asks by name; no save carries a slot count) in dedicated slots separate from the three ordinary ones. Others come from the ordinary rune pool (only his class's). Engines can be dropped and swapped, to nothing (`Run.toggle_engine`). An engine rune costs the flat rune price (150g since HK §3). `passive_id` is deleted: a unit holds `engines`, every read is `has_engine(id)`. Whether three cores dilute the directional is watched in play (`docs/state.md`; earned-third-slot lever recorded, unbuilt).
 
 ### An engine brings only what it cannot run without [GS §1; HB; HL §1; HN §2, designer]
 Test per engine: without the card — with the class basic and class kit — does the engine pay anything? If not, ONE card travels (the one producing what the engine reads); if so, nothing travels. Which card travels where several serve is a ruling; a batch's derivation stands PROPOSED until ruled. `Classes.PROTECTED_CORES` carries every row and its `why`. What travels sits outside the slot count and leaves when the engine leaves. An engine that is a toggle brings the toggle: the Stances bring Guard Change (HN §2: the one unconditional swap); an enabler is in no pool. Every Hunter's class kit holds the pet, so engines bring no summons.
@@ -250,12 +250,12 @@ A card's own payload inside an engine's block is the same defect. Open: Shrapnel
 Shot apply part of their text only while the engine is held (`docs/state.md`). Venom Coating (whole payoff in the block) is a
 RULED card-gate row on Trapper: offered only while Trapper is equipped, at every door; its payload stays where it is.
 
-### The nine rule engines read doors the game already has [GO]
-The nine rule engines (`Classes.RULE_ENGINES`) bring no lineage, enabler or payload; each reads a door every hero passes.
+### The rule engines read doors the game already has [GO; LW]
+The ten rule engines (`Classes.RULE_ENGINES`) bring no lineage, enabler or payload; each reads a door every hero passes.
 Doors: a death is `unit._die()` (once a body until raised, JD §3), calling `died_cb` BEFORE statuses clear; damage is
 `_report_taken`, read through the attribution frame; an effect on an enemy is `_apply_status`; a blow is `_resolve`'s strike
 loop, a companion's blow `_companion_hit`. A kill outside `_die()`, damage outside the two unit doors, or a status written
-around `_apply_status` is invisible to the nine — a new source owes the door.
+around `_apply_status` is invisible to them — a new source owes the door.
 
 ### The Bastion banks blocked, parried or absorbed only [HL §3, ruled]
 It banks the block roll, the parry cut and a barrier's absorb, on the body the strike loop names, whoever's work it was.
@@ -263,15 +263,24 @@ Armor, resistance and other `_prev` deltas bank nothing; a miss banks nothing. A
 bank a line at its own site.
 
 ### Rule-engine names: the rune noun is the name [GO, ruled; JZ, JY ruling 4]
-The nine's internal engine names appear in no player text in any inflection; rule text, chips, floats and log say *Reaver*,
+GO's nine internal engine names appear in no player text in any inflection; rule text, chips, floats and log say *Reaver*,
 *Bastion*, *Weaver* (`check_go` §0, §12). The fifteen's texts open with their engine names and keep them.
 
 ### A repeat is the damage, never the card [GO]
 The Weaver's repeat lays no status, heal, summon or Break damage and consumes nothing twice. A card wanting its effect
 repeated needs a ruling, not an arm in `_echo_fire`.
 
-### Six engines a class [GO]
-`Classes.class_engines` is the one list the deal, the pouch and the gates read.
+### How many engines a class has is its data's [GO; LW]
+`Classes.class_engines` is the one list the deal, the pouch and the gates read: six a class, seven for the Warrior. No code or gate
+writes the count; a hero is still dealt three.
+
+### Payback: the Avenger's mark [LW, designer]
+- An enemy's attack that HITS the holder marks the attacker (`_avenger_mark`, on the strike loop's blow-met line: past the miss,
+  above the Block, the Parry and the ward, before any counter). Blocked, Parried and absorbed mark; an area, a taunt and a redirect
+  mark by reaching him; a miss, a strike back, a move that deals no damage and a hit on another hero do not.
+- It is one turn on the enemy's own clock, so its next turn ends it, lost or taken. It never stacks. It outlives the Warrior's fall.
+- `_payback_mult` is asked beside Exposed (`_blow_ward`) and nowhere else, for a hero's blow: Exposed's strikes, Exposed's exceptions.
+- A mark, by Common Foe's convention: in `DISPEL_NEVER`, not in `DEBUFF_IDS`.
 
 ### Pounce and Common Foe are ordinary runes [HP §7, ruled; KA; KB]
 The Skirmisher and the Tracker are ordinary runes *Pounce* and *Common Foe*; rules and rune ids kept, so a save reads them by
@@ -382,11 +391,11 @@ Every rune declares `class:<key>` (no spec scope) and reaches every hero of its 
   is ordinary. Red Sacrament and Seared Veins (Bleed payoffs) stay held back. The targets count only the classes with access.
   A crest rune is the party's and is never out.
 - **Targets** (`Classes.ACCESS_TARGETS`, the design's): a lean has a core on it, 4–6 cards, 2–3 runes; a dip no core, 1–2 cards,
-  1 rune. The batch that authors content counts it against them (`docs/reports/LV.md` is the latest count).
+  1 rune. The batch that authors content counts it against them (`docs/reports/LV.md` is the latest count, and `docs/reports/LW.md` the one row moved since).
 - **The first designs' rulings** [LV, designer, 24 Dec]:
   - A Cleric with no Old Gods core answers for the Ruin her Brand of Judgment lays while no Occultist stands (`_living_occultist`).
-    The brand counts an attack that misses, not a strike back or a move that deals no damage; it is listed as Retaliation, the one
-    exception to the measure above.
+    The brand counts an attack that misses, not a strike back or a move that deals no damage; it is listed as Retaliation, an
+    exception to the measure above; the Avenger's core is the other, by the same reading [LW].
   - *Renewal* for Overflowing Grace and Bloom is the Renewal status alone, whoever laid it. Overflowing Grace shares the hero's one
     Barrier. Bloom has no skill check.
   - Sanctified Ward's answer is cut by holy resistance, not armor; *full value* is what the ward stood at when last laid or raised;

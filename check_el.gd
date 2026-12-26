@@ -102,10 +102,11 @@ func _s1_mark_population() -> void:
 	# **MOVED AT JQ, 17 -> 18 and 12 -> 13: Forsaken**, the Cleric's mark (Forsake), laid on a body of the warband — the
 	# party's work on the enemy, so in this list and not in `DEBUFF_IDS`.
 	# **MOVED AT LV, 18 -> 19 and 13 -> 14: Brand of Judgment**, the Cleric's mark, for Forsaken's reason.
-	ok(battle_gd.DISPEL_NEVER.size() == 19,
-		"DISPEL_NEVER holds nineteen ids — fourteen marks and five that are not (%d)"
+	# **MOVED AT LW, 19 -> 20 and 14 -> 15: Payback**, the Avenger's mark, on Common Foe's convention.
+	ok(battle_gd.DISPEL_NEVER.size() == 20,
+		"DISPEL_NEVER holds twenty ids — fifteen marks and five that are not (%d)"
 			% battle_gd.DISPEL_NEVER.size())
-	ok(marks.size() == 14, "the game names fourteen marks (%d: %s)" % [
+	ok(marks.size() == 15, "the game names fifteen marks (%d: %s)" % [
 		marks.size(), ", ".join(marks.keys())])
 	# **BATCH GO — TWO MARKS ARE LAID BY AN ENGINE, NOT BY A CARD.** The
 	# Tracker's and the Arbiter's go on through one site that reads its status
@@ -122,6 +123,13 @@ func _s1_mark_population() -> void:
 			and engine_marks.keys().all(func(m): return marks.has(String(m)))
 			and engine_marks.values().all(func(p): return Classes.is_rule_engine(String(p)) or String(p).begins_with("rune_")),
 		"the table's two marks are laid by a rule engine or a rune's field, and both are marks (%s)" % str(engine_marks))
+	# BATCH LW — THE THIRD, OUTSIDE THE TABLE: Payback is laid when the holder is STRUCK, never by his blow, so its one site is
+	# `_avenger_mark`'s and not the table's; a rule engine lays it, and no card does.
+	var pb_sites: Array = _apply_sites(bsrc, "payback")
+	ok(pb_sites.size() == 1 and bsrc.rfind("\nfunc ", int(pb_sites[0])) == bsrc.find("\nfunc _avenger_mark(")
+			and marks.has("payback") and Classes.is_rule_engine("avenger"),
+		"Payback is a mark the Avenger's rule engine lays at one site, `_avenger_mark` (%d sites)" % pb_sites.size())
+	engine_marks["payback"] = "avenger"
 	var absent: Array = []
 	for m in marks:
 		if not bsrc.contains("_apply_status(") or not bsrc.contains('"%s"' % m):

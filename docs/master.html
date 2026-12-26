@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-24 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them)</b></p>
+<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -974,7 +974,7 @@ it is the only rune field in the game that crosses from one unit to another, and
 exactly 1.0000 for a hunter who does not hold the rune. <b>The rest is unreachable rather than omitted</b>:
 almost every remaining term is keyed on the ability being cast, on a specialization passive, or on
 a talent rank, and a summoned companion has none of the three.</li>
-<li><b>Target modifiers:</b> Exposed +15%; Tracked +25% (&sect;6.0); Seasoned Fighter −15% in the
+<li><b>Target modifiers:</b> Exposed +15%; Payback +20%, on a hero's strike alone (&sect;6.0); Tracked +25% (&sect;6.0); Seasoned Fighter −15% in the
 Defensive stance and +10% in the Aggressive one; Arcanist Resonance +0.75% × N(N+1)/2 damage
 <i>taken</i> at N stacks — the same compounding curve at half the step, and uncapped
 (the glass-cannon risk, and the whole bargain); Stabilized −10% per stack
@@ -1208,6 +1208,8 @@ it. It lasts as long as the SHORTER of the two would have, and the other then st
 it whole.</td></tr>
 <tr><td>Hold the Breach</td><td>On the Warrior who wears the rune, from a Break of his until his next turn: every single-target enemy
 attack aimed at another hero lands on him instead. Area attacks and strikes back are not moved. Its chip is <b>Ht</b>.</td></tr>
+<tr><td>Payback</td><td>On an enemy whose attack has hit the Warrior who holds the Rune of the Avenger (core): every hero's attacks deal
+20% more damage to it until its next turn. A mark and no affliction, so no cleanse and no Dispel lifts it. Its chip is <b>Pb</b>.</td></tr>
 <tr><td>Ruin</td><td>The Old Gods' mark (Occultist passive, NO maximum, and it does not wear
 off — only Harvest, Cull, Requiem, Transference (which moves it to another enemy) and the Open Wound rune take it
 away):
@@ -1716,7 +1718,7 @@ the board at the moment of a strike. <b>An engine rune of one class is never off
 a Warrior can never hold Burn.</p>
 <ul>
 <li><b>Class selection deals three.</b> Before the first battle each hero is dealt three of his
-class's engine runes and takes one. Every class has six, so every deal leaves three out.</li>
+class's engine runes and takes one. Every class has six and the Warrior seven, so every deal leaves three or four out.</li>
 <li><b>Three engine slots.</b> A hero may hold three engine runes, in three slots of their own that do
 not compete with the three ordinary rune slots. The others are earned in play &mdash; a pick for the heroes sometimes
 offers one to a hero with a free core slot, a rune cache may hold one, and a drop after a normal fight can be one &mdash; only
@@ -1824,12 +1826,13 @@ rule engine has no lineage, and opens with his class's basic attack and his clas
 </ul>
 <table border="1" cellpadding="4">
 <tr><th>Class</th><th>Engine rune</th><th>Engine</th><th>Travels with it</th></tr>
-<tr><td rowspan="6">Warrior</td><td>Rune of the Berserker (core)</td><td>Blood Frenzy</td><td>Bloodlust</td></tr>
+<tr><td rowspan="7">Warrior</td><td>Rune of the Berserker (core)</td><td>Blood Frenzy</td><td>Bloodlust</td></tr>
 <tr><td>Rune of the Warden (core)</td><td>Heavy Plating</td><td>—</td></tr>
 <tr><td>Rune of the Swordmaster (core)</td><td>Seasoned Fighter (the stances)</td><td>Guard Change</td></tr>
 <tr><td>Rune of the Vanguard (core)</td><td>Momentum</td><td>—</td></tr>
 <tr><td>Rune of the Reaver (core)</td><td>Savage Assault</td><td>—</td></tr>
 <tr><td>Rune of the Bastion (core)</td><td>Redoubt</td><td>—</td></tr>
+<tr><td>Rune of the Avenger (core)</td><td>Avenger</td><td>—</td></tr>
 <tr><td rowspan="6">Mage</td><td>Rune of the Pyromancer (core)</td><td>Overburn</td><td>Flamewave</td></tr>
 <tr><td>Rune of the Cryomancer (core)</td><td>Glacial Hold</td><td>Razor Ice</td></tr>
 <tr><td>Rune of the Arcanist (core)</td><td>Runaway Resonance</td><td>—</td></tr>
@@ -1855,7 +1858,7 @@ adds to a Mage's non-physical damage for every 42 Mana spent in a fight; <b>Sanc
 every timed status a Cleric applies for every 13 statuses landing on a unit that lacks the status or removed from one in a fight, each status on each unit counted once a turn (a status running out does not count; a chip drawn on a nameplate
 is not a status, and counts toward none), to five steps. Each one's chip on the nameplate counts the steps built in the
 fight against its cap, and for Channel and Sanctity its hover says what the next step needs.</p>
-<p><b>The nine rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
+<p><b>The ten rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
 engine names in the table are internal: a player sees only the rune's name</b>, and every chip, card,
 float and log line says <i>Reaver</i>, <i>Bastion</i> and so on. Every figure below is read from
 <code>Classes</code>, and the rule text on the card is built from the same numbers.</p>
@@ -1869,6 +1872,12 @@ barrier what it absorbed, whoever's barrier it was. Armor, resistance and every 
 nothing, and a miss banks nothing. His next basic attack that lands adds the whole bank to its damage, through no armor, and
 spends it; an ability or a counter-attack spends none. The bot spends it once the bank is at least one
 basic attack's worth.</li>
+<li><b>Avenger</b> (Warrior): an enemy whose attack hits the Warrior is marked for <b>Payback</b> until its next turn, and every
+hero's attacks deal 20% more damage to a marked enemy. A blow that is Blocked, Parried or absorbed marks, and so does an area
+attack that reaches him or a blow taunted or redirected onto him; a miss, a hit on another hero, a strike back and a move that
+deals no damage do not. The mark lands before his own counter, so the counter is raised too. It does not stack: another hit
+refreshes it. It ends as that enemy's next turn starts, a lost turn included, and it stands until then if the Warrior falls, though
+he marks nobody while he is down. It raises the strikes Exposed raises and no others (&sect;4.6). The Avenger builds Retaliation.</li>
 <li><b>Weaver</b> (Mage): every third cast, his basic attack included, repeats once it resolves &mdash; each enemy it damaged is
 struck again for 50% of the damage that enemy took. The repeat is damage alone: it lays no effect, no
 Break damage, no heal or shield, and consumes nothing a second time. A cast that dealt no damage

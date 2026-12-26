@@ -96,8 +96,9 @@ const ROLE_ATTACK := {"damage": 100, "tank": 75, "support": 50}
 const LAID := ["slow", "dazed", "sap", "frozen", "chilled"]
 # STATUS_INFO's ids as JR landed them: their count and their digest (sorted, joined by `|`). A status authored reds here.
 # BATCH LV: 168 -> 172, the designer's Tarred, Pitchfire, Brand of Judgment and Hold the Breach.
-const STATUS_IDS_AT_HEAD := 172
-const STATUS_IDS_MD5 := "15d7059bc2311049aa1a8fefc7fc22ce"
+# BATCH LW: 172 -> 173, Payback.
+const STATUS_IDS_AT_HEAD := 173
+const STATUS_IDS_MD5 := "972bba7f9b6bdb547a35d26aff0ffbef"
 # BATCH JW §3 — THE STATUSES AUTHORED SINCE, set aside from the digest: Black Rot, Noxious Fumes and Submerged.
 # BATCH KJ — and the enemy rework's seven: four hexes the warband lays on a hero, three a body of it wears.
 const STATUSES_SINCE := ["black_rot", "noxious_fumes", "submerged",

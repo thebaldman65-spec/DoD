@@ -899,6 +899,9 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 			strike_target.grudge_foe = attacker
 			_log("   → Rune: Grudge — %s now holds a grudge against %s" % [
 				strike_target.unit_name, attacker.unit_name], "#e0a050")
+		# feat/avenger-core — PAYBACK, laid here for the same reasons, above every answer the blow can draw.
+		if not attacker.is_hero:
+			_avenger_mark(attacker, strike_target, ab, is_counter)
 		# BATCH FV §1 — MOMENTUM'S TAKEN HALF, SECOND DOOR: A BLOW MET. Every
 		# blow past the miss rolls reaches this line and no missed blow does —
 		# the single-target miss is the branch above this loop and the per-hit

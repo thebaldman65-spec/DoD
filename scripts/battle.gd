@@ -621,6 +621,9 @@ const STATUS_INFO := {
 	"judgment_brand": ["Brand of Judgment", "Jb", Color(0.93, 0.78, 0.42), "Branded by judgment: each time this\nenemy attacks one of the heroes, it\ntakes %d stacks of Ruin." % JUDGMENT_BRAND_RUIN],
 	# BATCH LV — HOLD THE BREACH (a Warrior rune): on the Warrior, until his next turn. Read in `_breach_holder`.
 	"hold_breach": ["Hold the Breach", "Ht", Color(0.85, 0.55, 0.35), "Holding the breach: until this hero's\nnext turn, every single-target enemy\nattack aimed at another hero lands on\nthis one instead."],
+	# feat/avenger-core — PAYBACK, the Avenger's mark on an enemy: the marks' convention above (in `DISPEL_NEVER`, not in
+	# `DEBUFF_IDS`), as Common Foe's. Laid in `_avenger_mark`, read in `_payback_mult`.
+	"payback": ["Payback", "Pb", Color(0.90, 0.52, 0.30), "This enemy struck the Avenger. Every\nhero's attacks deal %d%% more damage to it\nuntil its next turn." % Classes.PAYBACK_PCT],
 }
 
 # Buff/Debuff keyword registry (DEBUFF_IDS) lives in unit.gd so chips can
@@ -2329,7 +2332,9 @@ const DISPEL_NEVER := ["covenant", "quarry", "snare_line", "feinted",
 	# affliction, so it is not in `DEBUFF_IDS` (a mender's Rite cannot take it), and here, so a Mage's Dispel cannot either.
 	"forsaken",
 	# BATCH LV — Brand of Judgment's mark, the same convention.
-	"judgment_brand"]
+	"judgment_brand",
+	# feat/avenger-core — the Avenger's mark, the same convention.
+	"payback"]
 
 
 # Dominant Presence bookkeeping: the Swordmaster's armor feeds on the
