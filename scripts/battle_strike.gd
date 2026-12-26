@@ -2015,10 +2015,14 @@ func _special_bd(attacker: BattleUnit, ab: Ability, t: BattleUnit, pr: int) -> i
 	return pr
 
 
+# feat/butcher-core — `struck` is false where the card dealt no damage here (Guard Change's Break, a Gut Rip that tore nothing).
 func _special_landed(attacker: BattleUnit, ab: Ability, t: BattleUnit, result: Dictionary,
-		pr: int) -> void:
+		pr: int, struck := true) -> void:
 	if t == null:
 		return
+	var cut := _butcher_bleed(attacker, t) if struck else 0
+	if cut > 0:
+		_add_bleed_with_burst(t, cut)
 	_blow_spill(attacker, t, pr)
 	_tar_lights(attacker, t)  # BATCH LV — Tarred
 	# Blood Communion and Tithe (`_blow_communion`) stay the strike loop's: their read site waits on the talent's own
@@ -2443,6 +2447,24 @@ func _payback_mult(attacker: BattleUnit, victim: BattleUnit) -> float:
 	return 1.0 + 0.01 * Classes.PAYBACK_PCT
 
 
+# feat/butcher-core — WHAT THE BUTCHER ADDS TO A WOUND: each damaging hit of his abilities that lands on an enemy, his basic
+# attack's among them. Asked in the strike loop beside the Bloodletting bargain's and in `_special_landed` for a card with its own
+# handler, so every strike and every body is its own hit. A counter adds none (`_blow_answers`); a free recast is his ability still.
+func _butcher_bleed(attacker: BattleUnit, victim: BattleUnit) -> int:
+	if attacker == null or attacker.dead or not attacker.is_hero or attacker.is_companion or not attacker.has_engine("butcher") \
+			or _blow_answers or victim == null or victim.is_hero:
+		return 0
+	return Classes.BUTCHER_BLEED
+
+
+# feat/butcher-core — DOES THIS BLOW OPEN A WOUND: the Butcher's own basic attack on an enemy at 100 Bleed or more, read BEFORE the
+# hit, so no blow fills a wound and opens it. The Bastion's test of a basic attack (slot 0, itself): a counter opens nothing, and
+# neither does a free copy of it, which the player did not aim.
+func _wound_opens(attacker: BattleUnit, ab: Ability, victim: BattleUnit, is_counter: bool) -> bool:
+	return attacker.is_hero and attacker.has_engine("butcher") and not is_counter and not attacker.abilities.is_empty() \
+		and ab == attacker.abilities[0] and not victim.is_hero and victim.bleed_buildup >= 100
+
+
 # THE DAMAGE DOOR'S FOUR READERS (`_on_damage_taken`, above its hero gate).
 func _rule_engines_on_damage(victim: BattleUnit, lost: int) -> void:
 	if victim == null or victim.is_hero or lost <= 0:
@@ -2505,6 +2527,7 @@ func _on_unit_died(u: BattleUnit) -> void:
 		_readout.hero_fell(u)
 	if u.is_hero and not u.is_companion:
 		_fm_heroes_fell += 1  # feat/fight-modifiers — a fall, for the run's tracking
+		_reread_wounds()  # feat/butcher-core — with the Butcher down, his wounds stand under the ordinary rule
 	if not u.is_hero:
 		# BATCH KS §1 — AND A BODY THAT ENTOMBS FALLS: every hero it Entombed thaws.
 		if u.entombs:
@@ -3458,6 +3481,7 @@ func _open_live_payloads() -> void:
 
 
 func _on_unit_revived(u: BattleUnit) -> void:
+	_reread_wounds()  # feat/butcher-core — a Butcher risen holds them again; a Raised body's meter shows
 	# BATCH KE §1 — A BODY OF THE WARBAND STANDS BACK UP (a mender's Raise, Call the Drowned): the chip is re-read, so a
 	# Rootbound body that stood alone wears it again. Above the hero gate, which every line below it is for.
 	if u != null and not u.is_hero:

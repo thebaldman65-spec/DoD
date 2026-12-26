@@ -118,7 +118,7 @@ func _special_gut_rip(attacker: BattleUnit, ab: Ability, target: BattleUnit, gra
 	# pull that trigger.
 	#
 	# IT FIRES THE **REAL** BLEEDOUT PATH AND THAT IS THE LOAD-BEARING
-	# LINE OF THE ABILITY: `_add_bleed_with_burst` is topped up to 100
+	# LINE OF THE ABILITY: `_add_bleed_with_burst` is told to open the wound
 	# rather than a copy of the burst being written here, so every talent
 	# that reads a bleedout sees this one, the Exsanguination capstone
 	# and the Rune of Exsanguination still apply, Exsanguination's surge
@@ -135,7 +135,7 @@ func _special_gut_rip(attacker: BattleUnit, ab: Ability, target: BattleUnit, gra
 		_log("%s: Gut Rip — %s bleeds out on %d buildup%s" % [
 			attacker.unit_name, target.unit_name, gr_had,
 			" [PERFECT]" if is_perfect else ""], "#e05050")
-		_add_bleed_with_burst(target, 100 - gr_had)
+		_add_bleed_with_burst(target, 0, [], attacker)  # feat/butcher-core — opened by his hand, a held wound at 200 in full
 		if not target.dead:
 			var gr_raw := 0.01 * gr_step * (gr_had / GUT_RIP_STEP) \
 				* attacker.attack * mult * randf_range(0.9, 1.1)
@@ -152,7 +152,7 @@ func _special_gut_rip(attacker: BattleUnit, ab: Ability, target: BattleUnit, gra
 			_stat_bd(attacker, gr_pr)
 			_log("   → Gut Rip: %d buildup consumed, %d damage and %d BD" % [
 				gr_had, gr_final, int(gr_res["bd"])], "#e07070")
-			await _special_landed(attacker, ab, target, gr_res, gr_pr)
+			await _special_landed(attacker, ab, target, gr_res, gr_pr, gr_final > 0)
 			if gr_res.died:
 				_stat("enemy_deaths")
 				_sfx("death", -4.0)
@@ -1240,7 +1240,7 @@ func _special_guard_change(attacker: BattleUnit, ab: Ability, target: BattleUnit
 			int(gc_res["bd"]), gc_hit.unit_name]
 		# The Break moment is the shared door's (`_blow_broke`), No Quarter's refuel
 		# with it — the swap that lands the final Break refunds its own Overpower.
-		await _special_landed(attacker, ab, gc_hit, gc_res, gc_pr)
+		await _special_landed(attacker, ab, gc_hit, gc_res, gc_pr, false)
 	# The perfect's parry spike. SWORDSMANSHIP (and the Still Wrist
 	# rune, which pays into the same field) raises the GRANT itself
 	# rather than adding a second number at the roll, so the chip's

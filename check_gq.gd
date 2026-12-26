@@ -329,7 +329,7 @@ func _s1_every_deal() -> void:
 	var notes_shown := 0
 	var notes_owed := 0
 	var raised_no_note := 0
-	var deals := 0  # BATCH LW — C(n, 3) a class: twenty of six, thirty-five of the Warrior's seven
+	var deals := 0  # BATCH LW — C(n, 3) a class: twenty of six, fifty-six of the Warrior's eight (LY)
 	var cores := 0
 	for seat in SEATS.size():
 		var key: String = SEATS[seat]

@@ -66,6 +66,8 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	# BATCH LV — whose blow this is, and the Tarred bodies it has lit: this cast's own, the outer cast's put back after.
 	var was_blow := _blow_by
 	var was_lit := _tar_lit
+	var was_answer := _blow_answers
+	_blow_answers = is_counter and was_blow != null and was_blow.is_hero != attacker.is_hero
 	_blow_by = attacker
 	_tar_lit = []
 	await _resolve_brace(ctx)
@@ -75,6 +77,7 @@ func _resolve(attacker: BattleUnit, ab: Ability, target: BattleUnit, grade: Stri
 	await _resolve_close(ctx)
 	_blow_by = was_blow
 	_tar_lit = was_lit
+	_blow_answers = was_answer
 	_brand_judges(attacker, ab, ctx.target, is_counter)
 	# feat/event-duel — the Bloodied Worgen's and the Astral Sage's Essences: the action made again.
 	await _essence_repeat(attacker, ab, target, grade, is_counter)
@@ -902,6 +905,8 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 		# feat/avenger-core — PAYBACK, laid here for the same reasons, above every answer the blow can draw.
 		if not attacker.is_hero:
 			_avenger_mark(attacker, strike_target, ab, is_counter)
+		# feat/butcher-core — and whether it opens a wound, read before the hit adds to one.
+		var wound_opens := _wound_opens(attacker, ab, strike_target, is_counter)
 		# BATCH FV §1 — MOMENTUM'S TAKEN HALF, SECOND DOOR: A BLOW MET. Every
 		# blow past the miss rolls reaches this line and no missed blow does —
 		# the single-target miss is the branch above this loop and the per-hit
@@ -2802,9 +2807,12 @@ func _resolve_strike_loop(ctx: ResolveCtx) -> void:
 			# a wound. Bleedout still triggers at 100 by the existing rule,
 			# inside _add_bleed_with_burst.
 			if ab.damage > 0:
-				bleed_amount += attacker.mod_bleed_add
+				bleed_amount += attacker.mod_bleed_add + _butcher_bleed(attacker, strike_target)
 			bleed_amount += volley_share  # BATCH KB — Volley's share, one call with the card's own
-			if bleed_amount > 0:
+			if wound_opens:
+				# feat/butcher-core — the blow that opens a wound adds nothing to it; the bleedout spends it whole.
+				_add_bleed_with_burst(strike_target, 0, [], attacker)
+			elif bleed_amount > 0:
 				_add_bleed_with_burst(strike_target, bleed_amount)
 				# BATCH FK — THE RUNE OF THE BUTCHER'S BILL. The wound buys
 				# the next swing: a Bleed landed by Hack and Slash rolls the

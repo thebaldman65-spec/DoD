@@ -4142,10 +4142,17 @@ func _on_enemy_death(_victim: BattleUnit) -> void:
 # Adds bleed buildup (logged) and detonates the bleedout when the meter fills.
 # Bleedout damage IGNORES armor (take_hit applies none — armor only reduces
 # attack damage inside _resolve) and respects Unity's soul-binding.
+#
+# feat/butcher-core — WHILE A BUTCHER STANDS AN ENEMY'S WOUNDS HOLD: nothing that adds Bleed opens them, whoever it is, and they
+# climb to `Classes.WOUND_CAP`. `opener` is the hero whose own hand opens one now, at whatever it holds (the Butcher's basic
+# attack, Gut Rip); everything under the burst is the one bleedout, so whatever reads a bleedout reads this one.
 func _add_bleed_with_burst(victim: BattleUnit, amount: int,
-		chain_hops: Array = []) -> void:
+		chain_hops: Array = [], opener: BattleUnit = null) -> void:
 	if victim.dead:
 		return
+	var holds := _wounds_hold(victim)
+	victim.wounds_hold = holds
+	var full: bool = holds and opener != null and victim.bleed_buildup >= Classes.WOUND_CAP
 	# Rune of Exsanguination (blood_pact, a NEGATIVE threshold shift; its
 	# only battle.gd read site): enemy veins open early — the meter pops at
 	# 100+pact, and the bleedout pays 15% of max HP instead of 20%.
@@ -4158,12 +4165,17 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 				break
 	# Forced only when the rune actually matters — a meter that would top
 	# 100 on its own pops the normal way (still at the pact's 15%).
-	var forced: bool = pact < 0 and victim.bleed_buildup + amount >= 100 + pact \
+	var forced: bool = pact < 0 and opener == null and not holds and victim.bleed_buildup + amount >= 100 + pact \
 		and victim.bleed_buildup + amount < 100
 	if forced:
 		_log("   → Rune: Exsanguination opens the vein early (bleedout at %d)" % (
 			100 + pact), "#b0a8e0")
-	if victim.add_bleed((100 - victim.bleed_buildup) if forced else amount):
+	var opened := opener != null
+	if opened:
+		victim.spend_wound()
+	else:
+		opened = victim.add_bleed((100 - victim.bleed_buildup) if forced else amount)
+	if opened:
 		# BATCH BM §2 — SLAUGHTERHOUSE (Berserker, Bloodletting row 8). The
 		# meter no longer resets to zero on a bleedout: it falls to the node's
 		# value, so the SAME enemy can bleed out repeatedly and every payoff
@@ -4182,6 +4194,8 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 		var exsang := not victim.is_hero \
 			and _living_hero_with("exsanguination") != null
 		var pact_pct := 0.35 if exsang else (0.15 if pact < 0 else 0.20)
+		if full:
+			pact_pct = 0.01 * Classes.WOUND_CAP_PCT
 		var bleed_dmg := maxi(int(victim.max_hp * pact_pct), 1)
 		if victim.is_hero and not victim.is_companion and victim.has_status("unity"):
 			var bound := heroes.filter(func(h): return not h.dead)
@@ -4224,6 +4238,10 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 			# BATCH LP §5 — BLOOD LOSS: a body that survives its bleedout is bled white for a while, whoever filled its meter.
 			if not victim.dead:
 				_apply_status(victim, "blood_loss", BLOOD_LOSS_TURNS)
+				# feat/butcher-core — THE FULL WOUND TAKES ITS NEXT TURN: a Stun, so a boss refuses it until Broken by the
+				# one check every hard control passes (`_apply_status`), and the turn loop cancels its intent as any Stun does.
+				if full:
+					_apply_status(victim, "stunned", 1, 0, 0, opener)
 			# BATCH LP §6 — RED SACRAMENT (Cleric): the bleedout mends every hero, read off its living wearer — while someone here
 			# builds Bleed (`Runes.MECHANIC_READ`: a worn one sits out otherwise, and this read refuses with it).
 			var sac_h := _living_hero_with("rune_red_sacrament")
@@ -4329,9 +4347,27 @@ func _add_bleed_with_burst(victim: BattleUnit, amount: int,
 						surge, host.unit_name], "#e08850")
 					_add_bleed_with_burst(host, surge, chain_hops)
 	else:
-		_log("   → %s: +%d Bleed (%d/100)" % [victim.unit_name, amount,
-			victim.bleed_buildup], "#e08850")
+		_log("   → %s: +%d Bleed (%d/%d)" % [victim.unit_name, amount,
+			victim.bleed_buildup, Classes.WOUND_CAP if holds else 100], "#e08850")
 	_update_talent_chips()
+
+
+# feat/butcher-core — DO THIS BODY'S WOUNDS HOLD: an enemy's, while a living Warrior holds the core. Asked live at every Bleed,
+# so his fall lets the next one burst by the ordinary rule and his rising holds them again.
+func _wounds_hold(victim: BattleUnit) -> bool:
+	return victim != null and not victim.is_hero and _living_hero_passive("butcher") != null
+
+
+# Every wound standing re-read as the Butcher falls or rises, and as an enemy stands back up with its meter: the chip says which
+# rule it is under. Nothing opens here.
+func _reread_wounds() -> void:
+	for e in enemies:
+		var holds := _wounds_hold(e)
+		if e.dead or (holds == e.wounds_hold and (not holds or e.has_status("bleed"))):
+			continue
+		e.wounds_hold = holds
+		if e.bleed_buildup > 0:
+			e.log_bleed_chip()
 
 
 # Unique bonus effects for Perfect skill checks (per ability).

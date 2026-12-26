@@ -2178,8 +2178,8 @@ static func protected_names(spec: String) -> Array:
 # a hero is dealt three of his class's engines at class selection and takes one,
 # he may hold two, and each engine's ENABLER travels with it and sits outside
 # the slot count. **TWENTY-FOUR EXIST, SIX A CLASS** — the twelve spec passives,
-# FT's three spines, and GO's nine rule engines (below) — and the Avenger since feat/avenger-core, the Warrior's
-# seventh: how many a class holds is its data's (`class_engines`), never a figure written anywhere.
+# FT's three spines, and GO's nine rule engines (below) — and the Avenger and the Butcher since, the Warrior's
+# seventh and eighth: how many a class holds is its data's (`class_engines`), never a figure written anywhere.
 #
 # **AN ENGINE'S ID IS ITS PASSIVE ID**, the string `battle.gd` and `unit.gd`
 # already branch on (`bloodrage`, `pack`, `lethal_aim` …), so nothing below is a
@@ -2253,11 +2253,16 @@ const VOLLEY_RIDER_FLOOR := 1.0      # ruled: from the second arrow on, the dama
 const OVERDRAW_MAX_ARROWS := 2       # ruled: at most two copies of the arrow a cast
 const OVERDRAW_MAX_DELAY := 4.0     # ruled: no more than 4.0 initiative added in all
 const PAYBACK_PCT := 20              # feat/avenger-core, the design's starting value: every hero's attacks deal 20% more to a marked enemy
+# feat/butcher-core — THE BUTCHER, the design's starting values. The bleedout's own 100 and 20% stay where they were (`_add_bleed_with_burst`).
+const BUTCHER_BLEED := 15            # Bleed each damaging hit of the Warrior's abilities adds
+const WOUND_CAP := 200               # where a held wound stops climbing, and what the full bleedout asks
+const WOUND_CAP_PCT := 40            # % of maximum health a bleedout opened at the cap deals
 
 const RULE_ENGINES := {
 	"savage_assault": {"class": "warrior", "name": "Reaver"},
 	"redoubt": {"class": "warrior", "name": "Bastion"},
 	"avenger": {"class": "warrior", "name": "Avenger"},  # feat/avenger-core — the Warrior's Retaliation core, his seventh
+	"butcher": {"class": "warrior", "name": "Butcher"},  # feat/butcher-core — the Warrior's Bleed core, his eighth
 	"cast_echo": {"class": "mage", "name": "Weaver"},
 	"siphon": {"class": "mage", "name": "Leech"},
 	"covenant_oath": {"class": "cleric", "name": "Oathkeeper"},
@@ -2294,6 +2299,12 @@ static func _rule_engine_desc(pid: String) -> String:
 			return ("%s: an enemy whose attack hits the\nWarrior, even if it is Blocked, Parried or\n"
 				+ "absorbed, is marked for Payback until its\nnext turn. Every hero's attacks deal\n"
 				+ "%d%% more damage to it.") % [nm, PAYBACK_PCT]
+		"butcher":
+			# feat/butcher-core — the designer's words, broken to the text standard.
+			return ("%s: each hit of the Warrior's\nabilities adds %d Bleed. An enemy at 100\nBleed doesn't bleed out: its wounds hold,\n"
+				+ "and climb to %d. The Warrior's basic\nattack opens them. At %d, the bleedout\ndeals %d%% of maximum health instead of\n"
+				+ "20%%, and the enemy loses its next turn\n(a boss only once Broken).") % [nm, BUTCHER_BLEED,
+				WOUND_CAP, WOUND_CAP, WOUND_CAP_PCT]
 		"cast_echo":
 			return ("%s: every %s cast the Mage makes\nrepeats. Once it resolves, each enemy it\n"
 				+ "damaged is struck again for %d%% of the\ndamage it took. A cast that deals no\n"
@@ -2366,7 +2377,7 @@ static func engine_class(pid: String) -> String:
 
 
 # Every engine a class can hold: spec engines in SPEC_IDS order, then its spine,
-# then its rule engines (GO): six for every class, and seven for the Warrior since feat/avenger-core.
+# then its rule engines (GO): six for every class, and eight for the Warrior since feat/butcher-core.
 static func class_engines(class_key: String) -> Array:
 	var out: Array = []
 	for spec in SPEC_IDS.get(class_key, []):
@@ -2932,7 +2943,9 @@ const MECHANIC_ENGINES := {"volley": ["bleed"], "overburn": ["burn"],
 	"trapper": ["poison"], "lethal_aim": ["crit"], "resonance": ["crit"], "cast_echo": ["multihit"], "ambusher": ["multihit"],
 	# feat/avenger-core: THE DESIGNER's READING, as Brand of Judgment's row above: an enemy that hits the Warrior is marked, and what
 	# comes back on it is every hero's harder blows, not health or Break at once.
-	"avenger": ["retaliation"]}
+	"avenger": ["retaliation"],
+	# feat/butcher-core: each hit of the Warrior's abilities adds Bleed, and his basic attack opens what the heroes have filled.
+	"butcher": ["bleed"]}
 # An engine BUILT ON a mechanic that does not build it: its passive feeds on it (the Devout's Conviction pays Faith for each absorb).
 # The report's count of cores on a mechanic reads both tables; the builder gate reads `MECHANIC_ENGINES` alone.
 const MECHANIC_ENGINE_FEEDS := {"conviction": ["ward"]}

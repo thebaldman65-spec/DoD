@@ -4,6 +4,19 @@ Why things are the way they are. master.html holds current truth,
 changelog.html holds what changed, this holds *why*. Newest first.
 Not exported to docx.
 
+## The Butcher (Batch LY) — 2026-12-25
+
+**Why the wound is read before the hit.** The basic attack that opens is the one that finds the wound ready. If the same hit could
+fill and open, the player would never be asked whether to open now or wait for 200, and that question is the core.
+
+**Why an opening goes through the ordinary bleedout.** Red Sacrament, the Slaughterhouse, Blood Debt and Blood Loss all answer one door.
+An opening that dealt its own damage would owe each of them a line, and would miss the next one written.
+
+**Why a counter does nothing here.** A counter comes on the enemy's turn. A wound opened by one is a wound the player did not choose to open.
+
+**Why the held meter shows its number.** Bleed's chip is a drop with no figure on the plate, which is enough while 100 is the only
+line that matters. A held wound asks for a choice between 100 and 200, so the plate has to say which.
+
 ## The class sprites (Batch LX) — 2026-12-25
 
 **Why the class sprite wins over a core's older art.** A hero can hold two cores and change them during a run, so a body keyed to a

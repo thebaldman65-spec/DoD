@@ -20,6 +20,10 @@ extends "res://scripts/battle_specials_enemy.gd"
 # playing these abilities well; authoring that is each ability's own tuning
 # pass, in play, per the batch's testing scope.
 func _autoplay_pick(u: BattleUnit) -> Array:
+	# feat/butcher-core — THE BUTCHER'S DECISION IS THE BASTION'S BELOW, asked first: a held wound waits on his basic attack.
+	var bu_pick := _bot_butcher_pick(u)
+	if not bu_pick.is_empty():
+		return bu_pick
 	# BATCH GO — THE BASTION'S ONE DECISION IS WHEN TO SPEND A TURN ON THE BASIC,
 	# and no rotation below ever makes it: each prefers a card and falls back to
 	# the basic only when nothing else is worth casting. So a bank at least as
@@ -1299,6 +1303,19 @@ func _bot_redoubt_pick(u: BattleUnit) -> Array:
 	var mark_foes := _bot_mark_pool(foes)
 	var broken_foes := mark_foes.filter(func(e): return e.broken)
 	return [basic, _lowest_hp(broken_foes) if not broken_foes.is_empty() else _lowest_hp(mark_foes)]
+
+
+# feat/butcher-core — THE BUTCHER'S BOT CASE: the fullest wound standing at 100 or more is opened with the basic attack, at once (a
+# policy: it holds none for 200, so no automated fight leaves one held).
+func _bot_butcher_pick(u: BattleUnit) -> Array:
+	if not u.is_hero or u.is_companion or not u.has_engine("butcher") or u.abilities.is_empty() \
+			or not _ability_usable(u, u.abilities[0]):
+		return []
+	var best: BattleUnit = null
+	for e in _bot_mark_pool(enemies.filter(func(f): return _pickable(f))):
+		if e.bleed_buildup >= 100 and (best == null or e.bleed_buildup > best.bleed_buildup):
+			best = e
+	return [] if best == null else [u.abilities[0], best]
 
 
 # BATCH AX §6 — THE BOT WORKS ONE TARGET. Ruin detonates on multiples of ten

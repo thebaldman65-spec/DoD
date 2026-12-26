@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Dawn of Decay — Master Design Document</title></head>
 <body>
-<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites)</b></p>
+<p align="right"><b>Last updated: 2026-12-25 (Batch LQ, then fix/twin-hunt-and-dormant, then feat/1080p &mdash; the game at 1920&times;1080, then fix/1080p-polish, then feat/fight-modifiers, then feat/event-caravan &mdash; the Ice-Locked Caravan, then feat/event-ash-market &mdash; the Ash Market, then Batch LS &mdash; the lineage ruling, then feat/event-ossuary &mdash; the Ossuary Descent and the Silt Crown, then feat/event-debt-taker &mdash; the Debt-Taker, then feat/event-stranger &mdash; the Stranger&rsquo;s Thread, then feat/event-ridge-watch &mdash; Ridge Watch, then feat/event-forge-bell &mdash; the Forge-Bell, then feat/event-duel &mdash; the Duel at the Cairn, then the heroes' picks &mdash; four cards for the heroes, engine labels, core runes in a pick, then feat/event-oath-stone &mdash; the Oath-Stone, then fix/stranger-walk-on &mdash; walking on ends the Stranger&rsquo;s Thread, then Batch LT &mdash; Burn and Break shared, then feat/shared-mechanics &mdash; the eight shared mechanics, then feat/content-batch-1 &mdash; the first eleven designs on them, then Batch LW &mdash; the Avenger, the Warrior&rsquo;s seventh core rune, then Batch LX &mdash; the class sprites, then Batch LY &mdash; the Butcher, the Warrior&rsquo;s eighth core rune)</b></p>
 <h1>DAWN OF DECAY — Master Design Document</h1>
 <p><i>The single authoritative reference for what is CURRENTLY in the game — it describes
 the present build only (the timestamp above is bumped on every edit); the history of
@@ -1013,12 +1013,14 @@ overheats it &mdash; the Ash-Wrought Tyrant's Verdict &mdash; is <b>Overheated</
 <ul>
 <li><b>Bleed</b> is a 0–100 buildup meter (chip shows Bl##). Wounding attacks add buildup
 (Wildstrikes 35 at 50% per target; Hack and Slash 25 at 50% per hit). At 100 the target
-<b>bleeds out for 20% max HP</b> and the meter resets. <b>Bleedout damage ignores armor</b> entirely.</li>
+<b>bleeds out for 20% max HP</b> and the meter resets. <b>Bleedout damage ignores armor</b> entirely. While a living Warrior holds the Rune of the
+Butcher (core) the wounds hold instead, up to 200, until his basic attack opens them (&sect;6.0).</li>
 <li><b>Bleed is a shared mechanic: one hero builds it and another feeds on it.</b> The meter belongs to the enemy, not
 to whoever filled it, so every hero's Bleed and the wolf's go into one meter and every feeder reads all of it. <b>A card whose
 own cast raises an enemy's meter builds it</b>: Hack and Slash, Rampage, Wildstrikes and Gut Rip (Warrior); Summon Canis, Kill
 Command, Savage Sweep, Call the Wilds and Call of the Wild (Hunter); and Summon Companion, only through the wolf it may call.
-<b>The Rune of the Volley (core) builds it too</b>, its arrows adding Bleed on every card's strike. <b>A card that cashes the
+<b>The Rune of the Volley (core) builds it too</b>, its arrows adding Bleed on every card's strike, <b>and so does the
+Rune of the Butcher (core)</b>, on every hit of the Warrior's abilities. <b>A card that cashes the
 meter in feeds on it</b>: Gut Rip (it consumes the meter, so it does both), Battle Shout (it reads the warband's Bleed) and
 Blood Debt (it pays at a bleedout). <b>No card says which it is</b>, by the designer's ruling: the word in its own text is the tip,
 drawn as a keyword (below).</li>
@@ -1147,7 +1149,7 @@ cleanse lifts it whole.</td></tr>
 additively, and a new Poison refreshes the timer. Never ticks on the turn it lands. A Foxglove adds a stack on each turn of the
 hero who made the Foxglove, or on the body's own turn when no such hero stands, and leaves the timer as it stands.</td></tr>
 <tr><td>Bleed</td><td>Buildup meter; bleeds out for 20% max HP at 100 (ignores
-armor).</td></tr>
+armor). While a Butcher stands, wounds hold past 100, up to 200, until his basic attack opens them (&sect;6.0).</td></tr>
 <tr><td>Blood Loss</td><td>Deals 15% less damage for 2 turns: an enemy that survives its bleedout (&sect;4.5). A cleanse lifts it.
 Its chip is <b>Lo</b>.</td></tr>
 <tr><td>Dazed</td><td>Single-target attacks are 20% more likely to miss (3 turns; Timber Slam).</td></tr>
@@ -1715,7 +1717,7 @@ the board at the moment of a strike. <b>An engine rune of one class is never off
 a Warrior can never hold Burn.</p>
 <ul>
 <li><b>Class selection deals three.</b> Before the first battle each hero is dealt three of his
-class's engine runes and takes one. Every class has six and the Warrior seven, so every deal leaves three or four out.</li>
+class's engine runes and takes one. Every class has six and the Warrior eight, so every deal leaves three or five out.</li>
 <li><b>Three engine slots.</b> A hero may hold three engine runes, in three slots of their own that do
 not compete with the three ordinary rune slots. The others are earned in play &mdash; a pick for the heroes sometimes
 offers one to a hero with a free core slot, a rune cache may hold one, and a drop after a normal fight can be one &mdash; only
@@ -1796,7 +1798,7 @@ Rune of the Beastmaster (core) pays beside it</b>: Mark of the Hunt, whose hunte
 <li><b>A rune that feeds on a shared mechanic is offered only while someone here builds it.</b> Four runes feed on
 Bleed &mdash; the Slaughterhouse (Warrior), Red Sacrament (Cleric), Seared Veins (Mage) and Pale Prey (Hunter) &mdash; and each
 (the two outside their class's access are never offered, above) is rolled, answered from a cache and paid only while some hero here has a card or core rune equipped that builds Bleed
-(&sect;4.5): a seated card, or the Rune of the Volley (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Overflowing Grace (Cleric) waits on Renewal, Sanctified Ward (Cleric) on Ward and Hunt by Firelight (Hunter) on Burn</b> too. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
+(&sect;4.5): a seated card, or the Rune of the Volley (core) or of the Butcher (core). <b>Long Poison (Hunter) waits on Poison, Detonating Ward (Mage) on Ward and Burning Ground (Cleric) on Renewal</b> the same way. <b>Overflowing Grace (Cleric) waits on Renewal, Sanctified Ward (Cleric) on Ward and Hunt by Firelight (Hunter) on Burn</b> too. <b>Long Fuse (Mage) feeds on Burn</b> the same way: it holds the
 clock of every Burn on the enemies, whoever lit it, while some hero here has a card or core rune equipped that builds Burn. <b>A
 rune that feeds on Break is never held back</b>, because every hero builds Break: Blood for Rage and Hold the Breach (Warrior) and the crest Breaking Tide. <b>The builder need not be the wearer</b>: a Cleric's Red
 Sacrament is paid by a Warrior's Hack and Slash. A worn one with no builder here sits out with a sentence of the same shape as
@@ -1823,13 +1825,14 @@ rule engine has no lineage, and opens with his class's basic attack and his clas
 </ul>
 <table border="1" cellpadding="4">
 <tr><th>Class</th><th>Engine rune</th><th>Engine</th><th>Travels with it</th></tr>
-<tr><td rowspan="7">Warrior</td><td>Rune of the Berserker (core)</td><td>Blood Frenzy</td><td>Bloodlust</td></tr>
+<tr><td rowspan="8">Warrior</td><td>Rune of the Berserker (core)</td><td>Blood Frenzy</td><td>Bloodlust</td></tr>
 <tr><td>Rune of the Warden (core)</td><td>Heavy Plating</td><td>—</td></tr>
 <tr><td>Rune of the Swordmaster (core)</td><td>Seasoned Fighter (the stances)</td><td>Guard Change</td></tr>
 <tr><td>Rune of the Vanguard (core)</td><td>Momentum</td><td>—</td></tr>
 <tr><td>Rune of the Reaver (core)</td><td>Savage Assault</td><td>—</td></tr>
 <tr><td>Rune of the Bastion (core)</td><td>Redoubt</td><td>—</td></tr>
 <tr><td>Rune of the Avenger (core)</td><td>Avenger</td><td>—</td></tr>
+<tr><td>Rune of the Butcher (core)</td><td>Butcher</td><td>—</td></tr>
 <tr><td rowspan="6">Mage</td><td>Rune of the Pyromancer (core)</td><td>Overburn</td><td>Flamewave</td></tr>
 <tr><td>Rune of the Cryomancer (core)</td><td>Glacial Hold</td><td>Razor Ice</td></tr>
 <tr><td>Rune of the Arcanist (core)</td><td>Runaway Resonance</td><td>—</td></tr>
@@ -1855,7 +1858,7 @@ adds to a Mage's non-physical damage for every 42 Mana spent in a fight; <b>Sanc
 every timed status a Cleric applies for every 13 statuses landing on a unit that lacks the status or removed from one in a fight, each status on each unit counted once a turn (a status running out does not count; a chip drawn on a nameplate
 is not a status, and counts toward none), to five steps. Each one's chip on the nameplate counts the steps built in the
 fight against its cap, and for Channel and Sanctity its hover says what the next step needs.</p>
-<p><b>The ten rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
+<p><b>The eleven rule engines</b> carry no spec either, and each is a rule rather than a meter. <b>The
 engine names in the table are internal: a player sees only the rune's name</b>, and every chip, card,
 float and log line says <i>Reaver</i>, <i>Bastion</i> and so on. Every figure below is read from
 <code>Classes</code>, and the rule text on the card is built from the same numbers.</p>
@@ -1875,6 +1878,17 @@ attack that reaches him or a blow taunted or redirected onto him; a miss, a hit 
 deals no damage do not. The mark lands before his own counter, so the counter is raised too. It does not stack: another hit
 refreshes it. It ends as that enemy's next turn starts, a lost turn included, and it stands until then if the Warrior falls, though
 he marks nobody while he is down. It raises the strikes Exposed raises and no others (&sect;4.6). The Avenger builds Retaliation.</li>
+<li><b>Butcher</b> (Warrior): each damaging hit of the Warrior's abilities on an enemy adds 15 Bleed on top of what the ability
+adds itself &mdash; every strike of a multi-hit, every enemy of an area, his basic attack too; a Blocked, warded or missed blow and a counter
+add none. While he stands, an enemy at 100 Bleed does not bleed out: its wounds hold, and climb to 200, whoever adds the Bleed. His basic
+attack landing on an enemy already at 100 or more opens them, and the meter empties: from 100 to 199 an ordinary bleedout (20% of maximum health,
+then Blood Loss); at 200 the bleedout deals 40%, and the enemy also loses its next turn (a boss only while Broken). The hit
+that opens adds no Bleed, and a hit that reaches 100 leaves the opening to the next. A counter opens nothing, and nor does a free copy of
+his basic attack. Gut Rip still bleeds its target out at once whatever its Bleed, pays for all of it, and at 200 gives the full opening. If
+the Warrior falls the Bleed stays, and an enemy at 100 or more bleeds out in the ordinary way the next time it gains any; if he is raised before
+that, its wounds hold again. An opening is one bleedout to everything that answers one. On an enemy's plate the held meter shows its
+number, in red from 100 and in gold at 200. The bot opens a wound at 100 or more on his next turn, the fullest first, and
+never waits for 200. The Butcher builds Bleed.</li>
 <li><b>Weaver</b> (Mage): every third cast, his basic attack included, repeats once it resolves &mdash; each enemy it damaged is
 struck again for 50% of the damage that enemy took. The repeat is damage alone: it lays no effect, no
 Break damage, no heal or shield, and consumes nothing a second time. A cast that dealt no damage

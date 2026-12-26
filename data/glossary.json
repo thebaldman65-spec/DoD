@@ -401,7 +401,7 @@
   "term": "Bleed",
   "category": "statuses",
   "short": "Buildup meter: at 100 the target bleeds out for 20% max HP.",
-  "long": "Wounding attacks add Bleed buildup (0-100). The meter never decays - it only climbs - and at 100 the target BLEEDS OUT: an immediate 20% of its max HP, ignoring armor and dealing no Break, after which the meter resets and builds again.",
+  "long": "Wounding attacks add Bleed buildup (0-100). The meter never decays - it only climbs - and at 100 the target BLEEDS OUT: an immediate 20% of its max HP, ignoring armor and dealing no Break, after which the meter resets and builds again. While a Warrior with the Butcher core stands, full wounds hold, climb to {=Classes.WOUND_CAP} and wait for his basic attack.",
   "see_also": [
    "pressure_break"
   ]

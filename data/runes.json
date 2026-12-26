@@ -1105,6 +1105,12 @@
 		"desc": "A Warrior engine.",
 		"payload": {}
 	},
+	"engine_butcher": {
+		"name": "Rune of the Butcher (core)", "scope": "class:warrior",
+		"price": 150, "engine": "butcher",
+		"desc": "A Warrior engine.",
+		"payload": {}
+	},
 	"engine_cast_echo": {
 		"name": "Rune of the Weaver (core)", "scope": "class:mage",
 		"price": 150, "engine": "cast_echo",
