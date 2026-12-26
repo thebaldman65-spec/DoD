@@ -330,6 +330,13 @@ func _s03_one_kind_of_face() -> void:
 			"shared" if strip_faces.has(u.unit_name) and _same_face(strip_faces[u.unit_name], shared) else "-"])
 	# BATCH LX — THE CLASS SPRITE WINS OVER A CORE'S OLDER ART: these two cores had sheets of their own until then.
 	_class_bodies(s)
+	# A body is drawn in its art's own colours: the shader's COLOR holds the texture already, and `tex` multiplied in again
+	# darkens it. Read off the source, comments aside: a headless board draws nothing.
+	var lit := ""
+	for ln in FileAccess.get_file_as_string("res://shaders/outline.gdshader").split("\n"):
+		lit += ln.get_slice("//", 0) + "\n"
+	ok(lit.contains("vec4 col = COLOR;") and not lit.contains("tex *") and not lit.contains("* tex"),
+		"§0.3: the outline shader multiplies the texture into a colour that holds it already — every body is drawn too dark")
 	# The Mage's cast begins at his staff: the flash rides his body, on the side the target stands, and lies in front of him.
 	var mage := _hero(s, "mage")
 	s.call("_vfx_play", "fireball", mage.position, _foes(s)[0].position, mage)

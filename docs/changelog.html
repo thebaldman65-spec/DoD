@@ -23,6 +23,8 @@ sheets are kept in the repo and no longer drawn, and the Berserker's walk up to 
 <ul>
 <li>The Fireball's cast flash rides the Mage's staff head, and the ball leaves from there
 (<code>battle.gd</code>'s <code>VFX_CAST_POINT</code>); it stood at the caster's middle.</li>
+<li><b>Every body on the field is drawn in its art's own colours</b> &mdash; heroes, enemies and companions. The hover outline's
+shader multiplied the art's colours in twice, so all of them were drawn too dark. The white flash on a hit shows whiter for it.</li>
 <li>Display only: nothing about a fight changed. <code>SPEC_ART</code> is gone; <code>check_ii</code> &sect;0.3 holds the rule.</li>
 </ul>
 
