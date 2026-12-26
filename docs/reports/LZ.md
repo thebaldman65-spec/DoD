@@ -71,7 +71,8 @@ with the core dealt.
   `check_km` read a turn count in one of this batch's log lines, which states healing, not turns (the line was re-cut, its words unchanged).
   `check_gj` walks a seeded road, re-rolled by one more core in the pool; it met an event whose choice opens a fight and pressed
   *Continue* on the page the fight had replaced (the guard `check_hk` and `check_fh` already carry, put in it and in `check_gp`).
-- **The second full run, three lanes**: THE-FULL-LINE
+- **The second full run, three lanes, on `17f7d38`** (02:45–03:17): 240 targets, 81,513 checks, no failure. `check_de`: 982 checks, no failure,
+  no notice. This line is the only thing written since; the gates that read the reports were re-read by name.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
