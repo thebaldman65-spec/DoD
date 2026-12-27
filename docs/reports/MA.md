@@ -104,6 +104,8 @@ The Peddler's screen, with the new button beside *Leave the Shop*, is `MA-screen
 - **The quick tier, three lanes**: 92 targets, four red: the lists and the seeded blow above, repaired and re-read green by name with the gates that read documents.
 - **The first full run, three lanes, on `e9557fb`**: 241 targets, one red, not a fault in the game. `check_fh` gives a hero four runes to fill his
   panel, and the moved dice made all four crest runes, which are not his; it now draws until he has one of his own.
+- **The second full run, three lanes, on `33c4754`** (16:15–16:46): 241 targets, 81,280 checks, no failure. `check_de`: 986 checks, no failure, no
+  notice. This line is the only thing written since; the gates that read the reports were re-read by name.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
