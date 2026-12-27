@@ -2167,7 +2167,11 @@ func _s9_every_button() -> void:
 	# rune (two of his nine) where no run puts one. Enough are granted that his
 	# panel has rows whatever is drawn: a class rune worn or waiting in the bag.
 	var m0r: Dictionary = _run.party[0]
-	for _r in 4:
+	# BATCH MA — "whatever is drawn" is held, not hoped: four draws can all be crest runes (the seeded road dealt that), and
+	# there are fewer crest runes than draws below.
+	for _r in 12:
+		if _r >= 4 and not (_run.rune_rows(m0r) as Array).is_empty():
+			break
 		var got: Dictionary = _run.grant_rune(m0r)
 		if got.is_empty():
 			break

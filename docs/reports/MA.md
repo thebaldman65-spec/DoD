@@ -102,6 +102,8 @@ The Peddler's screen, with the new button beside *Leave the Shop*, is `MA-screen
   `check_ridge_watch` met an item with no pouch slot on the same moved dice, which waits to be placed; it looked for it under a name the game does not use.
 - **Baselines moved**, with a note each: `check_parse` (four new files) and the new row.
 - **The quick tier, three lanes**: 92 targets, four red: the lists and the seeded blow above, repaired and re-read green by name with the gates that read documents.
+- **The first full run, three lanes, on `e9557fb`**: 241 targets, one red, not a fault in the game. `check_fh` gives a hero four runes to fill his
+  panel, and the moved dice made all four crest runes, which are not his; it now draws until he has one of his own.
 
 ## NEW CONTENT FOR THE DESIGNER — WHERE TO LOOK
 
